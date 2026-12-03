@@ -36,7 +36,7 @@ signatures:
       quote: "Algorithm::Ed25519, Algorithm::Ecdsa"
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

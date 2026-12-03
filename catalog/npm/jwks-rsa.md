@@ -31,7 +31,7 @@ signatures:
       quote: "Library to retrieve RSA public keys from a JWKS endpoint"
 summary: "Check Node.js HTTPS agent for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Node.js HTTPS agent for the effective algorithms.

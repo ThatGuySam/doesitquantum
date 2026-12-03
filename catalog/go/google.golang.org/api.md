@@ -31,7 +31,7 @@ signatures:
       quote: "Auto-generated Google APIs for Go."
 summary: "Check Go net/http or gRPC TLS for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Go net/http or gRPC TLS for the effective algorithms.

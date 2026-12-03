@@ -31,7 +31,7 @@ signatures:
       quote: "An easy-to-use client library for making requests from Ruby. It uses a simple method chaining system for building requests, similar to Python's"
 summary: "Check Ruby OpenSSL for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Ruby OpenSSL for the effective algorithms.

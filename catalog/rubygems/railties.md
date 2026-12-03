@@ -31,7 +31,7 @@ signatures:
       quote: "Rails internals: application bootup, plugins, generators, and rake tasks."
 summary: "Check Rails HTTP or DB component and runtime configured by the app for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Rails HTTP or DB component and runtime configured by the app for the effective algorithms.

@@ -31,7 +31,7 @@ signatures:
       quote: "A client library for making HTTP requests from Ruby."
 summary: "Check Ruby OpenSSL for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Ruby OpenSSL for the effective algorithms.

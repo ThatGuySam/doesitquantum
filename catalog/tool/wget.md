@@ -26,7 +26,7 @@ signatures:
   sources: []
 summary: "Read wget --version and check the linked TLS library."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Read wget --version and check the linked TLS library.

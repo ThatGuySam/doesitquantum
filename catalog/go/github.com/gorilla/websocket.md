@@ -31,7 +31,7 @@ signatures:
       quote: "Package gorilla/websocket is a fast, well-tested and widely used WebSocket implementation for Go."
 summary: "Check Go net/http and crypto/tls for WSS for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Go net/http and crypto/tls for WSS for the effective algorithms.

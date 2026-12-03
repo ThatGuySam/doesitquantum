@@ -31,7 +31,7 @@ signatures:
       quote: "RSA_SHA256"
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Review the package’s key exchange and signature paths where it is used.

@@ -31,7 +31,7 @@ signatures:
       quote: "A simple, fast Mysql library for Ruby, binding to libmysql"
 summary: "Check libmysqlclient or MariaDB client and its TLS provider for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check libmysqlclient or MariaDB client and its TLS provider for the effective algorithms.

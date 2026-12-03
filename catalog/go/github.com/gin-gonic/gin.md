@@ -31,7 +31,7 @@ signatures:
       quote: "Gin is a high-performance HTTP web framework written in Go. It provides a Martini-like API but with significantly better performance—up to 40"
 summary: "Check Go net/http and crypto/tls when serving TLS for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Go net/http and crypto/tls when serving TLS for the effective algorithms.

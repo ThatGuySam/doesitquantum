@@ -31,7 +31,7 @@ signatures:
       quote: "tls-aws-lc"
 summary: "Check rustls when TLS features are enabled for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check rustls when TLS features are enabled for the effective algorithms.

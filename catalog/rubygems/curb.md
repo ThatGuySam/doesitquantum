@@ -31,7 +31,7 @@ signatures:
       quote: "Curb (probably CUrl-RuBy or something) provides Ruby-language bindings for the libcurl(3), a fully-featured client-side URL transfer library. cURL and libcurl live at"
 summary: "Check libcurl and its configured TLS backend for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check libcurl and its configured TLS backend for the effective algorithms.

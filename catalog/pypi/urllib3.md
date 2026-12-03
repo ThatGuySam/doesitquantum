@@ -31,7 +31,7 @@ signatures:
       quote: "context = SSLContext("
 summary: "Check Python ssl and linked OpenSSL for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Python ssl and linked OpenSSL for the effective algorithms.

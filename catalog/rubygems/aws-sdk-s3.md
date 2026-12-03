@@ -31,7 +31,7 @@ signatures:
       quote: "Official AWS Ruby gem for Amazon Simple Storage Service (Amazon S3). This gem is part of the AWS SDK for Ruby."
 summary: "Check aws-sdk-core transport for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check aws-sdk-core transport for the effective algorithms.

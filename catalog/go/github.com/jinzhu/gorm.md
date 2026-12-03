@@ -31,7 +31,7 @@ signatures:
       quote: "GORM V1, V2 moved to https://github.com/go-gorm/gorm"
 summary: "Check selected database driver for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check selected database driver for the effective algorithms.

@@ -31,7 +31,7 @@ signatures:
       quote: "An HTTP(s) proxy `http.Agent` implementation for HTTPS"
 summary: "Check Node.js tls for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Node.js tls for the effective algorithms.

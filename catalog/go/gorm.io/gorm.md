@@ -31,7 +31,7 @@ signatures:
       quote: "The fantastic ORM library for Golang, aims to be developer friendly"
 summary: "Check selected database driver for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check selected database driver for the effective algorithms.

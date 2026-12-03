@@ -31,7 +31,7 @@ signatures:
       quote: "Structure many real-time application concerns into channels over a single WebSocket connection."
 summary: "Check configured WebSocket server and client adapters for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check configured WebSocket server and client adapters for the effective algorithms.

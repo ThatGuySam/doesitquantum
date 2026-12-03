@@ -31,7 +31,7 @@ signatures:
       quote: "This SDK has reached end-of-support. The AWS SDK for Go v2 is available here: https://github.com/aws/aws-sdk-go-v2"
 summary: "Check Go net/http and crypto/tls for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Go net/http and crypto/tls for the effective algorithms.

@@ -31,7 +31,7 @@ signatures:
       quote: "HTTP/REST API client library."
 summary: "Check configured Faraday adapter, usually net-http for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check configured Faraday adapter, usually net-http for the effective algorithms.

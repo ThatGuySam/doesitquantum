@@ -31,7 +31,7 @@ signatures:
       quote: "Makes http fun! Also, makes consuming restful web services dead easy."
 summary: "Check Net::HTTP and Ruby OpenSSL for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Net::HTTP and Ruby OpenSSL for the effective algorithms.

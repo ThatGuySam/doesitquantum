@@ -31,7 +31,7 @@ signatures:
       quote: "Easy SSH servers in Golang"
 summary: "Check golang.org/x/crypto/ssh for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check golang.org/x/crypto/ssh for the effective algorithms.

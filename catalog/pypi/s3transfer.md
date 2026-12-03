@@ -31,7 +31,7 @@ signatures:
       quote: "An Amazon S3 Transfer Manager"
 summary: "Check botocore or AWS CRT for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check botocore or AWS CRT for the effective algorithms.

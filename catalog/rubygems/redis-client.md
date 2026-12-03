@@ -31,7 +31,7 @@ signatures:
       quote: "Simple low-level client for Redis 6+"
 summary: "Check Ruby OpenSSL for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Ruby OpenSSL for the effective algorithms.

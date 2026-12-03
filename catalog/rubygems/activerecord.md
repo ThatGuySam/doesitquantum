@@ -31,7 +31,7 @@ signatures:
       quote: "Databases on Rails. Build a persistent domain model by mapping database tables to Ruby classes. Strong conventions for associations, validations, aggregations, migrations,"
 summary: "Check configured database adapter for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check configured database adapter for the effective algorithms.

@@ -31,7 +31,7 @@ signatures:
       quote: "Ruby on Rails is a full-stack web framework optimized for programmer happiness and sustainable productivity. It encourages beautiful code by favoring convention"
 summary: "Check configured Rails components and their transports for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check configured Rails components and their transports for the effective algorithms.

@@ -31,7 +31,7 @@ signatures:
       quote: "fast mysql driver. Implements core protocol, prepared statements, ssl and compression in native JS"
 summary: "Check Node.js tls for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Node.js tls for the effective algorithms.

@@ -31,7 +31,7 @@ signatures:
       quote: "Attach cloud and local files in Rails applications."
 summary: "Check configured cloud storage client for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check configured cloud storage client for the effective algorithms.

@@ -31,7 +31,7 @@ signatures:
       quote: "An implementation of the WebSocket Protocol (RFC 6455 & 7692)"
 summary: "Check asyncio and Python ssl for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check asyncio and Python ssl for the effective algorithms.

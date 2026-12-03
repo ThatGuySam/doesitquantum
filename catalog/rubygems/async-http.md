@@ -31,7 +31,7 @@ signatures:
       quote: "A HTTP client and server library."
 summary: "Check async-io or io-endpoint and Ruby OpenSSL for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check async-io or io-endpoint and Ruby OpenSSL for the effective algorithms.

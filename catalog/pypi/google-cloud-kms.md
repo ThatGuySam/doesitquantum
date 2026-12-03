@@ -31,7 +31,7 @@ signatures:
       quote: "Google Cloud Kms API client library"
 summary: "Check gRPC or HTTP transport and Google Cloud KMS operations for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check gRPC or HTTP transport and Google Cloud KMS operations for the effective algorithms.

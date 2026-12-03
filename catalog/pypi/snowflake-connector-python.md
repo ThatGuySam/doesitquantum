@@ -31,7 +31,7 @@ signatures:
       quote: "Snowflake DB driver for Python"
 summary: "Check vendored HTTP transport and Python ssl for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check vendored HTTP transport and Python ssl for the effective algorithms.

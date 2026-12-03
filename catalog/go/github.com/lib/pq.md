@@ -31,7 +31,7 @@ signatures:
       quote: "Go PostgreSQL driver for database/sql"
 summary: "Check Go crypto/tls for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Go crypto/tls for the effective algorithms.

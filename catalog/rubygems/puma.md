@@ -31,7 +31,7 @@ signatures:
       quote: "MiniSSL"
 summary: "Check MiniSSL and linked OpenSSL or platform TLS provider for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check MiniSSL and linked OpenSSL or platform TLS provider for the effective algorithms.

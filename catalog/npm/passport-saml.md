@@ -31,7 +31,7 @@ signatures:
       quote: "SAML 2.0 authentication strategy for Passport"
 summary: "Check @node-saml/node-saml or the bundled SAML implementation depending on version for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check @node-saml/node-saml or the bundled SAML implementation depending on version for the effective algorithms.

@@ -26,7 +26,7 @@ signatures:
   sources: []
 summary: "Inspect the target platform and the loaded TLS backend."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Inspect the target platform and the loaded TLS backend.

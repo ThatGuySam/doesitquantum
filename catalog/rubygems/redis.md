@@ -31,7 +31,7 @@ signatures:
       quote: "A Ruby client that tries to match Redis' API one-to-one, while still providing an idiomatic interface."
 summary: "Check redis-client and Ruby OpenSSL for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check redis-client and Ruby OpenSSL for the effective algorithms.

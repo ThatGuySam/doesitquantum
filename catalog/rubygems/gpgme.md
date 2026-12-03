@@ -31,7 +31,7 @@ signatures:
       quote: "Ruby-GPGME is a Ruby language binding of GPGME (GnuPG Made Easy). GnuPG Made Easy (GPGME) is a library designed to make access"
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Review the package’s key exchange and signature paths where it is used.

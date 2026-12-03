@@ -31,7 +31,7 @@ signatures:
       quote: "Prometheus instrumentation library for Go applications"
 summary: "Check Go net/http and crypto/tls for HTTP clients for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Go net/http and crypto/tls for HTTP clients for the effective algorithms.

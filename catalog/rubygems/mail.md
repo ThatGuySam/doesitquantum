@@ -31,7 +31,7 @@ signatures:
       quote: "A really Ruby Mail handler."
 summary: "Check Net::SMTP, Net::IMAP or Net::POP using Ruby OpenSSL for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Net::SMTP, Net::IMAP or Net::POP using Ruby OpenSSL for the effective algorithms.

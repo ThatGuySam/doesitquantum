@@ -31,7 +31,7 @@ signatures:
       quote: "A pure-Ruby driver for connecting to, querying, and manipulating MongoDB databases. Officially developed and supported by MongoDB, with love for the Ruby"
 summary: "Check Ruby OpenSSL or configured client-side encryption backend for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Ruby OpenSSL or configured client-side encryption backend for the effective algorithms.

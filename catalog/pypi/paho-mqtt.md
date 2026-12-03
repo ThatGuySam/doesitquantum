@@ -31,7 +31,7 @@ signatures:
       quote: "MQTT version 5.0/3.1.1 client class"
 summary: "Check Python ssl for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Python ssl for the effective algorithms.

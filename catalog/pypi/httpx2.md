@@ -31,7 +31,7 @@ signatures:
       quote: "The next generation HTTP client."
 summary: "Check httpcore2 and Python ssl for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check httpcore2 and Python ssl for the effective algorithms.

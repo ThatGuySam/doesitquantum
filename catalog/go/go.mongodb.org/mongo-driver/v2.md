@@ -31,7 +31,7 @@ signatures:
       quote: "The Official Golang driver for MongoDB"
 summary: "Check Go crypto/tls or client-side encryption backend for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Go crypto/tls or client-side encryption backend for the effective algorithms.

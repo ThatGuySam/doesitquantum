@@ -31,7 +31,7 @@ signatures:
       quote: "Verify certificates using native system trust stores"
 summary: "Check system TLS integration or Python ssl context for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check system TLS integration or Python ssl context for the effective algorithms.

@@ -31,7 +31,7 @@ signatures:
       quote: "Turn a function into an `http.Agent` instance"
 summary: "Check Node.js tls for secure endpoints for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Node.js tls for secure endpoints for the effective algorithms.

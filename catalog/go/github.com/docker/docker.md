@@ -31,7 +31,7 @@ signatures:
       quote: "The Moby Project - a collaborative project for the container ecosystem to assemble container-based systems"
 summary: "Check Go crypto/tls for daemon and registry transport for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Go crypto/tls for daemon and registry transport for the effective algorithms.

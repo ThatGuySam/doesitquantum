@@ -31,7 +31,7 @@ signatures:
       quote: "Go client for Kubernetes."
 summary: "Check Go net/http and crypto/tls for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Go net/http and crypto/tls for the effective algorithms.

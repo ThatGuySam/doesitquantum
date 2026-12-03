@@ -31,7 +31,7 @@ signatures:
       quote: "AWS SDK for the Go programming language."
 summary: "Check AWS credential and service clients using Go HTTPS for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check AWS credential and service clients using Go HTTPS for the effective algorithms.

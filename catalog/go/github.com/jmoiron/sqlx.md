@@ -31,7 +31,7 @@ signatures:
       quote: "general purpose extensions to golang's database/sql"
 summary: "Check selected database/sql driver for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check selected database/sql driver for the effective algorithms.

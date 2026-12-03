@@ -31,7 +31,7 @@ signatures:
       quote: "The official MongoDB driver for Node.js"
 summary: "Check Node.js tls or a separately configured client-side encryption backend for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Node.js tls or a separately configured client-side encryption backend for the effective algorithms.

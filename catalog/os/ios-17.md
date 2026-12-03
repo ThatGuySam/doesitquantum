@@ -26,7 +26,7 @@ signatures:
   sources: []
 summary: "Check system TLS separately from iMessage PQ3 and third-party TLS stacks."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check system TLS separately from iMessage PQ3 and third-party TLS stacks.

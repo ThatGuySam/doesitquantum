@@ -31,7 +31,7 @@ signatures:
       quote: "from urllib3.poolmanager import PoolManager"
 summary: "Check urllib3 and Python ssl for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check urllib3 and Python ssl for the effective algorithms.

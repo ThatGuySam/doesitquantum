@@ -31,7 +31,7 @@ signatures:
       quote: "PostgreSQL database adapter for Python"
 summary: "Check libpq and its TLS provider for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check libpq and its TLS provider for the effective algorithms.

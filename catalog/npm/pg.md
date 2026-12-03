@@ -31,7 +31,7 @@ signatures:
       quote: "PostgreSQL client - pure javascript & libpq with the same API"
 summary: "Check Node.js tls or libpq with pg-native for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Node.js tls or libpq with pg-native for the effective algorithms.

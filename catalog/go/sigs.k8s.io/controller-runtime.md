@@ -31,7 +31,7 @@ signatures:
       quote: "Repo for the controller-runtime subproject of kubebuilder (sig-apimachinery)"
 summary: "Check client-go and Go crypto/tls for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check client-go and Go crypto/tls for the effective algorithms.

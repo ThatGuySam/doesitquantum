@@ -31,7 +31,7 @@ signatures:
       quote: "Provides API clients for AWS. This gem is part of the official AWS SDK for Ruby."
 summary: "Check Net::HTTP and Ruby OpenSSL for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Net::HTTP and Ruby OpenSSL for the effective algorithms.

@@ -31,7 +31,7 @@ signatures:
       quote: "File-system specification"
 summary: "Check optional filesystem backends such as aiohttp or s3fs for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check optional filesystem backends such as aiohttp or s3fs for the effective algorithms.

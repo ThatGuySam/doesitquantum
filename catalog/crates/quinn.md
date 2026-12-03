@@ -31,7 +31,7 @@ signatures:
       quote: "rustls-aws-lc-rs"
 summary: "Check rustls or a configured QUIC TLS backend for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check rustls or a configured QUIC TLS backend for the effective algorithms.

@@ -31,7 +31,7 @@ signatures:
       quote: "Vault is a Ruby API client for interacting with a Vault server."
 summary: "Check Net::HTTP TLS and explicitly selected Vault operations for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Net::HTTP TLS and explicitly selected Vault operations for the effective algorithms.

@@ -31,7 +31,7 @@ signatures:
       quote: "GORM mysql driver"
 summary: "Check go-sql-driver/mysql for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check go-sql-driver/mysql for the effective algorithms.

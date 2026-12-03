@@ -31,7 +31,7 @@ signatures:
       quote: "GPG/MIME encryption plugin for the Ruby Mail Library This tiny gem adds GPG capabilities to Mail::Message and ActionMailer::Base. Because privacy matters."
 summary: "Check GPGME and installed GnuPG for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check GPGME and installed GnuPG for the effective algorithms.

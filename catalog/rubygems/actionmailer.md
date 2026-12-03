@@ -31,7 +31,7 @@ signatures:
       quote: "Email on Rails. Compose, deliver, and test emails using the familiar controller/view pattern. First-class support for multipart email and attachments."
 summary: "Check Mail and Net::SMTP using Ruby OpenSSL for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Mail and Net::SMTP using Ruby OpenSSL for the effective algorithms.

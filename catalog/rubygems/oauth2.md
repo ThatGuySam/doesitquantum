@@ -31,7 +31,7 @@ signatures:
       quote: "\U0001F510 A Ruby wrapper for the OAuth 2.0 Authorization Framework, including the OAuth 2.1 draft spec, and OpenID Connect (OIDC)"
 summary: "Check Faraday and its selected adapter for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Faraday and its selected adapter for the effective algorithms.

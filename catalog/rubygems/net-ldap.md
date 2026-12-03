@@ -31,7 +31,7 @@ signatures:
       quote: "Net::LDAP for Ruby (also called net-ldap) implements client access for the Lightweight Directory Access Protocol (LDAP), an IETF standard protocol for accessing"
 summary: "Check Ruby OpenSSL when LDAP TLS is enabled for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Ruby OpenSSL when LDAP TLS is enabled for the effective algorithms.

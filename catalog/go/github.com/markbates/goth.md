@@ -31,7 +31,7 @@ signatures:
       quote: "Package goth provides a simple, clean, and idiomatic way to write authentication packages for Go web applications."
 summary: "Check provider libraries and Go net/http for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check provider libraries and Go net/http for the effective algorithms.

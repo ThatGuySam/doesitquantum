@@ -31,7 +31,7 @@ signatures:
       quote: "Bundler manages an application's dependencies through its entire life, across many machines, systematically and repeatably"
 summary: "Check RubyGems and Ruby OpenSSL for network access for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check RubyGems and Ruby OpenSSL for network access for the effective algorithms.

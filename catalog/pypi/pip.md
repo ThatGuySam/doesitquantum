@@ -31,7 +31,7 @@ signatures:
       quote: "The PyPA recommended tool for installing Python packages."
 summary: "Check vendored requests and Python ssl for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check vendored requests and Python ssl for the effective algorithms.

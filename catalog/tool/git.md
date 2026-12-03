@@ -26,7 +26,7 @@ signatures:
   sources: []
 summary: "Distinguish HTTPS from SSH remotes and commit signatures."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Distinguish HTTPS from SSH remotes and commit signatures.

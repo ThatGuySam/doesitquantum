@@ -31,7 +31,7 @@ signatures:
       quote: "The official Python library for the openai API"
 summary: "Check httpx and Python ssl for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check httpx and Python ssl for the effective algorithms.
