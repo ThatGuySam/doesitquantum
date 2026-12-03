@@ -54,3 +54,7 @@
 {"date":"2026-12-03","type":"added","ecosystem":"vpn","id":"ivpn","summary":"The official IVPN apps automatically exchange a post-quantum preshared key for WireGuard tunnels to IVPN servers."}
 {"date":"2026-12-03","type":"added","ecosystem":"vpn","id":"secria-vpn","summary":"Secria reports that each connection from its VPN app adds a fresh post-quantum secret to the WireGuard tunnel."}
 {"date":"2026-12-03","type":"added","ecosystem":"vpn","id":"surfshark-wireguard","summary":"Surfshark reports that its WireGuard connections on iOS and macOS use post-quantum key exchange and verify the VPN server with a post-quantum signature."}
+{"date":"2026-12-03","type":"added","ecosystem":"server","id":"tectia-quantum-safe","summary":"New Tectia Quantum Safe Edition server installations enable hybrid SSH key exchange for clients that prefer a compatible hybrid algorithm."}
+{"date":"2026-12-03","type":"added","ecosystem":"tool","id":"play-app-signing","summary":"Google Play automatically signs new apps with a hybrid key. Android 17 and later verify the hybrid APK signature."}
+{"date":"2026-12-03","type":"added","ecosystem":"tool","id":"rosenpass","summary":"The Rosenpass daemon runs a post-quantum authenticated key exchange between configured peers. It can feed the resulting key to WireGuard or write it to a file."}
+{"date":"2026-12-03","type":"added","ecosystem":"tool","id":"tectia-quantum-safe-client","summary":"The Quantum Safe Edition client ranks hybrid exchanges ahead of classical ones for SSH and SFTP connections to a compatible server."}

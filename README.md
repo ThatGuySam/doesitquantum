@@ -16,18 +16,18 @@ verification date.
 
 <!-- BEGIN GENERATED CATALOG -->
 
-**892 entries across 13 ecosystems.**
+**896 entries across 13 ecosystems.**
 
 The icon in each row marks key exchange. The table shows counts for both capabilities.
 
 | Status | Key exchange | Signatures |
 | --- | ---: | ---: |
-| ✅ Post-quantum by default | 107 | 3 |
+| ✅ Post-quantum by default | 110 | 4 |
 | 🔶 Available with setup | 57 | 89 |
 | ❌ Not post-quantum | 58 | 105 |
 | 🟠 Needs more info | 172 | 139 |
-| ➖ Not applicable | 468 | 444 |
-| ❓ Unknown | 30 | 112 |
+| ➖ Not applicable | 469 | 445 |
+| ❓ Unknown | 30 | 114 |
 
 ### Cloud
 
@@ -912,6 +912,7 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[Node.js node:http](https://doesitquantum.com/server/node-http/)** · Key exchange: ➖ Not applicable · Signatures: Not applicable · [Entry](catalog/server/node-http.md)
 - **[OpenSSH sshd](https://doesitquantum.com/server/openssh-sshd/)** · Key exchange: ✅ Post-quantum by default since 9.0 · Signatures: Available with setup since 10.4 &#40;experimental&#41;; 10.6 &#40;stable&#41; · [Entry](catalog/server/openssh-sshd.md)
 - **[Postfix](https://doesitquantum.com/server/postfix/)** · Key exchange: ✅ Post-quantum by default since 3.11 · Signatures: Available with setup · [Entry](catalog/server/postfix.md)
+- **[Tectia SSH Server &#40;Quantum Safe Edition&#41;](https://doesitquantum.com/server/tectia-quantum-safe/)** · Key exchange: ✅ Post-quantum by default since 6.6 · Signatures: Unknown · [Entry](catalog/server/tectia-quantum-safe.md)
 - **[Traefik](https://doesitquantum.com/server/traefik/)** · Key exchange: ✅ Post-quantum by default since 2.11.26 / 3.4.2 · Signatures: Unknown · [Entry](catalog/server/traefik.md)
 
 ### Tools and libraries
@@ -932,6 +933,7 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[GnuPG](https://doesitquantum.com/tool/gnupg/)** · Key exchange: 🔶 Available with setup since 2.5.0 · Signatures: Unknown · [Entry](catalog/tool/gnupg.md)
 - **[GnuTLS](https://doesitquantum.com/tool/gnutls/)** · Key exchange: 🔶 Available with setup since 3.8.7 · Signatures: Available with setup since 3.8.9 · [Entry](catalog/tool/gnutls.md)
 - **[Google Chrome](https://doesitquantum.com/tool/chrome/)** · Key exchange: ✅ Post-quantum by default since 124 &#40;desktop&#41; · Signatures: Unknown · [Entry](catalog/tool/chrome.md)
+- **[Google Play App Signing &#40;new apps&#41;](https://doesitquantum.com/tool/play-app-signing/)** · Key exchange: ➖ Not applicable · Signatures: Post-quantum by default since Android 17 &#40;verification&#41; · [Entry](catalog/tool/play-app-signing.md)
 - **[I2P &#40;Java router&#41;](https://doesitquantum.com/tool/i2p/)** · Key exchange: ✅ Post-quantum by default since 2.11.0 · Signatures: Unknown · [Entry](catalog/tool/i2p.md)
 - **[i2pd &#40;C&#43;&#43; I2P router&#41;](https://doesitquantum.com/tool/i2pd/)** · Key exchange: ✅ Post-quantum by default since 2.58.0 · Signatures: Not post-quantum · [Entry](catalog/tool/i2pd.md)
 - **[JWT / JOSE](https://doesitquantum.com/tool/jwt-jose/)** · Key exchange: ❓ Unknown · Signatures: Available with setup · [Entry](catalog/tool/jwt-jose.md)
@@ -949,11 +951,13 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[OpenSSL](https://doesitquantum.com/tool/openssl/)** · Key exchange: ✅ Post-quantum by default since 3.5.0 · Signatures: Available with setup since 3.5.0 · [Entry](catalog/tool/openssl.md)
 - **[PuTTY](https://doesitquantum.com/tool/putty/)** · Key exchange: ✅ Post-quantum by default since 0.78 · Signatures: Unknown · [Entry](catalog/tool/putty.md)
 - **[QUIC / HTTP/3](https://doesitquantum.com/tool/quic-http3/)** · Key exchange: 🔶 Available with setup · Signatures: Available with setup · [Entry](catalog/tool/quic-http3.md)
+- **[Rosenpass](https://doesitquantum.com/tool/rosenpass/)** · Key exchange: ✅ Post-quantum by default · Signatures: Not applicable · [Entry](catalog/tool/rosenpass.md)
 - **[S/MIME](https://doesitquantum.com/tool/smime/)** · Key exchange: 🔶 Available with setup · Signatures: Available with setup · [Entry](catalog/tool/smime.md)
 - **[Safari](https://doesitquantum.com/tool/safari/)** · Key exchange: ✅ Post-quantum by default since 26 &#40;on OS 26&#41; · Signatures: Unknown · [Entry](catalog/tool/safari.md)
 - **[Schannel](https://doesitquantum.com/tool/schannel/)** · Key exchange: 🔶 Available with setup · Signatures: Available with setup · [Entry](catalog/tool/schannel.md)
 - **[Secure Transport](https://doesitquantum.com/tool/secure-transport/)** · Key exchange: ❌ Not post-quantum · Signatures: Unknown · [Entry](catalog/tool/secure-transport.md)
 - **[SSH](https://doesitquantum.com/tool/ssh/)** · Key exchange: 🟠 Needs more info · Signatures: Needs more info · [Entry](catalog/tool/ssh.md)
+- **[Tectia SSH Client &#40;Quantum Safe Edition&#41;](https://doesitquantum.com/tool/tectia-quantum-safe-client/)** · Key exchange: ✅ Post-quantum by default since 6.6 series · Signatures: Unknown · [Entry](catalog/tool/tectia-quantum-safe-client.md)
 - **[TLS 1.2](https://doesitquantum.com/tool/tls-1-2/)** · Key exchange: ❌ Not post-quantum · Signatures: Not post-quantum · [Entry](catalog/tool/tls-1-2.md)
 - **[TLS 1.3](https://doesitquantum.com/tool/tls-1-3/)** · Key exchange: 🔶 Available with setup · Signatures: Available with setup · [Entry](catalog/tool/tls-1-3.md)
 - **[WebAuthn / passkeys](https://doesitquantum.com/tool/webauthn/)** · Key exchange: ➖ Not applicable · Signatures: Available with setup · [Entry](catalog/tool/webauthn.md)
