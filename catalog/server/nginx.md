@@ -4,33 +4,49 @@ id: "nginx"
 name: "nginx"
 kind: "server"
 ecosystem: "server"
-vendor: "F5"
+vendor: "NGINX"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
   status: "pq-default"
   since_version: null
   algorithm: "X25519MLKEM768"
-  note: "On by default when nginx is built against OpenSSL 3.5 or later. Inherits from: openssl >= 3.5."
+  note: "inherits from: openssl >= 3.5; the default auto setting uses the library group list."
   sources:
-    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/"
-      title: "Cloudflare: post-quantum interoperability matrix (lists this as supporting X25519MLKEM768)"
-      published: "2026-06-24"
+    - url: "https://nginx.org/en/docs/http/ngx_http_ssl_module.html"
+      title: "Module ngx_http_ssl_module"
+      published: null
       accessed: "2026-12-03"
+      quote: "a list built into the OpenSSL library"
+    - url: "https://blog.nginx.org/blog/pqc-nginx"
+      title: "Post-Quantum Cryptography (PQC) support in NGINX – NGINX Community Blog"
+      published: null
+      accessed: "2026-12-03"
+      quote: "NGINX has been compiled with a ≥3.5 version of OpenSSL"
+    - url: "https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/"
+      title: "SSL_CTX_set1_curves - OpenSSL Documentation"
+      published: null
+      accessed: "2026-12-03"
+      quote: "The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares."
 signatures:
-  status: "not-pq"
+  status: "pq-opt-in"
   since_version: null
-  algorithm: null
-  note: "Public websites cannot get a post-quantum certificate yet, so server authentication stays classical."
+  algorithm: "ML-DSA"
+  note: "inherits from: openssl >= 3.5 on the OpenSSL-backed TLS path with a matching certificate and enabled scheme."
   sources:
-    - url: "https://letsencrypt.org/2026/06/03/pq-certs"
-      title: "Let's Encrypt: a post-quantum future for Let's Encrypt"
-      published: "2026-06-03"
+    - url: "https://nginx.org/en/docs/http/ngx_http_ssl_module.html"
+      title: "Module ngx_http_ssl_module"
+      published: null
       accessed: "2026-12-03"
-      quote: "We are targeting late 2026 for a staging environment that issues MTCs, and 2027 for a production-ready environment."
-summary: "Post-quantum key exchange depends on the OpenSSL it is built with: 3.5 or later gives it by default."
+      quote: "a list built into the OpenSSL library"
+    - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c"
+      title: "raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c"
+      published: null
+      accessed: "2026-12-03"
+      quote: "TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,"
+summary: "Check the nginx build and the ssl_ecdh_curve setting."
 last_verified: "2026-12-03"
 confidence: "primary"
 ---
 
-Post-quantum key exchange depends on the OpenSSL it is built with: 3.5 or later gives it by default.
+Check the nginx build and the ssl_ecdh_curve setting.

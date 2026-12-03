@@ -1,0 +1,67 @@
+---
+schema_version: 1
+id: "nss"
+name: "NSS"
+kind: "software"
+ecosystem: "tool"
+vendor: "Mozilla"
+parent: null
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "pq-default"
+  since_version: "3.118"
+  algorithm: "X25519MLKEM768"
+  note: "3.105 included final ML-KEM behind classical groups; 3.118 moved it first in the default preference table."
+  sources:
+    - url: "https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_105.html"
+      title: "NSS 3.105 release notes — Firefox Source Docs documentation"
+      published: null
+      accessed: "2026-12-03"
+      quote: "libssl support for mlkem768x25519"
+    - url: "https://raw.githubusercontent.com/mozilla/nss/NSS_3_134_RTM/lib/ssl/sslsock.c"
+      title: "raw.githubusercontent.com/mozilla/nss/NSS_3_134_RTM/lib/ssl/sslsock.c"
+      published: null
+      accessed: "2026-12-03"
+      quote: "HYGROUP(mlkem768, x25519, 256, MLKEM768, X25519, PR_TRUE)"
+    - url: "https://raw.githubusercontent.com/mozilla/nss/NSS_3_134_RTM/lib/ssl/sslsock.c"
+      title: "raw.githubusercontent.com/mozilla/nss/NSS_3_134_RTM/lib/ssl/sslsock.c"
+      published: null
+      accessed: "2026-12-03"
+      quote: "ss->namedGroupPreferences[i] = &ssl_named_groups[i]"
+    - url: "https://raw.githubusercontent.com/mozilla/nss/NSS_3_105_RTM/lib/ssl/sslsock.c"
+      title: "raw.githubusercontent.com/mozilla/nss/NSS_3_105_RTM/lib/ssl/sslsock.c"
+      published: null
+      accessed: "2026-12-03"
+      quote: "{ ssl_grp_ec_curve25519, 256, ssl_kea_ecdh, SEC_OID_CURVE25519, PR_TRUE }"
+    - url: "https://raw.githubusercontent.com/mozilla/nss/NSS_3_117_RTM/lib/ssl/sslsock.c"
+      title: "raw.githubusercontent.com/mozilla/nss/NSS_3_117_RTM/lib/ssl/sslsock.c"
+      published: null
+      accessed: "2026-12-03"
+      quote: "{ ssl_grp_ec_curve25519, 256, ssl_kea_ecdh"
+    - url: "https://raw.githubusercontent.com/mozilla/nss/NSS_3_118_RTM/lib/ssl/sslsock.c"
+      title: "raw.githubusercontent.com/mozilla/nss/NSS_3_118_RTM/lib/ssl/sslsock.c"
+      published: null
+      accessed: "2026-12-03"
+      quote: "HYGROUP(mlkem768, x25519, 256, MLKEM768, X25519, PR_TRUE)"
+signatures:
+  status: "pq-opt-in"
+  since_version: null
+  algorithm: "ML-DSA"
+  note: "NSS has signature and certificate support by 3.128; a compatible credential is required."
+  sources:
+    - url: "https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_128.html"
+      title: "NSS 3.128 release notes — Firefox Source Docs documentation"
+      published: null
+      accessed: "2026-12-03"
+      quote: "ML-DSA tests for Sign/Verify, certificates and pkcs12."
+    - url: "https://raw.githubusercontent.com/mozilla/nss/NSS_3_128_RTM/lib/ssl/ssl3con.c"
+      title: "raw.githubusercontent.com/mozilla/nss/NSS_3_128_RTM/lib/ssl/ssl3con.c"
+      published: null
+      accessed: "2026-12-03"
+      quote: "ssl_sig_mldsa44, ssl_sig_mldsa65, ssl_sig_mldsa87,"
+summary: "Check NSS defaults separately from Firefox preferences."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Check NSS defaults separately from Firefox preferences.

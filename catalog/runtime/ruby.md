@@ -1,0 +1,47 @@
+---
+schema_version: 1
+id: "ruby"
+name: "Ruby / OpenSSL"
+kind: "runtime"
+ecosystem: "runtime"
+vendor: "Ruby Project"
+parent: null
+uses_public_key_crypto: "indirect"
+key_exchange:
+  status: "pq-default"
+  since_version: null
+  algorithm: "X25519MLKEM768"
+  note: "inherits from: openssl >= 3.5; Ruby 3.2, 3.3, 3.4 and 4.0 have different default gem versions and may link to alternative libraries."
+  sources:
+    - url: "https://raw.githubusercontent.com/ruby/openssl/master/README.md"
+      title: "raw.githubusercontent.com/ruby/openssl/master/README.md"
+      published: null
+      accessed: "2026-12-03"
+      quote: "provides access to SSL/TLS and general-purpose cryptography based on the OpenSSL library."
+    - url: "https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/"
+      title: "SSL_CTX_set1_curves - OpenSSL Documentation"
+      published: null
+      accessed: "2026-12-03"
+      quote: "The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares."
+signatures:
+  status: "pq-opt-in"
+  since_version: null
+  algorithm: "ML-DSA"
+  note: "inherits from: openssl >= 3.5 on the OpenSSL-backed TLS path with a matching certificate and enabled scheme."
+  sources:
+    - url: "https://raw.githubusercontent.com/ruby/openssl/master/README.md"
+      title: "raw.githubusercontent.com/ruby/openssl/master/README.md"
+      published: null
+      accessed: "2026-12-03"
+      quote: "provides access to SSL/TLS and general-purpose cryptography based on the OpenSSL library."
+    - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c"
+      title: "raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c"
+      published: null
+      accessed: "2026-12-03"
+      quote: "TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,"
+summary: "Check the Ruby/OpenSSL gem and the loaded SSL library."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Check the Ruby/OpenSSL gem and the loaded SSL library.

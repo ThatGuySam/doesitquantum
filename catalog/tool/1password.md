@@ -1,0 +1,32 @@
+---
+schema_version: 1
+id: "1password"
+name: "1Password"
+kind: "app"
+ecosystem: "tool"
+vendor: "1Password"
+parent: null
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "pq-default"
+  since_version: null
+  algorithm: "X25519MLKEM768"
+  note: "Scope is web-app transport with a compatible browser; the vault-sharing and native-client minimum versions are unverified."
+  sources:
+    - url: "https://1password.com/blog/post-quantum-cryptography"
+      title: "A first step toward post-quantum security | 1PasswordCalifornia Consumer Privacy Act (CCPA) Opt-Out Icon"
+      published: "2026-03-31"
+      accessed: "2026-12-03"
+      quote: "hybrid post-quantum key exchange (X25519MLKEM768) for all 1Password web application connections."
+signatures:
+  status: "unknown"
+  since_version: null
+  algorithm: null
+  note: "The web-app TLS announcement does not establish PQ signatures for vaults or client updates."
+  sources: []
+summary: "Treat web transport and the stored vault as separate encryption layers."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Treat web transport and the stored vault as separate encryption layers.

@@ -1,0 +1,42 @@
+---
+schema_version: 1
+id: "dropbear"
+name: "Dropbear SSH"
+kind: "server"
+ecosystem: "server"
+vendor: "Dropbear Project"
+parent: null
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "pq-default"
+  since_version: "2025.87"
+  algorithm: "sntrup761 + X25519, ML-KEM-768 + X25519"
+  note: "Upstream enables hybrid methods ahead of classical Curve25519; compact builds can omit them."
+  sources:
+    - url: "https://raw.githubusercontent.com/mkj/dropbear/master/CHANGES"
+      title: "raw.githubusercontent.com/mkj/dropbear/master/CHANGES"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Add post-quantum key exchange."
+    - url: "https://raw.githubusercontent.com/mkj/dropbear/master/src/default_options.h"
+      title: "raw.githubusercontent.com/mkj/dropbear/master/src/default_options.h"
+      published: null
+      accessed: "2026-12-03"
+      quote: "#define DROPBEAR_SNTRUP761 1 #define DROPBEAR_MLKEM768 1"
+    - url: "https://raw.githubusercontent.com/mkj/dropbear/DROPBEAR_2025.87/src/common-algo.c"
+      title: "raw.githubusercontent.com/mkj/dropbear/DROPBEAR_2025.87/src/common-algo.c"
+      published: null
+      accessed: "2026-12-03"
+      quote: "\"mlkem768x25519-sha256\", 0, &kex_mlkem768"
+signatures:
+  status: "unknown"
+  since_version: null
+  algorithm: null
+  note: "The release’s TLS signature selection and matching credentials were not established."
+  sources: []
+summary: "Verify that the embedded vendor kept the upstream build options."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Verify that the embedded vendor kept the upstream build options.

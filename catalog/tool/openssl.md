@@ -4,32 +4,59 @@ id: "openssl"
 name: "OpenSSL"
 kind: "software"
 ecosystem: "tool"
-vendor: "OpenSSL"
+vendor: "OpenSSL Project"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-default"
   since_version: "3.5.0"
   algorithm: "X25519MLKEM768"
-  note: "Earlier branches need the separate oqs-provider."
+  note: "Built-in hybrid TLS starts in 3.5; 1.1.1, 3.0 and 3.2 predate it, while 3.6, 4.0 and 4.1 retain it."
   sources:
-    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/"
-      title: "Cloudflare: post-quantum interoperability matrix (lists this as supporting X25519MLKEM768)"
-      published: "2026-06-24"
+    - url: "https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/"
+      title: "SSL_CTX_set1_curves - OpenSSL Documentation"
+      published: null
       accessed: "2026-12-03"
+      quote: "The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares."
+    - url: "https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/"
+      title: "SSL_CTX_set1_curves - OpenSSL Documentation"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Support for ML-KEM was added in OpenSSL 3.5."
+    - url: "https://docs.openssl.org/3.2/man3/SSL_CTX_set1_curves/"
+      title: "SSL_CTX_set1_curves - OpenSSL Documentation"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Currently supported groups for TLSv1.3 are P-256, P-384, P-521, X25519, X448"
+    - url: "https://docs.openssl.org/4.0/man3/SSL_CTX_set1_curves/"
+      title: "SSL_CTX_set1_curves - OpenSSL Documentation"
+      published: null
+      accessed: "2026-12-03"
+      quote: "The DEFAULT list selects X25519MLKEM768"
+    - url: "https://docs.openssl.org/4.1/man3/SSL_CTX_set1_curves/"
+      title: "SSL_CTX_set1_curves - OpenSSL Documentation"
+      published: null
+      accessed: "2026-12-03"
+      quote: "The DEFAULT list selects X25519MLKEM768"
 signatures:
   status: "pq-opt-in"
   since_version: "3.5.0"
-  algorithm: "ML-DSA"
-  note: "The library implements ML-DSA, but public certificates that use it are not available yet."
+  algorithm: "ML-DSA, SLH-DSA"
+  note: "3.5 adds explicit signing with PQ keys, including ML-DSA for TLS authentication."
   sources:
-    - url: "https://docs.openssl.org/3.6/man7/EVP_PKEY-ML-DSA/"
-      title: "OpenSSL documentation: EVP_PKEY-ML-DSA"
+    - url: "https://openssl-library.org/post/2025-04-08-openssl-35-final-release/"
+      title: "OpenSSL 3.5 Final Release - Live | OpenSSL Library"
+      published: "2025-04-08"
+      accessed: "2026-12-03"
+      quote: "Support for PQC algorithms (ML-KEM, ML-DSA and SLH-DSA)"
+    - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c"
+      title: "raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c"
       published: null
       accessed: "2026-12-03"
-summary: "From 3.5.0 TLS clients and servers negotiate hybrid ML-KEM by default."
+      quote: "TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,"
+summary: "Check the active providers and group list when an application links to OpenSSL."
 last_verified: "2026-12-03"
 confidence: "primary"
 ---
 
-From 3.5.0 TLS clients and servers negotiate hybrid ML-KEM by default.
+Check the active providers and group list when an application links to OpenSSL.

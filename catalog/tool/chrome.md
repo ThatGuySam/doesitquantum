@@ -2,35 +2,46 @@
 schema_version: 1
 id: "chrome"
 name: "Google Chrome"
-kind: "software"
+kind: "app"
 ecosystem: "tool"
 vendor: "Google"
 parent: null
-uses_public_key_crypto: "yes"
+uses_public_key_crypto: "indirect"
 key_exchange:
   status: "pq-default"
-  since_version: "131"
-  algorithm: "X25519MLKEM768"
-  note: "Edge, Brave and Opera follow the same Chromium version."
+  since_version: "124 (desktop)"
+  algorithm: "X25519Kyber768Draft00, then X25519MLKEM768"
+  note: "inherits from: boringssl with Chrome policy; 115 offered a flag, 116 began a rollout, 124 enabled desktop Kyber and 131 switched to ML-KEM."
   sources:
-    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/"
-      title: "Cloudflare: post-quantum interoperability matrix (lists this as supporting X25519MLKEM768)"
-      published: "2026-06-24"
+    - url: "https://blog.chromium.org/2023/08/protecting-chrome-traffic-with-hybrid.html"
+      title: "Chromium Blog: Protecting Chrome Traffic with Hybrid Kyber KEM"
+      published: null
       accessed: "2026-12-03"
+      quote: "available behind a flag in Chrome 115"
+    - url: "https://blog.google/chromium/advancing-our-amazing-bet-on-asymmetric/"
+      title: "Advancing Our Amazing Bet on Asymmetric Cryptography"
+      published: null
+      accessed: "2026-12-03"
+      quote: "by default for TLS 1.3 and QUIC on all desktop Chrome platforms as of Chrome 124"
+    - url: "https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html"
+      title: "Google Online Security Blog: A new path for Kyber on the web"
+      published: "2024-09-13"
+      accessed: "2026-12-03"
+      quote: "Chrome will switch from supporting Kyber to ML-KEM"
 signatures:
-  status: "not-pq"
+  status: "unknown"
   since_version: null
   algorithm: null
-  note: "Public websites cannot get a post-quantum certificate yet, so server authentication stays classical."
+  note: "The Chrome Root Store’s published MTC plan does not establish a default PQ certificate chain."
   sources:
-    - url: "https://letsencrypt.org/2026/06/03/pq-certs"
-      title: "Let's Encrypt: a post-quantum future for Let's Encrypt"
-      published: "2026-06-03"
+    - url: "https://security.googleblog.com/2026/02/cultivating-robust-and-efficient.html"
+      title: "Cultivating a robust and efficient quantum-safe HTTPS"
+      published: null
       accessed: "2026-12-03"
-      quote: "We are targeting late 2026 for a staging environment that issues MTCs, and 2027 for a production-ready environment."
-summary: "Post-quantum key exchange by default from version 131. Certificates are still classical."
+      quote: "every MTC-based connection is backed by a traditional, trusted X.509 certificate during this experiment."
+summary: "Check the TLS group separately from the browser’s certificate trust policy."
 last_verified: "2026-12-03"
 confidence: "primary"
 ---
 
-Post-quantum key exchange by default from version 131. Certificates are still classical.
+Check the TLS group separately from the browser’s certificate trust policy.

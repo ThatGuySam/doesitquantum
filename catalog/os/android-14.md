@@ -1,0 +1,42 @@
+---
+schema_version: 1
+id: "android-14"
+name: "Android 14"
+kind: "os"
+ecosystem: "os"
+vendor: "Google / AOSP"
+parent: null
+uses_public_key_crypto: "indirect"
+key_exchange:
+  status: "unknown"
+  since_version: null
+  algorithm: null
+  note: "inherits from: conscrypt with BoringSSL; android-14.0.0_r1 lists classical defaults and implements SSL_CURVE_X25519KYBER768, while the serviced module and public API exposure remain unverified."
+  sources:
+    - url: "https://source.android.com/docs/core/ota/modular-system/conscrypt"
+      title: "Conscrypt | Android OS core topics | Android Open Source Project"
+      published: null
+      accessed: "2026-12-03"
+      quote: "The Conscrypt module uses BoringSSL"
+    - url: "https://android.googlesource.com/platform/external/boringssl/+/refs/tags/android-14.0.0_r1/src/ssl/extensions.cc?format=TEXT"
+      title: "AOSP Android 14 initial release · src/ssl/extensions.cc"
+      published: null
+      accessed: "2026-12-03"
+      quote: "kDefaultGroups[] = { SSL_CURVE_X25519,"
+    - url: "https://android.googlesource.com/platform/external/boringssl/+/refs/tags/android-14.0.0_r1/src/ssl/extensions.cc?format=TEXT"
+      title: "AOSP Android 14 initial release · src/ssl/extensions.cc"
+      published: null
+      accessed: "2026-12-03"
+      quote: "case SSL_CURVE_X25519KYBER768:"
+signatures:
+  status: "unknown"
+  since_version: null
+  algorithm: null
+  note: "Default TLS certificate authentication for this OS release was not established."
+  sources: []
+summary: "Check the installed Conscrypt module and the TLS provider the application uses."
+last_verified: "2026-12-03"
+confidence: "unverified"
+---
+
+Check the installed Conscrypt module and the TLS provider the application uses.

@@ -1,0 +1,52 @@
+---
+schema_version: 1
+id: "apache-httpd"
+name: "Apache HTTP Server"
+kind: "server"
+ecosystem: "server"
+vendor: "Apache Software Foundation"
+parent: null
+uses_public_key_crypto: "indirect"
+key_exchange:
+  status: "pq-default"
+  since_version: null
+  algorithm: "X25519MLKEM768"
+  note: "inherits from: openssl >= 3.5; mod_ssl uses the library group policy unless the server config selects other groups."
+  sources:
+    - url: "https://raw.githubusercontent.com/apache/httpd/2.4.x/docs/manual/mod/mod_ssl.xml"
+      title: "raw.githubusercontent.com/apache/httpd/2.4.x/docs/manual/mod/mod_ssl.xml"
+      published: null
+      accessed: "2026-12-03"
+      quote: "to provide the cryptography engine."
+    - url: "https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/"
+      title: "SSL_CTX_set1_curves - OpenSSL Documentation"
+      published: null
+      accessed: "2026-12-03"
+      quote: "The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares."
+    - url: "https://raw.githubusercontent.com/apache/httpd/2.4.x/modules/ssl/ssl_engine_init.c"
+      title: "raw.githubusercontent.com/apache/httpd/2.4.x/modules/ssl/ssl_engine_init.c"
+      published: null
+      accessed: "2026-12-03"
+      quote: "otherwise, enable auto curve selection"
+signatures:
+  status: "pq-opt-in"
+  since_version: null
+  algorithm: "ML-DSA"
+  note: "inherits from: openssl >= 3.5 on the OpenSSL-backed TLS path with a matching certificate and enabled scheme."
+  sources:
+    - url: "https://raw.githubusercontent.com/apache/httpd/2.4.x/docs/manual/mod/mod_ssl.xml"
+      title: "raw.githubusercontent.com/apache/httpd/2.4.x/docs/manual/mod/mod_ssl.xml"
+      published: null
+      accessed: "2026-12-03"
+      quote: "to provide the cryptography engine."
+    - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c"
+      title: "raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c"
+      published: null
+      accessed: "2026-12-03"
+      quote: "TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,"
+summary: "Check the OpenSSL linked to mod_ssl and any SSLOpenSSLConfCmd overrides."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Check the OpenSSL linked to mod_ssl and any SSLOpenSSLConfCmd overrides.
