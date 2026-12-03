@@ -9,23 +9,56 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-default"
-  since_version: "2025.2"
-  algorithm: "ML-KEM + Classic McEliece"
-  note: "On by default on desktop. Mobile was not yet default when this was written."
+  since_version: "Linux 2024.1 / macOS 2024.5 / Windows 2025.2 / Android 2025.8 / iOS app 2025.9"
+  algorithm: "WireGuard + ML-KEM and HQC (earlier releases used Classic McEliece)"
+  note: "The official apps negotiate a post-quantum preshared key with a Mullvad relay and mix it into the WireGuard handshake by default. An explicit Off setting disables it."
   sources:
-    - url: "https://mullvad.net/en/blog/quantum-resistant-tunnels-are-now-the-default-on-desktop"
-      title: "Mullvad: quantum-resistant tunnels are now the default on desktop"
+    - url: "https://mullvad.net/en/blog/mullvad-review-of-2025"
+      title: "Mullvad Review of 2025"
+      published: "2025-12-30"
+      accessed: "2026-12-03"
+      quote: "All apps across all platforms now have WireGuard with quantum-resistance enabled by default."
+    - url: "https://mullvad.net/en/blog/2025/1/9/quantum-resistant-tunnels-are-now-the-default-on-desktop"
+      title: "Quantum-resistant tunnels are now the default on desktop"
       published: "2025-01-09"
       accessed: "2026-12-03"
+      quote: "The 2025.2 desktop release enables quantum-resistant WireGuard tunnels by default on Windows."
+    - url: "https://github.com/mullvad/mullvadvpn-app/blob/main/CHANGELOG.md"
+      title: "Mullvad VPN desktop changelog"
+      published: null
+      accessed: "2026-12-03"
+      quote: 'Enable quantum-resistant tunnels by default (when set to `auto`).'
+    - url: "https://github.com/mullvad/mullvadvpn-app/blob/main/android/CHANGELOG.md"
+      title: "Mullvad VPN Android changelog"
+      published: null
+      accessed: "2026-12-03"
+      quote: 'Enable quantum-resistant tunnels by default (when set to `Automatic`).'
+    - url: "https://github.com/mullvad/mullvadvpn-app/blob/main/ios/CHANGELOG.md"
+      title: "Mullvad VPN iOS changelog"
+      published: null
+      accessed: "2026-12-03"
+      quote: 'Quantum-resistant tunnel setting is now on by default through the "Automatic" setting.'
+    - url: "https://github.com/mullvad/mullvadvpn-app/blob/main/talpid-tunnel-config-client/src/lib.rs"
+      title: "Mullvad WireGuard tunnel configuration client"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Decapsulate HQC and mix into PSK"
 signatures:
   status: "not-applicable"
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
-summary: "Desktop apps use a post-quantum exchange for the WireGuard key by default."
+  note: "The WireGuard tunnel handshake authenticates peers using static Diffie-Hellman keys. App signing and API TLS are outside this assessment."
+  sources:
+    - url: "https://www.wireguard.com/protocol/"
+      title: "Protocol & Cryptography - WireGuard"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s"
+summary: "Official Mullvad apps use a post-quantum key exchange by default for WireGuard tunnels to Mullvad relays."
 last_verified: "2026-12-03"
 confidence: "primary"
 ---
 
-Desktop apps use a post-quantum exchange for the WireGuard key by default.
+Official Mullvad apps use a post-quantum key exchange by default for WireGuard tunnels to Mullvad relays.
+
+Look for the Quantum resistance indicator while connected. This assessment covers the official apps' tunnel setup. Generic WireGuard configurations, the Mullvad API, and traffic beyond the VPN tunnel have separate security properties.

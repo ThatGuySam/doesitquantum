@@ -7,5 +7,4 @@ export const legacyQuoteClaims = new Set([
   "c4d0cae58c7a1148bd0fd50eb6531932c23c6a771b92b2c142ee5809dad82dbd", // cloud/npm signatures
   "923c418aa671e08447401b23d26ab9beba7e15b0def8c9e3d64dc7dd9706a851", // cloud/stripe key_exchange
   "bde61dc9e5d20e035b515621cb9a6bf518639cfb3acc838cdea575ce7758f8d9", // cloud/stripe signatures
-  "9b198bf70848a15387fefd605a83cd8cc19f56f6ac6106f72a3b49cb6ba82369", // vpn/mullvad key_exchange
 ])

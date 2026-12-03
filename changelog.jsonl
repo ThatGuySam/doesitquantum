@@ -23,3 +23,4 @@
 {"date":"2026-12-03","type":"corrected","ecosystem":"messaging","id":"signal","summary":"Clarified PQXDH device requirements and the scope of SPQR negotiation."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"messaging","id":"signal-protocol","summary":"Distinguished PQXDH session setup, Triple Ratchet rekeying, and classical authentication."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"messaging","id":"imessage","summary":"Documented PQ3 minimum OS versions, per-device coverage, and classical signatures."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"vpn","id":"mullvad","summary":"Recorded the WireGuard tunnel defaults by platform, current KEMs, and the scope of tunnel authentication."}
