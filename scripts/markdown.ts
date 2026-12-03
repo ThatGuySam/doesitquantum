@@ -36,7 +36,6 @@ const CAPABILITY_KEYS = ["status", "since_version", "algorithm", "note", "source
 const SOURCE_KEYS = ["url", "title", "published", "accessed", "quote"]
 const STATEMENT_KEYS = [...SOURCE_KEYS, "publisher", "kind", "target_date"]
 const STATEMENTS_HEADING = "## Official statements"
-const PATH_SEGMENT = /^[a-z0-9][a-z0-9._@-]*$/
 const MAX_ENTRY_BYTES = 256 * 1024
 
 /** An entry and its source path for README and validation tools.
@@ -166,15 +165,7 @@ export function parseEntryFields(text: string) {
     )
   }
   if (!isEntry(canonical)) throw new Error(entryProblems(canonical).join("\n"))
-  const entry = canonical
-  if (
-    !PATH_SEGMENT.test(entry.ecosystem) ||
-    !entry.id.split("/").every((part) => PATH_SEGMENT.test(part)) ||
-    (entry.parent !== null && !entry.parent.split("/").every((part) => PATH_SEGMENT.test(part)))
-  ) {
-    throw new Error("ecosystem, id and parent must use safe lowercase path segments")
-  }
-  return { entry, warnings }
+  return { entry: canonical, warnings }
 }
 
 /** Renders the official report links that appear directly on GitHub. */
@@ -219,12 +210,21 @@ function markdownFiles(dir: string, relative = "catalog"): string[] {
 export function validateRelationships(items: CatalogItem[]): string[] {
   const problems: string[] = []
   const byKey = new Map<string, CatalogItem>()
+  const byFoldedPath = new Map<string, string>()
   const byId = Map.groupBy(items, ({ entry }) => entry.id)
   for (const item of items) {
     const key = entryKey(item.entry)
     const earlier = byKey.get(key)
     if (earlier) problems.push(`${item.path}: duplicate entry ${key} also in ${earlier.path}`)
     else byKey.set(key, item)
+    const relativePath = entryFile(item.entry)
+    const foldedPath = relativePath.toLowerCase()
+    const caseMatch = byFoldedPath.get(foldedPath)
+    if (caseMatch && caseMatch !== relativePath) {
+      problems.push(`${item.path}: catalog path differs only by case from ${caseMatch}`)
+    } else {
+      byFoldedPath.set(foldedPath, relativePath)
+    }
   }
   for (const { entry, path } of items) {
     const seen = new Set([entryKey(entry)])

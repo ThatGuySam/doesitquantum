@@ -72,9 +72,37 @@ describe("Markdown catalog", () => {
     expect(() => parseEntry(document(entry, { schema_version: 2 }))).toThrow("schema_version")
   })
 
-  test("rejects repeated YAML keys and path traversal IDs", () => {
+  test("rejects repeated YAML keys", () => {
     expect(() => parseEntry(document().replace('"schema_version":1', '"schema_version":1,"schema_version":1'))).toThrow("keys must be unique")
-    expect(() => parseEntry(document({ ...entry, id: "test/../path" }))).toThrow("safe lowercase path segments")
+  })
+
+  test.each([
+    ["npm", "@noble/post-quantum", "catalog/npm/@noble/post-quantum.md", "npm/%40noble/post-quantum"],
+    ["go", "github.com/ProtonMail/go-crypto", "catalog/go/github.com/ProtonMail/go-crypto.md", "go/github.com/ProtonMail/go-crypto"],
+  ])("preserves %s identity %s in the source file and README links", (ecosystem, id, file, urlPath) => {
+    const { entry: parsed } = parseEntry(document({ ...entry, ecosystem, id }))
+    expect(parsed.id).toBe(id)
+    expect(entryFile(parsed)).toBe(file)
+    expect(renderRows([parsed]).join("\n")).toContain(`https://doesitquantum.com/${urlPath}/`)
+  })
+
+  test.each([
+    ["npm", "test/../path"], ["npm", "@scope"], ["npm", "@scope/pkg/extra"],
+    ["npm", "scope/@pkg"], ["npm", "@Scope/pkg"], ["npm", "@scope//pkg"],
+    ["npm", "@scope/%2e%2e"], ["npm", "@scope/pkg?x"], ["npm", "@scope/pkg\n"],
+    ["npm", "@scope/pkg#x"], ["npm", "@scope/pkg."], ["npm", "scope\\pkg"],
+    ["go", "/github.com/ProtonMail/go-crypto"], ["go", "github.com/./Module"],
+    ["go", "github.com/Module/"], ["go", "github.com/@owner/Module"],
+    ["pypi", "@scope/pkg"], ["pypi", "MixedCase"],
+  ])("rejects unsafe or incompatible %s ID %j", (ecosystem, id) => {
+    expect(() => parseEntry(document({ ...entry, ecosystem, id }))).toThrow("URL-safe catalog path segments")
+  })
+
+  test("rejects paths that would collide on a case-insensitive checkout", () => {
+    const modules = ["github.com/ProtonMail/go-crypto", "github.com/protonmail/go-crypto"]
+      .map((id): Entry => ({ ...entry, id, ecosystem: "go" }))
+      .map((entry) => ({ entry, path: entryFile(entry) }))
+    expect(validateRelationships(modules).join("\n")).toContain("differs only by case")
   })
 
   test("detects duplicate identity, missing or ambiguous parents, and cycles", () => {

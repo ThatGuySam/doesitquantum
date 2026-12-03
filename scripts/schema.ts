@@ -90,7 +90,25 @@ export interface Entry {
   statement_hosts?: string[]
   statements?: Statement[]
 }
-const ID_PATTERN = /^[a-z0-9][a-z0-9._@/-]*$/
+const SLUG = /^[a-z0-9][a-z0-9._@-]*$/
+const GO_SEGMENT = /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/
+const NPM_SCOPE = /^@[a-z0-9][a-z0-9._-]*$/
+const NPM_NAME = /^[a-z0-9][a-z0-9._-]*$/
+
+function matchesSegment(segment: string, pattern: RegExp): boolean {
+  return pattern.test(segment) && !segment.endsWith(".") && !/\s/.test(segment)
+}
+
+function isCatalogId(id: unknown, ecosystem: unknown): id is string {
+  if (typeof id !== "string") return false
+  const segments = id.split("/")
+  const [scope, name] = segments
+  if (ecosystem === "npm" && scope?.startsWith("@")) {
+    return segments.length === 2 && name !== undefined &&
+      matchesSegment(scope, NPM_SCOPE) && matchesSegment(name, NPM_NAME)
+  }
+  return segments.every((segment) => matchesSegment(segment, ecosystem === "go" ? GO_SEGMENT : SLUG))
+}
 
 // A bare DNS name keeps published command arguments literal.
 const HOST_PATTERN =
@@ -314,7 +332,10 @@ export function entryProblems(value: unknown): string[] {
   const problems: string[] = []
   if (!isRecord(value)) return ["entry must be an object"]
   const id = value.id
-  if (typeof id !== "string" || !ID_PATTERN.test(id)) problems.push("id: lowercase slug required")
+  if (!isCatalogId(id, value.ecosystem)) problems.push("id: expected URL-safe catalog path segments")
+  if (typeof value.ecosystem === "string" && !matchesSegment(value.ecosystem, SLUG)) {
+    problems.push("ecosystem: expected a lowercase path segment")
+  }
   for (const key of ["name", "ecosystem", "summary"]) {
     if (typeof value[key] !== "string" || value[key] === "") problems.push(`${key}: required`)
   }
@@ -322,9 +343,9 @@ export function entryProblems(value: unknown): string[] {
   if (typeof kind !== "string" || !(KINDS as readonly string[]).includes(kind)) {
     problems.push(`kind: must be one of ${KINDS.join(", ")}`)
   }
-  for (const key of ["vendor", "parent"]) {
-    const field = value[key]
-    if (field !== null && typeof field !== "string") problems.push(`${key}: string or null`)
+  if (value.vendor !== null && typeof value.vendor !== "string") problems.push("vendor: string or null")
+  if (value.parent !== null && !isCatalogId(value.parent, value.ecosystem)) {
+    problems.push("parent: expected URL-safe catalog path segments or null")
   }
   const uses = value.uses_public_key_crypto
   if (uses !== "yes" && uses !== "no" && uses !== "indirect") {
