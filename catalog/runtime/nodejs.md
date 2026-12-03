@@ -67,6 +67,13 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "Add support for ML-DSA keys."
+  - url: "https://nodejs.org/api/webcrypto.html"
+    title: "Node.js Web Crypto API"
+    published: null
+    accessed: "2026-12-03"
+    quote: "ML-KEM algorithms are now supported."
+    publisher: "Node.js"
+    kind: "documentation"
 ---
 
 Check process.versions.openssl for the node:tls and node:https paths.
@@ -74,3 +81,4 @@ Check process.versions.openssl for the node:tls and node:https paths.
 ## Official statements
 
 - [Crypto &#124; Node.js v26.14.0 Documentation](<https://nodejs.org/api/crypto.html>) · read 2026-12-03
+- [Node.js Web Crypto API](<https://nodejs.org/api/webcrypto.html>) · read 2026-12-03

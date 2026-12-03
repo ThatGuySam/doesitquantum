@@ -39,7 +39,15 @@ last_verified: "2026-12-03"
 confidence: "primary"
 statement_hosts:
   - "docs.deno.com"
+  - "github.com/denoland"
 statements:
+  - url: "https://github.com/denoland/deno/releases/tag/v2.8.3"
+    title: "Deno 2.8.3 release notes"
+    published: "2026-06-11"
+    accessed: "2026-12-03"
+    quote: "feat(ext/crypto): support ML-DSA JWK import/export (#34914)"
+    publisher: "Deno"
+    kind: "release-notes"
   - url: "https://docs.deno.com/runtime/reference/web_platform_apis/"
     title: "Web Platform APIs"
     publisher: "Deno"
@@ -53,4 +61,5 @@ Check Deno’s enabled rustls features and effective provider.
 
 ## Official statements
 
+- [Deno 2.8.3 release notes](<https://github.com/denoland/deno/releases/tag/v2.8.3>) · 2026-06-11
 - [Web Platform APIs](<https://docs.deno.com/runtime/reference/web_platform_apis/>) · read 2026-12-03

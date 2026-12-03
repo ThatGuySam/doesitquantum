@@ -59,6 +59,7 @@ last_verified: "2026-12-03"
 confidence: "primary"
 statement_hosts:
   - "www.oracle.com"
+  - "openjdk.org"
 statements:
   - url: "https://www.oracle.com/java/technologies/javase/25-0-5-relnotes.html"
     title: "Java™ SE Development Kit 25, 25.0.5 Release Notes"
@@ -67,6 +68,13 @@ statements:
     accessed: "2026-12-03"
     kind: "release-notes"
     quote: "The X25519MLKEM768 group is enabled by default and is the most preferred group."
+  - url: "https://openjdk.org/jeps/527"
+    title: "JEP 527: Post-Quantum Hybrid Key Exchange for TLS 1.3"
+    published: null
+    accessed: "2026-12-03"
+    quote: "By default, the JDK’s TLS 1.3 implementation will place the X25519MLKEM768 hybrid scheme at the front of that list, making it the most preferred."
+    publisher: "OpenJDK"
+    kind: "documentation"
 ---
 
 Check the JSSE provider, named groups and JDK update line.
@@ -74,3 +82,4 @@ Check the JSSE provider, named groups and JDK update line.
 ## Official statements
 
 - [Java™ SE Development Kit 25, 25.0.5 Release Notes](<https://www.oracle.com/java/technologies/javase/25-0-5-relnotes.html>) · 2026-10-20
+- [JEP 527: Post-Quantum Hybrid Key Exchange for TLS 1.3](<https://openjdk.org/jeps/527>) · read 2026-12-03

@@ -57,6 +57,13 @@ statements:
     accessed: "2026-12-03"
     kind: "release-notes"
     quote: "crypto/tls now supports ML-DSA signatures in TLS 1.3, with the new MLDSA44, MLDSA65, and MLDSA87 SignatureScheme values."
+  - url: "https://go.dev/doc/go1.26"
+    title: "Go 1.26 release notes"
+    published: "2026-02-10"
+    accessed: "2026-12-03"
+    quote: "The hybrid SecP256r1MLKEM768 and SecP384r1MLKEM1024 post-quantum key exchanges are now enabled by default."
+    publisher: "Go"
+    kind: "release-notes"
   - url: "https://go.dev/doc/go1.24"
     title: "Go 1.24 Release Notes - The Go Programming Language"
     publisher: "Go Project"
@@ -71,4 +78,5 @@ Read the toolchain version in the running Go binary.
 ## Official statements
 
 - [Go 1.27 Release Notes - The Go Programming Language](<https://go.dev/doc/go1.27>) · 2026-08-19
+- [Go 1.26 release notes](<https://go.dev/doc/go1.26>) · 2026-02-10
 - [Go 1.24 Release Notes - The Go Programming Language](<https://go.dev/doc/go1.24>) · 2025-02-11

@@ -174,3 +174,10 @@
 {"date":"2026-12-03","type":"corrected","ecosystem":"tool","id":"edge","summary":"Added first-party post-quantum statements."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"tool","id":"firefox","summary":"Added first-party post-quantum statements."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"tool","id":"safari","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"status","ecosystem":"runtime","id":"dotnet","capability":"key_exchange","from":"unknown","to":"needs-info","summary":"SslStream inherits the system TLS provider. On Linux with stock OpenSSL 3.5 and default groups the library offers the hybrid; the .NET release alone does not identify the provider, policy or peer."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"runtime","id":"deno","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"runtime","id":"erlang-otp","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"runtime","id":"go","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"runtime","id":"java","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"runtime","id":"nodejs","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"runtime","id":"php","summary":"Added first-party post-quantum statements."}

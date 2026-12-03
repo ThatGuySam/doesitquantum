@@ -52,6 +52,20 @@ signatures:
 summary: "Check the OpenSSL library reported by the PHP installation serving the application."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "www.php.net"
+statements:
+  - url: "https://www.php.net/releases/8.6/en.php"
+    title: "PHP 8.6 release announcement"
+    published: "2026-11-19"
+    accessed: "2026-12-03"
+    quote: "The Sodium extension adds post-quantum key encapsulation (X-Wing and ML-KEM-768), IP address encryption, and the SHAKE and TurboSHAKE extendable-output functions."
+    publisher: "PHP"
+    kind: "release-notes"
 ---
 
 Check the OpenSSL library reported by the PHP installation serving the application.
+
+## Official statements
+
+- [PHP 8.6 release announcement](<https://www.php.net/releases/8.6/en.php>) · 2026-11-19

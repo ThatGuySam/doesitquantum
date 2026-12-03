@@ -42,6 +42,13 @@ statements:
     accessed: "2026-12-03"
     kind: "announcement"
     quote: "For both the ssl and ssh applications, by default the most preferred key exchange algorithm is now a hybrid quantum-resistant algorithm combining ML-KEM-768 with X25519."
+  - url: "https://www.erlang.org/doc/apps/ssl/notes.html"
+    title: "Erlang SSL release notes"
+    published: null
+    accessed: "2026-12-03"
+    quote: "The post-quantum hybrid algorithm x25519mlkem768 is now the most preferred key exchange group in the default configuration."
+    publisher: "Erlang/OTP"
+    kind: "release-notes"
 ---
 
 OTP 29 prefers hybrid key exchange for TLS and SSH connections to compatible peers.
@@ -49,3 +56,4 @@ OTP 29 prefers hybrid key exchange for TLS and SSH connections to compatible pee
 ## Official statements
 
 - [Erlang/OTP 29 Highlights - Erlang/OTP](<https://www.erlang.org/blog/highlights-otp-29/>) · read 2026-12-03
+- [Erlang SSL release notes](<https://www.erlang.org/doc/apps/ssl/notes.html>) · read 2026-12-03
