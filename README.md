@@ -951,6 +951,10 @@ corrections by [replying to this post](https://x.com/thatguysam/status/212839104
 
 <!-- END GENERATED CATALOG -->
 
-## Licence
+## Licences
 
-[ask Sam]
+The entries in `catalog/`, `changelog.jsonl`, and the generated catalog lists
+are licensed under [CC BY 4.0](LICENSE-DATA). Use this attribution when reusing
+the data: **Does It Quantum, https://doesitquantum.com**.
+
+The code licence is [Apache-2.0](LICENSE).

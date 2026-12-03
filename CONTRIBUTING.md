@@ -85,9 +85,8 @@ error. A versioned example is [AWS CloudFront](catalog/cloud/aws/aws-cloudfront.
 ## Corrections
 
 Send the entry, the proposed change, and a public source with an exact quote.
-Open a pull request or use a correction form once contributions are open.
-Until then, [reply to this post](https://x.com/thatguysam/status/2128391040675758183).
-For private legal notices, the contact address is [ask Sam].
+Open a pull request, use the [correction form](https://github.com/ThatGuySam/doesitquantum/issues/new?template=correct.yml), or
+[reply to the corrections post on X](https://x.com/thatguysam/status/2128391040675758183).
 
 The maintainer aims to respond within seven days and fixes clear errors first.
 If a sourced correction remains unresolved after seven days, the maintainer can
