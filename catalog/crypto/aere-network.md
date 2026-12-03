@@ -1,0 +1,34 @@
+---
+schema_version: 1
+id: "aere-network"
+name: "Aere Network"
+kind: "protocol"
+ecosystem: "crypto"
+vendor: null
+parent: null
+uses_public_key_crypto: "yes"
+summary: "Aere reports optional post-quantum spending checks through mainnet signature verification precompiles."
+last_verified: "2026-12-03"
+confidence: "primary"
+key_exchange:
+  status: "not-applicable"
+  since_version: null
+  algorithm: null
+  note: "This field covers the ledger itself. Peer transport is outside the rating."
+  sources: []
+signatures:
+  status: "pq-opt-in"
+  since_version: "block 9,189,161"
+  algorithm: "Falcon-512, Falcon-1024, ML-DSA-44 and SLH-DSA-128s (opt-in)"
+  note: "Aere reports that its signature verification precompiles activated on July 12, 2026. An account or contract can require one of those signatures for a spend. The release describes mainnet consensus signing as ECDSA."
+  sources:
+    - url: "https://app.aere.network/press-release-post-quantum.html"
+      title: "Aere: mainnet signature verification release"
+      published: "2026-07-18"
+      accessed: "2026-12-03"
+      quote: "an account or smart contract on Aere can require a quantum-resistant signature before it moves value"
+---
+
+# Aere Network
+
+Aere reports optional post-quantum spending checks through mainnet signature verification precompiles.

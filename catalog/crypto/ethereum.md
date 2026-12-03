@@ -20,7 +20,7 @@ signatures:
   status: "not-pq"
   since_version: null
   algorithm: "ECDSA (secp256k1) and BLS"
-  note: "This covers standard externally owned accounts and validator consensus. Smart accounts can define their own authorization. Ethereum's roadmap identifies EIP-8141 as a candidate for native account abstraction and signature agility."
+  note: "This covers standard externally owned accounts and validator consensus. Smart accounts can define their own authorization. Ethereum's roadmap lists EIP-8141 frame transactions for Hegotá, targeted for Q2 2027 with the date still open. The Ethereum Foundation's protocol team targets December 2029 for its post-quantum work across execution, consensus and data."
   sources:
     - url: "https://ethereum.org/roadmap/security/quantum-resistance/"
       title: "Post-quantum cryptography on Ethereum"
@@ -32,6 +32,16 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "For Ethereum, this primarily affects EOA keys (secp256k1/ECDSA) and validator keys (BLS)."
+    - url: "https://ethereum.org/roadmap/hegota/"
+      title: "Ethereum roadmap: Hegotá"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Q2 2027 · Date not yet confirmed"
+    - url: "https://blog.ethereum.org/2026/09/07/protocol-priorities"
+      title: "Ethereum Foundation: Current and Emerging Priorities"
+      published: "2026-09-07"
+      accessed: "2026-12-03"
+      quote: "The post-quantum arc (as described in “II. The Plan” above) delivers the December 2029 commitment"
 ---
 
 # Ethereum

@@ -16,18 +16,18 @@ verification date.
 
 <!-- BEGIN GENERATED CATALOG -->
 
-**929 entries across 14 ecosystems.**
+**935 entries across 14 ecosystems.**
 
 The icon in each row marks key exchange. The table shows counts for both capabilities.
 
 | Status | Key exchange | Signatures |
 | --- | ---: | ---: |
 | ✅ Post-quantum by default | 115 | 12 |
-| 🔶 Available with setup | 57 | 95 |
-| ❌ Not post-quantum | 58 | 123 |
+| 🔶 Available with setup | 57 | 98 |
+| ❌ Not post-quantum | 60 | 126 |
 | 🟠 Needs more info | 172 | 139 |
-| ➖ Not applicable | 487 | 445 |
-| ❓ Unknown | 40 | 115 |
+| ➖ Not applicable | 490 | 445 |
+| ❓ Unknown | 41 | 115 |
 
 ### Cloud
 
@@ -148,6 +148,7 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 ### Cryptocurrency
 
 - **[Abelian](https://doesitquantum.com/crypto/abelian/)** · Key exchange: ➖ Not applicable · Signatures: Post-quantum by default · [Entry](catalog/crypto/abelian.md)
+- **[Aere Network](https://doesitquantum.com/crypto/aere-network/)** · Key exchange: ➖ Not applicable · Signatures: Available with setup since block 9,189,161 · [Entry](catalog/crypto/aere-network.md)
 - **[Algorand](https://doesitquantum.com/crypto/algorand/)** · Key exchange: ➖ Not applicable · Signatures: Available with setup since algod v5.0.0 &#40;mainnet August 2026&#41; · [Entry](catalog/crypto/algorand.md)
 - **[Aptos](https://doesitquantum.com/crypto/aptos/)** · Key exchange: ➖ Not applicable · Signatures: Not post-quantum · [Entry](catalog/crypto/aptos.md)
 - **[Bitcoin](https://doesitquantum.com/crypto/bitcoin/)** · Key exchange: ➖ Not applicable · Signatures: Not post-quantum · [Entry](catalog/crypto/bitcoin.md)
@@ -159,15 +160,18 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[Coinbase Wallet](https://doesitquantum.com/crypto/coinbase-wallet/)** · Key exchange: ❓ Unknown · Signatures: Not post-quantum · [Entry](catalog/crypto/coinbase-wallet.md)
 - **[Ethereum](https://doesitquantum.com/crypto/ethereum/)** · Key exchange: ➖ Not applicable · Signatures: Not post-quantum · [Entry](catalog/crypto/ethereum.md)
 - **[Ledger hardware wallets](https://doesitquantum.com/crypto/ledger-hardware-wallets/)** · Key exchange: ❓ Unknown · Signatures: Not post-quantum · [Entry](catalog/crypto/ledger-hardware-wallets.md)
+- **[libsecp256k1](https://doesitquantum.com/crypto/libsecp256k1/)** · Key exchange: ❌ Not post-quantum · Signatures: Not post-quantum · [Entry](catalog/crypto/libsecp256k1.md)
 - **[Liquid Network](https://doesitquantum.com/crypto/liquid-network/)** · Key exchange: ➖ Not applicable · Signatures: Available with setup · [Entry](catalog/crypto/liquid-network.md)
 - **[MetaMask](https://doesitquantum.com/crypto/metamask/)** · Key exchange: ❓ Unknown · Signatures: Not post-quantum · [Entry](catalog/crypto/metamask.md)
 - **[Minima](https://doesitquantum.com/crypto/minima/)** · Key exchange: ➖ Not applicable · Signatures: Post-quantum by default · [Entry](catalog/crypto/minima.md)
 - **[Mochimo](https://doesitquantum.com/crypto/mochimo/)** · Key exchange: ➖ Not applicable · Signatures: Post-quantum by default · [Entry](catalog/crypto/mochimo.md)
+- **[NEAR Protocol](https://doesitquantum.com/crypto/near-protocol/)** · Key exchange: ➖ Not applicable · Signatures: Available with setup since nearcore 2.13.0 · [Entry](catalog/crypto/near-protocol.md)
 - **[Nervos CKB](https://doesitquantum.com/crypto/nervos-ckb/)** · Key exchange: ➖ Not applicable · Signatures: Available with setup · [Entry](catalog/crypto/nervos-ckb.md)
 - **[Phantom](https://doesitquantum.com/crypto/phantom/)** · Key exchange: ❓ Unknown · Signatures: Not post-quantum · [Entry](catalog/crypto/phantom.md)
 - **[Quantum Resistant Ledger &#40;QRL&#41;](https://doesitquantum.com/crypto/qrl/)** · Key exchange: ➖ Not applicable · Signatures: Post-quantum by default · [Entry](catalog/crypto/qrl.md)
 - **[Quantus](https://doesitquantum.com/crypto/quantus/)** · Key exchange: ➖ Not applicable · Signatures: Post-quantum by default · [Entry](catalog/crypto/quantus.md)
 - **[Solana](https://doesitquantum.com/crypto/solana/)** · Key exchange: ➖ Not applicable · Signatures: Available with setup · [Entry](catalog/crypto/solana.md)
+- **[Stellar](https://doesitquantum.com/crypto/stellar/)** · Key exchange: ➖ Not applicable · Signatures: Available with setup since Protocol 30 · [Entry](catalog/crypto/stellar.md)
 - **[Sui](https://doesitquantum.com/crypto/sui/)** · Key exchange: ➖ Not applicable · Signatures: Not post-quantum · [Entry](catalog/crypto/sui.md)
 - **[Tangem Wallet](https://doesitquantum.com/crypto/tangem/)** · Key exchange: ❓ Unknown · Signatures: Not post-quantum · [Entry](catalog/crypto/tangem.md)
 - **[Tidecoin](https://doesitquantum.com/crypto/tidecoin/)** · Key exchange: ➖ Not applicable · Signatures: Post-quantum by default · [Entry](catalog/crypto/tidecoin.md)
@@ -175,6 +179,14 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[TRON](https://doesitquantum.com/crypto/tron/)** · Key exchange: ➖ Not applicable · Signatures: Not post-quantum · [Entry](catalog/crypto/tron.md)
 - **[Trust Wallet](https://doesitquantum.com/crypto/trust-wallet/)** · Key exchange: ❓ Unknown · Signatures: Not post-quantum · [Entry](catalog/crypto/trust-wallet.md)
 - **[XRP Ledger](https://doesitquantum.com/crypto/xrp-ledger/)** · Key exchange: ➖ Not applicable · Signatures: Not post-quantum · [Entry](catalog/crypto/xrp-ledger.md)
+
+#### Bitcoin
+
+- **[Bitcoin Core](https://doesitquantum.com/crypto/bitcoin-core/)** · Key exchange: ❌ Not post-quantum · Signatures: Not post-quantum · [Entry](catalog/crypto/bitcoin/bitcoin-core.md)
+
+#### Solana
+
+- **[Agave &#40;Solana validator&#41;](https://doesitquantum.com/crypto/agave/)** · Key exchange: ❓ Unknown · Signatures: Not post-quantum · [Entry](catalog/crypto/solana/agave.md)
 
 ### Go
 
