@@ -25,21 +25,30 @@ const SOURCE_KEYS = ["url", "title", "published", "accessed", "quote"]
 const PATH_SEGMENT = /^[a-z0-9][a-z0-9._@-]*$/
 const MAX_ENTRY_BYTES = 256 * 1024
 
+/** An entry and its source path for README and validation tools.
+ * @public
+ */
 export interface CatalogItem {
   path: string
   entry: Entry
 }
 
+/** The catalog identity used by the README and change log.
+ * @public
+ */
 export function entryKey(entry: Pick<Entry, "ecosystem" | "id">): string {
   return `${entry.ecosystem}/${entry.id}`
 }
 
+/** The browsable path used by contributors and the README.
+ * @public
+ */
 export function entryFile(entry: Entry): string {
   const directory = entry.parent ? `${entry.ecosystem}/${entry.parent}` : entry.ecosystem
   return `catalog/${directory}/${entry.id}.md`
 }
 
-export function readEntryText(path: string): string {
+function readEntryText(path: string): string {
   const stat = lstatSync(path)
   if (!stat.isFile()) throw new Error("entry must be a regular file")
   if (stat.size > MAX_ENTRY_BYTES) throw new Error("entry exceeds 256 KiB")
@@ -57,7 +66,7 @@ function select(value: unknown, keys: string[], label: string, warnings: string[
   )
 }
 
-export function claimFingerprint(entry: Entry, field: (typeof CAPABILITIES)[number]): string {
+function claimFingerprint(entry: Entry, field: (typeof CAPABILITIES)[number]): string {
   const capability = entry[field]
   // Sort object keys so YAML formatting and key order do not change the fingerprint.
   return createHash("sha256")
@@ -77,7 +86,7 @@ export function claimFingerprint(entry: Entry, field: (typeof CAPABILITIES)[numb
           isRecord(value)
             ? Object.fromEntries(
                 Object.keys(value)
-                  .sort()
+                  .toSorted()
                   .map((key) => [key, value[key]]),
               )
             : value,
@@ -103,6 +112,9 @@ function checkQuotes(entry: Entry, strictQuotes: boolean, warnings: string[], pr
   }
 }
 
+/** Reads old fields for status comparisons without rechecking current quote policy.
+ * @public
+ */
 export function parseEntryFields(text: string) {
   const warnings: string[] = []
   const frontMatter = /^---\r?\n([\s\S]*?)^---[ \t]*\r?\n/m.exec(text)
@@ -141,6 +153,9 @@ export function parseEntryFields(text: string) {
   return { entry, warnings }
 }
 
+/** Validates one document, including its evidence requirements.
+ * @public
+ */
 export function parseEntry(text: string, { strictQuotes = false } = {}) {
   const { entry, warnings } = parseEntryFields(text)
   const problems: string[] = []
@@ -151,7 +166,7 @@ export function parseEntry(text: string, { strictQuotes = false } = {}) {
 
 function markdownFiles(dir: string, relative = "catalog"): string[] {
   return readdirSync(join(dir, relative), { withFileTypes: true })
-    .sort((a, b) => a.name.localeCompare(b.name))
+    .toSorted((a, b) => a.name.localeCompare(b.name))
     .flatMap((file) => {
       const path = `${relative}/${file.name}`
       if (file.isDirectory()) return markdownFiles(dir, path)
@@ -161,6 +176,9 @@ function markdownFiles(dir: string, relative = "catalog"): string[] {
     })
 }
 
+/** Checks catalog identity and parent references across a set of entries.
+ * @public
+ */
 export function validateRelationships(items: CatalogItem[]): string[] {
   const problems: string[] = []
   const byKey = new Map<string, CatalogItem>()
@@ -215,6 +233,8 @@ export function loadMarkdownCatalog(dir: string, options = {}) {
     }
   }
   problems.push(...validateRelationships(items))
-  items.sort((a, b) => a.entry.name.localeCompare(b.entry.name) || a.path.localeCompare(b.path))
-  return { items, problems, warnings }
+  const sorted = items.toSorted(
+    (a, b) => a.entry.name.localeCompare(b.entry.name) || a.path.localeCompare(b.path),
+  )
+  return { items: sorted, problems, warnings }
 }

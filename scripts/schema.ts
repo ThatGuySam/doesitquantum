@@ -1,3 +1,6 @@
+/** Status wording for the public catalog and generated README.
+ * @public
+ */
 export const STATUS_LABELS = {
   "pq-default": "Post-quantum by default",
   "pq-opt-in": "Available with setup",

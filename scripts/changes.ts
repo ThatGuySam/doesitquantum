@@ -1,6 +1,6 @@
 import { isRecord, isStatus } from "./schema"
 
-const types = ["added", "status", "corrected", "removed"]
+const types = new Set(["added", "status", "corrected", "removed"])
 
 export function parseChangelog(text: string) {
   if (!text.endsWith("\n")) throw new Error("changelog.jsonl must end with a newline")
@@ -21,7 +21,7 @@ export function parseChangelog(text: string) {
         typeof date !== "string" ||
         !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
         typeof type !== "string" ||
-        !types.includes(type) ||
+        !types.has(type) ||
         typeof id !== "string" ||
         typeof ecosystem !== "string" ||
         typeof summary !== "string" ||
@@ -44,6 +44,6 @@ export function parseChangelog(text: string) {
           `${path}: a status line needs an entry, capability and different from/to statuses`,
         )
       }
-      return { ...value, date, type, id, ecosystem, summary }
+      return { date, type, id, ecosystem, summary, capability, from, to }
     })
 }
