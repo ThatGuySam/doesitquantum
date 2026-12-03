@@ -16,18 +16,18 @@ verification date.
 
 <!-- BEGIN GENERATED CATALOG -->
 
-**881 entries across 13 ecosystems.**
+**892 entries across 13 ecosystems.**
 
 The icon in each row marks key exchange. The table shows counts for both capabilities.
 
 | Status | Key exchange | Signatures |
 | --- | ---: | ---: |
-| ✅ Post-quantum by default | 96 | 2 |
-| 🔶 Available with setup | 57 | 88 |
-| ❌ Not post-quantum | 58 | 103 |
+| ✅ Post-quantum by default | 107 | 3 |
+| 🔶 Available with setup | 57 | 89 |
+| ❌ Not post-quantum | 58 | 105 |
 | 🟠 Needs more info | 172 | 139 |
 | ➖ Not applicable | 468 | 444 |
-| ❓ Unknown | 30 | 105 |
+| ❓ Unknown | 30 | 112 |
 
 ### Cloud
 
@@ -286,6 +286,7 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 ### Messaging
 
 - **[iMessage](https://doesitquantum.com/messaging/imessage/)** · Key exchange: ✅ Post-quantum by default since iOS 17.4 / iPadOS 17.4 / macOS 14.4 / watchOS 10.4 · Signatures: Not post-quantum · [Entry](catalog/messaging/imessage.md)
+- **[Secria Mail](https://doesitquantum.com/messaging/secria-mail/)** · Key exchange: ✅ Post-quantum by default · Signatures: Unknown · [Entry](catalog/messaging/secria-mail.md)
 - **[Signal Messenger](https://doesitquantum.com/messaging/signal/)** · Key exchange: ✅ Post-quantum by default · Signatures: Not post-quantum · [Entry](catalog/messaging/signal.md)
 - **[Signal protocol](https://doesitquantum.com/messaging/signal-protocol/)** · Key exchange: ✅ Post-quantum by default since PQXDH · Signatures: Not post-quantum · [Entry](catalog/messaging/signal-protocol.md)
 - **[SimpleX Chat](https://doesitquantum.com/messaging/simplex/)** · Key exchange: ✅ Post-quantum by default since 5.7 · Signatures: Not post-quantum · [Entry](catalog/messaging/simplex.md)
@@ -425,6 +426,7 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[Android 14](https://doesitquantum.com/os/android-14/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/os/android-14.md)
 - **[Android 15](https://doesitquantum.com/os/android-15/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/os/android-15.md)
 - **[Android 16](https://doesitquantum.com/os/android-16/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/os/android-16.md)
+- **[Apple Watch and iPhone pairing](https://doesitquantum.com/os/watchos-iphone-pairing/)** · Key exchange: ✅ Post-quantum by default since watchOS 26 and iOS 26 · Signatures: Not post-quantum · [Entry](catalog/os/watchos-iphone-pairing.md)
 - **[Arch Linux](https://doesitquantum.com/os/arch-linux/)** · Key exchange: ✅ Post-quantum by default · Signatures: Available with setup · [Entry](catalog/os/arch-linux.md)
 - **[Debian 11](https://doesitquantum.com/os/debian-11/)** · Key exchange: ❌ Not post-quantum · Signatures: Unknown · [Entry](catalog/os/debian-11.md)
 - **[Debian 12](https://doesitquantum.com/os/debian-12/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/os/debian-12.md)
@@ -742,6 +744,7 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[.NET](https://doesitquantum.com/runtime/dotnet/)** · Key exchange: ❓ Unknown · Signatures: Available with setup since 10 · [Entry](catalog/runtime/dotnet.md)
 - **[Bun](https://doesitquantum.com/runtime/bun/)** · Key exchange: ✅ Post-quantum by default · Signatures: Unknown · [Entry](catalog/runtime/bun.md)
 - **[Deno](https://doesitquantum.com/runtime/deno/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/runtime/deno.md)
+- **[Erlang/OTP &#40;TLS and SSH&#41;](https://doesitquantum.com/runtime/erlang-otp/)** · Key exchange: ✅ Post-quantum by default since 29.0 · Signatures: Available with setup since 29.0 · [Entry](catalog/runtime/erlang-otp.md)
 - **[Go](https://doesitquantum.com/runtime/go/)** · Key exchange: ✅ Post-quantum by default since 1.23 · Signatures: Available with setup since 1.27 · [Entry](catalog/runtime/go.md)
 - **[Java &#40;OpenJDK / SunJSSE&#41;](https://doesitquantum.com/runtime/java/)** · Key exchange: 🟠 Needs more info · Signatures: Needs more info · [Entry](catalog/runtime/java.md)
 - **[Node.js](https://doesitquantum.com/runtime/nodejs/)** · Key exchange: ✅ Post-quantum by default since 22.20.0 / 24.5.0 · Signatures: Available with setup since 24.6.0 · [Entry](catalog/runtime/nodejs.md)
@@ -923,15 +926,19 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[curl / libcurl](https://doesitquantum.com/tool/curl/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/tool/curl.md)
 - **[DNSSEC](https://doesitquantum.com/tool/dnssec/)** · Key exchange: ➖ Not applicable · Signatures: Available with setup · [Entry](catalog/tool/dnssec.md)
 - **[Does It Quantum CLI](https://doesitquantum.com/tool/does-it-quantum-cli/)** · Key exchange: ➖ Not applicable · Signatures: Not applicable · [Entry](catalog/tool/does-it-quantum-cli.md)
+- **[Ente Photos &#40;album casting&#41;](https://doesitquantum.com/tool/ente-cast/)** · Key exchange: ✅ Post-quantum by default · Signatures: Unknown · [Entry](catalog/tool/ente-cast.md)
 - **[Git &#40;HTTPS transport&#41;](https://doesitquantum.com/tool/git/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/tool/git.md)
 - **[GNU Wget](https://doesitquantum.com/tool/wget/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/tool/wget.md)
 - **[GnuPG](https://doesitquantum.com/tool/gnupg/)** · Key exchange: 🔶 Available with setup since 2.5.0 · Signatures: Unknown · [Entry](catalog/tool/gnupg.md)
 - **[GnuTLS](https://doesitquantum.com/tool/gnutls/)** · Key exchange: 🔶 Available with setup since 3.8.7 · Signatures: Available with setup since 3.8.9 · [Entry](catalog/tool/gnutls.md)
 - **[Google Chrome](https://doesitquantum.com/tool/chrome/)** · Key exchange: ✅ Post-quantum by default since 124 &#40;desktop&#41; · Signatures: Unknown · [Entry](catalog/tool/chrome.md)
+- **[I2P &#40;Java router&#41;](https://doesitquantum.com/tool/i2p/)** · Key exchange: ✅ Post-quantum by default since 2.11.0 · Signatures: Unknown · [Entry](catalog/tool/i2p.md)
+- **[i2pd &#40;C&#43;&#43; I2P router&#41;](https://doesitquantum.com/tool/i2pd/)** · Key exchange: ✅ Post-quantum by default since 2.58.0 · Signatures: Not post-quantum · [Entry](catalog/tool/i2pd.md)
 - **[JWT / JOSE](https://doesitquantum.com/tool/jwt-jose/)** · Key exchange: ❓ Unknown · Signatures: Available with setup · [Entry](catalog/tool/jwt-jose.md)
 - **[liboqs](https://doesitquantum.com/tool/liboqs/)** · Key exchange: 🔶 Available with setup since 0.11.0 &#40;final ML-KEM&#41; · Signatures: Available with setup since 0.12.0 &#40;final ML-DSA&#41; · [Entry](catalog/tool/liboqs.md)
 - **[LibreSSL](https://doesitquantum.com/tool/libressl/)** · Key exchange: ✅ Post-quantum by default since 4.4.0 · Signatures: Unknown · [Entry](catalog/tool/libressl.md)
 - **[libsodium](https://doesitquantum.com/tool/libsodium/)** · Key exchange: 🔶 Available with setup since 1.0.22 · Signatures: Not post-quantum · [Entry](catalog/tool/libsodium.md)
+- **[libssh](https://doesitquantum.com/tool/libssh/)** · Key exchange: ✅ Post-quantum by default since 0.12.0 · Signatures: Unknown · [Entry](catalog/tool/libssh.md)
 - **[Mbed TLS](https://doesitquantum.com/tool/mbedtls/)** · Key exchange: ❓ Unknown · Signatures: Available with setup since 3.3.0 · [Entry](catalog/tool/mbedtls.md)
 - **[Microsoft Edge](https://doesitquantum.com/tool/edge/)** · Key exchange: ✅ Post-quantum by default · Signatures: Unknown · [Entry](catalog/tool/edge.md)
 - **[Mozilla Firefox](https://doesitquantum.com/tool/firefox/)** · Key exchange: ✅ Post-quantum by default since 132 &#40;desktop, final ML-KEM&#41; · Signatures: Unknown · [Entry](catalog/tool/firefox.md)
@@ -955,10 +962,14 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 
 ### VPNs
 
+- **[ExpressVPN &#40;Lightway and WireGuard&#41;](https://doesitquantum.com/vpn/expressvpn/)** · Key exchange: ✅ Post-quantum by default · Signatures: Unknown · [Entry](catalog/vpn/expressvpn.md)
 - **[IPsec / IKEv2](https://doesitquantum.com/vpn/ikev2/)** · Key exchange: 🔶 Available with setup · Signatures: Unknown · [Entry](catalog/vpn/ikev2.md)
+- **[IVPN &#40;WireGuard&#41;](https://doesitquantum.com/vpn/ivpn/)** · Key exchange: ✅ Post-quantum by default · Signatures: Unknown · [Entry](catalog/vpn/ivpn.md)
 - **[Mullvad VPN](https://doesitquantum.com/vpn/mullvad/)** · Key exchange: ✅ Post-quantum by default since Linux 2024.1 / macOS 2024.5 / Windows 2025.2 / Android 2025.8 / iOS app 2025.9 · Signatures: Not applicable · [Entry](catalog/vpn/mullvad.md)
 - **[OpenVPN](https://doesitquantum.com/vpn/openvpn/)** · Key exchange: ✅ Post-quantum by default · Signatures: Available with setup · [Entry](catalog/vpn/openvpn.md)
+- **[Secria VPN](https://doesitquantum.com/vpn/secria-vpn/)** · Key exchange: ✅ Post-quantum by default · Signatures: Unknown · [Entry](catalog/vpn/secria-vpn.md)
 - **[strongSwan](https://doesitquantum.com/vpn/strongswan/)** · Key exchange: 🔶 Available with setup since 6.0.0 · Signatures: Unknown · [Entry](catalog/vpn/strongswan.md)
+- **[Surfshark VPN &#40;WireGuard on iOS and macOS&#41;](https://doesitquantum.com/vpn/surfshark-wireguard/)** · Key exchange: ✅ Post-quantum by default · Signatures: Post-quantum by default since 2026-10-07 · [Entry](catalog/vpn/surfshark-wireguard.md)
 - **[Tailscale](https://doesitquantum.com/vpn/tailscale/)** · Key exchange: ✅ Post-quantum by default since 1.106.3 · Signatures: Unknown · [Entry](catalog/vpn/tailscale.md)
 - **[WireGuard](https://doesitquantum.com/vpn/wireguard/)** · Key exchange: ❌ Not post-quantum · Signatures: Not applicable · [Entry](catalog/vpn/wireguard.md)
 - **[WireGuard protocol](https://doesitquantum.com/vpn/wireguard-protocol/)** · Key exchange: ❌ Not post-quantum · Signatures: Not applicable · [Entry](catalog/vpn/wireguard-protocol.md)

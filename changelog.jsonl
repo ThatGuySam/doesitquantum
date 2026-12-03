@@ -43,3 +43,14 @@
 {"date":"2026-12-03","type":"added","ecosystem":"web","id":"does-it-quantum","summary":"Added the website's visitor-to-edge HTTPS rating and observed key exchange and signature evidence."}
 {"date":"2026-12-03","type":"added","ecosystem":"tool","id":"does-it-quantum-cli","summary":"Documented the CLI's local scans and the scope of its TLS and SSH probes."}
 {"date":"2026-12-03","type":"added","ecosystem":"os","id":"omarchy","summary":"Added Omarchy with observed OpenSSL and OpenSSH key exchange defaults and opt-in ML-DSA signing."}
+{"date":"2026-12-03","type":"added","ecosystem":"messaging","id":"secria-mail","summary":"Secria reports that its apps seal stored mailbox messages with hybrid key exchange on every plan, including the free plan."}
+{"date":"2026-12-03","type":"added","ecosystem":"os","id":"watchos-iphone-pairing","summary":"Pairing an Apple Watch running watchOS 26 or later with an iPhone on iOS 26 or later uses hybrid key exchange automatically."}
+{"date":"2026-12-03","type":"added","ecosystem":"runtime","id":"erlang-otp","summary":"OTP 29 prefers hybrid key exchange for TLS and SSH connections to compatible peers."}
+{"date":"2026-12-03","type":"added","ecosystem":"tool","id":"ente-cast","summary":"When you cast an album, updated Ente software automatically uses a hybrid exchange to share the album access details with the display."}
+{"date":"2026-12-03","type":"added","ecosystem":"tool","id":"i2p","summary":"I2P enables post-quantum key agreement for compatible destination-to-destination sessions at the ratchet layer."}
+{"date":"2026-12-03","type":"added","ecosystem":"tool","id":"i2pd","summary":"i2pd enables hybrid end-to-end encryption between compatible I2P destinations in builds linked with OpenSSL 3.5.0 or later."}
+{"date":"2026-12-03","type":"added","ecosystem":"tool","id":"libssh","summary":"libssh 0.12.0 prefers hybrid post-quantum key exchange when an SSH client and server offer a compatible algorithm."}
+{"date":"2026-12-03","type":"added","ecosystem":"vpn","id":"expressvpn","summary":"ExpressVPN uses hybrid key exchange for device-to-server tunnels made with its Lightway and WireGuard implementations."}
+{"date":"2026-12-03","type":"added","ecosystem":"vpn","id":"ivpn","summary":"The official IVPN apps automatically exchange a post-quantum preshared key for WireGuard tunnels to IVPN servers."}
+{"date":"2026-12-03","type":"added","ecosystem":"vpn","id":"secria-vpn","summary":"Secria reports that each connection from its VPN app adds a fresh post-quantum secret to the WireGuard tunnel."}
+{"date":"2026-12-03","type":"added","ecosystem":"vpn","id":"surfshark-wireguard","summary":"Surfshark reports that its WireGuard connections on iOS and macOS use post-quantum key exchange and verify the VPN server with a post-quantum signature."}
