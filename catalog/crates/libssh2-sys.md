@@ -11,27 +11,27 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from libssh2 and its crypto backend."
+  note: "The native bindings use libssh2 with a selected build and crypto provider."
   sources:
-    - url: "https://crates.io/api/v1/crates/libssh2-sys"
-      title: "crates.io publisher metadata for libssh2-sys"
+    - url: "https://raw.githubusercontent.com/alexcrichton/ssh2-rs/master/libssh2-sys/Cargo.toml"
+      title: "libssh2-sys package manifest"
       published: null
       accessed: "2026-12-03"
-      quote: "Native bindings to the libssh2 library"
+      quote: "name = \"libssh2-sys\""
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from libssh2 and its crypto backend."
+  note: "The native bindings use libssh2 with a selected build and crypto provider."
   sources:
-    - url: "https://crates.io/api/v1/crates/libssh2-sys"
-      title: "crates.io publisher metadata for libssh2-sys"
+    - url: "https://raw.githubusercontent.com/alexcrichton/ssh2-rs/master/libssh2-sys/Cargo.toml"
+      title: "libssh2-sys package manifest"
       published: null
       accessed: "2026-12-03"
-      quote: "Native bindings to the libssh2 library"
+      quote: "name = \"libssh2-sys\""
 summary: "Check libssh2 and its crypto backend for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check libssh2 and its crypto backend for the effective algorithms.

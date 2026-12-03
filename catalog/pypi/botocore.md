@@ -11,27 +11,27 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from urllib3 and Python ssl or a CRT-backed path."
+  note: "The standard botocore HTTPS session uses urllib3. The linked TLS provider and any optional CRT path determine negotiation."
   sources:
-    - url: "https://pypi.org/pypi/botocore/json"
-      title: "PyPI publisher metadata for botocore"
+    - url: "https://raw.githubusercontent.com/boto/botocore/develop/botocore/httpsession.py"
+      title: "botocore HTTPS session source"
       published: null
       accessed: "2026-12-03"
-      quote: "Low-level, data-driven core of boto 3."
+      quote: "from urllib3.poolmanager import PoolKey"
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from urllib3 TLS and optional AWS CRT signing."
+  note: "The standard botocore HTTPS session uses urllib3. The linked TLS provider and any optional CRT path determine negotiation."
   sources:
-    - url: "https://pypi.org/pypi/botocore/json"
-      title: "PyPI publisher metadata for botocore"
+    - url: "https://raw.githubusercontent.com/boto/botocore/develop/botocore/httpsession.py"
+      title: "botocore HTTPS session source"
       published: null
       accessed: "2026-12-03"
-      quote: "Low-level, data-driven core of boto 3."
+      quote: "from urllib3.poolmanager import PoolKey"
 summary: "Check urllib3 and Python ssl or a CRT-backed path for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check urllib3 and Python ssl or a CRT-backed path for the effective algorithms.

@@ -8,21 +8,21 @@ vendor: "Deno"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: "needs-info"
   since_version: null
   algorithm: null
-  note: "inherits from: rustls 0.23.40 with aws-lc-rs in Deno 2.9.8, where the hybrid is present but its effective preference depends on the resolved Cargo features."
+  note: "Deno 2.9.8 selects Rustls with AWS-LC and disables that dependency’s default features. Rustls offers the hybrid with AWS-LC, but the resolved features decide its preference in a specific build."
   sources:
-    - url: "https://raw.githubusercontent.com/denoland/deno/main/Cargo.toml"
-      title: "raw.githubusercontent.com/denoland/deno/main/Cargo.toml"
-      published: null
-      accessed: "2026-12-03"
-      quote: "rustls = { version = \"=0.23.46\", default-features = false"
     - url: "https://raw.githubusercontent.com/denoland/deno/v2.9.8/Cargo.toml"
       title: "raw.githubusercontent.com/denoland/deno/v2.9.8/Cargo.toml"
       published: null
       accessed: "2026-12-03"
       quote: "rustls = { version = \"=0.23.40\", default-features = false"
+    - url: "https://raw.githubusercontent.com/rustls/rustls/v/0.23.40/rustls/Cargo.toml"
+      title: "Rustls 0.23.40 Cargo features"
+      published: null
+      accessed: "2026-12-03"
+      quote: "prefer-post-quantum = [\"aws_lc_rs\"]"
     - url: "https://raw.githubusercontent.com/rustls/rustls/v/0.23.40/rustls/src/crypto/aws_lc_rs/mod.rs"
       title: "raw.githubusercontent.com/rustls/rustls/v/0.23.40/rustls/src/crypto/aws_lc_rs/mod.rs"
       published: null
@@ -36,7 +36,7 @@ signatures:
   sources: []
 summary: "Check Deno’s enabled rustls features and effective provider."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 statement_hosts:
   - "docs.deno.com"
 statements:

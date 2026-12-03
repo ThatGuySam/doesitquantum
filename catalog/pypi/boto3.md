@@ -11,27 +11,27 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from botocore and urllib3."
+  note: "Boto3 constructs its default session with botocore. The transport, request signer and service configuration determine the algorithms."
   sources:
-    - url: "https://pypi.org/pypi/boto3/json"
-      title: "PyPI publisher metadata for boto3"
+    - url: "https://raw.githubusercontent.com/boto/boto3/develop/boto3/session.py"
+      title: "Boto3 session source"
       published: null
       accessed: "2026-12-03"
-      quote: "The AWS SDK for Python (Boto3)"
+      quote: "self._session = botocore.session.get_session()"
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from botocore HTTPS and optional CRT signing."
+  note: "Boto3 constructs its default session with botocore. The transport, request signer and service configuration determine the algorithms."
   sources:
-    - url: "https://pypi.org/pypi/boto3/json"
-      title: "PyPI publisher metadata for boto3"
+    - url: "https://raw.githubusercontent.com/boto/boto3/develop/boto3/session.py"
+      title: "Boto3 session source"
       published: null
       accessed: "2026-12-03"
-      quote: "The AWS SDK for Python (Boto3)"
+      quote: "self._session = botocore.session.get_session()"
 summary: "Check botocore and urllib3 for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check botocore and urllib3 for the effective algorithms.

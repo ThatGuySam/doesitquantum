@@ -6,22 +6,32 @@ kind: "runtime"
 ecosystem: "runtime"
 vendor: "Rust Project"
 parent: null
-uses_public_key_crypto: "indirect"
+uses_public_key_crypto: "no"
 key_exchange:
-  status: "unknown"
+  status: "not-applicable"
   since_version: null
   algorithm: null
-  note: "inherits from: rustls >= 0.23.27 with default features or native-tls with its platform backend."
-  sources: []
+  note: "This entry covers the Rust standard library’s networking APIs. TLS comes from an application dependency."
+  sources:
+    - url: "https://doc.rust-lang.org/std/net/"
+      title: "Rust standard-library networking"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Networking primitives for TCP/UDP communication."
 signatures:
-  status: "unknown"
+  status: "not-applicable"
   since_version: null
   algorithm: null
-  note: "The release’s TLS signature selection and matching credentials were not established."
-  sources: []
+  note: "This entry covers the Rust standard library’s networking APIs. TLS comes from an application dependency."
+  sources:
+    - url: "https://doc.rust-lang.org/std/net/"
+      title: "Rust standard-library networking"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Networking primitives for TCP/UDP communication."
 summary: "Inspect Cargo.lock and enabled features to identify which TLS implementation is used."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Inspect Cargo.lock and enabled features to identify which TLS implementation is used.

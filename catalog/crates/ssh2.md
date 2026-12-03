@@ -11,27 +11,27 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from libssh2 and its crypto backend."
+  note: "The Rust wrapper uses libssh2 and the configured cryptographic backend. The README does not establish SSH negotiation results."
   sources:
-    - url: "https://crates.io/api/v1/crates/ssh2"
-      title: "crates.io publisher metadata for ssh2"
+    - url: "https://raw.githubusercontent.com/alexcrichton/ssh2-rs/master/README.md"
+      title: "ssh2-rs README"
       published: null
       accessed: "2026-12-03"
-      quote: "Bindings to libssh2 for interacting with SSH servers and executing remote commands, forwarding local ports, etc."
+      quote: "This library depends on OpenSSL."
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from libssh2 and its crypto backend."
+  note: "The Rust wrapper uses libssh2 and the configured cryptographic backend. The README does not establish SSH negotiation results."
   sources:
-    - url: "https://crates.io/api/v1/crates/ssh2"
-      title: "crates.io publisher metadata for ssh2"
+    - url: "https://raw.githubusercontent.com/alexcrichton/ssh2-rs/master/README.md"
+      title: "ssh2-rs README"
       published: null
       accessed: "2026-12-03"
-      quote: "Bindings to libssh2 for interacting with SSH servers and executing remote commands, forwarding local ports, etc."
+      quote: "This library depends on OpenSSL."
 summary: "Check libssh2 and its crypto backend for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check libssh2 and its crypto backend for the effective algorithms.

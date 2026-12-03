@@ -11,27 +11,27 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from asyncio and Python ssl."
+  note: "aiohttp accepts a Python SSL context. The linked OpenSSL version and peer determine what is negotiated."
   sources:
-    - url: "https://pypi.org/pypi/aiohttp/json"
-      title: "PyPI publisher metadata for aiohttp"
+    - url: "https://docs.aiohttp.org/en/stable/client_advanced.html"
+      title: "aiohttp advanced client documentation"
       published: null
       accessed: "2026-12-03"
-      quote: "Async http client/server framework (asyncio)"
+      quote: "When supplying a custom ssl.SSLContext instance"
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from asyncio and Python ssl."
+  note: "aiohttp accepts a Python SSL context. The linked OpenSSL version and peer determine what is negotiated."
   sources:
-    - url: "https://pypi.org/pypi/aiohttp/json"
-      title: "PyPI publisher metadata for aiohttp"
+    - url: "https://docs.aiohttp.org/en/stable/client_advanced.html"
+      title: "aiohttp advanced client documentation"
       published: null
       accessed: "2026-12-03"
-      quote: "Async http client/server framework (asyncio)"
+      quote: "When supplying a custom ssl.SSLContext instance"
 summary: "Check asyncio and Python ssl for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check asyncio and Python ssl for the effective algorithms.

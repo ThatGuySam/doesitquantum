@@ -11,27 +11,27 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from httpcore and Python ssl."
+  note: "HTTPX uses a Python SSL context. The linked OpenSSL version, peer and certificate determine the negotiated protection."
   sources:
-    - url: "https://www.python-httpx.org/advanced/ssl/"
-      title: "www.python-httpx.org · ssl"
+    - url: "https://raw.githubusercontent.com/encode/httpx/master/docs/advanced/ssl.md"
+      title: "HTTPX SSL documentation source"
       published: null
       accessed: "2026-12-03"
-      quote: "ssl.SSLContext"
+      quote: "ctx = ssl.create_default_context(cafile=certifi.where())"
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from httpcore and Python ssl."
+  note: "HTTPX uses a Python SSL context. The linked OpenSSL version, peer and certificate determine the negotiated protection."
   sources:
-    - url: "https://www.python-httpx.org/advanced/ssl/"
-      title: "www.python-httpx.org · ssl"
+    - url: "https://raw.githubusercontent.com/encode/httpx/master/docs/advanced/ssl.md"
+      title: "HTTPX SSL documentation source"
       published: null
       accessed: "2026-12-03"
-      quote: "ssl.SSLContext"
+      quote: "ctx = ssl.create_default_context(cafile=certifi.where())"
 summary: "Check httpcore and Python ssl for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check httpcore and Python ssl for the effective algorithms.

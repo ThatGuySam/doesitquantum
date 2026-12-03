@@ -8,10 +8,10 @@ vendor: "Apple"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: "needs-info"
   since_version: null
   algorithm: null
-  note: "inherits from: network-framework for system TLS; Apple places the system default in 26; earlier opt-in availability is unverified. The initial macOS 15 release ships OpenSSH 9.8p1 (sntrup761 preferred upstream)."
+  note: "Apple’s initial macOS 15 source ships an OpenSSH version whose upstream default is hybrid. Apple places the system TLS default in the 26 generation."
   sources:
     - url: "https://raw.githubusercontent.com/apple-oss-distributions/OpenSSH/OpenSSH-341/openssh/version.h"
       title: "raw.githubusercontent.com/apple-oss-distributions/OpenSSH/OpenSSH-341/openssh/version.h"
@@ -28,6 +28,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "Starting in iOS 26, quantum-secure encryption in TLS is enabled by default on Apple operating systems"
+    - url: "https://www.openssh.org/pq.html"
+      title: "OpenSSH Post-Quantum Cryptography"
+      published: null
+      accessed: "2026-12-03"
+      quote: "OpenSSH has offered post-quantum key agreement (KexAlgorithms) by default since release 9.0"
 signatures:
   status: "unknown"
   since_version: null
@@ -36,7 +41,7 @@ signatures:
   sources: []
 summary: "Check system TLS separately from iMessage PQ3 and third-party TLS stacks."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check system TLS separately from iMessage PQ3 and third-party TLS stacks.

@@ -11,27 +11,27 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from rustls and its selected crypto provider."
+  note: "Tokio Rustls wraps a configurable Rustls provider."
   sources:
-    - url: "https://crates.io/api/v1/crates/tokio-rustls"
-      title: "crates.io publisher metadata for tokio-rustls"
+    - url: "https://raw.githubusercontent.com/rustls/tokio-rustls/main/README.md"
+      title: "Tokio Rustls README"
       published: null
       accessed: "2026-12-03"
-      quote: "Asynchronous TLS/SSL streams for Tokio using Rustls."
+      quote: "use tokio_rustls::rustls::crypto::aws_lc_rs::default_provider;"
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from rustls and its selected crypto provider."
+  note: "Tokio Rustls wraps a configurable Rustls provider."
   sources:
-    - url: "https://crates.io/api/v1/crates/tokio-rustls"
-      title: "crates.io publisher metadata for tokio-rustls"
+    - url: "https://raw.githubusercontent.com/rustls/tokio-rustls/main/README.md"
+      title: "Tokio Rustls README"
       published: null
       accessed: "2026-12-03"
-      quote: "Asynchronous TLS/SSL streams for Tokio using Rustls."
+      quote: "use tokio_rustls::rustls::crypto::aws_lc_rs::default_provider;"
 summary: "Check rustls and its selected crypto provider for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check rustls and its selected crypto provider for the effective algorithms.

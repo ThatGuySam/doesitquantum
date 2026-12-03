@@ -11,27 +11,27 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from Node.js HTTPS agents or browser TLS."
+  note: "The Node adapter uses Node HTTPS. Browser and custom adapters have separate TLS behavior."
   sources:
-    - url: "https://registry.npmjs.org/axios/latest"
-      title: "npm publisher metadata for axios"
+    - url: "https://raw.githubusercontent.com/axios/axios/v1.x/lib/adapters/http.js"
+      title: "Axios Node HTTP adapter source"
       published: null
       accessed: "2026-12-03"
-      quote: "Promise based HTTP client for the browser and node.js"
+      quote: "import https from 'https';"
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from Node.js HTTPS agents or browser TLS."
+  note: "The Node adapter uses Node HTTPS. Browser and custom adapters have separate TLS behavior."
   sources:
-    - url: "https://registry.npmjs.org/axios/latest"
-      title: "npm publisher metadata for axios"
+    - url: "https://raw.githubusercontent.com/axios/axios/v1.x/lib/adapters/http.js"
+      title: "Axios Node HTTP adapter source"
       published: null
       accessed: "2026-12-03"
-      quote: "Promise based HTTP client for the browser and node.js"
+      quote: "import https from 'https';"
 summary: "Check Node.js HTTPS agents or browser TLS for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Node.js HTTPS agents or browser TLS for the effective algorithms.

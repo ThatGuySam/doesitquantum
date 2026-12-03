@@ -1,0 +1,47 @@
+---
+schema_version: 1
+id: "@noble/post-quantum"
+name: "@noble/post-quantum"
+kind: "package"
+ecosystem: "npm"
+vendor: "paulmillr"
+parent: null
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "pq-opt-in"
+  since_version: "0.2.0"
+  algorithm: "ML-KEM"
+  note: "The 0.1.0 README cites the draft and the 0.2.0 README documents the finalized family."
+  sources:
+    - url: "https://raw.githubusercontent.com/paulmillr/noble-post-quantum/0.2.0/README.md"
+      title: "raw.githubusercontent.com · README.md"
+      published: null
+      accessed: "2026-12-03"
+      quote: "ML-KEM & CRYSTALS-Kyber: lattice-based kem from FIPS-203"
+    - url: "https://github.com/paulmillr/noble-post-quantum/releases/tag/0.2.0"
+      title: "paulmillr/noble-post-quantum 0.2.0 release notes"
+      published: "2024-08-22"
+      accessed: "2026-12-03"
+      quote: "Update to final FIPS 203, 204, 205 specifications."
+signatures:
+  status: "pq-opt-in"
+  since_version: "0.2.0"
+  algorithm: "ML-DSA and SLH-DSA"
+  note: "Call the named signature API. The 0.1.0 README cites the draft."
+  sources:
+    - url: "https://raw.githubusercontent.com/paulmillr/noble-post-quantum/0.2.0/README.md"
+      title: "raw.githubusercontent.com · README.md"
+      published: null
+      accessed: "2026-12-03"
+      quote: "ML-DSA & CRYSTALS-Dilithium: lattice-based signatures from FIPS-204"
+    - url: "https://github.com/paulmillr/noble-post-quantum/releases/tag/0.2.0"
+      title: "paulmillr/noble-post-quantum 0.2.0 release notes"
+      published: "2024-08-22"
+      accessed: "2026-12-03"
+      quote: "Update to final FIPS 203, 204, 205 specifications."
+summary: "Select the ML-KEM, ML-DSA or SLH-DSA API for the cryptographic operation."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Select the ML-KEM, ML-DSA or SLH-DSA API for the cryptographic operation.

@@ -11,27 +11,27 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from rustls and its selected crypto provider."
+  note: "The client defers to the configured Rustls provider and features."
   sources:
-    - url: "https://crates.io/api/v1/crates/hyper-rustls"
-      title: "crates.io publisher metadata for hyper-rustls"
+    - url: "https://raw.githubusercontent.com/rustls/hyper-rustls/main/Cargo.toml"
+      title: "hyper-rustls package manifest"
       published: null
       accessed: "2026-12-03"
-      quote: "Rustls+hyper integration for pure rust HTTPS"
+      quote: "aws-lc-rs = [\"rustls/aws_lc_rs\"]"
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from rustls and its selected crypto provider."
+  note: "The client defers to the configured Rustls provider and features."
   sources:
-    - url: "https://crates.io/api/v1/crates/hyper-rustls"
-      title: "crates.io publisher metadata for hyper-rustls"
+    - url: "https://raw.githubusercontent.com/rustls/hyper-rustls/main/Cargo.toml"
+      title: "hyper-rustls package manifest"
       published: null
       accessed: "2026-12-03"
-      quote: "Rustls+hyper integration for pure rust HTTPS"
+      quote: "aws-lc-rs = [\"rustls/aws_lc_rs\"]"
 summary: "Check rustls and its selected crypto provider for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check rustls and its selected crypto provider for the effective algorithms.

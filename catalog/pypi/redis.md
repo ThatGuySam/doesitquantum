@@ -11,27 +11,27 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from Python ssl."
+  note: "The async client uses a Python SSL context for TLS. Its provider, peer and credentials decide which algorithms are used."
   sources:
-    - url: "https://pypi.org/pypi/redis/json"
-      title: "PyPI publisher metadata for redis"
+    - url: "https://redis.readthedocs.io/en/stable/_modules/redis/asyncio/connection.html"
+      title: "redis-py async connection source"
       published: null
       accessed: "2026-12-03"
-      quote: "Python client for Redis database and key-value store"
+      quote: "context = ssl.create_default_context()"
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from Python ssl."
+  note: "The async client uses a Python SSL context for TLS. Its provider, peer and credentials decide which algorithms are used."
   sources:
-    - url: "https://pypi.org/pypi/redis/json"
-      title: "PyPI publisher metadata for redis"
+    - url: "https://redis.readthedocs.io/en/stable/_modules/redis/asyncio/connection.html"
+      title: "redis-py async connection source"
       published: null
       accessed: "2026-12-03"
-      quote: "Python client for Redis database and key-value store"
+      quote: "context = ssl.create_default_context()"
 summary: "Check Python ssl for the effective algorithms."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check Python ssl for the effective algorithms.

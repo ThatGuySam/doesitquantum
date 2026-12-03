@@ -8,10 +8,10 @@ vendor: "Google / AOSP"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: "needs-info"
   since_version: null
   algorithm: null
-  note: "inherits from: conscrypt with BoringSSL; android-15.0.0_r1 lists classical defaults and implements SSL_GROUP_X25519_KYBER768_DRAFT00, while the serviced module and public API exposure remain unverified."
+  note: "Android 15 initial BoringSSL source lists classical groups as defaults and implements a hybrid group separately. The installed Conscrypt module and application configuration determine which groups are offered."
   sources:
     - url: "https://source.android.com/docs/core/ota/modular-system/conscrypt"
       title: "Conscrypt | Android OS core topics | Android Open Source Project"
@@ -36,7 +36,7 @@ signatures:
   sources: []
 summary: "Check the installed Conscrypt module and the TLS provider the application uses."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Check the installed Conscrypt module and the TLS provider the application uses.

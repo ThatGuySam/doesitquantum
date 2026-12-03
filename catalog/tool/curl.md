@@ -8,25 +8,30 @@ vendor: "curl Project"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: "needs-info"
   since_version: null
   algorithm: null
-  note: "inherits from: openssl, gnutls, wolfssl, mbedtls, schannel or rustls; the distribution build chooses the backend."
+  note: "The selected libcurl TLS backend and version determine the available groups and which are preferred."
   sources:
-    - url: "https://curl.se/docs/ssl-compared.html"
-      title: "curl - SSL libraries compared"
+    - url: "https://curl.se/libcurl/c/tls-options.html"
+      title: "libcurl TLS backend support"
       published: null
       accessed: "2026-12-03"
-      quote: "OpenSSL[1] GnuTLS wolfSSL mbedTLS Schannel rustls"
+      quote: "libcurl can use different TLS backends, selected at both build-time and runtime."
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "The release’s TLS signature selection and matching credentials were not established."
-  sources: []
+  note: "The selected libcurl TLS backend, peer and credentials determine TLS authentication."
+  sources:
+    - url: "https://curl.se/libcurl/c/tls-options.html"
+      title: "libcurl TLS backend support"
+      published: null
+      accessed: "2026-12-03"
+      quote: "libcurl can use different TLS backends, selected at both build-time and runtime."
 summary: "Read curl -V to identify the TLS backend before assigning a default."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
 Read curl -V to identify the TLS backend before assigning a default.
