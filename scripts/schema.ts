@@ -1,3 +1,4 @@
+import { isCatalogId, matchesSegment, SLUG } from "./identity"
 import { checkScopes, type Scope } from "./assessment"
 
 /** Status wording for the public catalog and generated README.
@@ -96,26 +97,6 @@ export interface Entry {
   scopes?: Scope[]
   scope_sources?: Source[]
 }
-const SLUG = /^[a-z0-9][a-z0-9._@-]*$/
-const GO_SEGMENT = /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/
-const NPM_SCOPE = /^@[a-z0-9][a-z0-9._-]*$/
-const NPM_NAME = /^[a-z0-9][a-z0-9._-]*$/
-
-function matchesSegment(segment: string, pattern: RegExp): boolean {
-  return pattern.test(segment) && !segment.endsWith(".") && !/\s/.test(segment)
-}
-
-export function isCatalogId(id: unknown, ecosystem: unknown): id is string {
-  if (typeof id !== "string") return false
-  const segments = id.split("/")
-  const [scope, name] = segments
-  if (ecosystem === "npm" && scope?.startsWith("@")) {
-    return segments.length === 2 && name !== undefined &&
-      matchesSegment(scope, NPM_SCOPE) && matchesSegment(name, NPM_NAME)
-  }
-  return segments.every((segment) => matchesSegment(segment, ecosystem === "go" ? GO_SEGMENT : SLUG))
-}
-
 // A bare DNS name keeps published command arguments literal.
 const HOST_PATTERN =
   /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/i

@@ -1,4 +1,5 @@
-import { calendarDate, httpsUrl, isCatalogId, isRecord, isStatus, nonEmpty, type Entry, type Source, type Status } from "./schema"
+import { isCatalogId } from "./identity"
+import { calendarDate, httpsUrl, isRecord, isStatus, nonEmpty, type Entry, type Source, type Status } from "./schema"
 
 const FEATURES = ["key_exchange", "signatures"] as const
 type Feature = (typeof FEATURES)[number]
@@ -9,7 +10,7 @@ type EvidenceBasis = "primary" | "observed" | "secondary" | "unverified"
 
 export const CELL_ROLES = ["client", "server", "dependencies"] as const
 type CellRole = (typeof CELL_ROLES)[number]
-export const CELL_LABELS = {
+const CELL_LABELS = {
   "pq-default": "Yes",
   "pq-opt-in": "Setup",
   "not-pq": "Not yet",
@@ -337,10 +338,10 @@ function projectCell(
 }
 
 function claimCell(entry: Entry, scope: Scope, role: Role, feature: Feature): Cell {
-  const claim = scope.claims.find((claim) => claim.role === role && claim.capability === feature)
+  const claim = scope.claims.find((item) => item.role === role && item.capability === feature)
   const label = feature === "signatures" ? `${scope.label} · signing` : scope.label
   if (!scope.roles.includes(role) && scope.role_coverage === "complete") {
-    const sources = scope.role_source_refs ?? [...new Set(scope.claims.flatMap((claim) => claim.source_refs ?? []))]
+    const sources = scope.role_source_refs ?? [...new Set(scope.claims.flatMap((item) => item.source_refs ?? []))]
     const reason =
       scope.roles.includes("peer") ? "Both endpoints participate as peers in this operation."
         : scope.roles.includes("local") && scope.roles.length === 1 ? "This operation runs locally."
@@ -399,27 +400,30 @@ function scopeAssessment(entry: Entry, scope: Scope) {
       !scope.claims.some(({ capability }) => capability === "key_exchange"))
     ? "signatures" : "key_exchange"
   const client = scope.roles.includes("peer") ? "peer" : "client"
-  const capabilities = Object.fromEntries(FEATURES.map((feature) => [feature, {
-    client: claimCell(entry, scope, client, feature),
-    server: claimCell(entry, scope, "server", feature),
-    ...(scope.roles.includes("local") && { local: claimCell(entry, scope, "local", feature) }),
-    dependencies: dependencyCell(scope, feature),
-  }]))
-  const cells = {
-    client: claimCell(entry, scope, client, feature),
-    server: claimCell(entry, scope, "server", feature),
-    dependencies: dependencyCell(scope, feature),
+  function assessFeature(capability: Feature) {
+    return {
+      client: claimCell(entry, scope, client, capability),
+      server: claimCell(entry, scope, "server", capability),
+      ...(scope.roles.includes("local") && { local: claimCell(entry, scope, "local", capability) }),
+      dependencies: dependencyCell(scope, capability),
+    }
   }
+  const capabilities = {
+    key_exchange: assessFeature("key_exchange"),
+    signatures: assessFeature("signatures"),
+  }
+  const { client: initiating, server, dependencies } = capabilities[feature]
+  const cells = { client: initiating, server, dependencies }
   return { scope_id: scope.id, label: scope.label, applies_when: scope.applies_when, feature, cells, capabilities }
 }
 
 export function assessCells(entry: Entry) {
   const scope = entry.scopes?.find(({ id }) => id === entry.headline_scope)
-  const method = { version: 2, policy_date: "2026-12-03", dependency_fragment: "#dependencies" }
+  const method = { version: 2, policy_date: "2026-12-03", dependency_fragment: "#dependencies" } as const
   if (scope) return { ...method, ...scopeAssessment(entry, scope) }
   const nonCrypto = entry.uses_public_key_crypto === "no" &&
     entry.key_exchange.status === "not-applicable" && entry.signatures.status === "not-applicable"
-  const label = nonCrypto ? "Documented package operation" : "Operation unreviewed"
+  const label = nonCrypto ? "Documented operation" : "Operation unreviewed"
   const cell = projectCell(label, nonCrypto ? "not-applicable" : "unknown",
     nonCrypto ? entry.key_exchange.note || entry.summary : "This role and operation have not been assessed.")
   return {
