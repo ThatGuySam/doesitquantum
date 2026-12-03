@@ -45,6 +45,13 @@ confidence: "primary"
 statement_hosts:
   - "github.com/rustls"
 statements:
+  - url: "https://github.com/rustls/rustls/releases/tag/v/0.23.48"
+    title: "Rustls 0.23.48 release notes"
+    published: "2026-12-03"
+    accessed: "2026-12-03"
+    quote: "The aws-lc-rs provider now prefers X25519MLKEM768 key exchange regardless of crate features."
+    publisher: "Rustls"
+    kind: "release-notes"
   - url: "https://github.com/rustls/rustls/releases/tag/v%2F0.23.44"
     title: "Release 0.23.44 · rustls/rustls"
     publisher: "rustls"
@@ -72,6 +79,7 @@ Check the recorded algorithm, minimum version and provider for the feature you u
 
 ## Official statements
 
+- [Rustls 0.23.48 release notes](<https://github.com/rustls/rustls/releases/tag/v/0.23.48>) · 2026-12-03
 - [Release 0.23.44 · rustls/rustls](<https://github.com/rustls/rustls/releases/tag/v%2F0.23.44>) · 2026-09-07
 - [Release 0.23.27 · rustls/rustls](<https://github.com/rustls/rustls/releases/tag/v%2F0.23.27>) · 2025-05-05
 - [Release 0.23.22 · rustls/rustls](<https://github.com/rustls/rustls/releases/tag/v%2F0.23.22>) · 2025-01-30

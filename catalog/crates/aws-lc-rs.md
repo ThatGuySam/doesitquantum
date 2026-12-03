@@ -40,6 +40,13 @@ confidence: "primary"
 statement_hosts:
   - "github.com/aws"
 statements:
+  - url: "https://github.com/aws/aws-lc-rs/releases/tag/v1.18.0"
+    title: "AWS-LC for Rust 1.18.0 release notes"
+    published: "2026-08-07"
+    accessed: "2026-12-03"
+    quote: "The ML-DSA signature APIs are now stable"
+    publisher: "AWS"
+    kind: "release-notes"
   - url: "https://github.com/aws/aws-lc-rs/releases/tag/v1.10.0"
     title: "Release aws-lc-rs v1.10.0 · aws/aws-lc-rs"
     publisher: "aws"
@@ -53,4 +60,5 @@ Check the recorded algorithm, minimum version and provider for the feature you u
 
 ## Official statements
 
+- [AWS-LC for Rust 1.18.0 release notes](<https://github.com/aws/aws-lc-rs/releases/tag/v1.18.0>) · 2026-08-07
 - [Release aws-lc-rs v1.10.0 · aws/aws-lc-rs](<https://github.com/aws/aws-lc-rs/releases/tag/v1.10.0>) · 2024-10-03

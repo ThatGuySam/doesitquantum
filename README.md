@@ -25,11 +25,11 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 | Status | Headline | Key exchange | Signatures |
 | --- | ---: | ---: | ---: |
 | ✅ Post-quantum by default | 127 | 118 | 13 |
-| 🔶 Available with setup | 87 | 64 | 108 |
-| ❌ Not post-quantum | 98 | 66 | 142 |
+| 🔶 Available with setup | 88 | 65 | 108 |
+| ❌ Not post-quantum | 99 | 67 | 142 |
 | 🟠 Needs more info | 20 | 21 | 3 |
 | ➖ Not applicable | 438 | 509 | 461 |
-| ❓ Unknown | 186 | 184 | 235 |
+| ❓ Unknown | 184 | 182 | 235 |
 | 🟡 Partly | 6 | — | — |
 
 ### Cloud
@@ -826,7 +826,7 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 - ➖ **[aho-corasick](https://doesitquantum.com/crates/aho-corasick/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/crates/aho-corasick.md)
 - ➖ **[anyhow](https://doesitquantum.com/crates/anyhow/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/crates/anyhow.md)
 - ➖ **[autocfg](https://doesitquantum.com/crates/autocfg/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/crates/autocfg.md)
-- 🔶 **[aws-lc-rs](https://doesitquantum.com/crates/aws-lc-rs/)** · Key exchange: available with setup since 1.10.0 · 🔶 Signatures: available with setup since 1.13.0 · [Roles unknown](https://doesitquantum.com/crates/aws-lc-rs/#dependencies) · [aws/aws-lc-rs v1.13.0 release notes](<https://github.com/aws/aws-lc-rs/releases/tag/v1.13.0>) · [Release aws-lc-rs v1.10.0](<https://github.com/aws/aws-lc-rs/releases/tag/v1.10.0>) · [Entry](catalog/crates/aws-lc-rs.md)
+- 🔶 **[aws-lc-rs](https://doesitquantum.com/crates/aws-lc-rs/)** · Key exchange: available with setup since 1.10.0 · 🔶 Signatures: available with setup since 1.13.0 · [Roles unknown](https://doesitquantum.com/crates/aws-lc-rs/#dependencies) · [AWS-LC for Rust 1.18.0 release notes](<https://github.com/aws/aws-lc-rs/releases/tag/v1.18.0>) · [Release aws-lc-rs v1.10.0](<https://github.com/aws/aws-lc-rs/releases/tag/v1.10.0>) · [Entry](catalog/crates/aws-lc-rs.md)
 - ➖ **[base64](https://doesitquantum.com/crates/base64/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/crates/base64.md)
 - ➖ **[bitflags](https://doesitquantum.com/crates/bitflags/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/crates/bitflags.md)
 - ➖ **[block-buffer](https://doesitquantum.com/crates/block-buffer/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/crates/block-buffer.md)
@@ -907,10 +907,10 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 - ❌ **[rsa](https://doesitquantum.com/crates/rsa/)** · Key exchange: not post-quantum · ❌ Signatures: not post-quantum · [Roles unknown](https://doesitquantum.com/crates/rsa/#dependencies) · [RustCrypto RSA README](<https://raw.githubusercontent.com/RustCrypto/RSA/master/README.md>) · [Entry](catalog/crates/rsa.md)
 - ✅ **[russh](https://doesitquantum.com/crates/russh/)** · Key exchange: post-quantum by default since 0.54.6 · ❌ Signatures: not post-quantum · [Roles unknown](https://doesitquantum.com/crates/russh/#dependencies) · [Eugeny/russh v0.54.6 release notes](<https://github.com/Eugeny/russh/releases/tag/v0.54.6>) · [Entry](catalog/crates/russh.md)
 - 🟠 **[Rust native-tls](https://doesitquantum.com/crates/native-tls/)** · Key exchange: needs more info · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/crates/native-tls/#dependencies) · [Entry](catalog/crates/native-tls.md)
-- ❓ **[rust-crypto](https://doesitquantum.com/crates/rust-crypto/)** · Key exchange: unknown · ❌ Signatures: not post-quantum · [Roles unknown](https://doesitquantum.com/crates/rust-crypto/#dependencies) · [raw.githubusercontent.com](<https://raw.githubusercontent.com/DaGenix/rust-crypto/master/src/lib.rs>) · [Entry](catalog/crates/rust-crypto.md)
+- ❌ **[rust-crypto](https://doesitquantum.com/crates/rust-crypto/)** · Key exchange: not post-quantum · ❌ Signatures: not post-quantum · [Roles unknown](https://doesitquantum.com/crates/rust-crypto/#dependencies) · [raw.githubusercontent.com](<https://raw.githubusercontent.com/DaGenix/rust-crypto/master/src/lib.rs>) · [Entry](catalog/crates/rust-crypto.md)
 - ➖ **[rustc-hash](https://doesitquantum.com/crates/rustc-hash/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/crates/rustc-hash.md)
 - ➖ **[rustix](https://doesitquantum.com/crates/rustix/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/crates/rustix.md)
-- ✅ **[rustls](https://doesitquantum.com/crates/rustls/)** · Key exchange: post-quantum by default since 0.23.27 · 🔶 Signatures: available with setup since 0.23.44 · [Roles unknown](https://doesitquantum.com/crates/rustls/#dependencies) · [Release 0.23.44](<https://github.com/rustls/rustls/releases/tag/v%2F0.23.44>) · [Release 0.23.27](<https://github.com/rustls/rustls/releases/tag/v%2F0.23.27>) · [Entry](catalog/crates/rustls.md)
+- ✅ **[rustls](https://doesitquantum.com/crates/rustls/)** · Key exchange: post-quantum by default since 0.23.27 · 🔶 Signatures: available with setup since 0.23.44 · [Roles unknown](https://doesitquantum.com/crates/rustls/#dependencies) · [Rustls 0.23.48 release notes](<https://github.com/rustls/rustls/releases/tag/v/0.23.48>) · [Release 0.23.44](<https://github.com/rustls/rustls/releases/tag/v%2F0.23.44>) · [Entry](catalog/crates/rustls.md)
 - ❓ **[rustls-platform-verifier](https://doesitquantum.com/crates/rustls-platform-verifier/)** · Key exchange: not applicable · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/crates/rustls-platform-verifier/#dependencies) · [Entry](catalog/crates/rustls-platform-verifier.md)
 - 🔶 **[rustls-post-quantum](https://doesitquantum.com/crates/rustls-post-quantum/)** · Key exchange: available with setup since 0.2.0 · 🔶 Signatures: available with setup since 0.2.3 · [Roles unknown](https://doesitquantum.com/crates/rustls-post-quantum/#dependencies) · [rustls/rustls rustls-post-quantum-v/0.2.0 release notes](<https://github.com/rustls/rustls/releases/tag/rustls-post-quantum-v%2F0.2.0>) · [Release rustls-post-quantum 0.2.4](<https://github.com/rustls/rustls/releases/tag/rustls-post-quantum-v%2F0.2.4>) · [Entry](catalog/crates/rustls-post-quantum.md)
 - 🔶 **[rustls-webpki](https://doesitquantum.com/crates/rustls-webpki/)** · Key exchange: not applicable · 🔶 Signatures: available with setup since 0.103.4 · [Roles unknown](https://doesitquantum.com/crates/rustls-webpki/#dependencies) · [Release 0.103.4](<https://github.com/rustls/webpki/releases/tag/v%2F0.103.4>) · [rustls-webpki 0.103.14 release notes](<https://github.com/rustls/webpki/releases/tag/v/0.103.14>) · [Entry](catalog/crates/rustls-webpki.md)
@@ -942,7 +942,7 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 - ➖ **[toml](https://doesitquantum.com/crates/toml/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/crates/toml.md)
 - ➖ **[toml&#95;datetime](https://doesitquantum.com/crates/toml_datetime/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/crates/toml_datetime.md)
 - ➖ **[toml&#95;edit](https://doesitquantum.com/crates/toml_edit/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/crates/toml_edit.md)
-- ❓ **[tonic](https://doesitquantum.com/crates/tonic/)** · Key exchange: unknown · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/crates/tonic/#dependencies) · [Entry](catalog/crates/tonic.md)
+- 🔶 **[tonic](https://doesitquantum.com/crates/tonic/)** · Key exchange: available with setup · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/crates/tonic/#dependencies) · [Entry](catalog/crates/tonic.md)
 - ➖ **[tracing](https://doesitquantum.com/crates/tracing/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/crates/tracing.md)
 - ➖ **[tracing-core](https://doesitquantum.com/crates/tracing-core/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/crates/tracing-core.md)
 - ➖ **[typenum](https://doesitquantum.com/crates/typenum/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/crates/typenum.md)

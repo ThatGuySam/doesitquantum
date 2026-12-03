@@ -205,3 +205,7 @@
 {"date":"2026-12-03","type":"corrected","ecosystem":"pypi","id":"pycryptodome","summary":"Added first-party post-quantum statements."}
 {"date":"2026-12-03","type":"status","ecosystem":"pypi","id":"webauthn","capability":"signatures","from":"unknown","to":"pq-opt-in","summary":"Register and verify using configured ML-DSA algorithms, a compatible backend and a supporting authenticator. The release supports credential verification, with classical defaults for registration."}
 {"date":"2026-12-03","type":"status","ecosystem":"pypi","id":"pyhpke","capability":"key_exchange","from":"unknown","to":"not-pq","summary":"The PyHPKE 0.6.5 built-in KEM registry contains classical DHKEM schemes."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"crates","id":"rustls","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"crates","id":"aws-lc-rs","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"status","ecosystem":"crates","id":"tonic","capability":"key_exchange","from":"unknown","to":"pq-opt-in","summary":"Enable TLS using tonic's tls-aws-lc feature and resolve Rustls 0.23.48 or later in the 0.23 series. The AWS-LC provider then prefers the hybrid with a compatible peer."}
+{"date":"2026-12-03","type":"status","ecosystem":"crates","id":"rust-crypto","capability":"key_exchange","from":"unknown","to":"not-pq","summary":"The rust-crypto 0.2.36 public-key implementation exposes classical Curve25519 and Ed25519 modules. This covers the DaGenix crate."}
