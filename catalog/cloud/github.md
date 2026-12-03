@@ -42,6 +42,14 @@ statements:
     accessed: "2026-12-03"
     kind: "release-notes"
     quote: "We’re additionally supporting the post-quantum key exchange method mlkem768x25519-sha256 for SSH sessions on github.com and GitHub Enterprise Cloud with Data Residency, except for the U.S. region."
+  - url: "https://github.blog/engineering/platform-security/post-quantum-security-for-ssh-access-on-github/"
+    title: "Post-quantum security for SSH access on GitHub"
+    publisher: "GitHub"
+    published: "2025-09-15"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "We’ll enable the new algorithm on September 17, 2025 for GitHub.com and GitHub Enterprise Cloud with data residency (with the exception of the US region)."
+    target_date: "2025-09-17"
 ---
 
 No. GitHub SSH supports hybrid key exchange and Actions OIDC still advertises RS256.
@@ -49,3 +57,4 @@ No. GitHub SSH supports hybrid key exchange and Actions OIDC still advertises RS
 ## Official statements
 
 - [Security improvements for SSH](<https://github.blog/changelog/2026-09-22-security-improvements-for-ssh/>) · 2026-09-22
+- [Post-quantum security for SSH access on GitHub](<https://github.blog/engineering/platform-security/post-quantum-security-for-ssh-access-on-github/>) · 2025-09-15 · Target 2025-09-17

@@ -40,6 +40,13 @@ confidence: "primary"
 statement_hosts:
   - "letsencrypt.org"
 statements:
+  - url: "https://letsencrypt.org/2026/11/05/sta-pq-funding"
+    title: "€1M from Sovereign Tech Agency to Fuel Post-Quantum Readiness at Let's Encrypt"
+    publisher: "Internet Security Research Group"
+    published: "2026-11-05"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "This investment will help pave the path for free post-quantum Merkle Tree Certificates for people globally."
   - url: "https://letsencrypt.org/2026/06/03/pq-certs"
     title: "A Post-Quantum Future for Let's Encrypt"
     publisher: "Internet Security Research Group"
@@ -54,4 +61,5 @@ Continue automating renewal and track the announced MTC staging and production m
 
 ## Official statements
 
+- [€1M from Sovereign Tech Agency to Fuel Post-Quantum Readiness at Let&#39;s Encrypt](<https://letsencrypt.org/2026/11/05/sta-pq-funding>) · 2026-11-05
 - [A Post-Quantum Future for Let&#39;s Encrypt](<https://letsencrypt.org/2026/06/03/pq-certs>) · 2026-06-03 · Target 2027

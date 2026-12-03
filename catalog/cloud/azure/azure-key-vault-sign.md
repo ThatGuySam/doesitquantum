@@ -49,6 +49,13 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "Managed HSM supports RSA, Elliptic Curve, and symmetric (AES) keys."
+  - url: "https://learn.microsoft.com/en-us/dotnet/api/azure.security.keyvault.keys.cryptography.cryptographyclient?view=azure-dotnet"
+    title: "CryptographyClient Class (Azure.Security.KeyVault.Keys.Cryptography) - Azure for .NET Developers"
+    publisher: "Microsoft Azure"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Signs a message using a post-quantum ML-DSA (AKP) key."
 ---
 
 Check the Key Vault and Managed HSM algorithm tables before selecting a signing service.
@@ -56,3 +63,4 @@ Check the Key Vault and Managed HSM algorithm tables before selecting a signing 
 ## Official statements
 
 - [Key types, algorithms, and operations - Azure Key Vault Managed HSM](<https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/about-keys-details>) · read 2026-12-03
+- [CryptographyClient Class &#40;Azure.Security.KeyVault.Keys.Cryptography&#41; - Azure for .NET Developers](<https://learn.microsoft.com/en-us/dotnet/api/azure.security.keyvault.keys.cryptography.cryptographyclient?view=azure-dotnet>) · read 2026-12-03

@@ -38,6 +38,14 @@ statements:
     accessed: "2026-12-03"
     kind: "announcement"
     quote: "As of August 12, 2026, end-to-end post-quantum cryptography (PQC) is generally available (GA) across the Akamai Enhanced TLS network."
+  - url: "https://www.akamai.com/blog/security/post-quantum-cryptography-whats-next-edge-security"
+    title: "Post-Quantum Cryptography: What’s Next for Edge Security"
+    publisher: "Akamai"
+    published: "2026-07-15"
+    accessed: "2026-12-03"
+    kind: "roadmap"
+    quote: "At Akamai, we are evaluating our global roadmap to match this reality, including offering PQC certificates by 2029."
+    target_date: "2029"
   - url: "https://techdocs.akamai.com/property-mgr/docs/pqc-client-to-edge"
     title: "Post Quantum Cryptography (PQC) Client to Edge"
     publisher: "Akamai"
@@ -52,4 +60,5 @@ No. Akamai enables hybrid viewer TLS on eligible hostnames and requires a settin
 ## Official statements
 
 - [Future-Proofing the Internet: Akamai Achieves End-to-End PQC](<https://www.akamai.com/blog/security/2026/aug/future-proofing-internet-akamai-achieves-end-to-end-pqc>) · 2026-08-19
+- [Post-Quantum Cryptography: What’s Next for Edge Security](<https://www.akamai.com/blog/security/post-quantum-cryptography-whats-next-edge-security>) · 2026-07-15 · Target 2029
 - [Post Quantum Cryptography &#40;PQC&#41; Client to Edge](<https://techdocs.akamai.com/property-mgr/docs/pqc-client-to-edge>) · read 2026-12-03
