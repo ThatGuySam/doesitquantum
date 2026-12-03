@@ -2,46 +2,41 @@
 schema_version: 1
 id: "rustls"
 name: "rustls"
-kind: "software"
+kind: "package"
 ecosystem: "crates"
-vendor: "rustls Project"
+vendor: "rustls"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-default"
   since_version: "0.23.27"
   algorithm: "X25519MLKEM768"
-  note: "inherits from: aws-lc via aws-lc-rs; rustls 0.23.22 added the built-in option and 0.23.27 prefers it with default features."
+  note: "The aws-lc-rs provider offered it at lower priority in 0.23.22 and prefers it by default from 0.23.27."
   sources:
-    - url: "https://api.github.com/repos/rustls/rustls/releases/tags/v/0.23.27"
-      title: "api.github.com/repos/rustls/rustls/releases/tags/v/0.23.27"
+    - url: "https://github.com/rustls/rustls/releases/tag/v%2F0.23.27"
+      title: "rustls/rustls v/0.23.27 release notes"
       published: "2025-05-05"
       accessed: "2026-12-03"
       quote: "Prefer post-quantum key exchange algorithms by default."
-    - url: "https://raw.githubusercontent.com/rustls/rustls/v/0.23.27/rustls/src/crypto/aws_lc_rs/mod.rs"
-      title: "raw.githubusercontent.com/rustls/rustls/v/0.23.27/rustls/src/crypto/aws_lc_rs/mod.rs"
-      published: null
+    - url: "https://github.com/rustls/rustls/releases/tag/v%2F0.23.22"
+      title: "rustls/rustls v/0.23.22 release notes"
+      published: "2025-01-30"
       accessed: "2026-12-03"
-      quote: "#[cfg(feature = \"prefer-post-quantum\")] kx_group::X25519MLKEM768"
-    - url: "https://docs.rs/rustls-post-quantum/latest/rustls_post_quantum/"
-      title: "rustls_post_quantum - Rust"
-      published: null
-      accessed: "2026-12-03"
-      quote: "In rustls 0.23.22 and later, you can use rustls’ prefer-post-quantum feature"
+      quote: "This is supported by default, but offered at a low algorithm negotiation priority"
 signatures:
-  status: "pq-opt-in"
-  since_version: null
+  status: "pq-default"
+  since_version: "0.23.44"
   algorithm: "ML-DSA"
-  note: "Requires the separate rustls-post-quantum provider and its experimental feature."
+  note: "The default aws-lc-rs provider enables ML-DSA with compatible certificates and peers."
   sources:
-    - url: "https://docs.rs/rustls-post-quantum/latest/rustls_post_quantum/"
-      title: "rustls_post_quantum - Rust"
-      published: null
+    - url: "https://github.com/rustls/rustls/releases/tag/v%2F0.23.44"
+      title: "rustls/rustls v/0.23.44 release notes"
+      published: "2026-09-07"
       accessed: "2026-12-03"
-      quote: "aws-lc-rs-unstable: adds support for three variants of the experimental ML-DSA signature algorithm."
-summary: "Check the selected crypto provider and Cargo features."
+      quote: "Support for post-quantum secure ML-DSA certificates is now enabled by default"
+summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 ---
 
-Check the selected crypto provider and Cargo features.
+Check the recorded algorithm, minimum version and provider for the feature you use.

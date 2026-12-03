@@ -13,3 +13,9 @@
 {"date":"2026-12-03","type":"status","ecosystem":"tool","id":"firefox","capability":"signatures","from":"not-pq","to":"unknown","summary":"Signatures for Mozilla Firefox changed to unknown in the source review."}
 {"date":"2026-12-03","type":"status","ecosystem":"tool","id":"safari","capability":"signatures","from":"not-pq","to":"unknown","summary":"Signatures for Safari changed to unknown in the source review."}
 {"date":"2026-12-03","type":"status","ecosystem":"vpn","id":"tailscale","capability":"signatures","from":"not-applicable","to":"unknown","summary":"Signatures for Tailscale changed to unknown in the source review."}
+{"date":"2026-12-03","type":"added","ecosystem":"crates","id":"*","summary":"Merged 140 crates package research entries (10 unverified)."}
+{"date":"2026-12-03","type":"added","ecosystem":"go","id":"*","summary":"Merged 134 go package research entries (38 unverified)."}
+{"date":"2026-12-03","type":"added","ecosystem":"npm","id":"*","summary":"Merged 115 npm package research entries (13 unverified)."}
+{"date":"2026-12-03","type":"added","ecosystem":"pypi","id":"*","summary":"Merged 133 pypi package research entries (29 unverified)."}
+{"date":"2026-12-03","type":"added","ecosystem":"rubygems","id":"*","summary":"Merged 141 rubygems package research entries (42 unverified)."}
+{"date":"2026-12-03","type":"status","ecosystem":"crates","id":"rustls","capability":"signatures","from":"pq-opt-in","to":"pq-default","summary":"Updated signatures for rustls from verified package research."}

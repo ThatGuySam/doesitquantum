@@ -1,0 +1,37 @@
+---
+schema_version: 1
+id: "rustls-post-quantum"
+name: "rustls-post-quantum"
+kind: "package"
+ecosystem: "crates"
+vendor: "rustls"
+parent: null
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "pq-opt-in"
+  since_version: "0.2.0"
+  algorithm: "X25519MLKEM768 and ML-KEM-768"
+  note: "Select the provider. The earlier 0.1.0 release used draft Kyber."
+  sources:
+    - url: "https://github.com/rustls/rustls/releases/tag/rustls-post-quantum-v%2F0.2.0"
+      title: "rustls/rustls rustls-post-quantum-v/0.2.0 release notes"
+      published: "2024-12-11"
+      accessed: "2026-12-03"
+      quote: "Support MLKEM768 separately"
+signatures:
+  status: "pq-opt-in"
+  since_version: "0.2.4"
+  algorithm: "ML-DSA"
+  note: "Enable aws-lc-rs-unstable. Version 0.2.3 added experimental verification only."
+  sources:
+    - url: "https://github.com/rustls/rustls/releases/tag/rustls-post-quantum-v%2F0.2.4"
+      title: "rustls/rustls rustls-post-quantum-v/0.2.4 release notes"
+      published: "2025-09-23"
+      accessed: "2026-12-03"
+      quote: "Support using ML-DSA keys for signing when the aws-lc-rs-unstable feature is enabled."
+summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Check the recorded algorithm, minimum version and provider for the feature you use.

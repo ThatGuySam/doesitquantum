@@ -1,0 +1,37 @@
+---
+schema_version: 1
+id: "heck"
+name: "heck"
+kind: "package"
+ecosystem: "crates"
+vendor: "withoutboats"
+parent: null
+uses_public_key_crypto: "no"
+key_exchange:
+  status: "not-applicable"
+  since_version: null
+  algorithm: null
+  note: ""
+  sources:
+    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+      title: "crates.io publisher metadata for heck"
+      published: null
+      accessed: "2026-12-03"
+      quote: "heck is a case conversion library."
+signatures:
+  status: "not-applicable"
+  since_version: null
+  algorithm: null
+  note: ""
+  sources:
+    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+      title: "crates.io publisher metadata for heck"
+      published: null
+      accessed: "2026-12-03"
+      quote: "heck is a case conversion library."
+summary: "No public-key cryptography in the package’s documented role."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+No public-key cryptography in the package’s documented role.

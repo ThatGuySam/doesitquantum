@@ -1,0 +1,37 @@
+---
+schema_version: 1
+id: "golang.org/x/crypto/ssh"
+name: "golang.org/x/crypto/ssh"
+kind: "package"
+ecosystem: "go"
+vendor: "Go project"
+parent: null
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "pq-default"
+  since_version: "v0.38.0"
+  algorithm: "mlkem768x25519-sha256"
+  note: "The first tagged SSH implementation requires Go 1.24 or later."
+  sources:
+    - url: "https://raw.githubusercontent.com/golang/crypto/v0.38.0/ssh/mlkem.go"
+      title: "raw.githubusercontent.com · mlkem.go"
+      published: null
+      accessed: "2026-12-03"
+      quote: "mlkem768x25519-sha256"
+signatures:
+  status: "pq-default"
+  since_version: "v0.58.0"
+  algorithm: "ssh-mldsa-44, ssh-mldsa-65 and ssh-mldsa-87"
+  note: "Requires Go 1.27 or later and compatible credentials. The algorithms follow classical keys in preference."
+  sources:
+    - url: "https://github.com/golang/crypto/commit/4465db3225a5d7b6f86e015ad0a10ab81342aca1"
+      title: "ssh: add the ML-DSA public key algorithms"
+      published: "2026-09-29"
+      accessed: "2026-12-03"
+      quote: "They require Go 1.27 and come last in the preference lists,"
+summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Check the recorded algorithm, minimum version and provider for the feature you use.
