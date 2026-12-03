@@ -52,6 +52,20 @@ signatures:
 summary: "The release pocket pairs OpenSSL 3.5.3-1ubuntu2 with OpenSSH 1:10.0p1-5ubuntu5."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "ubuntu.com"
+statements:
+  - url: "https://ubuntu.com/blog/ubuntu-25-10-security-updates"
+    title: "What’s new in security for Ubuntu 25.10?"
+    published: "2025-10-21"
+    accessed: "2026-12-03"
+    quote: "The default TLS configuration prefers hybrid post-quantum KEM groups, balancing future security with present-day compatibility."
+    publisher: "Canonical"
+    kind: "announcement"
 ---
 
 The release pocket pairs OpenSSL 3.5.3-1ubuntu2 with OpenSSH 1:10.0p1-5ubuntu5.
+
+## Official statements
+
+- [What’s new in security for Ubuntu 25.10?](<https://ubuntu.com/blog/ubuntu-25-10-security-updates>) · 2025-10-21

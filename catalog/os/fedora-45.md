@@ -57,6 +57,20 @@ signatures:
 summary: "The stable package index pairs OpenSSL 4.0.3-1.fc45 with OpenSSH 10.6p1-1.fc45."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "packages.fedoraproject.org"
+statements:
+  - url: "https://packages.fedoraproject.org/pkgs/crypto-policies/crypto-policies/fedora-45.html"
+    title: "Fedora 45 crypto-policies changelog"
+    published: null
+    accessed: "2026-12-03"
+    quote: "- nss: enable ML-DSA"
+    publisher: "Fedora Project"
+    kind: "release-notes"
 ---
 
 The stable package index pairs OpenSSL 4.0.3-1.fc45 with OpenSSH 10.6p1-1.fc45.
+
+## Official statements
+
+- [Fedora 45 crypto-policies changelog](<https://packages.fedoraproject.org/pkgs/crypto-policies/crypto-policies/fedora-45.html>) · read 2026-12-03

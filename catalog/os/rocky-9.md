@@ -47,6 +47,20 @@ signatures:
 summary: "The BaseOS x86_64 index pairs OpenSSL 3.5.9 with OpenSSH 9.9p1."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "rockylinux.org"
+statements:
+  - url: "https://rockylinux.org/news/rocky-linux-9-8-ga-release"
+    title: "Rocky Linux 9.8 Available Now"
+    published: "2026-05-27"
+    accessed: "2026-12-03"
+    quote: "GnuTLS 3.8.10 with ML-KEM hybrid key exchange and ML-DSA post-quantum (PQ) algorithms"
+    publisher: "Rocky Linux"
+    kind: "release-notes"
 ---
 
 The BaseOS x86_64 index pairs OpenSSL 3.5.9 with OpenSSH 9.9p1.
+
+## Official statements
+
+- [Rocky Linux 9.8 Available Now](<https://rockylinux.org/news/rocky-linux-9-8-ga-release>) · 2026-05-27

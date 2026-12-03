@@ -161,3 +161,12 @@
 {"date":"2026-12-03","type":"corrected","id":"gcp-origin","ecosystem":"cloud","summary":"Added sourced client, server and dependency assessments for Load balancer to backend. The catalog’s capability statuses are unchanged."}
 {"date":"2026-12-03","type":"corrected","id":"aws-kms-sign","ecosystem":"cloud","summary":"Added sourced client, server and dependency assessments for KMS Sign operation. The catalog’s capability statuses are unchanged."}
 {"date":"2026-12-03","type":"corrected","id":"does-it-quantum","ecosystem":"web","summary":"Added sourced client, server and dependency assessments for Visitor HTTPS. The catalog’s capability statuses are unchanged."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"os","id":"ubuntu-26-10","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"os","id":"ubuntu-26-04","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"os","id":"ubuntu-25-10","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"os","id":"rhel-10","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"os","id":"alma-9","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"os","id":"rocky-9","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"os","id":"fedora-45","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"os","id":"ios-26","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"os","id":"macos-26","summary":"Added first-party post-quantum statements."}

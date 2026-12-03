@@ -39,6 +39,7 @@ last_verified: "2026-12-03"
 confidence: "primary"
 statement_hosts:
   - "support.apple.com"
+  - "developer.apple.com"
 statements:
   - url: "https://support.apple.com/en-us/122756"
     title: "Prepare your network for quantum-secure encryption in TLS - Apple Support"
@@ -47,6 +48,13 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "In iOS 26, iPadOS 26, macOS Tahoe 26, and visionOS 26, TLS-protected connections will automatically advertise support for hybrid, quantum-secure key exchange in TLS 1.3."
+  - url: "https://developer.apple.com/videos/play/wwdc2025/314/"
+    title: "Get ahead with quantum-secure cryptography"
+    published: null
+    accessed: "2026-12-03"
+    quote: "CryptoKit now also supports ML-DSA as a signature API."
+    publisher: "Apple"
+    kind: "documentation"
 ---
 
 Check system TLS separately from iMessage PQ3 and third-party TLS stacks.
@@ -54,3 +62,4 @@ Check system TLS separately from iMessage PQ3 and third-party TLS stacks.
 ## Official statements
 
 - [Prepare your network for quantum-secure encryption in TLS - Apple Support](<https://support.apple.com/en-us/122756>) · 2026-06-18
+- [Get ahead with quantum-secure cryptography](<https://developer.apple.com/videos/play/wwdc2025/314/>) · read 2026-12-03

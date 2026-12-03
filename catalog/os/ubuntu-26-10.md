@@ -52,6 +52,29 @@ signatures:
 summary: "The release pocket pairs OpenSSL 4.0.3-1ubuntu1 with OpenSSH 1:10.5p1-1ubuntu2."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "ubuntu.com"
+  - "documentation.ubuntu.com"
+statements:
+  - url: "https://ubuntu.com/blog/ubuntu-26-10-security"
+    title: "What’s new in security for Ubuntu 26.10?"
+    published: "2026-10-06"
+    accessed: "2026-12-03"
+    quote: "Hybrid post-quantum key exchange remains the default."
+    publisher: "Canonical"
+    kind: "announcement"
+  - url: "https://documentation.ubuntu.com/release-notes/26.10/"
+    title: "Ubuntu 26.10 release notes"
+    published: null
+    accessed: "2026-12-03"
+    quote: "Post-quantum cryptography support (ML-DSA, SLH-DSA, and FALCON key generation, signing, and verification)."
+    publisher: "Canonical"
+    kind: "release-notes"
 ---
 
 The release pocket pairs OpenSSL 4.0.3-1ubuntu1 with OpenSSH 1:10.5p1-1ubuntu2.
+
+## Official statements
+
+- [What’s new in security for Ubuntu 26.10?](<https://ubuntu.com/blog/ubuntu-26-10-security>) · 2026-10-06
+- [Ubuntu 26.10 release notes](<https://documentation.ubuntu.com/release-notes/26.10/>) · read 2026-12-03

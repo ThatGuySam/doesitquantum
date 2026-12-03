@@ -54,7 +54,15 @@ last_verified: "2026-12-03"
 confidence: "primary"
 statement_hosts:
   - "ubuntu.com"
+  - "documentation.ubuntu.com"
 statements:
+  - url: "https://ubuntu.com/blog/upgrade-your-desktop-ubuntu-26-04-lts"
+    title: "Upgrade your desktop: Ubuntu 26.04.1 LTS is now available"
+    published: "2026-09-29"
+    accessed: "2026-12-03"
+    quote: "Cryptographic defaults in Ubuntu 26.04 LTS are post-quantum aware: hybrid post-quantum key exchange is enabled by default, and legacy cipher support has been fully retired."
+    publisher: "Canonical"
+    kind: "announcement"
   - url: "https://ubuntu.com/blog/ubuntu-26-04-lts-security-updates"
     title: "What’s new in security for Ubuntu 26.04 LTS? | Ubuntu"
     publisher: "Canonical"
@@ -62,10 +70,19 @@ statements:
     accessed: "2026-12-03"
     kind: "announcement"
     quote: "Hybrid post-quantum key exchange (mlkem768x25519-sha256) available by default"
+  - url: "https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/"
+    title: "Ubuntu 26.04 LTS summary"
+    published: null
+    accessed: "2026-12-03"
+    quote: "Support for post-quantum cryptography (PQC) algorithms (ML-KEM, ML-DSA and SLH-DSA)"
+    publisher: "Canonical"
+    kind: "release-notes"
 ---
 
 The release pocket pairs OpenSSL 3.5.5-1ubuntu3 with OpenSSH 1:10.2p1-2ubuntu3.
 
 ## Official statements
 
+- [Upgrade your desktop: Ubuntu 26.04.1 LTS is now available](<https://ubuntu.com/blog/upgrade-your-desktop-ubuntu-26-04-lts>) · 2026-09-29
 - [What’s new in security for Ubuntu 26.04 LTS? &#124; Ubuntu](<https://ubuntu.com/blog/ubuntu-26-04-lts-security-updates>) · 2026-04-10
+- [Ubuntu 26.04 LTS summary](<https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/>) · read 2026-12-03

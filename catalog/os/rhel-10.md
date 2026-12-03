@@ -49,7 +49,22 @@ last_verified: "2026-12-03"
 confidence: "primary"
 statement_hosts:
   - "access.redhat.com"
+  - "www.redhat.com"
 statements:
+  - url: "https://www.redhat.com/en/blog/whats-new-post-quantum-cryptography-rhel-101"
+    title: "What’s new in post-quantum cryptography in RHEL 10.1"
+    published: "2026-02-04"
+    accessed: "2026-12-03"
+    quote: "This means TLS and SSH connections from and to RHEL 10.1 or later will automatically use post-quantum key exchange where available."
+    publisher: "Red Hat"
+    kind: "announcement"
+  - url: "https://www.redhat.com/en/blog/post-quantum-cryptography-red-hat-enterprise-linux-10"
+    title: "Post-quantum cryptography in Red Hat Enterprise Linux 10"
+    published: "2025-05-20"
+    accessed: "2026-12-03"
+    quote: "In RHEL 10.0, ML-KEM is available for Transport Layer Security (TLS) connections in OpenSSL, GnuTLS and NSS, and for SSH connections in OpenSSH."
+    publisher: "Red Hat"
+    kind: "documentation"
   - url: "https://access.redhat.com/security/pqc/rhel"
     title: "Red Hat Enterprise Linux - Post-Quantum Cryptography - Red Hat Customer Portal"
     publisher: "Red Hat"
@@ -63,4 +78,6 @@ Red Hat’s public UBI BaseOS index pairs OpenSSL 3.5.9 with OpenSSH 9.9p1.
 
 ## Official statements
 
+- [What’s new in post-quantum cryptography in RHEL 10.1](<https://www.redhat.com/en/blog/whats-new-post-quantum-cryptography-rhel-101>) · 2026-02-04
+- [Post-quantum cryptography in Red Hat Enterprise Linux 10](<https://www.redhat.com/en/blog/post-quantum-cryptography-red-hat-enterprise-linux-10>) · 2025-05-20
 - [Red Hat Enterprise Linux - Post-Quantum Cryptography - Red Hat Customer Portal](<https://access.redhat.com/security/pqc/rhel>) · read 2026-12-03
