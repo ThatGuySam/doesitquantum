@@ -1,9 +1,10 @@
 import { assessEntry } from "../packages/cli/src/verdict"
 import { type CatalogItem, entryKey } from "./markdown"
-import { type Capability, isStatus, type Status, STATUS_LABELS } from "./schema"
+import { type Capability, type Entry, isStatus, type Status, STATUS_LABELS } from "./schema"
 
 const START = "<!-- BEGIN GENERATED CATALOG -->"
 const END = "<!-- END GENERATED CATALOG -->"
+const MAX_README_BYTES = 500 * 1024
 const compare = new Intl.Collator("en").compare
 
 const ECOSYSTEMS = new Map([
@@ -24,23 +25,27 @@ const ECOSYSTEMS = new Map([
   ["web", "Websites"],
 ])
 
-const EMOJI: Record<Status, string> = {
+type HeadlineStatus = Status | "partly"
+
+const EMOJI: Record<HeadlineStatus, string> = {
   "pq-default": "✅",
   "pq-opt-in": "🔶",
   "not-pq": "❌",
   "needs-info": "🟠",
   unknown: "❓",
   "not-applicable": "➖",
+  partly: "🟡",
 }
 
 function text(value: string): string {
   return value
+    .trim()
     .replace(/\s+/g, " ")
     .replace(/[!"#&'()*+<>[\]_\x60\\|]/g, (char) => `&#${char.charCodeAt(0)};`)
 }
 
 function statusLabel(capability: Capability, status: Status): string {
-  const name = STATUS_LABELS[status]
+  const name = STATUS_LABELS[status].toLowerCase()
   return capability.since_version && status === capability.status
     ? `${name} since ${text(capability.since_version)}`
     : name
@@ -48,6 +53,34 @@ function statusLabel(capability: Capability, status: Status): string {
 
 function urlPath(path: string): string {
   return path.split("/").map(encodeURIComponent).join("/")
+}
+
+function assessCatalog(items: CatalogItem[]) {
+  const byKey = new Map(items.map(({ entry }) => [entryKey(entry), entry]))
+  const byId = Map.groupBy(items, ({ entry }) => entry.id)
+  return items.map((item) => {
+    const { entry } = item
+    const candidates = entry.parent === null ? [] : (byId.get(entry.parent) ?? [])
+    const parent = entry.parent === null
+      ? undefined
+      : (byKey.get(`${entry.ecosystem}/${entry.parent}`) ??
+        (candidates.length === 1 ? candidates[0]?.entry : undefined))
+    const { keyExchange, signatures } = assessEntry(entry, entry.vendor ?? parent?.name ?? entry.name)
+    const headline = keyExchange.status === "not-applicable" ? signatures.status : keyExchange.status
+    return { ...item, parent, keyExchange, signatures, headline }
+  })
+}
+
+function providerAnswer(products: ReturnType<typeof assessCatalog>): {
+  status: HeadlineStatus
+  phrase: string
+} {
+  const count = products.filter(({ headline }) => headline === "pq-default").length
+  const total = products.length
+  const coverage = `${count} of ${total} products`
+  if (count === total) return { status: "pq-default", phrase: `Yes · ${coverage} post-quantum by default` }
+  if (count === 0) return { status: "not-pq", phrase: `Not yet · ${coverage} post-quantum by default` }
+  return { status: "partly", phrase: `Partly · ${coverage} post-quantum by default` }
 }
 
 export function generateReadme(readme: string, items: CatalogItem[]): string {
@@ -62,46 +95,58 @@ export function generateReadme(readme: string, items: CatalogItem[]): string {
     throw new Error("README must contain one ordered pair of generated catalog markers")
   }
 
-  const byKey = new Map(items.map(({ entry }) => [entryKey(entry), entry.name]))
-  const byId = new Map(items.map(({ entry }) => [entry.id, entry.name]))
+  const assessments = assessCatalog(items)
+  const productsByParent = Map.groupBy(assessments, ({ parent }) => parent)
+  const headlineCounts = new Map<HeadlineStatus, number>()
   const keyExchangeCounts = new Map<Status, number>()
   const signatureCounts = new Map<Status, number>()
-  const rows = items.map(({ entry, path }) => {
-    const parent = entry.parent === null
-      ? undefined
-      : (byKey.get(`${entry.ecosystem}/${entry.parent}`) ?? byId.get(entry.parent))
-    const { keyExchange, signatures } = assessEntry(entry, entry.vendor ?? parent ?? entry.name)
+  const rows = assessments.map(({ entry, path, parent, keyExchange, signatures, headline }) => {
+    const products = productsByParent.get(entry)
+    const provider = entry.kind === "cloud-service" && products?.length ? providerAnswer(products) : undefined
+    const status = provider?.status ?? headline
+    headlineCounts.set(status, (headlineCounts.get(status) ?? 0) + 1)
     keyExchangeCounts.set(keyExchange.status, (keyExchangeCounts.get(keyExchange.status) ?? 0) + 1)
     signatureCounts.set(signatures.status, (signatureCounts.get(signatures.status) ?? 0) + 1)
     const site = `https://doesitquantum.com/${urlPath(entryKey(entry))}/`
-    const row = `- **[${text(entry.name)}](${site})** · Key exchange: ${EMOJI[keyExchange.status]} ${statusLabel(entry.key_exchange, keyExchange.status)} · Signatures: ${statusLabel(entry.signatures, signatures.status)} · [Entry](${urlPath(path)})`
-    return { name: entry.name, ecosystem: entry.ecosystem, parent: parent ?? "", row, path }
+    const keyPhrase = `Key exchange: ${statusLabel(entry.key_exchange, keyExchange.status)}`
+    const signaturePhrase = provider
+      ? "📋 Signatures: see products"
+      : `${EMOJI[signatures.status]} Signatures: ${statusLabel(entry.signatures, signatures.status)}`
+    const row = `- ${EMOJI[status]} **[${text(entry.name)}](${site})** · ${provider?.phrase ?? keyPhrase} · ${signaturePhrase} · [Entry](${urlPath(path)})`
+    return { entry, parent, row, path }
   })
 
-  const groups = Map.groupBy(rows, ({ ecosystem }) => ECOSYSTEMS.get(ecosystem) ?? ecosystem)
+  const groups = Map.groupBy(rows, ({ entry }) => entry.ecosystem)
   const lines = [
     `**${items.length} entries across ${groups.size} ecosystems.**`,
     "",
-    "The icon in each row marks key exchange. The table shows counts for both capabilities.",
+    "The first icon marks the headline answer. Key exchange decides the answer, or signatures if key exchange is not applicable. Cloud provider headlines count products that are post-quantum by default. 📋 See products for signature status.",
     "",
-    "| Status | Key exchange | Signatures |",
-    "| --- | ---: | ---: |",
+    "| Status | Headline | Key exchange | Signatures |",
+    "| --- | ---: | ---: | ---: |",
   ]
   for (const status of Object.keys(STATUS_LABELS).filter(isStatus)) {
-    lines.push(`| ${EMOJI[status]} ${STATUS_LABELS[status]} | ${keyExchangeCounts.get(status) ?? 0} | ${signatureCounts.get(status) ?? 0} |`)
+    lines.push(`| ${EMOJI[status]} ${STATUS_LABELS[status]} | ${headlineCounts.get(status) ?? 0} | ${keyExchangeCounts.get(status) ?? 0} | ${signatureCounts.get(status) ?? 0} |`)
   }
+  lines.push(`| ${EMOJI.partly} Partly | ${headlineCounts.get("partly") ?? 0} | — | — |`)
   lines.push("")
 
-  for (const [ecosystem, group] of [...groups].toSorted(([a], [b]) => compare(a, b))) {
-    lines.push(`### ${text(ecosystem)}`, "")
+  const ecosystemName = (ecosystem: string) => ECOSYSTEMS.get(ecosystem) ?? ecosystem
+  const parentName = (entry: Entry | undefined) => entry?.name ?? ""
+  for (const [ecosystem, group] of [...groups].toSorted(([a], [b]) => compare(ecosystemName(a), ecosystemName(b)))) {
+    lines.push(`### ${text(ecosystemName(ecosystem))}`, "")
     const providers = Map.groupBy(group, ({ parent }) => parent)
-    for (const [provider, entries] of [...providers].toSorted(([a], [b]) => compare(a, b))) {
-      if (provider) lines.push(`#### ${text(provider)}`, "")
-      for (const { row } of entries.toSorted((a, b) => compare(a.name, b.name) || compare(a.path, b.path))) {
+    for (const [provider, entries] of [...providers].toSorted(([a], [b]) => compare(parentName(a), parentName(b)))) {
+      if (provider) lines.push(`#### ${text(provider.name)}`, "")
+      for (const { row } of entries.toSorted((a, b) => compare(a.entry.name, b.entry.name) || compare(a.path, b.path))) {
         lines.push(row)
       }
       lines.push("")
     }
   }
-  return `${readme.slice(0, start + START.length)}\n\n${lines.join("\n")}\n${readme.slice(end)}`
+  const rendered = `${readme.slice(0, start + START.length)}\n\n${lines.join("\n")}\n${readme.slice(end)}`
+  if (Buffer.byteLength(rendered) > MAX_README_BYTES) {
+    throw new Error("Generated README exceeds GitHub's 500 KiB limit. Split the catalog by ecosystem.")
+  }
+  return rendered
 }

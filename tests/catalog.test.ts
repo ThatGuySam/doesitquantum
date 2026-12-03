@@ -109,10 +109,75 @@ test("updates only the README between its markers", () => {
   expect(rendered.startsWith("Before\n<!-- BEGIN GENERATED CATALOG -->")).toBe(true)
   expect(rendered.endsWith("<!-- END GENERATED CATALOG -->\nAfter\n")).toBe(true)
   expect(rendered).toContain("### npm")
-  expect(rendered).toContain("| ✅ Post-quantum by default | 1 | 0 |")
-  expect(rendered).toContain("**[Test Product](https://doesitquantum.com/npm/test/)** · Key exchange: ✅ Post-quantum by default since 3.0")
+  expect(rendered).toContain("| ✅ Post-quantum by default | 1 | 1 | 0 |")
+  expect(rendered.split("\n")).toContain(
+    "- ✅ **[Test Product](https://doesitquantum.com/npm/test/)** · Key exchange: post-quantum by default since 3.0 · ❓ Signatures: unknown · [Entry](catalog/npm/test.md)",
+  )
   expect(generateReadme(rendered, [{ entry, path: entryFile(entry) }])).toBe(rendered)
   expect(() => generateReadme("Missing markers", [])).toThrow("markers")
+})
+
+function renderRows(entries: Entry[]): string[] {
+  return generateReadme("<!-- BEGIN GENERATED CATALOG --><!-- END GENERATED CATALOG -->", entries.map(
+    (entry) => ({ entry, path: entryFile(entry) }),
+  )).split("\n")
+}
+
+test("uses signatures for the headline when key exchange is not applicable", () => {
+  const noKeyExchange = { ...entry.signatures, status: "not-applicable" } satisfies Entry["key_exchange"]
+  const signatureOnly: Entry = {
+    ...entry,
+    key_exchange: noKeyExchange,
+    signatures: { ...entry.key_exchange, status: "not-pq", since_version: null },
+  }
+  const neither: Entry = {
+    ...signatureOnly, id: "neither", name: "Neither", signatures: noKeyExchange,
+  }
+  const rows = renderRows([signatureOnly, neither])
+  expect(rows).toContain(
+    "- ❌ **[Test Product](https://doesitquantum.com/npm/test/)** · Key exchange: not applicable · ❌ Signatures: not post-quantum · [Entry](catalog/npm/test.md)",
+  )
+  expect(rows).toContain(
+    "- ➖ **[Neither](https://doesitquantum.com/npm/neither/)** · Key exchange: not applicable · ➖ Signatures: not applicable · [Entry](catalog/npm/neither.md)",
+  )
+  expect(rows).toContain("| ❌ Not post-quantum | 1 | 0 | 1 |")
+})
+
+test.each([
+  { statuses: ["pq-default", "pq-default"], mark: "✅", answer: "Yes", count: 2 },
+  { statuses: ["pq-opt-in", "unknown"], mark: "❌", answer: "Not yet", count: 0 },
+  { statuses: ["pq-default", "unknown"], mark: "🟡", answer: "Partly", count: 1 },
+] satisfies { statuses: Entry["key_exchange"]["status"][]; mark: string; answer: string; count: number }[])(
+  "uses all direct products for the provider's `$answer` answer",
+  ({ statuses, mark, answer, count }) => {
+    const provider: Entry = {
+      ...entry,
+      id: "provider",
+      name: "Test Provider",
+      kind: "cloud-service",
+      ecosystem: "cloud",
+      key_exchange: entry.signatures,
+    }
+    const products = statuses.map((status, index): Entry => ({
+      ...provider,
+      id: `product-${index}`,
+      name: `Product ${index}`,
+      parent: provider.id,
+      key_exchange: { ...entry.key_exchange, status },
+    }))
+    const decoy: Entry = { ...provider, ecosystem: "web" }
+    const otherProduct: Entry = { ...decoy, id: "other-product", parent: decoy.id }
+    const rows = renderRows([provider, ...products, decoy, otherProduct])
+    expect(rows).toContain(
+      `- ${mark} **[Test Provider](https://doesitquantum.com/cloud/provider/)** · ${answer} · ${count} of 2 products post-quantum by default · 📋 Signatures: see products · [Entry](catalog/cloud/provider.md)`,
+    )
+    expect(rows).toContain(`| 🟡 Partly | ${count === 1 ? 1 : 0} | — | — |`)
+  },
+)
+
+test("keeps the generated README within GitHub's UTF-8 byte limit", () => {
+  const tooBig = `<!-- BEGIN GENERATED CATALOG --><!-- END GENERATED CATALOG -->${"😀".repeat(128 * 1024)}`
+  expect(() => generateReadme(tooBig, [])).toThrow("500 KiB")
 })
 
 test("requires an appended line with the actual status transition", () => {
