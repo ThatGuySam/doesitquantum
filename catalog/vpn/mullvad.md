@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "mullvad"
 name: "Mullvad VPN"
 kind: "software"
@@ -74,6 +74,58 @@ statements:
     accessed: "2026-12-03"
     kind: "announcement"
     quote: "The 2025.2 desktop release enables quantum-resistant WireGuard tunnels by default on Windows."
+headline_scope: app-to-relay
+scope_sources:
+  - id: app-defaults
+    url: https://mullvad.net/en/blog/mullvad-review-of-2025
+    title: Mullvad Review of 2025
+    quote: All apps across all platforms now have WireGuard with quantum-resistance enabled by default.
+    published: 2025-12-30
+    accessed: 2026-12-03
+  - id: desktop-default
+    url: https://mullvad.net/en/blog/2025/1/9/quantum-resistant-tunnels-are-now-the-default-on-desktop
+    title: Quantum-resistant tunnels are now the default on desktop
+    quote: The 2025.2 desktop release enables quantum-resistant WireGuard tunnels by default on Windows.
+    published: 2025-01-09
+    accessed: 2026-12-03
+scopes:
+  - id: app-to-relay
+    label: App to relay
+    operation: vpn-tunnel
+    plane: data
+    applies_when: Mullvad’s official app connects to a compatible Mullvad relay with the default tunnel setting.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - app-defaults
+      - desktop-default
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        basis: primary
+        source_refs:
+          - app-defaults
+          - desktop-default
+        note: The official apps enable quantum-resistant WireGuard tunnels by default.
+        since_version: Linux 2024.1 / macOS 2024.5 / Windows 2025.2 / Android 2025.8 / iOS app 2025.9
+        algorithm: WireGuard + ML-KEM and HQC (earlier releases used Classic McEliece)
+      - role: server
+        capability: key_exchange
+        status: needs-info
+        basis: primary
+        source_refs:
+          - app-defaults
+          - desktop-default
+        note: Mullvad documents a working relay path with its official apps. The cited releases give app defaults without defining the default across the relay fleet.
+        since_version: null
+        algorithm: WireGuard + ML-KEM and HQC (earlier releases used Classic McEliece)
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Official Mullvad apps use a post-quantum key exchange by default for WireGuard tunnels to Mullvad relays.

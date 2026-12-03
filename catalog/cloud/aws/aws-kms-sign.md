@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "aws-kms-sign"
 name: "KMS application signing"
 kind: "cloud-service"
@@ -44,6 +44,56 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "AWS KMS supports the ML_DSA_SHAKE_256 signing algorithm for all of the ML-DSA key specs."
+headline_scope: kms-sign
+scope_sources:
+  - id: kms-mldsa
+    url: https://aws.amazon.com/about-aws/whats-new/2025/06/aws-kms-post-quantum-ml-dsa-digital-signatures/
+    title: AWS · KMS ML-DSA signing
+    quote: AWS KMS adds support for post-quantum ML-DSA digital signatures
+    published: null
+    accessed: 2026-12-03
+  - id: kms-key-spec
+    url: https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose-key-spec.html
+    title: AWS KMS · ML-DSA key specification
+    quote: The private key is used for signing data, while the public key is used for verifying the signature.
+    published: null
+    accessed: 2026-12-03
+scopes:
+  - id: kms-sign
+    label: KMS Sign operation
+    operation: signing
+    plane: data
+    applies_when: AWS KMS performs Sign with an ML-DSA key.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - kms-mldsa
+      - kms-key-spec
+    claims:
+      - role: server
+        capability: signatures
+        status: pq-opt-in
+        basis: primary
+        source_refs:
+          - kms-mldsa
+          - kms-key-spec
+        note: Select a matching ML-DSA key to use post-quantum signing in KMS.
+        since_version: 2025-06-13
+        algorithm: ML-DSA-44/65/87
+      - role: server
+        capability: key_exchange
+        status: not-applicable
+        basis: primary
+        source_refs:
+          - kms-key-spec
+        note: This operation signs data. HTTPS transport is a separate scope.
+        since_version: null
+        algorithm: null
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Create an ML-DSA signing key and update verifiers before issuing production signatures.

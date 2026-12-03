@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "fastly"
 name: "Fastly CDN TLS 1.3"
 kind: "cloud-service"
@@ -45,6 +45,39 @@ statements:
     accessed: "2026-12-03"
     kind: "announcement"
     quote: "Customers using TLS v1.3 will automatically benefit from post-quantum key exchange with no required action."
+headline_scope: tls-leg
+scope_sources:
+  - id: tls-policy-1
+    url: https://www.fastly.com/blog/future-proofing-tls-encryption-against-quantum-threats
+    title: Future-Proofing TLS Encryption Against Quantum Threats
+    quote: Customers using TLS v1.3 will automatically benefit from post-quantum key exchange with no required action.
+    published: 2025-04-02
+    accessed: 2026-12-03
+scopes:
+  - id: tls-leg
+    label: Visitor to edge
+    operation: tls
+    plane: data
+    applies_when: Fastly terminates TLS 1.3 for a client that offers ML-KEM.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - tls-policy-1
+    claims:
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        basis: primary
+        source_refs:
+          - tls-policy-1
+        note: Fastly enables hybrid TLS 1.3 key exchange without a customer setting.
+        since_version: rollout began 2025-04
+        algorithm: ML-KEM (vendor does not name the group here)
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Enable a TLS 1.3 configuration and verify the actual client handshake.

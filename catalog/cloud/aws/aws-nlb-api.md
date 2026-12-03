@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "aws-nlb-api"
 name: "Network Load Balancer (CLI, IaC or existing listener)"
 kind: "cloud-service"
@@ -47,6 +47,39 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "Security policies with PQ in their names offer hybrid post-quantum key exchange."
+headline_scope: tls-leg
+scope_sources:
+  - id: tls-policy-1
+    url: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html
+    title: Security policies for your Network Load Balancer - Elastic Load Balancing
+    quote: Security policies with PQ in their names offer hybrid post-quantum key exchange.
+    published: null
+    accessed: 2026-12-03
+scopes:
+  - id: tls-leg
+    label: API-created TLS listener
+    operation: tls
+    plane: data
+    applies_when: A network load balancer TLS listener created programmatically or already in service.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - tls-policy-1
+    claims:
+      - role: server
+        capability: key_exchange
+        status: pq-opt-in
+        basis: primary
+        source_refs:
+          - tls-policy-1
+        note: Select a PQ TLS policy explicitly and check the existing listener’s configuration.
+        since_version: ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09
+        algorithm: X25519MLKEM768
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Set a PQ listener policy explicitly in infrastructure code and inspect existing listeners.

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "cloudflare-edge"
 name: "Proxied website and Pages viewer TLS"
 kind: "cloud-service"
@@ -59,6 +59,39 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "Cloudflare post-quantum key agreements are only supported in protocols based on TLS 1.3 (including HTTP/3)."
+headline_scope: tls-leg
+scope_sources:
+  - id: tls-policy-2
+    url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/
+    title: Post-quantum cryptography (PQC) · Cloudflare SSL/TLS docs
+    quote: all websites and APIs served through Cloudflare over TLS 1.3 support post-quantum hybrid key agreement.
+    published: null
+    accessed: 2026-12-03
+scopes:
+  - id: tls-leg
+    label: Visitor to edge
+    operation: tls
+    plane: data
+    applies_when: Cloudflare proxies the hostname and terminates TLS 1.3 from a compatible client.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - tls-policy-2
+    claims:
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        basis: primary
+        source_refs:
+          - tls-policy-2
+        note: Cloudflare enables hybrid key exchange for compatible clients on the visitor-facing connection.
+        since_version: null
+        algorithm: X25519MLKEM768
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Use a modern TLS 1.3 client on a proxied hostname.

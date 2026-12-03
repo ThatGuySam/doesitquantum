@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "aws-cloudfront"
 name: "CloudFront viewer TLS"
 kind: "cloud-service"
@@ -46,6 +46,39 @@ statements:
     accessed: "2026-12-03"
     kind: "announcement"
     quote: "PQC support is available on all existing security policies by default, requiring no customer configuration."
+headline_scope: tls-leg
+scope_sources:
+  - id: tls-policy-1
+    url: https://aws.amazon.com/about-aws/whats-new/2025/09/amazon-cloudfront-TLS-policy-post-quantum-support/
+    title: Amazon CloudFront launches TLS security policy with post-quantum support - AWS
+    quote: PQC support is available on all existing security policies by default, requiring no customer configuration.
+    published: 2025-09-05
+    accessed: 2026-12-03
+scopes:
+  - id: tls-leg
+    label: Viewer HTTPS
+    operation: tls
+    plane: data
+    applies_when: CloudFront terminates viewer TLS with a compatible client.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - tls-policy-1
+    claims:
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        basis: primary
+        source_refs:
+          - tls-policy-1
+        note: CloudFront enables PQ key exchange on its viewer-facing security policies without a customer setting.
+        since_version: 2025-09-05
+        algorithm: X25519MLKEM768
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Use TLS 1.3 and offer a supported hybrid group on the viewer connection.

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "signal"
 name: "Signal Messenger"
 kind: "app"
@@ -52,6 +52,54 @@ statements:
     accessed: "2026-12-03"
     kind: "announcement"
     quote: "Signal is rolling out a new version of the Signal Protocol with the Triple Ratchet."
+headline_scope: peer-chat
+scope_sources:
+  - id: pqxdh-rollout
+    url: https://signal.org/blog/pqxdh/
+    title: Quantum Resistance and the Signal Protocol
+    quote: in use for chats initiated after both sides of the chat are using the latest Signal software.
+    published: 2023-09-19
+    accessed: 2026-12-03
+  - id: pqxdh-authentication
+    url: https://signal.org/docs/specifications/pqxdh/#authentication
+    title: Signal · PQXDH authentication
+    quote: Authentication in PQXDH is not quantum-secure.
+    published: null
+    accessed: 2026-12-03
+scopes:
+  - id: peer-chat
+    label: One-to-one chat
+    operation: peer-session
+    plane: data
+    applies_when: Both sides use Signal clients that support PQXDH.
+    roles:
+      - peer
+    role_coverage: complete
+    role_source_refs:
+      - pqxdh-rollout
+    claims:
+      - role: peer
+        capability: key_exchange
+        status: pq-default
+        basis: primary
+        source_refs:
+          - pqxdh-rollout
+        note: Compatible Signal devices use PQXDH to establish new one-to-one sessions.
+        since_version: null
+        algorithm: PQXDH (X25519 + CRYSTALS-Kyber); Triple Ratchet (SPQR with ML-KEM-768)
+      - role: peer
+        capability: signatures
+        status: not-pq
+        basis: primary
+        source_refs:
+          - pqxdh-authentication
+        note: The PQXDH authentication step still relies on classical public keys.
+        since_version: null
+        algorithm: XEdDSA (Curve25519)
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Signal uses PQXDH for compatible one-to-one message sessions. SPQR adds ongoing rekeying when negotiated.

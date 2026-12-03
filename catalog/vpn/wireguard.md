@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "wireguard"
 name: "WireGuard"
 kind: "app"
@@ -52,6 +52,39 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "If an additional layer of symmetric-key crypto is required (for, say, post-quantum resistance), WireGuard also supports an optional pre-shared key that is mixed into the public key cryptography."
+headline_scope: stock-peer-tunnel
+scope_sources:
+  - id: stock-ecdh
+    url: https://www.wireguard.com/protocol/
+    title: Protocol & Cryptography - WireGuard
+    quote: Curve25519 for ECDH
+    published: null
+    accessed: 2026-12-03
+scopes:
+  - id: stock-peer-tunnel
+    label: Stock peer tunnel
+    operation: peer-session
+    plane: data
+    applies_when: The stock WireGuard protocol handshake uses its specified Curve25519 public-key exchange.
+    roles:
+      - peer
+    role_coverage: complete
+    role_source_refs:
+      - stock-ecdh
+    claims:
+      - role: peer
+        capability: key_exchange
+        status: not-pq
+        basis: primary
+        source_refs:
+          - stock-ecdh
+        note: Stock WireGuard uses classical Curve25519 ECDH. A separately distributed preshared key does not change the public-key exchange.
+        since_version: null
+        algorithm: null
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 A securely provisioned 256-bit PSK supplements the stock Curve25519 handshake.

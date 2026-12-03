@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "gcp-origin"
 name: "Load balancer to backend TLS"
 kind: "cloud-service"
@@ -40,6 +40,39 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "Post-quantum key exchange is supported only for frontend TLS connections, that is, for connections between the client and the load balancer."
+headline_scope: tls-leg
+scope_sources:
+  - id: tls-policy-1
+    url: https://docs.cloud.google.com/load-balancing/docs/post-quantum-tls
+    title: Post-quantum TLS | Cloud Load Balancing | Google Cloud Documentation
+    quote: Post-quantum key exchange is supported only for frontend TLS connections
+    published: null
+    accessed: 2026-12-03
+scopes:
+  - id: tls-leg
+    label: Load balancer to backend
+    operation: tls
+    plane: data
+    applies_when: The load balancer initiates TLS to its backend.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - tls-policy-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: not-pq
+        basis: primary
+        source_refs:
+          - tls-policy-1
+        note: Google limits post-quantum key exchange to frontend TLS.
+        since_version: null
+        algorithm: null
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Record the backend connection separately from the load-balancer frontend.

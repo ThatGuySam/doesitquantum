@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "azure-front-door-origin"
 name: "Front Door to Azure service origin"
 kind: "cloud-service"
@@ -42,6 +42,39 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "It doesn't configure key exchange on the separate Front Door-to-origin connection."
+headline_scope: tls-leg
+scope_sources:
+  - id: tls-policy-1
+    url: https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/azure-front-door-now-supports-post-quantum-resilient-hybrid-tls-1-3/4571081
+    title: Azure Front Door now Supports Post-Quantum Resilient Hybrid TLS 1.3
+    quote: extending it to Azure service connections is the next engineering phase.
+    published: 2026-11-06
+    accessed: 2026-12-03
+scopes:
+  - id: tls-leg
+    label: Front Door to origin
+    operation: tls
+    plane: data
+    applies_when: Front Door initiates a TLS connection to the configured origin.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - tls-policy-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: not-pq
+        basis: primary
+        source_refs:
+          - tls-policy-1
+        note: Microsoft scopes the documented rollout to the client-facing segment.
+        since_version: null
+        algorithm: null
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Verify origin TLS separately before counting the path as protected.

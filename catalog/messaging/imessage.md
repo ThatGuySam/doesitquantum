@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "imessage"
 name: "iMessage"
 kind: "app"
@@ -52,6 +52,54 @@ statements:
     accessed: "2026-12-03"
     kind: "announcement"
     quote: "PQ3 employs a hybrid design that combines Elliptic Curve cryptography with post-quantum encryption both during the initial key establishment and during rekeying."
+headline_scope: pq3-device-pair
+scope_sources:
+  - id: pq3-device-pairs
+    url: https://security.apple.com/blog/imessage-pq3/
+    title: iMessage with PQ3
+    quote: pair-wise sessions established between the sending device and each receiving device
+    published: 2024-02-21
+    accessed: 2026-12-03
+  - id: pq3-authentication
+    url: https://security.apple.com/blog/imessage-pq3/
+    title: Apple Security Research · PQ3 authentication
+    quote: Each message is individually signed with ECDSA
+    published: 2024-02-21
+    accessed: 2026-12-03
+scopes:
+  - id: pq3-device-pair
+    label: PQ3 device pair
+    operation: peer-session
+    plane: data
+    applies_when: Each sender and receiver device in the pair supports PQ3.
+    roles:
+      - peer
+    role_coverage: complete
+    role_source_refs:
+      - pq3-device-pairs
+    claims:
+      - role: peer
+        capability: key_exchange
+        status: pq-default
+        basis: primary
+        source_refs:
+          - pq3-device-pairs
+        note: Apple establishes a separate PQ3 session with each compatible receiving device.
+        since_version: iOS 17.4 / iPadOS 17.4 / macOS 14.4 / watchOS 10.4
+        algorithm: PQ3 (P-256 ECDH + Kyber-1024 at setup; Kyber-768 for periodic rekeying)
+      - role: peer
+        capability: signatures
+        status: not-pq
+        basis: primary
+        source_refs:
+          - pq3-authentication
+        note: Each message in the PQ3 session carries a classical ECDSA device signature.
+        since_version: null
+        algorithm: ECDSA P-256
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Compatible iMessage device pairs use PQ3 for initial key establishment and periodic rekeying.

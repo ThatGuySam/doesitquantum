@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "aws-origin"
 name: "CloudFront to custom HTTPS origin"
 kind: "cloud-service"
@@ -45,6 +45,39 @@ statements:
     accessed: "2026-12-03"
     kind: "status"
     quote: "For connections to origin servers, support is coming soon."
+headline_scope: tls-leg
+scope_sources:
+  - id: tls-policy-1
+    url: https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/
+    title: Support for Post-Quantum Confidentiality | AWS
+    quote: For connections to origin servers, support is coming soon.
+    published: null
+    accessed: 2026-12-03
+scopes:
+  - id: tls-leg
+    label: Edge to custom origin
+    operation: tls
+    plane: data
+    applies_when: CloudFront initiates HTTPS to a custom origin.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - tls-policy-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: not-pq
+        basis: primary
+        source_refs:
+          - tls-policy-1
+        note: AWS lists post-quantum key exchange on this leg as forthcoming.
+        since_version: null
+        algorithm: null
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Treat the origin connection as classical when assessing a CloudFront distribution.

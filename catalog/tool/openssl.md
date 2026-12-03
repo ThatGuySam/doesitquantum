@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "openssl"
 name: "OpenSSL"
 kind: "software"
@@ -74,6 +74,64 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares."
+headline_scope: default-tls-groups
+scope_sources:
+  - id: default-client-keyshare
+    url: https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/
+    title: SSL_CTX_set1_curves - OpenSSL Documentation
+    quote: The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares.
+    published: null
+    accessed: 2026-12-03
+  - id: mlkem-since
+    url: https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/
+    title: SSL_CTX_set1_curves - OpenSSL Documentation
+    quote: Support for ML-KEM was added in OpenSSL 3.5.
+    published: null
+    accessed: 2026-12-03
+  - id: server-group-selection
+    url: https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/
+    title: OpenSSL 3.5 · server group selection
+    quote: For a TLS 1.3 server, the groups determine the selected group, but selection is more complex.
+    published: null
+    accessed: 2026-12-03
+scopes:
+  - id: default-tls-groups
+    label: Default TLS groups
+    operation: tls
+    plane: data
+    applies_when: The application uses the built-in OpenSSL 3.5 TLS 1.3 group list.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - default-client-keyshare
+      - server-group-selection
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        basis: primary
+        source_refs:
+          - default-client-keyshare
+          - mlkem-since
+        note: The built-in list predicts an X25519MLKEM768 key share for the client.
+        since_version: "3.5"
+        algorithm: X25519MLKEM768
+      - role: server
+        capability: key_exchange
+        status: needs-info
+        basis: primary
+        source_refs:
+          - server-group-selection
+          - mlkem-since
+        note: The group is available. Actual selection depends on the client offer, the server’s group settings and the negotiated path.
+        since_version: "3.5"
+        algorithm: X25519MLKEM768
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the active providers and group list when an application links to OpenSSL.

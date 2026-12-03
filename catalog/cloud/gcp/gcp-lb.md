@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "gcp-lb"
 name: "Application and supported proxy Network Load Balancer frontends"
 kind: "cloud-service"
@@ -46,6 +46,39 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "Since October 2026, it has been enabled by default in Google Cloud load balancers."
+headline_scope: tls-leg
+scope_sources:
+  - id: tls-policy-1
+    url: https://docs.cloud.google.com/load-balancing/docs/post-quantum-tls
+    title: Post-quantum TLS | Cloud Load Balancing | Google Cloud Documentation
+    quote: it has been enabled by default since October 2026.
+    published: null
+    accessed: 2026-12-03
+scopes:
+  - id: tls-leg
+    label: Load balancer frontend
+    operation: tls
+    plane: data
+    applies_when: Application or supported proxy Network Load Balancer with default TLS policy and a compatible client.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - tls-policy-1
+    claims:
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        basis: primary
+        source_refs:
+          - tls-policy-1
+        note: Google enables hybrid key exchange on supported frontends by default from October 2026.
+        since_version: 2026-10
+        algorithm: X25519MLKEM768
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Keep the default on application or supported global external and classic proxy network load balancers.

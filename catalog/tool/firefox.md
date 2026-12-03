@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "firefox"
 name: "Mozilla Firefox"
 kind: "app"
@@ -58,6 +58,47 @@ statements:
     accessed: "2026-12-03"
     kind: "release-notes"
     quote: "Added support for a post-quantum key exchange mechanism for TLS 1.3 (mlkem768x25519) which secures communications against advanced / long-term threats."
+headline_scope: outbound-https
+scope_sources:
+  - id: firefox-132-release
+    url: https://www.firefox.com/en-US/firefox/132.0/releasenotes/
+    title: Firefox 132.0, See All New Features, Updates and Fixes
+    quote: Added support for a post-quantum key exchange mechanism for TLS 1.3 (mlkem768x25519)
+    published: null
+    accessed: 2026-12-03
+  - id: desktop-preference
+    url: https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_132_0_RELEASE/modules/libpref/init/StaticPrefList.yaml
+    title: raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_132_0_RELEASE/modules/libpref/init/StaticPrefList.yaml
+    quote: "security.tls.enable_kyber type: RelaxedAtomicBool value: @IS_NOT_ANDROID@"
+    published: null
+    accessed: 2026-12-03
+scopes:
+  - id: outbound-https
+    label: Outbound HTTPS
+    operation: tls
+    plane: data
+    applies_when: Firefox 132 desktop uses the default TLS preference for HTTPS over TCP with a compatible peer.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - firefox-132-release
+      - desktop-preference
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        basis: primary
+        source_refs:
+          - firefox-132-release
+          - desktop-preference
+        note: Firefox’s tagged desktop preference enables hybrid TLS 1.3 key exchange. HTTP/3 and Android have separate rollout thresholds.
+        since_version: "132"
+        algorithm: X25519MLKEM768
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the Firefox version, platform and transport.

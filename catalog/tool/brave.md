@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "brave"
 name: "Brave Browser"
 kind: "app"
@@ -32,6 +32,47 @@ signatures:
 summary: "Check the embedded Chromium revision and the negotiated group."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: outbound-https
+scope_sources:
+  - id: brave-131-engine
+    url: https://api.github.com/repos/brave/brave-browser/releases/tags/v1.73.89
+    title: api.github.com/repos/brave/brave-browser/releases/tags/v1.73.89
+    quote: Release v1.73.89 (Chromium 131.0.6778.69)
+    published: 2024-11-13
+    accessed: 2026-12-03
+  - id: chrome-mlkem-offer
+    url: https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html
+    title: "Google Online Security Blog: A new path for Kyber on the web"
+    quote: Chrome will offer a key share prediction for hybrid ML-KEM
+    published: 2024-09-13
+    accessed: 2026-12-03
+scopes:
+  - id: outbound-https
+    label: Outbound HTTPS
+    operation: tls
+    plane: data
+    applies_when: Brave desktop 1.73.89 with bundled Chromium 131.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - brave-131-engine
+      - chrome-mlkem-offer
+    claims:
+      - role: client
+        capability: key_exchange
+        status: needs-info
+        basis: primary
+        source_refs:
+          - brave-131-engine
+          - chrome-mlkem-offer
+        note: Brave documents its bundled Chromium 131. The cited key-share policy applies to Chrome. Brave’s own effective default for this build still needs direct evidence.
+        since_version: 1.73.89
+        algorithm: null
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the embedded Chromium revision and the negotiated group.

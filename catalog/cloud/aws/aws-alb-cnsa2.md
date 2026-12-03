@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "aws-alb-cnsa2"
 name: "Application Load Balancer CNSA 2.0 interop listener"
 kind: "cloud-service"
@@ -56,6 +56,39 @@ statements:
     accessed: "2026-12-03"
     kind: "announcement"
     quote: "Post-quantum-capable clients negotiate using CNSA 2.0 ML-KEM-1024, while classical-only clients fall back to CNSA 1.0 ECDHE."
+headline_scope: tls-leg
+scope_sources:
+  - id: tls-policy-1
+    url: https://aws.amazon.com/about-aws/whats-new/2026/11/alb-cnsa-2-0-tls-policies/
+    title: AWS Application Load Balancer now supports CNSA 2.0 interoperable TLS policies - AWS
+    quote: Post-quantum-capable clients negotiate using CNSA 2.0 ML-KEM-1024
+    published: 2026-11-20
+    accessed: 2026-12-03
+scopes:
+  - id: tls-leg
+    label: CNSA 2.0 TLS listener
+    operation: tls
+    plane: data
+    applies_when: The ALB HTTPS listener uses the explicitly selected CNSA 2.0 policy.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - tls-policy-1
+    claims:
+      - role: server
+        capability: key_exchange
+        status: pq-opt-in
+        basis: primary
+        source_refs:
+          - tls-policy-1
+        note: Choose the CNSA 2.0 policy. Compatible clients negotiate ML-KEM-1024 and classical clients fall back.
+        since_version: 2026-11-20
+        algorithm: ML-KEM-1024 (pure) with classical fallback
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Select a CNSA 2.0 interop listener policy and verify authentication independently.

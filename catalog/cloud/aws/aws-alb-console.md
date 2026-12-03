@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "aws-alb-console"
 name: "Application Load Balancer (new console listener)"
 kind: "cloud-service"
@@ -47,6 +47,39 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "Security policies with PQ in their names offer hybrid post-quantum key exchange."
+headline_scope: tls-leg
+scope_sources:
+  - id: tls-policy-1
+    url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
+    title: Security policies for your Application Load Balancer - Elastic Load Balancing
+    quote: The default security policy is ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09
+    published: null
+    accessed: 2026-12-03
+scopes:
+  - id: tls-leg
+    label: Console TLS listener
+    operation: tls
+    plane: data
+    applies_when: New HTTPS listener created in the AWS console with the default policy and a compatible client.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - tls-policy-1
+    claims:
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        basis: primary
+        source_refs:
+          - tls-policy-1
+        note: AWS selects a hybrid-capable security policy by default for this creation path.
+        since_version: ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09
+        algorithm: X25519MLKEM768
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Keep the console default and connect with a TLS 1.3 client that offers ML-KEM.

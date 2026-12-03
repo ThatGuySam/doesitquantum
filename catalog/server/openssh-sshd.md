@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "openssh-sshd"
 name: "OpenSSH sshd"
 kind: "server"
@@ -67,6 +67,69 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "OpenSSH has offered post-quantum key agreement (KexAlgorithms) by default since release 9.0 (April 2022), initially via the sntrup761x25519-sha512 algorithm."
+headline_scope: ssh-transport
+scope_sources:
+  - id: sshd-manual
+    url: https://man.openbsd.org/sshd.8
+    title: OpenBSD · sshd manual
+    quote: listens for connections from clients
+    published: null
+    accessed: 2026-12-03
+  - id: ssh-pq-default
+    url: https://www.openssh.org/pq.html
+    title: "OpenSSH: Post-Quantum Cryptography"
+    quote: OpenSSH has offered post-quantum key agreement (KexAlgorithms) by default since release 9.0
+    published: null
+    accessed: 2026-12-03
+  - id: ssh-mlkem-preferred
+    url: https://www.openssh.org/pq.html
+    title: "OpenSSH: Post-Quantum Cryptography"
+    quote: it was made the new default scheme in OpenSSH 10.0
+    published: null
+    accessed: 2026-12-03
+  - id: ssh-10-6-signature
+    url: https://www.openssh.org/releasenotes.html
+    title: OpenSSH · release notes
+    quote: enable hybrid post-quantum ssh-mldsa44-ed25519 signature algorithm
+    published: null
+    accessed: 2026-12-03
+scopes:
+  - id: ssh-transport
+    label: SSH transport
+    operation: ssh
+    plane: data
+    applies_when: Stock OpenSSH sshd with default key exchange algorithms and a compatible peer.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - sshd-manual
+    claims:
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        basis: primary
+        source_refs:
+          - ssh-pq-default
+          - ssh-mlkem-preferred
+          - sshd-manual
+        note: OpenSSH defaults to a hybrid exchange from 9.0 and prefers ML-KEM from 10.0.
+        since_version: "9.0"
+        algorithm: sntrup761x25519-sha512; mlkem768x25519-sha256 preferred from 10.0
+      - role: server
+        capability: signatures
+        status: pq-opt-in
+        basis: primary
+        source_refs:
+          - ssh-10-6-signature
+          - sshd-manual
+        note: OpenSSH 10.6 enables the hybrid signature algorithm. Configure suitable hybrid host key material to use it.
+        since_version: "10.6"
+        algorithm: ssh-mldsa44-ed25519
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the host key actually negotiated as well as KexAlgorithms.

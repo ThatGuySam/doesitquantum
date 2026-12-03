@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "akamai-edge"
 name: "Akamai client to edge"
 kind: "cloud-service"
@@ -40,6 +40,39 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "Post Quantum Cryptography (PQC) Client to Edge is enabled by default for all Enhanced TLS and Standard TLS hostnames."
+headline_scope: tls-leg
+scope_sources:
+  - id: tls-policy-1
+    url: https://techdocs.akamai.com/property-mgr/docs/pqc-client-to-edge
+    title: Post Quantum Cryptography (PQC) Client to Edge
+    quote: enabled by default for all Enhanced TLS and Standard TLS hostnames.
+    published: null
+    accessed: 2026-12-03
+scopes:
+  - id: tls-leg
+    label: Visitor to edge
+    operation: tls
+    plane: data
+    applies_when: Enhanced TLS or Standard TLS hostname and a compatible TLS 1.3 client.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - tls-policy-1
+    claims:
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        basis: primary
+        source_refs:
+          - tls-policy-1
+        note: Akamai enables the hybrid exchange by default on supported edge hostnames.
+        since_version: PQC Client to Edge
+        algorithm: Hybrid ML-KEM
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Enable TLS 1.3 on the certificate deployment and keep the PQC Client to Edge behavior enabled.

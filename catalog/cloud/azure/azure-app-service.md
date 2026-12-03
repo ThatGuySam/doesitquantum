@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "azure-app-service"
 name: "App Service and Functions inbound TLS (rollout)"
 kind: "cloud-service"
@@ -61,6 +61,47 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "When both the TLS 1.3 client and App Service front end support the group, they negotiate it automatically."
+headline_scope: tls-leg
+scope_sources:
+  - id: tls-policy-1
+    url: https://learn.microsoft.com/en-us/azure/app-service/overview-tls
+    title: TLS in Azure App Service
+    quote: When both the TLS 1.3 client and App Service front end support the group, they negotiate it automatically.
+    published: null
+    accessed: 2026-12-03
+  - id: tls-policy-2
+    url: https://learn.microsoft.com/en-us/azure/azure-functions/security-concepts
+    title: Securing Azure Functions
+    quote: Clients that support TLS 1.3 and the hybrid group can negotiate it automatically
+    published: null
+    accessed: 2026-12-03
+scopes:
+  - id: tls-leg
+    label: App Service inbound TLS
+    operation: tls
+    plane: data
+    applies_when: A public Azure App Service or Functions front end during the hybrid TLS rollout.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - tls-policy-1
+      - tls-policy-2
+    claims:
+      - role: server
+        capability: key_exchange
+        status: needs-info
+        basis: primary
+        source_refs:
+          - tls-policy-1
+          - tls-policy-2
+        note: Supporting front ends negotiate automatically with compatible clients. Verify the particular hostname while rollout coverage is unresolved.
+        since_version: null
+        algorithm: X25519MLKEM768
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Compatible TLS 1.3 clients negotiate a hybrid with supporting public Azure front ends. Check the specific App Service hostname during rollout.

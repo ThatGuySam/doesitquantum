@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "akamai-origin"
 name: "Akamai edge to origin"
 kind: "cloud-service"
@@ -41,6 +41,39 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "This behavior aligns with industry standards and turns on ML-KEM based hybrid key exchange by default when enabled."
+headline_scope: tls-leg
+scope_sources:
+  - id: tls-policy-1
+    url: https://techdocs.akamai.com/property-mgr/docs/pqc-origin
+    title: Post Quantum Cryptography (PQC) to Origin
+    quote: Post Quantum Cryptography (PQC) to Origin is disabled by default.
+    published: null
+    accessed: 2026-12-03
+scopes:
+  - id: tls-leg
+    label: Edge to origin
+    operation: tls
+    plane: data
+    applies_when: Standard or Enhanced TLS origin connection with a compatible origin.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - tls-policy-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-opt-in
+        basis: primary
+        source_refs:
+          - tls-policy-1
+        note: Add and enable the PQC to Origin behavior. Akamai ships it disabled by default.
+        since_version: Post Quantum Cryptography to Origin
+        algorithm: X25519MLKEM768
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Enable the origin behavior and SNI TLS extension, and offer X25519MLKEM768 on the origin.

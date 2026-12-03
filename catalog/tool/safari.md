@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "safari"
 name: "Safari"
 kind: "app"
@@ -42,6 +42,47 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "In iOS 26, iPadOS 26, macOS Tahoe 26, and visionOS 26, TLS-protected connections will automatically advertise support for hybrid, quantum-secure key exchange in TLS 1.3."
+headline_scope: outbound-https
+scope_sources:
+  - id: apple-platform-default
+    url: https://support.apple.com/en-us/122756
+    title: Prepare your network for quantum-secure encryption in TLS - Apple Support
+    quote: TLS-protected connections will automatically advertise support for hybrid, quantum-secure key exchange in TLS 1.3
+    published: null
+    accessed: 2026-12-03
+  - id: safari-rollout
+    url: https://developer.apple.com/videos/play/wwdc2025/314/
+    title: Get ahead with quantum-secure cryptography - WWDC25 - Videos - Apple Developer
+    quote: Safari, Weather, and Maps, are also rolling out support for quantum-secure encryption in TLS.
+    published: null
+    accessed: 2026-12-03
+scopes:
+  - id: outbound-https
+    label: Outbound HTTPS
+    operation: tls
+    plane: data
+    applies_when: Safari on Apple’s documented OS 26 releases with a compatible TLS 1.3 peer.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - apple-platform-default
+      - safari-rollout
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        basis: primary
+        source_refs:
+          - apple-platform-default
+          - safari-rollout
+        note: Apple lists Safari in the rollout and says these operating systems automatically advertise hybrid TLS 1.3 key exchange.
+        since_version: 26 on OS 26
+        algorithm: X25519MLKEM768
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the underlying OS when Safari and macOS carry different version numbers.

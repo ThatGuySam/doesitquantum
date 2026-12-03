@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "cloudflare-origin"
 name: "Cloudflare to HTTPS origin"
 kind: "cloud-service"
@@ -61,6 +61,39 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "When an origin supports both classical and post-quantum options, Cloudflare prefers post-quantum key agreement."
+headline_scope: tls-leg
+scope_sources:
+  - id: tls-policy-1
+    url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/
+    title: Post-quantum between Cloudflare and origin servers · Cloudflare SSL/TLS docs
+    quote: Cloudflare prefers post-quantum key agreement.
+    published: null
+    accessed: 2026-12-03
+scopes:
+  - id: tls-leg
+    label: Edge to origin
+    operation: tls
+    plane: data
+    applies_when: Automatic key exchange is enabled and the origin supports the hybrid TLS 1.3 group.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - tls-policy-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        basis: primary
+        source_refs:
+          - tls-policy-1
+        note: Cloudflare initiates this connection and prefers hybrid exchange with a compatible origin.
+        since_version: Automatic key exchange (2026-09-08 announcement)
+        algorithm: X25519MLKEM768
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Keep Automatic key exchange, enable hybrid TLS at the origin and configure private ML-DSA trust for authentication.

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "edge"
 name: "Microsoft Edge"
 kind: "app"
@@ -42,6 +42,47 @@ statements:
     accessed: "2026-12-03"
     kind: "policy"
     quote: "Post-quantum key agreement is now enabled by default and cannot be disabled."
+headline_scope: outbound-https
+scope_sources:
+  - id: edge-131-release
+    url: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-archive-stable-channel
+    title: Archived release notes for Microsoft Edge Stable Channel | Microsoft Learn
+    quote: Edge offers a key share prediction for hybrid ML-KEM (codepoint 0x11EC).
+    published: null
+    accessed: 2026-12-03
+  - id: edge-policy
+    url: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/PostQuantumKeyAgreementEnabled
+    title: Microsoft Edge Browser Policy Documentation PostQuantumKeyAgreementEnabled | Microsoft Learn
+    quote: Microsoft Edge offers a post-quantum key agreement algorithm in TLS.
+    published: null
+    accessed: 2026-12-03
+scopes:
+  - id: outbound-https
+    label: Outbound HTTPS
+    operation: tls
+    plane: data
+    applies_when: Desktop Edge 131.0.2903.48 or later using the default configuration with a compatible TLS 1.3 peer.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - edge-131-release
+      - edge-policy
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        basis: primary
+        source_refs:
+          - edge-131-release
+          - edge-policy
+        note: Microsoft documents the hybrid ML-KEM key share offer in the stable browser and its default policy.
+        since_version: 131.0.2903.48
+        algorithm: X25519MLKEM768
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check Edge policy and version independently of the Windows Schannel configuration.
