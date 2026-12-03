@@ -1,0 +1,37 @@
+---
+schema_version: 1
+id: "azure"
+name: "Microsoft Azure"
+kind: "cloud-service"
+ecosystem: "cloud"
+vendor: "Microsoft Azure"
+parent: null
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "unknown"
+  since_version: null
+  algorithm: null
+  note: "Microsoft has a migration target across products and services."
+  sources:
+    - url: "https://www.microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts/"
+      title: "Accelerating the quantum-safe timeline | Microsoft Security Blog"
+      published: "2026-06-30"
+      accessed: "2026-12-03"
+      quote: "the goal is to transition products and services to PQC by 2029"
+signatures:
+  status: "unknown"
+  since_version: null
+  algorithm: null
+  note: "Key Vault certificate key types are classical."
+  sources:
+    - url: "https://learn.microsoft.com/en-us/azure/key-vault/certificates/about-certificates"
+      title: "About Azure Key Vault certificates | Microsoft Learn"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Supported key types are RSA, RSA-HSM, EC, EC-HSM, and oct."
+summary: "Azure is not fully post-quantum because Front Door’s hybrid viewer TLS stops at the edge and Key Vault certificate keys remain classical."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Azure is not fully post-quantum because Front Door’s hybrid viewer TLS stops at the edge and Key Vault certificate keys remain classical.

@@ -1,0 +1,37 @@
+---
+schema_version: 1
+id: "gcp-kms-kem"
+name: "Cloud KMS key encapsulation"
+kind: "cloud-service"
+ecosystem: "cloud"
+vendor: "Google Cloud"
+parent: "gcp"
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "pq-opt-in"
+  since_version: "2025-09-23 (preview)"
+  algorithm: "ML-KEM-768/1024 or X-Wing"
+  note: ""
+  sources:
+    - url: "https://docs.cloud.google.com/kms/docs/key-encapsulation-mechanisms"
+      title: "Key encapsulation mechanisms | Cloud Key Management Service | Google Cloud Documentation"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Cloud Key Management Service supports ML-KEM-768 and ML-KEM-1024"
+signatures:
+  status: "not-applicable"
+  since_version: null
+  algorithm: null
+  note: "This entry covers only the named cryptographic operation."
+  sources:
+    - url: "https://docs.cloud.google.com/kms/docs/key-encapsulation-mechanisms"
+      title: "Key encapsulation mechanisms | Cloud Key Management Service | Google Cloud Documentation"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Decapsulating a shared secret using the private key for a KEM key."
+summary: "Create a KEM key, encapsulate locally with its public key and ask Cloud KMS to decapsulate."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Create a KEM key, encapsulate locally with its public key and ask Cloud KMS to decapsulate.

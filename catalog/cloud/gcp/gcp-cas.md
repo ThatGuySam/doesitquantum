@@ -1,0 +1,37 @@
+---
+schema_version: 1
+id: "gcp-cas"
+name: "Certificate Authority Service CA signing keys"
+kind: "cloud-service"
+ecosystem: "cloud"
+vendor: "Google Cloud"
+parent: "gcp"
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "not-applicable"
+  since_version: null
+  algorithm: null
+  note: "This entry covers only the named cryptographic operation."
+  sources:
+    - url: "https://docs.cloud.google.com/certificate-authority-service/docs/choosing-key-algorithm"
+      title: "Configure a CA signing key | Certificate Authority Service | Google Cloud Documentation"
+      published: null
+      accessed: "2026-12-03"
+      quote: "asymmetric signing operations suitable for CAs"
+signatures:
+  status: "not-pq"
+  since_version: null
+  algorithm: "RSA / ECDSA"
+  note: ""
+  sources:
+    - url: "https://docs.cloud.google.com/certificate-authority-service/docs/choosing-key-algorithm"
+      title: "Configure a CA signing key | Certificate Authority Service | Google Cloud Documentation"
+      published: null
+      accessed: "2026-12-03"
+      quote: "two families of algorithms for asymmetric signing operations suitable for CAs: RSA and ECDSA."
+summary: "Use the CA Service signing-key list when choosing a private CA."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Use the CA Service signing-key list when choosing a private CA.

@@ -1,0 +1,32 @@
+---
+schema_version: 1
+id: "gcp-sdk"
+name: "Google Cloud Rust client libraries"
+kind: "cloud-service"
+ecosystem: "cloud"
+vendor: "Google Cloud"
+parent: "gcp"
+uses_public_key_crypto: "indirect"
+key_exchange:
+  status: "pq-default"
+  since_version: "standard releases from 2026-01-28"
+  algorithm: "X25519MLKEM768"
+  note: ""
+  sources:
+    - url: "https://docs.cloud.google.com/rust/docs/post-quantum-cryptography"
+      title: "Post-quantum cryptography (PQC) support | Rust | Google Cloud Documentation"
+      published: null
+      accessed: "2026-12-03"
+      quote: "automatically negotiates post-quantum key exchange when connecting to supported Google Cloud services."
+signatures:
+  status: "unknown"
+  since_version: null
+  algorithm: null
+  note: "No verified post-quantum signing status for this scope."
+  sources: []
+summary: "Keep the default rustls aws-lc-rs provider or verify the replacement."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Keep the default rustls aws-lc-rs provider or verify the replacement.

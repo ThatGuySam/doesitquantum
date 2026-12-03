@@ -1,0 +1,42 @@
+---
+schema_version: 1
+id: "gcp-storage"
+name: "Cloud Storage public API TLS"
+kind: "cloud-service"
+ecosystem: "cloud"
+vendor: "Google Cloud"
+parent: "gcp"
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "pq-default"
+  since_version: null
+  algorithm: "X25519MLKEM768"
+  note: ""
+  sources:
+    - url: "https://docs.cloud.google.com/swift/post-quantum-cryptography"
+      title: "Post-quantum cryptography (PQC) support | Swift | Google Cloud Documentation"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Because Google Cloud endpoints support this group, the handshake selects it"
+    - url: "https://storage.googleapis.com/"
+      title: "observed handshake"
+      published: "2026-12-03"
+      accessed: "2026-12-03"
+      quote: "Negotiated TLS1.3 group: X25519MLKEM768"
+signatures:
+  status: "unknown"
+  since_version: null
+  algorithm: null
+  note: "The sampled peer authenticated classically. Other signing algorithms were not established."
+  sources:
+    - url: "https://storage.googleapis.com/"
+      title: "observed handshake"
+      published: "2026-12-03"
+      accessed: "2026-12-03"
+      quote: "Signature type: ecdsa_secp256r1_sha256"
+summary: "Offer the hybrid group to storage.googleapis.com and verify the session for your client."
+last_verified: "2026-12-03"
+confidence: "observed"
+---
+
+Offer the hybrid group to storage.googleapis.com and verify the session for your client.

@@ -1,0 +1,37 @@
+---
+schema_version: 1
+id: "aws-cloudfront"
+name: "CloudFront viewer TLS"
+kind: "cloud-service"
+ecosystem: "cloud"
+vendor: "Amazon Web Services"
+parent: "aws"
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "pq-default"
+  since_version: "2025-09-05"
+  algorithm: "X25519MLKEM768"
+  note: ""
+  sources:
+    - url: "https://aws.amazon.com/about-aws/whats-new/2025/09/amazon-cloudfront-TLS-policy-post-quantum-support/"
+      title: "Amazon CloudFront launches TLS security policy with post-quantum support - AWS"
+      published: "2025-09-05"
+      accessed: "2026-12-03"
+      quote: "PQC support is available on all existing security policies by default, requiring no customer configuration."
+signatures:
+  status: "not-pq"
+  since_version: null
+  algorithm: "RSA / ECDSA"
+  note: ""
+  sources:
+    - url: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
+      title: "Requirements for using SSL/TLS certificates with CloudFront - Amazon CloudFront"
+      published: null
+      accessed: "2026-12-03"
+      quote: "CloudFront supports HTTPS connections to both viewers and origins using RSA and ECDSA certificates."
+summary: "Use TLS 1.3 and offer a supported hybrid group on the viewer connection."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Use TLS 1.3 and offer a supported hybrid group on the viewer connection.

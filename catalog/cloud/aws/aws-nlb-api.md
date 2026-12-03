@@ -1,0 +1,37 @@
+---
+schema_version: 1
+id: "aws-nlb-api"
+name: "Network Load Balancer (CLI, IaC or existing listener)"
+kind: "cloud-service"
+ecosystem: "cloud"
+vendor: "Amazon Web Services"
+parent: "aws"
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "pq-opt-in"
+  since_version: "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09"
+  algorithm: "X25519MLKEM768"
+  note: ""
+  sources:
+    - url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html"
+      title: "Security policies for your Network Load Balancer - Elastic Load Balancing"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Security policies with PQ in their names offer hybrid post-quantum key exchange."
+signatures:
+  status: "not-pq"
+  since_version: null
+  algorithm: "RSA / ECDSA"
+  note: ""
+  sources:
+    - url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/tls-listener-certificates.html"
+      title: "Server certificates for your Network Load Balancer - Elastic Load Balancing"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Supported key algorithms RSA 1024-bit RSA 2048-bit RSA 3072-bit ECDSA 256-bit ECDSA 384-bit ECDSA 521-bit"
+summary: "Set a PQ listener policy explicitly in infrastructure code and inspect existing listeners."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Set a PQ listener policy explicitly in infrastructure code and inspect existing listeners.

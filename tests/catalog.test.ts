@@ -1,0 +1,122 @@
+import { describe, expect, test } from "bun:test"
+import { checkStatusChanges } from "../scripts/changelog"
+import { entryFile, loadMarkdownCatalog, parseEntry, validateRelationships } from "../scripts/markdown"
+import { generateReadme } from "../scripts/readme"
+import type { Entry } from "../scripts/schema"
+
+const entry: Entry = {
+  id: "test",
+  name: "Test Product",
+  kind: "package",
+  ecosystem: "npm",
+  vendor: null,
+  parent: null,
+  uses_public_key_crypto: "yes",
+  key_exchange: {
+    status: "pq-default",
+    since_version: "3.0",
+    algorithm: "ML-KEM",
+    note: "Test note",
+    sources: [{
+      url: "https://example.com/release",
+      title: "Release notes",
+      published: null,
+      accessed: "2026-12-03",
+      quote: "Uses ML-KEM by default.",
+    }],
+  },
+  signatures: { status: "unknown", since_version: null, algorithm: null, note: "", sources: [] },
+  summary: "An example for schema checks.",
+  last_verified: "2026-12-03",
+  confidence: "primary",
+}
+
+function document(value: Entry = entry, extra: Record<string, unknown> = {}): string {
+  return `---\n${JSON.stringify({ schema_version: 1, ...value, ...extra })}\n---\n\n${value.summary}\n`
+}
+
+describe("Markdown catalog", () => {
+  test("converts every structured field, including the precise source quote", () => {
+    expect(parseEntry(document())).toEqual({ entry, warnings: [] })
+  })
+
+  test("an unknown capability needs no sources, but a claim does", () => {
+    expect(parseEntry(document()).entry.signatures.sources).toEqual([])
+    const value = structuredClone(entry)
+    value.key_exchange.sources = []
+    expect(() => parseEntry(document(value))).toThrow("needs at least one source")
+  })
+
+  test("requires an exact non-empty quote on every source for a claim", () => {
+    const value = structuredClone(entry)
+    const source = value.key_exchange.sources[0]
+    if (!source) throw new Error("fixture must have a source")
+    value.key_exchange.sources.push({ ...source, quote: "  " })
+    expect(() => parseEntry(document(value))).toThrow("sources[1].quote: exact quote required")
+  })
+
+  test("rejects a non-HTTPS source", () => {
+    expect(() => parseEntry(document().replace("https://", "http://"))).toThrow("must be an https URL")
+  })
+
+  test("warns about unknown nested keys and rejects unrecognized schema versions", () => {
+    const parsed = parseEntry(document(entry, {
+      key_exchange: { ...entry.key_exchange, effective_date: "2026-12-03" },
+      repo_note: "ignored",
+    }))
+    expect(parsed.entry).toEqual(entry)
+    expect(parsed.warnings).toEqual([
+      "repo_note: unknown field, omitted from JSON",
+      "key_exchange.effective_date: unknown field, omitted from JSON",
+    ])
+    expect(() => parseEntry(document(entry, { schema_version: 2 }))).toThrow("schema_version")
+  })
+
+  test("rejects repeated YAML keys and path traversal IDs", () => {
+    expect(() => parseEntry(document().replace('"schema_version":1', '"schema_version":1,"schema_version":1'))).toThrow("keys must be unique")
+    expect(() => parseEntry(document({ ...entry, id: "test/../path" }))).toThrow("safe lowercase path segments")
+  })
+
+  test("detects duplicate identity, missing or ambiguous parents, and cycles", () => {
+    const catalogItem = (entry: Entry, path = entryFile(entry)) => ({ path, entry })
+    const child = catalogItem({ ...entry, id: "child", parent: entry.id })
+    const first = catalogItem(entry)
+    expect(validateRelationships([first, child])).toEqual([])
+    expect(validateRelationships([first, catalogItem(entry, "duplicate.md")]).join("\n")).toContain("duplicate entry")
+    expect(validateRelationships([child]).join("\n")).toContain("missing parent")
+    expect(validateRelationships([child, catalogItem({ ...entry, ecosystem: "pypi" }), catalogItem({ ...entry, ecosystem: "cloud" })]).join("\n")).toContain("ambiguous parent")
+    expect(validateRelationships([child, catalogItem({ ...entry, parent: "child" })]).join("\n")).toContain("parent cycle")
+  })
+
+  test("validates the full catalog and accepts only unchanged inherited quote gaps", () => {
+    const root = new URL("..", import.meta.url).pathname
+    const { items, problems, warnings } = loadMarkdownCatalog(root)
+    expect(items.length).toBeGreaterThan(0)
+    expect(problems).toEqual([])
+    const inherited = items.find(({ path }) => warnings.some((warning) =>
+      warning.startsWith(`${path}:`) && warning.endsWith("(inherited quote gap)"),
+    ))
+    if (!inherited) return
+    expect(parseEntry(document(inherited.entry)).warnings.join("\n")).toContain("inherited quote gap")
+    expect(() => parseEntry(document(inherited.entry), { strictQuotes: true })).toThrow("exact quote required")
+    expect(() => parseEntry(document({ ...inherited.entry, summary: "Changed claim" }))).toThrow("exact quote required")
+  })
+})
+
+test("updates only the README between its markers", () => {
+  const readme = "Before\n<!-- BEGIN GENERATED CATALOG -->\nOLD\n<!-- END GENERATED CATALOG -->\nAfter\n"
+  const rendered = generateReadme(readme, [{ entry, path: entryFile(entry) }])
+  expect(rendered.startsWith("Before\n<!-- BEGIN GENERATED CATALOG -->")).toBe(true)
+  expect(rendered.endsWith("<!-- END GENERATED CATALOG -->\nAfter\n")).toBe(true)
+  expect(rendered).toContain("**Test Product** · Key exchange: Post-quantum by default since 3.0")
+  expect(rendered).toContain("[Site](https://doesitquantum.com/npm/test/)")
+  expect(generateReadme(rendered, [{ entry, path: entryFile(entry) }])).toBe(rendered)
+  expect(() => generateReadme("Missing markers", [])).toThrow("markers")
+})
+
+test("requires an appended line with the actual status transition", () => {
+  const corrected = { ...entry, key_exchange: { ...entry.key_exchange, status: "pq-opt-in" as const } }
+  expect(checkStatusChanges([entry], [corrected], [])).toHaveLength(1)
+  const row = { type: "status", ecosystem: "npm", id: "test", capability: "key_exchange", from: "pq-default", to: "pq-opt-in" }
+  expect(checkStatusChanges([entry], [corrected], [row])).toEqual([])
+})

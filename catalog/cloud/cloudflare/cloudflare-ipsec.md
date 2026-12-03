@@ -1,0 +1,37 @@
+---
+schema_version: 1
+id: "cloudflare-ipsec"
+name: "IPsec private connectivity (IKEv2)"
+kind: "cloud-service"
+ecosystem: "cloud"
+vendor: "Cloudflare"
+parent: "cloudflare"
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "pq-opt-in"
+  since_version: null
+  algorithm: "ML-KEM-768/1024 + DH group 20"
+  note: ""
+  sources:
+    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-and-zero-trust/"
+      title: "Post-quantum cryptography in Cloudflare One · Cloudflare SSL/TLS docs"
+      published: null
+      accessed: "2026-12-03"
+      quote: "supports post-quantum key agreement with compatible third-party network devices using standard IKEv2"
+signatures:
+  status: "not-pq"
+  since_version: null
+  algorithm: null
+  note: ""
+  sources:
+    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
+      title: "PQC in Cloudflare products · Cloudflare SSL/TLS docs"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Signatures Not yet"
+summary: "Configure compatible IKEv2 proposals at the branch connector and Cloudflare."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Configure compatible IKEv2 proposals at the branch connector and Cloudflare.

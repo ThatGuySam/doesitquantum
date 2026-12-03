@@ -1,0 +1,37 @@
+---
+schema_version: 1
+id: "cloudflare-internal"
+name: "Internal service-to-service TLS"
+kind: "cloud-service"
+ecosystem: "cloud"
+vendor: "Cloudflare"
+parent: "cloudflare"
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "unknown"
+  since_version: null
+  algorithm: null
+  note: "Cloudflare documents mixed coverage without a per-service guarantee."
+  sources:
+    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
+      title: "PQC in Cloudflare products · Cloudflare SSL/TLS docs"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Most internal connections have been migrated to X25519MLKEM768."
+signatures:
+  status: "not-pq"
+  since_version: null
+  algorithm: null
+  note: ""
+  sources:
+    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
+      title: "PQC in Cloudflare products · Cloudflare SSL/TLS docs"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Signatures Not yet"
+summary: "Ask for the specific internal path if the workload requires end-to-end evidence."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Ask for the specific internal path if the workload requires end-to-end evidence.

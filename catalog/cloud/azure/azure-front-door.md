@@ -1,0 +1,37 @@
+---
+schema_version: 1
+id: "azure-front-door"
+name: "Front Door client TLS"
+kind: "cloud-service"
+ecosystem: "cloud"
+vendor: "Microsoft Azure"
+parent: "azure"
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "pq-default"
+  since_version: "Standard (public announcement 2026-11-06)"
+  algorithm: "SecP256r1MLKEM768 / X25519MLKEM768"
+  note: "The Standard policy prefers a mutually supported hybrid group."
+  sources:
+    - url: "https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy"
+      title: "TLS Key Exchange Policy - Azure Front Door | Microsoft Learn"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Standard is the default key exchange policy for new and existing profiles."
+    - url: "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/azure-front-door-now-supports-post-quantum-resilient-hybrid-tls-1-3/4571081"
+      title: "Azure Front Door now Supports Post-Quantum Resilient Hybrid TLS 1.3"
+      published: "2026-11-06"
+      accessed: "2026-12-03"
+      quote: "hybrid PQC is enabled by default"
+signatures:
+  status: "unknown"
+  since_version: null
+  algorithm: null
+  note: "No verified post-quantum signing status for this scope."
+  sources: []
+summary: "Use a TLS 1.3 client that offers a hybrid group and check custom-domain policies."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Use a TLS 1.3 client that offers a hybrid group and check custom-domain policies.

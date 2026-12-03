@@ -1,0 +1,28 @@
+name: Add something
+description: Suggest software, a package, an operating system, or a cloud product.
+body:
+  - type: input
+    id: product
+    attributes:
+      label: Product name and ecosystem
+      description: Check the catalog for the same product before submitting.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What the product supports
+      description: Include the capability, version or date, and any setup required.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public HTTPS source and exact quote
+      description: Include the words that support the claim. If the status is unknown, describe what you checked.
+    validations:
+      required: true
+  - type: input
+    id: affiliation
+    attributes:
+      label: Vendor affiliation, if any

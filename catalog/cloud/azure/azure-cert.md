@@ -1,0 +1,37 @@
+---
+schema_version: 1
+id: "azure-cert"
+name: "Key Vault certificate creation"
+kind: "cloud-service"
+ecosystem: "cloud"
+vendor: "Microsoft Azure"
+parent: "azure"
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "not-applicable"
+  since_version: null
+  algorithm: null
+  note: "This entry covers only the named cryptographic operation."
+  sources:
+    - url: "https://learn.microsoft.com/en-us/azure/key-vault/certificates/about-certificates"
+      title: "About Azure Key Vault certificates | Microsoft Learn"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Supported key types are RSA, RSA-HSM, EC, EC-HSM, and oct."
+signatures:
+  status: "not-pq"
+  since_version: null
+  algorithm: "RSA / EC"
+  note: ""
+  sources:
+    - url: "https://learn.microsoft.com/en-us/azure/key-vault/certificates/about-certificates"
+      title: "About Azure Key Vault certificates | Microsoft Learn"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Supported key types are RSA, RSA-HSM, EC, EC-HSM, and oct."
+summary: "Use a documented certificate key type and check the issuing CA separately."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Use a documented certificate key type and check the issuing CA separately.

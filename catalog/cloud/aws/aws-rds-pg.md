@@ -1,0 +1,37 @@
+---
+schema_version: 1
+id: "aws-rds-pg"
+name: "RDS for PostgreSQL client TLS"
+kind: "cloud-service"
+ecosystem: "cloud"
+vendor: "Amazon Web Services"
+parent: "aws"
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "pq-opt-in"
+  since_version: "18"
+  algorithm: "Hybrid ML-KEM"
+  note: ""
+  sources:
+    - url: "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"
+      title: "Support for Post-Quantum Confidentiality | AWS"
+      published: null
+      accessed: "2026-12-03"
+      quote: "PostgreSQL version 18, update SSL groups, and update clients as appropriate."
+signatures:
+  status: "not-pq"
+  since_version: null
+  algorithm: "RSA / ECDSA"
+  note: "The published RDS server CA list has RSA and ECC roots."
+  sources:
+    - url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html"
+      title: "Using SSL/TLS to encrypt a connection to a DB instance or cluster - Amazon Relational Database Service"
+      published: null
+      accessed: "2026-12-03"
+      quote: "rds-ca-ecc384-g1 Uses a certificate authority with ECC 384 private key algorithm"
+summary: "Enable the documented SSL groups on PostgreSQL 18 or later and update the client."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Enable the documented SSL groups on PostgreSQL 18 or later and update the client.

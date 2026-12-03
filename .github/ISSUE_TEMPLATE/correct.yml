@@ -1,0 +1,26 @@
+name: Correct an entry
+description: Report an inaccurate or outdated catalog entry.
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Entry link
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should change
+      description: Include the capability and the version, date, or setting covered.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public HTTPS source and exact quote
+    validations:
+      required: true
+  - type: input
+    id: affiliation
+    attributes:
+      label: Vendor affiliation, if any

@@ -1,0 +1,37 @@
+---
+schema_version: 1
+id: "fastly"
+name: "Fastly CDN TLS 1.3"
+kind: "cloud-service"
+ecosystem: "cloud"
+vendor: "Fastly"
+parent: null
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "pq-default"
+  since_version: "rollout began 2025-04"
+  algorithm: "ML-KEM (vendor does not name the group here)"
+  note: ""
+  sources:
+    - url: "https://www.fastly.com/blog/future-proofing-tls-encryption-against-quantum-threats"
+      title: "Future-Proofing TLS Encryption Against Quantum Threats"
+      published: "2025-04-02"
+      accessed: "2026-12-03"
+      quote: "Customers using TLS v1.3 will automatically benefit from post-quantum key exchange with no required action."
+signatures:
+  status: "not-pq"
+  since_version: null
+  algorithm: "RSA / ECDSA (uploaded certificates)"
+  note: "This covers the published requirements for bring-your-own certificates."
+  sources:
+    - url: "https://www.fastly.com/documentation/guides/getting-started/domains/securing-domains/tls-prerequisites-and-limitations/"
+      title: "Fastly TLS prerequisites and limitations | Fastly Documentation"
+      published: null
+      accessed: "2026-12-03"
+      quote: "matching 256-bit ECDSA private key (recommended) or 2048-bit RSA private key"
+summary: "Enable a TLS 1.3 configuration and verify the actual client handshake."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Enable a TLS 1.3 configuration and verify the actual client handshake.

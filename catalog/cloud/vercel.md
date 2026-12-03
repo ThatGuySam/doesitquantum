@@ -1,0 +1,42 @@
+---
+schema_version: 1
+id: "vercel"
+name: "Vercel CDN"
+kind: "cloud-service"
+ecosystem: "cloud"
+vendor: "Vercel"
+parent: null
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "pq-default"
+  since_version: "2025-11-07"
+  algorithm: null
+  note: ""
+  sources:
+    - url: "https://vercel.com/changelog/post-quantum-crypto"
+      title: "Vercel now supports post-quantum cryptography"
+      published: "2025-11-07"
+      accessed: "2026-12-03"
+      quote: "Modern browsers will automatically use it with no configuration or additional cost required."
+signatures:
+  status: "not-pq"
+  since_version: null
+  algorithm: "RSA / ECDSA"
+  note: "This covers Vercel-managed Let’s Encrypt certificates."
+  sources:
+    - url: "https://letsencrypt.org/2026/06/03/pq-certs"
+      title: "A Post-Quantum Future for Let's Encrypt - Let's Encrypt"
+      published: null
+      accessed: "2026-12-03"
+      quote: "We are targeting late 2026 for a staging environment that issues MTCs, and 2027 for a production-ready environment."
+    - url: "https://vercel.com/changelog/upcoming-change-in-lets-encrypt-chain-of-trust"
+      title: "Upcoming change in Let's Encrypt Chain of Trust - Vercel"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Vercel uses Let's Encrypt as its certificate authority (CA) to auto-provision TLS certificates"
+summary: "Use a current browser for the Vercel edge and verify any upstream connection separately."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Use a current browser for the Vercel edge and verify any upstream connection separately.

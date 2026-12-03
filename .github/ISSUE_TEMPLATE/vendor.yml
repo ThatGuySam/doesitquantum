@@ -1,0 +1,29 @@
+name: Vendor correction
+description: Correct an entry for a product your organization maintains.
+body:
+  - type: input
+    id: affiliation
+    attributes:
+      label: Vendor and your role
+    validations:
+      required: true
+  - type: input
+    id: entry
+    attributes:
+      label: Entry link
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Correction and scope
+      description: Include the product, capability, defaults, supported versions or dates, and who controls the setting.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public HTTPS source and exact quote
+      description: An official statement can be cited if readers can open it.
+    validations:
+      required: true

@@ -1,0 +1,42 @@
+---
+schema_version: 1
+id: "github-ssh"
+name: "GitHub SSH transport and host keys"
+kind: "cloud-service"
+ecosystem: "cloud"
+vendor: "GitHub"
+parent: "github"
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "pq-default"
+  since_version: "2026-10-14"
+  algorithm: "mlkem768x25519-sha256"
+  note: ""
+  sources:
+    - url: "https://github.blog/changelog/2026-09-22-security-improvements-for-ssh/"
+      title: "Security improvements for SSH - GitHub Changelog"
+      published: null
+      accessed: "2026-12-03"
+      quote: "SSH clients will automatically use the new algorithm by default if configured to prefer it."
+signatures:
+  status: "not-pq"
+  since_version: null
+  algorithm: "Ed25519 / ECDSA / RSA"
+  note: ""
+  sources:
+    - url: "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints"
+      title: "GitHub's SSH key fingerprints - GitHub Docs"
+      published: null
+      accessed: "2026-12-03"
+      quote: "These are GitHub's public key fingerprints:"
+    - url: "https://api.github.com/meta"
+      title: "GitHub public metadata"
+      published: null
+      accessed: "2026-12-03"
+      quote: "\"SHA256_ED25519\""
+summary: "Use a client that prefers hybrid key exchange and verify GitHub’s published classical host keys."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Use a client that prefers hybrid key exchange and verify GitHub’s published classical host keys.

@@ -1,0 +1,32 @@
+---
+schema_version: 1
+id: "gcp-interconnect"
+name: "Cloud Interconnect MACsec link keys"
+kind: "cloud-service"
+ecosystem: "cloud"
+vendor: "Google Cloud"
+parent: "gcp"
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "not-applicable"
+  since_version: null
+  algorithm: "Pre-shared keys"
+  note: ""
+  sources:
+    - url: "https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/macsec-overview"
+      title: "MACsec for Cloud Interconnect overview | Google Cloud Documentation"
+      published: null
+      accessed: "2026-12-03"
+      quote: "set up MACsec by creating MACsec pre-shared keys"
+signatures:
+  status: "unknown"
+  since_version: null
+  algorithm: null
+  note: "No verified post-quantum signing status for this scope."
+  sources: []
+summary: "Provision MACsec keys for the physical link and assess TLS or HA VPN separately."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Provision MACsec keys for the physical link and assess TLS or HA VPN separately.

@@ -1,0 +1,32 @@
+---
+schema_version: 1
+id: "cloudflare-d1"
+name: "Worker to D1 binding"
+kind: "cloud-service"
+ecosystem: "cloud"
+vendor: "Cloudflare"
+parent: "cloudflare"
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "unknown"
+  since_version: null
+  algorithm: null
+  note: "Cloudflare gives a partial internal rollout with no D1-specific handshake."
+  sources:
+    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
+      title: "PQC in Cloudflare products · Cloudflare SSL/TLS docs"
+      published: null
+      accessed: "2026-12-03"
+      quote: "that connection is governed by the Cloudflare internal network section"
+signatures:
+  status: "unknown"
+  since_version: null
+  algorithm: null
+  note: "No verified post-quantum signing status for this scope."
+  sources: []
+summary: "Use the binding and ask for D1-specific evidence before making a database transport claim."
+last_verified: "2026-12-03"
+confidence: "unverified"
+---
+
+Use the binding and ask for D1-specific evidence before making a database transport claim.

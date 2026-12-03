@@ -1,0 +1,32 @@
+---
+schema_version: 1
+id: "gcp-ssh"
+name: "Compute Engine VM SSH"
+kind: "cloud-service"
+ecosystem: "cloud"
+vendor: "Google Cloud"
+parent: "gcp"
+uses_public_key_crypto: "indirect"
+key_exchange:
+  status: "pq-default"
+  since_version: "guest OpenSSH 10.0"
+  algorithm: "mlkem768x25519-sha256"
+  note: ""
+  sources:
+    - url: "https://docs.cloud.google.com/compute/docs/connect/ssh-best-practices/post-quantum-ssh"
+      title: "Best practices for using post-quantum SSH | Compute Engine | Google Cloud Documentation"
+      published: null
+      accessed: "2026-12-03"
+      quote: "VMs running OpenSSH 10.0 or later also support mlkem768x25519-sha256 by default."
+signatures:
+  status: "unknown"
+  since_version: null
+  algorithm: null
+  note: "No verified post-quantum signing status for this scope."
+  sources: []
+summary: "Update OpenSSH in both the VM and the client and check host and user key types separately."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Update OpenSSH in both the VM and the client and check host and user key types separately.

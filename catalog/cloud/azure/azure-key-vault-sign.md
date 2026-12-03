@@ -1,0 +1,42 @@
+---
+schema_version: 1
+id: "azure-key-vault-sign"
+name: "Key Vault and Managed HSM asymmetric signing"
+kind: "cloud-service"
+ecosystem: "cloud"
+vendor: "Microsoft Azure"
+parent: "azure"
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "not-applicable"
+  since_version: null
+  algorithm: null
+  note: "This entry covers only the named cryptographic operation."
+  sources:
+    - url: "https://learn.microsoft.com/en-us/azure/key-vault/keys/about-keys-details"
+      title: "Key types, algorithms, and operations - Azure Key Vault | Microsoft Learn"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Sign/Verify"
+signatures:
+  status: "not-pq"
+  since_version: null
+  algorithm: "RSA / ECDSA"
+  note: ""
+  sources:
+    - url: "https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/about-keys-details"
+      title: "Key types, algorithms, and operations - Azure Key Vault Managed HSM | Microsoft Learn"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Managed HSM supports RSA, Elliptic Curve, and symmetric (AES) keys."
+    - url: "https://learn.microsoft.com/en-us/azure/key-vault/keys/about-keys-details"
+      title: "Key types, algorithms, and operations - Azure Key Vault | Microsoft Learn"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Sign/Verify EC-P256, EC-P256K, EC-P384, EC-P521 NA ES256 ES256K ES384 ES512"
+summary: "Check the Key Vault and Managed HSM algorithm tables before selecting a signing service."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Check the Key Vault and Managed HSM algorithm tables before selecting a signing service.

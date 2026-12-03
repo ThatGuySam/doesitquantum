@@ -1,0 +1,37 @@
+---
+schema_version: 1
+id: "aws-aurora-mysql"
+name: "Aurora MySQL client TLS"
+kind: "cloud-service"
+ecosystem: "cloud"
+vendor: "Amazon Web Services"
+parent: "aws"
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "pq-default"
+  since_version: "8.4.8"
+  algorithm: "X25519MLKEM768 / SecP256r1MLKEM768"
+  note: ""
+  sources:
+    - url: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.Updates.848.html"
+      title: "Aurora MySQL 8.4.8 - Amazon Aurora"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Clients that support post-quantum key exchange negotiate a quantum-resistant shared secret automatically."
+signatures:
+  status: "not-pq"
+  since_version: null
+  algorithm: "RSA / ECDSA"
+  note: "The published RDS server CA list has RSA and ECC roots."
+  sources:
+    - url: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL.html"
+      title: "Using SSL/TLS to encrypt a connection to a DB cluster - Amazon Aurora"
+      published: null
+      accessed: "2026-12-03"
+      quote: "rds-ca-ecc384-g1 Uses a certificate authority with ECC 384 private key algorithm"
+summary: "Upgrade the engine and client, then read Aurora_ssl_named_group for the session."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Upgrade the engine and client, then read Aurora_ssl_named_group for the session.
