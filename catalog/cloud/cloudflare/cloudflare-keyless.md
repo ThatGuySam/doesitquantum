@@ -32,6 +32,18 @@ responsibility_note: "Cloudflare operates the TLS edge. A separate key server pe
 docs_url: "https://developers.cloudflare.com/changelog/post/2026-10-30-keyless-ssl-tls13-ecdsa/"
 docs_title: "Keyless SSL supports TLS 1.3 with ECDSA certificates · Changelog"
 how_to_check: "Treat Keyless SSL as delegated TLS signing and verify supported keys on both sides."
+statements:
+  - url: "https://developers.cloudflare.com/changelog/post/2026-10-30-keyless-ssl-tls13-ecdsa/"
+    title: "Keyless SSL supports TLS 1.3 with ECDSA certificates · Changelog"
+    publisher: "Cloudflare"
+    published: "2026-10-30"
+    accessed: "2026-12-03"
+    kind: "release-notes"
+    quote: "Keyless SSL supports TLS 1.3 for ECDSA certificates."
 ---
 
 Treat Keyless SSL as delegated TLS signing and verify supported keys on both sides.
+
+## Official statements
+
+- [Keyless SSL supports TLS 1.3 with ECDSA certificates · Changelog](<https://developers.cloudflare.com/changelog/post/2026-10-30-keyless-ssl-tls13-ecdsa/>) · 2026-10-30

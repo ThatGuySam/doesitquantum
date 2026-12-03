@@ -43,6 +43,18 @@ docs_url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-a
 docs_title: "Post-quantum cryptography in Cloudflare One · Cloudflare SSL/TLS docs"
 how_to_check: "Use the MASQUE device tunnel and check for profiles pinned to WireGuard."
 effective: "MASQUE"
+statements:
+  - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-and-zero-trust/"
+    title: "Post-quantum cryptography in Cloudflare One · Cloudflare SSL/TLS docs"
+    publisher: "Cloudflare"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "The Cloudflare One Client uses the MASQUE protocol to connect from the device to Cloudflare's global network, using TLS 1.3 with hybrid ML-KEM."
 ---
 
 Use the MASQUE device tunnel and check for profiles pinned to WireGuard.
+
+## Official statements
+
+- [Post-quantum cryptography in Cloudflare One · Cloudflare SSL/TLS docs](<https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-and-zero-trust/>) · read 2026-12-03

@@ -35,6 +35,18 @@ confidence: "primary"
 responsibility: "provider-managed"
 docs_url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
 how_to_check: "Use proxied mode for Cloudflare edge TLS and evaluate the destination directly for DNS-only balancing."
+statements:
+  - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/"
+    title: "Post-quantum cryptography (PQC) · Cloudflare SSL/TLS docs"
+    publisher: "Cloudflare"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Cloudflare post-quantum key agreements are only supported in protocols based on TLS 1.3 (including HTTP/3)."
 ---
 
 Use proxied mode for Cloudflare edge TLS and evaluate the destination directly for DNS-only balancing.
+
+## Official statements
+
+- [Post-quantum cryptography &#40;PQC&#41; · Cloudflare SSL/TLS docs](<https://developers.cloudflare.com/ssl/post-quantum-cryptography/>) · read 2026-12-03

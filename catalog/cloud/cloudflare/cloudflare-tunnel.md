@@ -39,6 +39,18 @@ console_url: "https://dash.cloudflare.com/?to=/:account/tunnels"
 how_to_check: "Check that your tunnel uses QUIC and whether the fallback setting permits classical key exchange."
 docs_url: "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/cloudflared-parameters/run-parameters/"
 docs_title: "Tunnel run parameters · Cloudflare One docs"
+statements:
+  - url: "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/cloudflared-parameters/run-parameters/"
+    title: "Tunnel run parameters · Cloudflare One docs"
+    publisher: "Cloudflare"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "By default, Cloudflare Tunnel connections over quic are encrypted using post-quantum cryptography (PQC) but will fall back to non-PQ if there are issues connecting."
 ---
 
 Use QUIC and set --post-quantum if classical fallback is unacceptable.
+
+## Official statements
+
+- [Tunnel run parameters · Cloudflare One docs](<https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/cloudflared-parameters/run-parameters/>) · read 2026-12-03

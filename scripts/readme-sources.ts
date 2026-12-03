@@ -1,10 +1,6 @@
 import type { Capability, Entry } from "./schema"
 
 type Source = Pick<Capability["sources"][number], "url" | "title" | "published">
-type SourceEntry = Entry & {
-  statements?: readonly Source[]
-  statement_hosts?: readonly string[]
-}
 
 // Published evidence also cites dependencies and independent reviewers. Keep
 // explicit publisher domains where the hostname alone identifies the publisher.
@@ -202,7 +198,7 @@ function shortTitle(title: string): string {
   return `${heading.slice(0, end >= 42 ? end : 63).trimEnd()}…`
 }
 
-export function officialSources(entry: SourceEntry, parent?: Entry) {
+export function officialSources(entry: Entry, parent?: Entry) {
   const publisher = (entry.vendor ?? parent?.vendor ?? parent?.name ?? entry.name).trim().toLowerCase()
   const hosts = new Set(entry.statement_hosts?.map((host) => host.toLowerCase()))
   const statementHosts = new Set(hosts)

@@ -32,6 +32,39 @@ signatures:
 summary: "Cloudflare is not fully post-quantum because public edge authentication and part of its internal key exchange migration remain unfinished."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "blog.cloudflare.com"
+  - "developers.cloudflare.com"
+statements:
+  - url: "https://blog.cloudflare.com/cloudflare-certificate-authority/"
+    title: "Building a certificate authority for the whole Internet"
+    publisher: "Cloudflare"
+    published: "2026-09-29"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "These processes happen in the open, and we’ll share more updates as they proceed, through to the first Merkle Tree Certificates in early 2027."
+    target_date: "2027"
+  - url: "https://blog.cloudflare.com/post-quantum-roadmap/"
+    title: "Cloudflare targets 2029 for full post-quantum security"
+    publisher: "Cloudflare"
+    published: "2026-04-07"
+    accessed: "2026-12-03"
+    kind: "roadmap"
+    quote: "We now target 2029 to be fully post-quantum (PQ) secure including, crucially, post-quantum authentication."
+    target_date: "2029"
+  - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
+    title: "PQC in Cloudflare products · Cloudflare SSL/TLS docs"
+    publisher: "Cloudflare"
+    published: null
+    accessed: "2026-12-03"
+    kind: "status"
+    quote: "Most internal connections have been migrated to X25519MLKEM768."
 ---
 
 Cloudflare is not fully post-quantum because public edge authentication and part of its internal key exchange migration remain unfinished.
+
+## Official statements
+
+- [Building a certificate authority for the whole Internet](<https://blog.cloudflare.com/cloudflare-certificate-authority/>) · 2026-09-29 · Target 2027
+- [Cloudflare targets 2029 for full post-quantum security](<https://blog.cloudflare.com/post-quantum-roadmap/>) · 2026-04-07 · Target 2029
+- [PQC in Cloudflare products · Cloudflare SSL/TLS docs](<https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/>) · read 2026-12-03

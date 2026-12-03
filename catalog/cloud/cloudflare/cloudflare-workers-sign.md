@@ -37,6 +37,18 @@ effective: "webcrypto_modern_algorithms"
 docs_url: "https://developers.cloudflare.com/changelog/post/2026-09-28-webcrypto-modern-algorithms/"
 docs_title: "Web Crypto adds ML-KEM and ML-DSA support · Changelog"
 how_to_check: "Enable webcrypto_modern_algorithms and explicitly choose an ML-DSA signing key."
+statements:
+  - url: "https://developers.cloudflare.com/changelog/post/2026-09-28-webcrypto-modern-algorithms/"
+    title: "Web Crypto adds ML-KEM and ML-DSA support · Changelog"
+    publisher: "Cloudflare"
+    published: "2026-10-01"
+    accessed: "2026-12-03"
+    kind: "release-notes"
+    quote: "The Workers Web Crypto API now supports ML-KEM-768, ML-KEM-1024, ML-DSA-44, ML-DSA-65, and ML-DSA-87."
 ---
 
 Enable webcrypto_modern_algorithms and explicitly choose an ML-DSA signing key.
+
+## Official statements
+
+- [Web Crypto adds ML-KEM and ML-DSA support · Changelog](<https://developers.cloudflare.com/changelog/post/2026-09-28-webcrypto-modern-algorithms/>) · 2026-10-01

@@ -35,6 +35,18 @@ confidence: "primary"
 responsibility: "provider-managed"
 docs_url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
 how_to_check: "Ask for the specific internal path if the workload requires end-to-end evidence."
+statements:
+  - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
+    title: "PQC in Cloudflare products · Cloudflare SSL/TLS docs"
+    publisher: "Cloudflare"
+    published: null
+    accessed: "2026-12-03"
+    kind: "status"
+    quote: "Most internal connections have been migrated to X25519MLKEM768."
 ---
 
 Ask for the specific internal path if the workload requires end-to-end evidence.
+
+## Official statements
+
+- [PQC in Cloudflare products · Cloudflare SSL/TLS docs](<https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/>) · read 2026-12-03

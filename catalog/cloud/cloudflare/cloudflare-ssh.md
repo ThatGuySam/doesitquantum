@@ -35,6 +35,18 @@ confidence: "primary"
 responsibility: "provider-managed"
 docs_url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
 how_to_check: "Use compatible SSH endpoints on both sides of the Access proxy."
+statements:
+  - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
+    title: "PQC in Cloudflare products · Cloudflare SSL/TLS docs"
+    publisher: "Cloudflare"
+    published: null
+    accessed: "2026-12-03"
+    kind: "status"
+    quote: "The proxy defaults to post-quantum encryption across both ingress and egress SSH connections."
 ---
 
 Use compatible SSH endpoints on both sides of the Access proxy.
+
+## Official statements
+
+- [PQC in Cloudflare products · Cloudflare SSL/TLS docs](<https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/>) · read 2026-12-03

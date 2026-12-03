@@ -37,6 +37,20 @@ responsibility_note: "Cloudflare operates its endpoint. A compatible third-party
 docs_url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-and-zero-trust/"
 docs_title: "Post-quantum cryptography in Cloudflare One · Cloudflare SSL/TLS docs"
 how_to_check: "Configure compatible IKEv2 proposals at the branch connector and Cloudflare."
+statement_hosts:
+  - "blog.cloudflare.com"
+statements:
+  - url: "https://blog.cloudflare.com/post-quantum-ipsec/"
+    title: "Post-quantum encryption for Cloudflare IPsec is generally available"
+    publisher: "Cloudflare"
+    published: "2026-04-30"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "To advance that goal, we’ve made post-quantum encryption in Cloudflare IPsec generally available."
 ---
 
 Configure compatible IKEv2 proposals at the branch connector and Cloudflare.
+
+## Official statements
+
+- [Post-quantum encryption for Cloudflare IPsec is generally available](<https://blog.cloudflare.com/post-quantum-ipsec/>) · 2026-04-30
