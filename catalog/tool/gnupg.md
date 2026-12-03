@@ -42,6 +42,20 @@ signatures:
 summary: "Check the actual recipient subkey and OpenPGP profile."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "lists.gnupg.org"
+statements:
+  - url: "https://lists.gnupg.org/pipermail/gnupg-announce/2026q3/000516.html"
+    title: "GnuPG 2.5.24 release announcement"
+    published: "2026-09-23"
+    accessed: "2026-12-03"
+    quote: "In 9980 mode support PQC encryption using ML-KEM (aka Kyber)"
+    publisher: "GnuPG"
+    kind: "release-notes"
 ---
 
 Check the actual recipient subkey and OpenPGP profile.
+
+## Official statements
+
+- [GnuPG 2.5.24 release announcement](<https://lists.gnupg.org/pipermail/gnupg-announce/2026q3/000516.html>) · 2026-09-23

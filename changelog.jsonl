@@ -189,3 +189,11 @@
 {"date":"2026-12-03","type":"status","ecosystem":"vpn","id":"tailscale","capability":"signatures","from":"unknown","to":"not-pq","summary":"Tailnet Lock authenticates WireGuard node keys with Ed25519 signatures. This rating covers Tailnet Lock signing."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"vpn","id":"secria-vpn","summary":"Added first-party post-quantum statements."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"vpn","id":"strongswan","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"tool","id":"1password","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"tool","id":"ente-cast","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"tool","id":"i2p","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"tool","id":"libressl","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"tool","id":"gnupg","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"tool","id":"mbedtls","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"status","ecosystem":"tool","id":"putty","capability":"signatures","from":"unknown","to":"not-pq","summary":"PuTTY 0.84 documents a classical SSH-2 host key list and classical client key generation. The hybrid SSH key exchange is separate."}
+{"date":"2026-12-03","type":"status","ecosystem":"tool","id":"libssh","capability":"signatures","from":"unknown","to":"not-pq","summary":"The 0.12.0 protocol algorithm tables use classical SSH host and public-key authentication signatures. This includes security-key variants of the classical schemes."}

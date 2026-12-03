@@ -27,6 +27,20 @@ signatures:
 summary: "I2P enables post-quantum key agreement for compatible destination-to-destination sessions at the ratchet layer."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "www.i2p.net"
+statements:
+  - url: "https://www.i2p.net/en/blog/2026/02/09/i2p-2.11.0-release/"
+    title: "I2P 2.11.0 release"
+    published: "2026-02-09"
+    accessed: "2026-12-03"
+    quote: "Post-Quantum crypto is now enabled at the ratchet layer by default."
+    publisher: "I2P"
+    kind: "release-notes"
 ---
 
 I2P enables post-quantum key agreement for compatible destination-to-destination sessions at the ratchet layer.
+
+## Official statements
+
+- [I2P 2.11.0 release](<https://www.i2p.net/en/blog/2026/02/09/i2p-2.11.0-release/>) · 2026-02-09

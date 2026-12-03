@@ -29,14 +29,38 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "pos = (mapping[i].where < 0 ? n : 0);"
 signatures:
-  status: "unknown"
+  status: "not-pq"
   since_version: null
-  algorithm: null
-  note: "The release’s TLS signature selection and matching credentials were not established."
-  sources: []
+  algorithm: "Ed25519, Ed448, ECDSA, DSA, RSA"
+  note: "PuTTY 0.84 documents a classical SSH-2 host key list and classical client key generation. The hybrid SSH key exchange is separate."
+  sources:
+    - url: "https://www.chiark.greenend.org.uk/~sgtatham/putty/0.84/htmldoc/Chapter4.html#config-ssh-hostkey-order"
+      title: "PuTTY 0.84 manual: Host key type selection"
+      published: null
+      accessed: "2026-12-03"
+      quote: "PuTTY currently supports the following host key types:"
+    - url: "https://www.chiark.greenend.org.uk/~sgtatham/putty/0.84/htmldoc/Chapter8.html"
+      title: "PuTTY 0.84 manual: PuTTYgen"
+      published: null
+      accessed: "2026-12-03"
+      quote: "You can select rsa, dsa, ecdsa, eddsa, ed25519, ed448, or rsa1."
 summary: "Check the saved session’s SSH key-exchange order."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "www.chiark.greenend.org.uk"
+statements:
+  - url: "https://www.chiark.greenend.org.uk/~sgtatham/putty/changes.html"
+    title: "PuTTY change log: release 0.83"
+    published: null
+    accessed: "2026-12-03"
+    quote: "Support for ML-KEM, the NIST-standardised post-quantum key exchange mechanism."
+    publisher: "PuTTY"
+    kind: "release-notes"
 ---
 
 Check the saved session’s SSH key-exchange order.
+
+## Official statements
+
+- [PuTTY change log: release 0.83](<https://www.chiark.greenend.org.uk/~sgtatham/putty/changes.html>) · read 2026-12-03

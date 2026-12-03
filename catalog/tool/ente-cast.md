@@ -27,8 +27,22 @@ signatures:
 summary: "When you cast an album, updated Ente software automatically uses a hybrid exchange to share the album access details with the display."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "ente.com"
+statements:
+  - url: "https://ente.com/blog/first-steps-to-post-quantum/"
+    title: "Ente’s first steps toward post-quantum cryptography"
+    published: "2026-08-18"
+    accessed: "2026-12-03"
+    quote: "Ente's cast flow now uses a hybrid X25519 + ML-KEM key exchange, the first step in our migration to post-quantum cryptography."
+    publisher: "Ente"
+    kind: "announcement"
 ---
 
 When you cast an album, updated Ente software automatically uses a hybrid exchange to share the album access details with the display.
 
 Open cast.ente.com on the display and pair it from Ente Photos. This rating covers casting an album. Sharing a link or inviting another user uses a separate flow.
+
+## Official statements
+
+- [Ente’s first steps toward post-quantum cryptography](<https://ente.com/blog/first-steps-to-post-quantum/>) · 2026-08-18

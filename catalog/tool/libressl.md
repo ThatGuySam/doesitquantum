@@ -32,6 +32,20 @@ signatures:
 summary: "Check whether the application uses libtls or configures libssl directly."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "raw.githubusercontent.com/libressl"
+statements:
+  - url: "https://raw.githubusercontent.com/libressl/portable/master/ChangeLog"
+    title: "LibreSSL Portable release notes"
+    published: null
+    accessed: "2026-12-03"
+    quote: "Support for MLKEM768_X25519 keyshare in TLS."
+    publisher: "LibreSSL"
+    kind: "release-notes"
 ---
 
 Check whether the application uses libtls or configures libssl directly.
+
+## Official statements
+
+- [LibreSSL Portable release notes](<https://raw.githubusercontent.com/libressl/portable/master/ChangeLog>) · read 2026-12-03

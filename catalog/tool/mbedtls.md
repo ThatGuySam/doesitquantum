@@ -27,6 +27,20 @@ signatures:
 summary: "Distinguish firmware verification from TLS certificate authentication."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "raw.githubusercontent.com/mbed-tls"
+statements:
+  - url: "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-4.1.0/ChangeLog"
+    title: "Mbed TLS 4.1.0 changelog: LMS signatures"
+    published: "2026-03-31"
+    accessed: "2026-12-03"
+    quote: "Signature verification is production-ready, but generation is for testing purposes only."
+    publisher: "Mbed TLS"
+    kind: "release-notes"
 ---
 
 Distinguish firmware verification from TLS certificate authentication.
+
+## Official statements
+
+- [Mbed TLS 4.1.0 changelog: LMS signatures](<https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-4.1.0/ChangeLog>) · 2026-03-31

@@ -19,11 +19,16 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "Add support for hybrid key exchange mechanisms using Quantum Resistant cryptography for all backends. These are now preferred:"
 signatures:
-  status: "unknown"
+  status: "not-pq"
   since_version: null
-  algorithm: null
-  note: "The cited documentation establishes key exchange. Evidence for post-quantum signatures is insufficient."
-  sources: []
+  algorithm: "Ed25519, ECDSA, RSA"
+  note: "The 0.12.0 protocol algorithm tables use classical SSH host and public-key authentication signatures. This includes security-key variants of the classical schemes."
+  sources:
+    - url: "https://gitlab.com/libssh/libssh-mirror/-/raw/libssh-0.12.0/src/kex.c"
+      title: "libssh 0.12.0 SSH algorithm tables"
+      published: null
+      accessed: "2026-12-03"
+      quote: "#define HOSTKEYS \"ssh-ed25519,\" \\ EC_HOSTKEYS \\ \"sk-ssh-ed25519@openssh.com,\" \\ EC_SK_HOSTKEYS \\ \"rsa-sha2-512,\" \\ \"rsa-sha2-256,\" \\ \"ssh-rsa\""
 summary: "libssh 0.12.0 prefers hybrid post-quantum key exchange when an SSH client and server offer a compatible algorithm."
 last_verified: "2026-12-03"
 confidence: "primary"

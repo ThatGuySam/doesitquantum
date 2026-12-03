@@ -27,6 +27,20 @@ signatures:
 summary: "Treat web transport and the stored vault as separate encryption layers."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "1password.com"
+statements:
+  - url: "https://1password.com/blog/post-quantum-cryptography"
+    title: "1Password post-quantum cryptography"
+    published: "2026-03-31"
+    accessed: "2026-12-03"
+    quote: "With this launch, 1Password now supports hybrid post-quantum key exchange (X25519MLKEM768) for all 1Password web application connections."
+    publisher: "1Password"
+    kind: "announcement"
 ---
 
 Treat web transport and the stored vault as separate encryption layers.
+
+## Official statements
+
+- [1Password post-quantum cryptography](<https://1password.com/blog/post-quantum-cryptography>) · 2026-03-31
