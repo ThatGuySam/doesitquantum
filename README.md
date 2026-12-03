@@ -25,11 +25,11 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 | Status | Headline | Key exchange | Signatures |
 | --- | ---: | ---: | ---: |
 | ✅ Post-quantum by default | 127 | 118 | 13 |
-| 🔶 Available with setup | 86 | 64 | 107 |
-| ❌ Not post-quantum | 97 | 65 | 142 |
+| 🔶 Available with setup | 87 | 64 | 108 |
+| ❌ Not post-quantum | 98 | 66 | 142 |
 | 🟠 Needs more info | 20 | 21 | 3 |
 | ➖ Not applicable | 438 | 509 | 461 |
-| ❓ Unknown | 188 | 185 | 236 |
+| ❓ Unknown | 186 | 184 | 235 |
 | 🟡 Partly | 6 | — | — |
 
 ### Cloud
@@ -544,7 +544,7 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 - ➖ **[cffi](https://doesitquantum.com/pypi/cffi/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/pypi/cffi.md)
 - ➖ **[charset-normalizer](https://doesitquantum.com/pypi/charset-normalizer/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/pypi/charset-normalizer.md)
 - ➖ **[click](https://doesitquantum.com/pypi/click/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/pypi/click.md)
-- 🔶 **[cryptography](https://doesitquantum.com/pypi/cryptography/)** · Key exchange: available with setup since 47.0.0 · 🔶 Signatures: available with setup since 47.0.0 · [Roles unknown](https://doesitquantum.com/pypi/cryptography/#dependencies) · [Changelog — Cryptography 52.0.0-dev1 documentation](<https://cryptography.io/en/latest/changelog/#v48-0-0>) · [Entry](catalog/pypi/cryptography.md)
+- 🔶 **[cryptography](https://doesitquantum.com/pypi/cryptography/)** · Key exchange: available with setup since 47.0.0 · 🔶 Signatures: available with setup since 47.0.0 · [Roles unknown](https://doesitquantum.com/pypi/cryptography/#dependencies) · [PyCA cryptography 51.0.0 changelog](<https://cryptography.io/en/latest/changelog/#v51-0-0>) · [Entry](catalog/pypi/cryptography.md)
 - ❓ **[djangorestframework-simplejwt](https://doesitquantum.com/pypi/djangorestframework-simplejwt/)** · Key exchange: not applicable · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/pypi/djangorestframework-simplejwt/#dependencies) · [Entry](catalog/pypi/djangorestframework-simplejwt.md)
 - ❌ **[ecdsa](https://doesitquantum.com/pypi/ecdsa/)** · Key exchange: not post-quantum · ❌ Signatures: not post-quantum · [Roles unknown](https://doesitquantum.com/pypi/ecdsa/#dependencies) · [raw.githubusercontent.com](<https://raw.githubusercontent.com/tlsfuzzer/python-ecdsa/master/README.md>) · [Entry](catalog/pypi/ecdsa.md)
 - ➖ **[fastapi](https://doesitquantum.com/pypi/fastapi/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/pypi/fastapi.md)
@@ -603,13 +603,13 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 - ➖ **[pyasn1](https://doesitquantum.com/pypi/pyasn1/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/pypi/pyasn1.md)
 - ➖ **[pyasn1-modules](https://doesitquantum.com/pypi/pyasn1-modules/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/pypi/pyasn1-modules.md)
 - ➖ **[pycparser](https://doesitquantum.com/pypi/pycparser/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/pypi/pycparser.md)
-- 🔶 **[pycryptodome](https://doesitquantum.com/pypi/pycryptodome/)** · Key exchange: available with setup since 4.2.0 · 🔶 Signatures: available with setup since 4.1.0 · [Roles unknown](https://doesitquantum.com/pypi/pycryptodome/#dependencies) · [PyCryptodome 4.6.0 changelog](<https://raw.githubusercontent.com/Legrandin/pycryptodome/master/Changelog.rst>) · [Entry](catalog/pypi/pycryptodome.md)
+- 🔶 **[pycryptodome](https://doesitquantum.com/pypi/pycryptodome/)** · Key exchange: available with setup since 4.2.0 · 🔶 Signatures: available with setup since 4.1.0 · [Roles unknown](https://doesitquantum.com/pypi/pycryptodome/#dependencies) · [PyCryptodome 4.6.0 release notes](<https://github.com/Legrandin/pycryptodome/releases/tag/v4.6.0>) · [PyCryptodome 4.2.0 release notes](<https://github.com/Legrandin/pycryptodome/releases/tag/v4.2.0>) · [Entry](catalog/pypi/pycryptodome.md)
 - ❓ **[pycryptodomex](https://doesitquantum.com/pypi/pycryptodomex/)** · Key exchange: unknown · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/pypi/pycryptodomex/#dependencies) · [PyCryptodome v4.2.0 release notes](<https://github.com/Legrandin/pycryptodome/releases/tag/v4.2.0>) · [PyCryptodome v4.1.0 release notes](<https://github.com/Legrandin/pycryptodome/releases/tag/v4.1.0>) · [Entry](catalog/pypi/pycryptodomex.md)
 - ➖ **[pydantic](https://doesitquantum.com/pypi/pydantic/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/pypi/pydantic.md)
 - ➖ **[pydantic-core](https://doesitquantum.com/pypi/pydantic-core/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [pydantic/pydantic-core repository description](<https://github.com/pydantic/pydantic-core>) · [Entry](catalog/pypi/pydantic-core.md)
 - ➖ **[pydantic-settings](https://doesitquantum.com/pypi/pydantic-settings/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/pypi/pydantic-settings.md)
 - ➖ **[pygments](https://doesitquantum.com/pypi/pygments/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/pypi/pygments.md)
-- ❓ **[pyhpke](https://doesitquantum.com/pypi/pyhpke/)** · Key exchange: unknown · ➖ Signatures: not applicable · [Roles unknown](https://doesitquantum.com/pypi/pyhpke/#dependencies) · [Entry](catalog/pypi/pyhpke.md)
+- ❌ **[pyhpke](https://doesitquantum.com/pypi/pyhpke/)** · Key exchange: not post-quantum · ➖ Signatures: not applicable · [Roles unknown](https://doesitquantum.com/pypi/pyhpke/#dependencies) · [PyHPKE 0.6.5 KEM registry](<https://raw.githubusercontent.com/dajiaji/pyhpke/v0.6.5/src/pyhpke/consts.py>) · [Entry](catalog/pypi/pyhpke.md)
 - ❌ **[pyjwt](https://doesitquantum.com/pypi/pyjwt/)** · Key exchange: not applicable · ❌ Signatures: not post-quantum · [Roles unknown](https://doesitquantum.com/pypi/pyjwt/#dependencies) · [Open upstream tracker](<https://github.com/jpadilla/pyjwt/pull/1256>) · [pyjwt.readthedocs.io](<https://pyjwt.readthedocs.io/en/stable/algorithms.html>) · [Entry](catalog/pypi/pyjwt.md)
 - ❓ **[pymongo](https://doesitquantum.com/pypi/pymongo/)** · Key exchange: unknown · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/pypi/pymongo/#dependencies) · [Entry](catalog/pypi/pymongo.md)
 - ❌ **[pymysql](https://doesitquantum.com/pypi/pymysql/)** · Key exchange: not post-quantum · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/pypi/pymysql/#dependencies) · [raw.githubusercontent.com](<https://raw.githubusercontent.com/PyMySQL/PyMySQL/main/pymysql/_auth.py>) · [Entry](catalog/pypi/pymysql.md)
@@ -655,7 +655,7 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 - ❓ **[urllib3](https://doesitquantum.com/pypi/urllib3/)** · Key exchange: unknown · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/pypi/urllib3/#dependencies) · [raw.githubusercontent.com](<https://raw.githubusercontent.com/urllib3/urllib3/main/src/urllib3/util/ssl_.py>) · [Entry](catalog/pypi/urllib3.md)
 - ❓ **[uvicorn](https://doesitquantum.com/pypi/uvicorn/)** · Key exchange: unknown · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/pypi/uvicorn/#dependencies) · [Entry](catalog/pypi/uvicorn.md)
 - ➖ **[watchfiles](https://doesitquantum.com/pypi/watchfiles/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/pypi/watchfiles.md)
-- ❓ **[webauthn](https://doesitquantum.com/pypi/webauthn/)** · Key exchange: not applicable · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/pypi/webauthn/#dependencies) · [Entry](catalog/pypi/webauthn.md)
+- 🔶 **[webauthn](https://doesitquantum.com/pypi/webauthn/)** · Key exchange: not applicable · 🔶 Signatures: available with setup since 3.0.0 · [Roles unknown](https://doesitquantum.com/pypi/webauthn/#dependencies) · [py&#95;webauthn 3.0.0 release notes](<https://github.com/duo-labs/py_webauthn/releases/tag/v3.0.0>) · [py&#95;webauthn: PQC Algorithm Support](<https://duo-labs.github.io/py_webauthn/advanced_use_cases.html#pqc-algorithm-support>) · [Entry](catalog/pypi/webauthn.md)
 - ❓ **[websockets](https://doesitquantum.com/pypi/websockets/)** · Key exchange: unknown · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/pypi/websockets/#dependencies) · [Entry](catalog/pypi/websockets.md)
 - ➖ **[wrapt](https://doesitquantum.com/pypi/wrapt/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/pypi/wrapt.md)
 - ❓ **[xmlsec](https://doesitquantum.com/pypi/xmlsec/)** · Key exchange: unknown · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/pypi/xmlsec/#dependencies) · [Entry](catalog/pypi/xmlsec.md)

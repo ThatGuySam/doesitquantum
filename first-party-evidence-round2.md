@@ -1,6 +1,6 @@
 # First-party post-quantum evidence, round two
 
-Reviewed publisher material on December 3, 2026. The branch adds official statements to 21 more entries and changes 7 capability ratings so far. 277 entries marked as using public-key cryptography directly or indirectly still have at least one unresolved capability. The search notes record the scope of the checks and sources that need another pass.
+Reviewed publisher material on December 3, 2026. The branch adds official statements to 23 more entries and changes 9 capability ratings so far. 275 entries marked as using public-key cryptography directly or indirectly still have at least one unresolved capability. The search notes record the scope of the checks and sources that need another pass.
 
 ## Catalog counts
 
@@ -15,18 +15,20 @@ Stored statuses at baseline `cad589c` and at this checkpoint. Each capability is
 | messaging | 7 | 6 → 6 | 0 → 0 | 0 → 0 | 1 → 1 | 0 → 0 |
 | npm | 141 | 1 → 4 | 19 → 18 | 0 → 0 | 17 → 17 | 0 → 0 |
 | os | 45 | 9 → 14 | 4 → 4 | 10 → 10 | 24 → 24 | 0 → 0 |
-| pypi | 133 | 1 → 1 | 31 → 31 | 0 → 0 | 33 → 33 | 0 → 0 |
+| pypi | 133 | 1 → 3 | 31 → 30 | 0 → 0 | 33 → 32 | 0 → 0 |
 | rubygems | 141 | 0 → 0 | 44 → 44 | 0 → 0 | 44 → 44 | 0 → 0 |
 | runtime | 11 | 6 → 7 | 1 → 0 | 1 → 2 | 2 → 2 | 0 → 0 |
 | server | 16 | 4 → 8 | 0 → 0 | 0 → 0 | 8 → 6 | 0 → 0 |
 | tool | 49 | 12 → 19 | 4 → 4 | 1 → 1 | 18 → 16 | 0 → 0 |
 | vpn | 12 | 9 → 10 | 0 → 0 | 0 → 0 | 6 → 5 | 0 → 0 |
 | web | 1 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
-| **Total** | 962 | 124 → 145 | 187 → 185 | 20 → 21 | 242 → 237 | 1 → 1 |
+| **Total** | 962 | 124 → 147 | 187 → 184 | 20 → 21 | 242 → 236 | 1 → 1 |
 
 ## Changed ratings
 
 - [`npm/jwe`](<catalog/npm/jwe.md>) · key exchange · `unknown` → `not-applicable`. The source revision identified by the npm 1.0.0 release is a placeholder without a JWE implementation. [1](<https://raw.githubusercontent.com/dwyl/jwe/f566b53aa95b6b37a001b6bcb8eb68643579c084/README.md>)
+- [`pypi/pyhpke`](<catalog/pypi/pyhpke.md>) · key exchange · `unknown` → `not-pq`. The PyHPKE 0.6.5 built-in KEM registry contains classical DHKEM schemes. [1](<https://raw.githubusercontent.com/dajiaji/pyhpke/v0.6.5/src/pyhpke/consts.py>)
+- [`pypi/webauthn`](<catalog/pypi/webauthn.md>) · signatures · `unknown` → `pq-opt-in`. Register and verify using configured ML-DSA algorithms, a compatible backend and a supporting authenticator. The release supports credential verification, with classical defaults for registration. [1](<https://duo-labs.github.io/py_webauthn/advanced_use_cases.html#pqc-algorithm-support>) · [2](<https://github.com/duo-labs/py_webauthn/releases/tag/v3.0.0>)
 - [`runtime/dotnet`](<catalog/runtime/dotnet.md>) · key exchange · `unknown` → `needs-info`. SslStream inherits the system TLS provider. On Linux with stock OpenSSL 3.5 and default groups the library offers the hybrid; the .NET release alone does not identify the provider, policy or peer. [1](<https://learn.microsoft.com/en-us/dotnet/core/extensions/sslstream-troubleshooting>) · [2](<https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/>)
 - [`server/dropbear`](<catalog/server/dropbear.md>) · signatures · `unknown` → `not-pq`. The stock Dropbear SSH key utility documents classical private-key formats for the server and client. This rating covers SSH authentication in the documented build. [1](<https://raw.githubusercontent.com/mkj/dropbear/DROPBEAR_2025.87/manpages/dropbearkey.1>)
 - [`server/tectia-quantum-safe`](<catalog/server/tectia-quantum-safe.md>) · signatures · `unknown` → `not-pq`. The Tectia 6.6 and 7.0 administrator manuals list classical SSH host signatures for server authentication. [1](<https://docs.ssh.com/manuals/server-admin/66/serverauth-pk.html>) · [2](<https://docs.ssh.com/manuals/server-admin/70/serverauth-pk.html>)
@@ -81,3 +83,7 @@ Used the December 3 catalog ranking in [Popular Packages](https://github.com/Tha
 ### npm
 
 The top-ranked public-key-related packages are transport wrappers. Their release notes, documentation and transport code did not settle a package-wide PQ default. The signing entries have separate evidence from their own release notes. The published `jwe` package points to a source revision whose own README identifies it as unimplemented. [ws](https://github.com/websockets/ws) · [Undici TLS connection code](https://raw.githubusercontent.com/nodejs/undici/main/lib/core/connect.js) · [jose](https://github.com/panva/jose/releases/tag/v6.1.0) · [oauth4webapi](https://github.com/panva/oauth4webapi/releases/tag/v3.8.0) · [SimpleWebAuthn](https://github.com/MasterKale/SimpleWebAuthn/releases/tag/v14.0.0)
+
+### PyPI
+
+PyCA's December changelog adds OpenSSH composite key support. PyCryptodome's release notes describe its ML-KEM and SLH-DSA modules. The separate PyCryptodomex release still needs package-specific evidence. py_webauthn 3.0.0 documents configurable ML-DSA credential verification. PyHPKE 0.6.5 publishes its classical built-in DHKEM registry. [PyCA changelog](https://cryptography.io/en/latest/changelog/#v51-0-0) · [PyCryptodome 4.6.0](https://github.com/Legrandin/pycryptodome/releases/tag/v4.6.0) · [PyCryptodomex metadata](https://pypi.org/pypi/pycryptodomex/json) · [py_webauthn integration guide](https://duo-labs.github.io/py_webauthn/advanced_use_cases.html#pqc-algorithm-support) · [PyHPKE 0.6.5 KEM registry](https://raw.githubusercontent.com/dajiaji/pyhpke/v0.6.5/src/pyhpke/consts.py)

@@ -50,6 +50,13 @@ confidence: "primary"
 statement_hosts:
   - "cryptography.io"
 statements:
+  - url: "https://cryptography.io/en/latest/changelog/#v51-0-0"
+    title: "PyCA cryptography 51.0.0 changelog"
+    published: "2026-12-01"
+    accessed: "2026-12-03"
+    quote: "composite ML-DSA-44 and Ed25519 keys for OpenSSH ssh-mldsa44-ed25519 keys."
+    publisher: "PyCA"
+    kind: "release-notes"
   - url: "https://cryptography.io/en/latest/changelog/#v48-0-0"
     title: "Changelog — Cryptography 52.0.0-dev1 documentation"
     publisher: "pyca"
@@ -63,4 +70,5 @@ Check the recorded algorithm, minimum version and provider for the feature you u
 
 ## Official statements
 
+- [PyCA cryptography 51.0.0 changelog](<https://cryptography.io/en/latest/changelog/#v51-0-0>) · 2026-12-01
 - [Changelog — Cryptography 52.0.0-dev1 documentation](<https://cryptography.io/en/latest/changelog/#v48-0-0>) · 2026-05-04

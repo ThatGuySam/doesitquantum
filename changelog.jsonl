@@ -201,3 +201,7 @@
 {"date":"2026-12-03","type":"corrected","ecosystem":"npm","id":"oauth4webapi","summary":"Added first-party post-quantum statements."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"npm","id":"@simplewebauthn/server","summary":"Added first-party post-quantum statements."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"npm","id":"@peculiar/x509","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"pypi","id":"cryptography","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"pypi","id":"pycryptodome","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"status","ecosystem":"pypi","id":"webauthn","capability":"signatures","from":"unknown","to":"pq-opt-in","summary":"Register and verify using configured ML-DSA algorithms, a compatible backend and a supporting authenticator. The release supports credential verification, with classical defaults for registration."}
+{"date":"2026-12-03","type":"status","ecosystem":"pypi","id":"pyhpke","capability":"key_exchange","from":"unknown","to":"not-pq","summary":"The PyHPKE 0.6.5 built-in KEM registry contains classical DHKEM schemes."}

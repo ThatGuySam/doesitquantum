@@ -37,6 +37,28 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "github.com/legrandin"
+statements:
+  - url: "https://github.com/Legrandin/pycryptodome/releases/tag/v4.6.0"
+    title: "PyCryptodome 4.6.0 release notes"
+    published: "2026-11-22"
+    accessed: "2026-12-03"
+    quote: "New module Crypto.Signature.slhdsa, for SLH-DSA and HashSLH-DSA signatures (FIPS 205)"
+    publisher: "PyCryptodome"
+    kind: "release-notes"
+  - url: "https://github.com/Legrandin/pycryptodome/releases/tag/v4.2.0"
+    title: "PyCryptodome 4.2.0 release notes"
+    published: null
+    accessed: "2026-12-03"
+    quote: "New module Crypto.PublicKey.MLKEM, for ML-KEM keys (FIPS 203)."
+    publisher: "PyCryptodome"
+    kind: "release-notes"
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.
+
+## Official statements
+
+- [PyCryptodome 4.6.0 release notes](<https://github.com/Legrandin/pycryptodome/releases/tag/v4.6.0>) · 2026-11-22
+- [PyCryptodome 4.2.0 release notes](<https://github.com/Legrandin/pycryptodome/releases/tag/v4.2.0>) · read 2026-12-03
