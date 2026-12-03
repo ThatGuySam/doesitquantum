@@ -186,3 +186,6 @@
 {"date":"2026-12-03","type":"corrected","ecosystem":"server","id":"haproxy","summary":"Added first-party post-quantum statements."}
 {"date":"2026-12-03","type":"status","ecosystem":"server","id":"tectia-quantum-safe","capability":"signatures","from":"unknown","to":"not-pq","summary":"The Tectia 6.6 and 7.0 administrator manuals list classical SSH host signatures for server authentication."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"server","id":"openssh-sshd","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"status","ecosystem":"vpn","id":"tailscale","capability":"signatures","from":"unknown","to":"not-pq","summary":"Tailnet Lock authenticates WireGuard node keys with Ed25519 signatures. This rating covers Tailnet Lock signing."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"vpn","id":"secria-vpn","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"vpn","id":"strongswan","summary":"Added first-party post-quantum statements."}

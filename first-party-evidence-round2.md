@@ -1,6 +1,6 @@
 # First-party post-quantum evidence, round two
 
-Reviewed publisher material on December 3, 2026. The branch adds official statements to 10 more entries and changes 3 capability ratings so far. 281 entries marked as using public-key cryptography directly or indirectly still have at least one unresolved capability. The search notes record the scope of the checks and sources that need another pass.
+Reviewed publisher material on December 3, 2026. The branch adds official statements to 11 more entries and changes 4 capability ratings so far. 280 entries marked as using public-key cryptography directly or indirectly still have at least one unresolved capability. The search notes record the scope of the checks and sources that need another pass.
 
 ## Catalog counts
 
@@ -20,15 +20,16 @@ Stored statuses at baseline `cad589c` and at this checkpoint. Each capability is
 | runtime | 11 | 6 → 7 | 1 → 0 | 1 → 2 | 2 → 2 | 0 → 0 |
 | server | 16 | 4 → 8 | 0 → 0 | 0 → 0 | 8 → 6 | 0 → 0 |
 | tool | 49 | 12 → 12 | 4 → 4 | 1 → 1 | 18 → 18 | 0 → 0 |
-| vpn | 12 | 9 → 9 | 0 → 0 | 0 → 0 | 6 → 6 | 0 → 0 |
+| vpn | 12 | 9 → 10 | 0 → 0 | 0 → 0 | 6 → 5 | 0 → 0 |
 | web | 1 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
-| **Total** | 962 | 124 → 134 | 187 → 186 | 20 → 21 | 242 → 240 | 1 → 1 |
+| **Total** | 962 | 124 → 135 | 187 → 186 | 20 → 21 | 242 → 239 | 1 → 1 |
 
 ## Changed ratings
 
 - [`runtime/dotnet`](<catalog/runtime/dotnet.md>) · key exchange · `unknown` → `needs-info`. SslStream inherits the system TLS provider. On Linux with stock OpenSSL 3.5 and default groups the library offers the hybrid; the .NET release alone does not identify the provider, policy or peer. [1](<https://learn.microsoft.com/en-us/dotnet/core/extensions/sslstream-troubleshooting>) · [2](<https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/>)
 - [`server/dropbear`](<catalog/server/dropbear.md>) · signatures · `unknown` → `not-pq`. The stock Dropbear SSH key utility documents classical private-key formats for the server and client. This rating covers SSH authentication in the documented build. [1](<https://raw.githubusercontent.com/mkj/dropbear/DROPBEAR_2025.87/manpages/dropbearkey.1>)
 - [`server/tectia-quantum-safe`](<catalog/server/tectia-quantum-safe.md>) · signatures · `unknown` → `not-pq`. The Tectia 6.6 and 7.0 administrator manuals list classical SSH host signatures for server authentication. [1](<https://docs.ssh.com/manuals/server-admin/66/serverauth-pk.html>) · [2](<https://docs.ssh.com/manuals/server-admin/70/serverauth-pk.html>)
+- [`vpn/tailscale`](<catalog/vpn/tailscale.md>) · signatures · `unknown` → `not-pq`. Tailnet Lock authenticates WireGuard node keys with Ed25519 signatures. This rating covers Tailnet Lock signing. [1](<https://tailscale.com/docs/concepts/tailscale-encryption>) · [2](<https://tailscale.com/docs/concepts/tailnet-lock-whitepaper>)
 
 ## Operating systems
 
@@ -58,3 +59,9 @@ Stored statuses at baseline `cad589c` and at this checkpoint. Each capability is
 ## Databases and message brokers
 
 The catalog has managed database and client-library entries. The lookup found no standalone PostgreSQL, MySQL, MongoDB server, Redis server or RabbitMQ row in this revision. PostgreSQL 19 documents a classical default group list. Oracle documents MySQL server and native client support when built with OpenSSL 3.5 or later. RabbitMQ 4.4 documents the preferred TLS hybrid with Erlang/OTP 29 and OpenSSL 3.5 or later. These findings apply to the named upstream deployments. Managed endpoints and language drivers require evidence for their own TLS path. MongoDB and Redis server manuals document the selected TLS backend, with no separate post-quantum default in the pages reviewed. [PostgreSQL 19](https://www.postgresql.org/docs/19/runtime-config-connection.html#GUC-SSL-GROUPS) · [MySQL 26.7](https://dev.mysql.com/doc/refman/26.7/en/post-quantum-crytpography-ssl.html) · [RabbitMQ 4.4](https://www.rabbitmq.com/blog/2026/10/20/rabbitmq-4.4-release) · [MongoDB TLS](https://www.mongodb.com/docs/manual/core/security-transport-encryption/) · [Redis TLS](https://redis.io/docs/latest/operate/oss_and_stack/management/security/encryption/)
+
+## VPN and messaging
+
+- Tailscale's white paper establishes classical Tailnet Lock signatures for WireGuard node keys. Secria's November VPN paper documents ML-DSA on API-to-VPN-server requests. The scope of that signature leaves the public-facing VPN client path open. The FAQ also describes the inter-server leg. [Tailscale white paper](https://tailscale.com/docs/concepts/tailnet-lock-whitepaper) · [Secria VPN paper](https://secria.me/whitepaper/vpn/) · [Secria FAQ](https://secria.me/faq/)
+- strongSwan's 6.0 release added multiple exchanges and ML-KEM. Its download page still calls 6.1.0 current. The ML-DSA change sits under 6.2.0 in the development changelog. The IETF IKEv2 authentication specification reviewed is a draft. [strongSwan release](https://www.strongswan.org/blog/2024/12/03/strongswan-6.0.0-released.html) · [Current release](https://www.strongswan.org/download.html) · [Development changelog](https://raw.githubusercontent.com/strongswan/strongswan/master/NEWS) · [IKEv2 draft](https://www.ietf.org/archive/id/draft-ietf-ipsecme-ikev2-pqc-auth-12.html)
+- ExpressVPN documents both Lightway and WireGuard key exchange. Its trust center describes a private CA without naming its signature algorithm. IVPN documents the WireGuard preshared-key setup and KEMs. Secria Mail's description is about mailbox confidentiality. These pages leave the requested signature scopes unresolved. [ExpressVPN algorithms](https://www.expressvpn.com/product-features/quantum-resistant-encryption) · [ExpressVPN trust center](https://www.expressvpn.com/trust) · [IVPN FAQ](https://www.ivpn.net/knowledgebase/general/quantum-resistance-faq/) · [Secria Mail](https://secria.me/post-quantum-email/)

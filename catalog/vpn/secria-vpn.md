@@ -37,6 +37,13 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "For the VPN, WireGuard gets an ML-KEM-1024 key on every connection."
+  - url: "https://secria.me/whitepaper/vpn/"
+    title: "Secria VPN white paper"
+    published: null
+    accessed: "2026-12-03"
+    quote: "Every request between the API and a VPN server also carries an ML-DSA-65 (FIPS 204) signature under a pinned key."
+    publisher: "Secria"
+    kind: "documentation"
 ---
 
 Secria reports that each connection from its VPN app adds a fresh post-quantum secret to the WireGuard tunnel.
@@ -44,3 +51,4 @@ Secria reports that each connection from its VPN app adds a fresh post-quantum s
 ## Official statements
 
 - [Secria FAQ: Mail, VPN, Workspace and privacy answers](<https://secria.me/faq/>) · read 2026-12-03
+- [Secria VPN white paper](<https://secria.me/whitepaper/vpn/>) · read 2026-12-03
