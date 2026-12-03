@@ -10,7 +10,8 @@ const fixture = join(import.meta.dir, "fixtures/app")
 
 function unexpectedSocketCalls(trace: string, allowLocalNameService: boolean): string[] {
   return trace.split("\n").filter((line) => {
-    if (line === "") return false
+    // Ignore tracer messages such as a process detaching. Syscall starts are logged with their arguments.
+    if (!/\b(?:socket|connect)\(/.test(line)) return false
     if (allowLocalNameService) {
       // glibc can consult the local name-service cache when a tool looks up its user.
       if (/\bsocket\(AF_UNIX,/.test(line)) return false
