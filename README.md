@@ -994,3 +994,4 @@ The code licence is [Apache-2.0](LICENSE).
 ## Roadmap
 
 A Mac app to inspect binaries and app bundles for cryptography is planned.
+See the [publication checklist](docs/publish-checklist.md) for the release checks.
