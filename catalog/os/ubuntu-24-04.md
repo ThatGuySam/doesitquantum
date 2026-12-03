@@ -8,10 +8,10 @@ vendor: "Canonical"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "not-pq"
+  status: "needs-info"
   since_version: null
   algorithm: null
-  note: "inherits from: openssl 3.0.13-0ubuntu3 (stock library predates built-in ML-KEM), OpenSSH 1:9.6p1-3ubuntu13 (sntrup761 + X25519 preferred upstream)."
+  note: "inherits from: openssl 3.0.13-0ubuntu3 (stock library predates built-in ML-KEM), OpenSSH 1:9.6p1-3ubuntu13 (sntrup761 + X25519 preferred upstream). Stock TLS and SSH have different defaults, so the OS-wide status depends on the connection."
   sources:
     - url: "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=openssl&exact_match=true&distro_series=https://api.launchpad.net/1.0/ubuntu/noble&pocket=Release&ws.size=1"
       title: "Launchpad · openssl 3.0.13-0ubuntu3 in noble"

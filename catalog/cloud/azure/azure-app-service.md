@@ -8,7 +8,7 @@ vendor: "Microsoft Azure"
 parent: "azure"
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "unknown"
+  status: "needs-info"
   since_version: null
   algorithm: null
   note: "Automatic where deployed since November 9, 2026, with regional completion unverified."
@@ -26,7 +26,12 @@ signatures:
   sources: []
 summary: "Check the handshake for the specific app during the phased rollout."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
+responsibility: "provider-managed"
+effective: "Phased rollout announced 2026-11-09"
+how_to_check: "Check the negotiated TLS group for your own app. The rollout announcement does not identify every region or app."
+docs_url: "https://azure.github.io/AppService/2026/11/09/post-quantum-tls-app-service-azure-functions.html"
+docs_title: "Preparing Azure App Service and Azure Functions TLS for post-quantum cryptography - Azure App Service"
 ---
 
 Check the handshake for the specific app during the phased rollout.

@@ -27,6 +27,11 @@ signatures:
 summary: "Use Go 1.24+, JDK 27+, Node 22.20 or 24.9+ on those release lines, or Python linked to PQ-capable OpenSSL."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "customer-configured"
+docs_url: "https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html"
+docs_title: "Enabling hybrid post-quantum TLS - AWS SDKs and Tools"
+how_to_check: "Use Go 1.24+, JDK 27+, Node 22.20 or 24.9+ on those release lines, or Python linked to PQ-capable OpenSSL."
+effective: "Go 1.24"
 ---
 
 Use Go 1.24+, JDK 27+, Node 22.20 or 24.9+ on those release lines, or Python linked to PQ-capable OpenSSL.

@@ -37,6 +37,10 @@ signatures:
 summary: "Use the service key-type table when evaluating public-key wrapping or a KEM."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "customer-configured"
+docs_url: "https://learn.microsoft.com/en-us/azure/key-vault/keys/about-keys-details"
+docs_title: "Key types, algorithms, and operations - Azure Key Vault | Microsoft Learn"
+how_to_check: "Use the service key-type table when evaluating public-key wrapping or a KEM."
 ---
 
 Use the service key-type table when evaluating public-key wrapping or a KEM.

@@ -27,6 +27,11 @@ signatures:
 summary: "Verify the negotiated group on the actual storage account endpoint."
 last_verified: "2026-12-03"
 confidence: "unverified"
+responsibility: "shared"
+responsibility_note: "Azure operates the endpoint. The customer sets the storage account’s minimum TLS version."
+docs_url: "https://learn.microsoft.com/en-us/azure/storage/common/transport-layer-security-configure-minimum-version"
+docs_title: "Enforce a Minimum Required Version of Transport Layer Security (TLS) - Azure Storage | Microsoft Learn"
+how_to_check: "Verify the negotiated group on the actual storage account endpoint."
 ---
 
 Verify the negotiated group on the actual storage account endpoint.

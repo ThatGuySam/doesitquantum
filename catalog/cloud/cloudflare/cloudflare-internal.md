@@ -8,7 +8,7 @@ vendor: "Cloudflare"
 parent: "cloudflare"
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "unknown"
+  status: "needs-info"
   since_version: null
   algorithm: null
   note: "Cloudflare documents mixed coverage without a per-service guarantee."
@@ -32,6 +32,9 @@ signatures:
 summary: "Ask for the specific internal path if the workload requires end-to-end evidence."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+docs_url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
+how_to_check: "Ask for the specific internal path if the workload requires end-to-end evidence."
 ---
 
 Ask for the specific internal path if the workload requires end-to-end evidence.

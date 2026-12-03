@@ -27,6 +27,11 @@ signatures:
 summary: "Record the backend connection separately from the load-balancer frontend."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "shared"
+responsibility_note: "Google manages the load balancer. You choose and configure its backend."
+docs_url: "https://docs.cloud.google.com/load-balancing/docs/post-quantum-tls"
+docs_title: "Post-quantum TLS | Cloud Load Balancing | Google Cloud Documentation"
+how_to_check: "Record the backend connection separately from the load-balancer frontend."
 ---
 
 Record the backend connection separately from the load-balancer frontend.

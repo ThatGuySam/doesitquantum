@@ -42,6 +42,10 @@ signatures:
 summary: "Verify the negotiated group on the specific Fly Proxy endpoint."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+docs_url: "https://fly.io/docs/networking/tls/"
+docs_title: "TLS Support - Fly.io"
+how_to_check: "Verify the negotiated group on the specific Fly Proxy endpoint."
 ---
 
 Verify the negotiated group on the specific Fly Proxy endpoint.

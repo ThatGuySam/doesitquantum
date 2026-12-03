@@ -32,6 +32,11 @@ signatures:
 summary: "Enable the documented SSL groups on PostgreSQL 18 or later and update the client."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "customer-configured"
+effective: "PostgreSQL 18"
+docs_url: "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"
+docs_title: "Support for Post-Quantum Confidentiality | AWS"
+how_to_check: "Enable the documented SSL groups on PostgreSQL 18 or later and update the client."
 ---
 
 Enable the documented SSL groups on PostgreSQL 18 or later and update the client.

@@ -37,6 +37,9 @@ signatures:
 summary: "Use a hybrid-capable client for public buckets and verify the S3-compatible account endpoint separately."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+docs_url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
+how_to_check: "Use a hybrid-capable client for public buckets and verify the S3-compatible account endpoint separately."
 ---
 
 Use a hybrid-capable client for public buckets and verify the S3-compatible account endpoint separately.

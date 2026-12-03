@@ -27,6 +27,10 @@ signatures:
 summary: "Evaluate a direct database connection if hybrid key exchange is required."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+how_to_check: "Check whether your client connects through RDS Proxy or directly to the database."
+docs_url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html"
+docs_title: "RDS Proxy concepts and terminology - Amazon Relational Database Service"
 ---
 
 Evaluate a direct database connection if hybrid key exchange is required.

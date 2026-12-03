@@ -32,6 +32,9 @@ signatures:
 summary: "Use proxied mode for Cloudflare edge TLS and evaluate the destination directly for DNS-only balancing."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+docs_url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
+how_to_check: "Use proxied mode for Cloudflare edge TLS and evaluate the destination directly for DNS-only balancing."
 ---
 
 Use proxied mode for Cloudflare edge TLS and evaluate the destination directly for DNS-only balancing.

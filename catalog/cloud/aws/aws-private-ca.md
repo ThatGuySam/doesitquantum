@@ -32,6 +32,10 @@ signatures:
 summary: "Create an ML-DSA private CA and provision trust in every relying party."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "customer-configured"
+docs_url: "https://aws.amazon.com/about-aws/whats-new/2025/11/aws-private-ca-post-quantum-digital-certificates/"
+docs_title: "AWS Private CA now supports post-quantum digital certificates - AWS"
+how_to_check: "Create an ML-DSA private CA and provision trust in every relying party."
 ---
 
 Create an ML-DSA private CA and provision trust in every relying party.

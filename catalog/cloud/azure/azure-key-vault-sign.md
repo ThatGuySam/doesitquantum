@@ -37,6 +37,10 @@ signatures:
 summary: "Check the Key Vault and Managed HSM algorithm tables before selecting a signing service."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "customer-configured"
+docs_url: "https://learn.microsoft.com/en-us/azure/key-vault/keys/about-keys-details"
+docs_title: "Key types, algorithms, and operations - Azure Key Vault | Microsoft Learn"
+how_to_check: "Check the Key Vault and Managed HSM algorithm tables before selecting a signing service."
 ---
 
 Check the Key Vault and Managed HSM algorithm tables before selecting a signing service.

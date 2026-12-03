@@ -32,6 +32,13 @@ signatures:
 summary: "Use a TLS 1.3 client that offers a hybrid group and check custom-domain policies."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+applies_to: "new-and-existing"
+effective: "Standard key exchange policy"
+console_url: "https://portal.azure.com/"
+how_to_check: "Check the key exchange policy on a custom domain. Front Door’s default domain uses Standard."
+docs_url: "https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy"
+docs_title: "TLS Key Exchange Policy - Azure Front Door | Microsoft Learn"
 ---
 
 Use a TLS 1.3 client that offers a hybrid group and check custom-domain policies.

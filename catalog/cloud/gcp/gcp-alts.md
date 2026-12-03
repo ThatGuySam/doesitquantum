@@ -27,6 +27,10 @@ signatures:
 summary: "Count this for Google-managed ALTS links and check application-managed traffic separately."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+how_to_check: "Confirm the connection uses Google-managed ALTS before applying this entry to it."
+docs_url: "https://docs.cloud.google.com/docs/security/encryption-in-transit"
+docs_title: "Encryption in transit for Google Cloud | Security | Google Cloud Documentation"
 ---
 
 Count this for Google-managed ALTS links and check application-managed traffic separately.

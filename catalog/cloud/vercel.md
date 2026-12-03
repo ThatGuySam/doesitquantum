@@ -37,6 +37,11 @@ signatures:
 summary: "Use a current browser for the Vercel edge and verify any upstream connection separately."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+docs_url: "https://vercel.com/changelog/post-quantum-crypto"
+docs_title: "Vercel now supports post-quantum cryptography"
+how_to_check: "Use a current browser for the Vercel edge and verify any upstream connection separately."
+effective: "2025-11-07"
 ---
 
 Use a current browser for the Vercel edge and verify any upstream connection separately.

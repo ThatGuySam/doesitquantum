@@ -30,6 +30,13 @@ signatures:
 summary: "When last checked, the API endpoint was classical. Nothing a customer can change."
 last_verified: "2026-12-03"
 confidence: "observed"
+responsibility: "provider-managed"
+check:
+  - kind: "tls"
+    host: "api.stripe.com"
+    port: 443
+docs_url: "https://docs.stripe.com/api/authentication"
+docs_title: "Stripe API reference"
 ---
 
 When last checked, the API endpoint was classical. Nothing a customer can change.

@@ -32,6 +32,14 @@ signatures:
 summary: "Check Resource Manager independently of Front Door when assessing Azure API traffic."
 last_verified: "2026-12-03"
 confidence: "observed"
+responsibility: "provider-managed"
+check:
+  - kind: "tls"
+    host: "management.azure.com"
+    port: 443
+docs_url: "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/control-plane-and-data-plane"
+docs_title: "Control plane and data plane operations - Azure Resource Manager | Microsoft Learn"
+how_to_check: "Check Resource Manager independently of Front Door when assessing Azure API traffic."
 ---
 
 Check Resource Manager independently of Front Door when assessing Azure API traffic.

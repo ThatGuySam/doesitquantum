@@ -37,6 +37,14 @@ signatures:
 summary: "Offer the hybrid group to storage.googleapis.com and verify the session for your client."
 last_verified: "2026-12-03"
 confidence: "observed"
+responsibility: "provider-managed"
+check:
+  - kind: "tls"
+    host: "storage.googleapis.com"
+    port: 443
+docs_url: "https://docs.cloud.google.com/swift/post-quantum-cryptography"
+docs_title: "Post-quantum cryptography (PQC) support | Swift | Google Cloud Documentation"
+how_to_check: "Offer the hybrid group to storage.googleapis.com and verify the session for your client."
 ---
 
 Offer the hybrid group to storage.googleapis.com and verify the session for your client.

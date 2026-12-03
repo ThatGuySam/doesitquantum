@@ -27,6 +27,11 @@ signatures:
 summary: "Treat Keyless SSL as delegated TLS signing and verify supported keys on both sides."
 last_verified: "2026-12-03"
 confidence: "unverified"
+responsibility: "shared"
+responsibility_note: "Cloudflare operates the TLS edge. A separate key server performs signing."
+docs_url: "https://developers.cloudflare.com/changelog/post/2026-10-30-keyless-ssl-tls13-ecdsa/"
+docs_title: "Keyless SSL supports TLS 1.3 with ECDSA certificates · Changelog"
+how_to_check: "Treat Keyless SSL as delegated TLS signing and verify supported keys on both sides."
 ---
 
 Treat Keyless SSL as delegated TLS signing and verify supported keys on both sides.

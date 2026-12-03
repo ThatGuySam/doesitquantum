@@ -32,6 +32,11 @@ signatures:
 summary: "Enable a TLS 1.3 configuration and verify the actual client handshake."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+docs_url: "https://www.fastly.com/blog/future-proofing-tls-encryption-against-quantum-threats"
+docs_title: "Future-Proofing TLS Encryption Against Quantum Threats"
+how_to_check: "Enable a TLS 1.3 configuration and verify the actual client handshake."
+effective: "rollout began 2025-04"
 ---
 
 Enable a TLS 1.3 configuration and verify the actual client handshake.

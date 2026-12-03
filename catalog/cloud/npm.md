@@ -30,6 +30,13 @@ signatures:
 summary: "When last checked, the registry endpoint was classical. Nothing a user can change."
 last_verified: "2026-12-03"
 confidence: "observed"
+responsibility: "provider-managed"
+check:
+  - kind: "tls"
+    host: "registry.npmjs.org"
+    port: 443
+docs_url: "https://docs.npmjs.com/cli/v11/using-npm/registry/"
+docs_title: "npm registry documentation"
 ---
 
 When last checked, the registry endpoint was classical. Nothing a user can change.

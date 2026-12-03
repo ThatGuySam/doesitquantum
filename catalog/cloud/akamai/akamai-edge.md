@@ -27,6 +27,11 @@ signatures:
 summary: "Enable TLS 1.3 on the certificate deployment and keep the PQC Client to Edge behavior enabled."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+how_to_check: "Verify TLS 1.3 is enabled in your certificate deployment and the client-to-edge behavior is on."
+docs_url: "https://techdocs.akamai.com/property-mgr/docs/pqc-client-to-edge"
+docs_title: "Post Quantum Cryptography (PQC) Client to Edge"
+effective: "PQC Client to Edge"
 ---
 
 Enable TLS 1.3 on the certificate deployment and keep the PQC Client to Edge behavior enabled.

@@ -17,7 +17,7 @@ key_exchange:
       title: "Security policies for your Application Load Balancer - Elastic Load Balancing"
       published: null
       accessed: "2026-12-03"
-      quote: "Console – The default security policy is ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09."
+      quote: "The default security policy is ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09"
 signatures:
   status: "not-pq"
   since_version: null
@@ -31,7 +31,14 @@ signatures:
       quote: "ACM supports RSA certificates with 2048, 3072, and 4096-bit key lengths, and all ECDSA certificates."
 summary: "Keep the console default and connect with a TLS 1.3 client that offers ML-KEM."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
+responsibility: "customer-configured"
+applies_to: "new-only"
+effective: "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09"
+console_url: "https://console.aws.amazon.com/ec2/"
+how_to_check: "Open the load balancer’s listener settings and read its security policy. Choose a policy with PQ in its name if you need hybrid key exchange."
+docs_url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html"
+docs_title: "Application Load Balancer TLS policies"
 ---
 
 Keep the console default and connect with a TLS 1.3 client that offers ML-KEM.

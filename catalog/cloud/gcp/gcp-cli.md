@@ -27,6 +27,10 @@ signatures:
 summary: "Check the installed CLI interpreter and TLS build before treating SDK guarantees as gcloud guarantees."
 last_verified: "2026-12-03"
 confidence: "unverified"
+responsibility: "customer-configured"
+docs_url: "https://docs.cloud.google.com/sdk/gcloud/reference/topic/startup"
+docs_title: "gcloud topic startup | Google Cloud SDK | Google Cloud Documentation"
+how_to_check: "Check the installed CLI interpreter and TLS build before treating SDK guarantees as gcloud guarantees."
 ---
 
 Check the installed CLI interpreter and TLS build before treating SDK guarantees as gcloud guarantees.

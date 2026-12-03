@@ -32,6 +32,10 @@ signatures:
 summary: "Create a PQ signing key and update consumers to verify the chosen algorithm."
 last_verified: "2026-12-03"
 confidence: "unverified"
+responsibility: "customer-configured"
+docs_url: "https://docs.cloud.google.com/kms/docs/release-notes"
+docs_title: "Cloud KMS release notes | Cloud Key Management Service | Google Cloud Documentation"
+how_to_check: "Create a PQ signing key and update consumers to verify the chosen algorithm."
 ---
 
 Create a PQ signing key and update consumers to verify the chosen algorithm.

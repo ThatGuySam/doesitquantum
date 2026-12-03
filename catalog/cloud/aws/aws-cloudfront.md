@@ -32,6 +32,12 @@ signatures:
 summary: "Use TLS 1.3 and offer a supported hybrid group on the viewer connection."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+applies_to: "new-and-existing"
+effective: "2025-09-05"
+how_to_check: "Check the viewer connection with a TLS 1.3 client that offers a supported hybrid group."
+docs_url: "https://aws.amazon.com/about-aws/whats-new/2025/09/amazon-cloudfront-TLS-policy-post-quantum-support/"
+docs_title: "Amazon CloudFront launches TLS security policy with post-quantum support - AWS"
 ---
 
 Use TLS 1.3 and offer a supported hybrid group on the viewer connection.

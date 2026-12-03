@@ -37,6 +37,10 @@ signatures:
 summary: "Use a modern TLS 1.3 client on a proxied hostname."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+console_url: "https://dash.cloudflare.com/?to=/:account/:zone/ssl-tls/edge-certificates"
+docs_url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
+how_to_check: "Confirm the hostname is proxied and test it with a TLS 1.3 client."
 ---
 
 Use a modern TLS 1.3 client on a proxied hostname.

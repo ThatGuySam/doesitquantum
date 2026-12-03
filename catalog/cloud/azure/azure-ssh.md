@@ -27,6 +27,10 @@ signatures:
 summary: "Check the guest OpenSSH configuration separately from the supported Azure provisioning key formats."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "customer-configured"
+docs_url: "https://learn.microsoft.com/en-us/azure/virtual-machines/linux/mac-create-ssh-keys"
+docs_title: "Create and use an SSH key pair for Linux VMs in Azure - Azure Virtual Machines | Microsoft Learn"
+how_to_check: "Check the guest OpenSSH configuration separately from the supported Azure provisioning key formats."
 ---
 
 Check the guest OpenSSH configuration separately from the supported Azure provisioning key formats.

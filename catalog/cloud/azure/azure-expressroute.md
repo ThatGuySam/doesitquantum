@@ -27,6 +27,10 @@ signatures:
 summary: "Configure MACsec where appropriate and verify any overlaid IPsec or application TLS separately."
 last_verified: "2026-12-03"
 confidence: "unverified"
+responsibility: "customer-configured"
+docs_url: "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-about-encryption"
+docs_title: "About encryption for Azure ExpressRoute | Microsoft Learn"
+how_to_check: "Configure MACsec where appropriate and verify any overlaid IPsec or application TLS separately."
 ---
 
 Configure MACsec where appropriate and verify any overlaid IPsec or application TLS separately.

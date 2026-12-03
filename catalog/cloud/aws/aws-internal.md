@@ -27,6 +27,10 @@ signatures:
 summary: "Request evidence for the specific managed service and internal connection."
 last_verified: "2026-12-03"
 confidence: "unverified"
+responsibility: "provider-managed"
+docs_url: "https://aws.amazon.com/blogs/security/aws-post-quantum-cryptography-migration-plan/"
+docs_title: "AWS post-quantum cryptography migration plan | AWS Security Blog"
+how_to_check: "Request evidence for the specific managed service and internal connection."
 ---
 
 Request evidence for the specific managed service and internal connection.

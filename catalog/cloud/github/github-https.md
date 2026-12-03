@@ -30,6 +30,14 @@ signatures:
 summary: "When last checked, HTTPS to GitHub was classical. Git over SSH was hybrid."
 last_verified: "2026-12-03"
 confidence: "observed"
+responsibility: "provider-managed"
+check:
+  - kind: "tls"
+    host: "github.com"
+    port: 443
+  - kind: "tls"
+    host: "api.github.com"
+    port: 443
 ---
 
 When last checked, HTTPS to GitHub was classical. Git over SSH was hybrid.

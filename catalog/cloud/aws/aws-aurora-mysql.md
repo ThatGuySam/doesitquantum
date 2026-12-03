@@ -32,6 +32,12 @@ signatures:
 summary: "Upgrade the engine and client, then read Aurora_ssl_named_group for the session."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "shared"
+responsibility_note: "AWS supplies the engine. You choose its version and the database client."
+effective: "8.4.8"
+how_to_check: "After connecting with a compatible client, read the session’s Aurora_ssl_named_group status variable."
+docs_url: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.Updates.848.html"
+docs_title: "Aurora MySQL 8.4.8 - Amazon Aurora"
 ---
 
 Upgrade the engine and client, then read Aurora_ssl_named_group for the session.

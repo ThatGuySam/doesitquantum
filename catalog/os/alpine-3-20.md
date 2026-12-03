@@ -8,10 +8,10 @@ vendor: "Alpine Linux"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "not-pq"
+  status: "needs-info"
   since_version: null
   algorithm: null
-  note: "inherits from: openssl 3.3.7-r0 (stock library predates built-in ML-KEM), OpenSSH 9.7_p1-r6 (sntrup761 + X25519 preferred upstream)."
+  note: "inherits from: openssl 3.3.7-r0 (stock library predates built-in ML-KEM), OpenSSH 9.7_p1-r6 (sntrup761 + X25519 preferred upstream). Stock TLS and SSH have different defaults, so the OS-wide status depends on the connection."
   sources:
     - url: "https://pkgs.alpinelinux.org/package/v3.20/main/x86_64/openssl"
       title: "openssl - Alpine Linux packages"

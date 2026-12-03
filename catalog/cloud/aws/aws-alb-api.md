@@ -32,6 +32,13 @@ signatures:
 summary: "Set a PQ listener policy explicitly in infrastructure code and inspect existing listeners."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "customer-configured"
+applies_to: "existing-need-action"
+effective: "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09"
+console_url: "https://console.aws.amazon.com/ec2/"
+how_to_check: "Open the load balancer’s listener settings and read its security policy. Choose a policy with PQ in its name if you need hybrid key exchange."
+docs_url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html"
+docs_title: "Application Load Balancer TLS policies"
 ---
 
 Set a PQ listener policy explicitly in infrastructure code and inspect existing listeners.

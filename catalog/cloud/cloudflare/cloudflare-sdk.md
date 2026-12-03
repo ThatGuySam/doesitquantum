@@ -32,6 +32,10 @@ signatures:
 summary: "Use an official Node build with PQ-capable OpenSSL (22.20 or 24.9 on those lines) and verify the installed transport."
 last_verified: "2026-12-03"
 confidence: "unverified"
+responsibility: "customer-configured"
+docs_url: "https://developers.cloudflare.com/workers/wrangler/install-and-update/"
+docs_title: "Install/Update Wrangler · Cloudflare Workers docs"
+how_to_check: "Use an official Node build with PQ-capable OpenSSL (22.20 or 24.9 on those lines) and verify the installed transport."
 ---
 
 Use an official Node build with PQ-capable OpenSSL (22.20 or 24.9 on those lines) and verify the installed transport.

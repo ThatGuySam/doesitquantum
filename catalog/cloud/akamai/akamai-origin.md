@@ -27,6 +27,12 @@ signatures:
 summary: "Enable the origin behavior and SNI TLS extension, and offer X25519MLKEM768 on the origin."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "shared"
+responsibility_note: "Akamai supplies the origin-facing TLS option. The customer enables it and configures the origin."
+docs_url: "https://techdocs.akamai.com/property-mgr/docs/pqc-origin"
+docs_title: "Post Quantum Cryptography (PQC) to Origin"
+how_to_check: "Enable the origin behavior and SNI TLS extension, and offer X25519MLKEM768 on the origin."
+effective: "Post Quantum Cryptography to Origin"
 ---
 
 Enable the origin behavior and SNI TLS extension, and offer X25519MLKEM768 on the origin.

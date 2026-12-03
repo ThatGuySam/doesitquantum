@@ -37,6 +37,11 @@ signatures:
 summary: "Use a client that prefers hybrid key exchange and verify GitHub’s published classical host keys."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+docs_url: "https://github.blog/changelog/2026-09-22-security-improvements-for-ssh/"
+docs_title: "Security improvements for SSH - GitHub Changelog"
+how_to_check: "Use a client that prefers hybrid key exchange and verify GitHub’s published classical host keys."
+effective: "2026-10-14"
 ---
 
 Use a client that prefers hybrid key exchange and verify GitHub’s published classical host keys.

@@ -32,6 +32,11 @@ signatures:
 summary: "Keep the Go SDK default HTTP client and use a Go runtime with hybrid TLS enabled."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "customer-configured"
+docs_url: "https://go.dev/doc/go1.24"
+docs_title: "Go 1.24 Release Notes - The Go Programming Language"
+how_to_check: "Keep the Go SDK default HTTP client and use a Go runtime with hybrid TLS enabled."
+effective: "Go 1.24"
 ---
 
 Keep the Go SDK default HTTP client and use a Go runtime with hybrid TLS enabled.

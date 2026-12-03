@@ -32,6 +32,10 @@ signatures:
 summary: "Choose a supported RSA or ECDSA key for public ACM certificates."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "customer-configured"
+docs_url: "https://docs.aws.amazon.com/acm/latest/userguide/acm-certificate-characteristics.html"
+docs_title: "AWS Certificate Manager public certificate characteristics and limitations - AWS Certificate Manager"
+how_to_check: "Choose a supported RSA or ECDSA key for public ACM certificates."
 ---
 
 Choose a supported RSA or ECDSA key for public ACM certificates.

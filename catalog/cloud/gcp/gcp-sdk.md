@@ -27,6 +27,11 @@ signatures:
 summary: "Keep the default rustls aws-lc-rs provider or verify the replacement."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "customer-configured"
+docs_url: "https://docs.cloud.google.com/rust/docs/post-quantum-cryptography"
+docs_title: "Post-quantum cryptography (PQC) support | Rust | Google Cloud Documentation"
+how_to_check: "Keep the default rustls aws-lc-rs provider or verify the replacement."
+effective: "standard releases from 2026-01-28"
 ---
 
 Keep the default rustls aws-lc-rs provider or verify the replacement.

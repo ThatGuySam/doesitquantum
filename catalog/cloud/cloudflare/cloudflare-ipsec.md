@@ -32,6 +32,11 @@ signatures:
 summary: "Configure compatible IKEv2 proposals at the branch connector and Cloudflare."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "shared"
+responsibility_note: "Cloudflare operates its endpoint. A compatible third-party VPN device must be configured by the customer."
+docs_url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-and-zero-trust/"
+docs_title: "Post-quantum cryptography in Cloudflare One · Cloudflare SSL/TLS docs"
+how_to_check: "Configure compatible IKEv2 proposals at the branch connector and Cloudflare."
 ---
 
 Configure compatible IKEv2 proposals at the branch connector and Cloudflare.

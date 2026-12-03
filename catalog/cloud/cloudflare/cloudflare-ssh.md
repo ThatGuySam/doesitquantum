@@ -32,6 +32,9 @@ signatures:
 summary: "Use compatible SSH endpoints on both sides of the Access proxy."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+docs_url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
+how_to_check: "Use compatible SSH endpoints on both sides of the Access proxy."
 ---
 
 Use compatible SSH endpoints on both sides of the Access proxy.

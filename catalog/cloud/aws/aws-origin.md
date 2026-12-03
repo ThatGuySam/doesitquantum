@@ -32,6 +32,11 @@ signatures:
 summary: "Treat the origin connection as classical when assessing a CloudFront distribution."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "shared"
+responsibility_note: "AWS manages the edge side of origin TLS. You operate the origin."
+how_to_check: "Read the CloudFront origin row in the AWS support table separately from viewer TLS."
+docs_url: "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"
+docs_title: "Support for Post-Quantum Confidentiality | AWS"
 ---
 
 Treat the origin connection as classical when assessing a CloudFront distribution.

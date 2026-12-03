@@ -24,10 +24,10 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "This is supported by default, but offered at a low algorithm negotiation priority"
 signatures:
-  status: "pq-default"
+  status: "pq-opt-in"
   since_version: "0.23.44"
   algorithm: "ML-DSA"
-  note: "The default aws-lc-rs provider enables ML-DSA with compatible certificates and peers."
+  note: "The default aws-lc-rs provider supports ML-DSA. Authentication requires configuring certificates and trust in a private hierarchy."
   sources:
     - url: "https://github.com/rustls/rustls/releases/tag/v%2F0.23.44"
       title: "rustls/rustls v/0.23.44 release notes"

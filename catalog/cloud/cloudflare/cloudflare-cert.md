@@ -32,6 +32,10 @@ signatures:
 summary: "Continue using the public edge certificate and track the Merkle Tree Certificate rollout."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+console_url: "https://dash.cloudflare.com/?to=/:account/:zone/ssl-tls/edge-certificates"
+docs_url: "https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/enable-universal-ssl/"
+how_to_check: "Continue using the public edge certificate and track the Merkle Tree Certificate rollout."
 ---
 
 Continue using the public edge certificate and track the Merkle Tree Certificate rollout.

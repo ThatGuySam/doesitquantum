@@ -27,6 +27,10 @@ signatures:
 summary: "Check guest sshd and client versions for key exchange and distinguish EC2-managed keys from guest-managed keys."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "customer-configured"
+docs_url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html"
+docs_title: "Create a key pair for your Amazon EC2 instance - Amazon Elastic Compute Cloud"
+how_to_check: "Check guest sshd and client versions for key exchange and distinguish EC2-managed keys from guest-managed keys."
 ---
 
 Check guest sshd and client versions for key exchange and distinguish EC2-managed keys from guest-managed keys.

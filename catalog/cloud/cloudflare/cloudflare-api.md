@@ -47,6 +47,14 @@ signatures:
 summary: "Use a TLS 1.3 client with hybrid key exchange for api.cloudflare.com."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+check:
+  - kind: "tls"
+    host: "api.cloudflare.com"
+    port: 443
+docs_url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
+docs_title: "PQC in Cloudflare products · Cloudflare SSL/TLS docs"
+how_to_check: "Use a TLS 1.3 client with hybrid key exchange for api.cloudflare.com."
 ---
 
 Use a TLS 1.3 client with hybrid key exchange for api.cloudflare.com.

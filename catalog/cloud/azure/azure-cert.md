@@ -32,6 +32,10 @@ signatures:
 summary: "Use a documented certificate key type and check the issuing CA separately."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "customer-configured"
+docs_url: "https://learn.microsoft.com/en-us/azure/key-vault/certificates/about-certificates"
+docs_title: "About Azure Key Vault certificates | Microsoft Learn"
+how_to_check: "Use a documented certificate key type and check the issuing CA separately."
 ---
 
 Use a documented certificate key type and check the issuing CA separately.

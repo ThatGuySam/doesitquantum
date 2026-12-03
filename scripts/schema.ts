@@ -45,7 +45,7 @@ export interface Capability {
   sources: Source[]
 }
 
-export interface EndpointCheck {
+interface EndpointCheck {
   kind: "tls" | "ssh"
   host: string
   port: number
@@ -80,7 +80,8 @@ export interface Entry {
 const ID_PATTERN = /^[a-z0-9][a-z0-9._@/-]*$/
 
 // A bare DNS name keeps published command arguments literal.
-const HOST_PATTERN = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/i
+const HOST_PATTERN =
+  /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/i
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 
@@ -202,7 +203,9 @@ function checkGuidance(value: Record<string, unknown>, problems: string[]): void
       endpoint.port < 1 ||
       endpoint.port > 65535
     ) {
-      problems.push(`check[${index}]: expected tls or ssh, a DNS hostname, and a port from 1 to 65535`)
+      problems.push(
+        `check[${index}]: expected tls or ssh, a DNS hostname, and a port from 1 to 65535`,
+      )
     }
   })
 }

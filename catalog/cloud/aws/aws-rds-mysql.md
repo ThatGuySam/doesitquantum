@@ -13,8 +13,8 @@ key_exchange:
   algorithm: "X25519MLKEM768 / SecP256r1MLKEM768"
   note: ""
   sources:
-    - url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.SSLSupport.html"
-      title: "SSL/TLS support for MySQL DB instances on Amazon RDS - Amazon Relational Database Service"
+    - url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html"
+      title: "MySQL on Amazon RDS versions - Amazon Relational Database Service"
       published: null
       accessed: "2026-12-03"
       quote: "Clients that support post-quantum key exchange negotiate a quantum-resistant shared secret automatically."
@@ -32,6 +32,13 @@ signatures:
 summary: "Upgrade RDS for MySQL and check the negotiated group from a compatible client."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "shared"
+responsibility_note: "AWS supplies the engine. You choose its version and the database client."
+effective: "8.4.11"
+applies_to: "existing-need-action"
+how_to_check: "Check the database engine version. With a compatible TLS 1.3 client, read the Ssl_named_group status variable for the session."
+docs_url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html"
+docs_title: "RDS for MySQL release notes"
 ---
 
 Upgrade RDS for MySQL and check the negotiated group from a compatible client.

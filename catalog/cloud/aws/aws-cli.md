@@ -27,6 +27,11 @@ signatures:
 summary: "Upgrade the Linux CLI to 2.34.54 or later and check the destination endpoint."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "customer-configured"
+docs_url: "https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html"
+docs_title: "Enabling hybrid post-quantum TLS - AWS SDKs and Tools"
+how_to_check: "Upgrade the Linux CLI to 2.34.54 or later and check the destination endpoint."
+effective: "2.34.54"
 ---
 
 Upgrade the Linux CLI to 2.34.54 or later and check the destination endpoint.

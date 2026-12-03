@@ -32,6 +32,12 @@ signatures:
 summary: "Keep the default on application or supported global external and classic proxy network load balancers."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+applies_to: "new-and-existing"
+effective: "October 2026"
+console_url: "https://console.cloud.google.com/net-services/ssl-policies/list"
+how_to_check: "Inspect the frontend SSL policy. A DEFERRED policy can turn off the hybrid default."
+docs_url: "https://docs.cloud.google.com/load-balancing/docs/use-ssl-policies"
 ---
 
 Keep the default on application or supported global external and classic proxy network load balancers.

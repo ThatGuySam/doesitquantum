@@ -27,6 +27,9 @@ signatures:
 summary: "The published site-to-site policy offers only classical groups for IKE key exchange."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "customer-configured"
+docs_url: "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-compliance-crypto"
+docs_title: "Cryptographic requirements for VPN gateways - Azure VPN Gateway | Microsoft Learn"
 ---
 
 The published site-to-site policy offers only classical groups for IKE key exchange.

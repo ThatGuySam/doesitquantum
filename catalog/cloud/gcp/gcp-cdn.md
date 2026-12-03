@@ -37,6 +37,12 @@ signatures:
 summary: "Use the global external or classic Application Load Balancer frontend with its default SSL policy."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+applies_to: "new-and-existing"
+effective: "October 2026"
+console_url: "https://console.cloud.google.com/net-services/ssl-policies/list"
+how_to_check: "Inspect the SSL policy on the CDN’s load balancer. A DEFERRED policy can turn off the hybrid default."
+docs_url: "https://docs.cloud.google.com/load-balancing/docs/use-ssl-policies"
 ---
 
 Use the global external or classic Application Load Balancer frontend with its default SSL policy.

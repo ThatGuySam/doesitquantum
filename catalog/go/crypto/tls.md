@@ -19,10 +19,10 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "exchange mechanism is now supported and is enabled by default when"
 signatures:
-  status: "pq-default"
+  status: "pq-opt-in"
   since_version: "1.27"
   algorithm: "ML-DSA-44, ML-DSA-65 and ML-DSA-87"
-  note: "The algorithm list includes ML-DSA when compatible certificate credentials and peers are available."
+  note: "Go supports ML-DSA in TLS 1.3. Authentication requires configuring an ML-DSA certificate and its trust path."
   sources:
     - url: "https://go.dev/doc/go1.27#crypto_mldsa"
       title: "go.dev · crypto_mldsa"
@@ -34,6 +34,11 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "defaultSupportedSignatureAlgorithms returns the signature and hash algorithms"
+    - url: "https://pkg.go.dev/crypto/tls"
+      title: "Go crypto/tls Config"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Server configurations must set one of Certificates"
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"

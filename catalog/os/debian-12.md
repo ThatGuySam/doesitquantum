@@ -8,10 +8,10 @@ vendor: "Debian"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "not-pq"
+  status: "needs-info"
   since_version: null
   algorithm: null
-  note: "inherits from: openssl 3.0.22-1~deb12u2 (stock library predates built-in ML-KEM), OpenSSH 1:9.2p1-2+deb12u10 (sntrup761 + X25519 preferred upstream)."
+  note: "inherits from: openssl 3.0.22-1~deb12u2 (stock library predates built-in ML-KEM), OpenSSH 1:9.2p1-2+deb12u10 (sntrup761 + X25519 preferred upstream). Stock TLS and SSH have different defaults, so the OS-wide status depends on the connection."
   sources:
     - url: "https://packages.debian.org/bookworm/openssl"
       title: "Debian -- Details of package openssl in bookworm"

@@ -32,6 +32,10 @@ signatures:
 summary: "Offer X25519MLKEM768 over TLS 1.3 and check the endpoint used by the client."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+how_to_check: "Check the endpoint you use with a client that offers X25519MLKEM768 over TLS 1.3."
+docs_url: "https://docs.cloud.google.com/swift/post-quantum-cryptography"
+docs_title: "Post-quantum cryptography (PQC) support | Swift | Google Cloud Documentation"
 ---
 
 Offer X25519MLKEM768 over TLS 1.3 and check the endpoint used by the client.

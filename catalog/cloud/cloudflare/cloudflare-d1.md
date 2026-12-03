@@ -27,6 +27,9 @@ signatures:
 summary: "Use the binding and ask for D1-specific evidence before making a database transport claim."
 last_verified: "2026-12-03"
 confidence: "unverified"
+responsibility: "provider-managed"
+docs_url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
+how_to_check: "Use the binding and ask for D1-specific evidence before making a database transport claim."
 ---
 
 Use the binding and ask for D1-specific evidence before making a database transport claim.

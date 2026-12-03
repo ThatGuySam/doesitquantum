@@ -49,12 +49,12 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 
 | Status | Key exchange | Signatures |
 | --- | ---: | ---: |
-| ✅ Post-quantum by default | 92 | 6 |
-| 🔶 Available with setup | 57 | 83 |
-| ❌ Not post-quantum | 62 | 100 |
-| 🟠 Needs more info | 169 | 141 |
+| ✅ Post-quantum by default | 94 | 2 |
+| 🔶 Available with setup | 57 | 87 |
+| ❌ Not post-quantum | 58 | 102 |
+| 🟠 Needs more info | 172 | 139 |
 | ➖ Not applicable | 467 | 443 |
-| ❓ Unknown | 31 | 105 |
+| ❓ Unknown | 30 | 105 |
 
 ### Cloud
 
@@ -82,7 +82,7 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 
 - **[ACM public certificate issuance](https://doesitquantum.com/cloud/aws-acm/)** · Key exchange: ➖ Not applicable · Signatures: Not post-quantum · [Entry](catalog/cloud/aws/aws-acm.md)
 - **[Application Load Balancer &#40;CLI, IaC or existing listener&#41;](https://doesitquantum.com/cloud/aws-alb-api/)** · Key exchange: 🔶 Available with setup since ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09 · Signatures: Not post-quantum · [Entry](catalog/cloud/aws/aws-alb-api.md)
-- **[Application Load Balancer &#40;new console listener&#41;](https://doesitquantum.com/cloud/aws-alb-console/)** · Key exchange: 🟠 Needs more info · Signatures: Needs more info · [Entry](catalog/cloud/aws/aws-alb-console.md)
+- **[Application Load Balancer &#40;new console listener&#41;](https://doesitquantum.com/cloud/aws-alb-console/)** · Key exchange: ✅ Post-quantum by default since ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09 · Signatures: Not post-quantum · [Entry](catalog/cloud/aws/aws-alb-console.md)
 - **[Application Load Balancer CNSA 2.0 interop listener](https://doesitquantum.com/cloud/aws-alb-cnsa2/)** · Key exchange: 🔶 Available with setup since 2026-11-20 · Signatures: Unknown · [Entry](catalog/cloud/aws/aws-alb-cnsa2.md)
 - **[Aurora MySQL client TLS](https://doesitquantum.com/cloud/aws-aurora-mysql/)** · Key exchange: ✅ Post-quantum by default since 8.4.8 · Signatures: Not post-quantum · [Entry](catalog/cloud/aws/aws-aurora-mysql.md)
 - **[Aurora PostgreSQL client TLS](https://doesitquantum.com/cloud/aws-aurora-pg/)** · Key exchange: 🔶 Available with setup since 18 · Signatures: Not post-quantum · [Entry](catalog/cloud/aws/aws-aurora-pg.md)
@@ -97,7 +97,7 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[KMS application signing](https://doesitquantum.com/cloud/aws-kms-sign/)** · Key exchange: ➖ Not applicable · Signatures: Available with setup since 2025-06-13 · [Entry](catalog/cloud/aws/aws-kms-sign.md)
 - **[KMS key encapsulation](https://doesitquantum.com/cloud/aws-kms-kem/)** · Key exchange: 🔶 Available with setup since 2026-10-26 · Signatures: Not applicable · [Entry](catalog/cloud/aws/aws-kms-kem.md)
 - **[Network Load Balancer &#40;CLI, IaC or existing listener&#41;](https://doesitquantum.com/cloud/aws-nlb-api/)** · Key exchange: 🔶 Available with setup since ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09 · Signatures: Not post-quantum · [Entry](catalog/cloud/aws/aws-nlb-api.md)
-- **[Network Load Balancer &#40;new console listener&#41;](https://doesitquantum.com/cloud/aws-nlb-console/)** · Key exchange: 🟠 Needs more info · Signatures: Needs more info · [Entry](catalog/cloud/aws/aws-nlb-console.md)
+- **[Network Load Balancer &#40;new console listener&#41;](https://doesitquantum.com/cloud/aws-nlb-console/)** · Key exchange: ✅ Post-quantum by default since ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09 · Signatures: Not post-quantum · [Entry](catalog/cloud/aws/aws-nlb-console.md)
 - **[RDS for MySQL client TLS](https://doesitquantum.com/cloud/aws-rds-mysql/)** · Key exchange: ✅ Post-quantum by default since 8.4.11 · Signatures: Not post-quantum · [Entry](catalog/cloud/aws/aws-rds-mysql.md)
 - **[RDS for PostgreSQL client TLS](https://doesitquantum.com/cloud/aws-rds-pg/)** · Key exchange: 🔶 Available with setup since 18 · Signatures: Not post-quantum · [Entry](catalog/cloud/aws/aws-rds-pg.md)
 - **[RDS Proxy client TLS](https://doesitquantum.com/cloud/aws-rds-proxy/)** · Key exchange: ❌ Not post-quantum · Signatures: Unknown · [Entry](catalog/cloud/aws/aws-rds-proxy.md)
@@ -114,7 +114,7 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[Cloudflare to HTTPS origin](https://doesitquantum.com/cloud/cloudflare-origin/)** · Key exchange: ✅ Post-quantum by default since Automatic key exchange &#40;2026-09-08 announcement&#41; · Signatures: Available with setup since 2026-06-17 · [Entry](catalog/cloud/cloudflare/cloudflare-origin.md)
 - **[cloudflared QUIC tunnel](https://doesitquantum.com/cloud/cloudflare-tunnel/)** · Key exchange: ✅ Post-quantum by default since quic · Signatures: Not post-quantum · [Entry](catalog/cloud/cloudflare/cloudflare-tunnel.md)
 - **[Hyperdrive to customer database](https://doesitquantum.com/cloud/cloudflare-db/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/cloud/cloudflare/cloudflare-db.md)
-- **[Internal service-to-service TLS](https://doesitquantum.com/cloud/cloudflare-internal/)** · Key exchange: ❓ Unknown · Signatures: Not post-quantum · [Entry](catalog/cloud/cloudflare/cloudflare-internal.md)
+- **[Internal service-to-service TLS](https://doesitquantum.com/cloud/cloudflare-internal/)** · Key exchange: 🟠 Needs more info · Signatures: Not post-quantum · [Entry](catalog/cloud/cloudflare/cloudflare-internal.md)
 - **[IPsec private connectivity &#40;IKEv2&#41;](https://doesitquantum.com/cloud/cloudflare-ipsec/)** · Key exchange: 🔶 Available with setup · Signatures: Not post-quantum · [Entry](catalog/cloud/cloudflare/cloudflare-ipsec.md)
 - **[Keyless SSL customer-held keys](https://doesitquantum.com/cloud/cloudflare-keyless/)** · Key exchange: ❓ Unknown · Signatures: Needs more info · [Entry](catalog/cloud/cloudflare/cloudflare-keyless.md)
 - **[Proxied Layer 7 Load Balancing](https://doesitquantum.com/cloud/cloudflare-lb/)** · Key exchange: ✅ Post-quantum by default · Signatures: Not post-quantum · [Entry](catalog/cloud/cloudflare/cloudflare-lb.md)
@@ -177,7 +177,7 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[cloud.google.com/go/storage](https://doesitquantum.com/go/cloud.google.com/go/storage/)** · Key exchange: 🟠 Needs more info · Signatures: Needs more info · [Entry](catalog/go/cloud.google.com/go/storage.md)
 - **[crypto/mldsa](https://doesitquantum.com/go/crypto/mldsa/)** · Key exchange: ➖ Not applicable · Signatures: Available with setup since 1.27 · [Entry](catalog/go/crypto/mldsa.md)
 - **[crypto/mlkem](https://doesitquantum.com/go/crypto/mlkem/)** · Key exchange: 🔶 Available with setup since 1.24 · Signatures: Not applicable · [Entry](catalog/go/crypto/mlkem.md)
-- **[crypto/tls](https://doesitquantum.com/go/crypto/tls/)** · Key exchange: ✅ Post-quantum by default since 1.24 · Signatures: Post-quantum by default since 1.27 · [Entry](catalog/go/crypto/tls.md)
+- **[crypto/tls](https://doesitquantum.com/go/crypto/tls/)** · Key exchange: ✅ Post-quantum by default since 1.24 · Signatures: Available with setup since 1.27 · [Entry](catalog/go/crypto/tls.md)
 - **[crypto/x509](https://doesitquantum.com/go/crypto/x509/)** · Key exchange: ➖ Not applicable · Signatures: Available with setup since 1.27 · [Entry](catalog/go/crypto/x509.md)
 - **[filippo.io/age](https://doesitquantum.com/go/filippo.io/age/)** · Key exchange: 🔶 Available with setup since v1.3.0 · Signatures: Not applicable · [Entry](catalog/go/filippo.io/age.md)
 - **[github.com/awnumar/memguard](https://doesitquantum.com/go/github.com/awnumar/memguard/)** · Key exchange: ➖ Not applicable · Signatures: Not applicable · [Entry](catalog/go/github.com/awnumar/memguard.md)
@@ -279,8 +279,8 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[go.opentelemetry.io/otel/trace](https://doesitquantum.com/go/go.opentelemetry.io/otel/trace/)** · Key exchange: ➖ Not applicable · Signatures: Not applicable · [Entry](catalog/go/go.opentelemetry.io/otel/trace.md)
 - **[go.uber.org/goleak](https://doesitquantum.com/go/go.uber.org/goleak/)** · Key exchange: ➖ Not applicable · Signatures: Not applicable · [Entry](catalog/go/go.uber.org/goleak.md)
 - **[go.uber.org/zap](https://doesitquantum.com/go/go.uber.org/zap/)** · Key exchange: ➖ Not applicable · Signatures: Not applicable · [Entry](catalog/go/go.uber.org/zap.md)
-- **[golang.org/x/crypto](https://doesitquantum.com/go/golang.org/x/crypto/)** · Key exchange: ✅ Post-quantum by default since v0.38.0 · Signatures: Post-quantum by default since v0.58.0 · [Entry](catalog/go/golang.org/x/crypto.md)
-- **[golang.org/x/crypto/ssh](https://doesitquantum.com/go/golang.org/x/crypto/ssh/)** · Key exchange: ✅ Post-quantum by default since v0.38.0 · Signatures: Post-quantum by default since v0.58.0 · [Entry](catalog/go/golang.org/x/crypto/ssh.md)
+- **[golang.org/x/crypto](https://doesitquantum.com/go/golang.org/x/crypto/)** · Key exchange: ✅ Post-quantum by default since v0.38.0 · Signatures: Available with setup since v0.58.0 · [Entry](catalog/go/golang.org/x/crypto.md)
+- **[golang.org/x/crypto/ssh](https://doesitquantum.com/go/golang.org/x/crypto/ssh/)** · Key exchange: ✅ Post-quantum by default since v0.38.0 · Signatures: Available with setup since v0.58.0 · [Entry](catalog/go/golang.org/x/crypto/ssh.md)
 - **[golang.org/x/exp](https://doesitquantum.com/go/golang.org/x/exp/)** · Key exchange: ➖ Not applicable · Signatures: Not applicable · [Entry](catalog/go/golang.org/x/exp.md)
 - **[golang.org/x/image](https://doesitquantum.com/go/golang.org/x/image/)** · Key exchange: ➖ Not applicable · Signatures: Not applicable · [Entry](catalog/go/golang.org/x/image.md)
 - **[golang.org/x/net](https://doesitquantum.com/go/golang.org/x/net/)** · Key exchange: 🟠 Needs more info · Signatures: Needs more info · [Entry](catalog/go/golang.org/x/net.md)
@@ -442,8 +442,8 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[AlmaLinux 10](https://doesitquantum.com/os/alma-10/)** · Key exchange: ✅ Post-quantum by default · Signatures: Available with setup · [Entry](catalog/os/alma-10.md)
 - **[AlmaLinux 8](https://doesitquantum.com/os/alma-8/)** · Key exchange: ❌ Not post-quantum · Signatures: Unknown · [Entry](catalog/os/alma-8.md)
 - **[AlmaLinux 9](https://doesitquantum.com/os/alma-9/)** · Key exchange: 🔶 Available with setup since 9.7 · Signatures: Available with setup · [Entry](catalog/os/alma-9.md)
-- **[Alpine Linux 3.20](https://doesitquantum.com/os/alpine-3-20/)** · Key exchange: ❌ Not post-quantum · Signatures: Unknown · [Entry](catalog/os/alpine-3-20.md)
-- **[Alpine Linux 3.21](https://doesitquantum.com/os/alpine-3-21/)** · Key exchange: ❌ Not post-quantum · Signatures: Unknown · [Entry](catalog/os/alpine-3-21.md)
+- **[Alpine Linux 3.20](https://doesitquantum.com/os/alpine-3-20/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/os/alpine-3-20.md)
+- **[Alpine Linux 3.21](https://doesitquantum.com/os/alpine-3-21/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/os/alpine-3-21.md)
 - **[Alpine Linux 3.22](https://doesitquantum.com/os/alpine-3-22/)** · Key exchange: ✅ Post-quantum by default since 3.22 · Signatures: Available with setup · [Entry](catalog/os/alpine-3-22.md)
 - **[Alpine Linux 3.23](https://doesitquantum.com/os/alpine-3-23/)** · Key exchange: ✅ Post-quantum by default since 3.22 · Signatures: Available with setup · [Entry](catalog/os/alpine-3-23.md)
 - **[Alpine Linux 3.24](https://doesitquantum.com/os/alpine-3-24/)** · Key exchange: ✅ Post-quantum by default since 3.22 · Signatures: Available with setup · [Entry](catalog/os/alpine-3-24.md)
@@ -454,7 +454,7 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[Android 16](https://doesitquantum.com/os/android-16/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/os/android-16.md)
 - **[Arch Linux](https://doesitquantum.com/os/arch-linux/)** · Key exchange: ✅ Post-quantum by default · Signatures: Available with setup · [Entry](catalog/os/arch-linux.md)
 - **[Debian 11](https://doesitquantum.com/os/debian-11/)** · Key exchange: ❌ Not post-quantum · Signatures: Unknown · [Entry](catalog/os/debian-11.md)
-- **[Debian 12](https://doesitquantum.com/os/debian-12/)** · Key exchange: ❌ Not post-quantum · Signatures: Unknown · [Entry](catalog/os/debian-12.md)
+- **[Debian 12](https://doesitquantum.com/os/debian-12/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/os/debian-12.md)
 - **[Debian 13](https://doesitquantum.com/os/debian-13/)** · Key exchange: ✅ Post-quantum by default since 13 · Signatures: Available with setup · [Entry](catalog/os/debian-13.md)
 - **[Fedora 45](https://doesitquantum.com/os/fedora-45/)** · Key exchange: ✅ Post-quantum by default · Signatures: Available with setup · [Entry](catalog/os/fedora-45.md)
 - **[iOS 17](https://doesitquantum.com/os/ios-17/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/os/ios-17.md)
@@ -472,7 +472,7 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[Rocky Linux 9](https://doesitquantum.com/os/rocky-9/)** · Key exchange: 🔶 Available with setup since 9.7 · Signatures: Available with setup · [Entry](catalog/os/rocky-9.md)
 - **[Ubuntu 20.04](https://doesitquantum.com/os/ubuntu-20-04/)** · Key exchange: ❌ Not post-quantum · Signatures: Unknown · [Entry](catalog/os/ubuntu-20-04.md)
 - **[Ubuntu 22.04](https://doesitquantum.com/os/ubuntu-22-04/)** · Key exchange: ❌ Not post-quantum · Signatures: Unknown · [Entry](catalog/os/ubuntu-22-04.md)
-- **[Ubuntu 24.04](https://doesitquantum.com/os/ubuntu-24-04/)** · Key exchange: ❌ Not post-quantum · Signatures: Unknown · [Entry](catalog/os/ubuntu-24-04.md)
+- **[Ubuntu 24.04](https://doesitquantum.com/os/ubuntu-24-04/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/os/ubuntu-24-04.md)
 - **[Ubuntu 25.10](https://doesitquantum.com/os/ubuntu-25-10/)** · Key exchange: ✅ Post-quantum by default since 25.10 · Signatures: Available with setup · [Entry](catalog/os/ubuntu-25-10.md)
 - **[Ubuntu 26.04](https://doesitquantum.com/os/ubuntu-26-04/)** · Key exchange: ✅ Post-quantum by default since 25.10 · Signatures: Available with setup · [Entry](catalog/os/ubuntu-26-04.md)
 - **[Ubuntu 26.10](https://doesitquantum.com/os/ubuntu-26-10/)** · Key exchange: ✅ Post-quantum by default since 25.10 · Signatures: Available with setup · [Entry](catalog/os/ubuntu-26-10.md)
@@ -866,7 +866,7 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[rust-crypto](https://doesitquantum.com/crates/rust-crypto/)** · Key exchange: ❓ Unknown · Signatures: Not post-quantum · [Entry](catalog/crates/rust-crypto.md)
 - **[rustc-hash](https://doesitquantum.com/crates/rustc-hash/)** · Key exchange: ➖ Not applicable · Signatures: Not applicable · [Entry](catalog/crates/rustc-hash.md)
 - **[rustix](https://doesitquantum.com/crates/rustix/)** · Key exchange: ➖ Not applicable · Signatures: Not applicable · [Entry](catalog/crates/rustix.md)
-- **[rustls](https://doesitquantum.com/crates/rustls/)** · Key exchange: ✅ Post-quantum by default since 0.23.27 · Signatures: Post-quantum by default since 0.23.44 · [Entry](catalog/crates/rustls.md)
+- **[rustls](https://doesitquantum.com/crates/rustls/)** · Key exchange: ✅ Post-quantum by default since 0.23.27 · Signatures: Available with setup since 0.23.44 · [Entry](catalog/crates/rustls.md)
 - **[rustls-platform-verifier](https://doesitquantum.com/crates/rustls-platform-verifier/)** · Key exchange: ➖ Not applicable · Signatures: Unknown · [Entry](catalog/crates/rustls-platform-verifier.md)
 - **[rustls-post-quantum](https://doesitquantum.com/crates/rustls-post-quantum/)** · Key exchange: 🔶 Available with setup since 0.2.0 · Signatures: Available with setup since 0.2.4 · [Entry](catalog/crates/rustls-post-quantum.md)
 - **[rustls-webpki](https://doesitquantum.com/crates/rustls-webpki/)** · Key exchange: ➖ Not applicable · Signatures: Available with setup since 0.103.4 · [Entry](catalog/crates/rustls-webpki.md)

@@ -18,6 +18,11 @@ key_exchange:
       published: "2025-11-19"
       accessed: "2026-12-03"
       quote: "available for all clients configured to use the ML-KEM key exchange algorithm"
+    - url: "https://docs.aws.amazon.com/general/latest/gr/s3.html"
+      title: "Amazon S3 endpoints and quotas"
+      published: null
+      accessed: "2026-12-03"
+      quote: "s3tables.us-east-2.amazonaws.com"
 signatures:
   status: "unknown"
   since_version: null
@@ -27,6 +32,15 @@ signatures:
 summary: "Upgrade the client used for data uploads and downloads on these endpoints."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+effective: "2025-11-19"
+how_to_check: "Verify the client offers ML-KEM and uses a documented regional S3, S3 Tables or S3 Express One Zone endpoint."
+docs_url: "https://aws.amazon.com/about-aws/whats-new/2025/11/s3-post-quantum-tls-key-exchange-endpoints/"
+docs_title: "Amazon S3 now supports post-quantum TLS key exchange on S3 endpoints - AWS"
+check:
+  - kind: "tls"
+    host: "s3tables.us-east-2.amazonaws.com"
+    port: 443
 ---
 
 Upgrade the client used for data uploads and downloads on these endpoints.

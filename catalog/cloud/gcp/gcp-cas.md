@@ -32,6 +32,11 @@ signatures:
 summary: "Use the CA Service signing-key list when choosing a private CA."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "shared"
+responsibility_note: "You choose the signing algorithm and key size. Google manages the lifecycle of Google-owned keys."
+docs_url: "https://docs.cloud.google.com/certificate-authority-service/docs/choosing-key-algorithm"
+docs_title: "Configure a CA signing key | Certificate Authority Service | Google Cloud Documentation"
+how_to_check: "Use the CA Service signing-key list when choosing a private CA."
 ---
 
 Use the CA Service signing-key list when choosing a private CA.

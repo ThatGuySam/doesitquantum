@@ -32,6 +32,11 @@ signatures:
 summary: "Create a KEM key, encapsulate locally with its public key and ask Cloud KMS to decapsulate."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "customer-configured"
+docs_url: "https://docs.cloud.google.com/kms/docs/key-encapsulation-mechanisms"
+docs_title: "Key encapsulation mechanisms | Cloud Key Management Service | Google Cloud Documentation"
+how_to_check: "Create a KEM key, encapsulate locally with its public key and ask Cloud KMS to decapsulate."
+effective: "2025-09-23 (preview)"
 ---
 
 Create a KEM key, encapsulate locally with its public key and ask Cloud KMS to decapsulate.

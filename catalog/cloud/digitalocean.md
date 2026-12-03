@@ -42,6 +42,10 @@ signatures:
 summary: "Check the load-balancer handshake and distinguish managed Let’s Encrypt certificates from uploaded certificates."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+docs_url: "https://docs.digitalocean.com/products/networking/load-balancers/how-to/ssl-termination/"
+docs_title: "How to Configure SSL Termination | DigitalOcean Documentation"
+how_to_check: "Check the load-balancer handshake and distinguish managed Let’s Encrypt certificates from uploaded certificates."
 ---
 
 Check the load-balancer handshake and distinguish managed Let’s Encrypt certificates from uploaded certificates.

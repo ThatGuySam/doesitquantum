@@ -27,6 +27,10 @@ signatures:
 summary: "Use the product’s supported IKE group table when checking a Cloud VPN tunnel."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "customer-configured"
+docs_url: "https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/supported-ike-ciphers"
+docs_title: "Supported IKE ciphers | Cloud VPN | Google Cloud Documentation"
+how_to_check: "Use the product’s supported IKE group table when checking a Cloud VPN tunnel."
 ---
 
 Use the product’s supported IKE group table when checking a Cloud VPN tunnel.

@@ -32,6 +32,10 @@ signatures:
 summary: "Configure the relying party to validate RS256 and track issuer metadata for new signing algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+docs_url: "https://docs.github.com/en/actions/reference/security/oidc"
+docs_title: "OpenID Connect reference - GitHub Docs"
+how_to_check: "Configure the relying party to validate RS256 and track issuer metadata for new signing algorithms."
 ---
 
 Configure the relying party to validate RS256 and track issuer metadata for new signing algorithms.

@@ -32,6 +32,12 @@ signatures:
 summary: "Select a CNSA 2.0 interop listener policy and verify authentication independently."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "customer-configured"
+console_url: "https://console.aws.amazon.com/ec2/"
+docs_url: "https://aws.amazon.com/about-aws/whats-new/2026/11/alb-cnsa-2-0-tls-policies/"
+docs_title: "AWS Application Load Balancer now supports CNSA 2.0 interoperable TLS policies - AWS"
+how_to_check: "Select a CNSA 2.0 interop listener policy and verify authentication independently."
+effective: "2026-11-20"
 ---
 
 Select a CNSA 2.0 interop listener policy and verify authentication independently.

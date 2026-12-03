@@ -19,10 +19,10 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "mlkem768x25519-sha256"
 signatures:
-  status: "pq-default"
+  status: "pq-opt-in"
   since_version: "v0.58.0"
   algorithm: "ssh-mldsa-44, ssh-mldsa-65 and ssh-mldsa-87"
-  note: "Requires Go 1.27 or later and compatible credentials. The algorithms follow classical keys in preference."
+  note: "Go 1.27 or later supports ML-DSA with explicitly provisioned credentials. The default preferences put classical keys first."
   sources:
     - url: "https://github.com/golang/crypto/commit/4465db3225a5d7b6f86e015ad0a10ab81342aca1"
       title: "ssh: add the ML-DSA public key algorithms"

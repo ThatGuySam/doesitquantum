@@ -32,6 +32,11 @@ signatures:
 summary: "Enable webcrypto_modern_algorithms and explicitly choose an ML-DSA signing key."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "customer-configured"
+effective: "webcrypto_modern_algorithms"
+docs_url: "https://developers.cloudflare.com/changelog/post/2026-09-28-webcrypto-modern-algorithms/"
+docs_title: "Web Crypto adds ML-KEM and ML-DSA support · Changelog"
+how_to_check: "Enable webcrypto_modern_algorithms and explicitly choose an ML-DSA signing key."
 ---
 
 Enable webcrypto_modern_algorithms and explicitly choose an ML-DSA signing key.

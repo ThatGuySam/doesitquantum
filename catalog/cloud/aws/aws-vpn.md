@@ -27,6 +27,11 @@ signatures:
 summary: "Set an additional ML-KEM exchange in each tunnel and configure a compatible peer."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "customer-configured"
+docs_url: "https://docs.aws.amazon.com/vpn/latest/s2svpn/tunnel-configure.html"
+docs_title: "Provider documentation"
+how_to_check: "Set an additional ML-KEM exchange in each tunnel and configure a compatible peer."
+effective: "2026-11-19"
 ---
 
 Set an additional ML-KEM exchange in each tunnel and configure a compatible peer.

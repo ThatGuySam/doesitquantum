@@ -32,6 +32,10 @@ signatures:
 summary: "Create an ML-DSA signing key and update verifiers before issuing production signatures."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "customer-configured"
+docs_url: "https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose-key-spec.html"
+docs_title: "Key spec reference - AWS Key Management Service"
+how_to_check: "Create an ML-DSA signing key and update verifiers before issuing production signatures."
 ---
 
 Create an ML-DSA signing key and update verifiers before issuing production signatures.

@@ -32,6 +32,11 @@ signatures:
 summary: "Check the client-to-proxy and proxy-to-instance legs separately when using a connector."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "shared"
+responsibility_note: "Google operates the service. You configure the client and whether to connect through a proxy."
+docs_url: "https://docs.cloud.google.com/sql/docs/postgres/authorize-ssl"
+docs_title: "Authorize with SSL/TLS certificates | Cloud SQL for PostgreSQL | Google Cloud Documentation"
+how_to_check: "Check the client-to-proxy and proxy-to-instance legs separately when using a connector."
 ---
 
 Check the client-to-proxy and proxy-to-instance legs separately when using a connector.

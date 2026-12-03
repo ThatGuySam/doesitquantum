@@ -32,6 +32,13 @@ signatures:
 summary: "Use QUIC and set --post-quantum if classical fallback is unacceptable."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "shared"
+responsibility_note: "Cloudflare manages its endpoint. The customer runs cloudflared and can choose the tunnel protocol."
+effective: "QUIC"
+console_url: "https://dash.cloudflare.com/?to=/:account/tunnels"
+how_to_check: "Check that your tunnel uses QUIC and whether the fallback setting permits classical key exchange."
+docs_url: "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/cloudflared-parameters/run-parameters/"
+docs_title: "Tunnel run parameters · Cloudflare One docs"
 ---
 
 Use QUIC and set --post-quantum if classical fallback is unacceptable.

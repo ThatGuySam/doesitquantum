@@ -42,6 +42,10 @@ signatures:
 summary: "Enforce HTTPS and verify the handshake for the actual Pages hostname."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+docs_url: "https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https"
+docs_title: "Securing your GitHub Pages site with HTTPS - GitHub Docs"
+how_to_check: "Enforce HTTPS and verify the handshake for the actual Pages hostname."
 ---
 
 Enforce HTTPS and verify the handshake for the actual Pages hostname.

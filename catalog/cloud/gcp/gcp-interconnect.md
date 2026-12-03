@@ -27,6 +27,10 @@ signatures:
 summary: "Provision MACsec keys for the physical link and assess TLS or HA VPN separately."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "customer-configured"
+docs_url: "https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/macsec-overview"
+docs_title: "MACsec for Cloud Interconnect overview | Google Cloud Documentation"
+how_to_check: "Provision MACsec keys for the physical link and assess TLS or HA VPN separately."
 ---
 
 Provision MACsec keys for the physical link and assess TLS or HA VPN separately.

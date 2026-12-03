@@ -37,6 +37,12 @@ signatures:
 summary: "Use the MASQUE device tunnel and check for profiles pinned to WireGuard."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "shared"
+responsibility_note: "Cloudflare supplies MASQUE support. The customer manages device profiles and the selected tunnel protocol."
+docs_url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-and-zero-trust/"
+docs_title: "Post-quantum cryptography in Cloudflare One · Cloudflare SSL/TLS docs"
+how_to_check: "Use the MASQUE device tunnel and check for profiles pinned to WireGuard."
+effective: "MASQUE"
 ---
 
 Use the MASQUE device tunnel and check for profiles pinned to WireGuard.

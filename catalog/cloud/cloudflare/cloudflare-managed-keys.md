@@ -27,6 +27,10 @@ signatures:
 summary: "Distinguish storage key management from the explicitly callable Workers Web Crypto algorithms."
 last_verified: "2026-12-03"
 confidence: "unverified"
+responsibility: "provider-managed"
+docs_url: "https://developers.cloudflare.com/r2/reference/data-security/"
+docs_title: "Data security · Cloudflare R2 docs"
+how_to_check: "Distinguish storage key management from the explicitly callable Workers Web Crypto algorithms."
 ---
 
 Distinguish storage key management from the explicitly callable Workers Web Crypto algorithms.

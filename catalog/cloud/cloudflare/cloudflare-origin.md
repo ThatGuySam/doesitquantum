@@ -37,6 +37,13 @@ signatures:
 summary: "Keep Automatic key exchange, enable hybrid TLS at the origin and configure private ML-DSA trust for authentication."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "shared"
+responsibility_note: "Cloudflare supplies Automatic key exchange. The customer configures the origin and its trust policy."
+applies_to: "new-and-existing"
+effective: "Automatic key exchange"
+how_to_check: "Check the origin’s negotiated key exchange separately from the visitor’s connection to Cloudflare."
+docs_url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/"
+docs_title: "Post-quantum between Cloudflare and origin servers · Cloudflare SSL/TLS docs"
 ---
 
 Keep Automatic key exchange, enable hybrid TLS at the origin and configure private ML-DSA trust for authentication.

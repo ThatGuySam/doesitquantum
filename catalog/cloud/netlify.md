@@ -42,6 +42,10 @@ signatures:
 summary: "Use the managed certificate and check the negotiated key exchange for the deployed hostname."
 last_verified: "2026-12-03"
 confidence: "primary"
+responsibility: "provider-managed"
+docs_url: "https://docs.netlify.com/manage/domains/secure-domains-with-https/https-ssl/"
+docs_title: "HTTPS (SSL) | Netlify Docs"
+how_to_check: "Use the managed certificate and check the negotiated key exchange for the deployed hostname."
 ---
 
 Use the managed certificate and check the negotiated key exchange for the deployed hostname.
