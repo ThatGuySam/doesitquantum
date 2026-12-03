@@ -1,5 +1,6 @@
 import { assessEntry } from "../packages/cli/src/verdict"
 import { type CatalogItem, entryKey } from "./markdown"
+import { officialSources } from "./readme-sources"
 import { type Capability, type Entry, isStatus, type Status, STATUS_LABELS } from "./schema"
 
 const START = "<!-- BEGIN GENERATED CATALOG -->"
@@ -41,7 +42,7 @@ function text(value: string): string {
   return value
     .trim()
     .replace(/\s+/g, " ")
-    .replace(/[!"#&'()*+<>[\]_\x60\\|]/g, (char) => `&#${char.charCodeAt(0)};`)
+    .replace(/[!"#&'()*+<>[\]_\x60\\|~]/g, (char) => `&#${char.charCodeAt(0)};`)
 }
 
 function statusLabel(capability: Capability, status: Status): string {
@@ -112,7 +113,16 @@ export function generateReadme(readme: string, items: CatalogItem[]): string {
     const signaturePhrase = provider
       ? "📋 Signatures: see products"
       : `${EMOJI[signatures.status]} Signatures: ${statusLabel(entry.signatures, signatures.status)}`
-    const row = `- ${EMOJI[status]} **[${text(entry.name)}](${site})** · ${provider?.phrase ?? keyPhrase} · ${signaturePhrase} · [Entry](${urlPath(path)})`
+    const links = officialSources(entry, parent).map(
+      ({ title, url }) => `[${text(title)}](<${url.replaceAll("&", "&amp;")}>)`,
+    )
+    const row = [
+      `- ${EMOJI[status]} **[${text(entry.name)}](${site})**`,
+      provider?.phrase ?? keyPhrase,
+      signaturePhrase,
+      ...links,
+      `[Entry](${urlPath(path)})`,
+    ].join(" · ")
     return { entry, parent, row, path }
   })
 

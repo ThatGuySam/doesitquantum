@@ -180,6 +180,70 @@ test("keeps the generated README within GitHub's UTF-8 byte limit", () => {
   expect(() => generateReadme(tooBig, [])).toThrow("500 KiB")
 })
 
+function source(url: string, title: string, published: string | null) {
+  return { url, title, published, accessed: "2026-12-03", quote: "Fixture evidence." }
+}
+
+test("links the two newest distinct first-party pages with short Markdown-safe titles", () => {
+  const fastly: Entry = {
+    ...entry,
+    ecosystem: "cloud",
+    id: "fastly",
+    vendor: "Fastly",
+    key_exchange: {
+      ...entry.key_exchange,
+      sources: [
+        source("https://fastly.com.evil.example/story", "Lookalike", "2026-12-03"),
+        source("https://independent.example/report", "Third-party report", "2026-12-02"),
+        source("https://fastly.com/undated", "Undated", null),
+        source("https://www.fastly.com/blog/tls", "Earlier release", "2025-04-02"),
+        source("https://docs.fastly.com/notes/(tls)?a=1&b=2", "TLS [release] | Fastly Docs", "2026-04-07"),
+      ],
+    },
+    signatures: {
+      ...entry.signatures,
+      sources: [
+        source("https://docs.fastly.com/notes/(tls)?a=1&b=2#duplicates", "Duplicate link", "2025-12-01"),
+        source("https://www.fastly.com/old", "Older docs", "2024-04-01"),
+      ],
+    },
+  }
+  const row = renderRows([fastly]).find((line) => line.startsWith("- ✅"))
+  expect(row).toContain(
+    "[TLS &#91;release&#93;](<https://docs.fastly.com/notes/(tls)?a=1&amp;b=2>) · [Earlier release](<https://www.fastly.com/blog/tls>) · [Entry]",
+  )
+  for (const title of ["Lookalike", "Third-party report", "Duplicate link", "Older docs", "Undated"]) {
+    expect(row).not.toContain(title)
+  }
+})
+
+test("prefers first-party statements and checks the owner on shared repository hosts", () => {
+  const github = {
+    ...entry,
+    vendor: "GitHub",
+    statement_hosts: ["updates.project.example"],
+    statements: [
+      source("https://github.com/others/project", "Third-party statement", "2026-12-03"),
+      source("https://updates.project.example/roadmap", "Project roadmap", "2026-04-01"),
+    ].map((statement) => ({ ...statement, publisher: "Test Publisher", kind: "roadmap" as const })),
+    key_exchange: {
+      ...entry.key_exchange,
+      sources: [
+        source("https://github.com/github-lookalike/project", "Unrelated repository", "2026-12-03"),
+        source("https://api.github.com/repos/github/project/releases/latest", "New release", "2026-12-01"),
+        source("https://docs.github.com/earlier", "Earlier docs", "2026-06-01"),
+      ],
+    },
+  }
+  const row = renderRows([github]).find((line) => line.startsWith("- ✅"))
+  expect(row).toContain(
+    "[New release](<https://api.github.com/repos/github/project/releases/latest>) · [Project roadmap](<https://updates.project.example/roadmap>) · [Entry]",
+  )
+  for (const title of ["Third-party statement", "Unrelated repository", "Earlier docs", "example.com/release"]) {
+    expect(row).not.toContain(title)
+  }
+})
+
 test("requires an appended line with the actual status transition", () => {
   const corrected = { ...entry, key_exchange: { ...entry.key_exchange, status: "pq-opt-in" as const } }
   expect(checkStatusChanges([entry], [corrected], [])).toHaveLength(1)
