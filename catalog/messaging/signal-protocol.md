@@ -37,8 +37,22 @@ signatures:
 summary: "PQXDH protects session setup. The later Triple Ratchet adds ongoing hybrid rekeying."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "signal.org"
+statements:
+  - url: "https://signal.org/blog/spqr/"
+    title: "Signal Protocol and Post-Quantum Ratchets"
+    publisher: "Signal"
+    published: "2025-10-02"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "Signal is rolling out a new version of the Signal Protocol with the Triple Ratchet."
 ---
 
 PQXDH protects session setup. The later Triple Ratchet adds ongoing hybrid rekeying.
 
 This entry describes the upstream protocol revisions. Applications using the Signal Protocol must implement the relevant revision to get its protections.
+
+## Official statements
+
+- [Signal Protocol and Post-Quantum Ratchets](<https://signal.org/blog/spqr/>) · 2025-10-02

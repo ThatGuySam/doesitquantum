@@ -42,8 +42,22 @@ signatures:
 summary: "Compatible iMessage device pairs use PQ3 for initial key establishment and periodic rekeying."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "security.apple.com"
+statements:
+  - url: "https://security.apple.com/blog/imessage-pq3/"
+    title: "iMessage with PQ3: The new state of the art in quantum-secure messaging at scale - Apple Security Research"
+    publisher: "Apple"
+    published: "2024-02-21"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "PQ3 employs a hybrid design that combines Elliptic Curve cryptography with post-quantum encryption both during the initial key establishment and during rekeying."
 ---
 
 Compatible iMessage device pairs use PQ3 for initial key establishment and periodic rekeying.
 
 PQ3 applies to iMessage sessions. SMS, MMS, RCS, Messages for Business, iCloud backups, and system HTTPS are outside this assessment.
+
+## Official statements
+
+- [iMessage with PQ3: The new state of the art in quantum-secure messaging at scale - Apple Security Research](<https://security.apple.com/blog/imessage-pq3/>) · 2024-02-21

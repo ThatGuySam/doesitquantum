@@ -47,6 +47,20 @@ signatures:
 summary: "Red Hat’s public UBI BaseOS index pairs OpenSSL 3.5.9 with OpenSSH 9.9p1."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "access.redhat.com"
+statements:
+  - url: "https://access.redhat.com/security/pqc/rhel"
+    title: "Red Hat Enterprise Linux - Post-Quantum Cryptography - Red Hat Customer Portal"
+    publisher: "Red Hat"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "RHEL 9.7+ supports opt-in configuration using the system-wide cryptographic policy command DEFAULT:PQ."
 ---
 
 Red Hat’s public UBI BaseOS index pairs OpenSSL 3.5.9 with OpenSSH 9.9p1.
+
+## Official statements
+
+- [Red Hat Enterprise Linux - Post-Quantum Cryptography - Red Hat Customer Portal](<https://access.redhat.com/security/pqc/rhel>) · read 2026-12-03

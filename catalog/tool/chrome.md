@@ -42,6 +42,29 @@ signatures:
 summary: "Check the TLS group separately from the browser’s certificate trust policy."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "blog.google"
+  - "security.googleblog.com"
+statements:
+  - url: "https://security.googleblog.com/2026/02/cultivating-robust-and-efficient.html"
+    title: "Cultivating a robust and efficient quantum-safe HTTPS"
+    publisher: "Google"
+    published: "2026-02-27"
+    accessed: "2026-12-03"
+    kind: "roadmap"
+    quote: "This will establish a modern, purpose-built trust store specifically designed for the requirements of a post-quantum web."
+  - url: "https://blog.google/chromium/advancing-our-amazing-bet-on-asymmetric/"
+    title: "Advancing Our Amazing Bet on Asymmetric Cryptography"
+    publisher: "Google"
+    published: "2024-05-23"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "We’re happy to announce that we have enabled the latest Kyber draft specification by default for TLS 1.3 and QUIC on all desktop Chrome platforms as of Chrome 124."
 ---
 
 Check the TLS group separately from the browser’s certificate trust policy.
+
+## Official statements
+
+- [Cultivating a robust and efficient quantum-safe HTTPS](<https://security.googleblog.com/2026/02/cultivating-robust-and-efficient.html>) · 2026-02-27
+- [Advancing Our Amazing Bet on Asymmetric Cryptography](<https://blog.google/chromium/advancing-our-amazing-bet-on-asymmetric/>) · 2024-05-23

@@ -27,8 +27,22 @@ signatures:
 summary: "ExpressVPN uses hybrid key exchange for device-to-server tunnels made with its Lightway and WireGuard implementations."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "www.expressvpn.com"
+statements:
+  - url: "https://www.expressvpn.com/product-features/quantum-resistant-encryption"
+    title: "What is quantum-resistant encryption? How ExpressVPN uses it"
+    publisher: "ExpressVPN"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Lightway includes post-quantum protection by default in both its User Datagram Protocol (UDP) and Transmission Control Protocol (TCP) modes, so there’s no separate setting to turn on."
 ---
 
 ExpressVPN uses hybrid key exchange for device-to-server tunnels made with its Lightway and WireGuard implementations.
 
 ExpressVPN documents both protocols on Windows, macOS, Linux, Android and iOS. Its platform guide also lists Lightway for supported routers and WireGuard on Apple TV.
+
+## Official statements
+
+- [What is quantum-resistant encryption? How ExpressVPN uses it](<https://www.expressvpn.com/product-features/quantum-resistant-encryption>) · read 2026-12-03

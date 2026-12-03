@@ -27,6 +27,20 @@ signatures:
 summary: "Secria reports that its apps seal stored mailbox messages with hybrid key exchange on every plan, including the free plan."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "secria.me"
+statements:
+  - url: "https://secria.me/post-quantum-email/"
+    title: "Post-quantum email, on by default"
+    publisher: "Secria"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Secria Mail seals every message in your mailbox with ML-KEM-1024 and X25519 on every plan, including free."
 ---
 
 Secria reports that its apps seal stored mailbox messages with hybrid key exchange on every plan, including the free plan.
+
+## Official statements
+
+- [Post-quantum email, on by default](<https://secria.me/post-quantum-email/>) · read 2026-12-03

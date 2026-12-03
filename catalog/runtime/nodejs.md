@@ -57,6 +57,20 @@ signatures:
 summary: "Check process.versions.openssl for the node:tls and node:https paths."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "nodejs.org"
+statements:
+  - url: "https://nodejs.org/api/crypto.html"
+    title: "Crypto | Node.js v26.14.0 Documentation"
+    publisher: "Node.js"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Add support for ML-DSA keys."
 ---
 
 Check process.versions.openssl for the node:tls and node:https paths.
+
+## Official statements
+
+- [Crypto &#124; Node.js v26.14.0 Documentation](<https://nodejs.org/api/crypto.html>) · read 2026-12-03

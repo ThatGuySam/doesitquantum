@@ -47,6 +47,20 @@ signatures:
 summary: "Red Hat’s public UBI BaseOS index pairs OpenSSL 3.5.9 with OpenSSH 9.9p1."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "access.redhat.com"
+statements:
+  - url: "https://access.redhat.com/security/pqc/rhel"
+    title: "Red Hat Enterprise Linux - Post-Quantum Cryptography - Red Hat Customer Portal"
+    publisher: "Red Hat"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Base core networks like TLS 1.3 and OpenSSH KEX are quantum-safe by default in RHEL 10.1 via hybrid ML-KEM key encapsulation."
 ---
 
 Red Hat’s public UBI BaseOS index pairs OpenSSL 3.5.9 with OpenSSH 9.9p1.
+
+## Official statements
+
+- [Red Hat Enterprise Linux - Post-Quantum Cryptography - Red Hat Customer Portal](<https://access.redhat.com/security/pqc/rhel>) · read 2026-12-03

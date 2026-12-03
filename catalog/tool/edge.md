@@ -32,6 +32,20 @@ signatures:
 summary: "Check Edge policy and version independently of the Windows Schannel configuration."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "learn.microsoft.com"
+statements:
+  - url: "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/postquantumkeyagreementenabled"
+    title: "Microsoft Edge Browser Policy Documentation PostQuantumKeyAgreementEnabled"
+    publisher: "Microsoft"
+    published: null
+    accessed: "2026-12-03"
+    kind: "policy"
+    quote: "Post-quantum key agreement is now enabled by default and cannot be disabled."
 ---
 
 Check Edge policy and version independently of the Windows Schannel configuration.
+
+## Official statements
+
+- [Microsoft Edge Browser Policy Documentation PostQuantumKeyAgreementEnabled](<https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/postquantumkeyagreementenabled>) · read 2026-12-03

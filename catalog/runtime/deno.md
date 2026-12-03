@@ -37,6 +37,20 @@ signatures:
 summary: "Check Deno’s enabled rustls features and effective provider."
 last_verified: "2026-12-03"
 confidence: "unverified"
+statement_hosts:
+  - "docs.deno.com"
+statements:
+  - url: "https://docs.deno.com/runtime/reference/web_platform_apis/"
+    title: "Web Platform APIs"
+    publisher: "Deno"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Deno 2.9 implements the NIST post-quantum algorithms from the WICG Modern Algorithms in the Web Cryptography API draft: ML-DSA and SLH-DSA signatures, and ML-KEM key encapsulation."
 ---
 
 Check Deno’s enabled rustls features and effective provider.
+
+## Official statements
+
+- [Web Platform APIs](<https://docs.deno.com/runtime/reference/web_platform_apis/>) · read 2026-12-03

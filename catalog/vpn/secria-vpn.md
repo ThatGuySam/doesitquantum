@@ -27,6 +27,20 @@ signatures:
 summary: "Secria reports that each connection from its VPN app adds a fresh post-quantum secret to the WireGuard tunnel."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "secria.me"
+statements:
+  - url: "https://secria.me/faq/"
+    title: "Secria FAQ: Mail, VPN, Workspace and privacy answers"
+    publisher: "Secria"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "For the VPN, WireGuard gets an ML-KEM-1024 key on every connection."
 ---
 
 Secria reports that each connection from its VPN app adds a fresh post-quantum secret to the WireGuard tunnel.
+
+## Official statements
+
+- [Secria FAQ: Mail, VPN, Workspace and privacy answers](<https://secria.me/faq/>) · read 2026-12-03

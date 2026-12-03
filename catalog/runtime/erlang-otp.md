@@ -32,6 +32,20 @@ signatures:
 summary: "OTP 29 prefers hybrid key exchange for TLS and SSH connections to compatible peers."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "www.erlang.org"
+statements:
+  - url: "https://www.erlang.org/blog/highlights-otp-29/"
+    title: "Erlang/OTP 29 Highlights - Erlang/OTP"
+    publisher: "Erlang/OTP"
+    published: null
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "For both the ssl and ssh applications, by default the most preferred key exchange algorithm is now a hybrid quantum-resistant algorithm combining ML-KEM-768 with X25519."
 ---
 
 OTP 29 prefers hybrid key exchange for TLS and SSH connections to compatible peers.
+
+## Official statements
+
+- [Erlang/OTP 29 Highlights - Erlang/OTP](<https://www.erlang.org/blog/highlights-otp-29/>) · read 2026-12-03

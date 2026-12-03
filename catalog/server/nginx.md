@@ -47,6 +47,20 @@ signatures:
 summary: "Check the nginx build and the ssl_ecdh_curve setting."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "blog.nginx.org"
+statements:
+  - url: "https://blog.nginx.org/blog/pqc-nginx"
+    title: "Post-Quantum Cryptography (PQC) support in NGINX"
+    publisher: "NGINX"
+    published: "2025-12-03"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "This means that if you want PQC enabled in your open-source NGINX instance, you must ensure that NGINX has been compiled with a ≥3.5 version of OpenSSL."
 ---
 
 Check the nginx build and the ssl_ecdh_curve setting.
+
+## Official statements
+
+- [Post-Quantum Cryptography &#40;PQC&#41; support in NGINX](<https://blog.nginx.org/blog/pqc-nginx>) · 2025-12-03

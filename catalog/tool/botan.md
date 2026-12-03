@@ -37,6 +37,20 @@ signatures:
 summary: "Botan enables hybrid key exchange in its default TLS client and server policy. Applications can also use its post-quantum signature APIs."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "botan.randombit.net"
+statements:
+  - url: "https://botan.randombit.net/news.html"
+    title: "Release Notes — Botan"
+    publisher: "Botan"
+    published: "2025-02-04"
+    accessed: "2026-12-03"
+    kind: "release-notes"
+    quote: "In TLS enable the hybrid x25519/ML-KEM-768 post quantum secure key exchange by default for clients and servers."
 ---
 
 Botan enables hybrid key exchange in its default TLS client and server policy. Applications can also use its post-quantum signature APIs.
+
+## Official statements
+
+- [Release Notes — Botan](<https://botan.randombit.net/news.html>) · 2025-02-04

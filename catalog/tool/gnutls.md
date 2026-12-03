@@ -42,6 +42,20 @@ signatures:
 summary: "Check the distribution build and effective priority string."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "raw.githubusercontent.com/gnutls"
+statements:
+  - url: "https://raw.githubusercontent.com/gnutls/gnutls/master/NEWS"
+    title: "GnuTLS NEWS -- History of user-visible changes. -*- outline -*-"
+    publisher: "GnuTLS Project"
+    published: null
+    accessed: "2026-12-03"
+    kind: "release-notes"
+    quote: "Experimental support for X25519MLKEM768 and SecP256r1MLKEM768 key exchange in TLS 1.3"
 ---
 
 Check the distribution build and effective priority string.
+
+## Official statements
+
+- [GnuTLS NEWS -- History of user-visible changes. -&#42;- outline -&#42;-](<https://raw.githubusercontent.com/gnutls/gnutls/master/NEWS>) · read 2026-12-03

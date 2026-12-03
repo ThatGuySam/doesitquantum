@@ -27,6 +27,20 @@ signatures:
 summary: "libssh 0.12.0 prefers hybrid post-quantum key exchange when an SSH client and server offer a compatible algorithm."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "www.libssh.org"
+statements:
+  - url: "https://www.libssh.org/2026/02/10/libssh-0-12-0-and-0-11-4-security-releases/"
+    title: "libssh 0.12.0 and 0.11.4 security releases – libssh"
+    publisher: "libssh"
+    published: "2026-02-10"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "We are thrilled to announce a new libssh 0.12.0 release bringing several new features including Post-Quantum Crypto Key exchange mechanisms, support for FIDO2/U2F based keys, sshsig signatures (for example for git commits) and GSSAPI Key exchange."
 ---
 
 libssh 0.12.0 prefers hybrid post-quantum key exchange when an SSH client and server offer a compatible algorithm.
+
+## Official statements
+
+- [libssh 0.12.0 and 0.11.4 security releases – libssh](<https://www.libssh.org/2026/02/10/libssh-0-12-0-and-0-11-4-security-releases/>) · 2026-02-10

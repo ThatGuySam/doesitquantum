@@ -47,6 +47,20 @@ signatures:
 summary: "Check the Firefox version, platform and transport."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "www.mozilla.org"
+statements:
+  - url: "https://www.mozilla.org/en-US/firefox/132.0/releasenotes/"
+    title: "Firefox 132.0 Release Notes"
+    publisher: "Mozilla"
+    published: "2024-10-29"
+    accessed: "2026-12-03"
+    kind: "release-notes"
+    quote: "Added support for a post-quantum key exchange mechanism for TLS 1.3 (mlkem768x25519) which secures communications against advanced / long-term threats."
 ---
 
 Check the Firefox version, platform and transport.
+
+## Official statements
+
+- [Firefox 132.0 Release Notes](<https://www.mozilla.org/en-US/firefox/132.0/releasenotes/>) · 2024-10-29

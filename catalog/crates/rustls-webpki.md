@@ -32,6 +32,20 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "github.com/rustls"
+statements:
+  - url: "https://github.com/rustls/webpki/releases/tag/v%2F0.103.4"
+    title: "Release 0.103.4 · rustls/webpki"
+    publisher: "rustls"
+    published: "2025-07-10"
+    accessed: "2026-12-03"
+    kind: "release-notes"
+    quote: "Add unstable support for the post-quantum ML-DSA signature algorithms when using aws-lc-rs."
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.
+
+## Official statements
+
+- [Release 0.103.4 · rustls/webpki](<https://github.com/rustls/webpki/releases/tag/v%2F0.103.4>) · 2025-07-10

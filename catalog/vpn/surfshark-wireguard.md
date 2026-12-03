@@ -32,6 +32,28 @@ signatures:
 summary: "Surfshark reports that its WireGuard connections on iOS and macOS use post-quantum key exchange and verify the VPN server with a post-quantum signature."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "surfshark.com"
+statements:
+  - url: "https://surfshark.com/blog/post-quantum-secure-wireguard"
+    title: "Surfshark adds full post-quantum security to WireGuard"
+    publisher: "Surfshark"
+    published: "2026-10-07"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "We have now added post-quantum-secure authentication, too."
+  - url: "https://surfshark.com/blog/surfshark-launches-post-quantum-protection-on-wireguard"
+    title: "Surfshark launches post-quantum protection"
+    publisher: "Surfshark"
+    published: "2026-01-19"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "That’s it — post-quantum protection is now automatically on when you use WireGuard!"
 ---
 
 Surfshark reports that its WireGuard connections on iOS and macOS use post-quantum key exchange and verify the VPN server with a post-quantum signature.
+
+## Official statements
+
+- [Surfshark adds full post-quantum security to WireGuard](<https://surfshark.com/blog/post-quantum-secure-wireguard>) · 2026-10-07
+- [Surfshark launches post-quantum protection](<https://surfshark.com/blog/surfshark-launches-post-quantum-protection-on-wireguard>) · 2026-01-19

@@ -37,6 +37,20 @@ signatures:
 summary: "Check system TLS separately from iMessage PQ3 and third-party TLS stacks."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "support.apple.com"
+statements:
+  - url: "https://support.apple.com/en-us/122756"
+    title: "Prepare your network for quantum-secure encryption in TLS - Apple Support"
+    publisher: "Apple"
+    published: "2026-06-18"
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "In iOS 26, iPadOS 26, macOS Tahoe 26, and visionOS 26, TLS-protected connections will automatically advertise support for hybrid, quantum-secure key exchange in TLS 1.3."
 ---
 
 Check system TLS separately from iMessage PQ3 and third-party TLS stacks.
+
+## Official statements
+
+- [Prepare your network for quantum-secure encryption in TLS - Apple Support](<https://support.apple.com/en-us/122756>) · 2026-06-18

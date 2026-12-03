@@ -57,8 +57,30 @@ signatures:
 summary: "Official Mullvad apps use a post-quantum key exchange by default for WireGuard tunnels to Mullvad relays."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "mullvad.net"
+statements:
+  - url: "https://mullvad.net/en/blog/mullvad-review-of-2025"
+    title: "Mullvad Review of 2025 | Mullvad VPN"
+    publisher: "Mullvad"
+    published: "2025-12-30"
+    accessed: "2026-12-03"
+    kind: "status"
+    quote: "All apps across all platforms now have WireGuard with quantum-resistance enabled by default."
+  - url: "https://mullvad.net/en/blog/2025/1/9/quantum-resistant-tunnels-are-now-the-default-on-desktop"
+    title: "Quantum-resistant tunnels are now the default on desktop"
+    publisher: "Mullvad"
+    published: "2025-01-09"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "The 2025.2 desktop release enables quantum-resistant WireGuard tunnels by default on Windows."
 ---
 
 Official Mullvad apps use a post-quantum key exchange by default for WireGuard tunnels to Mullvad relays.
 
 Look for the Quantum resistance indicator while connected. This assessment covers the official apps' tunnel setup. Generic WireGuard configurations, the Mullvad API, and traffic beyond the VPN tunnel have separate security properties.
+
+## Official statements
+
+- [Mullvad Review of 2025 &#124; Mullvad VPN](<https://mullvad.net/en/blog/mullvad-review-of-2025>) · 2025-12-30
+- [Quantum-resistant tunnels are now the default on desktop](<https://mullvad.net/en/blog/2025/1/9/quantum-resistant-tunnels-are-now-the-default-on-desktop>) · 2025-01-09

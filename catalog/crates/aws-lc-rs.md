@@ -32,6 +32,20 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "github.com/aws"
+statements:
+  - url: "https://github.com/aws/aws-lc-rs/releases/tag/v1.10.0"
+    title: "Release aws-lc-rs v1.10.0 · aws/aws-lc-rs"
+    publisher: "aws"
+    published: "2024-10-03"
+    accessed: "2026-12-03"
+    kind: "release-notes"
+    quote: "Added support for ML-KEM 512, 768, and 1024"
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.
+
+## Official statements
+
+- [Release aws-lc-rs v1.10.0 · aws/aws-lc-rs](<https://github.com/aws/aws-lc-rs/releases/tag/v1.10.0>) · 2024-10-03

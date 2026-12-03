@@ -32,6 +32,20 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "github.com/rustls"
+statements:
+  - url: "https://github.com/rustls/rustls/releases/tag/rustls-post-quantum-v%2F0.2.4"
+    title: "Release rustls-post-quantum 0.2.4 · rustls/rustls"
+    publisher: "rustls"
+    published: null
+    accessed: "2026-12-03"
+    kind: "release-notes"
+    quote: "Support using ML-DSA keys for signing when the aws-lc-rs-unstable feature is enabled."
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.
+
+## Official statements
+
+- [Release rustls-post-quantum 0.2.4 · rustls/rustls](<https://github.com/rustls/rustls/releases/tag/rustls-post-quantum-v%2F0.2.4>) · read 2026-12-03

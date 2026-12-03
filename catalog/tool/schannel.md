@@ -42,6 +42,20 @@ signatures:
 summary: "Check Windows servicing level and the supported-groups policy."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "techcommunity.microsoft.com"
+statements:
+  - url: "https://techcommunity.microsoft.com/blog/microsoft-security-blog/preparing-for-a-post-quantum-future-with-tls-in-windows/4572619"
+    title: "Preparing for a Post-Quantum Future with TLS in Windows | Microsoft Community Hub"
+    publisher: "Microsoft"
+    published: "2026-11-17"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "With the October 2026 security update, Windows expands that foundation with pure post-quantum key exchange and authentication."
 ---
 
 Check Windows servicing level and the supported-groups policy.
+
+## Official statements
+
+- [Preparing for a Post-Quantum Future with TLS in Windows &#124; Microsoft Community Hub](<https://techcommunity.microsoft.com/blog/microsoft-security-blog/preparing-for-a-post-quantum-future-with-tls-in-windows/4572619>) · 2026-11-17

@@ -42,8 +42,22 @@ signatures:
 summary: "Signal uses PQXDH for compatible one-to-one message sessions. SPQR adds ongoing rekeying when negotiated."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "signal.org"
+statements:
+  - url: "https://signal.org/blog/spqr/"
+    title: "Signal Protocol and Post-Quantum Ratchets"
+    publisher: "Signal"
+    published: "2025-10-02"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "Signal is rolling out a new version of the Signal Protocol with the Triple Ratchet."
 ---
 
 Signal uses PQXDH for compatible one-to-one message sessions. SPQR adds ongoing rekeying when negotiated.
 
 Update the primary phone and every linked device on both accounts. Signal documents rollout by client compatibility without a shared numeric minimum across Android, iOS, and Desktop. The SPQR announcement describes negotiation on new sessions and a planned upgrade for older sessions. Coverage here is for one-to-one messages. Group messaging, calls, backups, and transport TLS are outside this assessment.
+
+## Official statements
+
+- [Signal Protocol and Post-Quantum Ratchets](<https://signal.org/blog/spqr/>) · 2025-10-02

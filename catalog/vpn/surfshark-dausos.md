@@ -37,6 +37,20 @@ signatures:
 summary: "Dausos uses hybrid key exchange and post-quantum server authentication for its VPN tunnel."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "surfshark.com"
+statements:
+  - url: "https://surfshark.com/blog/dausos-is-automatic-now"
+    title: "Dausos is now available as an automatic connection protocol"
+    publisher: "Surfshark"
+    published: "2026-11-16"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "Future-proof protection — Dausos is fully post-quantum resilient, meaning your data is protected against emerging threats as technology evolves."
 ---
 
 Dausos uses hybrid key exchange and post-quantum server authentication for its VPN tunnel.
+
+## Official statements
+
+- [Dausos is now available as an automatic connection protocol](<https://surfshark.com/blog/dausos-is-automatic-now>) · 2026-11-16

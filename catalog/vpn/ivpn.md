@@ -27,6 +27,20 @@ signatures:
 summary: "The official IVPN apps automatically exchange a post-quantum preshared key for WireGuard tunnels to IVPN servers."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "www.ivpn.net"
+statements:
+  - url: "https://www.ivpn.net/knowledgebase/general/quantum-resistance-faq/"
+    title: "Quantum Resistance FAQ - IVPN Help"
+    publisher: "IVPN"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Yes, all IVPN apps provide quantum-resistant WireGuard connections enabled by default."
 ---
 
 The official IVPN apps automatically exchange a post-quantum preshared key for WireGuard tunnels to IVPN servers.
+
+## Official statements
+
+- [Quantum Resistance FAQ - IVPN Help](<https://www.ivpn.net/knowledgebase/general/quantum-resistance-faq/>) · read 2026-12-03

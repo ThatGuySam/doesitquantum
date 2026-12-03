@@ -47,8 +47,22 @@ signatures:
 summary: "Tuta Mail uses TutaCrypt by default for new mail between Tuta accounts."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "tuta.com"
+statements:
+  - url: "https://tuta.com/blog/post-quantum-cryptography"
+    title: "Tuta Offers Post Quantum Cryptography For Email | Tuta"
+    publisher: "Tuta"
+    published: "2026-08-26"
+    accessed: "2026-12-03"
+    kind: "status"
+    quote: "Tuta Mail enables TutaCrypt, a protocol to exchange messages using quantum-safe encryption, for all users after two years of continuous roll-out."
 ---
 
 Tuta Mail uses TutaCrypt by default for new mail between Tuta accounts.
 
 Tuta advises using its latest client and documents the rollout by account date. Ordinary external mail uses SMTP. Encrypted mail to an external recipient requires a shared password and uses a separate symmetric encryption flow.
+
+## Official statements
+
+- [Tuta Offers Post Quantum Cryptography For Email &#124; Tuta](<https://tuta.com/blog/post-quantum-cryptography>) · 2026-08-26

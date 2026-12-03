@@ -42,6 +42,20 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "cryptography.io"
+statements:
+  - url: "https://cryptography.io/en/latest/changelog/#v48-0-0"
+    title: "Changelog — Cryptography 52.0.0-dev1 documentation"
+    publisher: "pyca"
+    published: "2026-05-04"
+    accessed: "2026-12-03"
+    kind: "release-notes"
+    quote: "Added support for ML-KEM key encapsulation and ML-DSA signing when using OpenSSL 3.5.0 or later, in addition to the existing AWS-LC and BoringSSL support."
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.
+
+## Official statements
+
+- [Changelog — Cryptography 52.0.0-dev1 documentation](<https://cryptography.io/en/latest/changelog/#v48-0-0>) · 2026-05-04

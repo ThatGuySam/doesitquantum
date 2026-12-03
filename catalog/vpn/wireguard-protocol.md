@@ -42,6 +42,20 @@ signatures:
 summary: "An optional strong preshared key protects recorded traffic without adding a PQ public-key exchange."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "www.wireguard.com"
+statements:
+  - url: "https://www.wireguard.com/protocol/"
+    title: "Protocol & Cryptography - WireGuard"
+    publisher: "WireGuard"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "If an additional layer of symmetric-key crypto is required (for, say, post-quantum resistance), WireGuard also supports an optional pre-shared key that is mixed into the public key cryptography."
 ---
 
 An optional strong preshared key protects recorded traffic without adding a PQ public-key exchange.
+
+## Official statements
+
+- [Protocol &#38; Cryptography - WireGuard](<https://www.wireguard.com/protocol/>) · read 2026-12-03

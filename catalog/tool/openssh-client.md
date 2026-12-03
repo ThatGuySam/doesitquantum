@@ -57,6 +57,20 @@ signatures:
 summary: "Check both the selected host key algorithm and the SSH key exchange."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "www.openssh.org"
+statements:
+  - url: "https://www.openssh.org/pq.html"
+    title: "OpenSSH: Post-Quantum Cryptography"
+    publisher: "OpenBSD"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "OpenSSH has offered post-quantum key agreement (KexAlgorithms) by default since release 9.0 (April 2022), initially via the sntrup761x25519-sha512 algorithm."
 ---
 
 Check both the selected host key algorithm and the SSH key exchange.
+
+## Official statements
+
+- [OpenSSH: Post-Quantum Cryptography](<https://www.openssh.org/pq.html>) · read 2026-12-03

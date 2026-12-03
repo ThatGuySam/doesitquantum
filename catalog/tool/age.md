@@ -42,6 +42,20 @@ signatures:
 summary: "Use age-inspect to check existing ciphertext and re-encrypt files for new PQ recipients."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "age-encryption.org"
+statements:
+  - url: "https://age-encryption.org/pq-warning"
+    title: "age and post-quantum cryptography"
+    publisher: "age Project"
+    published: null
+    accessed: "2026-12-03"
+    kind: "status"
+    quote: "The age v1.4.0 and rage 0.13.0 commands warn about any use of legacy non-PQ keys, and change the age-keygen and rage-keygen default to post-quantum keys."
 ---
 
 Use age-inspect to check existing ciphertext and re-encrypt files for new PQ recipients.
+
+## Official statements
+
+- [age and post-quantum cryptography](<https://age-encryption.org/pq-warning>) · read 2026-12-03

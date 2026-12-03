@@ -47,6 +47,20 @@ signatures:
 summary: "For SMTP, inspect inbound and outbound STARTTLS separately."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "www.postfix.org"
+statements:
+  - url: "https://www.postfix.org/announcements/postfix-3.9.2.html"
+    title: "Postfix legacy releases 3.9.2, 3.8.8, 3.7.13, 3.6.17"
+    publisher: "Postfix Project"
+    published: null
+    accessed: "2026-12-03"
+    kind: "release-notes"
+    quote: "Forward compatibility: Support for OpenSSL 3.5 post-quantum cryptography."
 ---
 
 For SMTP, inspect inbound and outbound STARTTLS separately.
+
+## Official statements
+
+- [Postfix legacy releases 3.9.2, 3.8.8, 3.7.13, 3.6.17](<https://www.postfix.org/announcements/postfix-3.9.2.html>) · read 2026-12-03

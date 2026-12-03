@@ -52,6 +52,20 @@ signatures:
 summary: "The release pocket pairs OpenSSL 3.5.5-1ubuntu3 with OpenSSH 1:10.2p1-2ubuntu3."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "ubuntu.com"
+statements:
+  - url: "https://ubuntu.com/blog/ubuntu-26-04-lts-security-updates"
+    title: "What’s new in security for Ubuntu 26.04 LTS? | Ubuntu"
+    publisher: "Canonical"
+    published: "2026-04-10"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "Hybrid post-quantum key exchange (mlkem768x25519-sha256) available by default"
 ---
 
 The release pocket pairs OpenSSL 3.5.5-1ubuntu3 with OpenSSH 1:10.2p1-2ubuntu3.
+
+## Official statements
+
+- [What’s new in security for Ubuntu 26.04 LTS? &#124; Ubuntu](<https://ubuntu.com/blog/ubuntu-26-04-lts-security-updates>) · 2026-04-10

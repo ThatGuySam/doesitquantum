@@ -42,8 +42,22 @@ signatures:
 summary: "SimpleX Chat defaults to hybrid encryption for direct chats when both clients run 5.7 or later."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "simplex.chat"
+statements:
+  - url: "https://simplex.chat/blog/20240426-simplex-legally-binding-transparency-v5-7-better-user-experience.html"
+    title: "SimpleX network: legally binding transparency, v5.7 released with better calls and messages"
+    publisher: "SimpleX Chat"
+    published: "2024-04-26"
+    accessed: "2026-12-03"
+    kind: "release-notes"
+    quote: "Quantum resistant encryption will now be enabled by default in all direct chats."
 ---
 
 SimpleX Chat defaults to hybrid encryption for direct chats when both clients run 5.7 or later.
 
 This applies to direct chats between compatible SimpleX profiles. The app's [privacy guide](https://simplex.chat/docs/guide/privacy-security.html#end-to-end-encryption) describes the quantum-resistant encryption notice in direct chats. This assessment covers direct chat messages. Groups, channels, calls, file transfer, and mobile-to-desktop linking have separate scope.
+
+## Official statements
+
+- [SimpleX network: legally binding transparency, v5.7 released with better calls and messages](<https://simplex.chat/blog/20240426-simplex-legally-binding-transparency-v5-7-better-user-experience.html>) · 2024-04-26

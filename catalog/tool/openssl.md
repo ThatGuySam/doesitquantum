@@ -57,6 +57,28 @@ signatures:
 summary: "Check the active providers and group list when an application links to OpenSSL."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "docs.openssl.org"
+statements:
+  - url: "https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/"
+    title: "SSL_CTX_set1_curves - OpenSSL Documentation"
+    publisher: "OpenSSL Project"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Support for ML-KEM was added in OpenSSL 3.5."
+  - url: "https://docs.openssl.org/4.0/man3/SSL_CTX_set1_curves/"
+    title: "SSL_CTX_set1_curves - OpenSSL Documentation"
+    publisher: "OpenSSL Project"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares."
 ---
 
 Check the active providers and group list when an application links to OpenSSL.
+
+## Official statements
+
+- [SSL&#95;CTX&#95;set1&#95;curves - OpenSSL Documentation](<https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/>) · read 2026-12-03
+- [SSL&#95;CTX&#95;set1&#95;curves - OpenSSL Documentation](<https://docs.openssl.org/4.0/man3/SSL_CTX_set1_curves/>) · read 2026-12-03

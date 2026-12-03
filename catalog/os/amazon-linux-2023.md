@@ -47,6 +47,20 @@ signatures:
 summary: "The 2023.12.20261021 package snapshot pairs OpenSSL 3.5.8 with OpenSSH 9.9p1."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "docs.aws.amazon.com"
+statements:
+  - url: "https://docs.aws.amazon.com/linux/al2023/ug/crypto-policies-pq.html"
+    title: "Enable Post-Quantum Cryptography (PQC) on AL2023 - Amazon Linux 2023"
+    publisher: "Amazon Web Services"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "The system-wide cryptographic policies on AL2023 now supports post-quantum cryptography (PQC) via a new PQ subpolicy."
 ---
 
 The 2023.12.20261021 package snapshot pairs OpenSSL 3.5.8 with OpenSSH 9.9p1.
+
+## Official statements
+
+- [Enable Post-Quantum Cryptography &#40;PQC&#41; on AL2023 - Amazon Linux 2023](<https://docs.aws.amazon.com/linux/al2023/ug/crypto-policies-pq.html>) · read 2026-12-03

@@ -57,6 +57,20 @@ signatures:
 summary: "Check the JSSE provider, named groups and JDK update line."
 last_verified: "2026-12-03"
 confidence: "unverified"
+statement_hosts:
+  - "www.oracle.com"
+statements:
+  - url: "https://www.oracle.com/java/technologies/javase/25-0-5-relnotes.html"
+    title: "Java™ SE Development Kit 25, 25.0.5 Release Notes"
+    publisher: "Oracle"
+    published: "2026-10-20"
+    accessed: "2026-12-03"
+    kind: "release-notes"
+    quote: "The X25519MLKEM768 group is enabled by default and is the most preferred group."
 ---
 
 Check the JSSE provider, named groups and JDK update line.
+
+## Official statements
+
+- [Java™ SE Development Kit 25, 25.0.5 Release Notes](<https://www.oracle.com/java/technologies/javase/25-0-5-relnotes.html>) · 2026-10-20
