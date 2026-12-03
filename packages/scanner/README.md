@@ -46,6 +46,8 @@ Invalid arguments and output errors exit 2.
   unknown. JSON uses schema version 1 and includes the same uncertainty wording
   as the text output.
 
+The [local proof](docs/tiki-proof.md) records the smoke inputs and results.
+
 ## Coverage
 
 The scanner reads ELF, thin and universal Mach-O, PE/COFF, regular `ar`
