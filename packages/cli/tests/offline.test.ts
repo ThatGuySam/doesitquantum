@@ -8,6 +8,20 @@ const linuxTest = test.skipIf(process.platform !== "linux")
 const cli = join(import.meta.dir, "../src/cli.ts")
 const fixture = join(import.meta.dir, "fixtures/app")
 
+function unexpectedSocketCalls(trace: string, allowLocalNameService: boolean): string[] {
+  return trace.split("\n").filter((line) => {
+    if (line === "") return false
+    if (allowLocalNameService) {
+      // glibc can consult the local name-service cache when a tool looks up its user.
+      if (/\bsocket\(AF_UNIX,/.test(line)) return false
+      if (/\bconnect\(.*sa_family=AF_UNIX, sun_path="\/(?:var\/)?run\/nscd\/socket"/.test(line)) {
+        return false
+      }
+    }
+    return true
+  })
+}
+
 function traceBun(args: string[]) {
   const dir = mkdtempSync(join(tmpdir(), "doesitquantum-offline-"))
   try {
@@ -44,10 +58,10 @@ const offlineCommands = [
 ]
 
 for (const { args, status } of offlineCommands) {
-  linuxTest(`CLI opens no sockets for ${args.join(" ") || "no arguments"}`, () => {
+  linuxTest(`CLI opens no network sockets for ${args.join(" ") || "no arguments"}`, () => {
     const result = traceBun([cli, ...args])
     expect(result.status, result.stderr).toBe(status)
-    expect(result.trace).toBe("")
+    expect(unexpectedSocketCalls(result.trace, args[0] === "local")).toEqual([])
   }, 20_000)
 }
 
@@ -57,5 +71,5 @@ linuxTest("the socket trace detects a loopback listener", () => {
     'Bun.listen({ hostname: "127.0.0.1", port: 0, socket: { data() {} } }).stop(true)',
   ])
   expect(result.status, result.stderr).toBe(0)
-  expect(result.trace).toMatch(/socket\(AF_INET/)
+  expect(unexpectedSocketCalls(result.trace, true).join("\n")).toMatch(/socket\(AF_INET/)
 })

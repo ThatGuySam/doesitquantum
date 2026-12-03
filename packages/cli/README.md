@@ -46,6 +46,7 @@ server authenticates itself.
 - [`ssh`](src/probe-ssh.ts) reads the server's advertised algorithms and
   disconnects before negotiation or login.
 
-Run `bun test packages/cli` from the repository root. Linux needs `strace`
-for the test that checks for socket creation and connection attempts in the
-CLI and its child processes. The socket test runs on Linux in GitHub Actions.
+Run `bun test packages/cli` from the repository root. The Linux socket test
+uses `strace` to detect network socket creation and connection attempts in the
+CLI and its child processes. It allows the operating system's local
+name-service cache lookup during `local`. GitHub Actions runs the test.
