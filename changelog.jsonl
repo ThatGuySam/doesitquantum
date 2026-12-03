@@ -24,3 +24,5 @@
 {"date":"2026-12-03","type":"corrected","ecosystem":"messaging","id":"signal-protocol","summary":"Distinguished PQXDH session setup, Triple Ratchet rekeying, and classical authentication."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"messaging","id":"imessage","summary":"Documented PQ3 minimum OS versions, per-device coverage, and classical signatures."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"vpn","id":"mullvad","summary":"Recorded the WireGuard tunnel defaults by platform, current KEMs, and the scope of tunnel authentication."}
+{"date":"2026-12-03","type":"added","ecosystem":"messaging","id":"simplex","summary":"Added the default hybrid key exchange for compatible SimpleX direct chats and classical relay signatures."}
+{"date":"2026-12-03","type":"added","ecosystem":"messaging","id":"tuta","summary":"Added TutaCrypt for internal mail, the account rollout dates, and classical public encryption key signatures."}
