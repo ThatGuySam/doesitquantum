@@ -32,6 +32,20 @@ signatures:
 summary: "Verify the package flavor and both frontend and backend TLS settings."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "www.haproxy.com"
+statements:
+  - url: "https://www.haproxy.com/blog/how-to-enable-post-quantum-cryptography-and-tls-termination-with-haproxy"
+    title: "How to enable post-quantum cryptography and TLS termination with HAProxy"
+    published: null
+    accessed: "2026-12-03"
+    quote: "HAProxy Enterprise 3.2+ and HAProxy Community 3.3+ support hybrid post-quantum cryptography natively."
+    publisher: "HAProxy Technologies"
+    kind: "documentation"
 ---
 
 Verify the package flavor and both frontend and backend TLS settings.
+
+## Official statements
+
+- [How to enable post-quantum cryptography and TLS termination with HAProxy](<https://www.haproxy.com/blog/how-to-enable-post-quantum-cryptography-and-tls-termination-with-haproxy>) · read 2026-12-03

@@ -29,14 +29,33 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "\"mlkem768x25519-sha256\", 0, &kex_mlkem768"
 signatures:
-  status: "unknown"
+  status: "not-pq"
   since_version: null
-  algorithm: null
-  note: "The release’s TLS signature selection and matching credentials were not established."
-  sources: []
+  algorithm: "RSA, DSS, ECDSA, Ed25519"
+  note: "The stock Dropbear SSH key utility documents classical private-key formats for the server and client. This rating covers SSH authentication in the documented build."
+  sources:
+    - url: "https://raw.githubusercontent.com/mkj/dropbear/DROPBEAR_2025.87/manpages/dropbearkey.1"
+      title: "Dropbear 2025.87 dropbearkey manual"
+      published: null
+      accessed: "2026-12-03"
+      quote: "\\fIRSA\\fR, \\fIDSS\\fR, \\fIECDSA\\fR, or \\fIEd25519\\fR format SSH private key"
 summary: "Verify that the embedded vendor kept the upstream build options."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "raw.githubusercontent.com/mkj"
+statements:
+  - url: "https://raw.githubusercontent.com/mkj/dropbear/master/CHANGES"
+    title: "Dropbear 2025.87 changelog"
+    published: "2025-03-05"
+    accessed: "2026-12-03"
+    quote: "Add post-quantum key exchange."
+    publisher: "Dropbear Project"
+    kind: "release-notes"
 ---
 
 Verify that the embedded vendor kept the upstream build options.
+
+## Official statements
+
+- [Dropbear 2025.87 changelog](<https://raw.githubusercontent.com/mkj/dropbear/master/CHANGES>) · 2025-03-05

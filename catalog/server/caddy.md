@@ -27,6 +27,20 @@ signatures:
 summary: "Use the stock curve list and check the Go version in custom Caddy builds."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "github.com/caddyserver"
+statements:
+  - url: "https://github.com/caddyserver/caddy/releases/tag/v2.10.0"
+    title: "Caddy 2.10.0 release notes"
+    published: "2025-04-18"
+    accessed: "2026-12-03"
+    quote: "Caddy now supports the standardized x25519mlkem768 cryptographic group by default."
+    publisher: "Caddy"
+    kind: "release-notes"
 ---
 
 Use the stock curve list and check the Go version in custom Caddy builds.
+
+## Official statements
+
+- [Caddy 2.10.0 release notes](<https://github.com/caddyserver/caddy/releases/tag/v2.10.0>) · 2025-04-18

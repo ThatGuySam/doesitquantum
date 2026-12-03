@@ -19,14 +19,38 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "enabled by default when Tectia Quantum Safe Edition license is installed:"
 signatures:
-  status: "unknown"
+  status: "not-pq"
   since_version: null
-  algorithm: null
-  note: "The cited documentation establishes key exchange. Evidence for post-quantum signatures is insufficient."
-  sources: []
+  algorithm: "RSA, DSA, ECDSA, Ed25519"
+  note: "The Tectia 6.6 and 7.0 administrator manuals list classical SSH host signatures for server authentication."
+  sources:
+    - url: "https://docs.ssh.com/manuals/server-admin/66/serverauth-pk.html"
+      title: "Tectia Server 6.6: Server Authentication with Public Keys"
+      published: null
+      accessed: "2026-12-03"
+      quote: "The server is authenticated with a digital signature based on an RSA, DSA, ECDSA or Ed25519 public-key algorithm."
+    - url: "https://docs.ssh.com/manuals/server-admin/70/serverauth-pk.html"
+      title: "Tectia Server 7.0: Server Authentication with Public Keys"
+      published: null
+      accessed: "2026-12-03"
+      quote: "The server is authenticated with a digital signature based on an RSA, DSA, ECDSA or Ed25519 public-key algorithm."
 summary: "New Tectia Quantum Safe Edition server installations enable hybrid SSH key exchange for clients that prefer a compatible hybrid algorithm."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "www.ssh.com"
+statements:
+  - url: "https://www.ssh.com/tectia-server-product-update"
+    title: "Tectia Server release notes"
+    published: null
+    accessed: "2026-12-03"
+    quote: "Added support for RFC 9941 sntrup761x25519-sha512 PQC hybrid KEX algorithm."
+    publisher: "SSH Communications Security"
+    kind: "release-notes"
 ---
 
 New Tectia Quantum Safe Edition server installations enable hybrid SSH key exchange for clients that prefer a compatible hybrid algorithm.
+
+## Official statements
+
+- [Tectia Server release notes](<https://www.ssh.com/tectia-server-product-update>) · read 2026-12-03

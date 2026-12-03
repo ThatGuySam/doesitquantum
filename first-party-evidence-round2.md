@@ -1,6 +1,6 @@
 # First-party post-quantum evidence, round two
 
-Reviewed publisher material on December 3, 2026. The branch adds official statements to 6 more entries and changes 1 capability ratings so far. 283 entries marked as using public-key cryptography directly or indirectly still have at least one unresolved capability. The search notes record the scope of the checks and sources that need another pass.
+Reviewed publisher material on December 3, 2026. The branch adds official statements to 10 more entries and changes 3 capability ratings so far. 281 entries marked as using public-key cryptography directly or indirectly still have at least one unresolved capability. The search notes record the scope of the checks and sources that need another pass.
 
 ## Catalog counts
 
@@ -18,15 +18,17 @@ Stored statuses at baseline `cad589c` and at this checkpoint. Each capability is
 | pypi | 133 | 1 → 1 | 31 → 31 | 0 → 0 | 33 → 33 | 0 → 0 |
 | rubygems | 141 | 0 → 0 | 44 → 44 | 0 → 0 | 44 → 44 | 0 → 0 |
 | runtime | 11 | 6 → 7 | 1 → 0 | 1 → 2 | 2 → 2 | 0 → 0 |
-| server | 16 | 4 → 4 | 0 → 0 | 0 → 0 | 8 → 8 | 0 → 0 |
+| server | 16 | 4 → 8 | 0 → 0 | 0 → 0 | 8 → 6 | 0 → 0 |
 | tool | 49 | 12 → 12 | 4 → 4 | 1 → 1 | 18 → 18 | 0 → 0 |
 | vpn | 12 | 9 → 9 | 0 → 0 | 0 → 0 | 6 → 6 | 0 → 0 |
 | web | 1 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
-| **Total** | 962 | 124 → 130 | 187 → 186 | 20 → 21 | 242 → 242 | 1 → 1 |
+| **Total** | 962 | 124 → 134 | 187 → 186 | 20 → 21 | 242 → 240 | 1 → 1 |
 
 ## Changed ratings
 
 - [`runtime/dotnet`](<catalog/runtime/dotnet.md>) · key exchange · `unknown` → `needs-info`. SslStream inherits the system TLS provider. On Linux with stock OpenSSL 3.5 and default groups the library offers the hybrid; the .NET release alone does not identify the provider, policy or peer. [1](<https://learn.microsoft.com/en-us/dotnet/core/extensions/sslstream-troubleshooting>) · [2](<https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/>)
+- [`server/dropbear`](<catalog/server/dropbear.md>) · signatures · `unknown` → `not-pq`. The stock Dropbear SSH key utility documents classical private-key formats for the server and client. This rating covers SSH authentication in the documented build. [1](<https://raw.githubusercontent.com/mkj/dropbear/DROPBEAR_2025.87/manpages/dropbearkey.1>)
+- [`server/tectia-quantum-safe`](<catalog/server/tectia-quantum-safe.md>) · signatures · `unknown` → `not-pq`. The Tectia 6.6 and 7.0 administrator manuals list classical SSH host signatures for server authentication. [1](<https://docs.ssh.com/manuals/server-admin/66/serverauth-pk.html>) · [2](<https://docs.ssh.com/manuals/server-admin/70/serverauth-pk.html>)
 
 ## Operating systems
 
@@ -45,3 +47,14 @@ Stored statuses at baseline `cad589c` and at this checkpoint. Each capability is
 - .NET's SslStream documentation and the OpenSSL default group reference establish provider-dependent key exchange. The cross-platform table gives the OpenSSL requirement for the ML-DSA API. [SslStream](https://learn.microsoft.com/en-us/dotnet/core/extensions/sslstream-troubleshooting) · [.NET cryptography matrix](https://learn.microsoft.com/en-us/dotnet/standard/security/cross-platform-cryptography)
 - The Deno 2.8.3 notes cover the Web Crypto signing API. Deno 2.9.8 pins Rustls 0.23.40 with AWS-LC and its defaults disabled. Rustls 0.23.48's newer default does not prove a 2.9.8 binary's resolved TLS feature set. Bun's documentation and 1.4.5 release link TLS to BoringSSL. They leave the released TLS signature and certificate path open. [Deno release notes](https://github.com/denoland/deno/releases/tag/v2.8.3) · [Deno manifest](https://raw.githubusercontent.com/denoland/deno/v2.9.8/Cargo.toml) · [Rustls 0.23.48](https://github.com/rustls/rustls/releases/tag/v/0.23.48) · [Bun TLS](https://bun.com/docs/runtime/http/tls) · [Bun 1.4.5](https://bun.com/blog/bun-v1.4.5)
 - Erlang publishes the default group in its SSL changelog. Go 1.26 adds two default hybrid groups between the 1.24 and 1.27 releases already in the entry. OpenJDK's delivered JEP describes the TLS default. Node's Web Crypto support and PHP's new Sodium extension are application APIs. [Erlang SSL](https://www.erlang.org/doc/apps/ssl/notes.html) · [Go 1.26](https://go.dev/doc/go1.26) · [OpenJDK JEP 527](https://openjdk.org/jeps/527) · [Node.js Web Crypto](https://nodejs.org/api/webcrypto.html) · [PHP 8.6](https://www.php.net/releases/8.6/en.php)
+
+## TLS and SSH servers
+
+- Caddy's 2.10.0 notes announce default X25519MLKEM768. The Caddy 2.11.4 manifest sets a Go 1.25.1 minimum. Its TLS directive supports custom PEM files. Those pages do not establish an ML-DSA credential path in a released binary. [Caddy 2.10](https://github.com/caddyserver/caddy/releases/tag/v2.10.0) · [Caddy 2.11.4 manifest](https://raw.githubusercontent.com/caddyserver/caddy/v2.11.4/go.mod) · [TLS directive](https://caddyserver.com/docs/caddyfile/directives/tls)
+- HAProxy identifies the packages that supply hybrid curves. The article's authentication discussion leaves ML-DSA credentials unverified. Envoy's CNSA2 profile includes classical authentication, and the API reference gives no release-wide result across TLS contexts. [HAProxy packages](https://www.haproxy.com/blog/how-to-enable-post-quantum-cryptography-and-tls-termination-with-haproxy) · [Envoy TLS parameters](https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/transport_sockets/tls/v3/common.proto)
+- Dropbear and Tectia document classical SSH authentication independently of their hybrid key exchange. OpenSSH's November release notes add hybrid CA signature permission. [Dropbear key manual](https://raw.githubusercontent.com/mkj/dropbear/DROPBEAR_2025.87/manpages/dropbearkey.1) · [Tectia Server 7.0 authentication](https://docs.ssh.com/manuals/server-admin/70/serverauth-pk.html) · [OpenSSH release notes](https://www.openssh.org/releasenotes.html)
+- FrankenPHP's Caddy module pins the web server dependency. Tomcat supports JVM and native TLS configurations. Traefik's source lets operators override Go's TLS preferences. These sources do not settle post-quantum certificate use in the respective stock builds. [FrankenPHP module](https://raw.githubusercontent.com/php/frankenphp/v1.12.7/caddy/go.mod) · [Tomcat TLS configuration](https://tomcat.apache.org/tomcat-11.0-doc/ssl-howto.html) · [Traefik TLS manager](https://raw.githubusercontent.com/traefik/traefik/v3.4.2/pkg/tls/tlsmanager.go)
+
+## Databases and message brokers
+
+The catalog has managed database and client-library entries. The lookup found no standalone PostgreSQL, MySQL, MongoDB server, Redis server or RabbitMQ row in this revision. PostgreSQL 19 documents a classical default group list. Oracle documents MySQL server and native client support when built with OpenSSL 3.5 or later. RabbitMQ 4.4 documents the preferred TLS hybrid with Erlang/OTP 29 and OpenSSL 3.5 or later. These findings apply to the named upstream deployments. Managed endpoints and language drivers require evidence for their own TLS path. MongoDB and Redis server manuals document the selected TLS backend, with no separate post-quantum default in the pages reviewed. [PostgreSQL 19](https://www.postgresql.org/docs/19/runtime-config-connection.html#GUC-SSL-GROUPS) · [MySQL 26.7](https://dev.mysql.com/doc/refman/26.7/en/post-quantum-crytpography-ssl.html) · [RabbitMQ 4.4](https://www.rabbitmq.com/blog/2026/10/20/rabbitmq-4.4-release) · [MongoDB TLS](https://www.mongodb.com/docs/manual/core/security-transport-encryption/) · [Redis TLS](https://redis.io/docs/latest/operate/oss_and_stack/management/security/encryption/)

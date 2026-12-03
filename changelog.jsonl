@@ -181,3 +181,8 @@
 {"date":"2026-12-03","type":"corrected","ecosystem":"runtime","id":"java","summary":"Added first-party post-quantum statements."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"runtime","id":"nodejs","summary":"Added first-party post-quantum statements."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"runtime","id":"php","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"server","id":"caddy","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"status","ecosystem":"server","id":"dropbear","capability":"signatures","from":"unknown","to":"not-pq","summary":"The stock Dropbear SSH key utility documents classical private-key formats for the server and client. This rating covers SSH authentication in the documented build."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"server","id":"haproxy","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"status","ecosystem":"server","id":"tectia-quantum-safe","capability":"signatures","from":"unknown","to":"not-pq","summary":"The Tectia 6.6 and 7.0 administrator manuals list classical SSH host signatures for server authentication."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"server","id":"openssh-sshd","summary":"Added first-party post-quantum statements."}
