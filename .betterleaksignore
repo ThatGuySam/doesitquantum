@@ -1,0 +1,3 @@
+# Public BoringSSL MLKEM768_encap declaration, flagged by generic-api-key.
+# https://boringssl.googlesource.com/boringssl/+/refs/heads/main/include/openssl/mlkem.h#94
+1a4346b32b806b92efc60ad030276fd2a99191e3:packages/scanner/rules.json:generic-api-key:63
