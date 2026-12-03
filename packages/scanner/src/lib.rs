@@ -1,6 +1,10 @@
 #![forbid(unsafe_code)]
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
+
+mod binary;
+mod der;
+mod rules;
 
 pub const NO_PQ_EVIDENCE: &str =
     "No post-quantum evidence found in the files inspected. Support is unknown.";
@@ -21,8 +25,6 @@ pub enum Family {
     Hybrid,
     Unspecified,
 }
-
-use serde::Deserialize;
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -59,6 +61,7 @@ pub struct Finding {
     pub rule: String,
     pub source: String,
     pub wording: String,
+    pub detail: Option<String>,
 }
 
 #[derive(Debug, Serialize)]
@@ -80,11 +83,19 @@ pub enum CoverageState {
     Skipped,
 }
 
+#[derive(Debug, Serialize)]
+pub struct Metadata {
+    pub key: String,
+    pub value: String,
+    pub location: Location,
+}
+
 #[derive(Debug, Default, Serialize)]
 pub struct FileReport {
     pub path: String,
     pub format: Option<&'static str>,
     pub findings: Vec<Finding>,
+    pub metadata: Vec<Metadata>,
     pub coverage: Vec<Coverage>,
 }
 
@@ -95,6 +106,24 @@ impl FileReport {
             .iter()
             .any(|finding| matches!(finding.family, Family::PostQuantum | Family::Hybrid)))
         .then_some(NO_PQ_EVIDENCE)
+    }
+}
+
+/// Parser and source-linked rules shared by the native file scanner.
+pub struct Scanner(rules::Rules);
+
+impl Scanner {
+    pub fn new() -> Result<Self, String> {
+        rules::Rules::load().map(Self)
+    }
+
+    pub fn rule_version(&self) -> u32 {
+        self.0.version
+    }
+
+    /// Inspect one bounded byte buffer. The label is only used for reporting.
+    pub fn inspect(&self, label: String, bytes: &[u8]) -> FileReport {
+        binary::inspect(&self.0, label, bytes)
     }
 }
 
