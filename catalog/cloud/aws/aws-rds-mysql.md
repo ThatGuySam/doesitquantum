@@ -39,6 +39,18 @@ applies_to: "existing-need-action"
 how_to_check: "Check the database engine version. With a compatible TLS 1.3 client, read the Ssl_named_group status variable for the session."
 docs_url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html"
 docs_title: "RDS for MySQL release notes"
+statements:
+  - url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html"
+    title: "MySQL on Amazon RDS versions - Amazon Relational Database Service"
+    publisher: "Amazon Web Services"
+    published: null
+    accessed: "2026-12-03"
+    kind: "release-notes"
+    quote: "Added support for post-quantum hybrid key exchange (X25519MLKEM768 and SecP256r1MLKEM768) for TLS 1.3 connections."
 ---
 
 Upgrade RDS for MySQL and check the negotiated group from a compatible client.
+
+## Official statements
+
+- [MySQL on Amazon RDS versions - Amazon Relational Database Service](<https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html>) · read 2026-12-03

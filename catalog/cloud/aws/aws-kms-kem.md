@@ -37,6 +37,18 @@ docs_url: "https://aws.amazon.com/about-aws/whats-new/2026/10/kms-ml-kem-post-qu
 docs_title: "AWS Key Management Service now supports ML-KEM for post-quantum key encapsulation - AWS"
 how_to_check: "Create an ML-KEM key and use Encapsulate and Decapsulate in a supported region."
 effective: "2026-10-26"
+statements:
+  - url: "https://aws.amazon.com/about-aws/whats-new/2026/10/kms-ml-kem-post-quantum/"
+    title: "AWS Key Management Service now supports ML-KEM for post-quantum key encapsulation - AWS"
+    publisher: "Amazon Web Services"
+    published: "2026-10-26"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "KMS supports all three ML-KEM key specs defined in NIST FIPS 203: ML-KEM-512, ML-KEM-768, and ML-KEM-1024."
 ---
 
 Create an ML-KEM key and use Encapsulate and Decapsulate in a supported region.
+
+## Official statements
+
+- [AWS Key Management Service now supports ML-KEM for post-quantum key encapsulation - AWS](<https://aws.amazon.com/about-aws/whats-new/2026/10/kms-ml-kem-post-quantum/>) · 2026-10-26

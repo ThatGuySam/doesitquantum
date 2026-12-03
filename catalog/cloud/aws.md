@@ -37,6 +37,36 @@ signatures:
 summary: "AWS is not fully post-quantum because RDS Proxy lacks hybrid key exchange and ACM public certificates use classical keys."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "aws.amazon.com"
+statements:
+  - url: "https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/"
+    title: "Accelerating the adoption of post-quantum cryptography | Amazon Web Services"
+    publisher: "Amazon Web Services"
+    published: "2026-12-02"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "We’ve already migrated a significant majority of our API endpoints to support post-quantum cryptography and are accelerating our plans to complete this migration."
+  - url: "https://aws.amazon.com/blogs/security/aws-post-quantum-cryptography-migration-plan/"
+    title: "AWS post-quantum cryptography migration plan | Amazon Web Services"
+    publisher: "Amazon Web Services"
+    published: "2024-12-05"
+    accessed: "2026-12-03"
+    kind: "roadmap"
+    quote: "This transition will happen in phases, starting with systems that communicate over untrusted networks such as the internet."
+  - url: "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"
+    title: "Support for Post-Quantum Confidentiality | Amazon Web Services (AWS)"
+    publisher: "Amazon Web Services"
+    published: null
+    accessed: "2026-12-03"
+    kind: "status"
+    quote: "The endpoints transparently enforce use of PQ key exchange for any client that advertises support for ML-KEM."
 ---
 
 AWS is not fully post-quantum because RDS Proxy lacks hybrid key exchange and ACM public certificates use classical keys.
+
+## Official statements
+
+- [Accelerating the adoption of post-quantum cryptography &#124; Amazon Web Services](<https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/>) · 2026-12-02
+- [AWS post-quantum cryptography migration plan &#124; Amazon Web Services](<https://aws.amazon.com/blogs/security/aws-post-quantum-cryptography-migration-plan/>) · 2024-12-05
+- [Support for Post-Quantum Confidentiality &#124; Amazon Web Services &#40;AWS&#41;](<https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/>) · read 2026-12-03

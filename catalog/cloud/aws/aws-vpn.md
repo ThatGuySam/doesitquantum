@@ -32,6 +32,18 @@ docs_url: "https://docs.aws.amazon.com/vpn/latest/s2svpn/tunnel-configure.html"
 docs_title: "Provider documentation"
 how_to_check: "Set an additional ML-KEM exchange in each tunnel and configure a compatible peer."
 effective: "2026-11-19"
+statements:
+  - url: "https://docs.aws.amazon.com/vpn/latest/s2svpn/tunnel-configure.html"
+    title: "Configure tunnel options for AWS Site-to-Site VPN - AWS Site-to-Site VPN"
+    publisher: "Amazon Web Services"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Site-to-Site VPN supports hybrid post-quantum key exchange for IKEv2 tunnels."
 ---
 
 Set an additional ML-KEM exchange in each tunnel and configure a compatible peer.
+
+## Official statements
+
+- [Configure tunnel options for AWS Site-to-Site VPN - AWS Site-to-Site VPN](<https://docs.aws.amazon.com/vpn/latest/s2svpn/tunnel-configure.html>) · read 2026-12-03

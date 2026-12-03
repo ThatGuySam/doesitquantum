@@ -36,6 +36,18 @@ responsibility: "customer-configured"
 docs_url: "https://aws.amazon.com/about-aws/whats-new/2025/11/aws-private-ca-post-quantum-digital-certificates/"
 docs_title: "AWS Private CA now supports post-quantum digital certificates - AWS"
 how_to_check: "Create an ML-DSA private CA and provision trust in every relying party."
+statements:
+  - url: "https://aws.amazon.com/about-aws/whats-new/2025/11/aws-private-ca-post-quantum-digital-certificates/"
+    title: "AWS Private CA now supports post-quantum digital certificates - AWS"
+    publisher: "Amazon Web Services"
+    published: "2025-11-10"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "With this feature, you can now test ML-DSA in your environment for certificate issuance, identity verification, and code signing."
 ---
 
 Create an ML-DSA private CA and provision trust in every relying party.
+
+## Official statements
+
+- [AWS Private CA now supports post-quantum digital certificates - AWS](<https://aws.amazon.com/about-aws/whats-new/2025/11/aws-private-ca-post-quantum-digital-certificates/>) · 2025-11-10

@@ -46,6 +46,26 @@ check:
 how_to_check: "Check the AWS readiness table for your service, region and FIPS endpoint. Use an ML-KEM-capable client."
 docs_url: "https://aws.amazon.com/blogs/security/ml-kem-post-quantum-tls-now-supported-in-aws-kms-acm-and-secrets-manager/"
 docs_title: "ML-KEM post-quantum TLS now supported in AWS KMS, ACM, and Secrets Manager | AWS Security Blog"
+statements:
+  - url: "https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/"
+    title: "Accelerating the adoption of post-quantum cryptography | Amazon Web Services"
+    publisher: "Amazon Web Services"
+    published: "2026-12-02"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "We’ve already migrated a significant majority of our API endpoints to support post-quantum cryptography and are accelerating our plans to complete this migration."
+  - url: "https://aws.amazon.com/blogs/security/ml-kem-post-quantum-tls-now-supported-in-aws-kms-acm-and-secrets-manager/"
+    title: "ML-KEM post-quantum TLS now supported in AWS KMS, ACM, and Secrets Manager | Amazon Web Services"
+    publisher: "Amazon Web Services"
+    published: "2025-04-07"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "Amazon Web Services (AWS) is excited to announce that the latest hybrid post-quantum key agreement standards for TLS have been deployed to three AWS services."
 ---
 
 Use a hybrid-capable client and check the AWS readiness table for the service, region and FIPS endpoint.
+
+## Official statements
+
+- [Accelerating the adoption of post-quantum cryptography &#124; Amazon Web Services](<https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/>) · 2026-12-02
+- [ML-KEM post-quantum TLS now supported in AWS KMS, ACM, and Secrets Manager &#124; Amazon Web Services](<https://aws.amazon.com/blogs/security/ml-kem-post-quantum-tls-now-supported-in-aws-kms-acm-and-secrets-manager/>) · 2025-04-07

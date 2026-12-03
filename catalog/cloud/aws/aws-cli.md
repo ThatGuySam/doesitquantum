@@ -32,6 +32,18 @@ docs_url: "https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html"
 docs_title: "Enabling hybrid post-quantum TLS - AWS SDKs and Tools"
 how_to_check: "Upgrade the Linux CLI to 2.34.54 or later and check the destination endpoint."
 effective: "2.34.54"
+statements:
+  - url: "https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html"
+    title: "Enabling hybrid post-quantum TLS - AWS SDKs and Tools"
+    publisher: "Amazon Web Services"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "As of v2.34.54, the AWS CLI installer for Linux bundles OpenSSL 3.5.6, so PQ TLS is enabled and preferred by default for that and subsequent versions on Linux."
 ---
 
 Upgrade the Linux CLI to 2.34.54 or later and check the destination endpoint.
+
+## Official statements
+
+- [Enabling hybrid post-quantum TLS - AWS SDKs and Tools](<https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html>) · read 2026-12-03

@@ -38,6 +38,18 @@ effective: "8.4.8"
 how_to_check: "After connecting with a compatible client, read the session’s Aurora_ssl_named_group status variable."
 docs_url: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.Updates.848.html"
 docs_title: "Aurora MySQL 8.4.8 - Amazon Aurora"
+statements:
+  - url: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.Updates.848.html"
+    title: "Aurora MySQL 8.4.8 - Amazon Aurora"
+    publisher: "Amazon Web Services"
+    published: "2026-09-03"
+    accessed: "2026-12-03"
+    kind: "release-notes"
+    quote: "Added support for post-quantum hybrid key exchange (X25519MLKEM768 and SecP256r1MLKEM768) for TLS 1.3 connections."
 ---
 
 Upgrade the engine and client, then read Aurora_ssl_named_group for the session.
+
+## Official statements
+
+- [Aurora MySQL 8.4.8 - Amazon Aurora](<https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.Updates.848.html>) · 2026-09-03

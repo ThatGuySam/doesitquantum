@@ -38,6 +38,18 @@ effective: "October 2026"
 console_url: "https://console.cloud.google.com/net-services/ssl-policies/list"
 how_to_check: "Inspect the frontend SSL policy. A DEFERRED policy can turn off the hybrid default."
 docs_url: "https://docs.cloud.google.com/load-balancing/docs/use-ssl-policies"
+statements:
+  - url: "https://docs.cloud.google.com/load-balancing/docs/ssl-policies-concepts"
+    title: "SSL policies overview | Cloud Load Balancing | Google Cloud Documentation"
+    publisher: "Google Cloud"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Since October 2026, it has been enabled by default in Google Cloud load balancers."
 ---
 
 Keep the default on application or supported global external and classic proxy network load balancers.
+
+## Official statements
+
+- [SSL policies overview &#124; Cloud Load Balancing &#124; Google Cloud Documentation](<https://docs.cloud.google.com/load-balancing/docs/ssl-policies-concepts>) · read 2026-12-03

@@ -41,6 +41,18 @@ check:
   - kind: "tls"
     host: "s3tables.us-east-2.amazonaws.com"
     port: 443
+statements:
+  - url: "https://aws.amazon.com/about-aws/whats-new/2025/11/s3-post-quantum-tls-key-exchange-endpoints/"
+    title: "Amazon S3 now supports post-quantum TLS key exchange on S3 endpoints - AWS"
+    publisher: "Amazon Web Services"
+    published: "2025-11-19"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "Post-quantum TLS key exchange for Amazon S3 is available for all clients configured to use the ML-KEM key exchange algorithm, where you receive the benefits of the post-quantum TLS key exchange."
 ---
 
 Upgrade the client used for data uploads and downloads on these endpoints.
+
+## Official statements
+
+- [Amazon S3 now supports post-quantum TLS key exchange on S3 endpoints - AWS](<https://aws.amazon.com/about-aws/whats-new/2025/11/s3-post-quantum-tls-key-exchange-endpoints/>) · 2025-11-19

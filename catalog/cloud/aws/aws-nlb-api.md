@@ -39,6 +39,18 @@ console_url: "https://console.aws.amazon.com/ec2/"
 how_to_check: "Open the load balancer’s listener settings and read its security policy. Choose a policy with PQ in its name if you need hybrid key exchange."
 docs_url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html"
 docs_title: "Network Load Balancer TLS policies"
+statements:
+  - url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html"
+    title: "Security policies for your Network Load Balancer - Elastic Load Balancing"
+    publisher: "Amazon Web Services"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Security policies with PQ in their names offer hybrid post-quantum key exchange."
 ---
 
 Set a PQ listener policy explicitly in infrastructure code and inspect existing listeners.
+
+## Official statements
+
+- [Security policies for your Network Load Balancer - Elastic Load Balancing](<https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html>) · read 2026-12-03

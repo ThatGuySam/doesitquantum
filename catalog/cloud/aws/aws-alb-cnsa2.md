@@ -38,6 +38,18 @@ docs_url: "https://aws.amazon.com/about-aws/whats-new/2026/11/alb-cnsa-2-0-tls-p
 docs_title: "AWS Application Load Balancer now supports CNSA 2.0 interoperable TLS policies - AWS"
 how_to_check: "Select a CNSA 2.0 interop listener policy and verify authentication independently."
 effective: "2026-11-20"
+statements:
+  - url: "https://aws.amazon.com/about-aws/whats-new/2026/11/alb-cnsa-2-0-tls-policies/"
+    title: "AWS Application Load Balancer now supports CNSA 2.0 interoperable TLS policies - AWS"
+    publisher: "Amazon Web Services"
+    published: "2026-11-20"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "Post-quantum-capable clients negotiate using CNSA 2.0 ML-KEM-1024, while classical-only clients fall back to CNSA 1.0 ECDHE."
 ---
 
 Select a CNSA 2.0 interop listener policy and verify authentication independently.
+
+## Official statements
+
+- [AWS Application Load Balancer now supports CNSA 2.0 interoperable TLS policies - AWS](<https://aws.amazon.com/about-aws/whats-new/2026/11/alb-cnsa-2-0-tls-policies/>) · 2026-11-20

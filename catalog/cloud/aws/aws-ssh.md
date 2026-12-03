@@ -31,6 +31,18 @@ responsibility: "customer-configured"
 docs_url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html"
 docs_title: "Create a key pair for your Amazon EC2 instance - Amazon Elastic Compute Cloud"
 how_to_check: "Check guest sshd and client versions for key exchange and distinguish EC2-managed keys from guest-managed keys."
+statements:
+  - url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html"
+    title: "Create a key pair for your Amazon EC2 instance - Amazon Elastic Compute Cloud"
+    publisher: "Amazon Web Services"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Amazon EC2 supports 2048-bit SSH-2 RSA keys for Linux and Windows instances."
 ---
 
 Check guest sshd and client versions for key exchange and distinguish EC2-managed keys from guest-managed keys.
+
+## Official statements
+
+- [Create a key pair for your Amazon EC2 instance - Amazon Elastic Compute Cloud](<https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html>) · read 2026-12-03

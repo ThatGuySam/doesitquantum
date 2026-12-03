@@ -37,6 +37,18 @@ responsibility_note: "You choose the signing algorithm and key size. Google mana
 docs_url: "https://docs.cloud.google.com/certificate-authority-service/docs/choosing-key-algorithm"
 docs_title: "Configure a CA signing key | Certificate Authority Service | Google Cloud Documentation"
 how_to_check: "Use the CA Service signing-key list when choosing a private CA."
+statements:
+  - url: "https://docs.cloud.google.com/certificate-authority-service/docs/choosing-key-algorithm"
+    title: "Configure a CA signing key | Certificate Authority Service | Google Cloud Documentation"
+    publisher: "Google Cloud"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Cloud KMS supports two families of algorithms for asymmetric signing operations suitable for CAs: RSA and ECDSA."
 ---
 
 Use the CA Service signing-key list when choosing a private CA.
+
+## Official statements
+
+- [Configure a CA signing key &#124; Certificate Authority Service &#124; Google Cloud Documentation](<https://docs.cloud.google.com/certificate-authority-service/docs/choosing-key-algorithm>) · read 2026-12-03

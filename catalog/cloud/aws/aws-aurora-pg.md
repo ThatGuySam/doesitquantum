@@ -37,6 +37,18 @@ effective: "PostgreSQL 18"
 docs_url: "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"
 docs_title: "Support for Post-Quantum Confidentiality | AWS"
 how_to_check: "Enable the documented SSL groups on PostgreSQL 18 or later and update the client."
+statements:
+  - url: "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"
+    title: "Support for Post-Quantum Confidentiality | Amazon Web Services (AWS)"
+    publisher: "Amazon Web Services"
+    published: null
+    accessed: "2026-12-03"
+    kind: "status"
+    quote: "Customers must upgrade to at least PostgreSQL version 18, update SSL groups, and update clients as appropriate."
 ---
 
 Enable the documented SSL groups on PostgreSQL 18 or later and update the client.
+
+## Official statements
+
+- [Support for Post-Quantum Confidentiality &#124; Amazon Web Services &#40;AWS&#41;](<https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/>) · read 2026-12-03

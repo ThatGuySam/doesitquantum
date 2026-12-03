@@ -36,6 +36,18 @@ responsibility: "customer-configured"
 docs_url: "https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose-key-spec.html"
 docs_title: "Key spec reference - AWS Key Management Service"
 how_to_check: "Create an ML-DSA signing key and update verifiers before issuing production signatures."
+statements:
+  - url: "https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose-key-spec.html"
+    title: "Key spec reference - AWS Key Management Service"
+    publisher: "Amazon Web Services"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "AWS KMS supports the ML_DSA_SHAKE_256 signing algorithm for all of the ML-DSA key specs."
 ---
 
 Create an ML-DSA signing key and update verifiers before issuing production signatures.
+
+## Official statements
+
+- [Key spec reference - AWS Key Management Service](<https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose-key-spec.html>) · read 2026-12-03

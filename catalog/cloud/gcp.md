@@ -37,6 +37,21 @@ signatures:
 summary: "Google Cloud is not fully post-quantum because the load-balancer rollout covers frontends and CA Service still lists RSA and ECDSA."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "cloud.google.com"
+statements:
+  - url: "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
+    title: "PQC in Plaintext: Google Cloud’s post-quantum cryptography roadmap | Google Cloud Blog"
+    publisher: "Google Cloud"
+    published: "2026-08-11"
+    accessed: "2026-12-03"
+    kind: "roadmap"
+    quote: "We plan to achieve full PQC readiness by 2029, when our efforts converge."
+    target_date: "2029"
 ---
 
 Google Cloud is not fully post-quantum because the load-balancer rollout covers frontends and CA Service still lists RSA and ECDSA.
+
+## Official statements
+
+- [PQC in Plaintext: Google Cloud’s post-quantum cryptography roadmap &#124; Google Cloud Blog](<https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap>) · 2026-08-11 · Target 2029

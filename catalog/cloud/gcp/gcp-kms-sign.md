@@ -36,6 +36,26 @@ responsibility: "customer-configured"
 docs_url: "https://docs.cloud.google.com/kms/docs/release-notes"
 docs_title: "Cloud KMS release notes | Cloud Key Management Service | Google Cloud Documentation"
 how_to_check: "Create a PQ signing key and update consumers to verify the chosen algorithm."
+statements:
+  - url: "https://docs.cloud.google.com/kms/docs/release-notes"
+    title: "Cloud KMS release notes | Cloud Key Management Service | Google Cloud Documentation"
+    publisher: "Google Cloud"
+    published: "2026-07-16"
+    accessed: "2026-12-03"
+    kind: "release-notes"
+    quote: "Cloud KMS supports the following post-quantum computing (PQC) signing algorithms in General Availability:"
+  - url: "https://docs.cloud.google.com/kms/docs/digital-signatures"
+    title: "Digital signatures | Cloud Key Management Service | Google Cloud Documentation"
+    publisher: "Google Cloud"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Due to the lack of a standard for hybridization of post-quantum and classical digital signatures, only the standalone implementations are supported."
 ---
 
 Create a PQ signing key and update consumers to verify the chosen algorithm.
+
+## Official statements
+
+- [Cloud KMS release notes &#124; Cloud Key Management Service &#124; Google Cloud Documentation](<https://docs.cloud.google.com/kms/docs/release-notes>) · 2026-07-16
+- [Digital signatures &#124; Cloud Key Management Service &#124; Google Cloud Documentation](<https://docs.cloud.google.com/kms/docs/digital-signatures>) · read 2026-12-03

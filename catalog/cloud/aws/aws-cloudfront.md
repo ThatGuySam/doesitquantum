@@ -38,6 +38,18 @@ effective: "2025-09-05"
 how_to_check: "Check the viewer connection with a TLS 1.3 client that offers a supported hybrid group."
 docs_url: "https://aws.amazon.com/about-aws/whats-new/2025/09/amazon-cloudfront-TLS-policy-post-quantum-support/"
 docs_title: "Amazon CloudFront launches TLS security policy with post-quantum support - AWS"
+statements:
+  - url: "https://aws.amazon.com/about-aws/whats-new/2025/09/amazon-cloudfront-TLS-policy-post-quantum-support/"
+    title: "Amazon CloudFront launches TLS security policy with post-quantum support - AWS"
+    publisher: "Amazon Web Services"
+    published: "2025-09-05"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "PQC support is available on all existing security policies by default, requiring no customer configuration."
 ---
 
 Use TLS 1.3 and offer a supported hybrid group on the viewer connection.
+
+## Official statements
+
+- [Amazon CloudFront launches TLS security policy with post-quantum support - AWS](<https://aws.amazon.com/about-aws/whats-new/2025/09/amazon-cloudfront-TLS-policy-post-quantum-support/>) · 2025-09-05

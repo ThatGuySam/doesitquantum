@@ -45,6 +45,18 @@ check:
 docs_url: "https://docs.cloud.google.com/swift/post-quantum-cryptography"
 docs_title: "Post-quantum cryptography (PQC) support | Swift | Google Cloud Documentation"
 how_to_check: "Offer the hybrid group to storage.googleapis.com and verify the session for your client."
+statements:
+  - url: "https://docs.cloud.google.com/swift/post-quantum-cryptography"
+    title: "Post-quantum cryptography (PQC) support | Swift | Google Cloud Documentation"
+    publisher: "Google Cloud"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Because Google Cloud endpoints support this group, the handshake selects it, helping secure data in transit against retrospective decryption attacks."
 ---
 
 Offer the hybrid group to storage.googleapis.com and verify the session for your client.
+
+## Official statements
+
+- [Post-quantum cryptography &#40;PQC&#41; support &#124; Swift &#124; Google Cloud Documentation](<https://docs.cloud.google.com/swift/post-quantum-cryptography>) · read 2026-12-03

@@ -37,6 +37,18 @@ responsibility_note: "AWS manages the edge side of origin TLS. You operate the o
 how_to_check: "Read the CloudFront origin row in the AWS support table separately from viewer TLS."
 docs_url: "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"
 docs_title: "Support for Post-Quantum Confidentiality | AWS"
+statements:
+  - url: "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"
+    title: "Support for Post-Quantum Confidentiality | Amazon Web Services (AWS)"
+    publisher: "Amazon Web Services"
+    published: null
+    accessed: "2026-12-03"
+    kind: "status"
+    quote: "For connections to origin servers, support is coming soon."
 ---
 
 Treat the origin connection as classical when assessing a CloudFront distribution.
+
+## Official statements
+
+- [Support for Post-Quantum Confidentiality &#124; Amazon Web Services &#40;AWS&#41;](<https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/>) · read 2026-12-03

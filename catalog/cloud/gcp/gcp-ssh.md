@@ -32,6 +32,18 @@ effective: "Guest OpenSSH 10.0 for ML-KEM"
 how_to_check: "Check the OpenSSH versions on the VM and client. OpenSSH 9.0 and later also support an earlier hybrid algorithm."
 docs_url: "https://docs.cloud.google.com/compute/docs/connect/ssh-best-practices/post-quantum-ssh"
 docs_title: "Best practices for using post-quantum SSH | Compute Engine | Google Cloud Documentation"
+statements:
+  - url: "https://docs.cloud.google.com/compute/docs/connect/ssh-best-practices/post-quantum-ssh"
+    title: "Best practices for using post-quantum SSH | Compute Engine | Google Cloud Documentation"
+    publisher: "Google Cloud"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "VMs running OpenSSH 10.0 or later also support mlkem768x25519-sha256 by default."
 ---
 
 Update OpenSSH in both the VM and the client and check host and user key types separately.
+
+## Official statements
+
+- [Best practices for using post-quantum SSH &#124; Compute Engine &#124; Google Cloud Documentation](<https://docs.cloud.google.com/compute/docs/connect/ssh-best-practices/post-quantum-ssh>) · read 2026-12-03

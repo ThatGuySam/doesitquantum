@@ -37,6 +37,18 @@ docs_url: "https://docs.cloud.google.com/kms/docs/key-encapsulation-mechanisms"
 docs_title: "Key encapsulation mechanisms | Cloud Key Management Service | Google Cloud Documentation"
 how_to_check: "Create a KEM key, encapsulate locally with its public key and ask Cloud KMS to decapsulate."
 effective: "2025-09-23 (preview)"
+statements:
+  - url: "https://docs.cloud.google.com/kms/docs/key-encapsulation-mechanisms"
+    title: "Key encapsulation mechanisms | Cloud Key Management Service | Google Cloud Documentation"
+    publisher: "Google Cloud"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Cloud Key Management Service supports ML-KEM-768 and ML-KEM-1024, which were standardized by NIST in FIPS-203, and X-Wing, a hybrid KEM that combines ML-KEM-768 with X25519."
 ---
 
 Create a KEM key, encapsulate locally with its public key and ask Cloud KMS to decapsulate.
+
+## Official statements
+
+- [Key encapsulation mechanisms &#124; Cloud Key Management Service &#124; Google Cloud Documentation](<https://docs.cloud.google.com/kms/docs/key-encapsulation-mechanisms>) · read 2026-12-03

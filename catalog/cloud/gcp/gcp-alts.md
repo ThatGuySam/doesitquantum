@@ -31,6 +31,18 @@ responsibility: "provider-managed"
 how_to_check: "Confirm the connection uses Google-managed ALTS before applying this entry to it."
 docs_url: "https://docs.cloud.google.com/docs/security/encryption-in-transit"
 docs_title: "Encryption in transit for Google Cloud | Security | Google Cloud Documentation"
+statements:
+  - url: "https://docs.cloud.google.com/docs/security/encryption-in-transit"
+    title: "Encryption in transit for Google Cloud | Security | Google Cloud Documentation"
+    publisher: "Google Cloud"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "The client initiates a combined elliptic curve and quantum-safe key exchange."
 ---
 
 Count this for Google-managed ALTS links and check application-managed traffic separately.
+
+## Official statements
+
+- [Encryption in transit for Google Cloud &#124; Security &#124; Google Cloud Documentation](<https://docs.cloud.google.com/docs/security/encryption-in-transit>) · read 2026-12-03

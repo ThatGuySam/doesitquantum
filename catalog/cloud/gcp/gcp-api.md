@@ -36,6 +36,18 @@ responsibility: "provider-managed"
 how_to_check: "Check the endpoint you use with a client that offers X25519MLKEM768 over TLS 1.3."
 docs_url: "https://docs.cloud.google.com/swift/post-quantum-cryptography"
 docs_title: "Post-quantum cryptography (PQC) support | Swift | Google Cloud Documentation"
+statements:
+  - url: "https://docs.cloud.google.com/swift/post-quantum-cryptography"
+    title: "Post-quantum cryptography (PQC) support | Swift | Google Cloud Documentation"
+    publisher: "Google Cloud"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Because Google Cloud endpoints support this group, the handshake selects it, helping secure data in transit against retrospective decryption attacks."
 ---
 
 Offer X25519MLKEM768 over TLS 1.3 and check the endpoint used by the client.
+
+## Official statements
+
+- [Post-quantum cryptography &#40;PQC&#41; support &#124; Swift &#124; Google Cloud Documentation](<https://docs.cloud.google.com/swift/post-quantum-cryptography>) · read 2026-12-03

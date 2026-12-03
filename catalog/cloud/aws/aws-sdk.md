@@ -32,6 +32,18 @@ docs_url: "https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html"
 docs_title: "Enabling hybrid post-quantum TLS - AWS SDKs and Tools"
 how_to_check: "Use Go 1.24+, JDK 27+, Node 22.20 or 24.9+ on those release lines, or Python linked to PQ-capable OpenSSL."
 effective: "Go 1.24"
+statements:
+  - url: "https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html"
+    title: "Enabling hybrid post-quantum TLS - AWS SDKs and Tools"
+    publisher: "Amazon Web Services"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "JDK27 supports and prefers PQ TLS, so AWS SDK for Java V1 or V2 default clients run on that version (or later) support PQ TLS out of the box."
 ---
 
 Use Go 1.24+, JDK 27+, Node 22.20 or 24.9+ on those release lines, or Python linked to PQ-capable OpenSSL.
+
+## Official statements
+
+- [Enabling hybrid post-quantum TLS - AWS SDKs and Tools](<https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html>) · read 2026-12-03
