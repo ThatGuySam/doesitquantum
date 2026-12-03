@@ -16,18 +16,18 @@ verification date.
 
 <!-- BEGIN GENERATED CATALOG -->
 
-**896 entries across 13 ecosystems.**
+**900 entries across 13 ecosystems.**
 
 The icon in each row marks key exchange. The table shows counts for both capabilities.
 
 | Status | Key exchange | Signatures |
 | --- | ---: | ---: |
-| ✅ Post-quantum by default | 110 | 4 |
-| 🔶 Available with setup | 57 | 89 |
-| ❌ Not post-quantum | 58 | 105 |
+| ✅ Post-quantum by default | 114 | 5 |
+| 🔶 Available with setup | 57 | 90 |
+| ❌ Not post-quantum | 58 | 106 |
 | 🟠 Needs more info | 172 | 139 |
 | ➖ Not applicable | 469 | 445 |
-| ❓ Unknown | 30 | 114 |
+| ❓ Unknown | 30 | 115 |
 
 ### Cloud
 
@@ -905,6 +905,7 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[Dovecot](https://doesitquantum.com/server/dovecot/)** · Key exchange: ✅ Post-quantum by default · Signatures: Available with setup · [Entry](catalog/server/dovecot.md)
 - **[Dropbear SSH](https://doesitquantum.com/server/dropbear/)** · Key exchange: ✅ Post-quantum by default since 2025.87 · Signatures: Unknown · [Entry](catalog/server/dropbear.md)
 - **[Envoy](https://doesitquantum.com/server/envoy/)** · Key exchange: 🔶 Available with setup since 1.39.0 &#40;CNSA2&#95;202603 profile&#41; · Signatures: Unknown · [Entry](catalog/server/envoy.md)
+- **[FrankenPHP](https://doesitquantum.com/server/frankenphp/)** · Key exchange: ✅ Post-quantum by default · Signatures: Unknown · [Entry](catalog/server/frankenphp.md)
 - **[HAProxy](https://doesitquantum.com/server/haproxy/)** · Key exchange: 🔶 Available with setup since 3.3 Community Performance / 3.2 Enterprise · Signatures: Unknown · [Entry](catalog/server/haproxy.md)
 - **[IIS](https://doesitquantum.com/server/iis/)** · Key exchange: 🔶 Available with setup · Signatures: Available with setup · [Entry](catalog/server/iis.md)
 - **[lighttpd](https://doesitquantum.com/server/lighttpd/)** · Key exchange: ✅ Post-quantum by default · Signatures: Available with setup · [Entry](catalog/server/lighttpd.md)
@@ -958,9 +959,11 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[Secure Transport](https://doesitquantum.com/tool/secure-transport/)** · Key exchange: ❌ Not post-quantum · Signatures: Unknown · [Entry](catalog/tool/secure-transport.md)
 - **[SSH](https://doesitquantum.com/tool/ssh/)** · Key exchange: 🟠 Needs more info · Signatures: Needs more info · [Entry](catalog/tool/ssh.md)
 - **[Tectia SSH Client &#40;Quantum Safe Edition&#41;](https://doesitquantum.com/tool/tectia-quantum-safe-client/)** · Key exchange: ✅ Post-quantum by default since 6.6 series · Signatures: Unknown · [Entry](catalog/tool/tectia-quantum-safe-client.md)
+- **[Termius](https://doesitquantum.com/tool/termius/)** · Key exchange: ✅ Post-quantum by default · Signatures: Available with setup since 9.37.0 · [Entry](catalog/tool/termius.md)
 - **[TLS 1.2](https://doesitquantum.com/tool/tls-1-2/)** · Key exchange: ❌ Not post-quantum · Signatures: Not post-quantum · [Entry](catalog/tool/tls-1-2.md)
 - **[TLS 1.3](https://doesitquantum.com/tool/tls-1-3/)** · Key exchange: 🔶 Available with setup · Signatures: Available with setup · [Entry](catalog/tool/tls-1-3.md)
 - **[WebAuthn / passkeys](https://doesitquantum.com/tool/webauthn/)** · Key exchange: ➖ Not applicable · Signatures: Available with setup · [Entry](catalog/tool/webauthn.md)
+- **[WinSCP &#40;SFTP and SCP&#41;](https://doesitquantum.com/tool/winscp/)** · Key exchange: ✅ Post-quantum by default since 6.1 · Signatures: Not post-quantum · [Entry](catalog/tool/winscp.md)
 - **[wolfSSL](https://doesitquantum.com/tool/wolfssl/)** · Key exchange: ✅ Post-quantum by default · Signatures: Available with setup · [Entry](catalog/tool/wolfssl.md)
 - **[YubiKey](https://doesitquantum.com/tool/yubikey/)** · Key exchange: ❌ Not post-quantum · Signatures: Not post-quantum · [Entry](catalog/tool/yubikey.md)
 
@@ -973,6 +976,7 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[OpenVPN](https://doesitquantum.com/vpn/openvpn/)** · Key exchange: ✅ Post-quantum by default · Signatures: Available with setup · [Entry](catalog/vpn/openvpn.md)
 - **[Secria VPN](https://doesitquantum.com/vpn/secria-vpn/)** · Key exchange: ✅ Post-quantum by default · Signatures: Unknown · [Entry](catalog/vpn/secria-vpn.md)
 - **[strongSwan](https://doesitquantum.com/vpn/strongswan/)** · Key exchange: 🔶 Available with setup since 6.0.0 · Signatures: Unknown · [Entry](catalog/vpn/strongswan.md)
+- **[Surfshark VPN &#40;Dausos&#41;](https://doesitquantum.com/vpn/surfshark-dausos/)** · Key exchange: ✅ Post-quantum by default · Signatures: Post-quantum by default · [Entry](catalog/vpn/surfshark-dausos.md)
 - **[Surfshark VPN &#40;WireGuard on iOS and macOS&#41;](https://doesitquantum.com/vpn/surfshark-wireguard/)** · Key exchange: ✅ Post-quantum by default · Signatures: Post-quantum by default since 2026-10-07 · [Entry](catalog/vpn/surfshark-wireguard.md)
 - **[Tailscale](https://doesitquantum.com/vpn/tailscale/)** · Key exchange: ✅ Post-quantum by default since 1.106.3 · Signatures: Unknown · [Entry](catalog/vpn/tailscale.md)
 - **[WireGuard](https://doesitquantum.com/vpn/wireguard/)** · Key exchange: ❌ Not post-quantum · Signatures: Not applicable · [Entry](catalog/vpn/wireguard.md)

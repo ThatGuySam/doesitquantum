@@ -58,3 +58,7 @@
 {"date":"2026-12-03","type":"added","ecosystem":"tool","id":"play-app-signing","summary":"Google Play automatically signs new apps with a hybrid key. Android 17 and later verify the hybrid APK signature."}
 {"date":"2026-12-03","type":"added","ecosystem":"tool","id":"rosenpass","summary":"The Rosenpass daemon runs a post-quantum authenticated key exchange between configured peers. It can feed the resulting key to WireGuard or write it to a file."}
 {"date":"2026-12-03","type":"added","ecosystem":"tool","id":"tectia-quantum-safe-client","summary":"The Quantum Safe Edition client ranks hybrid exchanges ahead of classical ones for SSH and SFTP connections to a compatible server."}
+{"date":"2026-12-03","type":"added","ecosystem":"server","id":"frankenphp","summary":"When FrankenPHP terminates HTTPS itself, its bundled Caddy server offers hybrid TLS key exchange to compatible clients by default."}
+{"date":"2026-12-03","type":"added","ecosystem":"tool","id":"termius","summary":"Termius automatically negotiates hybrid SSH key exchange with a compatible server. Users can also configure ML-DSA keys for authentication."}
+{"date":"2026-12-03","type":"added","ecosystem":"tool","id":"winscp","summary":"In a new SSH session, WinSCP prefers a hybrid key exchange when the file server offers one."}
+{"date":"2026-12-03","type":"added","ecosystem":"vpn","id":"surfshark-dausos","summary":"Dausos uses hybrid key exchange and post-quantum server authentication for its VPN tunnel."}
