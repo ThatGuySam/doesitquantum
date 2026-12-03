@@ -10,33 +10,40 @@ uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-default"
   since_version: null
-  algorithm: "PQXDH, then SPQR"
-  note: "inherits from: signal-protocol; new compatible sessions receive PQXDH automatically, and SPQR adds continuous rekeying."
+  algorithm: "PQXDH (X25519 + CRYSTALS-Kyber); Triple Ratchet (SPQR with ML-KEM-768)"
+  note: "One-to-one message sessions use PQXDH with compatible clients. Both accounts need PQXDH support on every device, including the registered primary phone and linked devices. SPQR adds ongoing rekeying when both endpoints negotiate it."
   sources:
     - url: "https://signal.org/blog/pqxdh/"
-      title: "Signal >> Blog >> Quantum Resistance and the Signal Protocol"
-      published: null
+      title: "Quantum Resistance and the Signal Protocol"
+      published: "2023-09-19"
       accessed: "2026-12-03"
       quote: "in use for chats initiated after both sides of the chat are using the latest Signal software."
+    - url: "https://support.signal.org/hc/en-us/articles/8997185514138-Re-connect-your-primary-device-to-continue-using-Signal-Desktop"
+      title: "Re-connect your primary device to continue using Signal Desktop"
+      published: null
+      accessed: "2026-12-03"
+      quote: "For your Signal account to support PQXDH, all of the individual devices linked to your account must support PQXDH."
     - url: "https://signal.org/blog/spqr/"
-      title: "Signal >> Blog >> Signal Protocol and Post-Quantum Ratchets"
+      title: "Signal Protocol and Post-Quantum Ratchets"
       published: "2025-10-02"
       accessed: "2026-12-03"
-      quote: "the introduction of the Sparse Post Quantum Ratchet (SPQR)"
+      quote: "After that first back-and-forth, SPQR is locked in and used for the remainder of the session."
 signatures:
   status: "not-pq"
   since_version: null
-  algorithm: null
-  note: "PQXDH authenticates the identity keys using classical cryptography."
+  algorithm: "XEdDSA (Curve25519)"
+  note: "PQXDH signs prekeys with the classical identity key. Mutual authentication also relies on elliptic-curve Diffie-Hellman."
   sources:
     - url: "https://signal.org/docs/specifications/pqxdh/"
-      title: "Signal >> Specifications >> The PQXDH Key Agreement Protocol"
+      title: "The PQXDH Key Agreement Protocol"
       published: null
       accessed: "2026-12-03"
-      quote: "hardness of the discrete log problem for mutual authentication"
-summary: "Check that both participants use current Signal clients."
+      quote: "Authentication in PQXDH is not quantum-secure."
+summary: "Signal uses PQXDH for compatible one-to-one message sessions. SPQR adds ongoing rekeying when negotiated."
 last_verified: "2026-12-03"
 confidence: "primary"
 ---
 
-Check that both participants use current Signal clients.
+Signal uses PQXDH for compatible one-to-one message sessions. SPQR adds ongoing rekeying when negotiated.
+
+Update the primary phone and every linked device on both accounts. Signal documents rollout by client compatibility without a shared numeric minimum across Android, iOS, and Desktop. The SPQR announcement describes negotiation on new sessions and a planned upgrade for older sessions. Coverage here is for one-to-one messages. Group messaging, calls, backups, and transport TLS are outside this assessment.

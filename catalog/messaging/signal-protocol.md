@@ -10,28 +10,35 @@ uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-default"
   since_version: "PQXDH"
-  algorithm: "PQXDH"
-  note: "PQXDH adds a KEM at setup and the later SPQR adds ongoing rekeying."
+  algorithm: "PQXDH; Triple Ratchet with SPQR (ML-KEM Braid)"
+  note: "PQXDH adds a post-quantum KEM to initial key agreement. The later Triple Ratchet combines the classical Double Ratchet with SPQR for ongoing hybrid rekeying."
   sources:
     - url: "https://signal.org/docs/specifications/pqxdh/"
-      title: "Signal >> Specifications >> The PQXDH Key Agreement Protocol"
+      title: "The PQXDH Key Agreement Protocol"
       published: null
       accessed: "2026-12-03"
       quote: "PQXDH provides post-quantum forward secrecy"
+    - url: "https://signal.org/docs/specifications/doubleratchet/"
+      title: "The Double Ratchet Algorithm, revision 4"
+      published: "2025-11-04"
+      accessed: "2026-12-03"
+      quote: "For hybrid post-quantum security, this protocol is recommended to be the ML-KEM Braid protocol"
 signatures:
   status: "not-pq"
   since_version: null
-  algorithm: null
-  note: "PQXDH authenticates the identity keys using classical cryptography."
+  algorithm: "XEdDSA (Curve25519)"
+  note: "PQXDH signs prekeys with the classical identity key. Mutual authentication also relies on elliptic-curve Diffie-Hellman."
   sources:
     - url: "https://signal.org/docs/specifications/pqxdh/"
-      title: "Signal >> Specifications >> The PQXDH Key Agreement Protocol"
+      title: "The PQXDH Key Agreement Protocol"
       published: null
       accessed: "2026-12-03"
-      quote: "hardness of the discrete log problem for mutual authentication"
-summary: "Identify the protocol revision used by the application."
+      quote: "Authentication in PQXDH is not quantum-secure."
+summary: "PQXDH protects session setup. The later Triple Ratchet adds ongoing hybrid rekeying."
 last_verified: "2026-12-03"
 confidence: "primary"
 ---
 
-Identify the protocol revision used by the application.
+PQXDH protects session setup. The later Triple Ratchet adds ongoing hybrid rekeying.
+
+This entry describes the upstream protocol revisions. Applications using the Signal Protocol must implement the relevant revision to get its protections.
