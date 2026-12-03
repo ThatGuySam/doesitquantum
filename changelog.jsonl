@@ -19,3 +19,4 @@
 {"date":"2026-12-03","type":"added","ecosystem":"pypi","id":"*","summary":"Merged 133 pypi package research entries (29 unverified)."}
 {"date":"2026-12-03","type":"added","ecosystem":"rubygems","id":"*","summary":"Merged 141 rubygems package research entries (42 unverified)."}
 {"date":"2026-12-03","type":"status","ecosystem":"crates","id":"rustls","capability":"signatures","from":"pq-opt-in","to":"pq-default","summary":"Updated signatures for rustls from verified package research."}
+{"date":"2026-12-03","type":"status","ecosystem":"vpn","id":"tailscale","capability":"key_exchange","from":"not-pq","to":"pq-default","summary":"Tailscale reports that v1.106.3 uses ML-KEM-768 by default for WireGuard key exchange when both peers support it."}

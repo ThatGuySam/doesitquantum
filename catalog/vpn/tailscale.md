@@ -8,25 +8,25 @@ vendor: "Tailscale"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "not-pq"
-  since_version: null
-  algorithm: null
-  note: "inherits from: wireguard-protocol for the node-to-node tunnel; Tailscale documents no PSK configuration."
+  status: "pq-default"
+  since_version: "1.106.3"
+  algorithm: "ML-KEM-768 (Noise IKhfs)"
+  note: "Both peers must support the hybrid WireGuard handshake."
   sources:
-    - url: "https://tailscale.com/kb/1460/post-quantum"
-      title: "Post-quantum cryptography · Tailscale Docs"
-      published: null
+    - url: "https://tailscale.com/changelog#2026-12-02"
+      title: "Tailscale v1.106.3 release notes"
+      published: "2026-12-02"
       accessed: "2026-12-03"
-      quote: "Tailscale's WireGuard implementation is not post-quantum secure and does not use PSKs."
+      quote: "WireGuard handshakes between supported peers include ML-KEM-768 (Noise IKhfs)"
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
   note: "Tailnet Lock and device identity signing are distinct from the WireGuard data tunnel."
   sources: []
-summary: "Evaluate node-to-node tunnel confidentiality separately from control-plane HTTPS."
+summary: "Tailscale reports that v1.106.3 uses ML-KEM-768 by default for WireGuard key exchange when both peers support it."
 last_verified: "2026-12-03"
 confidence: "primary"
 ---
 
-Evaluate node-to-node tunnel confidentiality separately from control-plane HTTPS.
+Tailscale reports that v1.106.3 uses ML-KEM-768 by default for WireGuard key exchange when both peers support it.

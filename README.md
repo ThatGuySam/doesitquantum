@@ -49,7 +49,7 @@ corrections by [replying to this post](https://x.com/thatguysam/status/212839104
 - **Safari** · Key exchange: Post-quantum by default since 26 &#40;on OS 26&#41; · Signatures: Unknown · Verified 2026-12-03 · [Entry](catalog/tool/safari.md) · [Site](https://doesitquantum.com/tool/safari/)
 - **Signal Messenger** · Key exchange: Post-quantum by default · Signatures: Not post-quantum · Verified 2026-12-03 · [Entry](catalog/messaging/signal.md) · [Site](https://doesitquantum.com/messaging/signal/)
 - **strongSwan** · Key exchange: Available with setup since 6.0.0 · Signatures: Unknown · Verified 2026-12-03 · [Entry](catalog/vpn/strongswan.md) · [Site](https://doesitquantum.com/vpn/strongswan/)
-- **Tailscale** · Key exchange: Not post-quantum · Signatures: Unknown · Verified 2026-12-03 · [Entry](catalog/vpn/tailscale.md) · [Site](https://doesitquantum.com/vpn/tailscale/)
+- **Tailscale** · Key exchange: Post-quantum by default since 1.106.3 · Signatures: Unknown · Verified 2026-12-03 · [Entry](catalog/vpn/tailscale.md) · [Site](https://doesitquantum.com/vpn/tailscale/)
 - **WhatsApp** · Key exchange: Not post-quantum · Signatures: Not post-quantum · Verified 2026-12-03 · [Entry](catalog/messaging/whatsapp.md) · [Site](https://doesitquantum.com/messaging/whatsapp/)
 - **WireGuard** · Key exchange: Not post-quantum · Signatures: Not applicable · Verified 2026-12-03 · [Entry](catalog/vpn/wireguard.md) · [Site](https://doesitquantum.com/vpn/wireguard/)
 - **YubiKey** · Key exchange: Not post-quantum · Signatures: Not post-quantum · Verified 2026-12-03 · [Entry](catalog/tool/yubikey.md) · [Site](https://doesitquantum.com/tool/yubikey/)
