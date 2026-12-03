@@ -28,10 +28,14 @@ const ENTRY_KEYS = [
   "docs_url",
   "docs_title",
   "check",
+  "statement_hosts",
+  "statements",
 ]
 const CHECK_KEYS = ["kind", "host", "port"]
 const CAPABILITY_KEYS = ["status", "since_version", "algorithm", "note", "sources"]
 const SOURCE_KEYS = ["url", "title", "published", "accessed", "quote"]
+const STATEMENT_KEYS = [...SOURCE_KEYS, "publisher", "kind", "target_date"]
+const STATEMENTS_HEADING = "## Official statements"
 const PATH_SEGMENT = /^[a-z0-9][a-z0-9._@-]*$/
 const MAX_ENTRY_BYTES = 256 * 1024
 
@@ -156,6 +160,11 @@ export function parseEntryFields(text: string) {
       select(endpoint, CHECK_KEYS, `check[${index}].`, warnings),
     )
   }
+  if (Array.isArray(canonical.statements)) {
+    canonical.statements = canonical.statements.map((statement: unknown, index) =>
+      select(statement, STATEMENT_KEYS, `statements[${index}].`, warnings),
+    )
+  }
   if (!isEntry(canonical)) throw new Error(entryProblems(canonical).join("\n"))
   const entry = canonical
   if (
@@ -166,6 +175,19 @@ export function parseEntryFields(text: string) {
     throw new Error("ecosystem, id and parent must use safe lowercase path segments")
   }
   return { entry, warnings }
+}
+
+/** Renders the official report links that appear directly on GitHub. */
+export function renderStatements(statements: NonNullable<Entry["statements"]>): string {
+  const lines = statements.map(({ title, url, published, accessed, target_date }) => {
+    const label = title.trim().replace(/\s+/g, " ")
+      .replace(/[!"#&'()*+<>[\]_\x60\\|]/g, (char) => `&#${char.charCodeAt(0)};`)
+    const href = new URL(url).href.replaceAll("&", "&amp;")
+    const date = published ?? `read ${accessed}`
+    const target = target_date ? ` · Target ${target_date}` : ""
+    return `- [${label}](<${href}>) · ${date}${target}`
+  })
+  return [STATEMENTS_HEADING, "", ...lines].join("\n")
 }
 
 /** Validates one document, including its evidence requirements.
@@ -238,7 +260,14 @@ export function loadMarkdownCatalog(dir: string, options = {}) {
   if (files.length === 0) problems.push("catalog: expected at least one entry")
   for (const path of files) {
     try {
-      const result = parseEntry(readEntryText(join(dir, path)), options)
+      const text = readEntryText(join(dir, path))
+      const result = parseEntry(text, options)
+      if (result.entry.statements?.length) {
+        const body = text.replace(/\r\n/g, "\n").trimEnd()
+        if (!body.endsWith(`\n\n${renderStatements(result.entry.statements)}`)) {
+          problems.push(`${path}: update the Official statements section to match the front matter`)
+        }
+      }
       const expected = entryFile(result.entry)
       if (path !== expected) problems.push(`${path}: expected path ${expected}`)
       items.push({ path, entry: result.entry })

@@ -165,7 +165,8 @@ function isPublisherUrl(url: URL, publisher: string, hosts: ReadonlySet<string>)
   const { hostname, pathname } = url
   const owners = publisherOwners.get(publisher) ?? [publisher]
   const segments = pathname.toLowerCase().split("/")
-  const ownsRepository = (owner: string) => owners.includes(owner) || hosts.has(`${owner}.github.io`)
+  const ownsRepository = (owner: string) =>
+    owners.includes(owner) || hosts.has(`${hostname}/${owner}`)
   // Shared services identify their publisher by repository owner or site name.
   if (["github.com", "raw.githubusercontent.com", "gitlab.com"].includes(hostname)) {
     const [, owner, repo] = segments

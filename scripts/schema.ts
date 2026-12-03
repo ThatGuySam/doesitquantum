@@ -37,6 +37,17 @@ interface Source {
   quote?: string
 }
 
+const STATEMENT_KINDS = [
+  "announcement", "roadmap", "status", "documentation", "release-notes", "policy",
+] as const
+
+export interface Statement extends Source {
+  publisher: string
+  kind: (typeof STATEMENT_KINDS)[number]
+  quote: string
+  target_date?: string
+}
+
 export interface Capability {
   status: Status
   since_version: string | null
@@ -76,6 +87,8 @@ export interface Entry {
   docs_url?: string
   docs_title?: string
   check?: EndpointCheck[]
+  statement_hosts?: string[]
+  statements?: Statement[]
 }
 const ID_PATTERN = /^[a-z0-9][a-z0-9._@/-]*$/
 
@@ -161,6 +174,92 @@ function httpsUrl(value: unknown): boolean {
   return !url.username && !url.password
 }
 
+function calendarDate(value: unknown): value is string {
+  return typeof value === "string" && DATE_PATTERN.test(value) &&
+    Number.isFinite(Date.parse(value)) && new Date(value).toISOString().startsWith(value)
+}
+
+const REPOSITORY_HOSTS = ["github.com", "gitlab.com", "raw.githubusercontent.com", "api.github.com"]
+
+function publisherHost(value: unknown): value is string {
+  if (typeof value !== "string") return false
+  const [host = "", owner, ...rest] = value.toLowerCase().split("/")
+  return REPOSITORY_HOSTS.includes(host)
+    ? rest.length === 0 && typeof owner === "string" && /^[a-z0-9][a-z0-9_-]*$/.test(owner)
+    : owner === undefined && HOST_PATTERN.test(host)
+}
+
+function checkStatements(entry: Record<string, unknown>, problems: string[]): void {
+  const hosts = new Set<string>()
+  for (const field of [entry.docs_url, entry.console_url]) {
+    if (typeof field === "string" && httpsUrl(field)) {
+      const host = new URL(field).hostname
+      if (publisherHost(host)) hosts.add(host)
+    }
+  }
+  if (entry.statement_hosts !== undefined) {
+    if (!Array.isArray(entry.statement_hosts) || !entry.statement_hosts.every(publisherHost)) {
+      problems.push("statement_hosts: expected publisher hostnames or shared repository hosts with an owner")
+    } else {
+      for (const host of entry.statement_hosts) hosts.add(host.toLowerCase())
+    }
+  }
+  if (entry.statements === undefined) return
+  if (!Array.isArray(entry.statements)) {
+    problems.push("statements: must be an array")
+    return
+  }
+  let previousDate = "\uffff"
+  const urls = new Set<string>()
+  entry.statements.forEach((statement: unknown, index) => {
+    const at = `statements[${index}]`
+    if (!isRecord(statement)) {
+      problems.push(`${at}: must be an object`)
+      return
+    }
+    if (typeof statement.url === "string" && httpsUrl(statement.url)) {
+      const url = new URL(statement.url)
+      const repository = REPOSITORY_HOSTS.includes(url.hostname)
+      const path = url.pathname.toLowerCase().split("/")
+      const owner = url.hostname === "api.github.com" ? path[2] : path[1]
+      const repo = url.hostname === "api.github.com" ? path[3] : path[2]
+      const allowed = repository
+        ? repo && owner && hosts.has(`${url.hostname}/${owner}`) &&
+          (url.hostname !== "api.github.com" || path[1] === "repos")
+        : hosts.has(url.hostname)
+      if (!allowed) {
+        problems.push(`${at}.url: use an official publisher host listed for this entry`)
+      }
+      if (urls.has(url.href)) problems.push(`${at}.url: duplicate statement`)
+      urls.add(url.href)
+    } else {
+      problems.push(`${at}.url: must be an https URL without credentials`)
+    }
+    for (const field of ["title", "publisher", "quote"]) {
+      if (!nonEmpty(statement[field])) problems.push(`${at}.${field}: required`)
+    }
+    if (!(STATEMENT_KINDS as readonly unknown[]).includes(statement.kind)) {
+      problems.push(`${at}.kind: must be one of ${STATEMENT_KINDS.join(", ")}`)
+    }
+    if (!calendarDate(statement.accessed)) problems.push(`${at}.accessed: must be YYYY-MM-DD`)
+    const published = statement.published
+    if (published !== null && !calendarDate(published)) {
+      problems.push(`${at}.published: must be YYYY-MM-DD or null`)
+    } else {
+      const date = published ?? ""
+      if (date > previousDate) problems.push(`${at}.published: order statements newest first`)
+      if (calendarDate(statement.accessed) && date > statement.accessed) {
+        problems.push(`${at}.published: must be on or before the access date`)
+      }
+      previousDate = date
+    }
+    const target = statement.target_date
+    if (target !== undefined && !calendarDate(target) && !(typeof target === "string" && /^\d{4}$/.test(target))) {
+      problems.push(`${at}.target_date: must be YYYY or YYYY-MM-DD when present`)
+    }
+  })
+}
+
 function checkGuidance(value: Record<string, unknown>, problems: string[]): void {
   for (const [field, allowed] of [
     ["responsibility", RESPONSIBILITIES],
@@ -242,6 +341,7 @@ export function entryProblems(value: unknown): string[] {
     problems.push(`confidence: must be one of ${CONFIDENCES.join(", ")}`)
   }
   checkGuidance(value, problems)
+  checkStatements(value, problems)
   return problems
 }
 
