@@ -11,13 +11,18 @@ key_exchange:
   status: "pq-opt-in"
   since_version: "0.1.0"
   algorithm: "X-Wing"
-  note: "Use the X-Wing library API explicitly."
+  note: "Select X-Wing for encapsulation. Version 0.1.1 adds a fallible decapsulation API for rejecting non-contributory inputs."
   sources:
     - url: "https://docs.rs/x-wing/0.1.0/x_wing/"
       title: "docs.rs · x_wing"
       published: null
       accessed: "2026-12-03"
       quote: "ML-KEM-768"
+    - url: "https://docs.rs/crate/x-wing/0.1.1/source/CHANGELOG.md"
+      title: "X-Wing 0.1.1 changelog"
+      published: "2026-10-01"
+      accessed: "2026-12-03"
+      quote: "Fallible `DecapsulationKeyRejectNonContrib` and `DecapsulationError`"
 signatures:
   status: "not-applicable"
   since_version: null

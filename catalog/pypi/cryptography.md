@@ -26,8 +26,8 @@ key_exchange:
 signatures:
   status: "pq-opt-in"
   since_version: "47.0.0"
-  algorithm: "ML-DSA"
-  note: "First shipped for AWS-LC and BoringSSL and available on upstream OpenSSL wheels from 48.0.0."
+  algorithm: "ML-DSA and ML-DSA-44/Ed25519 composite"
+  note: "First shipped for AWS-LC and BoringSSL. OpenSSL wheels support ML-DSA from 48.0.0. Version 51.0.0 adds composite OpenSSH keys."
   sources:
     - url: "https://cryptography.io/en/latest/changelog/#v47-0-0"
       title: "cryptography.io · v47-0-0"
@@ -39,6 +39,11 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "post-quantum algorithms are now available to users of our wheels."
+    - url: "https://cryptography.io/en/latest/changelog/#v51-0-0"
+      title: "cryptography 51.0.0 changelog"
+      published: "2026-12-01"
+      accessed: "2026-12-03"
+      quote: "composite ML-DSA-44 and Ed25519 keys for OpenSSH ssh-mldsa44-ed25519 keys."
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"

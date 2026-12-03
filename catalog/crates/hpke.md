@@ -11,7 +11,7 @@ key_exchange:
   status: "pq-opt-in"
   since_version: "0.14.0"
   algorithm: "ML-KEM and X-Wing"
-  note: "Select a compatible HPKE suite. The released feature list exposes ML-KEM through the mlkem feature."
+  note: "Select a compatible HPKE suite. Version 0.15.2 adds a fallible X-Wing variant that rejects non-contributory inputs."
   sources:
     - url: "https://docs.rs/crate/hpke/0.14.0/source/Cargo.toml"
       title: "docs.rs · Cargo.toml"
@@ -23,6 +23,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "Enables the ML-KEM-768+X25519 (aka XWing) hybrid post-quantum KEM"
+    - url: "https://docs.rs/crate/hpke/0.15.2/source/CHANGELOG.md"
+      title: "HPKE 0.15.2 changelog"
+      published: "2026-11-26"
+      accessed: "2026-12-03"
+      quote: "Added `kem::XWingRejectNonContrib`"
 signatures:
   status: "not-applicable"
   since_version: null

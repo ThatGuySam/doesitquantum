@@ -11,7 +11,7 @@ key_exchange:
   status: "pq-default"
   since_version: "0.23.27"
   algorithm: "X25519MLKEM768"
-  note: "The aws-lc-rs provider offered it at lower priority in 0.23.22 and prefers it by default from 0.23.27."
+  note: "AWS-LC offered the hybrid in 0.23.22 and prioritized it with default features from 0.23.27. From 0.23.48, AWS-LC prefers it even without prefer-post-quantum."
   sources:
     - url: "https://github.com/rustls/rustls/releases/tag/v%2F0.23.27"
       title: "rustls/rustls v/0.23.27 release notes"
@@ -23,6 +23,11 @@ key_exchange:
       published: "2025-01-30"
       accessed: "2026-12-03"
       quote: "This is supported by default, but offered at a low algorithm negotiation priority"
+    - url: "https://github.com/rustls/rustls/releases/tag/v/0.23.48"
+      title: "Rustls 0.23.48 release notes"
+      published: null
+      accessed: "2026-12-03"
+      quote: "The aws-lc-rs provider now prefers X25519MLKEM768 key exchange regardless of crate features."
 signatures:
   status: "pq-opt-in"
   since_version: "0.23.44"

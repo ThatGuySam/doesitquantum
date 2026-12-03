@@ -21,14 +21,19 @@ key_exchange:
 signatures:
   status: "pq-opt-in"
   since_version: "4.1.0"
-  algorithm: "ML-DSA"
-  note: "Use the named signature API. SLH-DSA is added in 4.6.0."
+  algorithm: "ML-DSA and SLH-DSA"
+  note: "Use the named signature API. Version 4.6.0 adds SLH-DSA and HashSLH-DSA."
   sources:
     - url: "https://raw.githubusercontent.com/Legrandin/pycryptodome/master/Changelog.rst"
       title: "raw.githubusercontent.com · PyCryptodome changelog"
       published: null
       accessed: "2026-12-03"
       quote: "New module ``Crypto.Signature.mldsa``, for ML-DSA and HashML-DSA signatures (FIPS 204),"
+    - url: "https://raw.githubusercontent.com/Legrandin/pycryptodome/master/Changelog.rst"
+      title: "PyCryptodome 4.6.0 changelog"
+      published: "2026-11-22"
+      accessed: "2026-12-03"
+      quote: "New module ``Crypto.Signature.slhdsa``, for SLH-DSA and HashSLH-DSA signatures (FIPS 205),"
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"

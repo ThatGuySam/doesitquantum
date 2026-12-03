@@ -20,15 +20,20 @@ key_exchange:
       quote: "Support MLKEM768 separately"
 signatures:
   status: "pq-opt-in"
-  since_version: "0.2.4"
+  since_version: "0.2.3"
   algorithm: "ML-DSA"
-  note: "Enable aws-lc-rs-unstable. Version 0.2.3 added experimental verification only."
+  note: "Experimental ML-DSA verification arrived in 0.2.3. Signing followed in 0.2.4 with aws-lc-rs-unstable."
   sources:
     - url: "https://github.com/rustls/rustls/releases/tag/rustls-post-quantum-v%2F0.2.4"
       title: "rustls/rustls rustls-post-quantum-v/0.2.4 release notes"
       published: "2025-09-23"
       accessed: "2026-12-03"
       quote: "Support using ML-DSA keys for signing when the aws-lc-rs-unstable feature is enabled."
+    - url: "https://github.com/rustls/rustls/releases/tag/rustls-post-quantum-v/0.2.3"
+      title: "rustls-post-quantum 0.2.3 release notes"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Add unstable support for verifying experimental post-quantum ML-DSA signature schemes."
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"

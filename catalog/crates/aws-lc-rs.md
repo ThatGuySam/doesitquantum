@@ -29,6 +29,11 @@ signatures:
       published: "2025-04-01"
       accessed: "2026-12-03"
       quote: "ML-DSA support in `unstable` module"
+    - url: "https://github.com/aws/aws-lc-rs/releases/tag/v1.18.0"
+      title: "AWS-LC Rust 1.18.0 release notes"
+      published: null
+      accessed: "2026-12-03"
+      quote: "The ML-DSA signature APIs are now stable"
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
