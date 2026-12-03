@@ -16,14 +16,14 @@ verification date.
 
 <!-- BEGIN GENERATED CATALOG -->
 
-**880 entries across 13 ecosystems.**
+**881 entries across 13 ecosystems.**
 
 The icon in each row marks key exchange. The table shows counts for both capabilities.
 
 | Status | Key exchange | Signatures |
 | --- | ---: | ---: |
-| ✅ Post-quantum by default | 95 | 2 |
-| 🔶 Available with setup | 57 | 87 |
+| ✅ Post-quantum by default | 96 | 2 |
+| 🔶 Available with setup | 57 | 88 |
 | ❌ Not post-quantum | 58 | 103 |
 | 🟠 Needs more info | 172 | 139 |
 | ➖ Not applicable | 468 | 444 |
@@ -437,6 +437,7 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[macOS 14](https://doesitquantum.com/os/macos-14/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/os/macos-14.md)
 - **[macOS 15](https://doesitquantum.com/os/macos-15/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/os/macos-15.md)
 - **[macOS 26](https://doesitquantum.com/os/macos-26/)** · Key exchange: ✅ Post-quantum by default since 26 · Signatures: Unknown · [Entry](catalog/os/macos-26.md)
+- **[Omarchy](https://doesitquantum.com/os/omarchy/)** · Key exchange: ✅ Post-quantum by default · Signatures: Available with setup · [Entry](catalog/os/omarchy.md)
 - **[RHEL 10](https://doesitquantum.com/os/rhel-10/)** · Key exchange: ✅ Post-quantum by default since 10.1 · Signatures: Available with setup since 10.1 · [Entry](catalog/os/rhel-10.md)
 - **[RHEL 8](https://doesitquantum.com/os/rhel-8/)** · Key exchange: ❌ Not post-quantum · Signatures: Unknown · [Entry](catalog/os/rhel-8.md)
 - **[RHEL 9](https://doesitquantum.com/os/rhel-9/)** · Key exchange: 🔶 Available with setup since 9.7 · Signatures: Available with setup · [Entry](catalog/os/rhel-9.md)
@@ -975,6 +976,9 @@ local dependency manifests, look up catalog entries, and opt in to a TLS or
 SSH probe of a host you name. Run the CLI from this checkout with Bun.
 
 ## Contribute
+
+The Markdown files in this repository are the source of truth for catalog entries.
+The README catalog is generated from those files.
 
 Edit a Markdown entry under [`catalog/`](catalog/) and open a pull request with
 public evidence. The [contribution guide](CONTRIBUTING.md) explains the entry

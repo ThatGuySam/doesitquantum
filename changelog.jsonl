@@ -42,3 +42,4 @@
 {"date":"2026-12-03","type":"status","ecosystem":"crates","id":"rustls","capability":"signatures","from":"pq-default","to":"pq-opt-in","summary":"The default aws-lc-rs provider supports ML-DSA. Authentication requires configuring certificates and trust in a private hierarchy."}
 {"date":"2026-12-03","type":"added","ecosystem":"web","id":"does-it-quantum","summary":"Added the website's visitor-to-edge HTTPS rating and observed key exchange and signature evidence."}
 {"date":"2026-12-03","type":"added","ecosystem":"tool","id":"does-it-quantum-cli","summary":"Documented the CLI's local scans and the scope of its TLS and SSH probes."}
+{"date":"2026-12-03","type":"added","ecosystem":"os","id":"omarchy","summary":"Added Omarchy with observed OpenSSL and OpenSSH key exchange defaults and opt-in ML-DSA signing."}
