@@ -75,7 +75,7 @@ pub struct Coverage {
     pub detail: String,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Eq, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum CoverageState {
     Parsed,
@@ -111,6 +111,9 @@ impl FileReport {
 
 /// Parser and source-linked rules shared by the native file scanner.
 pub struct Scanner(rules::Rules);
+
+/// Maximum size of a single native input buffer.
+pub const MAX_FILE_BYTES: usize = binary::MAX_FILE;
 
 impl Scanner {
     pub fn new() -> Result<Self, String> {

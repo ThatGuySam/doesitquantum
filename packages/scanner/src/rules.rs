@@ -175,7 +175,9 @@ fn version(bytes: &[u8], start: usize, end: usize) -> Option<String> {
         .count();
     let value = tail.get(..len)?;
     (value.first()?.is_ascii_digit()
-        && value.contains(&b'.')
+        && value
+            .windows(2)
+            .any(|pair| pair[0] == b'.' && pair[1].is_ascii_digit())
         && !tail.get(len).is_some_and(identifier_byte))
     .then(|| ascii(&bytes[start..end + len]))
 }

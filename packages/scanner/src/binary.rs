@@ -31,7 +31,7 @@ impl Scope {
         Self {
             name: format!("{} [{label}]", self.name),
             architecture: None,
-            base: self.base + offset,
+            base: self.base.saturating_add(offset),
         }
     }
 
@@ -40,7 +40,7 @@ impl Scope {
             component: self.name.clone(),
             architecture: self.architecture.clone(),
             region: region.to_owned(),
-            offset: offset.map(|offset| self.base + offset),
+            offset: offset.and_then(|offset| self.base.checked_add(offset)),
         }
     }
 }
@@ -49,6 +49,7 @@ struct Scan<'a> {
     rules: &'a Rules,
     report: FileReport,
     remaining_scan_bytes: usize,
+    remaining_artifacts: usize,
 }
 
 pub(crate) fn inspect(rules: &Rules, label: String, bytes: &[u8]) -> FileReport {
@@ -59,6 +60,7 @@ pub(crate) fn inspect(rules: &Rules, label: String, bytes: &[u8]) -> FileReport 
             ..FileReport::default()
         },
         remaining_scan_bytes: bytes.len().min(MAX_FILE).saturating_mul(2),
+        remaining_artifacts: MAX_MEMBERS + 1,
     };
     let scope = Scope {
         name: label,
@@ -246,6 +248,15 @@ impl Scan<'_> {
             );
             return;
         }
+        if self.remaining_artifacts == 0 {
+            self.skip(
+                &scope,
+                "container",
+                "total archive member and slice limit reached",
+            );
+            return;
+        }
+        self.remaining_artifacts -= 1;
         let kind = FileKind::parse(bytes);
         let format = match kind {
             Ok(FileKind::Elf32 | FileKind::Elf64) => "ELF",
@@ -329,7 +340,7 @@ impl Scan<'_> {
                     "ar member headers",
                 );
                 for (index, result) in archive.members().enumerate() {
-                    if index >= MAX_MEMBERS {
+                    if index >= MAX_MEMBERS || self.remaining_artifacts == 0 {
                         self.skip(scope, "remaining archive members", "member limit reached");
                         break;
                     }
@@ -363,6 +374,14 @@ impl Scan<'_> {
             format!("{} Mach-O slices", arches.len()),
         );
         for (index, arch) in arches.iter().take(MAX_MEMBERS).enumerate() {
+            if self.remaining_artifacts == 0 {
+                self.skip(
+                    scope,
+                    "remaining Mach-O slices",
+                    "total archive member and slice limit reached",
+                );
+                return;
+            }
             let offset = arch.offset().into();
             let mut child = scope.child(
                 &format!("slice {} {:?}", index + 1, arch.architecture()),
@@ -408,8 +427,11 @@ impl Scan<'_> {
                 Err(error) => self.skip(scope, "ELF notes", error),
             }
         }
-        let go_tls = file.section_by_name(".go.buildinfo").is_some()
-            || file.section_by_name("__go_buildinfo").is_some();
+        let go_tls = [".go.buildinfo", "__go_buildinfo"].into_iter().any(|name| {
+            file.section_by_name(name)
+                .and_then(|section| section.data().ok())
+                .is_some_and(|data| data.starts_with(b"\xff Go buildinf:"))
+        });
         let mut sections = file.sections();
         for section in sections.by_ref().take(MAX_REGIONS) {
             let name = section
@@ -505,7 +527,7 @@ impl Scan<'_> {
             "scanned file-backed bytes for supported identifiers",
         );
         for (index, rule, signal, matched) in self.rules.find(data, go_tls) {
-            let location = scope.location(name, Some(offset + index as u64));
+            let location = scope.location(name, offset.checked_add(index as u64));
             self.hit(location, scope, rule, signal, matched, None);
             if self.report.findings.len() >= MAX_FINDINGS {
                 self.skip(
@@ -527,6 +549,9 @@ impl Scan<'_> {
                 let library = (!import.library().is_empty())
                     .then(|| format!("from {}", label(import.library())));
                 let abi = match import.flags() {
+                    object::ImportFlags::Pe { delay: true } => {
+                        Some("PE delay-load import".to_owned())
+                    }
                     object::ImportFlags::Elf {
                         version: Some(version),
                         ..

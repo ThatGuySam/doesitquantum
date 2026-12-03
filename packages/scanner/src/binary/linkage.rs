@@ -1,11 +1,9 @@
-use object::endian::LittleEndian as LE;
 use object::read::elf::{Dyn, ElfFile, FileHeader, ProgramHeader};
 use object::read::macho::{LoadCommandVariant, MachHeader, MachOFile};
-use object::read::pe::{ImageNtHeaders, Import, PeFile};
-use object::{File, Object, elf, macho, pe};
+use object::{File, ImportLibraryFlags, Object, elf, macho};
 
 use super::{MAX_TABLE_ENTRIES, Scan, Scope, hex, label, offset_of};
-use crate::{CoverageState, Signal};
+use crate::CoverageState;
 
 const ELF_SOURCE: &str = "https://gabi.xinuos.com/elf/08-dynamic.html";
 const MACH_SOURCE: &str =
@@ -20,8 +18,7 @@ impl Scan<'_> {
             File::Elf64(elf) => self.elf(scope, elf),
             File::MachO32(mach) => self.mach(scope, mach),
             File::MachO64(mach) => self.mach(scope, mach),
-            File::Pe32(pe) => self.pe(scope, pe),
-            File::Pe64(pe) => self.pe(scope, pe),
+            File::Pe32(_) | File::Pe64(_) => self.pe(scope, bytes, file),
             _ => self.coverage(
                 scope,
                 "linked libraries",
@@ -30,24 +27,18 @@ impl Scan<'_> {
                 "no native loader declarations",
             ),
         }
-        if matches!(file, File::Pe32(_) | File::Pe64(_)) {
-            self.table(
-                scope,
-                "PE import descriptors",
-                file.import_libraries(),
-                |scan, library| {
-                    let name = library.name();
-                    scan.dependency(
-                        scope,
-                        "PE import descriptors",
-                        offset_of(bytes, name),
-                        name,
-                        None,
-                        PE_SOURCE,
-                    );
-                },
-            );
-        }
+    }
+
+    fn pe(&mut self, scope: &Scope, bytes: &[u8], file: &File<'_>) {
+        self.table(scope, "PE import and delay-load descriptors", file.import_libraries(), |scan, library| {
+            let (region, source) = if matches!(library.flags(), ImportLibraryFlags::Pe { delay: true }) {
+                ("PE delay-load descriptor", "https://learn.microsoft.com/en-us/windows/win32/debug/pe-format#delay-load-import-tables")
+            } else {
+                ("PE import descriptor", PE_SOURCE)
+            };
+            let name = library.name();
+            scan.dependency(scope, region, offset_of(bytes, name), name, None, source);
+        });
     }
 
     fn elf<Elf: FileHeader>(&mut self, scope: &Scope, file: &ElfFile<'_, Elf>) {
@@ -289,82 +280,5 @@ impl Scan<'_> {
                 format!("{count} commands inspected"),
             );
         }
-    }
-
-    fn pe<Pe: ImageNtHeaders>(&mut self, scope: &Scope, file: &PeFile<'_, Pe>) {
-        let region = "PE delay-load imports";
-        match self.pe_delay(scope, file) {
-            Ok(0) => self.coverage(
-                scope,
-                region,
-                None,
-                CoverageState::Absent,
-                "no delay-load descriptors",
-            ),
-            Ok(count) => self.coverage(
-                scope,
-                region,
-                None,
-                CoverageState::Parsed,
-                format!("{count} entries inspected"),
-            ),
-            Err(error) => self.skip(scope, region, error),
-        }
-    }
-
-    fn pe_delay<Pe: ImageNtHeaders>(
-        &mut self,
-        scope: &Scope,
-        file: &PeFile<'_, Pe>,
-    ) -> Result<usize, String> {
-        let region = "PE delay-load imports";
-        let result = || -> object::Result<_> {
-            file.delay_load_import_table()?
-                .map(|table| Ok((table.clone(), table.descriptors()?)))
-                .transpose()
-        };
-        let Some((table, mut descriptors)) = result().map_err(|error| error.to_string())? else {
-            return Ok(0);
-        };
-        let mut count = 0;
-        while let Some(descriptor) = descriptors.next().map_err(|error| error.to_string())? {
-            count += 1;
-            if count > MAX_TABLE_ENTRIES {
-                return Err("table entry limit reached".into());
-            }
-            if descriptor.attributes.get(LE) != pe::IMAGE_DELAYLOAD_RVA_BASED {
-                return Err(
-                    "unsupported legacy or unknown delay-load descriptor attributes".into(),
-                );
-            }
-            let library = table
-                .name(descriptor.dll_name_rva.get(LE))
-                .map_err(|error| error.to_string())?;
-            self.dependency(scope, region, offset_of(file.data(), library), library, None,
-                "https://learn.microsoft.com/en-us/windows/win32/debug/pe-format#delay-load-import-tables");
-            let mut thunks = table
-                .thunks(descriptor.import_name_table_rva.get(LE))
-                .map_err(|error| error.to_string())?;
-            while let Some(thunk) = thunks.next::<Pe>().map_err(|error| error.to_string())? {
-                count += 1;
-                if count > MAX_TABLE_ENTRIES {
-                    return Err("table entry limit reached".into());
-                }
-                if let Import::Name(_, name) = table
-                    .import::<Pe>(thunk)
-                    .map_err(|error| error.to_string())?
-                {
-                    self.symbol(
-                        scope.location(region, offset_of(file.data(), name)),
-                        scope,
-                        false,
-                        name,
-                        Signal::Import,
-                        Some(format!("from {}", label(library))),
-                    );
-                }
-            }
-        }
-        Ok(count)
     }
 }
