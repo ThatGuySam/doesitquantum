@@ -49,4 +49,5 @@ server authenticates itself.
 Run `bun test packages/cli` from the repository root. The Linux socket test
 uses `strace` to detect network socket creation and connection attempts in the
 CLI and its child processes. It allows the operating system's local
-name-service cache lookup during `local`. GitHub Actions runs the test.
+name-service cache lookup during `local`. GitHub Actions requires the test.
+Set `REQUIRE_SOCKET_TRACE=1` on Linux to require it locally as well.

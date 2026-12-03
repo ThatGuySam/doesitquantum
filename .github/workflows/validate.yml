@@ -43,4 +43,5 @@ jobs:
       - name: Validate the catalog, README, and CLI
         env:
           CATALOG_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          REQUIRE_SOCKET_TRACE: "1"
         run: bun run verify

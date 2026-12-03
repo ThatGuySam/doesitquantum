@@ -74,7 +74,7 @@ append-only. Use `added`, `corrected`, or `removed` for other changes.
 ## Validate locally
 
 From the repository root, use the Bun version in [`package.json`](package.json).
-Install `strace` on Linux for the CLI socket test.
+Install `strace` to include the Linux CLI socket test in local runs.
 
 ```sh
 bun install --frozen-lockfile --ignore-scripts

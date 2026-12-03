@@ -4,7 +4,12 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 
-const linuxTest = test.skipIf(process.platform !== "linux")
+const tracer = Bun.which(process.env.STRACE ?? "strace")
+const requireTrace = process.env.REQUIRE_SOCKET_TRACE === "1" || process.env.STRACE !== undefined
+if (process.platform === "linux" && requireTrace && tracer === null) {
+  throw new Error("The Linux socket test requires strace. Install it or set STRACE to its executable.")
+}
+const linuxTest = test.skipIf(process.platform !== "linux" || tracer === null)
 const cli = join(import.meta.dir, "../src/cli.ts")
 const fixture = join(import.meta.dir, "fixtures/app")
 
@@ -28,7 +33,7 @@ function traceBun(args: string[]) {
   try {
     const log = join(dir, "network.log")
     const run = spawnSync(
-      process.env.STRACE ?? "strace",
+      tracer ?? "strace",
       // A socketpair used for local subprocess I/O does not open a network endpoint.
       ["-f", "-qq", "-e", "trace=socket,connect", "-e", "signal=none", "-o", log, process.execPath, ...args],
       { cwd: fixture, encoding: "utf8", timeout: 15_000 },
