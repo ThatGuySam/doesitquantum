@@ -1,0 +1,54 @@
+---
+schema_version: 1
+id: "trust-wallet"
+name: "Trust Wallet"
+kind: "app"
+ecosystem: "crypto"
+vendor: "Trust Wallet"
+parent: null
+uses_public_key_crypto: "yes"
+summary: "Trust Wallet follows the signing rules of each supported network. Ordinary Ethereum and Solana transactions use ECDSA and Ed25519 respectively."
+last_verified: "2026-12-03"
+confidence: "primary"
+key_exchange:
+  status: "unknown"
+  since_version: null
+  algorithm: null
+  note: "The wallet-to-server key exchange used in production is unverified."
+  sources: []
+signatures:
+  status: "not-pq"
+  since_version: null
+  algorithm: "ECDSA (secp256k1) and Ed25519"
+  note: "Trust Wallet uses Wallet Core. The rating covers ordinary Ethereum and Solana account transactions. Chain-specific account types and Wallet Core capabilities vary."
+  sources:
+    - url: "https://github.com/trustwallet/wallet-core"
+      title: "Trust Wallet Core: README"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Trust Wallet products leverage wallet core"
+    - url: "https://raw.githubusercontent.com/trustwallet/wallet-core/master/registry.json"
+      title: "Trust Wallet Core: network and curve registry"
+      published: null
+      accessed: "2026-12-03"
+      quote: "\"curve\": \"secp256k1\""
+    - url: "https://ethereum.org/roadmap/security/quantum-resistance/"
+      title: "Post-quantum cryptography on Ethereum"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Every standard Ethereum account (externally owned account, or EOA) uses ECDSA on the secp256k1 curve to sign transactions."
+    - url: "https://solana.com/developers/docs/core/transactions/transaction-structure#signatures"
+      title: "Solana transaction structure"
+      published: null
+      accessed: "2026-12-03"
+      quote: "is a 64-byte Ed25519 signature of the serialized"
+---
+
+# Trust Wallet
+
+Trust Wallet follows the signing rules of each supported network. Ordinary Ethereum and Solana transactions use ECDSA and Ed25519 respectively.
+
+Network entries for the signing paths covered here.
+
+- [Ethereum](./ethereum.md)
+- [Solana](./solana.md)

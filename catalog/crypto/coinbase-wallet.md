@@ -1,0 +1,60 @@
+---
+schema_version: 1
+id: "coinbase-wallet"
+name: "Coinbase Wallet"
+kind: "app"
+ecosystem: "crypto"
+vendor: "Coinbase"
+parent: null
+uses_public_key_crypto: "yes"
+summary: "Coinbase Wallet uses network-specific signatures for key-based accounts and supports P-256 passkeys for its smart wallet."
+last_verified: "2026-12-03"
+confidence: "primary"
+key_exchange:
+  status: "unknown"
+  since_version: null
+  algorithm: null
+  note: "The wallet-to-server key exchange used in production is unverified."
+  sources: []
+signatures:
+  status: "not-pq"
+  since_version: null
+  algorithm: "ECDSA (secp256k1 and P-256) and Ed25519"
+  note: "The mobile app, previously branded Base App, documents distinct mnemonic, email or social login, and passkey wallet modes. The smart wallet supports P-256 passkeys or Ethereum address owners. Ordinary Ethereum and Solana account signatures follow each network's rules."
+  sources:
+    - url: "https://wallet.coinbase.com/"
+      title: "Coinbase Wallet: current product name"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Base App is now Coinbase Wallet."
+    - url: "https://help.coinbase.com/en/wallet/getting-started/what-types-of-crypto-does-wallet-support"
+      title: "Coinbase Wallet: Supported assets and networks"
+      published: null
+      accessed: "2026-12-03"
+      quote: "The mobile app also supports Bitcoin when your active wallet is a CDP or mnemonic wallet."
+    - url: "https://github.com/coinbase/smart-wallet#owners"
+      title: "Coinbase smart wallet: Owners"
+      published: null
+      accessed: "2026-12-03"
+      quote: "to allow both Ethereum address owners and passkey (Secp256r1) public key owners."
+    - url: "https://ethereum.org/roadmap/security/quantum-resistance/"
+      title: "Post-quantum cryptography on Ethereum"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Every standard Ethereum account (externally owned account, or EOA) uses ECDSA on the secp256k1 curve to sign transactions."
+    - url: "https://solana.com/developers/docs/core/transactions/transaction-structure#signatures"
+      title: "Solana transaction structure"
+      published: null
+      accessed: "2026-12-03"
+      quote: "is a 64-byte Ed25519 signature of the serialized"
+---
+
+# Coinbase Wallet
+
+Coinbase Wallet uses network-specific signatures for key-based accounts and supports P-256 passkeys for its smart wallet.
+
+Network entries for the signing paths covered here.
+
+- [Bitcoin](./bitcoin.md)
+- [Ethereum](./ethereum.md)
+- [Solana](./solana.md)
