@@ -5,7 +5,7 @@ name: "Agave (Solana validator)"
 kind: "software"
 ecosystem: "crypto"
 vendor: "Anza"
-parent: "solana"
+parent: null
 uses_public_key_crypto: "yes"
 summary: "Agave verifies Ed25519 signatures on ordinary Solana transactions."
 last_verified: "2026-12-03"
@@ -37,3 +37,5 @@ signatures:
 # Agave (Solana validator)
 
 Agave verifies Ed25519 signatures on ordinary Solana transactions.
+
+- [Solana network entry](./solana.md)

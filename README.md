@@ -150,9 +150,11 @@ The first icon marks the headline answer. Key exchange decides the answer, or si
 
 - ✅ **[Abelian](https://doesitquantum.com/crypto/abelian/)** · Key exchange: not applicable · ✅ Signatures: post-quantum by default · [Entry](catalog/crypto/abelian.md)
 - 🔶 **[Aere Network](https://doesitquantum.com/crypto/aere-network/)** · Key exchange: not applicable · 🔶 Signatures: available with setup since block 9,189,161 · [Entry](catalog/crypto/aere-network.md)
+- ❓ **[Agave &#40;Solana validator&#41;](https://doesitquantum.com/crypto/agave/)** · Key exchange: unknown · ❌ Signatures: not post-quantum · [Entry](catalog/crypto/agave.md)
 - 🔶 **[Algorand](https://doesitquantum.com/crypto/algorand/)** · Key exchange: not applicable · 🔶 Signatures: available with setup since algod v5.0.0 &#40;mainnet August 2026&#41; · [Entry](catalog/crypto/algorand.md)
 - ❌ **[Aptos](https://doesitquantum.com/crypto/aptos/)** · Key exchange: not applicable · ❌ Signatures: not post-quantum · [Entry](catalog/crypto/aptos.md)
 - ❌ **[Bitcoin](https://doesitquantum.com/crypto/bitcoin/)** · Key exchange: not applicable · ❌ Signatures: not post-quantum · [Entry](catalog/crypto/bitcoin.md)
+- ❌ **[Bitcoin Core](https://doesitquantum.com/crypto/bitcoin-core/)** · Key exchange: not post-quantum · ❌ Signatures: not post-quantum · [Entry](catalog/crypto/bitcoin-core.md)
 - ❓ **[Bitcoin.com Wallet](https://doesitquantum.com/crypto/bitcoin-com-wallet/)** · Key exchange: unknown · ❌ Signatures: not post-quantum · [Entry](catalog/crypto/bitcoin-com-wallet.md)
 - ❓ **[Bitget Wallet](https://doesitquantum.com/crypto/bitget-wallet/)** · Key exchange: unknown · ❌ Signatures: not post-quantum · [Entry](catalog/crypto/bitget-wallet.md)
 - ❓ **[Blockchain.com DeFi Wallet](https://doesitquantum.com/crypto/blockchain-com-wallet/)** · Key exchange: unknown · ❌ Signatures: not post-quantum · [Entry](catalog/crypto/blockchain-com-wallet.md)
@@ -180,14 +182,6 @@ The first icon marks the headline answer. Key exchange decides the answer, or si
 - ❌ **[TRON](https://doesitquantum.com/crypto/tron/)** · Key exchange: not applicable · ❌ Signatures: not post-quantum · [Entry](catalog/crypto/tron.md)
 - ❓ **[Trust Wallet](https://doesitquantum.com/crypto/trust-wallet/)** · Key exchange: unknown · ❌ Signatures: not post-quantum · [Entry](catalog/crypto/trust-wallet.md)
 - ❌ **[XRP Ledger](https://doesitquantum.com/crypto/xrp-ledger/)** · Key exchange: not applicable · ❌ Signatures: not post-quantum · [Entry](catalog/crypto/xrp-ledger.md)
-
-#### Bitcoin
-
-- ❌ **[Bitcoin Core](https://doesitquantum.com/crypto/bitcoin-core/)** · Key exchange: not post-quantum · ❌ Signatures: not post-quantum · [Entry](catalog/crypto/bitcoin/bitcoin-core.md)
-
-#### Solana
-
-- ❓ **[Agave &#40;Solana validator&#41;](https://doesitquantum.com/crypto/agave/)** · Key exchange: unknown · ❌ Signatures: not post-quantum · [Entry](catalog/crypto/solana/agave.md)
 
 ### Go
 

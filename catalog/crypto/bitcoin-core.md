@@ -5,7 +5,7 @@ name: "Bitcoin Core"
 kind: "software"
 ecosystem: "crypto"
 vendor: null
-parent: "bitcoin"
+parent: null
 uses_public_key_crypto: "yes"
 summary: "Bitcoin Core implements Bitcoin transaction signatures and the BIP 324 peer transport."
 last_verified: "2026-12-03"
@@ -47,3 +47,5 @@ signatures:
 # Bitcoin Core
 
 Bitcoin Core implements Bitcoin transaction signatures and the BIP 324 peer transport.
+
+- [Bitcoin network entry](./bitcoin.md)
