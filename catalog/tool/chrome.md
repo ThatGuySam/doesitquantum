@@ -45,6 +45,9 @@ confidence: "primary"
 statement_hosts:
   - "blog.google"
   - "security.googleblog.com"
+  - "www.chromium.org"
+  - "blog.chromium.org"
+  - "new.chromium.org"
 statements:
   - url: "https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/"
     title: "Cultivating a robust and efficient quantum-safe HTTPS"
@@ -53,6 +56,20 @@ statements:
     accessed: "2026-12-03"
     kind: "roadmap"
     quote: "This will establish a modern, purpose-built trust store specifically designed for the requirements of a post-quantum web."
+  - url: "https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/"
+    title: "Post-Quantum HTTPS Authentication Roadmap"
+    published: "2026-02-27"
+    accessed: "2026-12-03"
+    quote: "Chromium is already working to add support for PQ authentication in TLS."
+    publisher: "Chromium"
+    kind: "roadmap"
+  - url: "https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html"
+    title: "A new path for Kyber on the web"
+    published: "2024-09-13"
+    accessed: "2026-12-03"
+    quote: "Chrome will switch from supporting Kyber to ML-KEM"
+    publisher: "Google"
+    kind: "announcement"
   - url: "https://blog.google/chromium/advancing-our-amazing-bet-on-asymmetric/"
     title: "Advancing Our Amazing Bet on Asymmetric Cryptography"
     publisher: "Google"
@@ -60,6 +77,20 @@ statements:
     accessed: "2026-12-03"
     kind: "announcement"
     quote: "We’re happy to announce that we have enabled the latest Kyber draft specification by default for TLS 1.3 and QUIC on all desktop Chrome platforms as of Chrome 124."
+  - url: "https://blog.chromium.org/2023/08/protecting-chrome-traffic-with-hybrid.html"
+    title: "Protecting Chrome traffic with hybrid Kyber"
+    published: "2023-08-10"
+    accessed: "2026-12-03"
+    quote: "Chrome will begin supporting X25519Kyber768 for establishing symmetric secrets in TLS, starting in Chrome 116, and available behind a flag in Chrome 115."
+    publisher: "Chromium"
+    kind: "announcement"
+  - url: "https://new.chromium.org/Home/chromium-security/quarterly-updates/"
+    title: "Chrome Security quarterly updates"
+    published: null
+    accessed: "2026-12-03"
+    quote: "ML-KEM is now enabled by default in Chrome on Windows, Mac, Linux, ChromeOS, and Android, as of Chrome 131."
+    publisher: "Chromium"
+    kind: "status"
 headline_scope: outbound-https
 scope_sources:
   - id: chrome-124-default
@@ -108,4 +139,8 @@ Check the TLS group separately from the browser’s certificate trust policy.
 ## Official statements
 
 - [Cultivating a robust and efficient quantum-safe HTTPS](<https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/>) · 2026-02-27
+- [Post-Quantum HTTPS Authentication Roadmap](<https://www.chromium.org/Home/chromium-security/post-quantum-auth-roadmap/>) · 2026-02-27
+- [A new path for Kyber on the web](<https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html>) · 2024-09-13
 - [Advancing Our Amazing Bet on Asymmetric Cryptography](<https://blog.google/chromium/advancing-our-amazing-bet-on-asymmetric/>) · 2024-05-23
+- [Protecting Chrome traffic with hybrid Kyber](<https://blog.chromium.org/2023/08/protecting-chrome-traffic-with-hybrid.html>) · 2023-08-10
+- [Chrome Security quarterly updates](<https://new.chromium.org/Home/chromium-security/quarterly-updates/>) · read 2026-12-03

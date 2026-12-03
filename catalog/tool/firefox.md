@@ -50,7 +50,22 @@ confidence: "primary"
 statement_hosts:
   - "www.mozilla.org"
   - "www.firefox.com"
+  - "firefox-admin-docs.mozilla.org"
 statements:
+  - url: "https://firefox-admin-docs.mozilla.org/reference/policies/postquantumkeyagreementenabled/"
+    title: "Firefox policy: PostQuantumKeyAgreementEnabled"
+    published: "2026-12-01"
+    accessed: "2026-12-03"
+    quote: "Firefox offers hybrid X25519 + ML-KEM-768 key agreement by default, so most deployments do not need this policy."
+    publisher: "Mozilla"
+    kind: "policy"
+  - url: "https://firefox-admin-docs.mozilla.org/reference/policies/cnsa2keyagreementenabled/"
+    title: "Firefox policy: CNSA2KeyAgreementEnabled"
+    published: "2026-12-01"
+    accessed: "2026-12-03"
+    quote: "ML-KEM-1024 is not offered by default."
+    publisher: "Mozilla"
+    kind: "policy"
   - url: "https://www.firefox.com/en-US/firefox/132.0/releasenotes/"
     title: "Firefox 132.0 Release Notes"
     publisher: "Mozilla"
@@ -105,4 +120,6 @@ Check the Firefox version, platform and transport.
 
 ## Official statements
 
+- [Firefox policy: PostQuantumKeyAgreementEnabled](<https://firefox-admin-docs.mozilla.org/reference/policies/postquantumkeyagreementenabled/>) · 2026-12-01
+- [Firefox policy: CNSA2KeyAgreementEnabled](<https://firefox-admin-docs.mozilla.org/reference/policies/cnsa2keyagreementenabled/>) · 2026-12-01
 - [Firefox 132.0 Release Notes](<https://www.firefox.com/en-US/firefox/132.0/releasenotes/>) · 2024-10-29

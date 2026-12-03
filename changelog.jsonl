@@ -170,3 +170,7 @@
 {"date":"2026-12-03","type":"corrected","ecosystem":"os","id":"fedora-45","summary":"Added first-party post-quantum statements."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"os","id":"ios-26","summary":"Added first-party post-quantum statements."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"os","id":"macos-26","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"tool","id":"chrome","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"tool","id":"edge","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"tool","id":"firefox","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"tool","id":"safari","summary":"Added first-party post-quantum statements."}

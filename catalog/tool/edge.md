@@ -35,6 +35,13 @@ confidence: "primary"
 statement_hosts:
   - "learn.microsoft.com"
 statements:
+  - url: "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-archive-stable-channel"
+    title: "Microsoft Edge stable 131.0.2903.48 release notes"
+    published: "2024-11-14"
+    accessed: "2026-12-03"
+    quote: "Edge offers a key share prediction for hybrid ML-KEM (codepoint 0x11EC)."
+    publisher: "Microsoft"
+    kind: "release-notes"
   - url: "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/PostQuantumKeyAgreementEnabled"
     title: "Microsoft Edge Browser Policy Documentation PostQuantumKeyAgreementEnabled"
     publisher: "Microsoft"
@@ -89,4 +96,5 @@ Check Edge policy and version independently of the Windows Schannel configuratio
 
 ## Official statements
 
+- [Microsoft Edge stable 131.0.2903.48 release notes](<https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-archive-stable-channel>) · 2024-11-14
 - [Microsoft Edge Browser Policy Documentation PostQuantumKeyAgreementEnabled](<https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/PostQuantumKeyAgreementEnabled>) · read 2026-12-03
