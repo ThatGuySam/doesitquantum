@@ -8,6 +8,7 @@ const compare = new Intl.Collator("en").compare
 
 const ECOSYSTEMS = new Map([
   ["cloud", "Cloud"],
+  ["crypto", "Cryptocurrency"],
   ["crates", "Rust (crates.io)"],
   ["go", "Go"],
   ["messaging", "Messaging"],

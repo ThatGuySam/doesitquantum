@@ -16,17 +16,17 @@ verification date.
 
 <!-- BEGIN GENERATED CATALOG -->
 
-**901 entries across 13 ecosystems.**
+**905 entries across 14 ecosystems.**
 
 The icon in each row marks key exchange. The table shows counts for both capabilities.
 
 | Status | Key exchange | Signatures |
 | --- | ---: | ---: |
 | ✅ Post-quantum by default | 115 | 5 |
-| 🔶 Available with setup | 57 | 91 |
-| ❌ Not post-quantum | 58 | 106 |
+| 🔶 Available with setup | 57 | 93 |
+| ❌ Not post-quantum | 58 | 108 |
 | 🟠 Needs more info | 172 | 139 |
-| ➖ Not applicable | 469 | 445 |
+| ➖ Not applicable | 473 | 445 |
 | ❓ Unknown | 30 | 115 |
 
 ### Cloud
@@ -144,6 +144,13 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[Resource Manager public API TLS](https://doesitquantum.com/cloud/azure-api/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/cloud/azure/azure-api.md)
 - **[VPN Gateway site-to-site custom IKE/IPsec policy](https://doesitquantum.com/cloud/azure-vpn/)** · Key exchange: ❌ Not post-quantum · Signatures: Unknown · [Entry](catalog/cloud/azure/azure-vpn.md)
 - **[Windows Schannel-based SDK clients](https://doesitquantum.com/cloud/azure-sdk/)** · Key exchange: 🔶 Available with setup since Windows 11 / Server 2025 &#40;GA announced 2026-07-14&#41; · Signatures: Unknown · [Entry](catalog/cloud/azure/azure-sdk.md)
+
+### Cryptocurrency
+
+- **[Algorand](https://doesitquantum.com/crypto/algorand/)** · Key exchange: ➖ Not applicable · Signatures: Available with setup since algod v5.0.0 &#40;mainnet August 2026&#41; · [Entry](catalog/crypto/algorand.md)
+- **[Bitcoin](https://doesitquantum.com/crypto/bitcoin/)** · Key exchange: ➖ Not applicable · Signatures: Not post-quantum · [Entry](catalog/crypto/bitcoin.md)
+- **[Ethereum](https://doesitquantum.com/crypto/ethereum/)** · Key exchange: ➖ Not applicable · Signatures: Not post-quantum · [Entry](catalog/crypto/ethereum.md)
+- **[Solana](https://doesitquantum.com/crypto/solana/)** · Key exchange: ➖ Not applicable · Signatures: Available with setup · [Entry](catalog/crypto/solana.md)
 
 ### Go
 
