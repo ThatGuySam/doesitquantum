@@ -1,0 +1,6 @@
+[package]
+name = "x"
+
+[dependencies]
+fast-kem = "0.4"
+serde = { version = "1.0", features = ["derive"] }

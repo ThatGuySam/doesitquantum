@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "left-pad": "^1.3.0",
+    "widget-tls": "^2.1.0"
+  },
+  "devDependencies": {
+    "old-crypto": "1.0.0"
+  }
+}

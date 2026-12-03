@@ -2,6 +2,8 @@ name: Validate catalog
 
 on:
   pull_request:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -31,7 +33,14 @@ jobs:
       - name: Install pinned dependencies
         run: bun install --frozen-lockfile --ignore-scripts
 
-      - name: Validate entries, change log, README, and tests
+      - name: Install the socket tracer
+        run: |
+          if ! command -v strace >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install --yes --no-install-recommends strace
+          fi
+
+      - name: Validate the catalog, README, and CLI
         env:
-          CATALOG_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          CATALOG_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: bun run verify
