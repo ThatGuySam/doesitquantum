@@ -1,3 +1,5 @@
+import { checkScopes, type Scope } from "./assessment"
+
 /** Status wording for the public catalog and generated README.
  * @public
  */
@@ -29,7 +31,8 @@ const KINDS = [
 ] as const
 type Kind = (typeof KINDS)[number]
 
-interface Source {
+export interface Source {
+  id?: string
   url: string
   title: string
   published: string | null
@@ -89,6 +92,9 @@ export interface Entry {
   check?: EndpointCheck[]
   statement_hosts?: string[]
   statements?: Statement[]
+  headline_scope?: string
+  scopes?: Scope[]
+  scope_sources?: Source[]
 }
 const SLUG = /^[a-z0-9][a-z0-9._@-]*$/
 const GO_SEGMENT = /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/
@@ -99,7 +105,7 @@ function matchesSegment(segment: string, pattern: RegExp): boolean {
   return pattern.test(segment) && !segment.endsWith(".") && !/\s/.test(segment)
 }
 
-function isCatalogId(id: unknown, ecosystem: unknown): id is string {
+export function isCatalogId(id: unknown, ecosystem: unknown): id is string {
   if (typeof id !== "string") return false
   const segments = id.split("/")
   const [scope, name] = segments
@@ -180,11 +186,11 @@ function checkCapability(label: string, value: unknown, problems: string[]): voi
   })
 }
 
-function nonEmpty(value: unknown): value is string {
+export function nonEmpty(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0
 }
 
-function httpsUrl(value: unknown): boolean {
+export function httpsUrl(value: unknown): boolean {
   if (typeof value !== "string" || !value.startsWith("https://") || !URL.canParse(value)) {
     return false
   }
@@ -192,7 +198,7 @@ function httpsUrl(value: unknown): boolean {
   return !url.username && !url.password
 }
 
-function calendarDate(value: unknown): value is string {
+export function calendarDate(value: unknown): value is string {
   return typeof value === "string" && DATE_PATTERN.test(value) &&
     Number.isFinite(Date.parse(value)) && new Date(value).toISOString().startsWith(value)
 }
@@ -363,6 +369,7 @@ export function entryProblems(value: unknown): string[] {
   }
   checkGuidance(value, problems)
   checkStatements(value, problems)
+  checkScopes(value, problems)
   return problems
 }
 

@@ -1,4 +1,5 @@
 import { assessEntry } from "../packages/cli/src/verdict"
+import { assessCells, CELL_ROLES, cellLabel } from "./assessment"
 import { type CatalogItem, entryKey } from "./markdown"
 import { officialSources } from "./readme-sources"
 import { type Capability, type Entry, isStatus, type Status, STATUS_LABELS } from "./schema"
@@ -116,10 +117,16 @@ export function generateReadme(readme: string, items: CatalogItem[]): string {
     const links = officialSources(entry, parent).map(
       ({ title, url }) => `[${text(title)}](<${url.replaceAll("&", "&amp;")}>)`,
     )
+    const { scope_id, label, cells } = assessCells(entry)
+    const states = CELL_ROLES.map((role) => cellLabel(role, cells[role].status))
+    const roles = scope_id
+      ? `${text(label)} · ${states[0]} / ${states[1]} / [${states[2]}](${site}#dependencies)`
+      : states[0] === "N/A" ? "Roles N/A" : "[Roles unknown](" + site + "#dependencies)"
     const row = [
       `- ${EMOJI[status]} **[${text(entry.name)}](${site})**`,
       provider?.phrase ?? keyPhrase,
       signaturePhrase,
+      roles,
       ...links,
       `[Entry](${urlPath(path)})`,
     ].join(" · ")
@@ -131,6 +138,8 @@ export function generateReadme(readme: string, items: CatalogItem[]): string {
     `**${items.length} entries across ${groups.size} ecosystems.**`,
     "",
     "The first icon marks the headline answer. Key exchange decides the answer, or signatures if key exchange is not applicable. Cloud provider headlines count products that are post-quantum by default. 📋 See products for signature status.",
+    "",
+    "Scoped roles are listed in Client / Server / Dependencies order. The third result links to the dependency evidence.",
     "",
     "| Status | Headline | Key exchange | Signatures |",
     "| --- | ---: | ---: | ---: |",

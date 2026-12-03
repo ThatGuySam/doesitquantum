@@ -2,10 +2,11 @@ import { createHash } from "node:crypto"
 import { lstatSync, readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { parseDocument } from "yaml"
+import { requirementProblems } from "./assessment"
 import { legacyQuoteClaims } from "./quote-baseline"
 import { claimsEvidence, type Entry, entryProblems, isEntry, isRecord } from "./schema"
 
-const VERSION = 1
+const V2_KEYS = ["headline_scope", "scopes", "scope_sources"]
 const CAPABILITIES = ["key_exchange", "signatures"] as const
 const ENTRY_KEYS = [
   "id",
@@ -93,7 +94,7 @@ function claimFingerprint(entry: Entry, field: (typeof CAPABILITIES)[number]): s
           entry.parent,
           entry.summary,
           field,
-          capability,
+          { ...capability, sources: capability.sources.map(({ id: _id, ...source }) => source) },
         ],
         (_key, value: unknown) =>
           isRecord(value)
@@ -139,17 +140,23 @@ export function parseEntryFields(text: string) {
     )
   }
   const value: unknown = document.toJS({ maxAliasCount: 0 })
-  if (!isRecord(value) || value.schema_version !== VERSION) {
-    throw new Error(`schema_version: expected ${VERSION}`)
+  if (!isRecord(value) || (value.schema_version !== 1 && value.schema_version !== 2)) {
+    throw new Error("schema_version: expected 1 or 2")
   }
-  const { schema_version: _version, ...fields } = value
-  const canonical = select(fields, ENTRY_KEYS, "", warnings)
+  const { schema_version: version, ...fields } = value
+  if (version === 2 && (value.scopes === undefined || value.headline_scope === undefined)) {
+    throw new Error("schema_version 2 requires scopes and headline_scope")
+  }
+  if (version === 1 && V2_KEYS.some((key) => Object.hasOwn(fields, key))) {
+    throw new Error("schema_version 2 is required for scope fields")
+  }
+  const canonical = select(fields, [...ENTRY_KEYS, ...V2_KEYS], "", warnings)
   if (!isRecord(canonical)) throw new Error("front matter must be an object")
   for (const field of CAPABILITIES) {
     const capability = select(canonical[field], CAPABILITY_KEYS, `${field}.`, warnings)
     if (isRecord(capability) && Array.isArray(capability.sources)) {
       capability.sources = capability.sources.map((source: unknown, index) =>
-        select(source, SOURCE_KEYS, `${field}.sources[${index}].`, warnings),
+        select(source, version === 2 ? [...SOURCE_KEYS, "id"] : SOURCE_KEYS, `${field}.sources[${index}].`, warnings),
       )
     }
     canonical[field] = capability
@@ -248,7 +255,7 @@ export function validateRelationships(items: CatalogItem[]): string[] {
       current = parent.entry
     }
   }
-  return problems
+  return [...problems, ...requirementProblems(items.map(({ entry }) => entry))]
 }
 
 export function loadMarkdownCatalog(dir: string, options = {}) {

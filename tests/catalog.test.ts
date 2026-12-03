@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test"
+import { assessCells, assessAdditionalScopes, type Scope } from "../scripts/assessment"
 import { checkStatusChanges } from "../scripts/changelog"
 import { entryFile, loadMarkdownCatalog, parseEntry, validateRelationships } from "../scripts/markdown"
 import { generateReadme } from "../scripts/readme"
@@ -32,7 +33,7 @@ const entry: Entry = {
 }
 
 function document(value: Entry = entry, extra: Record<string, unknown> = {}): string {
-  return `---\n${JSON.stringify({ schema_version: 1, ...value, ...extra })}\n---\n\n${value.summary}\n`
+  return `---\n${JSON.stringify({ schema_version: value.scopes ? 2 : 1, ...value, ...extra })}\n---\n\n${value.summary}\n`
 }
 
 describe("Markdown catalog", () => {
@@ -139,7 +140,7 @@ test("updates only the README between its markers", () => {
   expect(rendered).toContain("### npm")
   expect(rendered).toContain("| ✅ Post-quantum by default | 1 | 1 | 0 |")
   expect(rendered.split("\n")).toContain(
-    "- ✅ **[Test Product](https://doesitquantum.com/npm/test/)** · Key exchange: post-quantum by default since 3.0 · ❓ Signatures: unknown · [Entry](catalog/npm/test.md)",
+    "- ✅ **[Test Product](https://doesitquantum.com/npm/test/)** · Key exchange: post-quantum by default since 3.0 · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/npm/test/#dependencies) · [Entry](catalog/npm/test.md)",
   )
   expect(generateReadme(rendered, [{ entry, path: entryFile(entry) }])).toBe(rendered)
   expect(() => generateReadme("Missing markers", [])).toThrow("markers")
@@ -163,10 +164,10 @@ test("uses signatures for the headline when key exchange is not applicable", () 
   }
   const rows = renderRows([signatureOnly, neither])
   expect(rows).toContain(
-    "- ❌ **[Test Product](https://doesitquantum.com/npm/test/)** · Key exchange: not applicable · ❌ Signatures: not post-quantum · [Entry](catalog/npm/test.md)",
+    "- ❌ **[Test Product](https://doesitquantum.com/npm/test/)** · Key exchange: not applicable · ❌ Signatures: not post-quantum · [Roles unknown](https://doesitquantum.com/npm/test/#dependencies) · [Entry](catalog/npm/test.md)",
   )
   expect(rows).toContain(
-    "- ➖ **[Neither](https://doesitquantum.com/npm/neither/)** · Key exchange: not applicable · ➖ Signatures: not applicable · [Entry](catalog/npm/neither.md)",
+    "- ➖ **[Neither](https://doesitquantum.com/npm/neither/)** · Key exchange: not applicable · ➖ Signatures: not applicable · [Roles unknown](https://doesitquantum.com/npm/neither/#dependencies) · [Entry](catalog/npm/neither.md)",
   )
   expect(rows).toContain("| ❌ Not post-quantum | 1 | 0 | 1 |")
 })
@@ -197,7 +198,7 @@ test.each([
     const otherProduct: Entry = { ...decoy, id: "other-product", parent: decoy.id }
     const rows = renderRows([provider, ...products, decoy, otherProduct])
     expect(rows).toContain(
-      `- ${mark} **[Test Provider](https://doesitquantum.com/cloud/provider/)** · ${answer} · ${count} of 2 products post-quantum by default · 📋 Signatures: see products · [Entry](catalog/cloud/provider.md)`,
+      `- ${mark} **[Test Provider](https://doesitquantum.com/cloud/provider/)** · ${answer} · ${count} of 2 products post-quantum by default · 📋 Signatures: see products · [Roles unknown](https://doesitquantum.com/cloud/provider/#dependencies) · [Entry](catalog/cloud/provider.md)`,
     )
     expect(rows).toContain(`| 🟡 Partly | ${count === 1 ? 1 : 0} | — | — |`)
   },
@@ -313,4 +314,102 @@ test("needs more info requires a sourced explanation", () => {
     ...entry,
     key_exchange: { ...keys, note: "The rollout scope is unclear." },
   })).entry.key_exchange.status).toBe("needs-info")
+})
+
+const quoted = { ...entry.key_exchange.sources[0]!, id: "release" }
+const peerScope: Scope = {
+  id: "tunnel",
+  label: "Peer tunnel",
+  operation: "peer-session",
+  plane: "data",
+  roles: ["peer"],
+  role_coverage: "complete",
+  applies_when: "Two compatible peers",
+  claims: [{ role: "peer", capability: "key_exchange", from_capability: "key_exchange", source_refs: ["release"] }],
+  requirements: [],
+  dependency_review: { key_exchange: "unreviewed", signatures: "unreviewed" },
+}
+const scoped: Entry = {
+  ...entry,
+  key_exchange: { ...entry.key_exchange, sources: [quoted] },
+  headline_scope: "tunnel",
+  scopes: [peerScope],
+}
+
+test("retains v2 fields and maps both peers to Client without manufacturing a dependency", () => {
+  const result = parseEntry(document(scoped))
+  expect(result.entry).toEqual(scoped)
+  expect(result.warnings).toEqual([])
+  const { cells } = assessCells(result.entry)
+  expect(cells.client).toMatchObject({ status: "pq-default", label: "Peer tunnel", source_refs: ["release"] })
+  expect(cells.server.status).toBe("not-applicable")
+  expect(cells.dependencies.status).toBe("unknown")
+  expect(renderRows([result.entry]).join("\n")).toContain("Peer tunnel · Yes / N/A / [Unknown](https://doesitquantum.com/npm/test/#dependencies)")
+})
+
+test("only consistent v1 non-crypto entries project Not applicable", () => {
+  const na = { ...entry.signatures, status: "not-applicable" } satisfies Entry["signatures"]
+  const excluded = { ...entry, uses_public_key_crypto: "no", key_exchange: na, signatures: na } satisfies Entry
+  expect(Object.values(assessCells(excluded).cells).map(({ status }) => status)).toEqual(Array(3).fill("not-applicable"))
+  expect(Object.values(assessCells({ ...excluded, signatures: entry.signatures }).cells).map(({ status }) => status)).toEqual(Array(3).fill("unknown"))
+  expect(assessCells({ ...entry, kind: "server" }).cells.server.status).toBe("unknown")
+})
+
+test("rejects missing evidence, duplicate scope and source IDs, and contradictory roles", () => {
+  const scope = (override: Partial<Scope>) => document({ ...scoped, scopes: [{ ...peerScope, ...override }] })
+  expect(() => parseEntry(scope({ roles: ["peer", "server"] }))).toThrow("contradictory role coverage")
+  expect(() => parseEntry(scope({ claims: [{ ...peerScope.claims[0]!, source_refs: ["missing"] }] }))).toThrow("invalid source_refs")
+  expect(() => parseEntry(document({ ...scoped, scopes: [peerScope, peerScope] }))).toThrow("unique scope ID")
+  expect(() => parseEntry(document({ ...scoped, scope_sources: [quoted] }))).toThrow("unique, stable source IDs")
+  expect(() => parseEntry(document({ ...scoped, key_exchange: { ...entry.key_exchange, sources: [{ ...quoted, quote: "" }] } }))).toThrow("quoted HTTPS source")
+  expect(() => parseEntry(document({ ...scoped, headline_scope: "missing" }))).toThrow("missing scope")
+})
+
+const blockedSupplier = {
+  id: "selected-library",
+  role: "server",
+  capability: "key_exchange",
+  group: "tls",
+  target: "tool/crypto",
+  version_constraint: ">= 3.5",
+  applies_when: "Build uses the bundled library",
+  feature: "Hybrid key exchange",
+  source_refs: ["release"],
+  selection: "selected",
+  evaluation: { status: "blocked", bound_version: "3.0", note: "The bundled version predates the required group.", source_refs: ["tool/crypto#release"] },
+} satisfies Scope["requirements"][number]
+const listener: Scope = {
+  ...peerScope, id: "listener", label: "HTTPS listener", operation: "tls",
+  roles: ["server"], role_source_refs: ["release"], claims: [],
+  requirements: [blockedSupplier], dependency_review: { key_exchange: "partial", signatures: "unreviewed" },
+}
+
+test("only a documented, selected blocker in an unsatisfied group is waiting on", () => {
+  const render = (scope: Scope) => assessAdditionalScopes(parseEntry(document({ ...scoped, scopes: [peerScope, scope] })).entry)[0]?.cells.dependencies
+  expect(render(listener)?.waiting_on).toEqual([blockedSupplier])
+  const alternative = {
+    ...blockedSupplier, id: "other-library", selection: "eligible",
+    evaluation: { status: "met", bound_version: "3.5", note: "Offers the required group.", source_refs: ["release"] },
+  } satisfies Scope["requirements"][number]
+  const withAlternative = render({ ...listener, requirements: [blockedSupplier, alternative] })
+  expect(withAlternative?.waiting_on).toEqual([])
+  expect(withAlternative?.status).toBe("needs-info")
+  expect(() => parseEntry(document({ ...scoped, scopes: [peerScope, {
+    ...listener,
+    dependency_review: { ...listener.dependency_review, key_exchange: { status: "none", note: "None", source_refs: ["release"] } },
+  }] }))).toThrow("review must match the requirements")
+})
+
+test("dependency keys resolve exact ecosystems and evidence and reject cycles", () => {
+  const consumer = { ...scoped, scopes: [peerScope, listener] }
+  const supplier = { ...scoped, id: "crypto", ecosystem: "tool" }
+  const sameBareId = { ...supplier, ecosystem: "npm" }
+  const validate = (...entries: Entry[]) =>
+    validateRelationships(entries.map((entry) => ({ path: entryFile(entry), entry }))).join("\n")
+  expect(validate(consumer, sameBareId)).toContain("missing supplier tool/crypto")
+  expect(validate(consumer, supplier, sameBareId)).toBe("")
+  expect(validate(consumer, { ...supplier, key_exchange: entry.key_exchange })).toContain("missing supplier source")
+  expect(validate(consumer, { ...supplier, scopes: [peerScope, { ...listener, requirements: [{
+    ...blockedSupplier, target: "npm/test", evaluation: { ...blockedSupplier.evaluation, source_refs: ["npm/test#release"] },
+  }] }] })).toContain("requirement cycle")
 })
