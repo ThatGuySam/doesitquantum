@@ -120,3 +120,39 @@ test("requires an appended line with the actual status transition", () => {
   const row = { type: "status", ecosystem: "npm", id: "test", capability: "key_exchange", from: "pq-default", to: "pq-opt-in" }
   expect(checkStatusChanges([entry], [corrected], [row])).toEqual([])
 })
+
+test("round-trips guidance and rejects unsafe endpoint arguments", () => {
+  const guided: Entry = {
+    ...entry,
+    responsibility: "shared",
+    responsibility_note: "The service manages the TLS edge. Choose the listener policy.",
+    applies_to: "new-only",
+    effective: "2026-12-03",
+    how_to_check: "Read the listener policy.",
+    console_url: "https://console.example.com/listeners",
+    docs_url: "https://docs.example.com/listeners",
+    docs_title: "Listener policies",
+    check: [{ kind: "tls", host: "api.example.com", port: 443 }],
+  }
+  expect(parseEntry(document(guided)).entry).toEqual(guided)
+  for (const host of ["https://api.example.com", "api.example.com;echo", "-bad.example.com"]) {
+    expect(() => parseEntry(document(guided, { check: [{ kind: "tls", host, port: 443 }] })))
+      .toThrow("expected tls or ssh, a DNS hostname")
+  }
+  expect(() => parseEntry(document(guided, { responsibility_note: " " })))
+    .toThrow("explain which parts")
+})
+
+test("needs more info requires a sourced explanation", () => {
+  const keys = { ...entry.key_exchange, status: "needs-info" as const }
+  expect(() => parseEntry(document({ ...entry, key_exchange: { ...keys, note: "" } })))
+    .toThrow("explain what evidence is missing")
+  expect(() => parseEntry(document({
+    ...entry,
+    key_exchange: { ...keys, sources: [], note: "The rollout scope is unclear." },
+  }))).toThrow("needs at least one source")
+  expect(parseEntry(document({
+    ...entry,
+    key_exchange: { ...keys, note: "The rollout scope is unclear." },
+  })).entry.key_exchange.status).toBe("needs-info")
+})

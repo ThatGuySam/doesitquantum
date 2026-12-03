@@ -5,6 +5,7 @@ export const STATUS_LABELS = {
   "pq-default": "Post-quantum by default",
   "pq-opt-in": "Available with setup",
   "not-pq": "Not post-quantum",
+  "needs-info": "Needs more info",
   "not-applicable": "Not applicable",
   unknown: "Unknown",
 } as const
@@ -44,6 +45,15 @@ export interface Capability {
   sources: Source[]
 }
 
+export interface EndpointCheck {
+  kind: "tls" | "ssh"
+  host: string
+  port: number
+}
+
+const RESPONSIBILITIES = ["provider-managed", "customer-configured", "shared"] as const
+const RESOURCE_SCOPES = ["new-and-existing", "new-only", "existing-need-action", "unknown"] as const
+
 export interface Entry {
   id: string
   name: string
@@ -57,8 +67,20 @@ export interface Entry {
   summary: string
   last_verified: string
   confidence: Confidence
+  responsibility?: (typeof RESPONSIBILITIES)[number]
+  responsibility_note?: string
+  applies_to?: (typeof RESOURCE_SCOPES)[number]
+  effective?: string
+  how_to_check?: string
+  console_url?: string
+  docs_url?: string
+  docs_title?: string
+  check?: EndpointCheck[]
 }
 const ID_PATTERN = /^[a-z0-9][a-z0-9._@/-]*$/
+
+// A bare DNS name keeps published command arguments literal.
+const HOST_PATTERN = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/i
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 
@@ -86,6 +108,9 @@ function checkCapability(label: string, value: unknown, problems: string[]): voi
     }
   }
   if (typeof value.note !== "string") problems.push(`${label}.note: must be a string`)
+  if (status === "needs-info" && !nonEmpty(value.note)) {
+    problems.push(`${label}.note: explain what evidence is missing or conflicting`)
+  }
   const sources = value.sources
   if (!Array.isArray(sources)) {
     problems.push(`${label}.sources: must be an array`)
@@ -123,6 +148,65 @@ function checkCapability(label: string, value: unknown, problems: string[]): voi
   })
 }
 
+function nonEmpty(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length > 0
+}
+
+function httpsUrl(value: unknown): boolean {
+  if (typeof value !== "string" || !value.startsWith("https://") || !URL.canParse(value)) {
+    return false
+  }
+  const url = new URL(value)
+  return !url.username && !url.password
+}
+
+function checkGuidance(value: Record<string, unknown>, problems: string[]): void {
+  for (const [field, allowed] of [
+    ["responsibility", RESPONSIBILITIES],
+    ["applies_to", RESOURCE_SCOPES],
+  ] as const) {
+    const option = value[field]
+    if (option !== undefined && !(allowed as readonly unknown[]).includes(option)) {
+      problems.push(`${field}: must be one of ${allowed.join(", ")}`)
+    }
+  }
+  for (const field of ["responsibility_note", "effective", "how_to_check", "docs_title"]) {
+    if (value[field] !== undefined && !nonEmpty(value[field])) {
+      problems.push(`${field}: must be a non-empty string`)
+    }
+  }
+  if (value.responsibility === "shared" && !nonEmpty(value.responsibility_note)) {
+    problems.push("responsibility_note: explain which parts each party manages")
+  }
+  if (value.docs_title !== undefined && value.docs_url === undefined) {
+    problems.push("docs_title: requires docs_url")
+  }
+  for (const field of ["console_url", "docs_url"]) {
+    if (value[field] !== undefined && !httpsUrl(value[field])) {
+      problems.push(`${field}: must be an https URL without credentials`)
+    }
+  }
+  if (value.check === undefined) return
+  if (!Array.isArray(value.check) || value.check.length === 0) {
+    problems.push("check: must be a non-empty array")
+    return
+  }
+  value.check.forEach((endpoint, index) => {
+    if (
+      !isRecord(endpoint) ||
+      (endpoint.kind !== "tls" && endpoint.kind !== "ssh") ||
+      typeof endpoint.host !== "string" ||
+      !HOST_PATTERN.test(endpoint.host) ||
+      typeof endpoint.port !== "number" ||
+      !Number.isInteger(endpoint.port) ||
+      endpoint.port < 1 ||
+      endpoint.port > 65535
+    ) {
+      problems.push(`check[${index}]: expected tls or ssh, a DNS hostname, and a port from 1 to 65535`)
+    }
+  })
+}
+
 /** Returns a list of problems; an empty list means the value is a valid entry. */
 export function entryProblems(value: unknown): string[] {
   const problems: string[] = []
@@ -154,6 +238,7 @@ export function entryProblems(value: unknown): string[] {
   if (typeof confidence !== "string" || !(CONFIDENCES as readonly string[]).includes(confidence)) {
     problems.push(`confidence: must be one of ${CONFIDENCES.join(", ")}`)
   }
+  checkGuidance(value, problems)
   return problems
 }
 

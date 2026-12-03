@@ -19,7 +19,17 @@ const ENTRY_KEYS = [
   "summary",
   "last_verified",
   "confidence",
+  "responsibility",
+  "responsibility_note",
+  "applies_to",
+  "effective",
+  "how_to_check",
+  "console_url",
+  "docs_url",
+  "docs_title",
+  "check",
 ]
+const CHECK_KEYS = ["kind", "host", "port"]
 const CAPABILITY_KEYS = ["status", "since_version", "algorithm", "note", "sources"]
 const SOURCE_KEYS = ["url", "title", "published", "accessed", "quote"]
 const PATH_SEGMENT = /^[a-z0-9][a-z0-9._@-]*$/
@@ -140,6 +150,11 @@ export function parseEntryFields(text: string) {
       )
     }
     canonical[field] = capability
+  }
+  if (Array.isArray(canonical.check)) {
+    canonical.check = canonical.check.map((endpoint: unknown, index) =>
+      select(endpoint, CHECK_KEYS, `check[${index}].`, warnings),
+    )
   }
   if (!isEntry(canonical)) throw new Error(entryProblems(canonical).join("\n"))
   const entry = canonical
