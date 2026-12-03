@@ -4,7 +4,10 @@ use serde::{Deserialize, Serialize};
 
 mod binary;
 mod der;
+mod report;
 mod rules;
+
+pub use report::{FileOutput, Report};
 
 pub const NO_PQ_EVIDENCE: &str =
     "No post-quantum evidence found in the files inspected. Support is unknown.";
