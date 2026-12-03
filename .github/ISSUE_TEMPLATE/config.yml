@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a vulnerability privately
-    url: https://github.com/ThatGuySam/doesitquantum/security/advisories/new
-    about: See SECURITY.md for the private reporting policy and contact options.
+    url: https://github.com/ThatGuySam/doesitquantum/security/policy
+    about: Use the private reporting form or the direct-message contact in the security policy.
+  - name: Send a correction on X
+    url: https://x.com/thatguysam/status/2128391040675758183
+    about: Reply with the entry, your correction, and the source.

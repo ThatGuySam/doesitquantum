@@ -17,13 +17,13 @@ body:
     id: correction
     attributes:
       label: Correction and scope
-      description: Include the product, capability, defaults, supported versions or dates, and who controls the setting.
+      description: Include the product, key exchange or signatures, defaults, versions or dates, and who controls the setting.
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
       label: Public HTTPS source and exact quote
-      description: An official statement can be cited if readers can open it.
+      description: Quote the exact words supporting each claimed status. A public official statement is welcome.
     validations:
       required: true

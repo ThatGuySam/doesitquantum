@@ -1,17 +1,17 @@
 ## Entry and change
 
-Link the entry file and explain what changes. Name the affected capability,
-version or rollout date, and any setting, region, or connection leg.
+Link the changed file under `catalog/` or `packages/cli/` and explain the
+change. For a catalog claim, name the capability, version or rollout date,
+and any setting, region, or connection leg it covers.
 
 ## Evidence
 
-- Public HTTPS source URL
-- Exact supporting quote
+- Public HTTPS source and exact supporting quote for each claimed status
+- For an observation, the date, endpoint or configuration, and exact result
 - Vendor affiliation and role, if any
 
 ## Review checklist
 
-- [ ] I edited the entry Markdown and updated the verification date after review.
-- [ ] The source and exact quote support each claimed status.
-- [ ] Each changed status has a dated change log line.
-- [ ] I regenerated the README or noted that I used the GitHub editor.
+- [ ] For catalog edits, I updated the verification date and change log.
+- [ ] Each claimed status has a source and exact quote that support the stated scope.
+- [ ] I ran `bun run readme:apply` and `bun run verify`, or noted that I used the GitHub editor.

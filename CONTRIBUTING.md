@@ -10,10 +10,10 @@
    update the verification date when you review the evidence. Use the body
    for a human summary and any explanatory notes. Keep the body summary
    consistent with the structured summary.
-4. Append a line to [changelog.jsonl](changelog.jsonl) for each changed
-   capability status. Open a pull request and fill in the evidence and
-   affiliation fields. The maintainer can regenerate the README for a
-   contribution made in the GitHub editor.
+4. Append a dated line to [changelog.jsonl](changelog.jsonl) for an addition
+   or correction, and a status line for each changed capability status. Run
+   the checks below and open a pull request. The maintainer can regenerate
+   the README for a contribution made in the GitHub editor.
 
 ## Evidence and review
 
@@ -28,16 +28,18 @@ resources and identify cases that need customer setup or verification.
 - `pq-opt-in` means a setting, policy, or explicit API call enables it.
 - `not-pq` requires evidence of classical-only or unsupported operation in
   the stated scope. Silence and a single failed connection are insufficient.
+- `needs-info` means the available evidence is inconclusive, for example
+  when it covers a different release or connection leg. Cite what is known.
 - `not-applicable` means the product has no such capability or delegates it.
   Cite architectural evidence when available.
 - `unknown` means there is too little evidence and may have no sources.
 
-For each source on a claim, paste the exact supporting words and link to the
-public HTTPS page. Use the shortest excerpt that establishes the claim.
-Identify any quoted statement as the source's. An observation covers one
-configuration at one time. A reviewer checks the scope, evidence, status,
-identity, and CI before merging. Vendors follow the same review and disclose
-their affiliation.
+Give a public HTTPS source and an exact supporting quote for each claimed
+capability status. Use the shortest excerpt that establishes the claim.
+For an observation, record the date, endpoint or configuration, and exact
+result. A reviewer checks the entry identity, whether the cited words support
+the status in scope, the change log, and CI. Vendors follow the same review
+and disclose their affiliation.
 
 ## Version 1 format
 
@@ -56,6 +58,7 @@ that resemble booleans or numbers. Use `null` for unknown nullable values.
 | `key_exchange`, `signatures` | Each has `status`, nullable `since_version` and `algorithm`, a string `note`, and a `sources` list. Each source has an HTTPS `url`, `title`, nullable `published`, `accessed` in YYYY-MM-DD, and an exact `quote` for claimed statuses. |
 | `summary`, `last_verified` | A brief plain-text summary and a YYYY-MM-DD date. |
 | `confidence` | `primary`, `observed`, `secondary`, or `unverified`. |
+| Optional product guidance | `responsibility`, `responsibility_note`, `applies_to`, `effective`, `how_to_check`, `console_url`, `docs_url`, `docs_title`, and `check`. Follow the [schema](scripts/schema.ts) and a comparable product entry. |
 
 The converter warns about unknown front-matter keys and omits them from JSON.
 Introduce new statuses and provider fields through a reviewed schema and
@@ -68,19 +71,21 @@ For a status change, append a single JSON object with `date`, `type`
 `signatures`), `from`, `to`, and a short `summary`. The log is
 append-only. Use `added`, `corrected`, or `removed` for other changes.
 
-With Bun 1.3.14, run:
+## Validate locally
+
+From the repository root, use the Bun version in [`package.json`](package.json).
+Install `strace` on Linux for the CLI socket test.
 
 ```sh
-bun install --frozen-lockfile
+bun install --frozen-lockfile --ignore-scripts
 bun run readme:apply
 bun run verify
-bun run validate --strict-quotes
-bun scripts/catalog.ts convert
 ```
 
-The generated section of the README is rebuilt from the entry files. The
-converter writes the JSON array to standard output and warnings to standard
-error. A versioned example is [AWS CloudFront](catalog/cloud/aws/aws-cloudfront.md).
+`bun run verify` validates the Markdown and change log, checks that the README
+is current, and runs the catalog and CLI tests. Run
+`bun run validate --strict-quotes` to audit quotes across the entire catalog.
+A versioned example is [AWS CloudFront](catalog/cloud/aws/aws-cloudfront.md).
 
 ## Corrections
 

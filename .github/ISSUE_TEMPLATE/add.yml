@@ -12,14 +12,14 @@ body:
     id: behavior
     attributes:
       label: What the product supports
-      description: Include the capability, version or date, and any setup required.
+      description: Describe key exchange and signatures separately. Include the version or date and any setup required.
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
       label: Public HTTPS source and exact quote
-      description: Include the words that support the claim. If the status is unknown, describe what you checked.
+      description: Provide the exact supporting words for each claimed status. For unknown, describe what you checked.
     validations:
       required: true
   - type: input

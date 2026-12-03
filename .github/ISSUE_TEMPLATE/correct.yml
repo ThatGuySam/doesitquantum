@@ -11,13 +11,14 @@ body:
     id: correction
     attributes:
       label: What should change
-      description: Include the capability and the version, date, or setting covered.
+      description: Identify key exchange or signatures and the version, date, connection leg, or setting covered.
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
       label: Public HTTPS source and exact quote
+      description: Include the exact words that support each corrected status.
     validations:
       required: true
   - type: input
