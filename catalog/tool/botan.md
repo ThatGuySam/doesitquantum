@@ -1,0 +1,42 @@
+---
+schema_version: 1
+id: "botan"
+name: "Botan"
+kind: "software"
+ecosystem: "tool"
+vendor: "Botan"
+parent: null
+uses_public_key_crypto: "yes"
+key_exchange:
+  status: "pq-default"
+  since_version: "3.7.0"
+  algorithm: "X25519MLKEM768"
+  note: "The application must use Botan’s TLS stack with a policy permitting this group, and the peer must negotiate it. Classical groups remain available."
+  sources:
+    - url: "https://botan.randombit.net/news.html"
+      title: "Botan 3.7.0 release notes"
+      published: "2025-02-04"
+      accessed: "2026-12-03"
+      quote: "by default for clients and servers"
+    - url: "https://botan.randombit.net/handbook/api_ref/tls.html"
+      title: "Botan TLS policies"
+      published: null
+      accessed: "2026-12-03"
+      quote: "X25519MLKEM768"
+signatures:
+  status: "pq-opt-in"
+  since_version: "3.6.0"
+  algorithm: "ML-DSA and SLH-DSA"
+  note: "Callers select the signature algorithm and use compatible keys. This rating covers the cryptographic APIs."
+  sources:
+    - url: "https://botan.randombit.net/news.html"
+      title: "Botan 3.6.0 release notes"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Add support for FIPS 204 ML-DSA"
+summary: "Botan enables hybrid key exchange in its default TLS client and server policy. Applications can also use its post-quantum signature APIs."
+last_verified: "2026-12-03"
+confidence: "primary"
+---
+
+Botan enables hybrid key exchange in its default TLS client and server policy. Applications can also use its post-quantum signature APIs.

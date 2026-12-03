@@ -62,3 +62,4 @@
 {"date":"2026-12-03","type":"added","ecosystem":"tool","id":"termius","summary":"Termius automatically negotiates hybrid SSH key exchange with a compatible server. Users can also configure ML-DSA keys for authentication."}
 {"date":"2026-12-03","type":"added","ecosystem":"tool","id":"winscp","summary":"In a new SSH session, WinSCP prefers a hybrid key exchange when the file server offers one."}
 {"date":"2026-12-03","type":"added","ecosystem":"vpn","id":"surfshark-dausos","summary":"Dausos uses hybrid key exchange and post-quantum server authentication for its VPN tunnel."}
+{"date":"2026-12-03","type":"added","ecosystem":"tool","id":"botan","summary":"Botan enables hybrid key exchange in its default TLS client and server policy. Applications can also use its post-quantum signature APIs."}

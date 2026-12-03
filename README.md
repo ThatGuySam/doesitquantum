@@ -16,14 +16,14 @@ verification date.
 
 <!-- BEGIN GENERATED CATALOG -->
 
-**900 entries across 13 ecosystems.**
+**901 entries across 13 ecosystems.**
 
 The icon in each row marks key exchange. The table shows counts for both capabilities.
 
 | Status | Key exchange | Signatures |
 | --- | ---: | ---: |
-| ✅ Post-quantum by default | 114 | 5 |
-| 🔶 Available with setup | 57 | 90 |
+| ✅ Post-quantum by default | 115 | 5 |
+| 🔶 Available with setup | 57 | 91 |
 | ❌ Not post-quantum | 58 | 106 |
 | 🟠 Needs more info | 172 | 139 |
 | ➖ Not applicable | 469 | 445 |
@@ -923,6 +923,7 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[AWS-LC](https://doesitquantum.com/tool/aws-lc/)** · Key exchange: ✅ Post-quantum by default since 1.68.0 · Signatures: Available with setup · [Entry](catalog/tool/aws-lc.md)
 - **[Bitwarden](https://doesitquantum.com/tool/bitwarden/)** · Key exchange: ❌ Not post-quantum · Signatures: Post-quantum by default since account encryption v2 · [Entry](catalog/tool/bitwarden.md)
 - **[BoringSSL](https://doesitquantum.com/tool/boringssl/)** · Key exchange: ✅ Post-quantum by default since 0.20260713.0 · Signatures: Available with setup · [Entry](catalog/tool/boringssl.md)
+- **[Botan](https://doesitquantum.com/tool/botan/)** · Key exchange: ✅ Post-quantum by default since 3.7.0 · Signatures: Available with setup since 3.6.0 · [Entry](catalog/tool/botan.md)
 - **[Bouncy Castle &#40;Java&#41;](https://doesitquantum.com/tool/bouncy-castle/)** · Key exchange: ✅ Post-quantum by default since 1.87 · Signatures: Available with setup · [Entry](catalog/tool/bouncy-castle.md)
 - **[Brave Browser](https://doesitquantum.com/tool/brave/)** · Key exchange: ✅ Post-quantum by default · Signatures: Unknown · [Entry](catalog/tool/brave.md)
 - **[curl / libcurl](https://doesitquantum.com/tool/curl/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/tool/curl.md)
