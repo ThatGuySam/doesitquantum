@@ -36,6 +36,18 @@ responsibility: "customer-configured"
 docs_url: "https://learn.microsoft.com/en-us/azure/key-vault/certificates/about-certificates"
 docs_title: "About Azure Key Vault certificates | Microsoft Learn"
 how_to_check: "Use a documented certificate key type and check the issuing CA separately."
+statements:
+  - url: "https://learn.microsoft.com/en-us/azure/key-vault/certificates/about-certificates"
+    title: "About Azure Key Vault certificates"
+    publisher: "Microsoft Azure"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Exportable keys are allowed only with RSA and EC."
 ---
 
 Use a documented certificate key type and check the issuing CA separately.
+
+## Official statements
+
+- [About Azure Key Vault certificates](<https://learn.microsoft.com/en-us/azure/key-vault/certificates/about-certificates>) · read 2026-12-03

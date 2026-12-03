@@ -37,6 +37,21 @@ signatures:
 summary: "Continue automating renewal and track the announced MTC staging and production milestones."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "letsencrypt.org"
+statements:
+  - url: "https://letsencrypt.org/2026/06/03/pq-certs"
+    title: "A Post-Quantum Future for Let's Encrypt"
+    publisher: "Internet Security Research Group"
+    published: "2026-06-03"
+    accessed: "2026-12-03"
+    kind: "roadmap"
+    quote: "We are targeting late 2026 for a staging environment that issues MTCs, and 2027 for a production-ready environment."
+    target_date: "2027"
 ---
 
 Continue automating renewal and track the announced MTC staging and production milestones.
+
+## Official statements
+
+- [A Post-Quantum Future for Let&#39;s Encrypt](<https://letsencrypt.org/2026/06/03/pq-certs>) · 2026-06-03 · Target 2027

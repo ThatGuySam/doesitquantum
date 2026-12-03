@@ -41,6 +41,18 @@ responsibility: "customer-configured"
 docs_url: "https://learn.microsoft.com/en-us/azure/key-vault/keys/about-keys-details"
 docs_title: "Key types, algorithms, and operations - Azure Key Vault | Microsoft Learn"
 how_to_check: "Check the Key Vault and Managed HSM algorithm tables before selecting a signing service."
+statements:
+  - url: "https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/about-keys-details"
+    title: "Key types, algorithms, and operations - Azure Key Vault Managed HSM"
+    publisher: "Microsoft Azure"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Managed HSM supports RSA, Elliptic Curve, and symmetric (AES) keys."
 ---
 
 Check the Key Vault and Managed HSM algorithm tables before selecting a signing service.
+
+## Official statements
+
+- [Key types, algorithms, and operations - Azure Key Vault Managed HSM](<https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/about-keys-details>) · read 2026-12-03

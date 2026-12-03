@@ -39,6 +39,20 @@ console_url: "https://portal.azure.com/"
 how_to_check: "Check the key exchange policy on a custom domain. Front Door’s default domain uses Standard."
 docs_url: "https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy"
 docs_title: "TLS Key Exchange Policy - Azure Front Door | Microsoft Learn"
+statement_hosts:
+  - "techcommunity.microsoft.com"
+statements:
+  - url: "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/azure-front-door-now-supports-post-quantum-resilient-hybrid-tls-1-3/4571081"
+    title: "Azure Front Door now Supports Post-Quantum Resilient Hybrid TLS 1.3 | Microsoft Community Hub"
+    publisher: "Microsoft Azure"
+    published: "2026-11-06"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "The default order prefers a mutually supported hybrid group, then falls back to approved classical groups."
 ---
 
 Use a TLS 1.3 client that offers a hybrid group and check custom-domain policies.
+
+## Official statements
+
+- [Azure Front Door now Supports Post-Quantum Resilient Hybrid TLS 1.3 &#124; Microsoft Community Hub](<https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/azure-front-door-now-supports-post-quantum-resilient-hybrid-tls-1-3/4571081>) · 2026-11-06

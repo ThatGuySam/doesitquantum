@@ -37,6 +37,18 @@ docs_url: "https://www.fastly.com/blog/future-proofing-tls-encryption-against-qu
 docs_title: "Future-Proofing TLS Encryption Against Quantum Threats"
 how_to_check: "Enable a TLS 1.3 configuration and verify the actual client handshake."
 effective: "rollout began 2025-04"
+statements:
+  - url: "https://www.fastly.com/blog/future-proofing-tls-encryption-against-quantum-threats"
+    title: "Future-Proofing TLS Encryption Against Quantum Threats | Fastly"
+    publisher: "Fastly"
+    published: "2025-04-02"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "Customers using TLS v1.3 will automatically benefit from post-quantum key exchange with no required action."
 ---
 
 Enable a TLS 1.3 configuration and verify the actual client handshake.
+
+## Official statements
+
+- [Future-Proofing TLS Encryption Against Quantum Threats &#124; Fastly](<https://www.fastly.com/blog/future-proofing-tls-encryption-against-quantum-threats>) · 2025-04-02

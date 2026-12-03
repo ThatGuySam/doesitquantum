@@ -42,6 +42,18 @@ docs_url: "https://vercel.com/changelog/post-quantum-crypto"
 docs_title: "Vercel now supports post-quantum cryptography"
 how_to_check: "Use a current browser for the Vercel edge and verify any upstream connection separately."
 effective: "2025-11-07"
+statements:
+  - url: "https://vercel.com/changelog/post-quantum-crypto"
+    title: "Vercel now supports post-quantum cryptography"
+    publisher: "Vercel"
+    published: "2025-11-07"
+    accessed: "2026-12-03"
+    kind: "release-notes"
+    quote: "Vercel now supports post-quantum encryption during TLS handshakes, protecting applications against these future risks."
 ---
 
 Use a current browser for the Vercel edge and verify any upstream connection separately.
+
+## Official statements
+
+- [Vercel now supports post-quantum cryptography](<https://vercel.com/changelog/post-quantum-crypto>) · 2025-11-07

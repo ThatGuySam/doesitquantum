@@ -32,6 +32,20 @@ responsibility_note: "Azure manages Front Door. You choose and configure the ori
 docs_url: "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/azure-front-door-now-supports-post-quantum-resilient-hybrid-tls-1-3/4571081"
 docs_title: "Azure Front Door now Supports Post-Quantum Resilient Hybrid TLS 1.3"
 how_to_check: "Verify origin TLS separately before counting the path as protected."
+statement_hosts:
+  - "learn.microsoft.com"
+statements:
+  - url: "https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy"
+    title: "TLS Key Exchange Policy - Azure Front Door"
+    publisher: "Microsoft Azure"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "It doesn't configure key exchange on the separate Front Door-to-origin connection."
 ---
 
 Verify origin TLS separately before counting the path as protected.
+
+## Official statements
+
+- [TLS Key Exchange Policy - Azure Front Door](<https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy>) · read 2026-12-03

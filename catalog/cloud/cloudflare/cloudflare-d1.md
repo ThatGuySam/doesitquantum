@@ -19,11 +19,16 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "that connection is governed by the Cloudflare internal network section"
 signatures:
-  status: "unknown"
+  status: "not-pq"
   since_version: null
   algorithm: null
-  note: "No verified post-quantum signing status for this scope."
-  sources: []
+  note: "Cloudflare groups Worker-to-D1 binding traffic under its internal network, where the migration matrix lists post-quantum signatures as unavailable."
+  sources:
+    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/#cloudflare-internal-network"
+      title: "PQC in Cloudflare products · Cloudflare SSL/TLS docs"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Not yet"
 summary: "Use the binding and ask for D1-specific evidence before making a database transport claim."
 last_verified: "2026-12-03"
 confidence: "unverified"

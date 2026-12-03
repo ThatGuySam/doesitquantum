@@ -27,6 +27,29 @@ signatures:
 summary: "No. Akamai enables hybrid viewer TLS on eligible hostnames and requires a setting for origin TLS."
 last_verified: "2026-12-03"
 confidence: "unverified"
+statement_hosts:
+  - "techdocs.akamai.com"
+  - "www.akamai.com"
+statements:
+  - url: "https://www.akamai.com/blog/security/2026/aug/future-proofing-internet-akamai-achieves-end-to-end-pqc"
+    title: "Future-Proofing the Internet: Akamai Achieves End-to-End PQC"
+    publisher: "Akamai"
+    published: "2026-08-19"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "As of August 12, 2026, end-to-end post-quantum cryptography (PQC) is generally available (GA) across the Akamai Enhanced TLS network."
+  - url: "https://techdocs.akamai.com/property-mgr/docs/pqc-client-to-edge"
+    title: "Post Quantum Cryptography (PQC) Client to Edge"
+    publisher: "Akamai"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Post Quantum Cryptography (PQC) Client to Edge is enabled by default for all Enhanced TLS and Standard TLS hostnames."
 ---
 
 No. Akamai enables hybrid viewer TLS on eligible hostnames and requires a setting for origin TLS.
+
+## Official statements
+
+- [Future-Proofing the Internet: Akamai Achieves End-to-End PQC](<https://www.akamai.com/blog/security/2026/aug/future-proofing-internet-akamai-achieves-end-to-end-pqc>) · 2026-08-19
+- [Post Quantum Cryptography &#40;PQC&#41; Client to Edge](<https://techdocs.akamai.com/property-mgr/docs/pqc-client-to-edge>) · read 2026-12-03

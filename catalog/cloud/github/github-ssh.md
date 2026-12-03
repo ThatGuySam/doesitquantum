@@ -42,6 +42,18 @@ docs_url: "https://github.blog/changelog/2026-09-22-security-improvements-for-ss
 docs_title: "Security improvements for SSH - GitHub Changelog"
 how_to_check: "Use a client that prefers hybrid key exchange and verify GitHub’s published classical host keys."
 effective: "2026-10-14"
+statements:
+  - url: "https://github.blog/changelog/2026-09-22-security-improvements-for-ssh/"
+    title: "Security improvements for SSH"
+    publisher: "GitHub"
+    published: "2026-09-22"
+    accessed: "2026-12-03"
+    kind: "release-notes"
+    quote: "We’re additionally supporting the post-quantum key exchange method mlkem768x25519-sha256 for SSH sessions on github.com and GitHub Enterprise Cloud with Data Residency, except for the U.S. region."
 ---
 
 Use a client that prefers hybrid key exchange and verify GitHub’s published classical host keys.
+
+## Official statements
+
+- [Security improvements for SSH](<https://github.blog/changelog/2026-09-22-security-improvements-for-ssh/>) · 2026-09-22

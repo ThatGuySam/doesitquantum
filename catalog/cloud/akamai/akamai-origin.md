@@ -33,6 +33,18 @@ docs_url: "https://techdocs.akamai.com/property-mgr/docs/pqc-origin"
 docs_title: "Post Quantum Cryptography (PQC) to Origin"
 how_to_check: "Enable the origin behavior and SNI TLS extension, and offer X25519MLKEM768 on the origin."
 effective: "Post Quantum Cryptography to Origin"
+statements:
+  - url: "https://techdocs.akamai.com/property-mgr/docs/pqc-origin"
+    title: "Post Quantum Cryptography (PQC) to Origin"
+    publisher: "Akamai"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "This behavior aligns with industry standards and turns on ML-KEM based hybrid key exchange by default when enabled."
 ---
 
 Enable the origin behavior and SNI TLS extension, and offer X25519MLKEM768 on the origin.
+
+## Official statements
+
+- [Post Quantum Cryptography &#40;PQC&#41; to Origin](<https://techdocs.akamai.com/property-mgr/docs/pqc-origin>) · read 2026-12-03

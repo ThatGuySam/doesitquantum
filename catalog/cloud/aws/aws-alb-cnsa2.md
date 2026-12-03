@@ -19,16 +19,21 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "Post-quantum-capable clients negotiate using CNSA 2.0 ML-KEM-1024"
 signatures:
-  status: "unknown"
+  status: "needs-info"
   since_version: null
   algorithm: null
-  note: "The announcement does not name a PQ signature algorithm or a supported certificate enrollment path."
+  note: "AWS says the policies support post-quantum signatures, but its ALB policy and listener certificate documentation does not identify a usable post-quantum certificate."
   sources:
     - url: "https://aws.amazon.com/about-aws/whats-new/2026/11/alb-cnsa-2-0-tls-policies/"
       title: "AWS Application Load Balancer now supports CNSA 2.0 interoperable TLS policies - AWS"
       published: "2026-11-20"
       accessed: "2026-12-03"
       quote: "The policies support post-quantum key exchange and digital signatures by default"
+    - url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html#cnsa-2-policies"
+      title: "Security policies for your Application Load Balancer - Elastic Load Balancing"
+      published: null
+      accessed: "2026-12-03"
+      quote: "The CNSA 2.0 interop policies use ML-KEM-1024 for key exchange."
 summary: "Select a CNSA 2.0 interop listener policy and verify authentication independently."
 last_verified: "2026-12-03"
 confidence: "primary"

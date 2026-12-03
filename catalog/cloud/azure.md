@@ -32,6 +32,21 @@ signatures:
 summary: "Azure is not fully post-quantum because Front Door’s hybrid viewer TLS stops at the edge and Key Vault certificate keys remain classical."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "www.microsoft.com"
+statements:
+  - url: "https://www.microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts/"
+    title: "Accelerating the quantum-safe timeline | Microsoft Security Blog"
+    publisher: "Microsoft Azure"
+    published: "2026-06-30"
+    accessed: "2026-12-03"
+    kind: "roadmap"
+    quote: "In response to these shifts, we are accelerating the Microsoft Quantum Safe Program (QSP) timeline and the goal is to transition products and services to PQC by 2029."
+    target_date: "2029"
 ---
 
 Azure is not fully post-quantum because Front Door’s hybrid viewer TLS stops at the edge and Key Vault certificate keys remain classical.
+
+## Official statements
+
+- [Accelerating the quantum-safe timeline &#124; Microsoft Security Blog](<https://www.microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts/>) · 2026-06-30 · Target 2029

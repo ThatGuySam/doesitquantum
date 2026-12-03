@@ -32,6 +32,18 @@ docs_url: "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blo
 docs_title: "ASP.NET, Kestrel and Schannel GA with TLS 1.3 Post-Quantum Cryptography"
 how_to_check: "On updated Windows enable a supported hybrid group in Schannel and confirm the SDK uses that TLS provider."
 effective: "Windows 11 / Server 2025 (GA announced 2026-07-14)"
+statements:
+  - url: "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/asp-net-kestrel-and-schannel-ga-with-tls-1-3-post-quantum-cryptography/4536649"
+    title: "ASP.NET, Kestrel and Schannel GA with TLS 1.3 Post-Quantum Cryptography | Microsoft Community Hub"
+    publisher: "Microsoft Azure"
+    published: "2026-07-14"
+    accessed: "2026-12-03"
+    kind: "announcement"
+    quote: "Hybrid TLS using ML-KEM key exchange groups is now generally available (GA) in Windows 11 and Windows Server 2025."
 ---
 
 On updated Windows enable a supported hybrid group in Schannel and confirm the SDK uses that TLS provider.
+
+## Official statements
+
+- [ASP.NET, Kestrel and Schannel GA with TLS 1.3 Post-Quantum Cryptography &#124; Microsoft Community Hub](<https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/asp-net-kestrel-and-schannel-ga-with-tls-1-3-post-quantum-cryptography/4536649>) · 2026-07-14

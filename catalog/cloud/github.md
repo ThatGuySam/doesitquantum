@@ -32,6 +32,20 @@ signatures:
 summary: "No. GitHub SSH supports hybrid key exchange and Actions OIDC still advertises RS256."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "github.blog"
+statements:
+  - url: "https://github.blog/changelog/2026-09-22-security-improvements-for-ssh/"
+    title: "Security improvements for SSH"
+    publisher: "GitHub"
+    published: "2026-09-22"
+    accessed: "2026-12-03"
+    kind: "release-notes"
+    quote: "We’re additionally supporting the post-quantum key exchange method mlkem768x25519-sha256 for SSH sessions on github.com and GitHub Enterprise Cloud with Data Residency, except for the U.S. region."
 ---
 
 No. GitHub SSH supports hybrid key exchange and Actions OIDC still advertises RS256.
+
+## Official statements
+
+- [Security improvements for SSH](<https://github.blog/changelog/2026-09-22-security-improvements-for-ssh/>) · 2026-09-22

@@ -32,6 +32,18 @@ how_to_check: "Verify TLS 1.3 is enabled in your certificate deployment and the 
 docs_url: "https://techdocs.akamai.com/property-mgr/docs/pqc-client-to-edge"
 docs_title: "Post Quantum Cryptography (PQC) Client to Edge"
 effective: "PQC Client to Edge"
+statements:
+  - url: "https://techdocs.akamai.com/property-mgr/docs/pqc-client-to-edge"
+    title: "Post Quantum Cryptography (PQC) Client to Edge"
+    publisher: "Akamai"
+    published: null
+    accessed: "2026-12-03"
+    kind: "documentation"
+    quote: "Post Quantum Cryptography (PQC) Client to Edge is enabled by default for all Enhanced TLS and Standard TLS hostnames."
 ---
 
 Enable TLS 1.3 on the certificate deployment and keep the PQC Client to Edge behavior enabled.
+
+## Official statements
+
+- [Post Quantum Cryptography &#40;PQC&#41; Client to Edge](<https://techdocs.akamai.com/property-mgr/docs/pqc-client-to-edge>) · read 2026-12-03
