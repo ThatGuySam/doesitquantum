@@ -1,6 +1,6 @@
 # First-party post-quantum evidence, round two
 
-Reviewed publisher material on December 3, 2026. The branch adds official statements to 18 more entries and changes 6 capability ratings so far. 278 entries marked as using public-key cryptography directly or indirectly still have at least one unresolved capability. The search notes record the scope of the checks and sources that need another pass.
+Reviewed publisher material on December 3, 2026. The branch adds official statements to 21 more entries and changes 7 capability ratings so far. 277 entries marked as using public-key cryptography directly or indirectly still have at least one unresolved capability. The search notes record the scope of the checks and sources that need another pass.
 
 ## Catalog counts
 
@@ -13,7 +13,7 @@ Stored statuses at baseline `cad589c` and at this checkpoint. Each capability is
 | crypto | 34 | 0 → 0 | 11 → 11 | 0 → 0 | 0 → 0 | 0 → 0 |
 | go | 136 | 1 → 1 | 40 → 40 | 0 → 0 | 40 → 40 | 0 → 0 |
 | messaging | 7 | 6 → 6 | 0 → 0 | 0 → 0 | 1 → 1 | 0 → 0 |
-| npm | 141 | 1 → 1 | 19 → 19 | 0 → 0 | 17 → 17 | 0 → 0 |
+| npm | 141 | 1 → 4 | 19 → 18 | 0 → 0 | 17 → 17 | 0 → 0 |
 | os | 45 | 9 → 14 | 4 → 4 | 10 → 10 | 24 → 24 | 0 → 0 |
 | pypi | 133 | 1 → 1 | 31 → 31 | 0 → 0 | 33 → 33 | 0 → 0 |
 | rubygems | 141 | 0 → 0 | 44 → 44 | 0 → 0 | 44 → 44 | 0 → 0 |
@@ -22,10 +22,11 @@ Stored statuses at baseline `cad589c` and at this checkpoint. Each capability is
 | tool | 49 | 12 → 19 | 4 → 4 | 1 → 1 | 18 → 16 | 0 → 0 |
 | vpn | 12 | 9 → 10 | 0 → 0 | 0 → 0 | 6 → 5 | 0 → 0 |
 | web | 1 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
-| **Total** | 962 | 124 → 142 | 187 → 186 | 20 → 21 | 242 → 237 | 1 → 1 |
+| **Total** | 962 | 124 → 145 | 187 → 185 | 20 → 21 | 242 → 237 | 1 → 1 |
 
 ## Changed ratings
 
+- [`npm/jwe`](<catalog/npm/jwe.md>) · key exchange · `unknown` → `not-applicable`. The source revision identified by the npm 1.0.0 release is a placeholder without a JWE implementation. [1](<https://raw.githubusercontent.com/dwyl/jwe/f566b53aa95b6b37a001b6bcb8eb68643579c084/README.md>)
 - [`runtime/dotnet`](<catalog/runtime/dotnet.md>) · key exchange · `unknown` → `needs-info`. SslStream inherits the system TLS provider. On Linux with stock OpenSSL 3.5 and default groups the library offers the hybrid; the .NET release alone does not identify the provider, policy or peer. [1](<https://learn.microsoft.com/en-us/dotnet/core/extensions/sslstream-troubleshooting>) · [2](<https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/>)
 - [`server/dropbear`](<catalog/server/dropbear.md>) · signatures · `unknown` → `not-pq`. The stock Dropbear SSH key utility documents classical private-key formats for the server and client. This rating covers SSH authentication in the documented build. [1](<https://raw.githubusercontent.com/mkj/dropbear/DROPBEAR_2025.87/manpages/dropbearkey.1>)
 - [`server/tectia-quantum-safe`](<catalog/server/tectia-quantum-safe.md>) · signatures · `unknown` → `not-pq`. The Tectia 6.6 and 7.0 administrator manuals list classical SSH host signatures for server authentication. [1](<https://docs.ssh.com/manuals/server-admin/66/serverauth-pk.html>) · [2](<https://docs.ssh.com/manuals/server-admin/70/serverauth-pk.html>)
@@ -72,3 +73,11 @@ The catalog has managed database and client-library entries. The lookup found no
 
 - PuTTY's current manual enumerates classical host key types and client key generation. libssh's tagged protocol tables enumerate classical authentication algorithms. Both still have separate hybrid key exchange. [PuTTY 0.84 manual](https://www.chiark.greenend.org.uk/~sgtatham/putty/0.84/htmldoc/Chapter4.html#config-ssh-hostkey-order) · [PuTTY releases](https://www.chiark.greenend.org.uk/~sgtatham/putty/changes.html) · [libssh algorithms](https://gitlab.com/libssh/libssh-mirror/-/raw/libssh-0.12.0/src/kex.c)
 - The Ente and I2P announcements establish different encryption paths and leave signatures open. 1Password's announcement concerns web-app TLS. GnuPG's stable announcement covers RFC 9980 encryption, while the tagged code leaves usable stable composite signing unverified. LibreSSL's release notes describe TLS key shares. The Mbed TLS documentation reviewed describes LMS verification and leaves stock hybrid TLS unresolved. [Ente Cast](https://ente.com/blog/first-steps-to-post-quantum/) · [I2P 2.11.0](https://www.i2p.net/en/blog/2026/02/09/i2p-2.11.0-release/) · [1Password](https://1password.com/blog/post-quantum-cryptography) · [GnuPG 2.5.24](https://lists.gnupg.org/pipermail/gnupg-announce/2026q3/000516.html) · [LibreSSL](https://raw.githubusercontent.com/libressl/portable/master/ChangeLog) · [Mbed TLS 4.1](https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-4.1.0/ChangeLog) · [Mbed TLS 4.2](https://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-4.2.0)
+
+## Package priorities
+
+Used the December 3 catalog ranking in [Popular Packages](https://github.com/ThatGuySam/notes-search/blob/main/docs/research/does-it-pq-2026-12-03/packages.md) as a discovery aid. Its npm and PyPI counts cover the last month. Crates and RubyGems use lifetime downloads. Go uses direct public-module requirements from the study as a proxy for adoption. See the search register for ranked packages whose transport depends on the runtime, application configuration, or credentials.
+
+### npm
+
+The top-ranked public-key-related packages are transport wrappers. Their release notes, documentation and transport code did not settle a package-wide PQ default. The signing entries have separate evidence from their own release notes. The published `jwe` package points to a source revision whose own README identifies it as unimplemented. [ws](https://github.com/websockets/ws) · [Undici TLS connection code](https://raw.githubusercontent.com/nodejs/undici/main/lib/core/connect.js) · [jose](https://github.com/panva/jose/releases/tag/v6.1.0) · [oauth4webapi](https://github.com/panva/oauth4webapi/releases/tag/v3.8.0) · [SimpleWebAuthn](https://github.com/MasterKale/SimpleWebAuthn/releases/tag/v14.0.0)

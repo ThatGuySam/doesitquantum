@@ -32,6 +32,20 @@ signatures:
 summary: "From 14.0.0, compatible registration paths prefer ML-DSA-44 when the authenticator supports it."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "github.com/masterkale"
+statements:
+  - url: "https://github.com/MasterKale/SimpleWebAuthn/releases/tag/v14.0.0"
+    title: "SimpleWebAuthn 14.0.0 release notes"
+    published: "2026-09-02"
+    accessed: "2026-12-03"
+    quote: "The PQC ML-DSA-44, ML-DSA-65, and ML-DSA-87 signature algorithms are now supported as passkey public key algorithms when the runtime supports them."
+    publisher: "SimpleWebAuthn"
+    kind: "release-notes"
 ---
 
 From 14.0.0, compatible registration paths prefer ML-DSA-44 when the authenticator supports it.
+
+## Official statements
+
+- [SimpleWebAuthn 14.0.0 release notes](<https://github.com/MasterKale/SimpleWebAuthn/releases/tag/v14.0.0>) · 2026-09-02

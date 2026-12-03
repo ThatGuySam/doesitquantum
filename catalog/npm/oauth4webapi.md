@@ -37,6 +37,20 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "github.com/panva"
+statements:
+  - url: "https://github.com/panva/oauth4webapi/releases/tag/v3.8.0"
+    title: "oauth4webapi 3.8.0 release notes"
+    published: "2025-08-27"
+    accessed: "2026-12-03"
+    quote: "support ML-DSA JWS Algorithm Identifiers"
+    publisher: "OAuth4WebAPI"
+    kind: "release-notes"
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.
+
+## Official statements
+
+- [oauth4webapi 3.8.0 release notes](<https://github.com/panva/oauth4webapi/releases/tag/v3.8.0>) · 2025-08-27
