@@ -6,33 +6,6 @@ separately and links to the evidence for both. [Browse the site](https://doesitq
 
 [Catalog](#catalog) · [CLI](#cli) · [Contribute](#contribute) · [Licences](#licences)
 
-## CLI
-
-The [CLI source and command reference](packages/cli/README.md) show how to scan
-local dependency manifests, look up catalog entries, and opt in to a TLS or
-SSH probe of a host you name. Run the CLI from this checkout with Bun.
-
-## Contribute
-
-Edit a Markdown entry under [`catalog/`](catalog/) and open a pull request with
-public evidence. The [contribution guide](CONTRIBUTING.md) explains the entry
-format, validation, and how to report corrections. Report vulnerabilities
-through the [private reporting process](SECURITY.md).
-
-## Licences
-
-The entries in `catalog/`, `changelog.jsonl`, and the generated catalog lists
-are licensed under [CC BY 4.0](LICENSE-DATA). Use the following attribution
-when reusing the data.
-
-> Does It Quantum, https://doesitquantum.com
-
-The code licence is [Apache-2.0](LICENSE).
-
-## Roadmap
-
-A Mac app to inspect binaries and app bundles for cryptography is planned.
-
 ## Catalog
 
 Post-quantum by default can require a compatible peer. Available with setup
@@ -43,17 +16,17 @@ verification date.
 
 <!-- BEGIN GENERATED CATALOG -->
 
-**878 entries across 12 ecosystems.**
+**880 entries across 13 ecosystems.**
 
 The icon in each row marks key exchange. The table shows counts for both capabilities.
 
 | Status | Key exchange | Signatures |
 | --- | ---: | ---: |
-| ✅ Post-quantum by default | 94 | 2 |
+| ✅ Post-quantum by default | 95 | 2 |
 | 🔶 Available with setup | 57 | 87 |
-| ❌ Not post-quantum | 58 | 102 |
+| ❌ Not post-quantum | 58 | 103 |
 | 🟠 Needs more info | 172 | 139 |
-| ➖ Not applicable | 467 | 443 |
+| ➖ Not applicable | 468 | 444 |
 | ❓ Unknown | 30 | 105 |
 
 ### Cloud
@@ -948,6 +921,7 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[Brave Browser](https://doesitquantum.com/tool/brave/)** · Key exchange: ✅ Post-quantum by default · Signatures: Unknown · [Entry](catalog/tool/brave.md)
 - **[curl / libcurl](https://doesitquantum.com/tool/curl/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/tool/curl.md)
 - **[DNSSEC](https://doesitquantum.com/tool/dnssec/)** · Key exchange: ➖ Not applicable · Signatures: Available with setup · [Entry](catalog/tool/dnssec.md)
+- **[Does It Quantum CLI](https://doesitquantum.com/tool/does-it-quantum-cli/)** · Key exchange: ➖ Not applicable · Signatures: Not applicable · [Entry](catalog/tool/does-it-quantum-cli.md)
 - **[Git &#40;HTTPS transport&#41;](https://doesitquantum.com/tool/git/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/tool/git.md)
 - **[GNU Wget](https://doesitquantum.com/tool/wget/)** · Key exchange: 🟠 Needs more info · Signatures: Unknown · [Entry](catalog/tool/wget.md)
 - **[GnuPG](https://doesitquantum.com/tool/gnupg/)** · Key exchange: 🔶 Available with setup since 2.5.0 · Signatures: Unknown · [Entry](catalog/tool/gnupg.md)
@@ -988,4 +962,35 @@ The icon in each row marks key exchange. The table shows counts for both capabil
 - **[WireGuard](https://doesitquantum.com/vpn/wireguard/)** · Key exchange: ❌ Not post-quantum · Signatures: Not applicable · [Entry](catalog/vpn/wireguard.md)
 - **[WireGuard protocol](https://doesitquantum.com/vpn/wireguard-protocol/)** · Key exchange: ❌ Not post-quantum · Signatures: Not applicable · [Entry](catalog/vpn/wireguard-protocol.md)
 
+### Websites
+
+- **[Does It Quantum](https://doesitquantum.com/web/does-it-quantum/)** · Key exchange: ✅ Post-quantum by default · Signatures: Not post-quantum · [Entry](catalog/web/does-it-quantum.md)
+
 <!-- END GENERATED CATALOG -->
+
+## CLI
+
+The [CLI source and command reference](packages/cli/README.md) show how to scan
+local dependency manifests, look up catalog entries, and opt in to a TLS or
+SSH probe of a host you name. Run the CLI from this checkout with Bun.
+
+## Contribute
+
+Edit a Markdown entry under [`catalog/`](catalog/) and open a pull request with
+public evidence. The [contribution guide](CONTRIBUTING.md) explains the entry
+format, validation, and how to report corrections. Report vulnerabilities
+through the [private reporting process](SECURITY.md).
+
+## Licences
+
+The entries in `catalog/`, `changelog.jsonl`, and the generated catalog lists
+are licensed under [CC BY 4.0](LICENSE-DATA). Use the following attribution
+when reusing the data.
+
+> Does It Quantum, https://doesitquantum.com
+
+The code licence is [Apache-2.0](LICENSE).
+
+## Roadmap
+
+A Mac app to inspect binaries and app bundles for cryptography is planned.
