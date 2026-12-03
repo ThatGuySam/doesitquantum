@@ -39,7 +39,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "use ML-DSA keys and signatures as described in [FIPS-204] in conjunction with JOSE and COSE"
-    - url: "https://www.iana.org/assignments/cose/cose.xhtml"
+    - url: "https://www.iana.org/assignments/cose"
       title: "CBOR Object Signing and Encryption (COSE)"
       published: null
       accessed: "2026-12-03"

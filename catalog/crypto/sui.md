@@ -20,7 +20,7 @@ signatures:
   status: "not-pq"
   since_version: null
   algorithm: "Ed25519, ECDSA (secp256k1 and secp256r1)"
-  note: "Sui's August 2026 plan targets SLH-DSA-SHA2-128s vaults for mainnet in 2026 and native ML-DSA-65 accounts for mainnet in Q1 2027, subject to review. The status covers currently documented native mainnet account signatures."
+  note: "Sui reports native ML-DSA-65 accounts on testnet. Mainnet account authentication is targeted for Q1 2027 and mainnet quantum-safe vaults for the first half of 2027. The rating covers native mainnet account signatures."
   sources:
     - url: "https://github.com/MystenLabs/ts-sdks/blob/main/packages/docs/content/sui/cryptography/keypairs.mdx"
       title: "Mysten Labs: Sui SDK keypairs"
@@ -31,7 +31,7 @@ signatures:
       title: "Sui: Making Sui Quantum Ready"
       published: "2026-08-06"
       accessed: "2026-12-03"
-      quote: "native account authentication on Mainnet targeted for Q1 2027."
+      quote: "native account authentication on Mainnet is targeted for Q1 2027."
 ---
 
 # Sui

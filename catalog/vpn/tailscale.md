@@ -17,7 +17,7 @@ key_exchange:
       title: "Tailscale v1.106.3 release notes"
       published: "2026-12-02"
       accessed: "2026-12-03"
-      quote: "WireGuard handshakes between supported peers include ML-KEM-768 (Noise IKhfs)"
+      quote: "WireGuard handshakes between peers on Tailscale v1.106 or later include ML-KEM-768 (Noise IKhfs)"
 signatures:
   status: "unknown"
   since_version: null
@@ -36,7 +36,7 @@ statements:
     published: "2026-12-02"
     accessed: "2026-12-03"
     kind: "release-notes"
-    quote: "WireGuard handshakes between supported peers include ML-KEM-768 (Noise IKhfs), protecting against store now, decrypt later post-quantum attacks."
+    quote: "WireGuard handshakes between peers on Tailscale v1.106 or later include ML-KEM-768 (Noise IKhfs)"
 ---
 
 Tailscale reports that v1.106.3 uses ML-KEM-768 by default for WireGuard key exchange when both peers support it.

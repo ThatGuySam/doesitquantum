@@ -13,7 +13,7 @@ key_exchange:
   algorithm: null
   note: "The connectivity settings do not identify a hybrid group."
   sources:
-    - url: "https://learn.microsoft.com/en-us/azure/azure-sql/database/connectivity-settings"
+    - url: "https://learn.microsoft.com/en-us/azure/azure-sql/database/connectivity-settings?view=azuresql"
       title: "Connectivity Settings - Azure SQL Database and SQL database in Fabric | Microsoft Learn"
       published: null
       accessed: "2026-12-03"
@@ -29,7 +29,7 @@ last_verified: "2026-12-03"
 confidence: "primary"
 responsibility: "shared"
 responsibility_note: "Azure operates the service. The customer configures its TLS minimum and selects a client driver."
-docs_url: "https://learn.microsoft.com/en-us/azure/azure-sql/database/connectivity-settings"
+docs_url: "https://learn.microsoft.com/en-us/azure/azure-sql/database/connectivity-settings?view=azuresql"
 docs_title: "Connectivity Settings - Azure SQL Database and SQL database in Fabric | Microsoft Learn"
 how_to_check: "Check the SQL driver and endpoint handshake before claiming hybrid TLS."
 ---

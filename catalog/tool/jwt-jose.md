@@ -24,7 +24,7 @@ signatures:
   algorithm: "ML-DSA"
   note: "RFC 9964 adds optional JWS algorithms."
   sources:
-    - url: "https://www.iana.org/assignments/jose/jose.xhtml"
+    - url: "https://www.iana.org/assignments/jose"
       title: "JSON Object Signing and Encryption (JOSE)"
       published: null
       accessed: "2026-12-03"

@@ -13,7 +13,7 @@ key_exchange:
   algorithm: null
   note: "The published cipher suites do not identify hybrid groups."
   sources:
-    - url: "https://fly.io/docs/networking/tls/"
+    - url: "https://docs.fly.io/networking/tls"
       title: "TLS Support - Fly.io"
       published: null
       accessed: "2026-12-03"
@@ -43,7 +43,7 @@ summary: "Verify the negotiated group on the specific Fly Proxy endpoint."
 last_verified: "2026-12-03"
 confidence: "primary"
 responsibility: "provider-managed"
-docs_url: "https://fly.io/docs/networking/tls/"
+docs_url: "https://docs.fly.io/networking/tls"
 docs_title: "TLS Support - Fly.io"
 how_to_check: "Verify the negotiated group on the specific Fly Proxy endpoint."
 ---

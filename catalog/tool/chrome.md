@@ -34,7 +34,7 @@ signatures:
   algorithm: null
   note: "The Chrome Root Store’s published MTC plan does not establish a default PQ certificate chain."
   sources:
-    - url: "https://security.googleblog.com/2026/02/cultivating-robust-and-efficient.html"
+    - url: "https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/"
       title: "Cultivating a robust and efficient quantum-safe HTTPS"
       published: null
       accessed: "2026-12-03"
@@ -46,7 +46,7 @@ statement_hosts:
   - "blog.google"
   - "security.googleblog.com"
 statements:
-  - url: "https://security.googleblog.com/2026/02/cultivating-robust-and-efficient.html"
+  - url: "https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/"
     title: "Cultivating a robust and efficient quantum-safe HTTPS"
     publisher: "Google"
     published: "2026-02-27"
@@ -66,5 +66,5 @@ Check the TLS group separately from the browser’s certificate trust policy.
 
 ## Official statements
 
-- [Cultivating a robust and efficient quantum-safe HTTPS](<https://security.googleblog.com/2026/02/cultivating-robust-and-efficient.html>) · 2026-02-27
+- [Cultivating a robust and efficient quantum-safe HTTPS](<https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/>) · 2026-02-27
 - [Advancing Our Amazing Bet on Asymmetric Cryptography](<https://blog.google/chromium/advancing-our-amazing-bet-on-asymmetric/>) · 2024-05-23

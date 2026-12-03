@@ -18,7 +18,7 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "Edge offers a key share prediction for hybrid ML-KEM (codepoint 0x11EC)."
-    - url: "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/postquantumkeyagreementenabled"
+    - url: "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/PostQuantumKeyAgreementEnabled"
       title: "Microsoft Edge Browser Policy Documentation PostQuantumKeyAgreementEnabled | Microsoft Learn"
       published: null
       accessed: "2026-12-03"
@@ -35,7 +35,7 @@ confidence: "primary"
 statement_hosts:
   - "learn.microsoft.com"
 statements:
-  - url: "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/postquantumkeyagreementenabled"
+  - url: "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/PostQuantumKeyAgreementEnabled"
     title: "Microsoft Edge Browser Policy Documentation PostQuantumKeyAgreementEnabled"
     publisher: "Microsoft"
     published: null
@@ -48,4 +48,4 @@ Check Edge policy and version independently of the Windows Schannel configuratio
 
 ## Official statements
 
-- [Microsoft Edge Browser Policy Documentation PostQuantumKeyAgreementEnabled](<https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/postquantumkeyagreementenabled>) · read 2026-12-03
+- [Microsoft Edge Browser Policy Documentation PostQuantumKeyAgreementEnabled](<https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/PostQuantumKeyAgreementEnabled>) · read 2026-12-03

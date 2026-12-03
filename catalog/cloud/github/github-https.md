@@ -13,7 +13,7 @@ key_exchange:
   algorithm: null
   note: "GitHub documents its HTTPS SHA-1 retirement and separate SSH hybrid rollout. Neither establishes the HTTPS key exchange, and there is no reproducible transcript for the inherited claim."
   sources:
-    - url: "https://github.blog/changelog/2026-04-20-sunsetting-sha-1-in-https-on-github/"
+    - url: "https://blog.github.com/changelog/2026-04-20-sunsetting-sha-1-in-https-on-github/"
       title: "GitHub’s HTTPS SHA-1 retirement"
       published: "2026-04-20"
       accessed: "2026-12-03"
@@ -24,7 +24,7 @@ signatures:
   algorithm: null
   note: "The SHA-1 retirement gives no current certificate signature list, and the inherited handshake lacks a reproducible transcript."
   sources:
-    - url: "https://github.blog/changelog/2026-04-20-sunsetting-sha-1-in-https-on-github/"
+    - url: "https://blog.github.com/changelog/2026-04-20-sunsetting-sha-1-in-https-on-github/"
       title: "GitHub’s HTTPS SHA-1 retirement"
       published: "2026-04-20"
       accessed: "2026-12-03"

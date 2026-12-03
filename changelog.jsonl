@@ -120,3 +120,4 @@
 {"date":"2026-12-03","id":"@hpke/core","ecosystem":"npm","type":"added","summary":"Use a compatible HPKE extension to select a post-quantum KEM."}
 {"date":"2026-12-03","id":"@hpke/hybridkem-x-wing","ecosystem":"npm","type":"added","summary":"Install and select the X-Wing KEM explicitly."}
 {"date":"2026-12-03","id":"github.com/ProtonMail/go-crypto","ecosystem":"go","type":"added","summary":"Version 1.5.0 adds opt-in OpenPGP ML-KEM, ML-DSA and SLH-DSA."}
+{"date":"2026-12-03","id":"github.com/coreos/go-oidc/v3","ecosystem":"go","type":"status","capability":"signatures","from":"not-pq","to":"pq-opt-in","summary":"Build with Go 1.27 or later. Verify tokens from an issuer that advertises and uses ML-DSA, or select it in SupportedSigningAlgs."}

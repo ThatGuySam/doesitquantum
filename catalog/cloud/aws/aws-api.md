@@ -18,22 +18,17 @@ key_exchange:
       published: "2025-04-07"
       accessed: "2026-12-03"
       quote: "AWS service HTTPS endpoints will be responsible for selecting ML-KEM when offered by clients."
-    - url: "https://kms.us-east-1.amazonaws.com/"
-      title: "observed handshake"
-      published: "2026-12-03"
+    - url: "https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html"
+      title: "Using hybrid post-quantum TLS with AWS KMS"
+      published: null
       accessed: "2026-12-03"
-      quote: "Negotiated TLS1.3 group: X25519MLKEM768"
+      quote: "this field shows a hybrid algorithm such as X25519MLKEM768."
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "The sampled peer authenticated classically. Other signing algorithms were not established."
-  sources:
-    - url: "https://kms.us-east-1.amazonaws.com/"
-      title: "observed handshake"
-      published: "2026-12-03"
-      accessed: "2026-12-03"
-      quote: "Signature type: rsa_pss_rsae_sha256"
+  note: "The reviewed AWS documentation establishes hybrid key exchange. The KMS, ACM and Secrets Manager TLS certificate signature policies remain unverified."
+  sources: []
 summary: "Use a hybrid-capable client and check the AWS readiness table for the service, region and FIPS endpoint."
 last_verified: "2026-12-03"
 confidence: "primary"

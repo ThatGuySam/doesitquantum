@@ -13,7 +13,7 @@ key_exchange:
   algorithm: "X25519MLKEM768"
   note: "inherits from: nss; 131 stable disabled the draft preference, 132 enables desktop final ML-KEM, 135 enables desktop HTTP/3 and 145 enables Android."
   sources:
-    - url: "https://www.mozilla.org/en-US/firefox/132.0/releasenotes/"
+    - url: "https://www.firefox.com/en-US/firefox/132.0/releasenotes/"
       title: "Firefox 132.0, See All New Features, Updates and Fixes"
       published: null
       accessed: "2026-12-03"
@@ -49,8 +49,9 @@ last_verified: "2026-12-03"
 confidence: "primary"
 statement_hosts:
   - "www.mozilla.org"
+  - "www.firefox.com"
 statements:
-  - url: "https://www.mozilla.org/en-US/firefox/132.0/releasenotes/"
+  - url: "https://www.firefox.com/en-US/firefox/132.0/releasenotes/"
     title: "Firefox 132.0 Release Notes"
     publisher: "Mozilla"
     published: "2024-10-29"
@@ -63,4 +64,4 @@ Check the Firefox version, platform and transport.
 
 ## Official statements
 
-- [Firefox 132.0 Release Notes](<https://www.mozilla.org/en-US/firefox/132.0/releasenotes/>) · 2024-10-29
+- [Firefox 132.0 Release Notes](<https://www.firefox.com/en-US/firefox/132.0/releasenotes/>) · 2024-10-29

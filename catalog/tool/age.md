@@ -23,7 +23,7 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "change the age-keygen and rage-keygen default to post-quantum keys."
-    - url: "https://age-encryption.org/v1"
+    - url: "https://github.com/C2SP/C2SP/blob/main/age.md"
       title: "C2SP/age.md at main · C2SP/C2SP · GitHub"
       published: null
       accessed: "2026-12-03"
@@ -34,7 +34,7 @@ signatures:
   algorithm: null
   note: "The core file format encrypts to recipients and authenticates ciphertext with symmetric primitives."
   sources:
-    - url: "https://age-encryption.org/v1"
+    - url: "https://github.com/C2SP/C2SP/blob/main/age.md"
       title: "C2SP/age.md at main · C2SP/C2SP · GitHub"
       published: null
       accessed: "2026-12-03"

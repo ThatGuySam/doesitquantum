@@ -13,7 +13,7 @@ key_exchange:
   algorithm: "X25519MLKEM768"
   note: ""
   sources:
-    - url: "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/cloudflared-parameters/run-parameters/"
+    - url: "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/"
       title: "Tunnel run parameters · Cloudflare One docs"
       published: null
       accessed: "2026-12-03"
@@ -37,10 +37,10 @@ responsibility_note: "Cloudflare manages its endpoint. The customer runs cloudfl
 effective: "QUIC"
 console_url: "https://dash.cloudflare.com/?to=/:account/tunnels"
 how_to_check: "Check that your tunnel uses QUIC and whether the fallback setting permits classical key exchange."
-docs_url: "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/cloudflared-parameters/run-parameters/"
+docs_url: "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/"
 docs_title: "Tunnel run parameters · Cloudflare One docs"
 statements:
-  - url: "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/cloudflared-parameters/run-parameters/"
+  - url: "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/"
     title: "Tunnel run parameters · Cloudflare One docs"
     publisher: "Cloudflare"
     published: null
@@ -53,4 +53,4 @@ Use QUIC and set --post-quantum if classical fallback is unacceptable.
 
 ## Official statements
 
-- [Tunnel run parameters · Cloudflare One docs](<https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/cloudflared-parameters/run-parameters/>) · read 2026-12-03
+- [Tunnel run parameters · Cloudflare One docs](<https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/>) · read 2026-12-03
