@@ -8,28 +8,30 @@ vendor: "GitHub"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "not-pq"
+  status: "unknown"
   since_version: null
   algorithm: null
-  note: "registry.npmjs.org negotiated TLS 1.2 with X25519 and refused a TLS 1.3 handshake from the test client. One client, one day; re-test before relying on it."
+  note: "npm documents the public registry URL. Its current TLS group is unverified, and the inherited handshake lacks a reproducible transcript."
   sources:
-    - url: "https://registry.npmjs.org/"
-      title: "Observed handshake from one Linux client (OpenSSL 3.6.5): TLS 1.2 with X25519; TLS 1.3 offer refused"
+    - url: "https://docs.npmjs.com/cli/v11/using-npm/registry/"
+      title: "npm registry documentation"
       published: null
-      accessed: "2026-12-02"
+      accessed: "2026-12-03"
+      quote: "npm is configured to use the npm public registry at https://registry.npmjs.org by default."
 signatures:
   status: "not-pq"
   since_version: null
-  algorithm: null
-  note: "ECDSA P-256 certificate."
+  algorithm: "ECDSA P-256"
+  note: "npm publicly documents ECDSA P-256 for registry package signatures. This scope is package signing."
   sources:
-    - url: "https://registry.npmjs.org/"
-      title: "Observed handshake from one Linux client (OpenSSL 3.6.5): ecdsa_secp256r1_sha256 signature"
+    - url: "https://docs.npmjs.com/about-registry-signatures/"
+      title: "About ECDSA registry signatures"
       published: null
-      accessed: "2026-12-02"
-summary: "When last checked, the registry endpoint was classical. Nothing a user can change."
+      accessed: "2026-12-03"
+      quote: "only ecdsa-sha2-nistp256 is currently supported by the npm CLI"
+summary: "npm documents classical ECDSA package signatures. The registry HTTPS key exchange remains unknown."
 last_verified: "2026-12-03"
-confidence: "observed"
+confidence: "primary"
 responsibility: "provider-managed"
 check:
   - kind: "tls"
@@ -39,4 +41,4 @@ docs_url: "https://docs.npmjs.com/cli/v11/using-npm/registry/"
 docs_title: "npm registry documentation"
 ---
 
-When last checked, the registry endpoint was classical. Nothing a user can change.
+npm documents classical ECDSA package signatures. The registry HTTPS key exchange remains unknown.

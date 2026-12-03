@@ -8,28 +8,30 @@ vendor: "Stripe"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "not-pq"
+  status: "unknown"
   since_version: null
   algorithm: null
-  note: "api.stripe.com negotiated plain X25519 and refused a hybrid-only offer. One client, one day; re-test before relying on it."
+  note: "Stripe requires HTTPS, but the first-party pages read did not specify the offered TLS groups. The inherited claim lacks a reproducible transcript."
   sources:
-    - url: "https://api.stripe.com/"
-      title: "Observed handshake from one Linux client (OpenSSL 3.6.5): default handshake negotiated X25519; a hybrid-only offer was refused"
+    - url: "https://docs.stripe.com/api"
+      title: "Stripe API reference"
       published: null
-      accessed: "2026-12-02"
+      accessed: "2026-12-03"
+      quote: "Make all API requests over HTTPS."
 signatures:
-  status: "not-pq"
+  status: "unknown"
   since_version: null
   algorithm: null
-  note: "RSA certificate."
+  note: "Stripe’s API documentation gives no certificate signature policy. The inherited claim lacks a reproducible transcript."
   sources:
-    - url: "https://api.stripe.com/"
-      title: "Observed handshake from one Linux client (OpenSSL 3.6.5): rsa_pss_rsae_sha256 signature"
+    - url: "https://docs.stripe.com/api"
+      title: "Stripe API reference"
       published: null
-      accessed: "2026-12-02"
-summary: "When last checked, the API endpoint was classical. Nothing a customer can change."
+      accessed: "2026-12-03"
+      quote: "Make all API requests over HTTPS."
+summary: "Stripe requires HTTPS for the public API. Its current TLS groups and certificate signatures remain unknown."
 last_verified: "2026-12-03"
-confidence: "observed"
+confidence: "primary"
 responsibility: "provider-managed"
 check:
   - kind: "tls"
@@ -39,4 +41,4 @@ docs_url: "https://docs.stripe.com/api/authentication"
 docs_title: "Stripe API reference"
 ---
 
-When last checked, the API endpoint was classical. Nothing a customer can change.
+Stripe requires HTTPS for the public API. Its current TLS groups and certificate signatures remain unknown.

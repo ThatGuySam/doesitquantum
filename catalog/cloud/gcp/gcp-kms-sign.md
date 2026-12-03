@@ -31,7 +31,7 @@ signatures:
       quote: "ML-DSA-44, ML-DSA-65, ML-DSA-87 (or their external-μ variants) and SLH-DSA-SHA2-128s"
 summary: "Create a PQ signing key and update consumers to verify the chosen algorithm."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 responsibility: "customer-configured"
 docs_url: "https://docs.cloud.google.com/kms/docs/release-notes"
 docs_title: "Cloud KMS release notes | Cloud Key Management Service | Google Cloud Documentation"

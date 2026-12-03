@@ -22,7 +22,7 @@ signatures:
   status: "needs-info"
   since_version: null
   algorithm: null
-  note: "AWS says the policies support post-quantum signatures, but its ALB policy and listener certificate documentation does not identify a usable post-quantum certificate."
+  note: "AWS announces post-quantum signature support for the policies. Its listener documentation lists RSA and ECDSA certificates and leaves the applicable post-quantum certificate unspecified."
   sources:
     - url: "https://aws.amazon.com/about-aws/whats-new/2026/11/alb-cnsa-2-0-tls-policies/"
       title: "AWS Application Load Balancer now supports CNSA 2.0 interoperable TLS policies - AWS"
@@ -34,6 +34,11 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "The CNSA 2.0 interop policies use ML-KEM-1024 for key exchange."
+    - url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/https-listener-certificates.html"
+      title: "AWS ALB listener certificates"
+      published: null
+      accessed: "2026-12-03"
+      quote: "supports RSA certificates with 2048, 3072, and 4096-bit key lengths, and all ECDSA"
 summary: "Select a CNSA 2.0 interop listener policy and verify authentication independently."
 last_verified: "2026-12-03"
 confidence: "primary"

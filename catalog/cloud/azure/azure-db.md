@@ -26,7 +26,7 @@ signatures:
   sources: []
 summary: "Check the SQL driver and endpoint handshake before claiming hybrid TLS."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 responsibility: "shared"
 responsibility_note: "Azure operates the service. The customer configures its TLS minimum and selects a client driver."
 docs_url: "https://learn.microsoft.com/en-us/azure/azure-sql/database/connectivity-settings"

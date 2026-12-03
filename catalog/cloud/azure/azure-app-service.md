@@ -10,21 +10,26 @@ uses_public_key_crypto: "yes"
 key_exchange:
   status: "needs-info"
   since_version: null
-  algorithm: null
-  note: "Automatic where deployed since November 9, 2026, with regional completion unverified."
+  algorithm: "X25519MLKEM768"
+  note: "Microsoft documents automatic negotiation on supporting App Service front ends. Its December 2 update still describes a rollout without a completion date."
   sources:
-    - url: "https://azure.github.io/AppService/2026/11/09/post-quantum-tls-app-service-azure-functions.html"
-      title: "Preparing Azure App Service and Azure Functions TLS for post-quantum cryptography - Azure App Service"
-      published: "2026-11-09"
+    - url: "https://learn.microsoft.com/en-us/azure/app-service/overview-tls"
+      title: "TLS in Azure App Service"
+      published: null
       accessed: "2026-12-03"
-      quote: "beginning a phased rollout of support for the TLS 1.3 hybrid key exchange group X25519MLKEM768"
+      quote: "When both the TLS 1.3 client and App Service front end support the group, they negotiate it automatically."
+    - url: "https://learn.microsoft.com/en-us/azure/azure-functions/security-concepts"
+      title: "Securing Azure Functions"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Clients that support TLS 1.3 and the hybrid group can negotiate it automatically"
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
   note: "No verified post-quantum signing status for this scope."
   sources: []
-summary: "Check the handshake for the specific app during the phased rollout."
+summary: "Compatible TLS 1.3 clients negotiate a hybrid with supporting public Azure front ends. Check the specific App Service hostname during rollout."
 last_verified: "2026-12-03"
 confidence: "primary"
 responsibility: "provider-managed"
@@ -58,7 +63,7 @@ statements:
     quote: "When both the TLS 1.3 client and App Service front end support the group, they negotiate it automatically."
 ---
 
-Check the handshake for the specific app during the phased rollout.
+Compatible TLS 1.3 clients negotiate a hybrid with supporting public Azure front ends. Check the specific App Service hostname during rollout.
 
 ## Official statements
 

@@ -26,7 +26,7 @@ signatures:
   sources: []
 summary: "Identify the TLS library bundled with the installed Azure CLI and verify the destination group."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 responsibility: "customer-configured"
 docs_url: "https://github.com/Azure/azure-cli/blob/dev/src/azure-cli/requirements.py3.windows.txt"
 docs_title: "Azure CLI Python dependencies for Windows"

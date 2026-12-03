@@ -8,28 +8,30 @@ vendor: "GitHub"
 parent: "github"
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "not-pq"
+  status: "unknown"
   since_version: null
   algorithm: null
-  note: "github.com and api.github.com negotiated plain X25519 and refused a hybrid-only offer. One client, one day; re-test before relying on it."
+  note: "GitHub documents its HTTPS SHA-1 retirement and separate SSH hybrid rollout. Neither establishes the HTTPS key exchange, and there is no reproducible transcript for the inherited claim."
   sources:
-    - url: "https://github.com/"
-      title: "Observed handshake from one Linux client (OpenSSL 3.6.5): default handshake negotiated X25519; a hybrid-only offer was refused"
-      published: null
-      accessed: "2026-12-02"
+    - url: "https://github.blog/changelog/2026-04-20-sunsetting-sha-1-in-https-on-github/"
+      title: "GitHub’s HTTPS SHA-1 retirement"
+      published: "2026-04-20"
+      accessed: "2026-12-03"
+      quote: "This impacts browsers that are used to view the GitHub website, any software that uses the GitHub API, and Git clients that push and pull over HTTPS."
 signatures:
-  status: "not-pq"
+  status: "unknown"
   since_version: null
   algorithm: null
-  note: "ECDSA P-256 certificate."
+  note: "The SHA-1 retirement gives no current certificate signature list, and the inherited handshake lacks a reproducible transcript."
   sources:
-    - url: "https://github.com/"
-      title: "Observed handshake from one Linux client (OpenSSL 3.6.5): ecdsa_secp256r1_sha256 signature"
-      published: null
-      accessed: "2026-12-02"
-summary: "When last checked, HTTPS to GitHub was classical. Git over SSH was hybrid."
+    - url: "https://github.blog/changelog/2026-04-20-sunsetting-sha-1-in-https-on-github/"
+      title: "GitHub’s HTTPS SHA-1 retirement"
+      published: "2026-04-20"
+      accessed: "2026-12-03"
+      quote: "This impacts browsers that are used to view the GitHub website, any software that uses the GitHub API, and Git clients that push and pull over HTTPS."
+summary: "GitHub documents HTTPS protocol changes. The current HTTPS key exchange and certificate signatures are unverified."
 last_verified: "2026-12-03"
-confidence: "observed"
+confidence: "primary"
 responsibility: "provider-managed"
 check:
   - kind: "tls"
@@ -40,4 +42,4 @@ check:
     port: 443
 ---
 
-When last checked, HTTPS to GitHub was classical. Git over SSH was hybrid.
+GitHub documents HTTPS protocol changes. The current HTTPS key exchange and certificate signatures are unverified.

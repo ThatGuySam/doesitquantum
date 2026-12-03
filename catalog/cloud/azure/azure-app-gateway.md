@@ -26,7 +26,7 @@ signatures:
   sources: []
 summary: "Check the TLS group at the gateway frontend and backend independently."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 responsibility: "shared"
 responsibility_note: "Azure manages the gateway. The customer configures its TLS policy and backend."
 docs_url: "https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-ssl-policy-overview"

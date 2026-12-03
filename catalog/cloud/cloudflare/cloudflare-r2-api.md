@@ -26,7 +26,7 @@ signatures:
   sources: []
 summary: "Check the account-specific S3 API endpoint separately from the documented public bucket edge."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 responsibility: "provider-managed"
 docs_url: "https://developers.cloudflare.com/r2/api/s3/api/"
 docs_title: "S3 API compatibility · Cloudflare R2 docs"

@@ -8,25 +8,30 @@ vendor: "Akamai"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "unknown"
+  status: "needs-info"
   since_version: null
   algorithm: null
-  note: "Incoming and outgoing connections have different defaults."
+  note: "Akamai enables hybrid key exchange for eligible client-to-edge connections by default. The separate edge-to-custom-origin behavior must be enabled."
   sources:
-    - url: "https://techdocs.akamai.com/property-mgr/docs/pqc-client-to-edge"
-      title: "Post Quantum Cryptography (PQC) Client to Edge"
+    - url: "https://techdocs.akamai.com/property-mgr/reference/ga-pqc-client-to-edge"
+      title: "Akamai Property Manager client-to-edge behavior"
       published: null
       accessed: "2026-12-03"
-      quote: "enabled by default for all Enhanced TLS and Standard TLS hostnames"
+      quote: "PQC is enabled by default for Enhanced TLS and Standard TLS hostnames."
+    - url: "https://techdocs.akamai.com/property-mgr/docs/pqc-origin"
+      title: "Akamai Property Manager origin behavior"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Post Quantum Cryptography (PQC) to Origin is disabled by default."
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
   note: "No verified post-quantum signing status for this scope."
   sources: []
-summary: "No. Akamai enables hybrid viewer TLS on eligible hostnames and requires a setting for origin TLS."
+summary: "Akamai defaults to hybrid key exchange at eligible viewer endpoints. Enable the origin behavior separately."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 statement_hosts:
   - "techdocs.akamai.com"
   - "www.akamai.com"
@@ -55,7 +60,7 @@ statements:
     quote: "Post Quantum Cryptography (PQC) Client to Edge is enabled by default for all Enhanced TLS and Standard TLS hostnames."
 ---
 
-No. Akamai enables hybrid viewer TLS on eligible hostnames and requires a setting for origin TLS.
+Akamai defaults to hybrid key exchange at eligible viewer endpoints. Enable the origin behavior separately.
 
 ## Official statements
 

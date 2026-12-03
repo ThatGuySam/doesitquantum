@@ -14,19 +14,24 @@ key_exchange:
   note: "No verified key agreement for this scope."
   sources: []
 signatures:
-  status: "unknown"
+  status: "not-pq"
   since_version: null
-  algorithm: null
-  note: "The documented TLS 1.3 change covers ECDSA."
+  algorithm: "ECDSA or RSA"
+  note: "Cloudflare documents ECDSA for TLS 1.3 with Keyless certificates and RSA with up to TLS 1.2."
   sources:
-    - url: "https://developers.cloudflare.com/changelog/post/2026-10-30-keyless-ssl-tls13-ecdsa/"
-      title: "Keyless SSL supports TLS 1.3 with ECDSA certificates · Changelog"
+    - url: "https://developers.cloudflare.com/ssl/keyless-ssl/"
+      title: "Cloudflare Keyless SSL limitations"
       published: null
       accessed: "2026-12-03"
-      quote: "your private keys stay on your own key server"
+      quote: "TLS 1.3 is supported for Keyless SSL with ECDSA certificates."
+    - url: "https://developers.cloudflare.com/ssl/keyless-ssl/"
+      title: "Cloudflare Keyless SSL limitations"
+      published: null
+      accessed: "2026-12-03"
+      quote: "Keyless SSL connections that use RSA certificates negotiate up to TLS 1.2."
 summary: "Treat Keyless SSL as delegated TLS signing and verify supported keys on both sides."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 responsibility: "shared"
 responsibility_note: "Cloudflare operates the TLS edge. A separate key server performs signing."
 docs_url: "https://developers.cloudflare.com/changelog/post/2026-10-30-keyless-ssl-tls13-ecdsa/"

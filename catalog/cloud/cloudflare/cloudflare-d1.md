@@ -8,30 +8,35 @@ vendor: "Cloudflare"
 parent: "cloudflare"
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "unknown"
+  status: "needs-info"
   since_version: null
   algorithm: null
-  note: "Cloudflare gives a partial internal rollout with no D1-specific handshake."
+  note: "Cloudflare places the Worker-to-D1 connection in the internal network rollout and gives no D1-specific completion date."
   sources:
     - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
-      title: "PQC in Cloudflare products · Cloudflare SSL/TLS docs"
+      title: "PQC in Cloudflare products"
       published: null
       accessed: "2026-12-03"
-      quote: "that connection is governed by the Cloudflare internal network section"
+      quote: "When a Worker fetches data from a backend storage service (D1, KV, Durable Objects, R2, Workers AI, Hyperdrive, and similar), that connection is governed by the Cloudflare internal network section."
+    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/#cloudflare-internal-network"
+      title: "Cloudflare internal network"
+      published: null
+      accessed: "2026-12-03"
+      quote: "A long tail of services is still in the process of being upgraded."
 signatures:
   status: "not-pq"
   since_version: null
   algorithm: null
-  note: "Cloudflare groups Worker-to-D1 binding traffic under its internal network, where the migration matrix lists post-quantum signatures as unavailable."
+  note: "Cloudflare places this binding in the internal network matrix, where post-quantum signatures are listed as unavailable."
   sources:
     - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/#cloudflare-internal-network"
-      title: "PQC in Cloudflare products · Cloudflare SSL/TLS docs"
+      title: "Cloudflare internal network"
       published: null
       accessed: "2026-12-03"
-      quote: "Not yet"
+      quote: "Signatures Not yet"
 summary: "Use the binding and ask for D1-specific evidence before making a database transport claim."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 responsibility: "provider-managed"
 docs_url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
 how_to_check: "Use the binding and ask for D1-specific evidence before making a database transport claim."

@@ -18,6 +18,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "Most internal connections have been migrated to X25519MLKEM768."
+    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/#cloudflare-internal-network"
+      title: "Cloudflare internal network"
+      published: null
+      accessed: "2026-12-03"
+      quote: "A long tail of services is still in the process of being upgraded."
 signatures:
   status: "not-pq"
   since_version: null

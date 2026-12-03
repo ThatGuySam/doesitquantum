@@ -11,18 +11,13 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Peer reset before negotiation. timeout 9 openssl s_client -connect management.azure.com:443 -servername management.azure.com -verify_hostname management.azure.com -verify_return_error -groups X25519MLKEM768 -tls1_3 -brief </dev/null"
+  note: "Microsoft documents the TLS-version floor for Resource Manager. The older connection reset yielded no negotiated group."
   sources:
-    - url: "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/control-plane-and-data-plane"
-      title: "Control plane and data plane operations - Azure Resource Manager | Microsoft Learn"
+    - url: "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tls-support"
+      title: "Azure Resource Manager TLS version support"
       published: null
       accessed: "2026-12-03"
-      quote: "For Azure global, the URL is https://management.azure.com"
-    - url: "https://management.azure.com/"
-      title: "observed handshake"
-      published: "2026-12-03"
-      accessed: "2026-12-03"
-      quote: "write:errno=104"
+      quote: "Azure Resource Manager will no longer support TLS 1.1 or earlier."
 signatures:
   status: "unknown"
   since_version: null
@@ -31,7 +26,7 @@ signatures:
   sources: []
 summary: "Check Resource Manager independently of Front Door when assessing Azure API traffic."
 last_verified: "2026-12-03"
-confidence: "observed"
+confidence: "primary"
 responsibility: "provider-managed"
 check:
   - kind: "tls"

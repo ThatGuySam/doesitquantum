@@ -26,7 +26,7 @@ signatures:
   sources: []
 summary: "Assess the internal service protocol separately from link encryption."
 last_verified: "2026-12-03"
-confidence: "unverified"
+confidence: "primary"
 responsibility: "provider-managed"
 docs_url: "https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-overview"
 docs_title: "Azure encryption overview | Microsoft Learn"
