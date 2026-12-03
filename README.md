@@ -25,9 +25,9 @@ The first icon marks the headline answer. Key exchange decides the answer, or si
 | ✅ Post-quantum by default | 127 | 118 | 13 |
 | 🔶 Available with setup | 86 | 64 | 107 |
 | ❌ Not post-quantum | 97 | 65 | 137 |
-| 🟠 Needs more info | 16 | 17 | 3 |
+| 🟠 Needs more info | 19 | 20 | 3 |
 | ➖ Not applicable | 437 | 508 | 461 |
-| ❓ Unknown | 193 | 190 | 241 |
+| ❓ Unknown | 190 | 187 | 241 |
 | 🟡 Partly | 6 | — | — |
 
 ### Cloud
@@ -859,7 +859,7 @@ The first icon marks the headline answer. Key exchange decides the answer, or si
 - ➖ **[http](https://doesitquantum.com/crates/http/)** · Key exchange: not applicable · ➖ Signatures: not applicable · [Entry](catalog/crates/http.md)
 - ➖ **[http-body](https://doesitquantum.com/crates/http-body/)** · Key exchange: not applicable · ➖ Signatures: not applicable · [Entry](catalog/crates/http-body.md)
 - ➖ **[hyper](https://doesitquantum.com/crates/hyper/)** · Key exchange: not applicable · ➖ Signatures: not applicable · [Entry](catalog/crates/hyper.md)
-- ❓ **[hyper-rustls](https://doesitquantum.com/crates/hyper-rustls/)** · Key exchange: unknown · ❓ Signatures: unknown · [hyper-rustls package manifest](<https://raw.githubusercontent.com/rustls/hyper-rustls/main/Cargo.toml>) · [Entry](catalog/crates/hyper-rustls.md)
+- 🟠 **[hyper-rustls](https://doesitquantum.com/crates/hyper-rustls/)** · Key exchange: needs more info · ❓ Signatures: unknown · [hyper-rustls package manifest](<https://raw.githubusercontent.com/rustls/hyper-rustls/main/Cargo.toml>) · [Rustls 0.23.48 release notes](<https://github.com/rustls/rustls/releases/tag/v/0.23.48>) · [Entry](catalog/crates/hyper-rustls.md)
 - ➖ **[idna](https://doesitquantum.com/crates/idna/)** · Key exchange: not applicable · ➖ Signatures: not applicable · [Entry](catalog/crates/idna.md)
 - ➖ **[indexmap](https://doesitquantum.com/crates/indexmap/)** · Key exchange: not applicable · ➖ Signatures: not applicable · [Entry](catalog/crates/indexmap.md)
 - ➖ **[itertools](https://doesitquantum.com/crates/itertools/)** · Key exchange: not applicable · ➖ Signatures: not applicable · [Entry](catalog/crates/itertools.md)
@@ -892,7 +892,7 @@ The first icon marks the headline answer. Key exchange decides the answer, or si
 - 🔶 **[pqcrypto-mldsa](https://doesitquantum.com/crates/pqcrypto-mldsa/)** · Key exchange: not applicable · 🔶 Signatures: available with setup since 0.1.0 · [Entry](catalog/crates/pqcrypto-mldsa.md)
 - 🔶 **[pqcrypto-mlkem](https://doesitquantum.com/crates/pqcrypto-mlkem/)** · Key exchange: available with setup since 0.1.0 · ➖ Signatures: not applicable · [Entry](catalog/crates/pqcrypto-mlkem.md)
 - ➖ **[proc-macro2](https://doesitquantum.com/crates/proc-macro2/)** · Key exchange: not applicable · ➖ Signatures: not applicable · [Entry](catalog/crates/proc-macro2.md)
-- ❓ **[quinn](https://doesitquantum.com/crates/quinn/)** · Key exchange: unknown · ❓ Signatures: unknown · [Entry](catalog/crates/quinn.md)
+- 🟠 **[quinn](https://doesitquantum.com/crates/quinn/)** · Key exchange: needs more info · ❓ Signatures: unknown · [Entry](catalog/crates/quinn.md)
 - ➖ **[quote](https://doesitquantum.com/crates/quote/)** · Key exchange: not applicable · ➖ Signatures: not applicable · [Entry](catalog/crates/quote.md)
 - ➖ **[rand](https://doesitquantum.com/crates/rand/)** · Key exchange: not applicable · ➖ Signatures: not applicable · [Entry](catalog/crates/rand.md)
 - ➖ **[rand&#95;chacha](https://doesitquantum.com/crates/rand_chacha/)** · Key exchange: not applicable · ➖ Signatures: not applicable · [Entry](catalog/crates/rand_chacha.md)
@@ -904,7 +904,7 @@ The first icon marks the headline answer. Key exchange decides the answer, or si
 - ❌ **[ring](https://doesitquantum.com/crates/ring/)** · Key exchange: not post-quantum · ❌ Signatures: not post-quantum · [Closed upstream tracker](<https://github.com/briansmith/ring/issues/1685>) · [Entry](catalog/crates/ring.md)
 - ❌ **[rsa](https://doesitquantum.com/crates/rsa/)** · Key exchange: not post-quantum · ❌ Signatures: not post-quantum · [RustCrypto RSA README](<https://raw.githubusercontent.com/RustCrypto/RSA/master/README.md>) · [Entry](catalog/crates/rsa.md)
 - ✅ **[russh](https://doesitquantum.com/crates/russh/)** · Key exchange: post-quantum by default since 0.54.6 · ❌ Signatures: not post-quantum · [Eugeny/russh v0.54.6 release notes](<https://github.com/Eugeny/russh/releases/tag/v0.54.6>) · [Entry](catalog/crates/russh.md)
-- ❓ **[Rust native-tls](https://doesitquantum.com/crates/native-tls/)** · Key exchange: unknown · ❓ Signatures: unknown · [Entry](catalog/crates/native-tls.md)
+- 🟠 **[Rust native-tls](https://doesitquantum.com/crates/native-tls/)** · Key exchange: needs more info · ❓ Signatures: unknown · [Entry](catalog/crates/native-tls.md)
 - ❓ **[rust-crypto](https://doesitquantum.com/crates/rust-crypto/)** · Key exchange: unknown · ❌ Signatures: not post-quantum · [raw.githubusercontent.com](<https://raw.githubusercontent.com/DaGenix/rust-crypto/master/src/lib.rs>) · [Entry](catalog/crates/rust-crypto.md)
 - ➖ **[rustc-hash](https://doesitquantum.com/crates/rustc-hash/)** · Key exchange: not applicable · ➖ Signatures: not applicable · [Entry](catalog/crates/rustc-hash.md)
 - ➖ **[rustix](https://doesitquantum.com/crates/rustix/)** · Key exchange: not applicable · ➖ Signatures: not applicable · [Entry](catalog/crates/rustix.md)
