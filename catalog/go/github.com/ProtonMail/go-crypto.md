@@ -42,6 +42,20 @@ signatures:
 summary: "Version 1.5.0 adds opt-in OpenPGP ML-KEM, ML-DSA and SLH-DSA."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "github.com/protonmail"
+statements:
+  - url: "https://github.com/ProtonMail/go-crypto/releases/tag/v1.5.0"
+    title: "Proton Mail Go Crypto 1.5.0 release notes"
+    published: "2026-09-23"
+    accessed: "2026-12-03"
+    quote: "Implement ML-KEM, ML-DSA, and SLH-DSA in #316"
+    publisher: "Proton Mail"
+    kind: "release-notes"
 ---
 
 Version 1.5.0 adds opt-in OpenPGP ML-KEM, ML-DSA and SLH-DSA.
+
+## Official statements
+
+- [Proton Mail Go Crypto 1.5.0 release notes](<https://github.com/ProtonMail/go-crypto/releases/tag/v1.5.0>) · 2026-09-23

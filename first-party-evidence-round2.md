@@ -1,6 +1,6 @@
 # First-party post-quantum evidence, round two
 
-Reviewed publisher material on December 3, 2026. The branch adds official statements to 23 more entries and changes 11 capability ratings so far. 274 entries marked as using public-key cryptography directly or indirectly still have at least one unresolved capability. The search notes record the scope of the checks and sources that need another pass.
+Reviewed publisher material on December 3, 2026. The branch adds official statements to 27 more entries and changes 16 capability ratings so far. 271 entries marked as using public-key cryptography directly or indirectly still have at least one unresolved capability. The search notes record the scope of the checks and sources that need another pass.
 
 ## Catalog counts
 
@@ -11,7 +11,7 @@ Stored statuses at baseline `cad589c` and at this checkpoint. Each capability is
 | cloud | 95 | 71 → 71 | 28 → 28 | 4 → 4 | 40 → 40 | 1 → 1 |
 | crates | 141 | 4 → 4 | 5 → 3 | 4 → 4 | 9 → 9 | 0 → 0 |
 | crypto | 34 | 0 → 0 | 11 → 11 | 0 → 0 | 0 → 0 | 0 → 0 |
-| go | 136 | 1 → 1 | 40 → 40 | 0 → 0 | 40 → 40 | 0 → 0 |
+| go | 136 | 1 → 5 | 40 → 37 | 0 → 0 | 40 → 38 | 0 → 0 |
 | messaging | 7 | 6 → 6 | 0 → 0 | 0 → 0 | 1 → 1 | 0 → 0 |
 | npm | 141 | 1 → 4 | 19 → 18 | 0 → 0 | 17 → 17 | 0 → 0 |
 | os | 45 | 9 → 14 | 4 → 4 | 10 → 10 | 24 → 24 | 0 → 0 |
@@ -22,12 +22,17 @@ Stored statuses at baseline `cad589c` and at this checkpoint. Each capability is
 | tool | 49 | 12 → 19 | 4 → 4 | 1 → 1 | 18 → 16 | 0 → 0 |
 | vpn | 12 | 9 → 10 | 0 → 0 | 0 → 0 | 6 → 5 | 0 → 0 |
 | web | 1 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
-| **Total** | 962 | 124 → 147 | 187 → 182 | 20 → 21 | 242 → 236 | 1 → 1 |
+| **Total** | 962 | 124 → 151 | 187 → 179 | 20 → 21 | 242 → 234 | 1 → 1 |
 
 ## Changed ratings
 
 - [`crates/rust-crypto`](<catalog/crates/rust-crypto.md>) · key exchange · `unknown` → `not-pq`. The rust-crypto 0.2.36 public-key implementation exposes classical Curve25519 and Ed25519 modules. This covers the DaGenix crate. [1](<https://docs.rs/crate/rust-crypto/0.2.36/source/src/lib.rs>)
 - [`crates/tonic`](<catalog/crates/tonic.md>) · key exchange · `unknown` → `pq-opt-in`. Enable TLS using tonic's tls-aws-lc feature and resolve Rustls 0.23.48 or later in the 0.23 series. The AWS-LC provider then prefers the hybrid with a compatible peer. [1](<https://docs.rs/crate/tonic/latest/source/Cargo.toml>) · [2](<https://github.com/rustls/rustls/releases/tag/v/0.23.48>)
+- [`go/github.com/cloudflare/odoh-go`](<catalog/go/github.com/cloudflare/odoh-go.md>) · key exchange · `unknown` → `not-pq`. The v1.0.0 Oblivious DoH default HPKE suite uses classical X25519. This rating is for the package's default ODoH encryption. [1](<https://raw.githubusercontent.com/cloudflare/odoh-go/v1.0.0/odoh.go>) · [2](<https://raw.githubusercontent.com/cloudflare/odoh-go/v1.0.0/odoh.go>)
+- [`go/github.com/lestrrat-go/jwx/v2`](<catalog/go/github.com/lestrrat-go/jwx/v2.md>) · key exchange · `unknown` → `not-pq`. The v2.1.7 built-in JWE algorithm list uses classical asymmetric key management or symmetric algorithms. [1](<https://raw.githubusercontent.com/lestrrat-go/jwx/v2.1.7/jwa/key_encryption_gen.go>)
+- [`go/github.com/lestrrat-go/jwx/v2`](<catalog/go/github.com/lestrrat-go/jwx/v2.md>) · signatures · `unknown` → `not-pq`. The v2.1.7 built-in JWS algorithm registry lists classical or symmetric algorithms. [1](<https://raw.githubusercontent.com/lestrrat-go/jwx/v2.1.7/jwa/signature_gen.go>)
+- [`go/github.com/lestrrat-go/jwx/v3`](<catalog/go/github.com/lestrrat-go/jwx/v3.md>) · key exchange · `unknown` → `not-pq`. The v3.5.1 built-in JWE algorithm list uses classical asymmetric key management or symmetric algorithms. [1](<https://raw.githubusercontent.com/lestrrat-go/jwx/v3.5.1/jwa/key_encryption_gen.go>)
+- [`go/github.com/lestrrat-go/jwx/v3`](<catalog/go/github.com/lestrrat-go/jwx/v3.md>) · signatures · `unknown` → `not-pq`. The v3.5.1 built-in JWS algorithm registry lists classical or symmetric algorithms. The separate v4 module has its own post-quantum support. [1](<https://raw.githubusercontent.com/lestrrat-go/jwx/v3.5.1/jwa/signature_gen.go>)
 - [`npm/jwe`](<catalog/npm/jwe.md>) · key exchange · `unknown` → `not-applicable`. The source revision identified by the npm 1.0.0 release is a placeholder without a JWE implementation. [1](<https://raw.githubusercontent.com/dwyl/jwe/f566b53aa95b6b37a001b6bcb8eb68643579c084/README.md>)
 - [`pypi/pyhpke`](<catalog/pypi/pyhpke.md>) · key exchange · `unknown` → `not-pq`. The PyHPKE 0.6.5 built-in KEM registry contains classical DHKEM schemes. [1](<https://raw.githubusercontent.com/dajiaji/pyhpke/v0.6.5/src/pyhpke/consts.py>)
 - [`pypi/webauthn`](<catalog/pypi/webauthn.md>) · signatures · `unknown` → `pq-opt-in`. Register and verify using configured ML-DSA algorithms, a compatible backend and a supporting authenticator. The release supports credential verification, with classical defaults for registration. [1](<https://duo-labs.github.io/py_webauthn/advanced_use_cases.html#pqc-algorithm-support>) · [2](<https://github.com/duo-labs/py_webauthn/releases/tag/v3.0.0>)
@@ -93,3 +98,7 @@ PyCA's December changelog adds OpenSSH composite key support. PyCryptodome's rel
 ### crates.io
 
 Rustls, the ranked Rust cryptographic package, documents a provider default that now survives disabling default crate features. In Tonic the caller can enable the AWS-LC TLS feature. Its ring option follows a different provider. AWS-LC for Rust documents the stabilized signing API. The older DaGenix crate exposes classical Curve25519. [Rustls 0.23.48](https://github.com/rustls/rustls/releases/tag/v/0.23.48) · [Tonic manifest](https://docs.rs/crate/tonic/latest/source/Cargo.toml) · [AWS-LC for Rust 1.18.0](https://github.com/aws/aws-lc-rs/releases/tag/v1.18.0) · [DaGenix module list](https://docs.rs/crate/rust-crypto/0.2.36/source/src/lib.rs)
+
+### Go modules
+
+The Go SSH package documents ML-KEM. go-oidc 3.22.0 and Proton Mail Go Crypto 1.5.0 announce ML-DSA support. The Sigstore steering committee's October plan explicitly includes Cosign verification. Cosign's latest release notes did not establish shipped support for this scope. JWX's reviewed v2 and v3 algorithm registries are classical or symmetric. The current repository README advertises post-quantum support for its separate v4 module. ODoH Go's released default HPKE suite is X25519. [Go SSH](https://pkg.go.dev/golang.org/x/crypto/ssh) · [go-oidc release](https://github.com/coreos/go-oidc/releases/tag/v3.22.0) · [Proton Mail release](https://github.com/ProtonMail/go-crypto/releases/tag/v1.5.0) · [Sigstore roadmap](https://blog.sigstore.dev/pqc-sigstore/) · [Cosign 3.1.6](https://github.com/sigstore/cosign/releases/tag/v3.1.6) · [JWX v4](https://github.com/lestrrat-go/jwx/releases/tag/v4.7.1) · [ODoH Go v1.0.0](https://raw.githubusercontent.com/cloudflare/odoh-go/v1.0.0/odoh.go)

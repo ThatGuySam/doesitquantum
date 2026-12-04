@@ -32,6 +32,20 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "pkg.go.dev"
+statements:
+  - url: "https://pkg.go.dev/golang.org/x/crypto/ssh"
+    title: "Go x/crypto SSH package documentation"
+    published: null
+    accessed: "2026-12-03"
+    quote: "KeyExchangeMLKEM768X25519 is supported from Go 1.24."
+    publisher: "Go"
+    kind: "documentation"
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.
+
+## Official statements
+
+- [Go x/crypto SSH package documentation](<https://pkg.go.dev/golang.org/x/crypto/ssh>) · read 2026-12-03
