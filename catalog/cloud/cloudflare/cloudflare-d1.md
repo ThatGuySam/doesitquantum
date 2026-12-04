@@ -11,14 +11,19 @@ key_exchange:
   status: "needs-info"
   since_version: null
   algorithm: null
-  note: "Cloudflare places the Worker-to-D1 connection in the internal network rollout and gives no D1-specific completion date."
+  note: "Cloudflare places the Worker-to-D1 connection in the internal network
+    rollout and gives no D1-specific completion date."
   sources:
-    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
+    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloud\
+        flare-products/"
       title: "PQC in Cloudflare products"
       published: null
-      accessed: "2026-12-03"
-      quote: "When a Worker fetches data from a backend storage service (D1, KV, Durable Objects, R2, Workers AI, Hyperdrive, and similar), that connection is governed by the Cloudflare internal network section."
-    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/#cloudflare-internal-network"
+      accessed: "2026-12-04"
+      quote: "When a Worker fetches data from a backend storage service ( D1 , KV ,
+        Durable Objects , R2 , Workers AI , Hyperdrive , and similar), that
+        connection is governed by the Cloudflare internal network section."
+    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloud\
+        flare-products/#cloudflare-internal-network"
       title: "Cloudflare internal network"
       published: null
       accessed: "2026-12-03"
@@ -27,21 +32,27 @@ signatures:
   status: "not-pq"
   since_version: null
   algorithm: null
-  note: "Cloudflare places this binding in the internal network matrix, where post-quantum signatures are listed as unavailable."
+  note: "Cloudflare places this binding in the internal network matrix, where
+    post-quantum signatures are listed as unavailable."
   sources:
-    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/#cloudflare-internal-network"
+    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloud\
+        flare-products/#cloudflare-internal-network"
       title: "Cloudflare internal network"
       published: null
       accessed: "2026-12-03"
       quote: "Signatures Not yet"
-summary: "Use the binding and ask for D1-specific evidence before making a database transport claim."
+summary: "Use the binding and ask for D1-specific evidence before making a
+  database transport claim."
 last_verified: "2026-12-03"
 confidence: "primary"
 responsibility: "provider-managed"
-docs_url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
-how_to_check: "Use the binding and ask for D1-specific evidence before making a database transport claim."
+docs_url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-\
+  cloudflare-products/"
+how_to_check: "Use the binding and ask for D1-specific evidence before making a
+  database transport claim."
 statements:
-  - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
+  - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloud\
+      flare-products/"
     title: "PQC in Cloudflare products · Cloudflare SSL/TLS docs"
     publisher: "Cloudflare"
     published: null
@@ -53,9 +64,10 @@ scope_sources:
   - url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
     title: PQC in Cloudflare products
     published: null
-    accessed: '2026-12-03'
-    quote: When a Worker fetches data from a backend storage service (D1, KV, Durable Objects, R2, Workers AI, Hyperdrive, and similar), that connection
-      is governed by the Cloudflare internal network section.
+    accessed: '2026-12-04'
+    quote: When a Worker fetches data from a backend storage service ( D1 , KV ,
+      Durable Objects , R2 , Workers AI , Hyperdrive , and similar), that
+      connection is governed by the Cloudflare internal network section.
     id: key-exchange-1
   - url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/#cloudflare-internal-network
     title: Cloudflare internal network
@@ -74,7 +86,8 @@ scopes:
     label: Worker-to-D1 managed connection
     operation: internal-transport
     plane: data
-    applies_when: The Cloudflare-operated Worker-to-D1 path. Cloudflare describes an internal rollout and gives no D1-specific completion date.
+    applies_when: The Cloudflare-operated Worker-to-D1 path. Cloudflare describes an
+      internal rollout and gives no D1-specific completion date.
     roles:
       - client
       - server
@@ -87,7 +100,8 @@ scopes:
       - role: client
         capability: key_exchange
         status: needs-info
-        note: Cloudflare places the Worker-to-D1 connection in the internal network rollout and gives no D1-specific completion date.
+        note: Cloudflare places the Worker-to-D1 connection in the internal network
+          rollout and gives no D1-specific completion date.
         basis: primary
         since_version: null
         algorithm: null
@@ -97,7 +111,8 @@ scopes:
       - role: server
         capability: key_exchange
         status: needs-info
-        note: Cloudflare places the Worker-to-D1 connection in the internal network rollout and gives no D1-specific completion date.
+        note: Cloudflare places the Worker-to-D1 connection in the internal network
+          rollout and gives no D1-specific completion date.
         basis: primary
         since_version: null
         algorithm: null
