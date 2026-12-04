@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "aws-cli"
 name: "AWS CLI v2 on Linux"
 kind: "cloud-service"
@@ -40,6 +40,39 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "As of v2.34.54, the AWS CLI installer for Linux bundles OpenSSL 3.5.6, so PQ TLS is enabled and preferred by default for that and subsequent versions on Linux."
+headline_scope: tls
+scope_sources:
+- url: https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html
+  title: Enabling hybrid post-quantum TLS - AWS SDKs and Tools
+  published: null
+  accessed: '2026-12-03'
+  quote: PQ TLS is enabled and preferred by default for that and subsequent versions on Linux.
+  id: key-exchange-1
+scopes:
+- id: tls
+  label: Linux CLI outbound HTTPS
+  operation: tls
+  plane: data
+  applies_when: AWS CLI 2.34.54 or later on Linux, connecting to a supported AWS endpoint.
+  roles:
+  - client
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  claims:
+  - role: client
+    capability: key_exchange
+    status: pq-default
+    note: AWS CLI 2.34.54 or later on Linux, connecting to a supported AWS endpoint.
+    basis: primary
+    since_version: 2.34.54
+    algorithm: Hybrid ML-KEM
+    source_refs:
+    - key-exchange-1
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Upgrade the Linux CLI to 2.34.54 or later and check the destination endpoint.

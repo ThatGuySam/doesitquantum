@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "aws-private-ca"
 name: "AWS Private CA certificate issuance"
 kind: "cloud-service"
@@ -44,6 +44,55 @@ statements:
     accessed: "2026-12-03"
     kind: "announcement"
     quote: "With this feature, you can now test ML-DSA in your environment for certificate issuance, identity verification, and code signing."
+headline_scope: certificate-signing
+scope_sources:
+- url: https://aws.amazon.com/about-aws/whats-new/2025/11/aws-private-ca-post-quantum-digital-certificates/
+  title: AWS Private CA now supports post-quantum digital certificates - AWS
+  published: '2025-11-10'
+  accessed: '2026-12-03'
+  quote: create certificate authorities (CAs) and issue certificates
+  id: key-exchange-1
+- url: https://aws.amazon.com/about-aws/whats-new/2025/11/aws-private-ca-post-quantum-digital-certificates/
+  title: AWS Private CA now supports post-quantum digital certificates - AWS
+  published: '2025-11-10'
+  accessed: '2026-12-03'
+  quote: issue certificates that use Module Lattice-based Digital Signature Algorithm (ML-DSA)
+  id: signatures-1
+scopes:
+- id: certificate-signing
+  label: Private CA certificate issuance
+  operation: certificate-signing
+  plane: data
+  applies_when: Create an ML-DSA private CA and provision trust in every relying party.
+  roles:
+  - server
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  - signatures-1
+  claims:
+  - role: server
+    capability: key_exchange
+    status: not-applicable
+    note: This entry covers only the named cryptographic operation.
+    basis: primary
+    since_version: null
+    algorithm: null
+    source_refs:
+    - key-exchange-1
+  - role: server
+    capability: signatures
+    status: pq-opt-in
+    note: Create an ML-DSA private CA and provision trust in every relying party.
+    basis: primary
+    since_version: '2025-11-10'
+    algorithm: ML-DSA
+    source_refs:
+    - signatures-1
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Create an ML-DSA private CA and provision trust in every relying party.

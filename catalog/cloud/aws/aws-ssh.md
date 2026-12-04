@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "aws-ssh"
 name: "EC2 Linux SSH and EC2-managed key pairs"
 kind: "cloud-service"
@@ -39,6 +39,39 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "Amazon EC2 supports 2048-bit SSH-2 RSA keys for Linux and Windows instances."
+headline_scope: key-provisioning
+scope_sources:
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html
+  title: Create a key pair for your Amazon EC2 instance - Amazon Elastic Compute Cloud
+  published: null
+  accessed: '2026-12-03'
+  quote: you can create an RSA or ED25519 key pair
+  id: signatures-1
+scopes:
+- id: key-provisioning
+  label: EC2-managed SSH key provisioning
+  operation: key-provisioning
+  plane: data
+  applies_when: Key material managed by EC2 provisioning. The guest SSH transport is separately configured.
+  roles:
+  - server
+  role_coverage: complete
+  role_source_refs:
+  - signatures-1
+  claims:
+  - role: server
+    capability: signatures
+    status: not-pq
+    note: Key material managed by EC2 provisioning. The guest SSH transport is separately configured.
+    basis: primary
+    since_version: null
+    algorithm: RSA / Ed25519
+    source_refs:
+    - signatures-1
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Check guest sshd and client versions for key exchange and distinguish EC2-managed keys from guest-managed keys.

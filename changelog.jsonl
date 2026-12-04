@@ -226,3 +226,19 @@
 {"date":"2026-12-03","type":"corrected","ecosystem":"os","id":"ubuntu-26-10","summary":"Added first-party post-quantum statements."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"messaging","id":"secria-mail","summary":"Added first-party post-quantum statements."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"cloud","id":"azure-front-door","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","id":"aws-acm","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Public certificate issuance."}
+{"date":"2026-12-03","type":"corrected","id":"aws-api","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Documented service HTTPS endpoints."}
+{"date":"2026-12-03","type":"corrected","id":"aws-aurora-mysql","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Aurora MySQL database TLS."}
+{"date":"2026-12-03","type":"corrected","id":"aws-aurora-pg","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Aurora PostgreSQL database TLS."}
+{"date":"2026-12-03","type":"corrected","id":"aws-cli","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Linux CLI outbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"aws-direct-connect","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Static MACsec circuit keys."}
+{"date":"2026-12-03","type":"corrected","id":"aws-internal","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Internal service transport."}
+{"date":"2026-12-03","type":"corrected","id":"aws-kms-kem","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Managed ML-KEM operation."}
+{"date":"2026-12-03","type":"corrected","id":"aws-private-ca","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Private CA certificate issuance."}
+{"date":"2026-12-03","type":"corrected","id":"aws-rds-mysql","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for RDS MySQL database TLS."}
+{"date":"2026-12-03","type":"corrected","id":"aws-rds-pg","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for RDS PostgreSQL database TLS."}
+{"date":"2026-12-03","type":"corrected","id":"aws-rds-proxy","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for RDS Proxy database TLS listener."}
+{"date":"2026-12-03","type":"corrected","id":"aws-s3","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for S3 endpoint HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"aws-sdk","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Go SDK outbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"aws-ssh","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for EC2-managed SSH key provisioning."}
+{"date":"2026-12-03","type":"corrected","id":"aws-vpn","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Site-to-Site VPN IKEv2 tunnel."}

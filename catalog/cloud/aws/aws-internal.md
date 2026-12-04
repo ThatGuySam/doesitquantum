@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "aws-internal"
 name: "Internal service-to-service encryption"
 kind: "cloud-service"
@@ -39,6 +39,20 @@ statements:
     accessed: "2026-12-03"
     kind: "roadmap"
     quote: "This transition will happen in phases, starting with systems that communicate over untrusted networks such as the internet."
+headline_scope: internal-transport
+scopes:
+- id: internal-transport
+  label: Internal service transport
+  operation: internal-transport
+  plane: data
+  applies_when: An individual AWS-managed service path outside the public HTTPS endpoints.
+  roles: []
+  role_coverage: unreviewed
+  claims: []
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Request evidence for the specific managed service and internal connection.
