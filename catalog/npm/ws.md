@@ -46,6 +46,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Simple to use, blazing fast and thoroughly tested websocket client and server for Node.js
     id: signatures-1
+  - id: provider-evidence
+    url: https://raw.githubusercontent.com/websockets/ws/master/lib/websocket.js
+    title: ws client TLS connector
+    published: null
+    accessed: '2026-12-03'
+    quote: return tls.connect(options);
 scopes:
   - id: tls
     label: Secure WebSocket endpoint
@@ -60,22 +66,39 @@ scopes:
       - key-exchange-1
       - signatures-1
     claims:
-      - role: client
-        capability: key_exchange
-        status: unknown
-        note: Inherits from Node.js tls via HTTPS.
-        source_refs:
-          - key-exchange-1
       - role: server
         capability: key_exchange
         status: unknown
         note: Inherits from Node.js tls via HTTPS.
         source_refs:
           - key-exchange-1
+      - role: client
+        capability: key_exchange
+        status: needs-info
+        note: The ws client uses the Node TLS socket on WSS. Its loaded Node build and settings determine the offer.
+        source_refs:
+          - provider-evidence
+        basis: primary
+        since_version: null
+        algorithm: null
     dependency_review:
-      key_exchange: unreviewed
+      key_exchange: partial
       signatures: unreviewed
-    requirements: []
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: requirement-1
+        target: runtime/nodejs
+        version_constraint: Installed provider and application settings
+        applies_when: Check Node.js tls via HTTPS for the effective algorithms.
+        feature: TLS group implementation
+        source_refs:
+          - provider-evidence
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The ws client uses the Node TLS socket on WSS. Its loaded Node build and settings determine the offer.
 ---
 
 Check Node.js tls via HTTPS for the effective algorithms.

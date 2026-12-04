@@ -729,3 +729,7 @@
 {"date":"2026-12-03","id":"curl","ecosystem":"tool","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
 {"date":"2026-12-03","id":"chrome","ecosystem":"tool","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
 {"date":"2026-12-03","id":"firefox","ecosystem":"tool","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
+{"date":"2026-12-03","id":"ioredis","ecosystem":"npm","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
+{"date":"2026-12-03","id":"mysql2","ecosystem":"npm","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
+{"date":"2026-12-03","id":"pg","ecosystem":"npm","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
+{"date":"2026-12-03","id":"ws","ecosystem":"npm","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}

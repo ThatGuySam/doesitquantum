@@ -46,6 +46,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: fast mysql driver. Implements core protocol, prepared statements, ssl and compression in native JS
     id: signatures-1
+  - id: provider-evidence
+    url: https://raw.githubusercontent.com/sidorares/node-mysql2/master/lib/base/connection.js
+    title: MySQL2 TLS socket
+    published: null
+    accessed: '2026-12-03'
+    quote: const secureSocket = Tls.connect(
 scopes:
   - id: tls
     label: Database client TLS
@@ -61,14 +67,31 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: unknown
-        note: Inherits from Node.js tls.
+        status: needs-info
+        note: The MySQL2 TLS path uses Node TLS. Its version and the connection’s SSL options determine the group.
         source_refs:
-          - key-exchange-1
+          - provider-evidence
+        basis: primary
+        since_version: null
+        algorithm: null
     dependency_review:
-      key_exchange: unreviewed
+      key_exchange: partial
       signatures: unreviewed
-    requirements: []
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: requirement-1
+        target: runtime/nodejs
+        version_constraint: Installed provider and application settings
+        applies_when: Check Node.js tls for the effective algorithms.
+        feature: TLS group implementation
+        source_refs:
+          - provider-evidence
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The MySQL2 TLS path uses Node TLS. Its version and the connection’s SSL options determine the group.
 ---
 
 Check Node.js tls for the effective algorithms.
