@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "frankenphp"
 name: "FrankenPHP"
 kind: "server"
@@ -32,6 +32,72 @@ signatures:
 summary: "When FrankenPHP terminates HTTPS itself, its bundled Caddy server offers hybrid TLS key exchange to compatible clients by default."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://raw.githubusercontent.com/php/frankenphp/v1.12.7/caddy/go.mod
+    title: FrankenPHP 1.12.7 build manifest
+    published: null
+    accessed: '2026-12-03'
+    quote: github.com/caddyserver/caddy/v2 v2.11.4
+    id: key-exchange-1
+  - url: https://github.com/caddyserver/caddy/releases/tag/v2.10.0
+    title: Caddy 2.10 release
+    published: null
+    accessed: '2026-12-03'
+    quote: Caddy now supports the standardized `x25519mlkem768` cryptographic group by default.
+    id: key-exchange-2
+scopes:
+  - id: tls
+    label: FrankenPHP bundled Caddy HTTPS
+    operation: tls
+    plane: data
+    applies_when: Stock FrankenPHP 1.12.7 terminating TLS through its bundled Caddy 2.11.4 and a compatible peer.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+    claims:
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        note: Confirmed in the stock 1.12.7 distribution, which pins Caddy 2.11.4. A custom TLS group list or a separate HTTPS proxy determines its own
+          behavior.
+        basis: primary
+        since_version: null
+        algorithm: X25519MLKEM768
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+    dependency_review:
+      key_exchange:
+        status: complete
+        note: The pinned Caddy listener provides the default hybrid group.
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: server
+        capability: key_exchange
+        group: caddy
+        target: server/caddy
+        version_constraint: Caddy 2.11.4 pinned by FrankenPHP 1.12.7
+        applies_when: Stock FrankenPHP 1.12.7 terminating TLS through its bundled Caddy 2.11.4 and a compatible peer.
+        feature: TLS group implementation
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+        selection: selected
+        evaluation:
+          status: met
+          note: The bundled Caddy build supplies the listener and default group.
+          bound_version: Caddy 2.11.4
+          source_refs:
+            - key-exchange-1
+            - key-exchange-2
 ---
 
 When FrankenPHP terminates HTTPS itself, its bundled Caddy server offers hybrid TLS key exchange to compatible clients by default.

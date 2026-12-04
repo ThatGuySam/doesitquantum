@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "dropbear"
 name: "Dropbear SSH"
 kind: "server"
@@ -52,6 +52,55 @@ statements:
     quote: "Add post-quantum key exchange."
     publisher: "Dropbear Project"
     kind: "release-notes"
+headline_scope: ssh
+scope_sources:
+  - url: https://raw.githubusercontent.com/mkj/dropbear/master/CHANGES
+    title: raw.githubusercontent.com/mkj/dropbear/master/CHANGES
+    published: null
+    accessed: '2026-12-03'
+    quote: Add post-quantum key exchange.
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/mkj/dropbear/master/src/default_options.h
+    title: raw.githubusercontent.com/mkj/dropbear/master/src/default_options.h
+    published: null
+    accessed: '2026-12-03'
+    quote: '#define DROPBEAR_SNTRUP761 1 #define DROPBEAR_MLKEM768 1'
+    id: key-exchange-2
+  - url: https://raw.githubusercontent.com/mkj/dropbear/DROPBEAR_2025.87/src/common-algo.c
+    title: raw.githubusercontent.com/mkj/dropbear/DROPBEAR_2025.87/src/common-algo.c
+    published: null
+    accessed: '2026-12-03'
+    quote: '"mlkem768x25519-sha256", 0, &kex_mlkem768'
+    id: key-exchange-3
+scopes:
+  - id: ssh
+    label: Dropbear upstream SSH listener
+    operation: ssh
+    plane: data
+    applies_when: Stock Dropbear 2025.87 or later with default hybrid methods built in and a compatible SSH client.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - key-exchange-3
+    claims:
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        note: Upstream enables hybrid methods ahead of classical Curve25519; compact builds can omit them.
+        basis: primary
+        since_version: '2025.87'
+        algorithm: sntrup761 + X25519, ML-KEM-768 + X25519
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Verify that the embedded vendor kept the upstream build options.

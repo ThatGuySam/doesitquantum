@@ -357,3 +357,17 @@
 {"date":"2026-12-03","type":"corrected","id":"python","ecosystem":"runtime","summary":"Reviewed Client, Server and Dependencies for CPython ssl with OpenSSL 3.5 or later."}
 {"date":"2026-12-03","type":"corrected","id":"ruby","ecosystem":"runtime","summary":"Reviewed Client, Server and Dependencies for Ruby/OpenSSL TLS binding."}
 {"date":"2026-12-03","type":"corrected","id":"rust","ecosystem":"runtime","summary":"Reviewed Client, Server and Dependencies for Rust standard library TCP and UDP."}
+{"date":"2026-12-03","type":"corrected","id":"apache-httpd","ecosystem":"server","summary":"Reviewed Client, Server and Dependencies for mod_ssl HTTPS listener."}
+{"date":"2026-12-03","type":"corrected","id":"caddy","ecosystem":"server","summary":"Reviewed Client, Server and Dependencies for Caddy stock HTTPS listener."}
+{"date":"2026-12-03","type":"corrected","id":"dovecot","ecosystem":"server","summary":"Reviewed Client, Server and Dependencies for IMAP and POP TLS listener."}
+{"date":"2026-12-03","type":"corrected","id":"dropbear","ecosystem":"server","summary":"Reviewed Client, Server and Dependencies for Dropbear upstream SSH listener."}
+{"date":"2026-12-03","type":"corrected","id":"envoy","ecosystem":"server","summary":"Reviewed Client, Server and Dependencies for Envoy downstream TLS listener."}
+{"date":"2026-12-03","type":"corrected","id":"frankenphp","ecosystem":"server","summary":"Reviewed Client, Server and Dependencies for FrankenPHP bundled Caddy HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"haproxy","ecosystem":"server","summary":"Reviewed Client, Server and Dependencies for HAProxy frontend TLS with hybrid curves."}
+{"date":"2026-12-03","type":"corrected","id":"iis","ecosystem":"server","summary":"Reviewed Client, Server and Dependencies for IIS HTTPS through HTTP.sys and Schannel."}
+{"date":"2026-12-03","type":"corrected","id":"lighttpd","ecosystem":"server","summary":"Reviewed Client, Server and Dependencies for lighttpd mod_openssl HTTPS listener."}
+{"date":"2026-12-03","type":"corrected","id":"node-http","ecosystem":"server","summary":"Reviewed Client, Server and Dependencies for Node.js plaintext HTTP listener."}
+{"date":"2026-12-03","type":"corrected","id":"postfix","ecosystem":"server","summary":"Reviewed Client, Server and Dependencies for Postfix outbound SMTP STARTTLS."}
+{"date":"2026-12-03","type":"corrected","id":"tectia-quantum-safe","ecosystem":"server","summary":"Reviewed Client, Server and Dependencies for Quantum Safe Edition SSH listener."}
+{"date":"2026-12-03","type":"corrected","id":"tomcat","ecosystem":"server","summary":"Reviewed Client, Server and Dependencies for Tomcat SunJSSE HTTPS connector."}
+{"date":"2026-12-03","type":"corrected","id":"traefik","ecosystem":"server","summary":"Reviewed Client, Server and Dependencies for Traefik HTTPS router listener."}

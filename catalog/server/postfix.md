@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "postfix"
 name: "Postfix"
 kind: "server"
@@ -57,6 +57,131 @@ statements:
     accessed: "2026-12-03"
     kind: "release-notes"
     quote: "Forward compatibility: Support for OpenSSL 3.5 post-quantum cryptography."
+headline_scope: smtp-client
+scope_sources:
+  - url: https://www.postfix.org/postconf.5.html
+    title: Postfix Configuration Parameters
+    published: null
+    accessed: '2026-12-03'
+    quote: it just delays generation of the hybrid post-quantum X25519MLKEM768 key-share until it is explicitly requested by the server.
+    id: key-exchange-1
+  - url: https://www.postfix.org/announcements/postfix-3.9.2.html
+    title: Postfix legacy releases 3.9.2, 3.8.8, 3.7.13, 3.6.17
+    published: null
+    accessed: '2026-12-03'
+    quote: Support for OpenSSL 3.5 post-quantum cryptography.
+    id: key-exchange-2
+  - url: https://www.postfix.org/announcements/postfix-3.11.0.html
+    title: Postfix stable release 3.11.0
+    published: null
+    accessed: '2026-12-03'
+    quote: change the tls_eecdh_auto_curves default value
+    id: key-exchange-3
+  - url: https://www.postfix.org/postconf.5.html
+    title: Postfix Configuration Parameters
+    published: null
+    accessed: '2026-12-03'
+    quote: it just delays generation of the hybrid post-quantum X25519MLKEM768 key-share until it is explicitly requested by the server.
+    id: signatures-1
+  - url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c
+    title: raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c
+    published: null
+    accessed: '2026-12-03'
+    quote: TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,
+    id: signatures-2
+scopes:
+  - id: smtp-client
+    label: Postfix outbound SMTP STARTTLS
+    operation: tls
+    plane: data
+    applies_when: Postfix 3.11 using OpenSSL 3.5 or later for SMTP with TLS 1.3.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - key-exchange-3
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: In the published default the hybrid group is available, but the client waits for the server to request its key share.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: openssl
+        target: tool/openssl
+        version_constraint: OpenSSL 3.5 or later
+        applies_when: Postfix 3.11 using OpenSSL 3.5 or later for SMTP with TLS 1.3.
+        feature: TLS group implementation
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The selected OpenSSL provider supplies the available TLS groups.
+  - id: smtp-server
+    label: Postfix inbound SMTP STARTTLS
+    operation: tls
+    plane: data
+    applies_when: Postfix 3.11 using OpenSSL 3.5 or later for SMTP with TLS 1.3.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - key-exchange-3
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: server
+        capability: key_exchange
+        status: needs-info
+        note: The OpenSSL feature and outbound behavior are documented. Check the inbound server’s effective group list.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: server
+        capability: key_exchange
+        group: openssl
+        target: tool/openssl
+        version_constraint: OpenSSL 3.5 or later
+        applies_when: Postfix 3.11 using OpenSSL 3.5 or later for SMTP with TLS 1.3.
+        feature: TLS group implementation
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The selected OpenSSL provider supplies the available TLS groups.
 ---
 
 For SMTP, inspect inbound and outbound STARTTLS separately.

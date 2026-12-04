@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "tectia-quantum-safe"
 name: "Tectia SSH Server (Quantum Safe Edition)"
 kind: "server"
@@ -47,6 +47,40 @@ statements:
     quote: "Added support for RFC 9941 sntrup761x25519-sha512 PQC hybrid KEX algorithm."
     publisher: "SSH Communications Security"
     kind: "release-notes"
+headline_scope: ssh
+scope_sources:
+  - url: https://www.ssh.com/tectia-server-product-update
+    title: Tectia SSH Server product updates
+    published: null
+    accessed: '2026-12-03'
+    quote: 'enabled by default when Tectia Quantum Safe Edition license is installed:'
+    id: key-exchange-1
+scopes:
+  - id: ssh
+    label: Quantum Safe Edition SSH listener
+    operation: ssh
+    plane: data
+    applies_when: A new Tectia server using the Quantum Safe Edition license, with a client that offers a compatible hybrid key exchange.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+    claims:
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        note: The Quantum Safe Edition license is required. Older custom configurations can retain their previous preferences. The SSH client must also
+          support and prefer a shared hybrid option.
+        basis: primary
+        since_version: '6.6'
+        algorithm: Hybrid ECDH with a post-quantum KEM
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 New Tectia Quantum Safe Edition server installations enable hybrid SSH key exchange for clients that prefer a compatible hybrid algorithm.

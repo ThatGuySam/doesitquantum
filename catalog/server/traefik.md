@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "traefik"
 name: "Traefik"
 kind: "server"
@@ -42,6 +42,93 @@ signatures:
 summary: "Check both the bundled Go version and the TLS options on the router."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://raw.githubusercontent.com/traefik/traefik/v3.4.2/go.mod
+    title: raw.githubusercontent.com/traefik/traefik/v3.4.2/go.mod
+    published: null
+    accessed: '2026-12-03'
+    quote: go 1.24.0
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/traefik/traefik/v2.11.26/go.mod
+    title: raw.githubusercontent.com/traefik/traefik/v2.11.26/go.mod
+    published: null
+    accessed: '2026-12-03'
+    quote: go 1.24.0
+    id: key-exchange-2
+  - url: https://raw.githubusercontent.com/traefik/traefik/v3.4.2/pkg/tls/tlsmanager.go
+    title: raw.githubusercontent.com/traefik/traefik/v3.4.2/pkg/tls/tlsmanager.go
+    published: null
+    accessed: '2026-12-03'
+    quote: if tlsOption.CurvePreferences != nil
+    id: key-exchange-3
+  - url: https://go.dev/doc/go1.24
+    title: Go 1.24 Release Notes - The Go Programming Language
+    published: null
+    accessed: '2026-12-03'
+    quote: enabled by default when Config.CurvePreferences is nil.
+    id: key-exchange-4
+scopes:
+  - id: tls
+    label: Traefik HTTPS router listener
+    operation: tls
+    plane: data
+    applies_when: A tagged Traefik build from the documented Go 1.24 line with CurvePreferences unset and a hybrid-capable client.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - key-exchange-3
+      - key-exchange-4
+    claims:
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        note: 'inherits from: go-crypto-tls >= 1.24 with unset curvePreferences; threshold derived from the tagged builds.'
+        basis: primary
+        since_version: 2.11.26 / 3.4.2
+        algorithm: X25519MLKEM768
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+          - key-exchange-4
+    dependency_review:
+      key_exchange:
+        status: complete
+        note: Go supplies the hybrid group under the stock curve policy for this build.
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+          - key-exchange-4
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: server
+        capability: key_exchange
+        group: go
+        target: runtime/go
+        version_constraint: Go 1.24 or later, tagged build
+        applies_when: A tagged Traefik build from the documented Go 1.24 line with CurvePreferences unset and a hybrid-capable client.
+        feature: TLS group implementation
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+          - key-exchange-4
+        selection: selected
+        evaluation:
+          status: met
+          note: The tagged build and default curve setting select Go’s hybrid TLS group.
+          bound_version: Go 1.24 in the documented release
+          source_refs:
+            - key-exchange-1
+            - key-exchange-2
+            - key-exchange-3
+            - key-exchange-4
 ---
 
 Check both the bundled Go version and the TLS options on the router.
