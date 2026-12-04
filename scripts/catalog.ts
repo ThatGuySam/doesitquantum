@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
+import { publicEntry } from "./as-of"
 import { duplicateMatches } from "./duplicates"
 import { checkChangelog } from "./changelog"
 import { loadMarkdownCatalog } from "./markdown"
@@ -21,7 +22,7 @@ try {
   if (command === "duplicates:audit") {
     console.log(JSON.stringify(duplicateMatches(items), null, 2))
   } else if (command === "convert") {
-    console.log(JSON.stringify(items.map(({ entry }) => entry), null, 2))
+    console.log(JSON.stringify(items.map(({ entry }) => publicEntry(entry)), null, 2))
   } else {
     checkChangelog(root, items, process.env.CATALOG_BASE_SHA)
     if (command !== "validate") {

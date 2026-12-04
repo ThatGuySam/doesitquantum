@@ -2,6 +2,7 @@
 import { spawnSync } from "node:child_process"
 import { isIP } from "node:net"
 import { resolve } from "node:path"
+import { as_of, publicEntry } from "../../../scripts/as-of"
 import { loadEntries } from "./data"
 import { probeSsh } from "./probe-ssh"
 import { probeTls } from "./probe-tls"
@@ -50,7 +51,15 @@ function splitHost(target: string, fallbackPort: number): { host: string; port: 
 
 function describe(entry: Entry): string {
   const { status, fullyPostQuantum, keyExchange, signatures } = assessEntry(entry)
-  const lines = [`${entry.name}: ${VERDICT_LABEL[status]} (key exchange)`, `  ${entry.summary}`]
+  const lines = [`${entry.name}: ${VERDICT_LABEL[status]} (key exchange)`]
+  if (entry.description) lines.push(`  ${entry.description}`)
+  if (entry.schema_version === 3) lines.push(`  As of ${as_of(entry).version ?? "unknown"}`)
+  lines.push(`  ${entry.summary}`)
+  if (entry.applicability?.value === "not-applicable") lines.push(`  ${entry.applicability.reason}`)
+  if (entry.dependency_assessment) {
+    lines.push(`  Dependencies: ${entry.dependency_assessment.note}`)
+    for (const item of entry.dependency_assessment.waiting_on) lines.push(`    - ${item.target} ${item.constraint} (${item.status})`)
+  }
   if (fullyPostQuantum) lines.push(`  ${FULLY_LABEL}`)
   for (const [label, capability, assessment] of [
     ["Key exchange", entry.key_exchange, keyExchange],
@@ -238,7 +247,7 @@ async function main(argv: string[]): Promise<number> {
   if (command === "local") return runLocal(entries, json)
   if (command === "list") {
     const wanted = entries.filter((entry) => target === "fully" ? assessEntry(entry).fullyPostQuantum : target === undefined || verdict(entry) === target)
-    if (json) console.log(JSON.stringify(wanted, null, 2))
+    if (json) console.log(JSON.stringify(wanted.map(publicEntry), null, 2))
     else
       for (const entry of wanted)
         console.log(`${VERDICT_LABEL[verdict(entry)].padEnd(15)} ${entry.name}`)
@@ -246,10 +255,12 @@ async function main(argv: string[]): Promise<number> {
   }
   const entry = entries.find((candidate) => `${candidate.ecosystem}/${candidate.id}` === target)
     ?? entries.find((candidate) => candidate.id === target)
+    ?? entries.find((candidate) => candidate.aliases?.includes(target ?? ""))
+    ?? entries.find((candidate) => candidate.aliases?.some((alias) => alias.slice(alias.indexOf("/") + 1) === target))
   if (entry === undefined) {
     throw new Error(`No entry "${target}". Unlisted means unknown.`)
   }
-  console.log(json ? JSON.stringify(entry, null, 2) : describe(entry))
+  console.log(json ? JSON.stringify(publicEntry(entry), null, 2) : describe(entry))
   return 0
 }
 

@@ -1,5 +1,6 @@
 import { isCatalogId, matchesSegment, SLUG } from "./identity"
 import { checkScopes, type Scope } from "./assessment"
+import { checkProduct, type DependencyAssessment, type ProductFields } from "./product"
 
 /** Status wording for the public catalog and generated README.
  * @public
@@ -69,7 +70,9 @@ interface EndpointCheck {
 const RESPONSIBILITIES = ["provider-managed", "customer-configured", "shared"] as const
 const RESOURCE_SCOPES = ["new-and-existing", "new-only", "existing-need-action", "unknown"] as const
 
-export interface Entry {
+export interface Entry extends Partial<ProductFields> {
+  schema_version?: 3
+  dependency_assessment?: DependencyAssessment
   id: string
   name: string
   kind: Kind
@@ -347,6 +350,31 @@ export function entryProblems(value: unknown): string[] {
   const confidence = value.confidence
   if (typeof confidence !== "string" || !(CONFIDENCES as readonly string[]).includes(confidence)) {
     problems.push(`confidence: must be one of ${CONFIDENCES.join(", ")}`)
+  }
+  if (value.schema_version === 3) {
+    checkProduct(value, problems)
+    if (value.versions !== undefined) {
+      const versions = value.versions
+      if (!Array.isArray(versions) || !versions.length) {
+        problems.push("versions: expected at least one version note")
+      } else {
+        const seen = new Set<string>()
+        versions.forEach((version, index) => {
+          const at = `versions[${index}]`
+          if (!isRecord(version) || !nonEmpty(version.version) || seen.has(version.version) ||
+              !httpsUrl(version.source) || !nonEmpty(version.summary) ||
+              (version.released !== null && !calendarDate(version.released))) {
+            problems.push(`${at}: expected a unique version, summary, source and date or null`)
+            return
+          }
+          seen.add(version.version)
+          checkCapability(`${at}.key_exchange`, version.key_exchange, problems)
+          checkCapability(`${at}.signatures`, version.signatures, problems)
+          checkScopes(version, problems)
+          checkStatements({ ...value, ...version, statements: version.statements }, problems)
+        })
+      }
+    }
   }
   checkGuidance(value, problems)
   checkStatements(value, problems)

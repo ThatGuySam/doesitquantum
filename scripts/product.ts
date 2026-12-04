@@ -1,0 +1,113 @@
+import { isCatalogId } from "./identity"
+import { calendarDate, httpsUrl, isRecord, nonEmpty, type Capability, type Entry, type Source, type Status } from "./schema"
+import type { Scope } from "./assessment"
+
+export const APPLICABLE_REASONS = ["direct", "dependency", "unreviewed"] as const
+export const INAPPLICABLE_REASONS = [
+  "no-network-no-public-key", "build-time-only", "types-or-data-only",
+  "platform-binary-of-parent", "symmetric-or-hash-only",
+] as const
+
+type Reason<Codes extends readonly string[]> = { reason_code: Codes[number]; reason: string }
+export type Applicability =
+  | ({ value: "applicable" } & Reason<typeof APPLICABLE_REASONS>)
+  | ({ value: "not-applicable" } & Reason<typeof INAPPLICABLE_REASONS>)
+
+export interface DirectDependency {
+  target: string
+  constraint: string
+  usage: "runtime" | "possible"
+  source: string
+}
+
+export interface VersionNote {
+  version: string
+  released: string | null
+  source: string
+  key_exchange: Capability
+  signatures: Capability
+  summary: string
+  scope_sources?: Source[]
+  scopes?: Scope[]
+  headline_scope?: string
+  statements?: Entry["statements"]
+}
+
+export interface ProductFields {
+  description: string | null
+  description_source: string | null
+  latest_known_version: string | null
+  latest_known_version_source: string | null
+  latest_known_version_checked: string | null
+  status_changed: string
+  applicability: Applicability
+  aliases: string[]
+  upstream_url?: string
+  registry?: string
+  versions?: VersionNote[]
+  dependencies?: DirectDependency[]
+}
+
+export interface DependencyAssessment {
+  status: Status
+  note: string
+  waiting_on: { target: string; constraint: string; version: string | null; status: Status; source: string }[]
+}
+
+export const PRODUCT_KEYS = [
+  "description", "description_source", "latest_known_version", "latest_known_version_source",
+  "latest_known_version_checked", "status_changed", "applicability", "aliases",
+  "versions", "dependencies", "registry", "upstream_url",
+]
+
+export function catalogKey(value: unknown): value is string {
+  if (typeof value !== "string") return false
+  const slash = value.indexOf("/")
+  const ecosystem = value.slice(0, slash)
+  return slash > 0 && /^[a-z][a-z0-9-]*$/.test(ecosystem) &&
+    isCatalogId(value.slice(slash + 1), ecosystem)
+}
+
+export function plainSentence(value: unknown): value is string {
+  return typeof value === "string" && value.length <= 120 && /^(?!\s)[^\r\n<>]+[.!?]$/.test(value) &&
+    !/[.!?]\s+[A-Z][a-z]+\s+[a-z]/.test(value.replace(/\b(?:e\.g|i\.e|Node\.js)\./g, ""))
+}
+
+export function checkProduct(value: Record<string, unknown>, problems: string[]) {
+  const { description, description_source, latest_known_version, latest_known_version_source,
+    latest_known_version_checked, status_changed, applicability, aliases, dependencies } = value
+  if (description === null ? description_source !== null :
+    !plainSentence(description) || /\b(?:post[- ]quantum|quantum[- ]safe|not applicable|needs (?:setup|info))\b/i.test(description) ||
+    !httpsUrl(description_source)) {
+    problems.push("description: expected a sourced plain sentence of at most 120 characters or null")
+  }
+  if (latest_known_version !== null && (!nonEmpty(latest_known_version) ||
+    !httpsUrl(latest_known_version_source) || !calendarDate(latest_known_version_checked))) {
+    problems.push("latest_known_version: expected a version, HTTPS source and check date")
+  }
+  if (latest_known_version === null &&
+    !((latest_known_version_source === null && latest_known_version_checked === null) ||
+      (httpsUrl(latest_known_version_source) && calendarDate(latest_known_version_checked)))) {
+    problems.push("latest_known_version: include both source and check date for a completed lookup, or leave both null")
+  }
+  if (!calendarDate(status_changed)) problems.push("status_changed: must be YYYY-MM-DD")
+  const allowedReasons = isRecord(applicability) && applicability.value === "applicable"
+    ? APPLICABLE_REASONS : INAPPLICABLE_REASONS
+  if (!isRecord(applicability) || !["applicable", "not-applicable"].includes(String(applicability.value)) ||
+    !allowedReasons.some((code) => code === applicability.reason_code) || !plainSentence(applicability.reason)) {
+    problems.push("applicability: expected a valid reason code and one plain sentence")
+  } else if (applicability.value === "not-applicable" &&
+    [value.key_exchange, value.signatures].some((capability) => isRecord(capability) && capability.status !== "not-applicable")) {
+    problems.push("applicability: both capabilities must be not-applicable for an inapplicable product")
+  }
+  if (!Array.isArray(aliases) || !aliases.every(catalogKey) || new Set(aliases).size !== aliases.length) {
+    problems.push("aliases: expected unique former ecosystem/id paths")
+  }
+  if (value.upstream_url !== undefined && !httpsUrl(value.upstream_url)) problems.push("upstream_url: expected HTTPS")
+  if (value.registry !== undefined && !catalogKey(value.registry)) problems.push("registry: expected ecosystem/coordinate")
+  if (dependencies !== undefined && (!Array.isArray(dependencies) || !dependencies.every((dep) =>
+    isRecord(dep) && catalogKey(dep.target) && nonEmpty(dep.constraint) &&
+    (dep.usage === "runtime" || dep.usage === "possible") && httpsUrl(dep.source)))) {
+    problems.push("dependencies: expected catalog targets, constraints, usage and registry sources")
+  }
+}

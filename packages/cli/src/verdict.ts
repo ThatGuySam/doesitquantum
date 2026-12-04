@@ -32,10 +32,13 @@ export function assessEntry(entry: Entry, vendor?: string) {
   const signatures = assessCapability(entry, entry.signatures, vendor)
   const statuses = [keyExchange.status, signatures.status]
   const fullyPostQuantum =
-    statuses.includes("pq-default") &&
+    !entry.dependency_assessment && statuses.includes("pq-default") &&
     statuses.every((status) => status === "pq-default" || status === "not-applicable")
+  const overallStatus = entry.dependency_assessment?.status ??
+    (keyExchange.status === "not-applicable" ? signatures.status : keyExchange.status)
   return {
-    status: KEY_EXCHANGE_VERDICT[keyExchange.status],
+    overallStatus,
+    status: KEY_EXCHANGE_VERDICT[entry.schema_version === 3 ? overallStatus : keyExchange.status],
     fullyPostQuantum,
     keyExchange,
     signatures,

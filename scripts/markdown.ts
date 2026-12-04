@@ -2,7 +2,9 @@ import { createHash } from "node:crypto"
 import { lstatSync, readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { parseDocument } from "yaml"
+import { applyDependencyAssessments } from "./dependencies"
 import { requirementProblems } from "./assessment"
+import { PRODUCT_KEYS } from "./product"
 import { legacyQuoteClaims } from "./quote-baseline"
 import { claimsEvidence, type Entry, entryProblems, isEntry, isRecord } from "./schema"
 
@@ -140,8 +142,8 @@ export function parseEntryFields(text: string) {
     )
   }
   const value: unknown = document.toJS({ maxAliasCount: 0 })
-  if (!isRecord(value) || (value.schema_version !== 1 && value.schema_version !== 2)) {
-    throw new Error("schema_version: expected 1 or 2")
+  if (!isRecord(value) || (value.schema_version !== 1 && value.schema_version !== 2 && value.schema_version !== 3)) {
+    throw new Error("schema_version: expected 1, 2 or 3")
   }
   const { schema_version: version, ...fields } = value
   if (version === 2 && (value.scopes === undefined || value.headline_scope === undefined)) {
@@ -150,13 +152,16 @@ export function parseEntryFields(text: string) {
   if (version === 1 && V2_KEYS.some((key) => Object.hasOwn(fields, key))) {
     throw new Error("schema_version 2 is required for scope fields")
   }
-  const canonical = select(fields, [...ENTRY_KEYS, ...V2_KEYS], "", warnings)
+  const canonical = select(
+    version === 3 ? value : fields,
+    [...ENTRY_KEYS, ...V2_KEYS, ...(version === 3 ? ["schema_version", ...PRODUCT_KEYS] : [])], "", warnings,
+  )
   if (!isRecord(canonical)) throw new Error("front matter must be an object")
   for (const field of CAPABILITIES) {
     const capability = select(canonical[field], CAPABILITY_KEYS, `${field}.`, warnings)
     if (isRecord(capability) && Array.isArray(capability.sources)) {
       capability.sources = capability.sources.map((source: unknown, index) =>
-        select(source, version === 2 ? [...SOURCE_KEYS, "id"] : SOURCE_KEYS, `${field}.sources[${index}].`, warnings),
+        select(source, version >= 2 ? [...SOURCE_KEYS, "id"] : SOURCE_KEYS, `${field}.sources[${index}].`, warnings),
       )
     }
     canonical[field] = capability
@@ -233,7 +238,12 @@ export function validateRelationships(items: CatalogItem[]): string[] {
       byFoldedPath.set(foldedPath, relativePath)
     }
   }
+  const aliases = new Set<string>()
   for (const { entry, path } of items) {
+    for (const alias of entry.aliases ?? []) {
+      if (byKey.has(alias) || aliases.has(alias)) problems.push(`${path}: alias collides with another route: ${alias}`)
+      aliases.add(alias)
+    }
     const seen = new Set([entryKey(entry)])
     let current = entry
     while (current.parent !== null) {
@@ -284,6 +294,7 @@ export function loadMarkdownCatalog(dir: string, options = {}) {
     }
   }
   problems.push(...validateRelationships(items))
+  if (!problems.length) applyDependencyAssessments(items.map(({ entry }) => entry))
   const sorted = items.toSorted(
     (a, b) => a.entry.name.localeCompare(b.entry.name) || a.path.localeCompare(b.path),
   )

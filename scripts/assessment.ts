@@ -418,6 +418,24 @@ function scopeAssessment(entry: Entry, scope: Scope) {
 }
 
 export function assessCells(entry: Entry) {
+  if (entry.dependency_assessment) {
+    const dependency = entry.dependency_assessment
+    const label = "Runtime dependencies"
+    const own = projectCell(label, "not-applicable",
+      "The product has no in-scope client or server operation of its own.")
+    return {
+      version: 3, policy_date: "2026-12-04", dependency_fragment: "#dependencies",
+      scope_id: null, label, applies_when: null, feature: null, capabilities: null,
+      cells: {
+        client: own, server: own,
+        dependencies: {
+          ...projectCell(label, dependency.status, dependency.note),
+          requirements: [],
+          waiting_on: dependency.waiting_on,
+        },
+      },
+    }
+  }
   const scope = entry.scopes?.find(({ id }) => id === entry.headline_scope)
   const method = { version: 2, policy_date: "2026-12-03", dependency_fragment: "#dependencies" } as const
   if (scope) return { ...method, ...scopeAssessment(entry, scope) }
