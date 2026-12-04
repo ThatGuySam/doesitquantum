@@ -5,7 +5,7 @@ use object::{
     ObjectSymbol, ReadRef, SectionKind, SymbolKind,
 };
 
-use crate::rules::{Rule, Rules};
+use crate::rules::{RegionContext, Rule, Rules};
 use crate::{
     Coverage, CoverageState, Family, FileReport, Finding, Location, Metadata, Role, Signal,
 };
@@ -197,6 +197,10 @@ impl Scan<'_> {
             ),
             Signal::TlsGroupTable => format!(
                 "Found a table consistent with {} in {component}. Implementation and use are unknown.",
+                rule.algorithm
+            ),
+            Signal::NttFingerprint => format!(
+                "Found code consistent with {} in {component}. Runtime use is unknown.",
                 rule.algorithm
             ),
             Signal::Import => {
@@ -520,10 +524,12 @@ impl Scan<'_> {
                     self.region(
                         scope,
                         &name,
-                        offset,
-                        size,
+                        (offset, size),
                         bytes,
-                        go_tls && kind == SectionKind::ReadOnlyData,
+                        RegionContext {
+                            read_only_data: kind == SectionKind::ReadOnlyData,
+                            go_tls_table: go_tls && kind == SectionKind::ReadOnlyData,
+                        },
                     );
                 }
                 (None, _) => self.coverage(
@@ -548,7 +554,13 @@ impl Scan<'_> {
             for (index, segment) in file.segments().take(MAX_REGIONS).enumerate() {
                 let name = format!("load segment #{}", index + 1);
                 let (offset, size) = segment.file_range();
-                self.region(scope, &name, offset, size, bytes, false);
+                self.region(
+                    scope,
+                    &name,
+                    (offset, size),
+                    bytes,
+                    RegionContext::default(),
+                );
             }
         }
     }
@@ -557,10 +569,9 @@ impl Scan<'_> {
         &mut self,
         scope: &Scope,
         name: &str,
-        offset: u64,
-        size: u64,
+        (offset, size): (u64, u64),
         bytes: View<'_, '_>,
-        go_tls: bool,
+        context: RegionContext,
     ) {
         if !bytes.contains(offset, size) {
             self.skip(scope, name, "file-backed region is out of bounds");
@@ -584,7 +595,7 @@ impl Scan<'_> {
             CoverageState::Parsed,
             "scanned file-backed bytes for supported identifiers",
         );
-        let (left, right) = self.rules.overlap();
+        let (left, right) = self.rules.overlap(context);
         let mut data = Vec::new();
         for position in (0..size as usize).step_by(CHUNK_BYTES) {
             let start = position.saturating_sub(left);
@@ -597,7 +608,7 @@ impl Scan<'_> {
             }
             // Assign matches by their end offset to preserve the matcher's ordering.
             let ends = position + 1 - start..=end - start;
-            for (index, rule, signal, matched) in self.rules.find(&data, go_tls, ends) {
+            for (index, rule, signal, matched) in self.rules.find(&data, context, ends) {
                 let location = scope.location(name, Some(offset + (start + index) as u64));
                 self.hit(location, scope, rule, signal, matched, None);
                 if self.report.findings.len() >= MAX_FINDINGS {

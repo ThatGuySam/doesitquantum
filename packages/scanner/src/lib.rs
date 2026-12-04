@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 mod binary;
 pub mod bundle;
 mod der;
+mod ntt;
 mod report;
 mod rules;
 
@@ -42,6 +43,7 @@ pub enum Signal {
     PublicKeyOid,
     CertificateSignatureOid,
     TlsGroupTable,
+    NttFingerprint,
     Import,
     Export,
     InternalSymbol,

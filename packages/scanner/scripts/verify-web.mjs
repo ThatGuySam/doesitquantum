@@ -72,7 +72,7 @@ try {
   const netStart = requests.length;
 
   const compared = [];
-  for (const name of ["blind", "formats", "tables", "Fixture.app"]) {
+  for (const name of ["blind", "formats", "tables", "ntt", "Fixture.app"]) {
     const folder = name === "Fixture.app";
     const paths = folder ? [name] : (await readdir(join(fixtures, name)))
       .sort().map(file => join(name, file));
@@ -221,7 +221,7 @@ async function makeLargeFixture() {
   execFileSync("objcopy", [
     "--add-section", `.rodata.scan=${slab}`,
     "--set-section-flags", ".rodata.scan=alloc,readonly,contents",
-    join(fixtures, "blind/04"), join(fixtures, name),
+    join(fixtures, "ntt/decoy"), join(fixtures, name),
   ]);
   return name;
 }

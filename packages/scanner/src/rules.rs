@@ -3,6 +3,7 @@ use std::collections::{HashMap, HashSet};
 use aho_corasick::{AhoCorasick, AhoCorasickBuilder, AhoCorasickKind};
 use serde::Deserialize;
 
+use crate::ntt::{self, ByteOrder};
 use crate::{Family, Role, Signal};
 
 #[derive(Deserialize)]
@@ -20,6 +21,7 @@ pub(crate) struct Rule {
     pub oid: Option<String>,
     tls_group_table: Option<Vec<u16>>,
     version_prefix: Option<String>,
+    ntt_fingerprint: Option<NttFingerprint>,
 }
 
 #[derive(Deserialize)]
@@ -29,12 +31,25 @@ struct RuleFile {
     rules: Vec<Rule>,
 }
 
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum NttFingerprint {
+    MlKemRoots,
+}
+
+#[derive(Clone, Copy, Default)]
+pub(crate) struct RegionContext {
+    pub read_only_data: bool,
+    pub go_tls_table: bool,
+}
+
 #[derive(Clone, Copy)]
 enum Pattern {
     Name,
     OidText,
     OidDer,
     GroupTable,
+    Ntt(ByteOrder),
     Version,
 }
 
@@ -100,6 +115,11 @@ impl Rules {
                     groups.iter().flat_map(|id| id.to_be_bytes()).collect(),
                 );
             }
+            if let Some(NttFingerprint::MlKemRoots) = rule.ntt_fingerprint {
+                for order in [ByteOrder::Little, ByteOrder::Big] {
+                    add(Pattern::Ntt(order), order.ntt_roots().to_vec());
+                }
+            }
             if let Some(prefix) = &rule.version_prefix {
                 add(Pattern::Version, prefix.as_bytes().to_vec());
             }
@@ -126,14 +146,19 @@ impl Rules {
         self.oids.get(der).map(|&index| &self.rules[index])
     }
 
-    pub fn overlap(&self) -> (usize, usize) {
-        (self.matcher.max_pattern_len() + 1, 32)
+    pub fn overlap(&self, context: RegionContext) -> (usize, usize) {
+        let left = self.matcher.max_pattern_len() + 1;
+        if context.read_only_data {
+            (left + ntt::OVERLAP_BYTES, ntt::OVERLAP_BYTES)
+        } else {
+            (left, 32)
+        }
     }
 
     pub fn find<'a, 'data: 'a>(
         &'a self,
         bytes: &'data [u8],
-        group_table_context: bool,
+        context: RegionContext,
         ends: std::ops::RangeInclusive<usize>,
     ) -> impl Iterator<Item = (usize, &'a Rule, Signal, String)> + 'a {
         self.matcher
@@ -155,7 +180,7 @@ impl Rules {
                         (Signal::OidIdentifier, ascii(&bytes[start..end]))
                     }
                     Pattern::OidDer => (Signal::OidIdentifier, rule.oid.clone()?),
-                    Pattern::GroupTable if group_table_context => (
+                    Pattern::GroupTable if context.go_tls_table => (
                         Signal::TlsGroupTable,
                         rule.tls_group_table
                             .as_ref()?
@@ -164,6 +189,11 @@ impl Rules {
                             .collect::<Vec<_>>()
                             .join(", "),
                     ),
+                    Pattern::Ntt(order)
+                        if context.read_only_data && order.has_companion(bytes, start, end) =>
+                    {
+                        (Signal::NttFingerprint, order.detail().to_owned())
+                    }
                     Pattern::Version if !prior.is_some_and(identifier_byte) => {
                         (Signal::VersionString, version(bytes, start, end)?)
                     }
@@ -235,16 +265,21 @@ mod tests {
     fn exact_identifiers_and_context() {
         let rules = Rules::load().unwrap();
         let text = b"prefix-ML-KEM-768\0ML-KEM-768\0sntrup761x25519-sha512@openssh.com";
+        let normal = RegionContext::default();
+        let go = RegionContext {
+            go_tls_table: true,
+            ..normal
+        };
         let found: Vec<_> = rules
-            .find(text, false, 1..=text.len())
+            .find(text, normal, 1..=text.len())
             .map(|(_, _, _, matched)| matched)
             .collect();
         assert_eq!(found, ["ML-KEM-768", "sntrup761x25519-sha512@openssh.com"]);
         let table = [0xec, 0x11, 29, 0, 23, 0, 24, 0, 25, 0];
-        assert_eq!(rules.find(&table[..2], true, 1..=2).count(), 0);
-        assert_eq!(rules.find(&table, false, 1..=table.len()).count(), 0);
+        assert_eq!(rules.find(&table[..2], go, 1..=2).count(), 0);
+        assert_eq!(rules.find(&table, normal, 1..=table.len()).count(), 0);
         assert_eq!(
-            rules.find(&table, true, 1..=table.len()).next().unwrap().2,
+            rules.find(&table, go, 1..=table.len()).next().unwrap().2,
             Signal::TlsGroupTable
         );
     }

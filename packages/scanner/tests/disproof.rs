@@ -420,3 +420,68 @@ fn no_network_syscalls_or_target_exec_when_traced() {
     );
     assert!(!work.0.join("should-never-exist").exists());
 }
+
+#[test]
+fn ntt_requires_two_tables_in_read_only_data() {
+    let work = Scratch::new();
+    let tables = |companion: bool| {
+        (0_u32..128)
+            .flat_map(|i| {
+                let reversed = i.reverse_bits() >> 25;
+                let exponent = if companion {
+                    2 * reversed + 1
+                } else {
+                    reversed
+                };
+                let residue = (0..exponent).fold(1_u16, |x, _| (u32::from(x) * 17 % 3329) as u16);
+                residue.to_le_bytes()
+            })
+            .collect::<Vec<_>>()
+    };
+
+    let roots = tables(false);
+    let mut marker_pair = roots.clone();
+    marker_pair.extend_from_slice(&tables(true));
+    // Include a pair whose root table crosses a chunk boundary.
+    let mut crossing = vec![0; 256 * 1024 - 37];
+    crossing.extend_from_slice(&marker_pair);
+    work.write("pair.bin", crossing);
+    work.write("roots.bin", roots);
+    for (name, section, input) in [
+        ("pair", ".rodata", "pair.bin"),
+        ("decoy", ".rodata", "roots.bin"),
+        ("writable", ".data", "pair.bin"),
+    ] {
+        let source = format!(".section {section}\n.incbin \"{input}\"\n");
+        work.write("table.s", source);
+        command(&work.0, "cc", &["-c", "table.s", "-o", name]);
+        support::save(
+            &format!("ntt/{name}"),
+            &fs::read(work.0.join(name)).unwrap(),
+        );
+    }
+    let output = reports(
+        &[
+            &work.0.join("pair"),
+            &work.0.join("decoy"),
+            &work.0.join("writable"),
+        ],
+        &[],
+    );
+    let hits = |i: usize| {
+        findings(&output[i])
+            .iter()
+            .filter(|hit| hit["signal"] == "ntt_fingerprint")
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(hits(0).len(), 1);
+    assert_eq!(
+        hits(0)[0]["wording"],
+        format!(
+            "Found code consistent with ML-KEM/Kyber in {}. Runtime use is unknown.",
+            work.0.join("pair").display()
+        )
+    );
+    assert!(hits(1).is_empty());
+    assert!(hits(2).is_empty());
+}
