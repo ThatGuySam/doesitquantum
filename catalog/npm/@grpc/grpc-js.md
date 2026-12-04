@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "@grpc/grpc-js"
 name: "@grpc/grpc-js"
 kind: "package"
@@ -32,6 +32,50 @@ signatures:
 summary: "TLS inherits its groups and authentication from the configured Node.js TLS transport."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://raw.githubusercontent.com/grpc/grpc-node/master/packages/grpc-js/src/channel-credentials.ts
+    title: gRPC-JS TLS credentials source
+    published: null
+    accessed: '2026-12-03'
+    quote: const secureContext = createSecureContext({
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/grpc/grpc-node/master/packages/grpc-js/src/channel-credentials.ts
+    title: gRPC-JS TLS credentials source
+    published: null
+    accessed: '2026-12-03'
+    quote: const secureContext = createSecureContext({
+    id: signatures-1
+scopes:
+  - id: tls
+    label: gRPC TLS transport
+    operation: tls
+    plane: data
+    applies_when: TLS inherits its groups and authentication from the configured Node.js TLS transport.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: The JavaScript transport creates TLS contexts with Node.js. The runtime and credentials determine the negotiated algorithm.
+        source_refs:
+          - key-exchange-1
+      - role: server
+        capability: key_exchange
+        status: unknown
+        note: The JavaScript transport creates TLS contexts with Node.js. The runtime and credentials determine the negotiated algorithm.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 TLS inherits its groups and authentication from the configured Node.js TLS transport.

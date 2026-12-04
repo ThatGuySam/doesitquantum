@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "@aws-sdk/client-s3"
 name: "@aws-sdk/client-s3"
 kind: "package"
@@ -32,6 +32,44 @@ signatures:
 summary: "Check the Node.js or browser transport and the selected AWS request signer."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/migrate-client-constructors.html
+    title: AWS SDK v3 client constructors
+    published: null
+    accessed: '2026-12-03'
+    quote: If the client is running in browsers, a different set of options is available.
+    id: key-exchange-1
+  - url: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/migrate-client-constructors.html
+    title: AWS SDK v3 client constructors
+    published: null
+    accessed: '2026-12-03'
+    quote: If the client is running in browsers, a different set of options is available.
+    id: signatures-1
+scopes:
+  - id: tls
+    label: Outbound HTTPS client
+    operation: tls
+    plane: data
+    applies_when: Check the Node.js or browser transport and the selected AWS request signer.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: The client uses Fetch in browsers and HTTPS in Node.js. Its transport-level key exchange and certificate authentication depend on the selected
+          runtime and peer.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the Node.js or browser transport and the selected AWS request signer.

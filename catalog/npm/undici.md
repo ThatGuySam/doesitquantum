@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "undici"
 name: "undici"
 kind: "package"
@@ -32,6 +32,72 @@ signatures:
 summary: "Check Node.js tls for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://raw.githubusercontent.com/nodejs/undici/main/lib/core/connect.js
+    title: raw.githubusercontent.com · connect.js
+    published: null
+    accessed: '2026-12-03'
+    quote: socket = tls.connect(
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/nodejs/undici/main/lib/core/connect.js
+    title: raw.githubusercontent.com · connect.js
+    published: null
+    accessed: '2026-12-03'
+    quote: socket = tls.connect(
+    id: signatures-1
+  - id: node-tls
+    url: https://nodejs.org/download/release/latest-v22.x/docs/api/tls.html
+    title: Node.js TLS module
+    quote: is built on top of OpenSSL
+    published: null
+    accessed: '2026-12-03'
+  - id: undici-connector
+    url: https://undici.nodejs.org/api/Connector
+    title: Undici connector
+    quote: It opens a `net.Socket` for `http:` targets or a `tls.TLSSocket` for `https:` targets
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: Undici outbound HTTPS
+    operation: tls
+    plane: data
+    applies_when: Check Node.js tls for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - node-tls
+      - undici-connector
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from Node.js tls.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: nodejs
+        target: runtime/nodejs
+        version_constraint: Node.js runtime used by the installed Undici
+        applies_when: Check Node.js tls for the effective algorithms.
+        feature: Node TLS connector for HTTPS
+        source_refs:
+          - undici-connector
+          - node-tls
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The stock connector selects Node TLS. Custom connectors and different Node builds change the provider.
 ---
 
 Check Node.js tls for the effective algorithms.

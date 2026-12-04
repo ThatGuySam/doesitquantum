@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "@hpke/core"
 name: "@hpke/core"
 kind: "package"
@@ -32,6 +32,55 @@ signatures:
 summary: "Use a compatible HPKE extension to select a post-quantum KEM."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: kem
+scope_sources:
+  - url: https://raw.githubusercontent.com/dajiaji/hpke-js/main/README.md
+    title: raw.githubusercontent.com · README.md
+    published: null
+    accessed: '2026-12-03'
+    quote: '@hpke/hybridkem-x-wing'
+    id: key-exchange-1
+  - url: https://registry.npmjs.org/@hpke%2Fcore/latest
+    title: npm publisher metadata for @hpke/core
+    published: null
+    accessed: '2026-12-03'
+    quote: A Hybrid Public Key Encryption (HPKE) core module for various JavaScript runtimes
+    id: signatures-1
+scopes:
+  - id: kem
+    label: HPKE key establishment API
+    operation: kem
+    plane: data
+    applies_when: Use a compatible HPKE extension to select a post-quantum KEM.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: pq-opt-in
+        note: The core API accepts KEM extension modules that supply these algorithms.
+        basis: primary
+        since_version: null
+        algorithm: ML-KEM and X-Wing
+        source_refs:
+          - key-exchange-1
+      - role: local
+        capability: signatures
+        status: not-applicable
+        note: Use a compatible HPKE extension to select a post-quantum KEM.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Use a compatible HPKE extension to select a post-quantum KEM.

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "@hpke/hybridkem-x-wing"
 name: "@hpke/hybridkem-x-wing"
 kind: "package"
@@ -32,6 +32,55 @@ signatures:
 summary: "Install and select the X-Wing KEM explicitly."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: kem
+scope_sources:
+  - url: https://registry.npmjs.org/@hpke%2fhybridkem-x-wing
+    title: registry.npmjs.org · @hpke%2fhybridkem-x-wing
+    published: null
+    accessed: '2026-12-03'
+    quote: general-purpose hybrid post-quantum KEM.
+    id: key-exchange-1
+  - url: https://registry.npmjs.org/@hpke%2Fhybridkem-x-wing/latest
+    title: npm publisher metadata for @hpke/hybridkem-x-wing
+    published: null
+    accessed: '2026-12-03'
+    quote: 'A Hybrid Public Key Encryption (HPKE) module extension for X-Wing: general-purpose hybrid post-quantum KEM.'
+    id: signatures-1
+scopes:
+  - id: kem
+    label: HPKE key establishment API
+    operation: kem
+    plane: data
+    applies_when: Install and select the X-Wing KEM explicitly.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: pq-opt-in
+        note: Install the extension and select X-Wing explicitly. Later versions track revisions of the wire format.
+        basis: primary
+        since_version: 0.1.0
+        algorithm: X-Wing
+        source_refs:
+          - key-exchange-1
+      - role: local
+        capability: signatures
+        status: not-applicable
+        note: Install and select the X-Wing KEM explicitly.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Install and select the X-Wing KEM explicitly.

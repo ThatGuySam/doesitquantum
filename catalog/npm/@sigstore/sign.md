@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "@sigstore/sign"
 name: "@sigstore/sign"
 kind: "package"
@@ -32,6 +32,37 @@ signatures:
 summary: "The caller chooses the signing implementation and its algorithm."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: code-signing
+scope_sources:
+  - url: https://registry.npmjs.org/@sigstore%2Fsign/latest
+    title: npm publisher metadata for @sigstore/sign
+    published: null
+    accessed: '2026-12-03'
+    quote: Sigstore signing library
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/sigstore/sigstore-js/main/packages/sign/README.md
+    title: Sigstore JavaScript signing package README
+    published: null
+    accessed: '2026-12-03'
+    quote: Every `BundleBuilder` must be instantiated with a `Signer` implementation.
+    id: signatures-1
+scopes:
+  - id: code-signing
+    label: Sigstore artifact signing
+    operation: code-signing
+    plane: update
+    applies_when: The caller chooses the signing implementation and its algorithm.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 The caller chooses the signing implementation and its algorithm.

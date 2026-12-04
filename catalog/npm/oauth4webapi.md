@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "oauth4webapi"
 name: "oauth4webapi"
 kind: "package"
@@ -47,6 +47,54 @@ statements:
     quote: "support ML-DSA JWS Algorithm Identifiers"
     publisher: "OAuth4WebAPI"
     kind: "release-notes"
+headline_scope: token-signing
+scope_sources:
+  - url: https://registry.npmjs.org/oauth4webapi/latest
+    title: npm publisher metadata for oauth4webapi
+    published: null
+    accessed: '2026-12-03'
+    quote: Low-Level OAuth 2 / OpenID Connect Client API for JavaScript Runtimes
+    id: key-exchange-1
+  - url: https://github.com/panva/oauth4webapi/releases/tag/v3.8.0
+    title: panva/oauth4webapi v3.8.0 release notes
+    published: '2025-08-27'
+    accessed: '2026-12-03'
+    quote: support ML-DSA JWS Algorithm Identifiers
+    id: signatures-1
+  - url: https://github.com/panva/oauth4webapi/releases/tag/v3.8.1
+    title: oauth4webapi 3.8.1 release notes
+    published: null
+    accessed: '2026-12-03'
+    quote: add header JWK alg and pub when using ML-DSA keys
+    id: signatures-2
+scopes:
+  - id: token-signing
+    label: OAuth client token operations
+    operation: token-signing
+    plane: data
+    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: client
+        capability: signatures
+        status: pq-opt-in
+        note: Choose the ML-DSA JWS algorithm using a compatible Web Crypto runtime. Version 3.8.1 corrects the DPoP header JWK for ML-DSA keys.
+        basis: primary
+        since_version: 3.8.0
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

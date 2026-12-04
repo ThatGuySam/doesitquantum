@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "jws"
 name: "jws"
 kind: "package"
@@ -32,6 +32,46 @@ signatures:
 summary: "Check JOSE JWS algorithm selection via jwa where this dependency is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: token-signing
+scope_sources:
+  - url: https://registry.npmjs.org/jws/latest
+    title: npm publisher metadata for jws
+    published: null
+    accessed: '2026-12-03'
+    quote: Implementation of JSON Web Signatures
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/auth0/node-jws/master/readme.md
+    title: raw.githubusercontent.com · readme.md
+    published: null
+    accessed: '2026-12-03'
+    quote: RS256
+    id: signatures-1
+scopes:
+  - id: token-signing
+    label: JWS signing and verification
+    operation: token-signing
+    plane: data
+    applies_when: Check JOSE JWS algorithm selection via jwa where this dependency is used.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: The supported JWS algorithms are classical or symmetric.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check JOSE JWS algorithm selection via jwa where this dependency is used.

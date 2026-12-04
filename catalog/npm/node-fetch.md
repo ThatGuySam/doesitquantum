@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "node-fetch"
 name: "node-fetch"
 kind: "package"
@@ -32,6 +32,43 @@ signatures:
 summary: "Check Node.js HTTPS agent for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://raw.githubusercontent.com/node-fetch/node-fetch/v3.3.2/src/index.js
+    title: node-fetch v3.3.2 request source
+    published: null
+    accessed: '2026-12-03'
+    quote: import https from 'node:https';
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/node-fetch/node-fetch/v3.3.2/src/index.js
+    title: node-fetch v3.3.2 request source
+    published: null
+    accessed: '2026-12-03'
+    quote: import https from 'node:https';
+    id: signatures-1
+scopes:
+  - id: tls
+    label: Outbound HTTPS client
+    operation: tls
+    plane: data
+    applies_when: Check Node.js HTTPS agent for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: node-fetch v3.3.2 uses Node.js HTTPS for secure requests. Its negotiated groups and authentication depend on the Node.js runtime and peer.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check Node.js HTTPS agent for the effective algorithms.

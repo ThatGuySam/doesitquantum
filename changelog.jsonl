@@ -459,3 +459,46 @@
 {"date":"2026-12-03","type":"corrected","id":"xrp-ledger","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for XRP Ledger transaction signing."}
 {"date":"2026-12-03","type":"corrected","id":"bitcoin-core","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Bitcoin Core BIP 324 peer transport."}
 {"date":"2026-12-03","type":"corrected","id":"libsecp256k1","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for secp256k1 primitive implementations."}
+{"date":"2026-12-03","type":"corrected","id":"undici","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Undici outbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"axios","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Axios outbound HTTPS through a configured proxy."}
+{"date":"2026-12-03","type":"corrected","id":"https-proxy-agent","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for HTTPS proxy connection."}
+{"date":"2026-12-03","type":"corrected","id":"jsonwebtoken","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for JWT signing and verification."}
+{"date":"2026-12-03","type":"corrected","id":"jwks-rsa","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Remote JWKS HTTPS fetch."}
+{"date":"2026-12-03","type":"corrected","id":"jws","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for JWS signing and verification."}
+{"date":"2026-12-03","type":"corrected","id":"sshpk","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for SSH keys and signatures."}
+{"date":"2026-12-03","type":"corrected","id":"@simplewebauthn/server","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for WebAuthn relying-party registration."}
+{"date":"2026-12-03","type":"corrected","id":"@aws-crypto/client-node","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for AWS Encryption SDK envelope encryption."}
+{"date":"2026-12-03","type":"corrected","id":"@aws-sdk/s3-request-presigner","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for S3 request presigning."}
+{"date":"2026-12-03","type":"corrected","id":"@aws-sdk/signature-v4a","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for SigV4a request signing."}
+{"date":"2026-12-03","type":"corrected","id":"@node-saml/node-saml","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for SAML signing and assertion encryption."}
+{"date":"2026-12-03","type":"corrected","id":"passport-saml","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Passport SAML assertion handling."}
+{"date":"2026-12-03","type":"corrected","id":"ssh2","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for ssh2 client and server SSH transport."}
+{"date":"2026-12-03","type":"corrected","id":"ws","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Secure WebSocket endpoint."}
+{"date":"2026-12-03","type":"corrected","id":"@grpc/grpc-js","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for gRPC TLS transport."}
+{"date":"2026-12-03","type":"corrected","id":"@sigstore/sign","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Sigstore artifact signing."}
+{"date":"2026-12-03","type":"corrected","id":"oauth4webapi","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for OAuth client token operations."}
+{"date":"2026-12-03","type":"corrected","id":"jose","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for JOSE token signing and encryption."}
+{"date":"2026-12-03","type":"corrected","id":"jwe","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for JOSE encrypted message handling."}
+{"date":"2026-12-03","type":"corrected","id":"openpgp","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for OpenPGP.js file encryption and signing."}
+{"date":"2026-12-03","type":"corrected","id":"@peculiar/x509","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for X.509 object signing and verification."}
+{"date":"2026-12-03","type":"corrected","id":"@aws-sdk/client-s3","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Outbound HTTPS client."}
+{"date":"2026-12-03","type":"corrected","id":"node-fetch","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Outbound HTTPS client."}
+{"date":"2026-12-03","type":"corrected","id":"pnpm","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Outbound HTTPS client."}
+{"date":"2026-12-03","type":"corrected","id":"agent-base","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for TLS connection through the Node Agent."}
+{"date":"2026-12-03","type":"corrected","id":"ioredis","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Database client TLS."}
+{"date":"2026-12-03","type":"corrected","id":"mongodb","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Database client TLS."}
+{"date":"2026-12-03","type":"corrected","id":"mysql2","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Database client TLS."}
+{"date":"2026-12-03","type":"corrected","id":"pg","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Database client TLS."}
+{"date":"2026-12-03","type":"corrected","id":"@hpke/core","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for HPKE key establishment API."}
+{"date":"2026-12-03","type":"corrected","id":"@hpke/hybridkem-x-wing","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for HPKE key establishment API."}
+{"date":"2026-12-03","type":"corrected","id":"hpke-js","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for HPKE key establishment API."}
+{"date":"2026-12-03","type":"corrected","id":"@noble/curves","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"@noble/ed25519","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"@noble/post-quantum","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"@noble/secp256k1","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"@peculiar/webcrypto","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"elliptic","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"libsodium-wrappers","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"node-forge","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"node-rsa","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"tweetnacl","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}

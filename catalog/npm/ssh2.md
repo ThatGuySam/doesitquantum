@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "ssh2"
 name: "ssh2"
 kind: "package"
@@ -37,6 +37,83 @@ signatures:
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: ssh
+scope_sources:
+  - url: https://raw.githubusercontent.com/mscdex/ssh2/v1.17.0/README.md
+    title: raw.githubusercontent.com · README.md
+    published: null
+    accessed: '2026-12-03'
+    quote: Key exchange algorithms.
+    id: key-exchange-1
+  - url: https://github.com/mscdex/ssh2/pull/1471
+    title: Open upstream tracker
+    published: '2025-10-29'
+    accessed: '2026-12-03'
+    quote: add mlkem768x25519-sha256 key exchange support
+    id: key-exchange-2
+  - url: https://raw.githubusercontent.com/mscdex/ssh2/v1.17.0/README.md
+    title: raw.githubusercontent.com · README.md
+    published: null
+    accessed: '2026-12-03'
+    quote: Server host key formats.
+    id: signatures-1
+scopes:
+  - id: ssh
+    label: ssh2 client and server SSH transport
+    operation: ssh
+    plane: data
+    applies_when: Review the package’s key exchange and signature paths where it is used.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: not-pq
+        note: The v1.17.0 key exchange list is classical and ML-KEM is tracked in PR 1471.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+      - role: client
+        capability: signatures
+        status: not-pq
+        note: Version 1.17.0 lists classical SSH host key types.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+      - role: server
+        capability: key_exchange
+        status: not-pq
+        note: The v1.17.0 key exchange list is classical and ML-KEM is tracked in PR 1471.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+      - role: server
+        capability: signatures
+        status: not-pq
+        note: Version 1.17.0 lists classical SSH host key types.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Review the package’s key exchange and signature paths where it is used.
