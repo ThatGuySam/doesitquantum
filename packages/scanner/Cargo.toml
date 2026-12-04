@@ -7,19 +7,31 @@ publish = false
 license = "Apache-2.0"
 description = "Experimental local cryptography evidence scanner"
 
+[lib]
+crate-type = ["rlib", "cdylib"]
+
 [dependencies]
 aho-corasick = "=1.1.5"
 object = { version = "=0.41.0", default-features = false, features = ["std", "archive", "coff", "elf", "macho", "pe", "read_core", "unaligned"] }
 serde = { version = "=1.0.229", features = ["derive"] }
 serde_json = "=1.0.154"
 
+plist = { version = "=1.10.4", default-features = false, features = ["enable_unstable_features_that_may_break_with_minor_version_bumps"] }
+
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 cap-fs-ext = "=4.0.3"
 cap-std = "=4.0.3"
-plist = { version = "=1.10.4", default-features = false, features = ["enable_unstable_features_that_may_break_with_minor_version_bumps"] }
 
 [target.'cfg(unix)'.dependencies]
 rustix = { version = "=1.1.6", features = ["fs"] }
 
 [dev-dependencies]
 goblin = "=0.10.7"
+
+[profile.web]
+inherits = "release"
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true

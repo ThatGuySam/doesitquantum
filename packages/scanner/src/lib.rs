@@ -1,10 +1,19 @@
-#![forbid(unsafe_code)]
+#![deny(unsafe_code)]
 
 use serde::{Deserialize, Serialize};
 
 mod binary;
+pub mod bundle;
 mod der;
+mod ntt;
+mod report;
 mod rules;
+
+#[cfg(target_arch = "wasm32")]
+#[allow(unsafe_code)]
+mod wasm;
+
+pub use report::{FileOutput, Report};
 
 pub const NO_PQ_EVIDENCE: &str =
     "No post-quantum evidence found in the files inspected. Support is unknown.";
@@ -34,6 +43,7 @@ pub enum Signal {
     PublicKeyOid,
     CertificateSignatureOid,
     TlsGroupTable,
+    NttFingerprint,
     Import,
     Export,
     InternalSymbol,
@@ -126,7 +136,21 @@ impl Scanner {
 
     /// Inspect one bounded byte buffer. The label is only used for reporting.
     pub fn inspect(&self, label: String, bytes: &[u8]) -> FileReport {
-        binary::inspect(&self.0, label, bytes)
+        self.inspect_reader(label, bytes.len() as u64, |offset, out| {
+            let offset = offset as usize;
+            out.copy_from_slice(&bytes[offset..offset + out.len()]);
+            Ok(())
+        })
+    }
+    /// Inspect a bounded input without retaining its file-backed section data.
+    /// The reader must fill the supplied span or return an error.
+    pub fn inspect_reader(
+        &self,
+        label: String,
+        size: u64,
+        read_at: impl Fn(u64, &mut [u8]) -> std::io::Result<()>,
+    ) -> FileReport {
+        binary::inspect(&self.0, label, size, &read_at)
     }
 }
 

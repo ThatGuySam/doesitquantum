@@ -3,7 +3,9 @@ use std::io::{self, Cursor};
 
 use plist::stream::{Event, Reader};
 
-pub(super) const MAX_PLIST: usize = 1024 * 1024;
+use crate::{Coverage, CoverageState, FileReport, Location, Metadata};
+
+pub const MAX_PLIST: usize = 1024 * 1024;
 const MAX_EVENTS: usize = 4096;
 
 const KEYS: [&str; 6] = [
@@ -15,7 +17,7 @@ const KEYS: [&str; 6] = [
     "MinimumOSVersion",
 ];
 
-pub(super) fn parse(bytes: &[u8]) -> io::Result<BTreeMap<String, String>> {
+fn parse(bytes: &[u8]) -> io::Result<BTreeMap<String, String>> {
     let mut reader = Reader::new(Cursor::new(bytes));
     let invalid = |message| io::Error::new(io::ErrorKind::InvalidData, message);
     if !matches!(
@@ -80,4 +82,97 @@ pub(super) fn parse(bytes: &[u8]) -> io::Result<BTreeMap<String, String>> {
         return Err(invalid("incomplete property list or event limit reached"));
     }
     Ok(values)
+}
+
+pub fn inspect(
+    path: String,
+    bytes: io::Result<Vec<u8>>,
+    executable_exists: impl FnOnce(&str) -> bool,
+) -> FileReport {
+    let plist_path = "Contents/Info.plist";
+    let mut report = FileReport {
+        path,
+        format: Some("macOS app bundle"),
+        ..FileReport::default()
+    };
+    match bytes.and_then(|bytes| parse(&bytes)) {
+        Ok(fields) => {
+            coverage(
+                &mut report,
+                plist_path,
+                CoverageState::Parsed,
+                "bundle identity and executable declarations",
+            );
+            for (key, value) in &fields {
+                metadata(&mut report, plist_path, key, value.clone());
+            }
+            let executable = fields
+                .get("CFBundleExecutable")
+                .filter(|name| single_filename(name));
+            if let Some(name) = executable {
+                metadata(
+                    &mut report,
+                    plist_path,
+                    "declared main executable",
+                    format!("Contents/MacOS/{name}"),
+                );
+                if !executable_exists(name) {
+                    coverage(
+                        &mut report,
+                        "declared main executable",
+                        CoverageState::Skipped,
+                        "missing or outside the regular-file traversal policy",
+                    );
+                }
+            } else {
+                coverage(
+                    &mut report,
+                    "declared main executable",
+                    CoverageState::Skipped,
+                    "missing or invalid CFBundleExecutable",
+                );
+            }
+        }
+        Err(error) => coverage(
+            &mut report,
+            plist_path,
+            CoverageState::Skipped,
+            error.to_string(),
+        ),
+    }
+    report
+}
+
+fn coverage(
+    report: &mut FileReport,
+    region: &str,
+    state: CoverageState,
+    detail: impl Into<String>,
+) {
+    report.coverage.push(Coverage {
+        component: report.path.clone(),
+        architecture: None,
+        region: region.to_owned(),
+        offset: None,
+        length: None,
+        state,
+        detail: detail.into(),
+    });
+}
+
+fn metadata(report: &mut FileReport, region: &str, key: &str, value: String) {
+    report.metadata.push(Metadata {
+        key: key.to_owned(),
+        value,
+        location: Location {
+            component: report.path.clone(),
+            architecture: None,
+            region: region.to_owned(),
+            offset: None,
+        },
+    });
+}
+
+fn single_filename(name: &str) -> bool {
+    !matches!(name, "" | "." | "..") && !name.contains(['/', '\\', '\0', ':'])
 }

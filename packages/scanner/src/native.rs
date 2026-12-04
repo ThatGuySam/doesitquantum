@@ -1,17 +1,16 @@
 use std::ffi::{OsStr, OsString};
 use std::io::{self, BufWriter, Read, Write};
-use std::path::{Component, Path, PathBuf};
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use cap_fs_ext::{DirExt, FollowSymlinks, OpenOptionsFollowExt};
 use cap_std::ambient_authority;
 use cap_std::fs::{Dir, OpenOptions};
 use diq_scanner::{
-    Coverage, CoverageState, FileReport, Location, MAX_FILE_BYTES, Metadata, Scanner,
+    Coverage, CoverageState, FileReport, Location, MAX_FILE_BYTES, Metadata, Report, Scanner,
 };
-use serde::Serialize;
 
-mod bundle;
+use diq_scanner::bundle;
 
 const MAX_TREE_DEPTH: usize = 32;
 const MAX_ENTRIES: usize = 4096;
@@ -49,13 +48,13 @@ fn execute() -> io::Result<()> {
         }
         inventory.root(&path, &path, 0);
     }
-    let report = inventory.finish();
+    let report = Report::new(&scanner, inventory.reports);
     let mut output = BufWriter::new(io::stdout().lock());
     if options.json {
         serde_json::to_writer_pretty(&mut output, &report)?;
         writeln!(output)?;
     } else {
-        report.write_text(&mut output)?;
+        write_text(&report, &mut output)?;
     }
     output.flush()
 }
@@ -283,66 +282,15 @@ impl<'a> Inventory<'a> {
     }
 
     fn bundle(&mut self, dir: &Dir, display: &Path) {
-        let plist_path = "Contents/Info.plist";
-        let mut report = new_report(display, Some("macOS app bundle"));
-        let result = dir.open_dir_nofollow("Contents").and_then(|contents| {
-            let bytes = self.read(&contents, Path::new("Info.plist"), bundle::MAX_PLIST)?;
-            bundle::parse(&bytes)
+        let bytes = dir
+            .open_dir_nofollow("Contents")
+            .and_then(|contents| self.read(&contents, Path::new("Info.plist"), bundle::MAX_PLIST));
+        let report = bundle::inspect(path_label(display), bytes, |name| {
+            dir.open_dir_nofollow("Contents")
+                .and_then(|contents| contents.open_dir_nofollow("MacOS"))
+                .and_then(|macos| macos.symlink_metadata(name))
+                .is_ok_and(|entry| entry.is_file() || (entry.is_symlink() && self.follow_symlinks))
         });
-        match result {
-            Ok(fields) => {
-                coverage(
-                    &mut report,
-                    plist_path,
-                    CoverageState::Parsed,
-                    "bundle identity and executable declarations",
-                );
-                for (key, value) in &fields {
-                    report
-                        .metadata
-                        .push(metadata_row(display, plist_path, key, value.clone()));
-                }
-                let executable = fields
-                    .get("CFBundleExecutable")
-                    .filter(|name| single_filename(name));
-                if let Some(name) = executable {
-                    let path = Path::new("Contents/MacOS").join(name);
-                    report.metadata.push(metadata_row(
-                        display,
-                        plist_path,
-                        "declared main executable",
-                        path_label(&path),
-                    ));
-                    let declared_file = dir
-                        .open_dir_nofollow("Contents")
-                        .and_then(|contents| contents.open_dir_nofollow("MacOS"))
-                        .and_then(|macos| macos.symlink_metadata(name));
-                    if !declared_file.is_ok_and(|entry| {
-                        entry.is_file() || (entry.is_symlink() && self.follow_symlinks)
-                    }) {
-                        coverage(
-                            &mut report,
-                            "declared main executable",
-                            CoverageState::Skipped,
-                            "missing or outside the regular-file traversal policy",
-                        );
-                    }
-                } else {
-                    coverage(
-                        &mut report,
-                        "declared main executable",
-                        CoverageState::Skipped,
-                        "missing or invalid CFBundleExecutable",
-                    );
-                }
-            }
-            Err(error) => coverage(
-                &mut report,
-                plist_path,
-                CoverageState::Skipped,
-                error.to_string(),
-            ),
-        }
         self.push(report);
     }
 
@@ -400,24 +348,6 @@ impl<'a> Inventory<'a> {
         self.records += 1 + report.findings.len() + report.coverage.len() + report.metadata.len();
         self.reports.push(report);
     }
-
-    fn finish(self) -> Report {
-        Report {
-            schema_version: 1,
-            scanner_version: env!("CARGO_PKG_VERSION"),
-            rules_version: self.scanner.rule_version(),
-            files: self.reports.into_iter().map(|file| {
-                let conclusion = if file.format == Some("symlink") || file.format == Some("macOS app bundle") {
-                    None
-                } else {
-                    file.conclusion()
-                };
-                let partial = file.coverage.iter().filter(|row| row.state == CoverageState::Skipped)
-                    .map(|row| format!("Scan incomplete. {} ({}) could not be inspected. Support is unknown.", row.component, row.region)).collect();
-                FileOutput { file, conclusion, partial }
-            }).collect(),
-        }
-    }
 }
 
 fn new_report(path: &Path, format: Option<&'static str>) -> FileReport {
@@ -458,14 +388,6 @@ fn metadata_row(path: &Path, region: &str, key: &str, value: String) -> Metadata
     }
 }
 
-fn single_filename(name: &str) -> bool {
-    !name.contains(['/', '\\', '\0', ':'])
-        && matches!(
-            Path::new(name).components().collect::<Vec<_>>().as_slice(),
-            [Component::Normal(_)]
-        )
-}
-
 fn path_label(path: &Path) -> String {
     path.to_string_lossy().into_owned()
 }
@@ -484,96 +406,78 @@ fn safe_text(text: &str) -> String {
     result
 }
 
-#[derive(Serialize)]
-struct Report {
-    schema_version: u32,
-    scanner_version: &'static str,
-    rules_version: u32,
-    files: Vec<FileOutput>,
-}
-
-#[derive(Serialize)]
-struct FileOutput {
-    #[serde(flatten)]
-    file: FileReport,
-    conclusion: Option<&'static str>,
-    partial: Vec<String>,
-}
-
-impl Report {
-    fn write_text(&self, out: &mut impl Write) -> io::Result<()> {
+fn write_text(report: &Report, out: &mut impl Write) -> io::Result<()> {
+    writeln!(
+        out,
+        "Does It Quantum file scanner {} (rules v{})",
+        report.scanner_version, report.rules_version
+    )?;
+    for entry in &report.files {
+        let file = &entry.file;
         writeln!(
             out,
-            "Does It Quantum file scanner {} (rules v{})",
-            self.scanner_version, self.rules_version
+            "\n{} [{}]",
+            safe_text(&file.path),
+            file.format.unwrap_or("unidentified")
         )?;
-        for entry in &self.files {
-            let file = &entry.file;
+        for item in &file.metadata {
             writeln!(
                 out,
-                "\n{} [{}]",
-                safe_text(&file.path),
-                file.format.unwrap_or("unidentified")
+                "  {} = {} ({})",
+                safe_text(&item.key),
+                safe_text(&item.value),
+                location(&item.location)
             )?;
-            for item in &file.metadata {
-                writeln!(
-                    out,
-                    "  {} = {} ({})",
-                    safe_text(&item.key),
-                    safe_text(&item.value),
-                    location(&item.location)
-                )?;
-            }
-            for item in &file.findings {
-                writeln!(
-                    out,
-                    "  {:?} / {:?} / {:?} — {}",
-                    item.role,
-                    item.family,
-                    item.signal,
-                    safe_text(&item.wording)
-                )?;
-                writeln!(
-                    out,
-                    "    {} · {} · {}",
-                    location(&item.location),
-                    item.rule,
-                    item.source
-                )?;
-                if let Some(detail) = &item.detail {
-                    writeln!(out, "    {}", safe_text(detail))?;
-                }
-            }
-            writeln!(out, "  Coverage")?;
-            for row in &file.coverage {
-                let span = row
-                    .offset
-                    .map(|offset| format!(" at 0x{offset:x}"))
-                    .unwrap_or_default();
-                let length = row
-                    .length
-                    .map(|length| format!(", {length} bytes"))
-                    .unwrap_or_default();
-                writeln!(
-                    out,
-                    "    {:?} {} / {}{}{}{}",
-                    row.state,
-                    safe_text(&row.component),
-                    safe_text(&row.region),
-                    span,
-                    length,
-                    safe_text(&format!(" — {}", row.detail))
-                )?;
-            }
-            for note in &entry.partial {
-                writeln!(out, "  {}", safe_text(note))?;
-            }
-            if let Some(conclusion) = entry.conclusion {
-                writeln!(out, "  {conclusion}")?;
+        }
+        for item in &file.findings {
+            writeln!(
+                out,
+                "  {:?} / {:?} / {:?} — {}",
+                item.role,
+                item.family,
+                item.signal,
+                safe_text(&item.wording)
+            )?;
+            writeln!(
+                out,
+                "    {} · {} · {}",
+                location(&item.location),
+                item.rule,
+                item.source
+            )?;
+            if let Some(detail) = &item.detail {
+                writeln!(out, "    {}", safe_text(detail))?;
             }
         }
-        Ok(())
+        writeln!(out, "  Coverage")?;
+        for row in &file.coverage {
+            let span = row
+                .offset
+                .map(|offset| format!(" at 0x{offset:x}"))
+                .unwrap_or_default();
+            let length = row
+                .length
+                .map(|length| format!(", {length} bytes"))
+                .unwrap_or_default();
+            writeln!(
+                out,
+                "    {:?} {} / {}{}{}{}",
+                row.state,
+                safe_text(&row.component),
+                safe_text(&row.region),
+                span,
+                length,
+                safe_text(&format!(" — {}", row.detail))
+            )?;
+        }
+        for note in &entry.partial {
+            writeln!(out, "  {}", safe_text(note))?;
+        }
+        if let Some(conclusion) = entry.conclusion {
+            writeln!(out, "  {conclusion}")?;
+        }
     }
+    Ok(())
 }
 
 fn location(location: &Location) -> String {

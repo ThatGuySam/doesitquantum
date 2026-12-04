@@ -1,5 +1,7 @@
 #![cfg(target_os = "linux")]
 
+mod support;
+
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
@@ -132,6 +134,12 @@ fn blind_elf_fixtures_do_not_promote_evidence_to_implementation_or_default() {
     let inputs: Vec<_> = ["03", "02", "04", "lib01.so", "05", "06"]
         .map(|id| work.0.join(id))
         .into();
+    for path in &inputs {
+        support::save(
+            &format!("blind/{}", path.file_name().unwrap().to_str().unwrap()),
+            &fs::read(path).unwrap(),
+        );
+    }
     let results = reports(
         &inputs.iter().map(PathBuf::as_path).collect::<Vec<_>>(),
         &[],
@@ -214,6 +222,48 @@ fn blind_elf_fixtures_do_not_promote_evidence_to_implementation_or_default() {
 }
 
 #[test]
+fn elf_without_section_headers_retains_dynamic_dependency_offsets() {
+    let work = Scratch::new();
+    work.write("lib.c", "int marker(void) { return 0; }");
+    work.write("main.c", "int main(void) { return 0; }");
+    command(
+        &work.0,
+        "cc",
+        &["-shared", "-fPIC", "lib.c", "-o", "libfixture.so"],
+    );
+    command(
+        &work.0,
+        "cc",
+        &[
+            "main.c",
+            "-Wl,--no-as-needed",
+            "-L.",
+            "-lfixture",
+            "-o",
+            "main",
+        ],
+    );
+    let mut bytes = fs::read(work.0.join("main")).unwrap();
+    let ranges = if bytes[4] == 2 {
+        [40..48, 58..64]
+    } else {
+        [32..36, 46..52]
+    };
+    for range in ranges {
+        bytes[range].fill(0);
+    }
+    let path = work.write("sectionless", &bytes);
+    support::save("blind/sectionless", &bytes);
+    let output = reports(&[&path], &[]);
+    let dependency = findings(&output[0])
+        .iter()
+        .find(|hit| hit["signal"] == "dependency" && hit["matched"] == "libfixture.so")
+        .unwrap();
+    let offset = dependency["location"]["offset"].as_u64().unwrap() as usize;
+    assert!(bytes[offset..].starts_with(b"libfixture.so\0"));
+}
+
+#[test]
 fn full_tls_group_table_requires_binary_context() {
     let work = Scratch::new();
     work.write(
@@ -229,6 +279,12 @@ fn full_tls_group_table_requires_binary_context() {
     );
     command(&work.0, "cc", &["table.c", "-o", "01"]);
     command(&work.0, "cc", &["-DGO_MARKER", "table.c", "-o", "02"]);
+    for name in ["01", "02"] {
+        support::save(
+            &format!("tables/{name}"),
+            &fs::read(work.0.join(name)).unwrap(),
+        );
+    }
     let output = reports(&[&work.0.join("01"), &work.0.join("02")], &[]);
     assert!(
         !findings(&output[0])
@@ -260,6 +316,9 @@ fn bundle_symlinks_and_unreadable_regions_are_explicit() {
     plist::Value::Dictionary(info)
         .to_writer_binary(&mut bytes)
         .unwrap();
+    support::save("Fixture.app/Contents/Info.plist", &bytes);
+    support::save("Fixture.app/Contents/MacOS/test-bin", b"\x7fELF");
+    support::save("Fixture.app/Contents/Resources/marker.txt", b"ML-KEM-768");
     work.write("Fixture.app/Contents/Info.plist", bytes);
     work.write("Fixture.app/Contents/MacOS/test-bin", b"\x7fELF");
     work.write(
@@ -360,4 +419,69 @@ fn no_network_syscalls_or_target_exec_when_traced() {
         "{trace}"
     );
     assert!(!work.0.join("should-never-exist").exists());
+}
+
+#[test]
+fn ntt_requires_two_tables_in_read_only_data() {
+    let work = Scratch::new();
+    let tables = |companion: bool| {
+        (0_u32..128)
+            .flat_map(|i| {
+                let reversed = i.reverse_bits() >> 25;
+                let exponent = if companion {
+                    2 * reversed + 1
+                } else {
+                    reversed
+                };
+                let residue = (0..exponent).fold(1_u16, |x, _| (u32::from(x) * 17 % 3329) as u16);
+                residue.to_le_bytes()
+            })
+            .collect::<Vec<_>>()
+    };
+
+    let roots = tables(false);
+    let mut marker_pair = roots.clone();
+    marker_pair.extend_from_slice(&tables(true));
+    // Include a pair whose root table crosses a chunk boundary.
+    let mut crossing = vec![0; 256 * 1024 - 37];
+    crossing.extend_from_slice(&marker_pair);
+    work.write("pair.bin", crossing);
+    work.write("roots.bin", roots);
+    for (name, section, input) in [
+        ("pair", ".rodata", "pair.bin"),
+        ("decoy", ".rodata", "roots.bin"),
+        ("writable", ".data", "pair.bin"),
+    ] {
+        let source = format!(".section {section}\n.incbin \"{input}\"\n");
+        work.write("table.s", source);
+        command(&work.0, "cc", &["-c", "table.s", "-o", name]);
+        support::save(
+            &format!("ntt/{name}"),
+            &fs::read(work.0.join(name)).unwrap(),
+        );
+    }
+    let output = reports(
+        &[
+            &work.0.join("pair"),
+            &work.0.join("decoy"),
+            &work.0.join("writable"),
+        ],
+        &[],
+    );
+    let hits = |i: usize| {
+        findings(&output[i])
+            .iter()
+            .filter(|hit| hit["signal"] == "ntt_fingerprint")
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(hits(0).len(), 1);
+    assert_eq!(
+        hits(0)[0]["wording"],
+        format!(
+            "Found code consistent with ML-KEM/Kyber in {}. Runtime use is unknown.",
+            work.0.join("pair").display()
+        )
+    );
+    assert!(hits(1).is_empty());
+    assert!(hits(2).is_empty());
 }

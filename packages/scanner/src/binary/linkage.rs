@@ -1,8 +1,8 @@
 use object::read::elf::{Dyn, ElfFile, FileHeader, ProgramHeader};
 use object::read::macho::{LoadCommandVariant, MachHeader, MachOFile};
-use object::{File, ImportLibraryFlags, Object, elf, macho};
+use object::{File, ImportLibraryFlags, Object, ReadRef, elf, macho};
 
-use super::{MAX_TABLE_ENTRIES, Scan, Scope, hex, label, offset_of};
+use super::{MAX_TABLE_ENTRIES, ObjectFile, Scan, Scope, View, hex, label};
 use crate::CoverageState;
 
 const ELF_SOURCE: &str = "https://gabi.xinuos.com/elf/08-dynamic.html";
@@ -12,7 +12,12 @@ const PE_SOURCE: &str =
     "https://learn.microsoft.com/en-us/windows/win32/debug/pe-format#import-directory-table";
 
 impl Scan<'_> {
-    pub(super) fn linkage(&mut self, scope: &Scope, bytes: &[u8], file: &File<'_>) {
+    pub(super) fn linkage(
+        &mut self,
+        scope: &Scope,
+        bytes: View<'_, '_>,
+        file: &ObjectFile<'_, '_>,
+    ) {
         match file {
             File::Elf32(elf) => self.elf(scope, elf),
             File::Elf64(elf) => self.elf(scope, elf),
@@ -29,7 +34,7 @@ impl Scan<'_> {
         }
     }
 
-    fn pe(&mut self, scope: &Scope, bytes: &[u8], file: &File<'_>) {
+    fn pe(&mut self, scope: &Scope, bytes: View<'_, '_>, file: &ObjectFile<'_, '_>) {
         self.table(scope, "PE import and delay-load descriptors", file.import_libraries(), |scan, library| {
             let (region, source) = if matches!(library.flags(), ImportLibraryFlags::Pe { delay: true }) {
                 ("PE delay-load descriptor", "https://learn.microsoft.com/en-us/windows/win32/debug/pe-format#delay-load-import-tables")
@@ -37,11 +42,15 @@ impl Scan<'_> {
                 ("PE import descriptor", PE_SOURCE)
             };
             let name = library.name();
-            scan.dependency(scope, region, offset_of(bytes, name), name, None, source);
+            scan.dependency(scope, region, bytes.offset_of(name), name, None, source);
         });
     }
 
-    fn elf<Elf: FileHeader>(&mut self, scope: &Scope, file: &ElfFile<'_, Elf>) {
+    fn elf<'data, Elf: FileHeader>(
+        &mut self,
+        scope: &Scope,
+        file: &ElfFile<'data, Elf, View<'data, '_>>,
+    ) {
         let bytes = file.data();
         let table = match file.elf_dynamic_table() {
             Ok(table) => table,
@@ -79,7 +88,11 @@ impl Scan<'_> {
         );
     }
 
-    fn elf_segments<Elf: FileHeader>(&mut self, scope: &Scope, file: &ElfFile<'_, Elf>) {
+    fn elf_segments<'data, Elf: FileHeader>(
+        &mut self,
+        scope: &Scope,
+        file: &ElfFile<'data, Elf, View<'data, '_>>,
+    ) {
         let region = "ELF PT_DYNAMIC";
         let endian = file.endian();
         let bytes = file.data();
@@ -130,7 +143,14 @@ impl Scan<'_> {
                 headers
                     .iter()
                     .filter(|header| header.p_type(endian) == elf::PT_LOAD)
-                    .find_map(|header| header.data_range(endian, bytes, addr, size).ok().flatten())
+                    .find_map(|header| {
+                        let delta = addr.checked_sub(header.p_vaddr(endian).into())?;
+                        let (offset, span) = header.file_range(endian);
+                        if size > span.checked_sub(delta)? {
+                            return None;
+                        }
+                        bytes.read_bytes_at(offset.checked_add(delta)?, size).ok()
+                    })
             });
         for entry in entries {
             let tag = entry.d_tag(endian);
@@ -159,8 +179,8 @@ impl Scan<'_> {
         );
     }
 
-    fn elf_name(&mut self, scope: &Scope, bytes: &[u8], tag: elf::DynamicTag, name: &[u8]) {
-        let offset = offset_of(bytes, name);
+    fn elf_name(&mut self, scope: &Scope, bytes: View<'_, '_>, tag: elf::DynamicTag, name: &[u8]) {
+        let offset = bytes.offset_of(name);
         if tag == elf::DT_NEEDED {
             self.dependency(scope, "ELF DT_NEEDED", offset, name, None, ELF_SOURCE);
         } else {
@@ -168,7 +188,11 @@ impl Scan<'_> {
         }
     }
 
-    fn mach<Mach: MachHeader>(&mut self, scope: &Scope, file: &MachOFile<'_, Mach>) {
+    fn mach<'data, Mach: MachHeader>(
+        &mut self,
+        scope: &Scope,
+        file: &MachOFile<'data, Mach, View<'data, '_>>,
+    ) {
         let endian = file.endian();
         let mut commands = match file.macho_load_commands() {
             Ok(commands) => commands,
@@ -202,7 +226,7 @@ impl Scan<'_> {
                     let compatibility = dylib.dylib.compatibility_version.get(endian);
                     let version =
                         format!("current version {current}, compatibility version {compatibility}");
-                    let name_offset = offset_of(file.data(), name);
+                    let name_offset = file.data().offset_of(name);
                     if command.cmd() == macho::LC_ID_DYLIB {
                         self.metadata(
                             scope,

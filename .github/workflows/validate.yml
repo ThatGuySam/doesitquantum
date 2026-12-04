@@ -47,9 +47,9 @@ jobs:
         run: bun run verify
 
   scanner:
-    name: Rust scanner
+    name: Native and browser scanner
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: packages/scanner
@@ -61,8 +61,9 @@ jobs:
 
       - name: Install the pinned Rust toolchain
         run: |
-          rustup toolchain install 1.99.1 --profile minimal --component clippy,rustfmt
+          rustup toolchain install 1.99.1 --profile minimal --component clippy,rustfmt --target wasm32-unknown-unknown
           echo "RUSTUP_TOOLCHAIN=1.99.1" >> "$GITHUB_ENV"
+          echo "SCANNER_PARITY_FIXTURES=$RUNNER_TEMP/diq-scanner-fixtures" >> "$GITHUB_ENV"
 
       - name: Install the socket tracer
         run: |
@@ -79,3 +80,14 @@ jobs:
           cargo build --locked -j 2
           cargo test --locked -j 2
           cargo clippy --locked -j 2 --all-targets -- -D warnings
+
+      - name: Build the bounded Wasm scanner
+        run: bash scripts/build-web.sh
+
+      - name: Verify JSON parity, cancellation, and no browser network traffic
+        run: |
+          npm install --prefix "$RUNNER_TEMP/diq-scanner-browser" --no-package-lock --ignore-scripts --no-audit --no-fund playwright-core@1.58.2
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/diq-scanner-browser/node_modules/playwright-core/index.mjs"
+          CHROMIUM="$(command -v google-chrome || command -v chromium)"
+          export CHROMIUM
+          node scripts/verify-web.mjs

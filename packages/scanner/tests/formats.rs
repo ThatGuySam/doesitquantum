@@ -1,3 +1,5 @@
+mod support;
+
 // These containers hold synthetic marker bytes and structural tables only.
 use diq_scanner::{CoverageState, Family, Scanner, Signal};
 
@@ -96,6 +98,7 @@ fn universal_macho_uses_container_relative_locations_and_reports_bad_slices() {
     }
     put(&mut bytes, 0x1000, &x86);
     put(&mut bytes, 0x2000, &arm);
+    support::save("formats/universal.bin", &bytes);
     let report = Scanner::new().unwrap().inspect("opaque".to_owned(), &bytes);
     assert_eq!(report.format, Some("Mach-O universal"));
     for (marker, architecture, offset) in [
@@ -193,6 +196,7 @@ fn pe_dependency_and_import_keep_delay_load_context() {
     put(&mut bytes, 0x360, b"fixture.dll");
     put(&mut bytes, 0x372, b"OQS_KEM_ml_kem_768_decaps");
     put(&mut bytes, 0x3a0, b"ML-DSA-44");
+    support::save("formats/delay.exe", &bytes);
 
     let report = Scanner::new().unwrap().inspect("opaque".to_owned(), &bytes);
     assert_eq!(report.format, Some("PE"));
@@ -248,6 +252,8 @@ fn oid_registry_bytes_and_der_algorithm_fields_have_distinct_meanings() {
         0x30, 0x11, 0x30, 0x0b, 0x06, 0x09, 0x60, 0x86, 0x48, 1, 0x65, 3, 4, 4, 2, 3, 2, 0, 1,
     ];
     let scanner = Scanner::new().unwrap();
+    support::save("formats/key.der", &key);
+    support::save("formats/truncated.der", &key[..key.len() - 1]);
     let spki = scanner.inspect("key".to_owned(), &key);
     let hit = &spki.findings[0];
     assert_eq!(hit.signal, Signal::PublicKeyOid);
@@ -294,6 +300,7 @@ fn certificate_reports_public_key_and_signature_fields_separately() {
     let name = [0x30, 0];
     let fields = element(0x30, &[&serial, &ed25519, &name, &validity, &name, &key]);
     let cert = element(0x30, &[&fields, &ed25519, &bits]);
+    support::save("formats/certificate.der", &cert);
     let report = Scanner::new()
         .unwrap()
         .inspect("certificate".to_owned(), &cert);

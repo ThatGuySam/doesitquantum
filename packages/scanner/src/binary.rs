@@ -2,15 +2,18 @@ use object::read::archive::ArchiveFile;
 use object::read::macho::{FatArch, MachOFatFile32, MachOFatFile64};
 use object::{
     BinaryFormat, File, FileKind, NameOrOrdinal, Object, ObjectSection, ObjectSegment,
-    ObjectSymbol, SectionKind, SymbolKind,
+    ObjectSymbol, ReadRef, SectionKind, SymbolKind,
 };
 
-use crate::rules::{Rule, Rules};
+use crate::rules::{RegionContext, Rule, Rules};
 use crate::{
     Coverage, CoverageState, Family, FileReport, Finding, Location, Metadata, Role, Signal,
 };
 
+mod input;
 mod linkage;
+
+use input::{CHUNK_BYTES, Input, ReadAt, View};
 
 pub(crate) const MAX_FILE: usize = 64 * 1024 * 1024;
 const MAX_REGIONS: usize = 2_048;
@@ -18,7 +21,10 @@ const MAX_FINDINGS: usize = 512;
 const MAX_TABLE_ENTRIES: usize = 65_536;
 const MAX_MEMBERS: usize = 256;
 const MAX_CONTAINER_DEPTH: usize = 3;
+const MAX_DER_BYTES: u64 = 1024 * 1024;
 const MAX_LABEL: usize = 512;
+
+type ObjectFile<'data, 'reader> = File<'data, View<'data, 'reader>>;
 
 struct Scope {
     name: String,
@@ -52,14 +58,23 @@ struct Scan<'a> {
     remaining_artifacts: usize,
 }
 
-pub(crate) fn inspect(rules: &Rules, label: String, bytes: &[u8]) -> FileReport {
+pub(crate) fn inspect(rules: &Rules, label: String, size: u64, read_at: &ReadAt<'_>) -> FileReport {
+    let read_failed = std::cell::Cell::new(false);
+    let reader = |offset, buffer: &mut [u8]| {
+        let result = read_at(offset, buffer);
+        if result.is_err() {
+            read_failed.set(true);
+        }
+        result
+    };
+    let input = Input::new(size, &reader);
     let mut scan = Scan {
         rules,
         report: FileReport {
             path: label.clone(),
             ..FileReport::default()
         },
-        remaining_scan_bytes: bytes.len().min(MAX_FILE).saturating_mul(2),
+        remaining_scan_bytes: size.min(MAX_FILE as u64) as usize * 2,
         remaining_artifacts: MAX_MEMBERS + 1,
     };
     let scope = Scope {
@@ -67,10 +82,16 @@ pub(crate) fn inspect(rules: &Rules, label: String, bytes: &[u8]) -> FileReport 
         architecture: None,
         base: 0,
     };
-    if bytes.len() > MAX_FILE {
+    if size > MAX_FILE as u64 {
         scan.skip(&scope, "file", "file byte limit reached");
     } else {
-        scan.artifact(scope, bytes, 0);
+        scan.artifact(&scope, input.view(), 0);
+        if input.limit_reached() {
+            scan.skip(&scope, "object tables", "parser cache limit reached");
+        }
+        if read_failed.get() {
+            scan.skip(&scope, "file bytes", "input read was incomplete");
+        }
     }
     scan.report
 }
@@ -178,6 +199,10 @@ impl Scan<'_> {
                 "Found a table consistent with {} in {component}. Implementation and use are unknown.",
                 rule.algorithm
             ),
+            Signal::NttFingerprint => format!(
+                "Found code consistent with {} in {component}. Runtime use is unknown.",
+                rule.algorithm
+            ),
             Signal::Import => {
                 format!("Found the import {matched} in {component}. Runtime use is unknown.")
             }
@@ -239,10 +264,10 @@ impl Scan<'_> {
         );
     }
 
-    fn artifact(&mut self, mut scope: Scope, bytes: &[u8], depth: usize) {
+    fn artifact(&mut self, scope: &Scope, bytes: View<'_, '_>, depth: usize) {
         if depth > MAX_CONTAINER_DEPTH {
             self.skip(
-                &scope,
+                scope,
                 "container",
                 "archive/universal nesting limit reached",
             );
@@ -250,7 +275,7 @@ impl Scan<'_> {
         }
         if self.remaining_artifacts == 0 {
             self.skip(
-                &scope,
+                scope,
                 "container",
                 "total archive member and slice limit reached",
             );
@@ -258,6 +283,9 @@ impl Scan<'_> {
         }
         self.remaining_artifacts -= 1;
         let kind = FileKind::parse(bytes);
+        let prefix = bytes
+            .read_bytes_at(0, bytes.size.min(4))
+            .unwrap_or_default();
         let format = match kind {
             Ok(FileKind::Elf32 | FileKind::Elf64) => "ELF",
             Ok(FileKind::MachO32 | FileKind::MachO64) => "Mach-O",
@@ -265,25 +293,33 @@ impl Scan<'_> {
             Ok(FileKind::Pe32 | FileKind::Pe64) => "PE",
             Ok(FileKind::Coff | FileKind::CoffBig) => "COFF",
             Ok(FileKind::Archive) => "ar",
-            _ if bytes.starts_with(b"\x7fELF") => "ELF",
-            _ if bytes.starts_with(b"MZ") => "PE",
+            _ if prefix.starts_with(b"\x7fELF") => "ELF",
+            _ if prefix.starts_with(b"MZ") => "PE",
             _ => {
-                if let Some((format, fields)) = crate::der::fields(bytes) {
+                if prefix.first() == Some(&0x30) && bytes.size > MAX_DER_BYTES {
+                    self.skip(scope, "DER", "DER byte limit reached");
+                    return;
+                }
+                let der = (prefix.first() == Some(&0x30))
+                    .then(|| bytes.read_bytes_at(0, bytes.size).ok())
+                    .flatten()
+                    .and_then(crate::der::fields);
+                if let Some((format, fields)) = der {
                     if depth == 0 {
                         self.report.format = Some(format);
                     }
                     self.coverage(
-                        &scope,
+                        scope,
                         "DER",
-                        Some((0, bytes.len() as u64)),
+                        Some((0, bytes.size)),
                         CoverageState::Parsed,
                         "algorithm fields parsed; certificate trust and key validity unverified",
                     );
                     for (signal, oid) in fields {
                         if let Some(rule) = self.rules.oid(oid) {
                             self.hit(
-                                scope.location(format, offset_of(bytes, oid)),
-                                &scope,
+                                scope.location(format, bytes.offset_of(oid)),
+                                scope,
                                 rule,
                                 signal,
                                 rule.oid.clone().unwrap_or_default(),
@@ -293,7 +329,7 @@ impl Scan<'_> {
                     }
                 } else {
                     self.skip(
-                        &scope,
+                        scope,
                         "file",
                         "unsupported format or unrecognized/truncated header",
                     );
@@ -305,26 +341,31 @@ impl Scan<'_> {
             self.report.format = Some(format);
         }
         match kind {
-            Ok(FileKind::Archive) => self.archive(&scope, bytes, depth),
+            Ok(FileKind::Archive) => self.archive(scope, bytes, depth),
             Ok(FileKind::MachOFat32) => match MachOFatFile32::parse(bytes) {
-                Ok(fat) => self.universal(&scope, bytes, fat.arches(), depth),
-                Err(error) => self.skip(&scope, "universal header", error),
+                Ok(fat) => self.universal(scope, bytes, fat.arches(), depth),
+                Err(error) => self.skip(scope, "universal header", error),
             },
             Ok(FileKind::MachOFat64) => match MachOFatFile64::parse(bytes) {
-                Ok(fat) => self.universal(&scope, bytes, fat.arches(), depth),
-                Err(error) => self.skip(&scope, "universal header", error),
+                Ok(fat) => self.universal(scope, bytes, fat.arches(), depth),
+                Err(error) => self.skip(scope, "universal header", error),
             },
             _ => match File::parse(bytes) {
                 Ok(file) => {
+                    let mut scope = Scope {
+                        name: scope.name.clone(),
+                        architecture: None,
+                        base: scope.base,
+                    };
                     scope.architecture = Some(format!("{:?}", file.architecture()));
                     self.object(&scope, bytes, &file, format);
                 }
-                Err(error) => self.skip(&scope, "object header", error),
+                Err(error) => self.skip(scope, "object header", error),
             },
         }
     }
 
-    fn archive(&mut self, scope: &Scope, bytes: &[u8], depth: usize) {
+    fn archive(&mut self, scope: &Scope, bytes: View<'_, '_>, depth: usize) {
         match ArchiveFile::parse(bytes) {
             Ok(archive) if archive.is_thin() => self.skip(
                 scope,
@@ -355,9 +396,14 @@ impl Scan<'_> {
                         &format!("member {} {}", index + 1, label(member.name())),
                         member.file_range().0,
                     );
-                    match member.data(bytes) {
-                        Ok(data) => self.artifact(child, data, depth + 1),
-                        Err(error) => self.skip(&child, "archive member", error),
+                    let (offset, size) = member.file_range();
+                    match bytes.subrange(offset, size) {
+                        Some(data) => self.artifact(&child, data, depth + 1),
+                        None => self.skip(
+                            &child,
+                            "archive member",
+                            "Invalid archive member size or offset",
+                        ),
                     }
                 }
             }
@@ -365,7 +411,13 @@ impl Scan<'_> {
         }
     }
 
-    fn universal(&mut self, scope: &Scope, bytes: &[u8], arches: &[impl FatArch], depth: usize) {
+    fn universal(
+        &mut self,
+        scope: &Scope,
+        bytes: View<'_, '_>,
+        arches: &[impl FatArch],
+        depth: usize,
+    ) {
         self.coverage(
             scope,
             "universal header",
@@ -388,21 +440,21 @@ impl Scan<'_> {
                 offset,
             );
             child.architecture = Some(format!("{:?}", arch.architecture()));
-            match arch.data(bytes) {
-                Ok(data)
+            match bytes.subrange(offset, arch.size().into()) {
+                Some(data)
                     if matches!(
                         FileKind::parse(data),
                         Ok(FileKind::MachO32 | FileKind::MachO64)
                     ) =>
                 {
-                    self.artifact(child, data, depth + 1);
+                    self.artifact(&child, data, depth + 1);
                 }
-                Ok(_) => self.skip(
+                Some(_) => self.skip(
                     &child,
                     "Mach-O slice",
                     "invalid or unsupported Mach-O header",
                 ),
-                Err(error) => self.skip(&child, "Mach-O slice", error),
+                None => self.skip(&child, "Mach-O slice", "Invalid fat arch offset or size"),
             }
         }
         if arches.len() > MAX_MEMBERS {
@@ -410,7 +462,13 @@ impl Scan<'_> {
         }
     }
 
-    fn object(&mut self, scope: &Scope, bytes: &[u8], file: &File<'_>, format: &str) {
+    fn object(
+        &mut self,
+        scope: &Scope,
+        bytes: View<'_, '_>,
+        file: &ObjectFile<'_, '_>,
+        format: &str,
+    ) {
         self.coverage(scope, "object header", None, CoverageState::Parsed, format);
         self.linkage(scope, bytes, file);
         self.symbols(scope, bytes, file);
@@ -419,7 +477,7 @@ impl Scan<'_> {
                 Ok(Some(id)) => self.metadata(
                     scope,
                     "ELF notes",
-                    offset_of(bytes, id),
+                    bytes.offset_of(id),
                     "GNU build ID",
                     hex(id),
                 ),
@@ -429,8 +487,13 @@ impl Scan<'_> {
         }
         let go_tls = [".go.buildinfo", "__go_buildinfo"].into_iter().any(|name| {
             file.section_by_name(name)
-                .and_then(|section| section.data().ok())
-                .is_some_and(|data| data.starts_with(b"\xff Go buildinf:"))
+                .and_then(|section| section.file_range())
+                .is_some_and(|(offset, size)| {
+                    let mut header = [0; 14];
+                    size >= header.len() as u64
+                        && bytes.read_into(offset, &mut header).is_ok()
+                        && header == *b"\xff Go buildinf:"
+                })
         });
         let mut sections = file.sections();
         for section in sections.by_ref().take(MAX_REGIONS) {
@@ -454,32 +517,32 @@ impl Scan<'_> {
                 self.coverage(scope, &name, range, CoverageState::Skipped, "outside identifier scan scope (for example, debug, relocation, or no file contents)");
                 continue;
             }
-            match (range, section.compressed_file_range(), section.data()) {
-                (Some((offset, size)), Ok(compression), Ok(data))
+            match (range, section.compressed_file_range()) {
+                (Some((offset, size)), Ok(compression))
                     if compression.format == object::CompressionFormat::None =>
                 {
                     self.region(
                         scope,
                         &name,
-                        offset,
-                        size,
-                        data,
-                        go_tls && kind == SectionKind::ReadOnlyData,
+                        (offset, size),
+                        bytes,
+                        RegionContext {
+                            read_only_data: kind == SectionKind::ReadOnlyData,
+                            go_tls_table: go_tls && kind == SectionKind::ReadOnlyData,
+                        },
                     );
                 }
-                (None, _, _) => self.coverage(
+                (None, _) => self.coverage(
                     scope,
                     &name,
                     None,
                     CoverageState::Absent,
                     "no bytes in file",
                 ),
-                (_, Ok(compression), _)
-                    if compression.format != object::CompressionFormat::None =>
-                {
+                (_, Ok(compression)) if compression.format != object::CompressionFormat::None => {
                     self.skip(scope, &name, "compressed section")
                 }
-                (_, Err(error), _) | (_, _, Err(error)) => self.skip(scope, &name, error),
+                (_, Err(error)) => self.skip(scope, &name, error),
                 _ => self.skip(scope, &name, "unrecognized section encoding"),
             }
         }
@@ -491,10 +554,13 @@ impl Scan<'_> {
             for (index, segment) in file.segments().take(MAX_REGIONS).enumerate() {
                 let name = format!("load segment #{}", index + 1);
                 let (offset, size) = segment.file_range();
-                match segment.data() {
-                    Ok(data) => self.region(scope, &name, offset, size, data, false),
-                    Err(error) => self.skip(scope, &name, error),
-                }
+                self.region(
+                    scope,
+                    &name,
+                    (offset, size),
+                    bytes,
+                    RegionContext::default(),
+                );
             }
         }
     }
@@ -503,12 +569,15 @@ impl Scan<'_> {
         &mut self,
         scope: &Scope,
         name: &str,
-        offset: u64,
-        size: u64,
-        data: &[u8],
-        go_tls: bool,
+        (offset, size): (u64, u64),
+        bytes: View<'_, '_>,
+        context: RegionContext,
     ) {
-        if data.len() > self.remaining_scan_bytes {
+        if !bytes.contains(offset, size) {
+            self.skip(scope, name, "file-backed region is out of bounds");
+            return;
+        }
+        if size > self.remaining_scan_bytes as u64 {
             self.coverage(
                 scope,
                 name,
@@ -518,7 +587,7 @@ impl Scan<'_> {
             );
             return;
         }
-        self.remaining_scan_bytes -= data.len();
+        self.remaining_scan_bytes -= size as usize;
         self.coverage(
             scope,
             name,
@@ -526,21 +595,35 @@ impl Scan<'_> {
             CoverageState::Parsed,
             "scanned file-backed bytes for supported identifiers",
         );
-        for (index, rule, signal, matched) in self.rules.find(data, go_tls) {
-            let location = scope.location(name, offset.checked_add(index as u64));
-            self.hit(location, scope, rule, signal, matched, None);
-            if self.report.findings.len() >= MAX_FINDINGS {
-                self.skip(
-                    scope,
-                    name,
-                    "finding limit reached while scanning this region",
-                );
+        let (left, right) = self.rules.overlap(context);
+        let mut data = Vec::new();
+        for position in (0..size as usize).step_by(CHUNK_BYTES) {
+            let start = position.saturating_sub(left);
+            let end = (position + CHUNK_BYTES).min(size as usize);
+            let read_end = (end + right).min(size as usize);
+            data.resize(read_end - start, 0);
+            if bytes.read_into(offset + start as u64, &mut data).is_err() {
+                self.skip(scope, name, "region read was incomplete");
                 break;
+            }
+            // Assign matches by their end offset to preserve the matcher's ordering.
+            let ends = position + 1 - start..=end - start;
+            for (index, rule, signal, matched) in self.rules.find(&data, context, ends) {
+                let location = scope.location(name, Some(offset + (start + index) as u64));
+                self.hit(location, scope, rule, signal, matched, None);
+                if self.report.findings.len() >= MAX_FINDINGS {
+                    self.skip(
+                        scope,
+                        name,
+                        "finding limit reached while scanning this region",
+                    );
+                    return;
+                }
             }
         }
     }
 
-    fn symbols(&mut self, scope: &Scope, bytes: &[u8], file: &File<'_>) {
+    fn symbols(&mut self, scope: &Scope, bytes: View<'_, '_>, file: &ObjectFile<'_, '_>) {
         let macho = file.format() == BinaryFormat::MachO;
         let mut imported = std::collections::HashSet::new();
         let mut exported = std::collections::HashSet::new();
@@ -564,7 +647,7 @@ impl Scan<'_> {
                     import.is_weak().then(|| "weak reference".to_owned()),
                 ]);
                 if scan.symbol(
-                    scope.location("imports", offset_of(bytes, name)),
+                    scope.location("imports", bytes.offset_of(name)),
                     scope,
                     macho,
                     name,
@@ -592,7 +675,7 @@ impl Scan<'_> {
                 };
                 let detail = describe([detail, abi]);
                 if scan.symbol(
-                    scope.location("exports", offset_of(bytes, name)),
+                    scope.location("exports", bytes.offset_of(name)),
                     scope,
                     macho,
                     name,
@@ -618,7 +701,7 @@ impl Scan<'_> {
                     } else {
                         Signal::InternalSymbol
                     };
-                    let location = scope.location("ordinary symbol table", offset_of(bytes, name));
+                    let location = scope.location("ordinary symbol table", bytes.offset_of(name));
                     scan.symbol(location, scope, macho, name, signal, None);
                 }
             },
@@ -692,11 +775,6 @@ impl Scan<'_> {
             format!("{count} entries inspected"),
         );
     }
-}
-
-fn offset_of(container: &[u8], bytes: &[u8]) -> Option<u64> {
-    let offset = (bytes.as_ptr() as usize).checked_sub(container.as_ptr() as usize)?;
-    (offset.checked_add(bytes.len())? <= container.len()).then_some(offset as u64)
 }
 
 fn label(bytes: &[u8]) -> String {
