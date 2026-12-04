@@ -52,27 +52,64 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Secria Mail seals every message in your mailbox with ML-KEM-1024 and X25519 on every plan, including free.
     id: key-exchange-1
+  - id: peer-envelope
+    url: https://secria.me/whitepaper/mail/#52-stage-1-per-recipient-key-encapsulation
+    title: Secria Mail per-recipient encapsulation
+    published: null
+    accessed: '2026-12-03'
+    quote: For each Secria recipient, the sender performs a hybrid key exchange
+  - id: incoming-envelope
+    url: https://secria.me/whitepaper/mail/#122-receiving-from-non-secria-senders
+    title: Secria Mail external incoming mail
+    published: null
+    accessed: '2026-12-03'
+    quote: The server generates the ML-KEM ciphertext and X25519 DH shared secret
 scopes:
   - id: storage-encryption
-    label: Mailbox sealing
-    operation: storage-encryption
-    plane: at-rest
-    applies_when: Secria’s vendor-reported mailbox sealing operation for stored mail on every plan. External SMTP is a separate connection.
+    label: Secria-to-Secria message envelopes
+    operation: messaging
+    plane: data
+    applies_when: Secria-to-Secria mail. The sender and recipient apps are the cryptographic peers.
     roles:
-      - local
+      - peer
     role_coverage: complete
     role_source_refs:
-      - key-exchange-1
+      - peer-envelope
     claims:
-      - role: local
+      - role: peer
         capability: key_exchange
         status: pq-default
-        note: The rating covers encryption of the mailbox copy. Ordinary delivery to another email provider has a separate transport path.
+        note: Secria documents hybrid ML-KEM-1024 and X25519 key wrapping for the recipient in the default message envelope.
+        source_refs:
+          - peer-envelope
+          - key-exchange-1
         basis: primary
         since_version: null
         algorithm: ML-KEM-1024 + X25519
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: external-mail-storage
+    label: Incoming external mail at-rest sealing
+    operation: storage-encryption
+    plane: at-rest
+    applies_when: Incoming external mail after delivery to Secria. The incoming SMTP connection has a separate assessment.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - incoming-envelope
+    claims:
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        note: Secria’s server seals received external messages with the hybrid wrap before storage.
         source_refs:
-          - key-exchange-1
+          - incoming-envelope
+        basis: primary
+        since_version: null
+        algorithm: ML-KEM-1024 + X25519
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

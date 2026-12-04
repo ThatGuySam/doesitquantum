@@ -722,3 +722,4 @@
 {"date":"2026-12-03","type":"corrected","id":"sshkey","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Local public-key operations."}
 {"date":"2026-12-03","id":"aws-ssh","ecosystem":"cloud","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
 {"date":"2026-12-03","id":"gcp-storage","ecosystem":"cloud","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
+{"date":"2026-12-03","id":"secria-mail","ecosystem":"messaging","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
