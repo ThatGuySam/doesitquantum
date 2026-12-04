@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "mbedtls"
 name: "Mbed TLS"
 kind: "software"
@@ -37,6 +37,39 @@ statements:
     quote: "Signature verification is production-ready, but generation is for testing purposes only."
     publisher: "Mbed TLS"
     kind: "release-notes"
+headline_scope: code-signing
+scope_sources:
+  - url: https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-4.1.0/ChangeLog
+    title: raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-4.1.0/ChangeLog
+    published: null
+    accessed: '2026-12-03'
+    quote: Signature verification is production-ready, but generation is for testing purposes only.
+    id: signatures-1
+scopes:
+  - id: code-signing
+    label: Mbed TLS LMS firmware verification
+    operation: code-signing
+    plane: update
+    applies_when: The optional production LMS verification path. TLS certificate authentication is separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - signatures-1
+    claims:
+      - role: local
+        capability: signatures
+        status: pq-opt-in
+        note: LMS verifies assets such as firmware; the original release restricted signature generation to tests.
+        basis: primary
+        since_version: 3.3.0
+        algorithm: LMS
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Distinguish firmware verification from TLS certificate authentication.

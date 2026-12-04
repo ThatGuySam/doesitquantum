@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "rosenpass"
 name: "Rosenpass"
 kind: "software"
@@ -32,6 +32,57 @@ signatures:
 summary: "The Rosenpass daemon runs a post-quantum authenticated key exchange between configured peers. It can feed the resulting key to WireGuard or write it to a file."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: vpn
+scope_sources:
+  - url: https://rosenpass.eu/docs/
+    title: The Rosenpass tool
+    published: null
+    accessed: '2026-12-03'
+    quote: It uses two cryptographic methods, Classic McEliece and Kyber
+    id: key-exchange-1
+  - url: https://rosenpass.eu/whitepaper.pdf
+    title: Rosenpass protocol whitepaper, section 1
+    published: null
+    accessed: '2026-12-03'
+    quote: Authenticity is based on the security of Classic McEliece alone.
+    id: signatures-1
+scopes:
+  - id: vpn
+    label: Rosenpass peer key exchange
+    operation: vpn
+    plane: data
+    applies_when: Two compatible Rosenpass peers. Consuming the resulting key from WireGuard is an optional downstream operation.
+    roles:
+      - peer
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: peer
+        capability: key_exchange
+        status: pq-default
+        note: Install Rosenpass on both peers and exchange their public keys through a trusted channel. Post-quantum exchange is the daemon’s normal operation.
+          A plain WireGuard installation requires this additional setup.
+        basis: primary
+        since_version: null
+        algorithm: Classic McEliece + Kyber
+        source_refs:
+          - key-exchange-1
+      - role: peer
+        capability: signatures
+        status: not-applicable
+        note: The handshake authenticates both peers by possession of their static KEM private keys. It uses encapsulation for this step rather than a digital
+          signature.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 The Rosenpass daemon runs a post-quantum authenticated key exchange between configured peers. It can feed the resulting key to WireGuard or write it to a file.

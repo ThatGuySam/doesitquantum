@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "aws-lc"
 name: "AWS-LC"
 kind: "software"
@@ -42,6 +42,99 @@ signatures:
 summary: "Check the consuming TLS stack for an explicit group list."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://raw.githubusercontent.com/aws/aws-lc/v5.15.0/ssl/extensions.cc
+    title: raw.githubusercontent.com/aws/aws-lc/v5.15.0/ssl/extensions.cc
+    published: null
+    accessed: '2026-12-03'
+    quote: kDefaultGroups[] = { SSL_GROUP_X25519_MLKEM768
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/aws/aws-lc/v1.67.0/ssl/extensions.cc
+    title: raw.githubusercontent.com/aws/aws-lc/v1.67.0/ssl/extensions.cc
+    published: null
+    accessed: '2026-12-03'
+    quote: kDefaultGroups[] = { SSL_GROUP_X25519,
+    id: key-exchange-2
+  - url: https://raw.githubusercontent.com/aws/aws-lc/v1.68.0/ssl/extensions.cc
+    title: raw.githubusercontent.com/aws/aws-lc/v1.68.0/ssl/extensions.cc
+    published: null
+    accessed: '2026-12-03'
+    quote: kDefaultGroups[] = { SSL_GROUP_X25519_MLKEM768,
+    id: key-exchange-3
+  - url: https://raw.githubusercontent.com/aws/aws-lc/v5.15.0/crypto/fipsmodule/PQREADME.md
+    title: raw.githubusercontent.com/aws/aws-lc/v5.15.0/crypto/fipsmodule/PQREADME.md
+    published: null
+    accessed: '2026-12-03'
+    quote: ML-DSA-44 | 1312 | 2560 | 2420
+    id: signatures-1
+scopes:
+  - id: tls
+    label: AWS-LC default TLS group list
+    operation: tls
+    plane: data
+    applies_when: AWS-LC 1.68.0 or later using its own default TLS group order.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - key-exchange-3
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: The built-in group order places the hybrid first. Server selection also depends on the application and the peer offer.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - key-exchange-3
+      - role: server
+        capability: key_exchange
+        status: needs-info
+        note: The built-in group order places the hybrid first. Server selection also depends on the application and the peer offer.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - key-exchange-3
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: mldsa-api
+    label: AWS-LC ML-DSA primitive
+    operation: signing
+    plane: data
+    applies_when: Check the consuming TLS stack for an explicit group list.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - key-exchange-3
+      - signatures-1
+    claims:
+      - role: local
+        capability: signatures
+        status: pq-opt-in
+        note: The library supplies the signature primitive.
+        basis: primary
+        since_version: null
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the consuming TLS stack for an explicit group list.

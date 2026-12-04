@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "libressl"
 name: "LibreSSL"
 kind: "software"
@@ -42,6 +42,56 @@ statements:
     quote: "Support for MLKEM768_X25519 keyshare in TLS."
     publisher: "LibreSSL"
     kind: "release-notes"
+headline_scope: tls
+scope_sources:
+  - url: https://raw.githubusercontent.com/libressl/portable/master/ChangeLog
+    title: raw.githubusercontent.com/libressl/portable/master/ChangeLog
+    published: null
+    accessed: '2026-12-03'
+    quote: Use X25519MLKEM768 as the preferred group for TLSv1.3 connections in libtls.
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/libressl/portable/master/ChangeLog
+    title: raw.githubusercontent.com/libressl/portable/master/ChangeLog
+    published: null
+    accessed: '2026-12-03'
+    quote: Support for MLKEM768_X25519 keyshare in TLS.
+    id: key-exchange-2
+scopes:
+  - id: tls
+    label: LibreSSL 4.4 libtls default groups
+    operation: tls
+    plane: data
+    applies_when: LibreSSL 4.4 with libtls and TLS 1.3. Applications using libssl directly may override the group list.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: libtls prefers the hybrid group in 4.4. Confirm the server and peer selection rules for a deployed listener.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+      - role: server
+        capability: key_exchange
+        status: needs-info
+        note: libtls prefers the hybrid group in 4.4. Confirm the server and peer selection rules for a deployed listener.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check whether the application uses libtls or configures libssl directly.

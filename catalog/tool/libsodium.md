@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "libsodium"
 name: "libsodium"
 kind: "software"
@@ -42,6 +42,71 @@ signatures:
 summary: "Changing the libsodium version alone does not change the crypto_kx wire protocol."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: primitive-api
+scope_sources:
+  - url: https://raw.githubusercontent.com/jedisct1/libsodium/master/ChangeLog
+    title: raw.githubusercontent.com/jedisct1/libsodium/master/ChangeLog
+    published: null
+    accessed: '2026-12-03'
+    quote: X-Wing, a hybrid KEM combining ML-KEM768 with X25519
+    id: key-exchange-1
+  - url: https://doc.libsodium.org/key_exchange
+    title: doc.libsodium.org/key_exchange
+    published: null
+    accessed: '2026-12-03'
+    quote: X25519 key exchange operation
+    id: key-exchange-2
+  - url: https://doc.libsodium.org/public-key_cryptography/public-key_signatures
+    title: Public-key signatures | The Sodium crypto library (libsodium)
+    published: null
+    accessed: '2026-12-03'
+    quote: Edwards-Curve Digital Signature Algorithm (EdDSA)
+    id: signatures-1
+  - url: https://doc.libsodium.org/public-key_cryptography/public-key_signatures
+    title: Public-key signatures | The Sodium crypto library (libsodium)
+    published: null
+    accessed: '2026-12-03'
+    quote: This uses the Ed25519ph signature system
+    id: signatures-2
+scopes:
+  - id: primitive-api
+    label: libsodium X-Wing KEM and signature APIs
+    operation: primitive-api
+    plane: data
+    applies_when: The separately chosen X-Wing KEM and Ed25519 signature APIs. The crypto_kx API retains its own exchange.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: local
+        capability: key_exchange
+        status: pq-opt-in
+        note: Select the new KEM API; the existing crypto_kx API uses X25519.
+        basis: primary
+        since_version: 1.0.22
+        algorithm: X-Wing, ML-KEM-768
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: The documented crypto_sign API uses Ed25519 or Ed25519ph.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Changing the libsodium version alone does not change the crypto_kx wire protocol.

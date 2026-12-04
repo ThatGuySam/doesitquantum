@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "network-framework"
 name: "Network.framework / URLSession"
 kind: "software"
@@ -37,6 +37,39 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "In iOS 26, iPadOS 26, macOS Tahoe 26, and visionOS 26, TLS-protected connections will automatically advertise support for hybrid, quantum-secure key exchange in TLS 1.3."
+headline_scope: tls
+scope_sources:
+  - url: https://support.apple.com/en-us/122756
+    title: Prepare your network for quantum-secure encryption in TLS - Apple Support
+    published: null
+    accessed: '2026-12-03'
+    quote: TLS-protected connections will automatically advertise support for hybrid, quantum-secure key exchange in TLS 1.3
+    id: key-exchange-1
+scopes:
+  - id: tls
+    label: Apple networking outbound TLS
+    operation: tls
+    plane: data
+    applies_when: Connections initiated from the Apple 26-release system networking APIs with a compatible TLS 1.3 peer.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - key-exchange-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: System TLS clients advertise hybrid exchange from the 26 releases.
+        basis: primary
+        since_version: '26'
+        algorithm: X25519MLKEM768
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Use Apple’s system networking APIs on the 26 releases.

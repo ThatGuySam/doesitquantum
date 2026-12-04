@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "git"
 name: "Git (HTTPS transport)"
 kind: "app"
@@ -27,6 +27,53 @@ signatures:
 summary: "Distinguish HTTPS from SSH remotes and commit signatures."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://git-scm.com/docs/git-config
+    title: Git - git-config Documentation
+    published: null
+    accessed: '2026-12-03'
+    quote: Name of the SSL backend to use (e.g. "openssl" or "schannel").
+    id: key-exchange-1
+scopes:
+  - id: tls
+    label: Git outbound HTTPS
+    operation: tls
+    plane: data
+    applies_when: Distinguish HTTPS from SSH remotes and commit signatures.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: needs-info
+        note: Git can select its SSL backend. Check the installed libcurl and its active backend and group settings.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: curl
+        target: tool/curl
+        version_constraint: Git with its installed libcurl
+        applies_when: Distinguish HTTPS from SSH remotes and commit signatures.
+        feature: libcurl for Git HTTP remotes
+        source_refs:
+          - key-exchange-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: Git’s SSL backend setting applies to the libcurl transport. Verify what libcurl loads.
 ---
 
 Distinguish HTTPS from SSH remotes and commit signatures.

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "1password"
 name: "1Password"
 kind: "app"
@@ -37,6 +37,39 @@ statements:
     quote: "With this launch, 1Password now supports hybrid post-quantum key exchange (X25519MLKEM768) for all 1Password web application connections."
     publisher: "1Password"
     kind: "announcement"
+headline_scope: tls
+scope_sources:
+  - url: https://1password.com/blog/post-quantum-cryptography
+    title: A first step toward post-quantum security | 1PasswordCalifornia Consumer Privacy Act (CCPA) Opt-Out Icon
+    published: '2026-03-31'
+    accessed: '2026-12-03'
+    quote: hybrid post-quantum key exchange (X25519MLKEM768) for all 1Password web application connections.
+    id: key-exchange-1
+scopes:
+  - id: tls
+    label: 1Password web application HTTPS
+    operation: tls
+    plane: data
+    applies_when: 1Password’s documented web application connections with a compatible client. Stored vault encryption is a separate operation.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+    claims:
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        note: Scope is web-app transport with a compatible browser; the vault-sharing and native-client minimum versions are unverified.
+        basis: primary
+        since_version: null
+        algorithm: X25519MLKEM768
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Treat web transport and the stored vault as separate encryption layers.

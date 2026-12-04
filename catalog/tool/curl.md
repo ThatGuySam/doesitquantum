@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "curl"
 name: "curl / libcurl"
 kind: "app"
@@ -32,6 +32,137 @@ signatures:
 summary: "Read curl -V to identify the TLS backend before assigning a default."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://curl.se/libcurl/c/tls-options.html
+    title: libcurl TLS backend support
+    published: null
+    accessed: '2026-12-03'
+    quote: libcurl can use different TLS backends, selected at both build-time and runtime.
+    id: key-exchange-1
+  - url: https://curl.se/libcurl/c/tls-options.html
+    title: libcurl TLS backend support
+    published: null
+    accessed: '2026-12-03'
+    quote: libcurl can use different TLS backends, selected at both build-time and runtime.
+    id: signatures-1
+  - id: curl-backends
+    url: https://curl.se/docs/ssl-compared.html
+    title: curl TLS library comparison
+    quote: can be built to use
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: curl outbound HTTPS
+    operation: tls
+    plane: data
+    applies_when: curl outbound HTTPS. The selected TLS backend and build determine the offered groups.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - curl-backends
+    claims:
+      - role: client
+        capability: key_exchange
+        status: needs-info
+        note: The selected libcurl TLS backend and version determine the available groups and which are preferred.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: tls-backend
+        target: tool/openssl
+        version_constraint: Installed curl backend and version
+        applies_when: curl outbound HTTPS. The selected TLS backend and build determine the offered groups.
+        feature: Eligible curl TLS backend
+        source_refs:
+          - curl-backends
+        selection: eligible
+        evaluation:
+          status: unresolved
+          note: Identify the selected backend using curl -V before assigning group support.
+      - id: requirement-2
+        role: client
+        capability: key_exchange
+        group: tls-backend
+        target: tool/gnutls
+        version_constraint: Installed curl backend and version
+        applies_when: curl outbound HTTPS. The selected TLS backend and build determine the offered groups.
+        feature: Eligible curl TLS backend
+        source_refs:
+          - curl-backends
+        selection: eligible
+        evaluation:
+          status: unresolved
+          note: Identify the selected backend using curl -V before assigning group support.
+      - id: requirement-3
+        role: client
+        capability: key_exchange
+        group: tls-backend
+        target: tool/wolfssl
+        version_constraint: Installed curl backend and version
+        applies_when: curl outbound HTTPS. The selected TLS backend and build determine the offered groups.
+        feature: Eligible curl TLS backend
+        source_refs:
+          - curl-backends
+        selection: eligible
+        evaluation:
+          status: unresolved
+          note: Identify the selected backend using curl -V before assigning group support.
+      - id: requirement-4
+        role: client
+        capability: key_exchange
+        group: tls-backend
+        target: tool/mbedtls
+        version_constraint: Installed curl backend and version
+        applies_when: curl outbound HTTPS. The selected TLS backend and build determine the offered groups.
+        feature: Eligible curl TLS backend
+        source_refs:
+          - curl-backends
+        selection: eligible
+        evaluation:
+          status: unresolved
+          note: Identify the selected backend using curl -V before assigning group support.
+      - id: requirement-5
+        role: client
+        capability: key_exchange
+        group: tls-backend
+        target: tool/schannel
+        version_constraint: Installed curl backend and version
+        applies_when: curl outbound HTTPS. The selected TLS backend and build determine the offered groups.
+        feature: Eligible curl TLS backend
+        source_refs:
+          - curl-backends
+        selection: eligible
+        evaluation:
+          status: unresolved
+          note: Identify the selected backend using curl -V before assigning group support.
+      - id: requirement-6
+        role: client
+        capability: key_exchange
+        group: tls-backend
+        target: tool/secure-transport
+        version_constraint: Installed curl backend and version
+        applies_when: curl outbound HTTPS. The selected TLS backend and build determine the offered groups.
+        feature: Eligible curl TLS backend
+        source_refs:
+          - curl-backends
+        selection: eligible
+        evaluation:
+          status: unresolved
+          note: Identify the selected backend using curl -V before assigning group support.
 ---
 
 Read curl -V to identify the TLS backend before assigning a default.

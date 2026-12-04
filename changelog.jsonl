@@ -385,3 +385,43 @@
 {"date":"2026-12-03","type":"corrected","id":"simplex","ecosystem":"messaging","summary":"Reviewed Client, Server and Dependencies for SimpleX direct-chat ratchet."}
 {"date":"2026-12-03","type":"corrected","id":"tuta","ecosystem":"messaging","summary":"Reviewed Client, Server and Dependencies for Tuta-to-Tuta message encryption."}
 {"date":"2026-12-03","type":"corrected","id":"whatsapp","ecosystem":"messaging","summary":"Reviewed Client, Server and Dependencies for WhatsApp message-session key agreement."}
+{"date":"2026-12-03","type":"corrected","id":"1password","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for 1Password web application HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"bitwarden","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for Vault public-key wrapping and signing."}
+{"date":"2026-12-03","type":"corrected","id":"aws-lc","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for AWS-LC default TLS group list."}
+{"date":"2026-12-03","type":"corrected","id":"boringssl","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for Standalone BoringSSL default TLS groups."}
+{"date":"2026-12-03","type":"corrected","id":"botan","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for Botan TLS default group policy."}
+{"date":"2026-12-03","type":"corrected","id":"bouncy-castle","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for BCJSSE 1.87 TLS."}
+{"date":"2026-12-03","type":"corrected","id":"curl","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for curl outbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"dnssec","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for DNSSEC zone signing and validation."}
+{"date":"2026-12-03","type":"corrected","id":"does-it-quantum-cli","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for Local catalog and wire-offer inspection."}
+{"date":"2026-12-03","type":"corrected","id":"ente-cast","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for Ente album cast pairing."}
+{"date":"2026-12-03","type":"corrected","id":"git","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for Git outbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"gnupg","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for GnuPG OpenPGP file encryption."}
+{"date":"2026-12-03","type":"corrected","id":"gnutls","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for GnuTLS 3.8.10 TLS with leancrypto."}
+{"date":"2026-12-03","type":"corrected","id":"i2p","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for I2P destination-to-destination ratchet."}
+{"date":"2026-12-03","type":"corrected","id":"i2pd","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for i2pd destination-to-destination ratchet."}
+{"date":"2026-12-03","type":"corrected","id":"jwt-jose","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for JOSE message signing format."}
+{"date":"2026-12-03","type":"corrected","id":"libressl","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for LibreSSL 4.4 libtls default groups."}
+{"date":"2026-12-03","type":"corrected","id":"libsodium","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for libsodium X-Wing KEM and signature APIs."}
+{"date":"2026-12-03","type":"corrected","id":"libssh","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for libssh client and server SSH transport."}
+{"date":"2026-12-03","type":"corrected","id":"mbedtls","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for Mbed TLS LMS firmware verification."}
+{"date":"2026-12-03","type":"corrected","id":"network-framework","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for Apple networking outbound TLS."}
+{"date":"2026-12-03","type":"corrected","id":"nss","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for NSS 3.118 and later default TLS groups."}
+{"date":"2026-12-03","type":"corrected","id":"openpgp","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for OpenPGP file encryption and signing."}
+{"date":"2026-12-03","type":"corrected","id":"play-app-signing","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for Google Play managed APK signing."}
+{"date":"2026-12-03","type":"corrected","id":"putty","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for PuTTY outbound SSH."}
+{"date":"2026-12-03","type":"corrected","id":"quic-http3","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for QUIC handshake with TLS 1.3."}
+{"date":"2026-12-03","type":"corrected","id":"rosenpass","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for Rosenpass peer key exchange."}
+{"date":"2026-12-03","type":"corrected","id":"schannel","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for Windows Schannel TLS 1.3."}
+{"date":"2026-12-03","type":"corrected","id":"secure-transport","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for Apple legacy Secure Transport TLS."}
+{"date":"2026-12-03","type":"corrected","id":"smime","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for S/MIME message encryption and signing."}
+{"date":"2026-12-03","type":"corrected","id":"ssh","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for OpenSSH-based protocol transport."}
+{"date":"2026-12-03","type":"corrected","id":"tectia-quantum-safe-client","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for Tectia client outbound SSH and SFTP."}
+{"date":"2026-12-03","type":"corrected","id":"termius","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for Termius outbound SSH."}
+{"date":"2026-12-03","type":"corrected","id":"tls-1-2","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for Standard TLS 1.2 handshake."}
+{"date":"2026-12-03","type":"corrected","id":"tls-1-3","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for TLS 1.3 hybrid-capable handshake."}
+{"date":"2026-12-03","type":"corrected","id":"webauthn","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for WebAuthn relying-party assertion."}
+{"date":"2026-12-03","type":"corrected","id":"wget","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for Wget outbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"winscp","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for WinSCP outbound SSH."}
+{"date":"2026-12-03","type":"corrected","id":"wolfssl","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for wolfSSL stock TLS client offer."}
+{"date":"2026-12-03","type":"corrected","id":"yubikey","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for YubiKey 5 PIV key operations."}

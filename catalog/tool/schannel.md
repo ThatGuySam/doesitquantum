@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "schannel"
 name: "Schannel"
 kind: "software"
@@ -52,6 +52,92 @@ statements:
     accessed: "2026-12-03"
     kind: "announcement"
     quote: "With the October 2026 security update, Windows expands that foundation with pure post-quantum key exchange and authentication."
+headline_scope: tls
+scope_sources:
+  - url: https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later
+    title: TLS Supported Groups in Windows 11 versions 24H2, Windows Server 2025, and later - Win32 apps | Microsoft Learn
+    published: null
+    accessed: '2026-12-03'
+    quote: These groups are disabled by default
+    id: key-exchange-1
+  - url: https://techcommunity.microsoft.com/blog/microsoft-security-blog/preparing-for-a-post-quantum-future-with-tls-in-windows/4572619
+    title: Preparing for a Post-Quantum Future with TLS in Windows | Microsoft Community HubLikeCommentCalifornia Consumer Privacy Act (CCPA) Opt-Out Icon
+    published: '2026-11-17'
+    accessed: '2026-12-03'
+    quote: Support in Windows 11 24H2 and later, as well as Windows Server 2025
+    id: key-exchange-2
+  - url: https://techcommunity.microsoft.com/blog/microsoft-security-blog/preparing-for-a-post-quantum-future-with-tls-in-windows/4572619
+    title: Preparing for a Post-Quantum Future with TLS in Windows | Microsoft Community HubLikeCommentCalifornia Consumer Privacy Act (CCPA) Opt-Out Icon
+    published: '2026-11-17'
+    accessed: '2026-12-03'
+    quote: With the October 2026 security update, Windows expands that foundation with pure post-quantum key exchange and authentication.
+    id: signatures-1
+  - url: https://techcommunity.microsoft.com/blog/microsoft-security-blog/preparing-for-a-post-quantum-future-with-tls-in-windows/4572619
+    title: Preparing for a Post-Quantum Future with TLS in Windows | Microsoft Community HubLikeCommentCalifornia Consumer Privacy Act (CCPA) Opt-Out Icon
+    published: '2026-11-17'
+    accessed: '2026-12-03'
+    quote: X.509 certificates using ML-DSA
+    id: signatures-2
+scopes:
+  - id: tls
+    label: Windows Schannel TLS 1.3
+    operation: tls
+    plane: data
+    applies_when: A documented Windows servicing build with the required Schannel supported groups enabled and a compatible TLS 1.3 peer.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-opt-in
+        note: Enable a supported Schannel group on updated 24H2, 25H2 or Server 2025; Microsoft separately lists Insider build floors.
+        basis: primary
+        since_version: null
+        algorithm: X25519MLKEM768
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+      - role: client
+        capability: signatures
+        status: pq-opt-in
+        note: The October 2026 security update supports PQ TLS authentication with a suitable certificate.
+        basis: primary
+        since_version: null
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+          - signatures-2
+      - role: server
+        capability: key_exchange
+        status: pq-opt-in
+        note: Enable a supported Schannel group on updated 24H2, 25H2 or Server 2025; Microsoft separately lists Insider build floors.
+        basis: primary
+        since_version: null
+        algorithm: X25519MLKEM768
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+      - role: server
+        capability: signatures
+        status: pq-opt-in
+        note: The October 2026 security update supports PQ TLS authentication with a suitable certificate.
+        basis: primary
+        since_version: null
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check Windows servicing level and the supported-groups policy.

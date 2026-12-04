@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "gnupg"
 name: "GnuPG"
 kind: "app"
@@ -52,6 +52,61 @@ statements:
     quote: "In 9980 mode support PQC encryption using ML-KEM (aka Kyber)"
     publisher: "GnuPG"
     kind: "release-notes"
+headline_scope: file-encryption
+scope_sources:
+  - url: https://raw.githubusercontent.com/gpg/gnupg/master/NEWS
+    title: raw.githubusercontent.com/gpg/gnupg/master/NEWS
+    published: null
+    accessed: '2026-12-03'
+    quote: Allow algo string "pqc" for --quick-gen-key.
+    id: key-exchange-1
+  - url: https://lists.gnupg.org/pipermail/gnupg-announce/2026q3/000516.html
+    title: '[Announce] GnuPG 2.5.24 and Gpg4win 5.1.1 released'
+    published: null
+    accessed: '2026-12-03'
+    quote: In 9980 mode support PQC encryption using ML-KEM
+    id: key-exchange-2
+  - url: https://raw.githubusercontent.com/gpg/gnupg/gnupg-2.5.24/g10/misc.c
+    title: raw.githubusercontent.com/gpg/gnupg/gnupg-2.5.24/g10/misc.c
+    published: null
+    accessed: '2026-12-03'
+    quote: if (!ga) return gpg_error (GPG_ERR_PUBKEY_ALGO);
+    id: signatures-1
+  - url: https://raw.githubusercontent.com/gpg/gnupg/gnupg-2.5.24/g10/misc.c
+    title: raw.githubusercontent.com/gpg/gnupg/gnupg-2.5.24/g10/misc.c
+    published: null
+    accessed: '2026-12-03'
+    quote: 'case PUBKEY_ALGO_MLD87_448: use = PUBKEY_USAGE_CERT | PUBKEY_USAGE_SIG;'
+    id: signatures-2
+scopes:
+  - id: file-encryption
+    label: GnuPG OpenPGP file encryption
+    operation: file-encryption
+    plane: at-rest
+    applies_when: GnuPG in the documented OpenPGP profile using an explicitly selected PQ recipient key.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: local
+        capability: key_exchange
+        status: pq-opt-in
+        note: 2.5.0 introduced the pqc key-generation option; stable 2.5.24 supports RFC 9980 encryption in 9980 mode.
+        basis: primary
+        since_version: 2.5.0
+        algorithm: hybrid Kyber / ML-KEM + ECC
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the actual recipient subkey and OpenPGP profile.

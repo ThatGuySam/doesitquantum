@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "gnutls"
 name: "GnuTLS"
 kind: "software"
@@ -52,6 +52,158 @@ statements:
     accessed: "2026-12-03"
     kind: "release-notes"
     quote: "Experimental support for X25519MLKEM768 and SecP256r1MLKEM768 key exchange in TLS 1.3"
+headline_scope: tls
+scope_sources:
+  - url: https://raw.githubusercontent.com/gnutls/gnutls/master/NEWS
+    title: raw.githubusercontent.com/gnutls/gnutls/master/NEWS
+    published: null
+    accessed: '2026-12-03'
+    quote: Experimental support for X25519MLKEM768 and SecP256r1MLKEM768 key exchange in TLS 1.3
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/gnutls/gnutls/master/NEWS
+    title: raw.githubusercontent.com/gnutls/gnutls/master/NEWS
+    published: null
+    accessed: '2026-12-03'
+    quote: support for post-quantum cryptography (PQC) is now only provided through leancrypto
+    id: key-exchange-2
+  - url: https://raw.githubusercontent.com/gnutls/gnutls/master/NEWS
+    title: raw.githubusercontent.com/gnutls/gnutls/master/NEWS
+    published: null
+    accessed: '2026-12-03'
+    quote: this key exchange is disabled by default and can be enabled with the --with-liboqs configure option
+    id: key-exchange-3
+  - url: https://raw.githubusercontent.com/gnutls/gnutls/master/NEWS
+    title: raw.githubusercontent.com/gnutls/gnutls/master/NEWS
+    published: null
+    accessed: '2026-12-03'
+    quote: ML-DSA signatures can now be used in TLS
+    id: signatures-1
+scopes:
+  - id: tls
+    label: GnuTLS 3.8.10 TLS with leancrypto
+    operation: tls
+    plane: data
+    applies_when: GnuTLS 3.8.10 built with leancrypto and configured for the hybrid TLS groups and a compatible peer.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - key-exchange-3
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-opt-in
+        note: 3.8.7 offered draft Kyber via liboqs; 3.8.8 added final ML-KEM, 3.8.9 added leancrypto and 3.8.10 retained leancrypto only.
+        basis: primary
+        since_version: 3.8.7
+        algorithm: X25519MLKEM768
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+      - role: client
+        capability: signatures
+        status: pq-opt-in
+        note: 3.8.9 provided experimental signing and 3.8.10 added TLS handshake signatures.
+        basis: primary
+        since_version: 3.8.9
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+      - role: server
+        capability: key_exchange
+        status: pq-opt-in
+        note: 3.8.7 offered draft Kyber via liboqs; 3.8.8 added final ML-KEM, 3.8.9 added leancrypto and 3.8.10 retained leancrypto only.
+        basis: primary
+        since_version: 3.8.7
+        algorithm: X25519MLKEM768
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+      - role: server
+        capability: signatures
+        status: pq-opt-in
+        note: 3.8.9 provided experimental signing and 3.8.10 added TLS handshake signatures.
+        basis: primary
+        since_version: 3.8.9
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: leancrypto
+        version_constraint: The supported leancrypto build for GnuTLS 3.8.10
+        applies_when: GnuTLS 3.8.10 built with leancrypto and configured for the hybrid TLS groups and a compatible peer.
+        feature: leancrypto
+        source_refs:
+          - key-exchange-2
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The release names leancrypto as its required PQ provider.
+        external:
+          url: https://github.com/smuellerDD/leancrypto
+          name: leancrypto
+  - id: liboqs-tls
+    label: GnuTLS 3.8.8 TLS with liboqs
+    operation: tls
+    plane: data
+    applies_when: GnuTLS 3.8.8 with its optional liboqs PQ integration enabled.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-opt-in
+        note: 3.8.7 offered draft Kyber via liboqs; 3.8.8 added final ML-KEM, 3.8.9 added leancrypto and 3.8.10 retained leancrypto only.
+        basis: primary
+        since_version: 3.8.7
+        algorithm: X25519MLKEM768
+        source_refs:
+          - key-exchange-1
+      - role: server
+        capability: key_exchange
+        status: pq-opt-in
+        note: 3.8.7 offered draft Kyber via liboqs; 3.8.8 added final ML-KEM, 3.8.9 added leancrypto and 3.8.10 retained leancrypto only.
+        basis: primary
+        since_version: 3.8.7
+        algorithm: X25519MLKEM768
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: liboqs
+        target: tool/liboqs
+        version_constraint: Compatible liboqs built into GnuTLS 3.8.8
+        applies_when: GnuTLS 3.8.8 with its optional liboqs PQ integration enabled.
+        feature: GnuTLS 3.8.8 optional KEM provider
+        source_refs:
+          - key-exchange-1
+          - key-exchange-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: Check that the earlier release was compiled with liboqs.
 ---
 
 Check the distribution build and effective priority string.
