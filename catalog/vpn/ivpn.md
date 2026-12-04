@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "ivpn"
 name: "IVPN (WireGuard)"
 kind: "app"
@@ -37,6 +37,49 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "Yes, all IVPN apps provide quantum-resistant WireGuard connections enabled by default."
+headline_scope: vpn
+scope_sources:
+  - url: https://www.ivpn.net/knowledgebase/general/quantum-resistance-faq/
+    title: Quantum Resistance FAQ
+    published: null
+    accessed: '2026-12-03'
+    quote: all IVPN apps provide quantum-resistant WireGuard connections enabled by default.
+    id: key-exchange-1
+scopes:
+  - id: vpn
+    label: IVPN app-to-relay WireGuard tunnel
+    operation: vpn
+    plane: data
+    applies_when: Official IVPN apps connecting to IVPN relays with automatic post-quantum preshared keys.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: Look under WireGuard key information on desktop or WireGuard details on mobile. The claim covers the tunnel from the IVPN app to its server.
+        basis: primary
+        since_version: null
+        algorithm: Kyber-1024 (mobile), Kyber-1024 + Classic McEliece (desktop)
+        source_refs:
+          - key-exchange-1
+      - role: server
+        capability: key_exchange
+        status: needs-info
+        note: The provider documents the apps’ default for connections to its relays. A separate fleet-wide relay rollout is not established.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 The official IVPN apps automatically exchange a post-quantum preshared key for WireGuard tunnels to IVPN servers.

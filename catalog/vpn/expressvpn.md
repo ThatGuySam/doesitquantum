@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "expressvpn"
 name: "ExpressVPN (Lightway and WireGuard)"
 kind: "app"
@@ -37,6 +37,50 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "Lightway includes post-quantum protection by default in both its User Datagram Protocol (UDP) and Transmission Control Protocol (TCP) modes, so there’s no separate setting to turn on."
+headline_scope: vpn
+scope_sources:
+  - url: https://www.expressvpn.com/product-features/quantum-resistant-encryption
+    title: What is quantum-resistant encryption?
+    published: null
+    accessed: '2026-12-03'
+    quote: ExpressVPN’s Lightway and WireGuard protocols use post-quantum key exchange by default
+    id: key-exchange-1
+scopes:
+  - id: vpn
+    label: ExpressVPN Lightway or WireGuard tunnel
+    operation: vpn
+    plane: data
+    applies_when: The official app using the ExpressVPN implementation of Lightway or WireGuard against ExpressVPN infrastructure.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: Install the official app and select Lightway or WireGuard for predictable coverage. Automatic can choose another protocol. OpenVPN and manual
+          configurations are outside this rating.
+        basis: primary
+        since_version: null
+        algorithm: Hybrid ML-KEM
+        source_refs:
+          - key-exchange-1
+      - role: server
+        capability: key_exchange
+        status: needs-info
+        note: The provider documents the apps’ default for connections to its relays. A separate fleet-wide relay rollout is not established.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 ExpressVPN uses hybrid key exchange for device-to-server tunnels made with its Lightway and WireGuard implementations.

@@ -371,3 +371,12 @@
 {"date":"2026-12-03","type":"corrected","id":"tectia-quantum-safe","ecosystem":"server","summary":"Reviewed Client, Server and Dependencies for Quantum Safe Edition SSH listener."}
 {"date":"2026-12-03","type":"corrected","id":"tomcat","ecosystem":"server","summary":"Reviewed Client, Server and Dependencies for Tomcat SunJSSE HTTPS connector."}
 {"date":"2026-12-03","type":"corrected","id":"traefik","ecosystem":"server","summary":"Reviewed Client, Server and Dependencies for Traefik HTTPS router listener."}
+{"date":"2026-12-03","type":"corrected","id":"expressvpn","ecosystem":"vpn","summary":"Reviewed Client, Server and Dependencies for ExpressVPN Lightway or WireGuard tunnel."}
+{"date":"2026-12-03","type":"corrected","id":"ikev2","ecosystem":"vpn","summary":"Reviewed Client, Server and Dependencies for IKEv2 with an additional ML-KEM exchange."}
+{"date":"2026-12-03","type":"corrected","id":"ivpn","ecosystem":"vpn","summary":"Reviewed Client, Server and Dependencies for IVPN app-to-relay WireGuard tunnel."}
+{"date":"2026-12-03","type":"corrected","id":"openvpn","ecosystem":"vpn","summary":"Reviewed Client, Server and Dependencies for OpenVPN control-channel TLS."}
+{"date":"2026-12-03","type":"corrected","id":"secria-vpn","ecosystem":"vpn","summary":"Reviewed Client, Server and Dependencies for Secria app-to-relay WireGuard tunnel."}
+{"date":"2026-12-03","type":"corrected","id":"strongswan","ecosystem":"vpn","summary":"Reviewed Client, Server and Dependencies for strongSwan IKEv2 additional ML-KEM exchange."}
+{"date":"2026-12-03","type":"corrected","id":"surfshark-dausos","ecosystem":"vpn","summary":"Reviewed Client, Server and Dependencies for Surfshark Dausos tunnel."}
+{"date":"2026-12-03","type":"corrected","id":"surfshark-wireguard","ecosystem":"vpn","summary":"Reviewed Client, Server and Dependencies for Surfshark WireGuard app-to-server tunnel."}
+{"date":"2026-12-03","type":"corrected","id":"wireguard-protocol","ecosystem":"vpn","summary":"Reviewed Client, Server and Dependencies for Stock WireGuard peer handshake."}

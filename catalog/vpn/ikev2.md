@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "ikev2"
 name: "IPsec / IKEv2"
 kind: "protocol"
@@ -37,6 +37,54 @@ signatures:
 summary: "Select compatible additional key exchanges at both VPN gateways."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: ikev2
+scope_sources:
+  - url: https://www.rfc-editor.org/rfc/rfc9370.txt
+    title: IETF RFC 9370
+    published: null
+    accessed: '2026-12-03'
+    quote: allow multiple key exchanges to take place while computing a shared secret
+    id: key-exchange-1
+  - url: https://www.strongswan.org/blog/2024/12/03/strongswan-6.0.0-released.html
+    title: strongSwan - strongSwan 6.0.0 Released
+    published: '2024-12-03'
+    accessed: '2026-12-03'
+    quote: supports ML-KEM
+    id: key-exchange-2
+  - url: https://www.ietf.org/archive/id/draft-ietf-ipsecme-ikev2-pqc-auth-12.html
+    title: Signature Authentication in the Internet Key Exchange Version 2 (IKEv2) using PQC
+    published: null
+    accessed: '2026-12-03'
+    quote: Stateless Hash-Based Digital Signatures (SLH-DSA), can be employed as authentication methods within the IKEv2 protocol
+    id: signatures-1
+scopes:
+  - id: ikev2
+    label: IKEv2 with an additional ML-KEM exchange
+    operation: ikev2
+    plane: data
+    applies_when: Two IKEv2 gateways configured to use compatible additional key exchanges and ML-KEM.
+    roles:
+      - peer
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - signatures-1
+    claims:
+      - role: peer
+        capability: key_exchange
+        status: pq-opt-in
+        note: RFC 9370 permits additional exchanges and RFC 8784 separately permits preshared keys.
+        basis: primary
+        since_version: null
+        algorithm: ML-KEM with classical KE
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Select compatible additional key exchanges at both VPN gateways.
