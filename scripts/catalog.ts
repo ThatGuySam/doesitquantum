@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
+import { duplicateMatches } from "./duplicates"
 import { checkChangelog } from "./changelog"
 import { loadMarkdownCatalog } from "./markdown"
 import { generateReadme } from "./readme"
@@ -8,16 +9,18 @@ const root = join(import.meta.dir, "..")
 const [command, ...args] = process.argv.slice(2)
 
 try {
-  if (!["validate", "convert", "readme:apply", "readme:check"].includes(command ?? "") ||
+  if (!["validate", "convert", "duplicates:audit", "readme:apply", "readme:check"].includes(command ?? "") ||
     args.some((arg) => arg !== "--strict-quotes")) {
-    throw new Error("Usage: bun scripts/catalog.ts validate|convert|readme:apply|readme:check [--strict-quotes]")
+    throw new Error("Usage: bun scripts/catalog.ts validate|convert|duplicates:audit|readme:apply|readme:check [--strict-quotes]")
   }
   const { items, problems, warnings } = loadMarkdownCatalog(root, {
     strictQuotes: args.includes("--strict-quotes"),
   })
   for (const warning of warnings) console.warn(`Warning: ${warning}`)
   if (problems.length) throw new Error(problems.join("\n"))
-  if (command === "convert") {
+  if (command === "duplicates:audit") {
+    console.log(JSON.stringify(duplicateMatches(items), null, 2))
+  } else if (command === "convert") {
     console.log(JSON.stringify(items.map(({ entry }) => entry), null, 2))
   } else {
     checkChangelog(root, items, process.env.CATALOG_BASE_SHA)
