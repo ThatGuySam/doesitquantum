@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src data:; connect-src 'self'; worker-src blob:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./scanner.css">
+  <script type="module" src="./scanner.js"></script>
+  <title>Does It Quantum file scanner</title>
+</head>
+<body>
+  <main>
+    <h1>Does It Quantum file scanner</h1>
+    <p>Inspect files for cryptography evidence. Files stay in this browser.</p>
+    <section id="drop-zone" aria-label="Local scanner inputs">
+      <p>Drop files or a folder here.</p>
+      <label>Choose files <input id="file-input" type="file" multiple disabled></label>
+      <label>Choose a folder <input id="folder-input" type="file" webkitdirectory multiple disabled></label>
+    </section>
+    <p id="status" role="status" data-state="loading">Loading scanner…</p>
+    <button id="cancel" type="button" disabled>Cancel scan</button>
+    <section id="results" aria-labelledby="results-title" hidden>
+      <h2 id="results-title">Evidence in the files</h2>
+      <ul id="findings"></ul>
+      <details>
+        <summary>JSON report and coverage</summary>
+        <pre id="report"></pre>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

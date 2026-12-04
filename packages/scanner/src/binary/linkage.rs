@@ -1,6 +1,6 @@
 use object::read::elf::{Dyn, ElfFile, FileHeader, ProgramHeader};
 use object::read::macho::{LoadCommandVariant, MachHeader, MachOFile};
-use object::{File, ImportLibraryFlags, Object, elf, macho};
+use object::{File, ImportLibraryFlags, Object, ReadRef, elf, macho};
 
 use super::{MAX_TABLE_ENTRIES, ObjectFile, Scan, Scope, View, hex, label};
 use crate::CoverageState;
@@ -143,7 +143,14 @@ impl Scan<'_> {
                 headers
                     .iter()
                     .filter(|header| header.p_type(endian) == elf::PT_LOAD)
-                    .find_map(|header| header.data_range(endian, bytes, addr, size).ok().flatten())
+                    .find_map(|header| {
+                        let delta = addr.checked_sub(header.p_vaddr(endian).into())?;
+                        let (offset, span) = header.file_range(endian);
+                        if size > span.checked_sub(delta)? {
+                            return None;
+                        }
+                        bytes.read_bytes_at(offset.checked_add(delta)?, size).ok()
+                    })
             });
         for entry in entries {
             let tag = entry.d_tag(endian);

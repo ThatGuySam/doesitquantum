@@ -1,6 +1,6 @@
 use std::ffi::{OsStr, OsString};
 use std::io::{self, BufWriter, Read, Write};
-use std::path::{Component, Path, PathBuf};
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use cap_fs_ext::{DirExt, FollowSymlinks, OpenOptionsFollowExt};
@@ -10,7 +10,7 @@ use diq_scanner::{
     Coverage, CoverageState, FileReport, Location, MAX_FILE_BYTES, Metadata, Report, Scanner,
 };
 
-mod bundle;
+use diq_scanner::bundle;
 
 const MAX_TREE_DEPTH: usize = 32;
 const MAX_ENTRIES: usize = 4096;
@@ -282,66 +282,15 @@ impl<'a> Inventory<'a> {
     }
 
     fn bundle(&mut self, dir: &Dir, display: &Path) {
-        let plist_path = "Contents/Info.plist";
-        let mut report = new_report(display, Some("macOS app bundle"));
-        let result = dir.open_dir_nofollow("Contents").and_then(|contents| {
-            let bytes = self.read(&contents, Path::new("Info.plist"), bundle::MAX_PLIST)?;
-            bundle::parse(&bytes)
+        let bytes = dir
+            .open_dir_nofollow("Contents")
+            .and_then(|contents| self.read(&contents, Path::new("Info.plist"), bundle::MAX_PLIST));
+        let report = bundle::inspect(path_label(display), bytes, |name| {
+            dir.open_dir_nofollow("Contents")
+                .and_then(|contents| contents.open_dir_nofollow("MacOS"))
+                .and_then(|macos| macos.symlink_metadata(name))
+                .is_ok_and(|entry| entry.is_file() || (entry.is_symlink() && self.follow_symlinks))
         });
-        match result {
-            Ok(fields) => {
-                coverage(
-                    &mut report,
-                    plist_path,
-                    CoverageState::Parsed,
-                    "bundle identity and executable declarations",
-                );
-                for (key, value) in &fields {
-                    report
-                        .metadata
-                        .push(metadata_row(display, plist_path, key, value.clone()));
-                }
-                let executable = fields
-                    .get("CFBundleExecutable")
-                    .filter(|name| single_filename(name));
-                if let Some(name) = executable {
-                    let path = Path::new("Contents/MacOS").join(name);
-                    report.metadata.push(metadata_row(
-                        display,
-                        plist_path,
-                        "declared main executable",
-                        path_label(&path),
-                    ));
-                    let declared_file = dir
-                        .open_dir_nofollow("Contents")
-                        .and_then(|contents| contents.open_dir_nofollow("MacOS"))
-                        .and_then(|macos| macos.symlink_metadata(name));
-                    if !declared_file.is_ok_and(|entry| {
-                        entry.is_file() || (entry.is_symlink() && self.follow_symlinks)
-                    }) {
-                        coverage(
-                            &mut report,
-                            "declared main executable",
-                            CoverageState::Skipped,
-                            "missing or outside the regular-file traversal policy",
-                        );
-                    }
-                } else {
-                    coverage(
-                        &mut report,
-                        "declared main executable",
-                        CoverageState::Skipped,
-                        "missing or invalid CFBundleExecutable",
-                    );
-                }
-            }
-            Err(error) => coverage(
-                &mut report,
-                plist_path,
-                CoverageState::Skipped,
-                error.to_string(),
-            ),
-        }
         self.push(report);
     }
 
@@ -437,14 +386,6 @@ fn metadata_row(path: &Path, region: &str, key: &str, value: String) -> Metadata
             offset: None,
         },
     }
-}
-
-fn single_filename(name: &str) -> bool {
-    !name.contains(['/', '\\', '\0', ':'])
-        && matches!(
-            Path::new(name).components().collect::<Vec<_>>().as_slice(),
-            [Component::Normal(_)]
-        )
 }
 
 fn path_label(path: &Path) -> String {

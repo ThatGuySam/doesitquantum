@@ -1,11 +1,16 @@
-#![forbid(unsafe_code)]
+#![deny(unsafe_code)]
 
 use serde::{Deserialize, Serialize};
 
 mod binary;
+pub mod bundle;
 mod der;
 mod report;
 mod rules;
+
+#[cfg(target_arch = "wasm32")]
+#[allow(unsafe_code)]
+mod wasm;
 
 pub use report::{FileOutput, Report};
 
