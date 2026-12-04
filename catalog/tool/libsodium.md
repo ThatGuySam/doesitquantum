@@ -18,11 +18,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "X-Wing, a hybrid KEM combining ML-KEM768 with X25519"
-    - url: "https://doc.libsodium.org/key_exchange"
+    - url: "https://doc.libsodium.org/doc/classical_cryptography/key_exchange"
       title: "doc.libsodium.org/key_exchange"
       published: null
-      accessed: "2026-12-03"
-      quote: "X25519 key exchange operation"
+      accessed: "2026-12-04"
+      quote: "crypto_kx uses X25519 and is not post-quantum secure."
 signatures:
   status: "not-pq"
   since_version: null
@@ -39,7 +39,8 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "This uses the Ed25519ph signature system"
-summary: "Changing the libsodium version alone does not change the crypto_kx wire protocol."
+summary: "Changing the libsodium version alone does not change the crypto_kx
+  wire protocol."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: primitive-api
@@ -50,11 +51,11 @@ scope_sources:
     accessed: '2026-12-03'
     quote: X-Wing, a hybrid KEM combining ML-KEM768 with X25519
     id: key-exchange-1
-  - url: https://doc.libsodium.org/key_exchange
+  - url: https://doc.libsodium.org/doc/classical_cryptography/key_exchange
     title: doc.libsodium.org/key_exchange
     published: null
-    accessed: '2026-12-03'
-    quote: X25519 key exchange operation
+    accessed: '2026-12-04'
+    quote: crypto_kx uses X25519 and is not post-quantum secure.
     id: key-exchange-2
   - url: https://doc.libsodium.org/public-key_cryptography/public-key_signatures
     title: Public-key signatures | The Sodium crypto library (libsodium)
@@ -73,7 +74,8 @@ scopes:
     label: libsodium X-Wing KEM and signature APIs
     operation: primitive-api
     plane: data
-    applies_when: The separately chosen X-Wing KEM and Ed25519 signature APIs. The crypto_kx API retains its own exchange.
+    applies_when: The separately chosen X-Wing KEM and Ed25519 signature APIs. The
+      crypto_kx API retains its own exchange.
     roles:
       - local
     role_coverage: complete
