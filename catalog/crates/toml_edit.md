@@ -1,5 +1,54 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Yet another format-preserving TOML parser.
+description_source: https://crates.io/api/v1/crates/toml_edit
+latest_known_version: 0.25.21+spec-1.1.0
+latest_known_version_source: https://crates.io/api/v1/crates/toml_edit
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/toml_edit
+dependencies:
+  - target: crates/anstream
+    constraint: ^1.0.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/toml_edit/0.25.21+spec-1.1.0/dependencies
+  - target: crates/anstyle
+    constraint: ^1.0.14
+    usage: possible
+    source: https://crates.io/api/v1/crates/toml_edit/0.25.21+spec-1.1.0/dependencies
+  - target: crates/indexmap
+    constraint: ^2.13.0
+    usage: runtime
+    source: https://crates.io/api/v1/crates/toml_edit/0.25.21+spec-1.1.0/dependencies
+  - target: crates/serde_core
+    constraint: ^1.0.228
+    usage: possible
+    source: https://crates.io/api/v1/crates/toml_edit/0.25.21+spec-1.1.0/dependencies
+  - target: crates/serde_spanned
+    constraint: ^1.1.3
+    usage: possible
+    source: https://crates.io/api/v1/crates/toml_edit/0.25.21+spec-1.1.0/dependencies
+  - target: crates/toml_datetime
+    constraint: ^1.1.3
+    usage: runtime
+    source: https://crates.io/api/v1/crates/toml_edit/0.25.21+spec-1.1.0/dependencies
+  - target: crates/toml_parser
+    constraint: ^1.1.7
+    usage: possible
+    source: https://crates.io/api/v1/crates/toml_edit/0.25.21+spec-1.1.0/dependencies
+  - target: crates/toml_writer
+    constraint: ^1.2.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/toml_edit/0.25.21+spec-1.1.0/dependencies
+  - target: crates/winnow
+    constraint: ^1.0.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/toml_edit/0.25.21+spec-1.1.0/dependencies
 id: "toml_edit"
 name: "toml_edit"
 kind: "package"

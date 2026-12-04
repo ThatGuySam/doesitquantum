@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Package sqlite3 provides interface to SQLite3 databases.
+description_source: https://pkg.go.dev/github.com/mattn/go-sqlite3
+latest_known_version: v1.14.53
+latest_known_version_source: https://proxy.golang.org/github.com/mattn/go-sqlite3/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: go/github.com/mattn/go-sqlite3
+dependencies: []
 id: "github.com/mattn/go-sqlite3"
 name: "github.com/mattn/go-sqlite3"
 kind: "package"

@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Package jose aims to provide an implementation of the Javascript Object Signing and Encryption set of standards.
+description_source: https://pkg.go.dev/github.com/go-jose/go-jose
+latest_known_version: v2.6.3+incompatible
+latest_known_version_source: https://proxy.golang.org/github.com/go-jose/go-jose/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: go/github.com/go-jose/go-jose
 id: "github.com/go-jose/go-jose"
 name: "github.com/go-jose/go-jose"
 kind: "package"

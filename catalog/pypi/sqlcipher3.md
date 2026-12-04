@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: DB-API 2.0 interface for SQLCipher 4.x.
+description_source: https://pypi.org/pypi/sqlcipher3/json
+latest_known_version: 0.6.5
+latest_known_version_source: https://pypi.org/pypi/sqlcipher3/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: pypi/sqlcipher3
+dependencies: []
 id: "sqlcipher3"
 name: "sqlcipher3"
 kind: "package"

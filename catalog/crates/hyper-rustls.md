@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Rustls+hyper integration for pure rust HTTPS.
+description_source: https://crates.io/api/v1/crates/hyper-rustls
+latest_known_version: 0.27.10
+latest_known_version_source: https://crates.io/api/v1/crates/hyper-rustls
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: crates/hyper-rustls
 id: "hyper-rustls"
 name: "hyper-rustls"
 kind: "package"

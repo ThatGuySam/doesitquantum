@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: This Rust crate provides bindings for the liboqs cryptography library.
+description_source: https://crates.io/api/v1/crates/oqs
+latest_known_version: 0.11.0
+latest_known_version_source: https://crates.io/api/v1/crates/oqs
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: crates/oqs
 id: "oqs"
 name: "oqs"
 kind: "package"

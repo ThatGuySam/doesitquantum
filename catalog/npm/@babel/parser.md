@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A JavaScript parser.
+description_source: https://registry.npmjs.org/@babel%2Fparser/latest
+latest_known_version: 8.1.5
+latest_known_version_source: https://registry.npmjs.org/@babel%2Fparser/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: npm/@babel/parser
+dependencies:
+  - target: npm/@babel/types
+    constraint: ^8.1.5
+    usage: runtime
+    source: https://registry.npmjs.org/@babel%2Fparser/latest
 id: "@babel/parser"
 name: "@babel/parser"
 kind: "package"

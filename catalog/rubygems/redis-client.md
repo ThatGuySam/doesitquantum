@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Simple low-level client for Redis 6+.
+description_source: https://rubygems.org/api/v1/gems/redis-client.json
+latest_known_version: 0.31.0
+latest_known_version_source: https://rubygems.org/api/v1/gems/redis-client.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: rubygems/redis-client
 id: "redis-client"
 name: "redis-client"
 kind: "package"

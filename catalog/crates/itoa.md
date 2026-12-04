@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Fast integer primitive to string conversion.
+description_source: https://crates.io/api/v1/crates/itoa
+latest_known_version: 1.0.19
+latest_known_version_source: https://crates.io/api/v1/crates/itoa
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/itoa
+dependencies:
+  - target: crates/no-panic
+    constraint: ^0.1
+    usage: possible
+    source: https://crates.io/api/v1/crates/itoa/1.0.19/dependencies
 id: "itoa"
 name: "itoa"
 kind: "package"

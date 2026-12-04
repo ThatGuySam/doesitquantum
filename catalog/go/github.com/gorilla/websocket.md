@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Package websocket implements the WebSocket protocol defined in RFC 6455.
+description_source: https://pkg.go.dev/github.com/gorilla/websocket
+latest_known_version: v1.5.3
+latest_known_version_source: https://proxy.golang.org/github.com/gorilla/websocket/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: go/github.com/gorilla/websocket
 id: "github.com/gorilla/websocket"
 name: "github.com/gorilla/websocket"
 kind: "package"

@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A toolkit for building modeling frameworks like Active Record.
+description_source: https://rubygems.org/api/v1/gems/activemodel.json
+latest_known_version: 8.1.4.1
+latest_known_version_source: https://rubygems.org/api/v1/gems/activemodel.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: rubygems/activemodel
+dependencies:
+  - target: rubygems/activesupport
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/activemodel.json
 id: "activemodel"
 name: "activemodel"
 kind: "package"

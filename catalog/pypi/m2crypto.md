@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: A Python crypto and SSL toolkit.
+description_source: https://pypi.org/pypi/m2crypto/json
+latest_known_version: 0.51.0
+latest_known_version_source: https://pypi.org/pypi/m2crypto/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: pypi/m2crypto
 id: "m2crypto"
 name: "m2crypto"
 kind: "package"

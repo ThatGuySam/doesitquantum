@@ -1,5 +1,46 @@
 ---
-schema_version: 1
+schema_version: 3
+description: "Pytest: simple powerful testing with Python."
+description_source: https://pypi.org/pypi/pytest/json
+latest_known_version: 9.2.0
+latest_known_version_source: https://pypi.org/pypi/pytest/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: pypi/pytest
+dependencies:
+  - target: pypi/colorama
+    constraint: ">=0.4"
+    usage: possible
+    source: https://pypi.org/pypi/pytest/json
+  - target: pypi/exceptiongroup
+    constraint: ">=1"
+    usage: possible
+    source: https://pypi.org/pypi/pytest/json
+  - target: pypi/iniconfig
+    constraint: ">=2"
+    usage: runtime
+    source: https://pypi.org/pypi/pytest/json
+  - target: pypi/packaging
+    constraint: ">=24"
+    usage: runtime
+    source: https://pypi.org/pypi/pytest/json
+  - target: pypi/pluggy
+    constraint: <2,>=1.6
+    usage: runtime
+    source: https://pypi.org/pypi/pytest/json
+  - target: pypi/pygments
+    constraint: ">=2.15"
+    usage: runtime
+    source: https://pypi.org/pypi/pytest/json
+  - target: pypi/tomli
+    constraint: ">=2"
+    usage: possible
+    source: https://pypi.org/pypi/pytest/json
 id: "pytest"
 name: "pytest"
 kind: "package"

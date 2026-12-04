@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: X25519 elliptic curve Diffie-Hellman key exchange in pure-Rust, using curve25519-dalek.
+description_source: https://crates.io/api/v1/crates/x25519-dalek
+latest_known_version: 3.0.0
+latest_known_version_source: https://crates.io/api/v1/crates/x25519-dalek
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: crates/x25519-dalek
 id: "x25519-dalek"
 name: "x25519-dalek"
 kind: "package"

@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Bindings to libssh2 for interacting with SSH servers and executing remote commands, forwarding local ports, etc.
+description_source: https://crates.io/api/v1/crates/ssh2
+latest_known_version: 0.9.7
+latest_known_version_source: https://crates.io/api/v1/crates/ssh2
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: crates/ssh2
 id: "ssh2"
 name: "ssh2"
 kind: "package"

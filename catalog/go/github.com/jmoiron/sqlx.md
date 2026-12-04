@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Package sqlx provides general purpose extensions to database/sql.
+description_source: https://pkg.go.dev/github.com/jmoiron/sqlx
+latest_known_version: v1.4.0
+latest_known_version_source: https://proxy.golang.org/github.com/jmoiron/sqlx/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: go/github.com/jmoiron/sqlx
 id: "github.com/jmoiron/sqlx"
 name: "github.com/jmoiron/sqlx"
 kind: "package"

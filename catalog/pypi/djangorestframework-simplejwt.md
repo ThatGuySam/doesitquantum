@@ -1,5 +1,46 @@
 ---
-schema_version: 2
+schema_version: 3
+description: A minimal JSON Web Token authentication plugin for Django REST Framework.
+description_source: https://pypi.org/pypi/djangorestframework-simplejwt/json
+latest_known_version: 5.5.1
+latest_known_version_source: https://pypi.org/pypi/djangorestframework-simplejwt/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: pypi/djangorestframework-simplejwt
+dependencies:
+  - target: pypi/cryptography
+    constraint: ">=3.3.1"
+    usage: possible
+    source: https://pypi.org/pypi/djangorestframework-simplejwt/json
+  - target: pypi/django
+    constraint: ">=4.2"
+    usage: runtime
+    source: https://pypi.org/pypi/djangorestframework-simplejwt/json
+  - target: pypi/djangorestframework
+    constraint: ">=3.14"
+    usage: runtime
+    source: https://pypi.org/pypi/djangorestframework-simplejwt/json
+  - target: pypi/pyjwt
+    constraint: ">=1.7.1"
+    usage: runtime
+    source: https://pypi.org/pypi/djangorestframework-simplejwt/json
+  - target: pypi/python-jose
+    constraint: ==3.3.0
+    usage: possible
+    source: https://pypi.org/pypi/djangorestframework-simplejwt/json
+  - target: pypi/sphinx
+    constraint: "*"
+    usage: possible
+    source: https://pypi.org/pypi/djangorestframework-simplejwt/json
+  - target: pypi/sphinx-rtd-theme
+    constraint: ">=0.1.9"
+    usage: possible
+    source: https://pypi.org/pypi/djangorestframework-simplejwt/json
 id: "djangorestframework-simplejwt"
 name: "djangorestframework-simplejwt"
 kind: "package"

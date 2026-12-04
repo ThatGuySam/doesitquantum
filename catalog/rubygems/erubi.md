@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Erubi is a ERB template engine for ruby.
+description_source: https://rubygems.org/api/v1/gems/erubi.json
+latest_known_version: 1.13.1
+latest_known_version_source: https://rubygems.org/api/v1/gems/erubi.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: rubygems/erubi
+dependencies: []
 id: "erubi"
 name: "erubi"
 kind: "package"

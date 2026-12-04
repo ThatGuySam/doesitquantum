@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: A wrapper over a platform's native TLS implementation.
+description_source: https://crates.io/api/v1/crates/native-tls
+latest_known_version: 0.2.18
+latest_known_version_source: https://crates.io/api/v1/crates/native-tls
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: crates/native-tls
 id: "native-tls"
 name: "Rust native-tls"
 kind: "software"

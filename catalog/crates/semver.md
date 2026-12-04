@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Parser and evaluator for Cargo's flavor of Semantic Versioning.
+description_source: https://crates.io/api/v1/crates/semver
+latest_known_version: 1.0.28
+latest_known_version_source: https://crates.io/api/v1/crates/semver
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/semver
+dependencies:
+  - target: crates/serde
+    constraint: ^1.0.220
+    usage: possible
+    source: https://crates.io/api/v1/crates/semver/1.0.28/dependencies
+  - target: crates/serde_core
+    constraint: ^1.0.220
+    usage: possible
+    source: https://crates.io/api/v1/crates/semver/1.0.28/dependencies
 id: "semver"
 name: "semver"
 kind: "package"

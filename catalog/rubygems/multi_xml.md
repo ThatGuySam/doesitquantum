@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Provides swappable XML backends utilizing LibXML, Nokogiri, Ox, or REXML.
+description_source: https://rubygems.org/api/v1/gems/multi_xml.json
+latest_known_version: 0.9.1
+latest_known_version_source: https://rubygems.org/api/v1/gems/multi_xml.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: rubygems/multi_xml
+dependencies:
+  - target: rubygems/bigdecimal
+    constraint: ">= 3.1, < 5"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/multi_xml.json
 id: "multi_xml"
 name: "multi_xml"
 kind: "package"

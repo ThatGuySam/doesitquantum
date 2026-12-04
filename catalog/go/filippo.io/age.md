@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Package age implements file encryption according to the age-encryption.org/v1 specification.
+description_source: https://pkg.go.dev/filippo.io/age
+latest_known_version: v1.4.0
+latest_known_version_source: https://proxy.golang.org/filippo.io/age/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: go/filippo.io/age
 id: "filippo.io/age"
 name: "filippo.io/age"
 kind: "package"

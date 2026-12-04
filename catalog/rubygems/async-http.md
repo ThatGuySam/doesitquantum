@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: A HTTP client and server library.
+description_source: https://rubygems.org/api/v1/gems/async-http.json
+latest_known_version: 0.105.0
+latest_known_version_source: https://rubygems.org/api/v1/gems/async-http.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: rubygems/async-http
 id: "async-http"
 name: "async-http"
 kind: "package"

@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Trait representing an asynchronous, streaming, HTTP request or response body.
+description_source: https://crates.io/api/v1/crates/http-body
+latest_known_version: 1.1.0
+latest_known_version_source: https://crates.io/api/v1/crates/http-body
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/http-body
+dependencies:
+  - target: crates/bytes
+    constraint: ^1
+    usage: runtime
+    source: https://crates.io/api/v1/crates/http-body/1.1.0/dependencies
+  - target: crates/http
+    constraint: ^1
+    usage: runtime
+    source: https://crates.io/api/v1/crates/http-body/1.1.0/dependencies
 id: "http-body"
 name: "http-body"
 kind: "package"

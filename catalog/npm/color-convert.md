@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Plain color conversion functions.
+description_source: https://registry.npmjs.org/color-convert/latest
+latest_known_version: 3.1.3
+latest_known_version_source: https://registry.npmjs.org/color-convert/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: npm/color-convert
+dependencies:
+  - target: npm/color-name
+    constraint: ^2.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/color-convert/latest
 id: "color-convert"
 name: "color-convert"
 kind: "package"

@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: It defines easy helpers for the common use cases when building CRDs, built on top of customizable layers of abstraction.
+description_source: https://pkg.go.dev/sigs.k8s.io/controller-runtime
+latest_known_version: v0.25.3
+latest_known_version_source: https://proxy.golang.org/sigs.k8s.io/controller-runtime/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: go/sigs.k8s.io/controller-runtime
 id: "sigs.k8s.io/controller-runtime"
 name: "sigs.k8s.io/controller-runtime"
 kind: "package"

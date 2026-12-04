@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Package pq is a Go PostgreSQL driver for database/sql.
+description_source: https://pkg.go.dev/github.com/lib/pq
+latest_known_version: v1.12.3
+latest_known_version_source: https://proxy.golang.org/github.com/lib/pq/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: go/github.com/lib/pq
 id: "github.com/lib/pq"
 name: "github.com/lib/pq"
 kind: "package"

@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A glob matcher in javascript.
+description_source: https://registry.npmjs.org/minimatch/latest
+latest_known_version: 11.0.10
+latest_known_version_source: https://registry.npmjs.org/minimatch/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: npm/minimatch
+dependencies:
+  - target: npm/@isaacs/nonrecursive-glob-match
+    constraint: ^1.1.0
+    usage: runtime
+    source: https://registry.npmjs.org/minimatch/latest
+  - target: npm/brace-expansion
+    constraint: ^5.0.12
+    usage: runtime
+    source: https://registry.npmjs.org/minimatch/latest
 id: "minimatch"
 name: "minimatch"
 kind: "package"

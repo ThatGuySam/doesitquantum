@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A regular expression parser.
+description_source: https://crates.io/api/v1/crates/regex-syntax
+latest_known_version: 0.8.12
+latest_known_version_source: https://crates.io/api/v1/crates/regex-syntax
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/regex-syntax
+dependencies:
+  - target: crates/arbitrary
+    constraint: ^1.3.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/regex-syntax/0.8.12/dependencies
 id: "regex-syntax"
 name: "regex-syntax"
 kind: "package"

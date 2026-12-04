@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: An implementation of the WebSocket Protocol (RFC 6455 and 7692).
+description_source: https://pypi.org/pypi/websockets/json
+latest_known_version: "17.4"
+latest_known_version_source: https://pypi.org/pypi/websockets/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: pypi/websockets
 id: "websockets"
 name: "websockets"
 kind: "package"

@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Global identifiers from different JavaScript environments.
+description_source: https://registry.npmjs.org/globals/latest
+latest_known_version: 17.15.0
+latest_known_version_source: https://registry.npmjs.org/globals/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: npm/globals
+dependencies: []
 id: "globals"
 name: "globals"
 kind: "package"

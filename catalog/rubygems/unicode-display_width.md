@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: This Ruby gem calculates the display width of Unicode strings in fixed-width fonts.
+description_source: https://rubygems.org/api/v1/gems/unicode-display_width.json
+latest_known_version: 3.3.0
+latest_known_version_source: https://rubygems.org/api/v1/gems/unicode-display_width.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: rubygems/unicode-display_width
+dependencies:
+  - target: rubygems/unicode-emoji
+    constraint: ~> 4.3
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/unicode-display_width.json
 id: "unicode-display_width"
 name: "unicode-display_width"
 kind: "package"

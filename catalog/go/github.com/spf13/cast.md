@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Cast provides functions for converting between Go types.
+description_source: https://pkg.go.dev/github.com/spf13/cast
+latest_known_version: v1.10.0
+latest_known_version_source: https://proxy.golang.org/github.com/spf13/cast/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: go/github.com/spf13/cast
+dependencies:
+  - target: go/github.com/frankban/quicktest
+    constraint: v1.14.6
+    usage: possible
+    source: https://proxy.golang.org/github.com/spf13/cast/@v/v1.10.0.mod
 id: "github.com/spf13/cast"
 name: "github.com/spf13/cast"
 kind: "package"

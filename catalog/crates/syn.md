@@ -1,5 +1,30 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Parser for Rust source code.
+description_source: https://crates.io/api/v1/crates/syn
+latest_known_version: 3.0.10
+latest_known_version_source: https://crates.io/api/v1/crates/syn
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: crates/syn
+dependencies:
+  - target: crates/proc-macro2
+    constraint: ^1.0.91
+    usage: runtime
+    source: https://crates.io/api/v1/crates/syn/3.0.10/dependencies
+  - target: crates/quote
+    constraint: ^1.0.35
+    usage: possible
+    source: https://crates.io/api/v1/crates/syn/3.0.10/dependencies
+  - target: crates/unicode-ident
+    constraint: ^1
+    usage: runtime
+    source: https://crates.io/api/v1/crates/syn/3.0.10/dependencies
 id: "syn"
 name: "syn"
 kind: "package"

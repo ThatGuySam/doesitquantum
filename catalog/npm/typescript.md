@@ -1,5 +1,98 @@
 ---
-schema_version: 1
+schema_version: 3
+description: TypeScript is a language for application scale JavaScript development.
+description_source: https://registry.npmjs.org/typescript/latest
+latest_known_version: 7.0.2
+latest_known_version_source: https://registry.npmjs.org/typescript/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: npm/typescript
+dependencies:
+  - target: npm/@typescript/typescript-aix-ppc64
+    constraint: 7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/typescript/latest
+  - target: npm/@typescript/typescript-darwin-arm64
+    constraint: 7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/typescript/latest
+  - target: npm/@typescript/typescript-darwin-x64
+    constraint: 7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/typescript/latest
+  - target: npm/@typescript/typescript-freebsd-arm64
+    constraint: 7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/typescript/latest
+  - target: npm/@typescript/typescript-freebsd-x64
+    constraint: 7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/typescript/latest
+  - target: npm/@typescript/typescript-linux-arm
+    constraint: 7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/typescript/latest
+  - target: npm/@typescript/typescript-linux-arm64
+    constraint: 7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/typescript/latest
+  - target: npm/@typescript/typescript-linux-loong64
+    constraint: 7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/typescript/latest
+  - target: npm/@typescript/typescript-linux-mips64el
+    constraint: 7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/typescript/latest
+  - target: npm/@typescript/typescript-linux-ppc64
+    constraint: 7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/typescript/latest
+  - target: npm/@typescript/typescript-linux-riscv64
+    constraint: 7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/typescript/latest
+  - target: npm/@typescript/typescript-linux-s390x
+    constraint: 7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/typescript/latest
+  - target: npm/@typescript/typescript-linux-x64
+    constraint: 7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/typescript/latest
+  - target: npm/@typescript/typescript-netbsd-arm64
+    constraint: 7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/typescript/latest
+  - target: npm/@typescript/typescript-netbsd-x64
+    constraint: 7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/typescript/latest
+  - target: npm/@typescript/typescript-openbsd-arm64
+    constraint: 7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/typescript/latest
+  - target: npm/@typescript/typescript-openbsd-x64
+    constraint: 7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/typescript/latest
+  - target: npm/@typescript/typescript-sunos-x64
+    constraint: 7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/typescript/latest
+  - target: npm/@typescript/typescript-win32-arm64
+    constraint: 7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/typescript/latest
+  - target: npm/@typescript/typescript-win32-x64
+    constraint: 7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/typescript/latest
 id: "typescript"
 name: "typescript"
 kind: "package"

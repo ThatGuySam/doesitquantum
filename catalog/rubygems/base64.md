@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Support for encoding and decoding binary data using a Base64 representation.
+description_source: https://rubygems.org/api/v1/gems/base64.json
+latest_known_version: 0.3.0
+latest_known_version_source: https://rubygems.org/api/v1/gems/base64.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: rubygems/base64
+dependencies: []
 id: "base64"
 name: "base64"
 kind: "package"

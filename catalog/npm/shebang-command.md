@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Get the command from a shebang.
+description_source: https://registry.npmjs.org/shebang-command/latest
+latest_known_version: 2.0.0
+latest_known_version_source: https://registry.npmjs.org/shebang-command/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: npm/shebang-command
+dependencies:
+  - target: npm/shebang-regex
+    constraint: ^3.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/shebang-command/latest
 id: "shebang-command"
 name: "shebang-command"
 kind: "package"

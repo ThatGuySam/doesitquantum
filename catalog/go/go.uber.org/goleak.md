@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Package goleak is a Goroutine leak detector.
+description_source: https://pkg.go.dev/go.uber.org/goleak
+latest_known_version: v1.3.0
+latest_known_version_source: https://proxy.golang.org/go.uber.org/goleak/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: go/go.uber.org/goleak
+dependencies:
+  - target: go/github.com/stretchr/testify
+    constraint: v1.8.0
+    usage: possible
+    source: https://proxy.golang.org/go.uber.org/goleak/@v/v1.3.0.mod
 id: "go.uber.org/goleak"
 name: "go.uber.org/goleak"
 kind: "package"

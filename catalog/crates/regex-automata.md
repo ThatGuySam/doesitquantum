@@ -1,5 +1,34 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Automata construction and matching using regular expressions.
+description_source: https://crates.io/api/v1/crates/regex-automata
+latest_known_version: 0.4.19
+latest_known_version_source: https://crates.io/api/v1/crates/regex-automata
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/regex-automata
+dependencies:
+  - target: crates/aho-corasick
+    constraint: ^1.0.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/regex-automata/0.4.19/dependencies
+  - target: crates/log
+    constraint: ^0.4.14
+    usage: possible
+    source: https://crates.io/api/v1/crates/regex-automata/0.4.19/dependencies
+  - target: crates/memchr
+    constraint: ^2.6.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/regex-automata/0.4.19/dependencies
+  - target: crates/regex-syntax
+    constraint: ^0.8.12
+    usage: possible
+    source: https://crates.io/api/v1/crates/regex-automata/0.4.19/dependencies
 id: "regex-automata"
 name: "regex-automata"
 kind: "package"

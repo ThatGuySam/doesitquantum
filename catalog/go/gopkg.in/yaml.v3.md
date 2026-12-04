@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Package yaml implements YAML support for the Go language.
+description_source: https://pkg.go.dev/gopkg.in/yaml.v3
+latest_known_version: v3.0.1
+latest_known_version_source: https://proxy.golang.org/gopkg.in/yaml.v3/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: go/gopkg.in/yaml.v3
+dependencies:
+  - target: go/gopkg.in/check.v1
+    constraint: v0.0.0-20161208181325-20d25e280405
+    usage: possible
+    source: https://proxy.golang.org/gopkg.in/yaml.v3/@v/v3.0.1.mod
 id: "gopkg.in/yaml.v3"
 name: "gopkg.in/yaml.v3"
 kind: "package"

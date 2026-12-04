@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: This is a Domain Name manipulation library for Ruby.
+description_source: https://rubygems.org/api/v1/gems/domain_name.json
+latest_known_version: 0.7.20261117
+latest_known_version_source: https://rubygems.org/api/v1/gems/domain_name.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: rubygems/domain_name
+dependencies: []
 id: "domain_name"
 name: "domain_name"
 kind: "package"

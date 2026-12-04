@@ -1,5 +1,70 @@
 ---
-schema_version: 1
+schema_version: 3
+description: An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.
+description_source: https://crates.io/api/v1/crates/tokio
+latest_known_version: 1.54.1
+latest_known_version_source: https://crates.io/api/v1/crates/tokio
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: A documented dependency provides network or public-key operations.
+aliases: []
+registry: crates/tokio
+dependencies:
+  - target: crates/backtrace
+    constraint: ^0.3.58
+    usage: possible
+    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+  - target: crates/bytes
+    constraint: ^1.2.1
+    usage: possible
+    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+  - target: crates/io-uring
+    constraint: ^0.7.11
+    usage: possible
+    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+  - target: crates/libc
+    constraint: ^0.2.168
+    usage: possible
+    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+  - target: crates/mio
+    constraint: ^1.2.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+  - target: crates/parking_lot
+    constraint: ^0.12.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+  - target: crates/pin-project-lite
+    constraint: ^0.2.11
+    usage: runtime
+    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+  - target: crates/signal-hook-registry
+    constraint: ^1.1.1
+    usage: possible
+    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+  - target: crates/slab
+    constraint: ^0.4.9
+    usage: possible
+    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+  - target: crates/socket2
+    constraint: ^0.6.3
+    usage: possible
+    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+  - target: crates/tokio-macros
+    constraint: ~2.7.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+  - target: crates/tracing
+    constraint: ^0.1.29
+    usage: possible
+    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+  - target: crates/windows-sys
+    constraint: ^0.61
+    usage: possible
+    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
 id: "tokio"
 name: "tokio"
 kind: "package"

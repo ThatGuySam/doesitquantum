@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: This Go module defines the data types used by the Kubernetes API.
+description_source: https://github.com/kubernetes/api
+latest_known_version: v0.37.3
+latest_known_version_source: https://proxy.golang.org/k8s.io/api/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: A documented dependency provides network or public-key operations.
+aliases: []
+registry: go/k8s.io/api
+dependencies:
+  - target: go/k8s.io/apimachinery
+    constraint: v0.37.3
+    usage: possible
+    source: https://proxy.golang.org/k8s.io/api/@v/v0.37.3.mod
+  - target: go/k8s.io/klog/v2
+    constraint: v2.140.0
+    usage: possible
+    source: https://proxy.golang.org/k8s.io/api/@v/v0.37.3.mod
 id: "k8s.io/api"
 name: "k8s.io/api"
 kind: "package"

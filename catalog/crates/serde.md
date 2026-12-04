@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A generic serialization/deserialization framework.
+description_source: https://crates.io/api/v1/crates/serde
+latest_known_version: 1.0.229
+latest_known_version_source: https://crates.io/api/v1/crates/serde
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/serde
+dependencies:
+  - target: crates/serde_core
+    constraint: =1.0.229
+    usage: runtime
+    source: https://crates.io/api/v1/crates/serde/1.0.229/dependencies
+  - target: crates/serde_derive
+    constraint: ^1
+    usage: possible
+    source: https://crates.io/api/v1/crates/serde/1.0.229/dependencies
 id: "serde"
 name: "serde"
 kind: "package"

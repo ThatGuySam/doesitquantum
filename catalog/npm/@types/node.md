@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: TypeScript definitions for node.
+description_source: https://registry.npmjs.org/@types%2Fnode/latest
+latest_known_version: 26.6.11
+latest_known_version_source: https://registry.npmjs.org/@types%2Fnode/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: types-or-data-only
+  reason: This product supplies types, interfaces or data for other software to use.
+aliases: []
+registry: npm/@types/node
+dependencies:
+  - target: npm/undici-types
+    constraint: ~8.9.0
+    usage: runtime
+    source: https://registry.npmjs.org/@types%2Fnode/latest
 id: "@types/node"
 name: "@types/node"
 kind: "package"

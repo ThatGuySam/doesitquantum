@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Read key-value pairs from a .env file and set them as environment variables.
+description_source: https://pypi.org/pypi/python-dotenv/json
+latest_known_version: 1.2.4
+latest_known_version_source: https://pypi.org/pypi/python-dotenv/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: pypi/python-dotenv
+dependencies:
+  - target: pypi/click
+    constraint: ">=5.0"
+    usage: possible
+    source: https://pypi.org/pypi/python-dotenv/json
 id: "python-dotenv"
 name: "python-dotenv"
 kind: "package"

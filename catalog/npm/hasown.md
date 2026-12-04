@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A robust, ES3 compatible, "has own property" predicate.
+description_source: https://registry.npmjs.org/hasown/latest
+latest_known_version: 2.0.4
+latest_known_version_source: https://registry.npmjs.org/hasown/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: npm/hasown
+dependencies:
+  - target: npm/function-bind
+    constraint: ^1.1.2
+    usage: runtime
+    source: https://registry.npmjs.org/hasown/latest
 id: "hasown"
 name: "hasown"
 kind: "package"

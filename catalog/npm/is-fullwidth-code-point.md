@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Check if the character represented by a given Unicode code point is fullwidth.
+description_source: https://registry.npmjs.org/is-fullwidth-code-point/latest
+latest_known_version: 5.1.0
+latest_known_version_source: https://registry.npmjs.org/is-fullwidth-code-point/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: npm/is-fullwidth-code-point
+dependencies:
+  - target: npm/get-east-asian-width
+    constraint: ^1.3.1
+    usage: runtime
+    source: https://registry.npmjs.org/is-fullwidth-code-point/latest
 id: "is-fullwidth-code-point"
 name: "is-fullwidth-code-point"
 kind: "package"

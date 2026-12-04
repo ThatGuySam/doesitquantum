@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Higher level HTTP client library.
+description_source: https://crates.io/api/v1/crates/reqwest
+latest_known_version: 0.13.5
+latest_known_version_source: https://crates.io/api/v1/crates/reqwest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: crates/reqwest
 id: "reqwest"
 name: "reqwest"
 kind: "package"

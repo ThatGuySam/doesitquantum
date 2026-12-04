@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Numeric traits for generic mathematics.
+description_source: https://crates.io/api/v1/crates/num-traits
+latest_known_version: 0.2.19
+latest_known_version_source: https://crates.io/api/v1/crates/num-traits
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/num-traits
+dependencies:
+  - target: crates/libm
+    constraint: ^0.2.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/num-traits/0.2.19/dependencies
 id: "num-traits"
 name: "num-traits"
 kind: "package"

@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: OpenID Connect extension for Doorkeeper.
+description_source: https://rubygems.org/api/v1/gems/doorkeeper-openid_connect.json
+latest_known_version: 2.1.1
+latest_known_version_source: https://rubygems.org/api/v1/gems/doorkeeper-openid_connect.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: rubygems/doorkeeper-openid_connect
 id: "doorkeeper-openid_connect"
 name: "doorkeeper-openid_connect"
 kind: "package"

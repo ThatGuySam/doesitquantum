@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A common interface to multiple JSON libraries, including fast_jsonparser, Oj, Yajl, and the JSON gem.
+description_source: https://rubygems.org/api/v1/gems/multi_json.json
+latest_known_version: 1.21.2
+latest_known_version_source: https://rubygems.org/api/v1/gems/multi_json.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: rubygems/multi_json
+dependencies: []
 id: "multi_json"
 name: "multi_json"
 kind: "package"

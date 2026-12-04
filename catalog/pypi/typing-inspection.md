@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Runtime typing introspection tools.
+description_source: https://pypi.org/pypi/typing-inspection/json
+latest_known_version: 0.4.5
+latest_known_version_source: https://pypi.org/pypi/typing-inspection/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: pypi/typing-inspection
+dependencies:
+  - target: pypi/typing-extensions
+    constraint: ">=4.15.0"
+    usage: runtime
+    source: https://pypi.org/pypi/typing-inspection/json
 id: "typing-inspection"
 name: "typing-inspection"
 kind: "package"

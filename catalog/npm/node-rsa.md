@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: RSA library for Node.js and browsers.
+description_source: https://registry.npmjs.org/node-rsa/latest
+latest_known_version: 2.1.0
+latest_known_version_source: https://registry.npmjs.org/node-rsa/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: npm/node-rsa
 id: "node-rsa"
 name: "node-rsa"
 kind: "package"

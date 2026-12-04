@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Run multiple promise-returning and async functions with limited concurrency.
+description_source: https://registry.npmjs.org/p-limit/latest
+latest_known_version: 7.3.3
+latest_known_version_source: https://registry.npmjs.org/p-limit/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: npm/p-limit
+dependencies:
+  - target: npm/yocto-queue
+    constraint: ^1.2.1
+    usage: runtime
+    source: https://registry.npmjs.org/p-limit/latest
 id: "p-limit"
 name: "p-limit"
 kind: "package"

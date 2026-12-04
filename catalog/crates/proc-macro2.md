@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: This crate provides Rust token and syntax types for libraries that work with procedural macros.
+description_source: https://crates.io/api/v1/crates/proc-macro2
+latest_known_version: 1.0.107
+latest_known_version_source: https://crates.io/api/v1/crates/proc-macro2
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: crates/proc-macro2
+dependencies:
+  - target: crates/unicode-ident
+    constraint: ^1.0
+    usage: runtime
+    source: https://crates.io/api/v1/crates/proc-macro2/1.0.107/dependencies
 id: "proc-macro2"
 name: "proc-macro2"
 kind: "package"

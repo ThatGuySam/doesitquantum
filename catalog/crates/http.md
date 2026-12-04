@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A set of types for representing HTTP requests and responses.
+description_source: https://crates.io/api/v1/crates/http
+latest_known_version: 1.6.0
+latest_known_version_source: https://crates.io/api/v1/crates/http
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/http
+dependencies:
+  - target: crates/bytes
+    constraint: ^1
+    usage: runtime
+    source: https://crates.io/api/v1/crates/http/1.6.0/dependencies
+  - target: crates/itoa
+    constraint: ^1
+    usage: runtime
+    source: https://crates.io/api/v1/crates/http/1.6.0/dependencies
 id: "http"
 name: "http"
 kind: "package"

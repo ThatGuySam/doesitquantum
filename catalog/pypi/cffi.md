@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Foreign Function Interface for Python calling C code.
+description_source: https://pypi.org/pypi/cffi/json
+latest_known_version: 2.1.1
+latest_known_version_source: https://pypi.org/pypi/cffi/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: pypi/cffi
+dependencies:
+  - target: pypi/pycparser
+    constraint: "*"
+    usage: possible
+    source: https://pypi.org/pypi/cffi/json
 id: "cffi"
 name: "cffi"
 kind: "package"

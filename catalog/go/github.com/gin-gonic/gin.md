@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Package gin implements a HTTP web framework called gin.
+description_source: https://pkg.go.dev/github.com/gin-gonic/gin
+latest_known_version: v1.12.0
+latest_known_version_source: https://proxy.golang.org/github.com/gin-gonic/gin/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: go/github.com/gin-gonic/gin
 id: "github.com/gin-gonic/gin"
 name: "github.com/gin-gonic/gin"
 kind: "package"

@@ -1,5 +1,58 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Library to handle Ethereum accounts, messages, and transactions.
+description_source: https://rubygems.org/api/v1/gems/eth.json
+latest_known_version: 0.5.18
+latest_known_version_source: https://rubygems.org/api/v1/gems/eth.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: rubygems/eth
+dependencies:
+  - target: rubygems/base64
+    constraint: ~> 0.1
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/eth.json
+  - target: rubygems/bigdecimal
+    constraint: ">= 3.1, < 5.0"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/eth.json
+  - target: rubygems/bls12-381
+    constraint: ~> 0.3
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/eth.json
+  - target: rubygems/forwardable
+    constraint: ~> 1.3
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/eth.json
+  - target: rubygems/httpx
+    constraint: ~> 1.6
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/eth.json
+  - target: rubygems/keccak
+    constraint: ~> 1.3
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/eth.json
+  - target: rubygems/konstructor
+    constraint: ~> 1.0
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/eth.json
+  - target: rubygems/openssl
+    constraint: ~> 3.3
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/eth.json
+  - target: rubygems/rbsecp256k1
+    constraint: ~> 6.0
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/eth.json
+  - target: rubygems/scrypt
+    constraint: ~> 3.0
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/eth.json
 id: "eth"
 name: "eth"
 kind: "package"

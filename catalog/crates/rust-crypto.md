@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: A (mostly) pure-Rust implementation of various common cryptographic algorithms.
+description_source: https://crates.io/api/v1/crates/rust-crypto
+latest_known_version: 0.2.36
+latest_known_version_source: https://crates.io/api/v1/crates/rust-crypto
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: crates/rust-crypto
 id: "rust-crypto"
 name: "rust-crypto"
 kind: "package"

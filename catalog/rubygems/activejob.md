@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Declare job classes that can be run by a variety of queuing backends.
+description_source: https://rubygems.org/api/v1/gems/activejob.json
+latest_known_version: 8.1.4.1
+latest_known_version_source: https://rubygems.org/api/v1/gems/activejob.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: rubygems/activejob
+dependencies:
+  - target: rubygems/activesupport
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/activejob.json
+  - target: rubygems/globalid
+    constraint: ">= 0.3.6"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/activejob.json
 id: "activejob"
 name: "activejob"
 kind: "package"

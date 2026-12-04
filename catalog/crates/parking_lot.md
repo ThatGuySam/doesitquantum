@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: More compact and efficient implementations of the standard synchronization primitives.
+description_source: https://crates.io/api/v1/crates/parking_lot
+latest_known_version: 0.13.0
+latest_known_version_source: https://crates.io/api/v1/crates/parking_lot
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/parking_lot
+dependencies:
+  - target: crates/lock_api
+    constraint: ^0.5.0
+    usage: runtime
+    source: https://crates.io/api/v1/crates/parking_lot/0.13.0/dependencies
+  - target: crates/parking_lot_core
+    constraint: ^0.10.0
+    usage: runtime
+    source: https://crates.io/api/v1/crates/parking_lot/0.13.0/dependencies
 id: "parking_lot"
 name: "parking_lot"
 kind: "package"

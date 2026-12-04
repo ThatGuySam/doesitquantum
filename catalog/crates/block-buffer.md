@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Buffer types for block processing of data.
+description_source: https://crates.io/api/v1/crates/block-buffer
+latest_known_version: 0.12.1
+latest_known_version_source: https://crates.io/api/v1/crates/block-buffer
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/block-buffer
+dependencies:
+  - target: crates/hybrid-array
+    constraint: ^0.4
+    usage: runtime
+    source: https://crates.io/api/v1/crates/block-buffer/0.12.1/dependencies
+  - target: crates/zeroize
+    constraint: ^1.8
+    usage: possible
+    source: https://crates.io/api/v1/crates/block-buffer/0.12.1/dependencies
 id: "block-buffer"
 name: "block-buffer"
 kind: "package"

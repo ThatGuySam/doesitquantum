@@ -1,5 +1,54 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Settings management using Pydantic.
+description_source: https://pypi.org/pypi/pydantic-settings/json
+latest_known_version: 2.16.4
+latest_known_version_source: https://pypi.org/pypi/pydantic-settings/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: A documented dependency provides network or public-key operations.
+aliases: []
+registry: pypi/pydantic-settings
+dependencies:
+  - target: pypi/azure-identity
+    constraint: ">=1.16.0"
+    usage: possible
+    source: https://pypi.org/pypi/pydantic-settings/json
+  - target: pypi/azure-keyvault-secrets
+    constraint: ">=4.8.0"
+    usage: possible
+    source: https://pypi.org/pypi/pydantic-settings/json
+  - target: pypi/boto3
+    constraint: ">=1.35.0"
+    usage: possible
+    source: https://pypi.org/pypi/pydantic-settings/json
+  - target: pypi/google-cloud-secret-manager
+    constraint: ">=2.23.1"
+    usage: possible
+    source: https://pypi.org/pypi/pydantic-settings/json
+  - target: pypi/pydantic
+    constraint: ">=2.7.0"
+    usage: runtime
+    source: https://pypi.org/pypi/pydantic-settings/json
+  - target: pypi/python-dotenv
+    constraint: ">=1.2.2"
+    usage: runtime
+    source: https://pypi.org/pypi/pydantic-settings/json
+  - target: pypi/pyyaml
+    constraint: ">=6.0.1"
+    usage: possible
+    source: https://pypi.org/pypi/pydantic-settings/json
+  - target: pypi/typing-extensions
+    constraint: ">=4.0.0"
+    usage: runtime
+    source: https://pypi.org/pypi/pydantic-settings/json
+  - target: pypi/typing-inspection
+    constraint: ">=0.4.0"
+    usage: runtime
+    source: https://pypi.org/pypi/pydantic-settings/json
 id: "pydantic-settings"
 name: "pydantic-settings"
 kind: "package"

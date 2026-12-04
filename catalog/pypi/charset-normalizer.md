@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: The Real First Universal Charset Detector.
+description_source: https://pypi.org/pypi/charset-normalizer/json
+latest_known_version: 3.5.3
+latest_known_version_source: https://pypi.org/pypi/charset-normalizer/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: pypi/charset-normalizer
+dependencies: []
 id: "charset-normalizer"
 name: "charset-normalizer"
 kind: "package"

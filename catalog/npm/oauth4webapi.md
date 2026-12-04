@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Low-Level OAuth 2 / OpenID Connect Client API for JavaScript Runtimes.
+description_source: https://registry.npmjs.org/oauth4webapi/latest
+latest_known_version: 3.8.9
+latest_known_version_source: https://registry.npmjs.org/oauth4webapi/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: npm/oauth4webapi
 id: "oauth4webapi"
 name: "oauth4webapi"
 kind: "package"

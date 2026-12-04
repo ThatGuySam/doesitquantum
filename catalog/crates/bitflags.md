@@ -1,5 +1,30 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A macro to generate structures which behave like bitflags.
+description_source: https://crates.io/api/v1/crates/bitflags
+latest_known_version: 2.13.2
+latest_known_version_source: https://crates.io/api/v1/crates/bitflags
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/bitflags
+dependencies:
+  - target: crates/arbitrary
+    constraint: ^1.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/bitflags/2.13.2/dependencies
+  - target: crates/bytemuck
+    constraint: ^1.12
+    usage: possible
+    source: https://crates.io/api/v1/crates/bitflags/2.13.2/dependencies
+  - target: crates/serde_core
+    constraint: ^1.0.228
+    usage: possible
+    source: https://crates.io/api/v1/crates/bitflags/2.13.2/dependencies
 id: "bitflags"
 name: "bitflags"
 kind: "package"

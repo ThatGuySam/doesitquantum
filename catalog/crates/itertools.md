@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Extra iterator adaptors, iterator methods, free functions, and macros.
+description_source: https://crates.io/api/v1/crates/itertools
+latest_known_version: 0.15.0
+latest_known_version_source: https://crates.io/api/v1/crates/itertools
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/itertools
+dependencies:
+  - target: crates/either
+    constraint: ^1.0
+    usage: runtime
+    source: https://crates.io/api/v1/crates/itertools/0.15.0/dependencies
 id: "itertools"
 name: "itertools"
 kind: "package"

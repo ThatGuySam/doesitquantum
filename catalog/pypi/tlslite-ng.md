@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Pure python implementation of SSL and TLS.
+description_source: https://pypi.org/pypi/tlslite-ng/json
+latest_known_version: 0.8.2
+latest_known_version_source: https://pypi.org/pypi/tlslite-ng/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: pypi/tlslite-ng
 id: "tlslite-ng"
 name: "tlslite-ng"
 kind: "package"

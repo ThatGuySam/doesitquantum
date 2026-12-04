@@ -1,5 +1,38 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Package sqlite is a sql/database driver using a CGo-free port of the C SQLite3 library.
+description_source: https://pkg.go.dev/modernc.org/sqlite
+latest_known_version: v1.64.0
+latest_known_version_source: https://proxy.golang.org/modernc.org/sqlite/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: go/modernc.org/sqlite
+dependencies:
+  - target: go/github.com/google/pprof
+    constraint: v0.0.0-20261016150608-1facf8f91b50
+    usage: possible
+    source: https://proxy.golang.org/modernc.org/sqlite/@v/v1.64.0.mod
+  - target: go/golang.org/x/sys
+    constraint: v0.49.0
+    usage: possible
+    source: https://proxy.golang.org/modernc.org/sqlite/@v/v1.64.0.mod
+  - target: go/modernc.org/fileutil
+    constraint: v1.4.0
+    usage: possible
+    source: https://proxy.golang.org/modernc.org/sqlite/@v/v1.64.0.mod
+  - target: go/modernc.org/libc
+    constraint: v1.80.1
+    usage: possible
+    source: https://proxy.golang.org/modernc.org/sqlite/@v/v1.64.0.mod
+  - target: go/modernc.org/mathutil
+    constraint: v1.7.1
+    usage: possible
+    source: https://proxy.golang.org/modernc.org/sqlite/@v/v1.64.0.mod
 id: "modernc.org/sqlite"
 name: "modernc.org/sqlite"
 kind: "package"

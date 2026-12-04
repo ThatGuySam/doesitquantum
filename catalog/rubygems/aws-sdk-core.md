@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Provides API clients for AWS.
+description_source: https://rubygems.org/api/v1/gems/aws-sdk-core.json
+latest_known_version: 3.274.0
+latest_known_version_source: https://rubygems.org/api/v1/gems/aws-sdk-core.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: rubygems/aws-sdk-core
 id: "aws-sdk-core"
 name: "aws-sdk-core"
 kind: "package"

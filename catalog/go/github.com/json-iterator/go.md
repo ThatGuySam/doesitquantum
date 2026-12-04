@@ -1,5 +1,38 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A high-performance 100% compatible drop-in replacement of "encoding/json".
+description_source: https://pkg.go.dev/github.com/json-iterator/go
+latest_known_version: v1.1.12
+latest_known_version_source: https://proxy.golang.org/github.com/json-iterator/go/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: go/github.com/json-iterator/go
+dependencies:
+  - target: go/github.com/davecgh/go-spew
+    constraint: v1.1.1
+    usage: possible
+    source: https://proxy.golang.org/github.com/json-iterator/go/@v/v1.1.12.mod
+  - target: go/github.com/google/gofuzz
+    constraint: v1.0.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/json-iterator/go/@v/v1.1.12.mod
+  - target: go/github.com/modern-go/concurrent
+    constraint: v0.0.0-20180228061459-e0a39a4cb421
+    usage: possible
+    source: https://proxy.golang.org/github.com/json-iterator/go/@v/v1.1.12.mod
+  - target: go/github.com/modern-go/reflect2
+    constraint: v1.0.2
+    usage: possible
+    source: https://proxy.golang.org/github.com/json-iterator/go/@v/v1.1.12.mod
+  - target: go/github.com/stretchr/testify
+    constraint: v1.3.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/json-iterator/go/@v/v1.1.12.mod
 id: "github.com/json-iterator/go"
 name: "github.com/json-iterator/go"
 kind: "package"

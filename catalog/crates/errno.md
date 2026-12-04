@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Cross-platform interface to the errno variable.
+description_source: https://crates.io/api/v1/crates/errno
+latest_known_version: 0.3.15
+latest_known_version_source: https://crates.io/api/v1/crates/errno
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/errno
+dependencies:
+  - target: crates/libc
+    constraint: ^0.2
+    usage: possible
+    source: https://crates.io/api/v1/crates/errno/0.3.15/dependencies
+  - target: crates/windows-sys
+    constraint: ">=0.52, <0.62"
+    usage: possible
+    source: https://crates.io/api/v1/crates/errno/0.3.15/dependencies
 id: "errno"
 name: "errno"
 kind: "package"

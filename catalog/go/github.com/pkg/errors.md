@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Package errors provides simple error handling primitives.
+description_source: https://pkg.go.dev/github.com/pkg/errors
+latest_known_version: v0.9.1
+latest_known_version_source: https://proxy.golang.org/github.com/pkg/errors/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: go/github.com/pkg/errors
+dependencies: []
 id: "github.com/pkg/errors"
 name: "github.com/pkg/errors"
 kind: "package"

@@ -1,5 +1,54 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Web apps on Rails.
+description_source: https://rubygems.org/api/v1/gems/actionpack.json
+latest_known_version: 8.1.4.1
+latest_known_version_source: https://rubygems.org/api/v1/gems/actionpack.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: rubygems/actionpack
+dependencies:
+  - target: rubygems/actionview
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/actionpack.json
+  - target: rubygems/activesupport
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/actionpack.json
+  - target: rubygems/nokogiri
+    constraint: ">= 1.8.5"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/actionpack.json
+  - target: rubygems/rack
+    constraint: ">= 2.2.4"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/actionpack.json
+  - target: rubygems/rack-session
+    constraint: ">= 1.0.1"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/actionpack.json
+  - target: rubygems/rack-test
+    constraint: ">= 0.6.3"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/actionpack.json
+  - target: rubygems/rails-dom-testing
+    constraint: ~> 2.2
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/actionpack.json
+  - target: rubygems/rails-html-sanitizer
+    constraint: ~> 1.6
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/actionpack.json
+  - target: rubygems/useragent
+    constraint: ~> 0.16
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/actionpack.json
 id: "actionpack"
 name: "actionpack"
 kind: "package"

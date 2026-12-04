@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Package mysql provides a MySQL driver for Go's database/sql package.
+description_source: https://pkg.go.dev/github.com/go-sql-driver/mysql
+latest_known_version: v1.11.0
+latest_known_version_source: https://proxy.golang.org/github.com/go-sql-driver/mysql/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: go/github.com/go-sql-driver/mysql
 id: "github.com/go-sql-driver/mysql"
 name: "github.com/go-sql-driver/mysql"
 kind: "package"

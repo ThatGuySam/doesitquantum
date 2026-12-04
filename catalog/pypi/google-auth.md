@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Google Authentication Library.
+description_source: https://pypi.org/pypi/google-auth/json
+latest_known_version: 2.63.3
+latest_known_version_source: https://pypi.org/pypi/google-auth/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: pypi/google-auth
 id: "google-auth"
 name: "google-auth"
 kind: "package"

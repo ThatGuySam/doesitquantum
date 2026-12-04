@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: This repository holds supplementary Go image packages.
+description_source: https://pkg.go.dev/golang.org/x/image
+latest_known_version: v0.48.0
+latest_known_version_source: https://proxy.golang.org/golang.org/x/image/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: A documented dependency provides network or public-key operations.
+aliases: []
+registry: go/golang.org/x/image
+dependencies:
+  - target: go/golang.org/x/sys
+    constraint: v0.50.0
+    usage: possible
+    source: https://proxy.golang.org/golang.org/x/image/@v/v0.48.0.mod
+  - target: go/golang.org/x/text
+    constraint: v0.44.0
+    usage: possible
+    source: https://proxy.golang.org/golang.org/x/image/@v/v0.48.0.mod
 id: "golang.org/x/image"
 name: "golang.org/x/image"
 kind: "package"

@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Moby is an open-source project created by Docker to enable and accelerate software containerization.
+description_source: https://pkg.go.dev/github.com/docker/docker
+latest_known_version: v28.5.2+incompatible
+latest_known_version_source: https://proxy.golang.org/github.com/docker/docker/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: go/github.com/docker/docker
 id: "github.com/docker/docker"
 name: "github.com/docker/docker"
 kind: "package"

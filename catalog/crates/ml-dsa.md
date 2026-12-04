@@ -1,5 +1,54 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Pure Rust implementation of ML-DSA (formerly known as CRYSTALS-Dilithium) as described in FIPS-204 (final).
+description_source: https://crates.io/api/v1/crates/ml-dsa
+latest_known_version: 0.1.2
+latest_known_version_source: https://crates.io/api/v1/crates/ml-dsa
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: crates/ml-dsa
+dependencies:
+  - target: crates/const-oid
+    constraint: ^0.10
+    usage: possible
+    source: https://crates.io/api/v1/crates/ml-dsa/0.1.2/dependencies
+  - target: crates/crypto-common
+    constraint: ^0.2
+    usage: runtime
+    source: https://crates.io/api/v1/crates/ml-dsa/0.1.2/dependencies
+  - target: crates/ctutils
+    constraint: ^0.4.7
+    usage: runtime
+    source: https://crates.io/api/v1/crates/ml-dsa/0.1.2/dependencies
+  - target: crates/hybrid-array
+    constraint: ^0.4
+    usage: runtime
+    source: https://crates.io/api/v1/crates/ml-dsa/0.1.2/dependencies
+  - target: crates/module-lattice
+    constraint: ^0.2.4
+    usage: runtime
+    source: https://crates.io/api/v1/crates/ml-dsa/0.1.2/dependencies
+  - target: crates/pkcs8
+    constraint: ^0.11
+    usage: possible
+    source: https://crates.io/api/v1/crates/ml-dsa/0.1.2/dependencies
+  - target: crates/shake
+    constraint: ^0.1
+    usage: runtime
+    source: https://crates.io/api/v1/crates/ml-dsa/0.1.2/dependencies
+  - target: crates/signature
+    constraint: ^3
+    usage: runtime
+    source: https://crates.io/api/v1/crates/ml-dsa/0.1.2/dependencies
+  - target: crates/zeroize
+    constraint: ^1.8.1
+    usage: possible
+    source: https://crates.io/api/v1/crates/ml-dsa/0.1.2/dependencies
 id: "ml-dsa"
 name: "ml-dsa"
 kind: "package"

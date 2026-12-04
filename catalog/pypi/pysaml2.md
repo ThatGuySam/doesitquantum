@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Python implementation of SAML Version 2 Standard.
+description_source: https://pypi.org/pypi/pysaml2/json
+latest_known_version: 7.5.5
+latest_known_version_source: https://pypi.org/pypi/pysaml2/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: pypi/pysaml2
 id: "pysaml2"
 name: "pysaml2"
 kind: "package"

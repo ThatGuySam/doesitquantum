@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: This package provides Python bindings for the liboqs cryptography library.
+description_source: https://pypi.org/pypi/liboqs-python/json
+latest_known_version: 0.16.0.2
+latest_known_version_source: https://pypi.org/pypi/liboqs-python/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: pypi/liboqs-python
 id: "liboqs-python"
 name: "liboqs-python"
 kind: "package"

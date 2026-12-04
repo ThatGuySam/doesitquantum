@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: HTTP library with thread-safe connection pooling, file post, and more.
+description_source: https://pypi.org/pypi/urllib3/json
+latest_known_version: 2.8.0
+latest_known_version_source: https://pypi.org/pypi/urllib3/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: pypi/urllib3
 id: "urllib3"
 name: "urllib3"
 kind: "package"

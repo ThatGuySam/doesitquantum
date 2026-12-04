@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: An implementation of the HPKE hybrid encryption standard (RFC 9180) in pure Rust.
+description_source: https://crates.io/api/v1/crates/hpke
+latest_known_version: 0.15.2
+latest_known_version_source: https://crates.io/api/v1/crates/hpke
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: crates/hpke
 id: "hpke"
 name: "hpke"
 kind: "package"

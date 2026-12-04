@@ -1,5 +1,46 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Tablewriter is a Go library for generating rich text-based tables with support for multiple output formats.
+description_source: https://pkg.go.dev/github.com/olekukonko/tablewriter
+latest_known_version: v1.1.5
+latest_known_version_source: https://proxy.golang.org/github.com/olekukonko/tablewriter/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: go/github.com/olekukonko/tablewriter
+dependencies:
+  - target: go/github.com/clipperhouse/displaywidth
+    constraint: v0.10.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/olekukonko/tablewriter/@v/v1.1.5.mod
+  - target: go/github.com/clipperhouse/uax29/v2
+    constraint: v2.6.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/olekukonko/tablewriter/@v/v1.1.5.mod
+  - target: go/github.com/fatih/color
+    constraint: v1.18.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/olekukonko/tablewriter/@v/v1.1.5.mod
+  - target: go/github.com/mattn/go-runewidth
+    constraint: v0.0.19
+    usage: possible
+    source: https://proxy.golang.org/github.com/olekukonko/tablewriter/@v/v1.1.5.mod
+  - target: go/github.com/olekukonko/errors
+    constraint: v1.2.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/olekukonko/tablewriter/@v/v1.1.5.mod
+  - target: go/github.com/olekukonko/ll
+    constraint: v0.1.6
+    usage: possible
+    source: https://proxy.golang.org/github.com/olekukonko/tablewriter/@v/v1.1.5.mod
+  - target: go/github.com/olekukonko/ts
+    constraint: v0.0.0-20171002115256-78ecb04241c0
+    usage: possible
+    source: https://proxy.golang.org/github.com/olekukonko/tablewriter/@v/v1.1.5.mod
 id: "github.com/olekukonko/tablewriter"
 name: "github.com/olekukonko/tablewriter"
 kind: "package"

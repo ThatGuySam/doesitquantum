@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Utilities for concurrent programming.
+description_source: https://crates.io/api/v1/crates/crossbeam-utils
+latest_known_version: 0.8.23
+latest_known_version_source: https://crates.io/api/v1/crates/crossbeam-utils
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/crossbeam-utils
+dependencies:
+  - target: crates/loom
+    constraint: ^0.7.1
+    usage: possible
+    source: https://crates.io/api/v1/crates/crossbeam-utils/0.8.23/dependencies
 id: "crossbeam-utils"
 name: "crossbeam-utils"
 kind: "package"

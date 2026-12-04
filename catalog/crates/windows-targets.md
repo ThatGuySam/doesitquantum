@@ -1,5 +1,54 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Import libs for Windows.
+description_source: https://crates.io/api/v1/crates/windows-targets
+latest_known_version: 0.53.5
+latest_known_version_source: https://crates.io/api/v1/crates/windows-targets
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/windows-targets
+dependencies:
+  - target: crates/windows_aarch64_gnullvm
+    constraint: ^0.53.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/windows-targets/0.53.5/dependencies
+  - target: crates/windows_aarch64_msvc
+    constraint: ^0.53.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/windows-targets/0.53.5/dependencies
+  - target: crates/windows_i686_gnu
+    constraint: ^0.53.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/windows-targets/0.53.5/dependencies
+  - target: crates/windows_i686_gnullvm
+    constraint: ^0.53.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/windows-targets/0.53.5/dependencies
+  - target: crates/windows_i686_msvc
+    constraint: ^0.53.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/windows-targets/0.53.5/dependencies
+  - target: crates/windows_x86_64_gnu
+    constraint: ^0.53.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/windows-targets/0.53.5/dependencies
+  - target: crates/windows_x86_64_gnullvm
+    constraint: ^0.53.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/windows-targets/0.53.5/dependencies
+  - target: crates/windows_x86_64_msvc
+    constraint: ^0.53.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/windows-targets/0.53.5/dependencies
+  - target: crates/windows-link
+    constraint: ^0.2.1
+    usage: possible
+    source: https://crates.io/api/v1/crates/windows-targets/0.53.5/dependencies
 id: "windows-targets"
 name: "windows-targets"
 kind: "package"

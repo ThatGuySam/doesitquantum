@@ -1,5 +1,122 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Esbuild is a JavaScript and CSS bundler and minifier.
+description_source: https://registry.npmjs.org/esbuild/latest
+latest_known_version: 0.28.2
+latest_known_version_source: https://registry.npmjs.org/esbuild/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: npm/esbuild
+dependencies:
+  - target: npm/@esbuild/aix-ppc64
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/android-arm
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/android-arm64
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/android-x64
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/darwin-arm64
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/darwin-x64
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/freebsd-arm64
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/freebsd-x64
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/linux-arm
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/linux-arm64
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/linux-ia32
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/linux-loong64
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/linux-mips64el
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/linux-ppc64
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/linux-riscv64
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/linux-s390x
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/linux-x64
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/netbsd-arm64
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/netbsd-x64
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/openbsd-arm64
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/openbsd-x64
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/openharmony-arm64
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/sunos-x64
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/win32-arm64
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/win32-ia32
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
+  - target: npm/@esbuild/win32-x64
+    constraint: 0.28.2
+    usage: possible
+    source: https://registry.npmjs.org/esbuild/latest
 id: "esbuild"
 name: "esbuild"
 kind: "package"

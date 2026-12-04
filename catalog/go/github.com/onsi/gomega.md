@@ -1,5 +1,34 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Gomega is the Ginkgo BDD-style testing framework's preferred matcher library.
+description_source: https://pkg.go.dev/github.com/onsi/gomega
+latest_known_version: v1.44.0
+latest_known_version_source: https://proxy.golang.org/github.com/onsi/gomega/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: A documented dependency provides network or public-key operations.
+aliases: []
+registry: go/github.com/onsi/gomega
+dependencies:
+  - target: go/github.com/google/go-cmp
+    constraint: v0.7.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/onsi/gomega/@v/v1.44.0.mod
+  - target: go/go.yaml.in/yaml/v3
+    constraint: v3.0.5
+    usage: possible
+    source: https://proxy.golang.org/github.com/onsi/gomega/@v/v1.44.0.mod
+  - target: go/golang.org/x/net
+    constraint: v0.56.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/onsi/gomega/@v/v1.44.0.mod
+  - target: go/google.golang.org/protobuf
+    constraint: v1.36.7
+    usage: possible
+    source: https://proxy.golang.org/github.com/onsi/gomega/@v/v1.44.0.mod
 id: "github.com/onsi/gomega"
 name: "github.com/onsi/gomega"
 kind: "package"

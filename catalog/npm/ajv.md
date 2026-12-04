@@ -1,5 +1,34 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Another JSON Schema Validator.
+description_source: https://registry.npmjs.org/ajv/latest
+latest_known_version: 8.20.0
+latest_known_version_source: https://registry.npmjs.org/ajv/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: npm/ajv
+dependencies:
+  - target: npm/fast-deep-equal
+    constraint: ^3.1.3
+    usage: runtime
+    source: https://registry.npmjs.org/ajv/latest
+  - target: npm/fast-uri
+    constraint: ^3.0.1
+    usage: runtime
+    source: https://registry.npmjs.org/ajv/latest
+  - target: npm/json-schema-traverse
+    constraint: ^1.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/ajv/latest
+  - target: npm/require-from-string
+    constraint: ^2.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/ajv/latest
 id: "ajv"
 name: "ajv"
 kind: "package"

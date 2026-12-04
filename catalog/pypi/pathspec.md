@@ -1,5 +1,30 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Utility library for gitignore style pattern matching of file paths.
+description_source: https://pypi.org/pypi/pathspec/json
+latest_known_version: 1.1.1
+latest_known_version_source: https://pypi.org/pypi/pathspec/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: pypi/pathspec
+dependencies:
+  - target: pypi/google-re2
+    constraint: ">=1.1"
+    usage: possible
+    source: https://pypi.org/pypi/pathspec/json
+  - target: pypi/hyperscan
+    constraint: ">=0.7"
+    usage: possible
+    source: https://pypi.org/pypi/pathspec/json
+  - target: pypi/typing-extensions
+    constraint: ">=4"
+    usage: possible
+    source: https://pypi.org/pypi/pathspec/json
 id: "pathspec"
 name: "pathspec"
 kind: "package"

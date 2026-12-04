@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: An extremely fast Python linter and code formatter, written in Rust.
+description_source: https://pypi.org/pypi/ruff/json
+latest_known_version: 0.17.6
+latest_known_version_source: https://pypi.org/pypi/ruff/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: pypi/ruff
+dependencies: []
 id: "ruff"
 name: "ruff"
 kind: "package"

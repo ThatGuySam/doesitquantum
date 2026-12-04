@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Package clientgo is the official Go client for the Kubernetes API.
+description_source: https://pkg.go.dev/k8s.io/client-go
+latest_known_version: v0.37.3
+latest_known_version_source: https://proxy.golang.org/k8s.io/client-go/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: go/k8s.io/client-go
 id: "k8s.io/client-go"
 name: "k8s.io/client-go"
 kind: "package"

@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Convert between PEM and JWK formats.
+description_source: https://registry.npmjs.org/pem-jwk/latest
+latest_known_version: 2.0.0
+latest_known_version_source: https://registry.npmjs.org/pem-jwk/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: npm/pem-jwk
+dependencies:
+  - target: npm/asn1.js
+    constraint: ^5.0.1
+    usage: runtime
+    source: https://registry.npmjs.org/pem-jwk/latest
 id: "pem-jwk"
 name: "pem-jwk"
 kind: "package"

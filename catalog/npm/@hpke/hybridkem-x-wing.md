@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: This extension adds the X-Wing key encapsulation mechanism to HPKE.
+description_source: https://registry.npmjs.org/@hpke%2Fhybridkem-x-wing/latest
+latest_known_version: 0.7.1
+latest_known_version_source: https://registry.npmjs.org/@hpke%2Fhybridkem-x-wing/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: npm/@hpke/hybridkem-x-wing
 id: "@hpke/hybridkem-x-wing"
 name: "@hpke/hybridkem-x-wing"
 kind: "package"

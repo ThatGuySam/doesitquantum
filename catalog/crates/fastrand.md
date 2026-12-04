@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A simple and fast random number generator.
+description_source: https://crates.io/api/v1/crates/fastrand
+latest_known_version: 2.5.0
+latest_known_version_source: https://crates.io/api/v1/crates/fastrand
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/fastrand
+dependencies:
+  - target: crates/getrandom
+    constraint: ^0.4
+    usage: possible
+    source: https://crates.io/api/v1/crates/fastrand/2.5.0/dependencies
 id: "fastrand"
 name: "fastrand"
 kind: "package"

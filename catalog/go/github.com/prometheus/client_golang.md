@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: This is the Go client library for Prometheus.
+description_source: https://pkg.go.dev/github.com/prometheus/client_golang
+latest_known_version: v1.25.0
+latest_known_version_source: https://proxy.golang.org/github.com/prometheus/client_golang/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: go/github.com/prometheus/client_golang
 id: "github.com/prometheus/client_golang"
 name: "github.com/prometheus/client_golang"
 kind: "package"

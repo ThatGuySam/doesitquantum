@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Package oauth2 provides support for making OAuth2 authorized and authenticated HTTP requests, as specified in RFC 6749.
+description_source: https://pkg.go.dev/golang.org/x/oauth2
+latest_known_version: v0.38.0
+latest_known_version_source: https://proxy.golang.org/golang.org/x/oauth2/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: go/golang.org/x/oauth2
 id: "golang.org/x/oauth2"
 name: "golang.org/x/oauth2"
 kind: "package"

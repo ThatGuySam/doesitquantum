@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Pyparsing.
+description_source: https://pypi.org/pypi/pyparsing/json
+latest_known_version: 3.3.3
+latest_known_version_source: https://pypi.org/pypi/pyparsing/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: pypi/pyparsing
+dependencies:
+  - target: pypi/jinja2
+    constraint: "*"
+    usage: possible
+    source: https://pypi.org/pypi/pyparsing/json
+  - target: pypi/railroad-diagrams
+    constraint: "*"
+    usage: possible
+    source: https://pypi.org/pypi/pyparsing/json
 id: "pyparsing"
 name: "pyparsing"
 kind: "package"

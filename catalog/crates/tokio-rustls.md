@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Asynchronous TLS/SSL streams for Tokio using Rustls.
+description_source: https://crates.io/api/v1/crates/tokio-rustls
+latest_known_version: 0.26.6
+latest_known_version_source: https://crates.io/api/v1/crates/tokio-rustls
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: crates/tokio-rustls
 id: "tokio-rustls"
 name: "tokio-rustls"
 kind: "package"

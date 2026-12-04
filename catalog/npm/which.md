@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Like which(1) unix command.
+description_source: https://registry.npmjs.org/which/latest
+latest_known_version: 7.0.0
+latest_known_version_source: https://registry.npmjs.org/which/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: npm/which
+dependencies:
+  - target: npm/isexe
+    constraint: ^4.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/which/latest
 id: "which"
 name: "which"
 kind: "package"

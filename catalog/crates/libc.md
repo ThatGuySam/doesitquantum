@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Raw FFI bindings to platform libraries like libc.
+description_source: https://crates.io/api/v1/crates/libc
+latest_known_version: 0.2.191
+latest_known_version_source: https://crates.io/api/v1/crates/libc
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/libc
+dependencies:
+  - target: crates/rustc-std-workspace-core
+    constraint: ^1.0.1
+    usage: possible
+    source: https://crates.io/api/v1/crates/libc/0.2.191/dependencies
 id: "libc"
 name: "libc"
 kind: "package"

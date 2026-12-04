@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: A WebCrypto Polyfill for NodeJS.
+description_source: https://registry.npmjs.org/@peculiar%2Fwebcrypto/latest
+latest_known_version: 2.0.0
+latest_known_version_source: https://registry.npmjs.org/@peculiar%2Fwebcrypto/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: npm/@peculiar/webcrypto
 id: "@peculiar/webcrypto"
 name: "@peculiar/webcrypto"
 kind: "package"

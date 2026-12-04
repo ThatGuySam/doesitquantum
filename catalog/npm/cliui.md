@@ -1,5 +1,30 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Easily create complex multi-column command-line-interfaces.
+description_source: https://registry.npmjs.org/cliui/latest
+latest_known_version: 9.0.1
+latest_known_version_source: https://registry.npmjs.org/cliui/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: npm/cliui
+dependencies:
+  - target: npm/string-width
+    constraint: ^7.2.0
+    usage: runtime
+    source: https://registry.npmjs.org/cliui/latest
+  - target: npm/strip-ansi
+    constraint: ^7.1.0
+    usage: runtime
+    source: https://registry.npmjs.org/cliui/latest
+  - target: npm/wrap-ansi
+    constraint: ^9.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/cliui/latest
 id: "cliui"
 name: "cliui"
 kind: "package"

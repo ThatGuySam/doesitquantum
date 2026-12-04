@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Package goquery implements features similar to jQuery.
+description_source: https://pkg.go.dev/github.com/puerkitobio/goquery
+latest_known_version: v1.14.0
+latest_known_version_source: https://proxy.golang.org/github.com/puerkitobio/goquery/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: A documented dependency provides network or public-key operations.
+aliases: []
+registry: go/github.com/puerkitobio/goquery
+dependencies:
+  - target: go/github.com/andybalholm/cascadia
+    constraint: v1.3.5
+    usage: possible
+    source: https://proxy.golang.org/github.com/puerkitobio/goquery/@v/v1.14.0.mod
+  - target: go/golang.org/x/net
+    constraint: v0.62.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/puerkitobio/goquery/@v/v1.14.0.mod
 id: "github.com/puerkitobio/goquery"
 name: "github.com/puerkitobio/goquery"
 kind: "package"

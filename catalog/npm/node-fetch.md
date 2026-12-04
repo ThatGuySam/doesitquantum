@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: A light-weight module that brings Fetch API to node.js.
+description_source: https://registry.npmjs.org/node-fetch/latest
+latest_known_version: 3.3.2
+latest_known_version_source: https://registry.npmjs.org/node-fetch/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: npm/node-fetch
 id: "node-fetch"
 name: "node-fetch"
 kind: "package"

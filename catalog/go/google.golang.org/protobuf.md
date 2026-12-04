@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: This project hosts the Go implementation for protocol buffers.
+description_source: https://pkg.go.dev/google.golang.org/protobuf
+latest_known_version: v1.36.12
+latest_known_version_source: https://proxy.golang.org/google.golang.org/protobuf/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: go/google.golang.org/protobuf
+dependencies:
+  - target: go/github.com/golang/protobuf
+    constraint: v1.5.0
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/protobuf/@v/v1.36.12.mod
+  - target: go/github.com/google/go-cmp
+    constraint: v0.7.0
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/protobuf/@v/v1.36.12.mod
 id: "google.golang.org/protobuf"
 name: "google.golang.org/protobuf"
 kind: "package"

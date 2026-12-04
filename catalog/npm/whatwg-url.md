@@ -1,5 +1,30 @@
 ---
-schema_version: 1
+schema_version: 3
+description: An implementation of the WHATWG URL Standard's URL API and parsing machinery.
+description_source: https://registry.npmjs.org/whatwg-url/latest
+latest_known_version: 17.3.0
+latest_known_version_source: https://registry.npmjs.org/whatwg-url/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: npm/whatwg-url
+dependencies:
+  - target: npm/@exodus/bytes
+    constraint: ^1.16.0
+    usage: runtime
+    source: https://registry.npmjs.org/whatwg-url/latest
+  - target: npm/tr46
+    constraint: ^7.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/whatwg-url/latest
+  - target: npm/webidl-conversions
+    constraint: ^8.0.1
+    usage: runtime
+    source: https://registry.npmjs.org/whatwg-url/latest
 id: "whatwg-url"
 name: "whatwg-url"
 kind: "package"

@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Import lib for Windows.
+description_source: https://crates.io/api/v1/crates/windows_x86_64_gnu
+latest_known_version: 0.53.1
+latest_known_version_source: https://crates.io/api/v1/crates/windows_x86_64_gnu
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: crates/windows_x86_64_gnu
+dependencies: []
 id: "windows_x86_64_gnu"
 name: "windows_x86_64_gnu"
 kind: "package"

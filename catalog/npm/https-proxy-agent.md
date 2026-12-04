@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: An HTTP(s) proxy http.Agent implementation for HTTPS.
+description_source: https://registry.npmjs.org/https-proxy-agent/latest
+latest_known_version: 9.1.0
+latest_known_version_source: https://registry.npmjs.org/https-proxy-agent/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: npm/https-proxy-agent
 id: "https-proxy-agent"
 name: "https-proxy-agent"
 kind: "package"

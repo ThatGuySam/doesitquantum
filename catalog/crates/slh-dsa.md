@@ -1,5 +1,66 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Pure Rust implementation of SLH-DSA (aka SPHINCS+) as described in the FIPS-205 standard.
+description_source: https://crates.io/api/v1/crates/slh-dsa
+latest_known_version: 0.2.0
+latest_known_version_source: https://crates.io/api/v1/crates/slh-dsa
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: crates/slh-dsa
+dependencies:
+  - target: crates/const-oid
+    constraint: ^0.10
+    usage: runtime
+    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+  - target: crates/digest
+    constraint: ^0.11
+    usage: runtime
+    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+  - target: crates/hmac
+    constraint: ^0.13
+    usage: runtime
+    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+  - target: crates/hybrid-array
+    constraint: ^0.4
+    usage: runtime
+    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+  - target: crates/pkcs8
+    constraint: ^0.11
+    usage: runtime
+    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+  - target: crates/rand_core
+    constraint: ^0.10
+    usage: runtime
+    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+  - target: crates/sha2
+    constraint: ^0.11
+    usage: runtime
+    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+  - target: crates/shake
+    constraint: ^0.1
+    usage: runtime
+    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+  - target: crates/signature
+    constraint: ^3
+    usage: runtime
+    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+  - target: crates/typenum
+    constraint: ^1.20
+    usage: runtime
+    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+  - target: crates/zerocopy
+    constraint: ^0.8
+    usage: runtime
+    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+  - target: crates/zeroize
+    constraint: ^1.8.1
+    usage: possible
+    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
 id: "slh-dsa"
 name: "slh-dsa"
 kind: "package"

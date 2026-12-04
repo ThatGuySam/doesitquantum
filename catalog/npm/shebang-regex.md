@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Regular expression for matching a shebang line.
+description_source: https://registry.npmjs.org/shebang-regex/latest
+latest_known_version: 4.0.0
+latest_known_version_source: https://registry.npmjs.org/shebang-regex/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: npm/shebang-regex
+dependencies: []
 id: "shebang-regex"
 name: "shebang-regex"
 kind: "package"

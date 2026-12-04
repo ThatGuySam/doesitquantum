@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A lightweight version of pin-project written with declarative macros.
+description_source: https://crates.io/api/v1/crates/pin-project-lite
+latest_known_version: 0.2.19
+latest_known_version_source: https://crates.io/api/v1/crates/pin-project-lite
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: crates/pin-project-lite
+dependencies: []
 id: "pin-project-lite"
 name: "pin-project-lite"
 kind: "package"

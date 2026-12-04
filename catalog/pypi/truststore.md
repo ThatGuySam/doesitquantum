@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Verify certificates using native system trust stores.
+description_source: https://pypi.org/pypi/truststore/json
+latest_known_version: 0.10.5
+latest_known_version_source: https://pypi.org/pypi/truststore/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: pypi/truststore
 id: "truststore"
 name: "truststore"
 kind: "package"

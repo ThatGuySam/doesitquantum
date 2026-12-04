@@ -1,5 +1,42 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Modern, extensible Python build backend.
+description_source: https://pypi.org/pypi/hatchling/json
+latest_known_version: 1.33.0
+latest_known_version_source: https://pypi.org/pypi/hatchling/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: pypi/hatchling
+dependencies:
+  - target: pypi/packaging
+    constraint: ">=24.2"
+    usage: runtime
+    source: https://pypi.org/pypi/hatchling/json
+  - target: pypi/pathspec
+    constraint: ">=0.10.1"
+    usage: runtime
+    source: https://pypi.org/pypi/hatchling/json
+  - target: pypi/pluggy
+    constraint: ">=1.0.0"
+    usage: runtime
+    source: https://pypi.org/pypi/hatchling/json
+  - target: pypi/tomli
+    constraint: ">=1.2.2"
+    usage: possible
+    source: https://pypi.org/pypi/hatchling/json
+  - target: pypi/tomlkit
+    constraint: ">=0.11.1"
+    usage: runtime
+    source: https://pypi.org/pypi/hatchling/json
+  - target: pypi/trove-classifiers
+    constraint: "*"
+    usage: runtime
+    source: https://pypi.org/pypi/hatchling/json
 id: "hatchling"
 name: "hatchling"
 kind: "package"

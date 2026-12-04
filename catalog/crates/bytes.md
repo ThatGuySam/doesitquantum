@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Types and traits for working with bytes.
+description_source: https://crates.io/api/v1/crates/bytes
+latest_known_version: 1.12.2
+latest_known_version_source: https://crates.io/api/v1/crates/bytes
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/bytes
+dependencies:
+  - target: crates/portable-atomic
+    constraint: ^1.3
+    usage: possible
+    source: https://crates.io/api/v1/crates/bytes/1.12.2/dependencies
+  - target: crates/serde
+    constraint: ^1.0.70
+    usage: possible
+    source: https://crates.io/api/v1/crates/bytes/1.12.2/dependencies
 id: "bytes"
 name: "bytes"
 kind: "package"

@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A TOML-compatible datetime type.
+description_source: https://crates.io/api/v1/crates/toml_datetime
+latest_known_version: 1.1.3+spec-1.1.0
+latest_known_version_source: https://crates.io/api/v1/crates/toml_datetime
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/toml_datetime
+dependencies:
+  - target: crates/serde_core
+    constraint: ^1.0.228
+    usage: possible
+    source: https://crates.io/api/v1/crates/toml_datetime/1.1.3+spec-1.1.0/dependencies
 id: "toml_datetime"
 name: "toml_datetime"
 kind: "package"

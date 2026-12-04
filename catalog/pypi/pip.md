@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: The PyPA recommended tool for installing Python packages.
+description_source: https://pypi.org/pypi/pip/json
+latest_known_version: "26.3"
+latest_known_version_source: https://pypi.org/pypi/pip/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: pypi/pip
 id: "pip"
 name: "pip"
 kind: "package"

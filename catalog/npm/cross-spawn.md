@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Cross platform child_process#spawn and child_process#spawnSync.
+description_source: https://registry.npmjs.org/cross-spawn/latest
+latest_known_version: 8.0.0
+latest_known_version_source: https://registry.npmjs.org/cross-spawn/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: npm/cross-spawn
+dependencies:
+  - target: npm/path-key
+    constraint: ^4.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/cross-spawn/latest
+  - target: npm/shebang-command
+    constraint: ^2.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/cross-spawn/latest
 id: "cross-spawn"
 name: "cross-spawn"
 kind: "package"

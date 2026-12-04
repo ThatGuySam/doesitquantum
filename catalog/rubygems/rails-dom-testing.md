@@ -1,5 +1,30 @@
 ---
-schema_version: 1
+schema_version: 3
+description: This gem can compare doms and assert certain elements exists in doms using Nokogiri.
+description_source: https://rubygems.org/api/v1/gems/rails-dom-testing.json
+latest_known_version: 2.3.0
+latest_known_version_source: https://rubygems.org/api/v1/gems/rails-dom-testing.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: rubygems/rails-dom-testing
+dependencies:
+  - target: rubygems/activesupport
+    constraint: ">= 5.0.0"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/rails-dom-testing.json
+  - target: rubygems/minitest
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/rails-dom-testing.json
+  - target: rubygems/nokogiri
+    constraint: ">= 1.6"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/rails-dom-testing.json
 id: "rails-dom-testing"
 name: "rails-dom-testing"
 kind: "package"

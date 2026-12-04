@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: This repository uses Gerrit for code changes.
+description_source: https://pkg.go.dev/golang.org/x/sync
+latest_known_version: v0.25.0
+latest_known_version_source: https://proxy.golang.org/golang.org/x/sync/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: go/golang.org/x/sync
+dependencies: []
 id: "golang.org/x/sync"
 name: "golang.org/x/sync"
 kind: "package"

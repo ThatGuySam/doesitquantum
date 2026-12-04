@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A speedy, non-cryptographic hashing algorithm used by rustc.
+description_source: https://crates.io/api/v1/crates/rustc-hash
+latest_known_version: 2.1.4
+latest_known_version_source: https://crates.io/api/v1/crates/rustc-hash
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/rustc-hash
+dependencies:
+  - target: crates/rand
+    constraint: ^0.9
+    usage: possible
+    source: https://crates.io/api/v1/crates/rustc-hash/2.1.4/dependencies
 id: "rustc-hash"
 name: "rustc-hash"
 kind: "package"

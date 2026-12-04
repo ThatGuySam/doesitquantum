@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Package goth provides a simple, clean, and idiomatic way to write authentication packages for Go web applications.
+description_source: https://pkg.go.dev/github.com/markbates/goth
+latest_known_version: v1.82.0
+latest_known_version_source: https://proxy.golang.org/github.com/markbates/goth/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: go/github.com/markbates/goth
 id: "github.com/markbates/goth"
 name: "github.com/markbates/goth"
 kind: "package"

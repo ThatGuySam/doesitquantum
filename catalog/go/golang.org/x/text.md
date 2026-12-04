@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: This repository holds supplementary Go packages for text processing, many involving Unicode.
+description_source: https://pkg.go.dev/golang.org/x/text
+latest_known_version: v0.44.0
+latest_known_version_source: https://proxy.golang.org/golang.org/x/text/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: A documented dependency provides network or public-key operations.
+aliases: []
+registry: go/golang.org/x/text
+dependencies:
+  - target: go/golang.org/x/tools
+    constraint: v0.52.0
+    usage: possible
+    source: https://proxy.golang.org/golang.org/x/text/@v/v0.44.0.mod
 id: "golang.org/x/text"
 name: "golang.org/x/text"
 kind: "package"

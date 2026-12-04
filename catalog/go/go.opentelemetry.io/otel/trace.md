@@ -1,5 +1,30 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Package trace provides an implementation of the tracing part of the OpenTelemetry API.
+description_source: https://pkg.go.dev/go.opentelemetry.io/otel/trace
+latest_known_version: v1.48.0
+latest_known_version_source: https://proxy.golang.org/go.opentelemetry.io/otel/trace/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: go/go.opentelemetry.io/otel/trace
+dependencies:
+  - target: go/github.com/google/go-cmp
+    constraint: v0.7.0
+    usage: possible
+    source: https://proxy.golang.org/go.opentelemetry.io/otel/trace/@v/v1.48.0.mod
+  - target: go/github.com/stretchr/testify
+    constraint: v1.12.1
+    usage: possible
+    source: https://proxy.golang.org/go.opentelemetry.io/otel/trace/@v/v1.48.0.mod
+  - target: go/go.opentelemetry.io/otel
+    constraint: v1.48.0
+    usage: possible
+    source: https://proxy.golang.org/go.opentelemetry.io/otel/trace/@v/v1.48.0.mod
 id: "go.opentelemetry.io/otel/trace"
 name: "go.opentelemetry.io/otel/trace"
 kind: "package"

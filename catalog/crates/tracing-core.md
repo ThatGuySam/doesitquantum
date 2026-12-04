@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Core primitives for application-level tracing.
+description_source: https://crates.io/api/v1/crates/tracing-core
+latest_known_version: 0.1.36
+latest_known_version_source: https://crates.io/api/v1/crates/tracing-core
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/tracing-core
+dependencies:
+  - target: crates/once_cell
+    constraint: ^1.13.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/tracing-core/0.1.36/dependencies
+  - target: crates/valuable
+    constraint: ^0.1.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/tracing-core/0.1.36/dependencies
 id: "tracing-core"
 name: "tracing-core"
 kind: "package"

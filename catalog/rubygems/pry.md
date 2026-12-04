@@ -1,5 +1,30 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Pry is a runtime developer console and IRB alternative with powerful introspection capabilities.
+description_source: https://rubygems.org/api/v1/gems/pry.json
+latest_known_version: 0.16.1
+latest_known_version_source: https://rubygems.org/api/v1/gems/pry.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: rubygems/pry
+dependencies:
+  - target: rubygems/coderay
+    constraint: ~> 1.1
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/pry.json
+  - target: rubygems/method_source
+    constraint: ~> 1.0
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/pry.json
+  - target: rubygems/reline
+    constraint: ">= 0.6.0"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/pry.json
 id: "pry"
 name: "pry"
 kind: "package"

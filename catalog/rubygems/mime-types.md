@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: The mime-types library provides a library and registry for information about MIME content type definitions.
+description_source: https://rubygems.org/api/v1/gems/mime-types.json
+latest_known_version: 3.7.1
+latest_known_version_source: https://rubygems.org/api/v1/gems/mime-types.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: rubygems/mime-types
+dependencies:
+  - target: rubygems/logger
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/mime-types.json
+  - target: rubygems/mime-types-data
+    constraint: ~> 3.2025, >= 3.2025.0507
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/mime-types.json
 id: "mime-types"
 name: "mime-types"
 kind: "package"

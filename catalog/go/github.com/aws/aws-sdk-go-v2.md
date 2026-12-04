@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Package sdk is the official AWS SDK v2 for the Go programming language.
+description_source: https://pkg.go.dev/github.com/aws/aws-sdk-go-v2
+latest_known_version: v1.49.0
+latest_known_version_source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: go/github.com/aws/aws-sdk-go-v2
 id: "github.com/aws/aws-sdk-go-v2"
 name: "github.com/aws/aws-sdk-go-v2"
 kind: "package"

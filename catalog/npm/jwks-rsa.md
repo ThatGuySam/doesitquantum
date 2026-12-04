@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Library to retrieve RSA public keys from a JWKS endpoint.
+description_source: https://registry.npmjs.org/jwks-rsa/latest
+latest_known_version: 4.1.0
+latest_known_version_source: https://registry.npmjs.org/jwks-rsa/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: npm/jwks-rsa
 id: "jwks-rsa"
 name: "jwks-rsa"
 kind: "package"

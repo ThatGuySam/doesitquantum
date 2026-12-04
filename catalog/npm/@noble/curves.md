@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Audited and minimal JS implementation of elliptic curve cryptography.
+description_source: https://registry.npmjs.org/@noble%2Fcurves/latest
+latest_known_version: 2.4.0
+latest_known_version_source: https://registry.npmjs.org/@noble%2Fcurves/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: npm/@noble/curves
 id: "@noble/curves"
 name: "@noble/curves"
 kind: "package"

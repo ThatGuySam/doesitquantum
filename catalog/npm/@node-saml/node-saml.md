@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: SAML 2.0 implementation for Node.js.
+description_source: https://registry.npmjs.org/@node-saml%2Fnode-saml/latest
+latest_known_version: 5.2.0
+latest_known_version_source: https://registry.npmjs.org/@node-saml%2Fnode-saml/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: npm/@node-saml/node-saml
 id: "@node-saml/node-saml"
 name: "@node-saml/node-saml"
 kind: "package"

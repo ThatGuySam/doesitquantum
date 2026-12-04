@@ -1,5 +1,38 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A library for managing temporary files and directories.
+description_source: https://crates.io/api/v1/crates/tempfile
+latest_known_version: 3.27.0
+latest_known_version_source: https://crates.io/api/v1/crates/tempfile
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/tempfile
+dependencies:
+  - target: crates/fastrand
+    constraint: ^2.1.1
+    usage: runtime
+    source: https://crates.io/api/v1/crates/tempfile/3.27.0/dependencies
+  - target: crates/getrandom
+    constraint: ">=0.3.0, <0.5"
+    usage: possible
+    source: https://crates.io/api/v1/crates/tempfile/3.27.0/dependencies
+  - target: crates/once_cell
+    constraint: ^1.19.0
+    usage: runtime
+    source: https://crates.io/api/v1/crates/tempfile/3.27.0/dependencies
+  - target: crates/rustix
+    constraint: ^1.1.4
+    usage: possible
+    source: https://crates.io/api/v1/crates/tempfile/3.27.0/dependencies
+  - target: crates/windows-sys
+    constraint: ">=0.52, <0.62"
+    usage: possible
+    source: https://crates.io/api/v1/crates/tempfile/3.27.0/dependencies
 id: "tempfile"
 name: "tempfile"
 kind: "package"

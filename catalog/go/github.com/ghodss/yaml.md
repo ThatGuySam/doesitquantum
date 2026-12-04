@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: This Go package converts between YAML and JSON.
+description_source: https://pkg.go.dev/github.com/ghodss/yaml
+latest_known_version: v1.0.0
+latest_known_version_source: https://proxy.golang.org/github.com/ghodss/yaml/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: go/github.com/ghodss/yaml
+dependencies: []
 id: "github.com/ghodss/yaml"
 name: "github.com/ghodss/yaml"
 kind: "package"

@@ -1,5 +1,38 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Flexible authentication solution for Rails with Warden.
+description_source: https://rubygems.org/api/v1/gems/devise.json
+latest_known_version: 5.0.4
+latest_known_version_source: https://rubygems.org/api/v1/gems/devise.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: A documented dependency provides network or public-key operations.
+aliases: []
+registry: rubygems/devise
+dependencies:
+  - target: rubygems/bcrypt
+    constraint: ~> 3.0
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/devise.json
+  - target: rubygems/orm_adapter
+    constraint: ~> 0.1
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/devise.json
+  - target: rubygems/railties
+    constraint: ">= 7.0"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/devise.json
+  - target: rubygems/responders
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/devise.json
+  - target: rubygems/warden
+    constraint: ~> 1.2.3
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/devise.json
 id: "devise"
 name: "devise"
 kind: "package"

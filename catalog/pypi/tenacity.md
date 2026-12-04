@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Retry code until it succeeds.
+description_source: https://pypi.org/pypi/tenacity/json
+latest_known_version: 9.2.1
+latest_known_version_source: https://pypi.org/pypi/tenacity/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: pypi/tenacity
+dependencies:
+  - target: pypi/reno
+    constraint: "*"
+    usage: possible
+    source: https://pypi.org/pypi/tenacity/json
+  - target: pypi/sphinx
+    constraint: "*"
+    usage: possible
+    source: https://pypi.org/pypi/tenacity/json
 id: "tenacity"
 name: "tenacity"
 kind: "package"

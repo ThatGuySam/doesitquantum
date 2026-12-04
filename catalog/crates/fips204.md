@@ -1,5 +1,30 @@
 ---
-schema_version: 2
+schema_version: 3
+description: "FIPS 204: Module-Lattice-Based Digital Signature Standard."
+description_source: https://crates.io/api/v1/crates/fips204
+latest_known_version: 0.5.0
+latest_known_version_source: https://crates.io/api/v1/crates/fips204
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: crates/fips204
+dependencies:
+  - target: crates/rand_core
+    constraint: ^0.6.4
+    usage: runtime
+    source: https://crates.io/api/v1/crates/fips204/0.5.0/dependencies
+  - target: crates/sha3
+    constraint: ^0.10.9
+    usage: runtime
+    source: https://crates.io/api/v1/crates/fips204/0.5.0/dependencies
+  - target: crates/zeroize
+    constraint: ^1.6.0
+    usage: runtime
+    source: https://crates.io/api/v1/crates/fips204/0.5.0/dependencies
 id: "fips204"
 name: "fips204"
 kind: "package"

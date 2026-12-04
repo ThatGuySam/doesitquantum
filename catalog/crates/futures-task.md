@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Tools for working with tasks.
+description_source: https://crates.io/api/v1/crates/futures-task
+latest_known_version: 0.3.34
+latest_known_version_source: https://crates.io/api/v1/crates/futures-task
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: crates/futures-task
+dependencies: []
 id: "futures-task"
 name: "futures-task"
 kind: "package"

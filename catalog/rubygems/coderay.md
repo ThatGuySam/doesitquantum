@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Fast and easy syntax highlighting for selected languages, written in Ruby.
+description_source: https://rubygems.org/api/v1/gems/coderay.json
+latest_known_version: 1.1.3
+latest_known_version_source: https://rubygems.org/api/v1/gems/coderay.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: rubygems/coderay
+dependencies: []
 id: "coderay"
 name: "coderay"
 kind: "package"

@@ -1,5 +1,54 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A hash table with consistent order and fast iteration.
+description_source: https://crates.io/api/v1/crates/indexmap
+latest_known_version: 2.14.2
+latest_known_version_source: https://crates.io/api/v1/crates/indexmap
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/indexmap
+dependencies:
+  - target: crates/arbitrary
+    constraint: ^1.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/indexmap/2.14.2/dependencies
+  - target: crates/borsh
+    constraint: ^1.2
+    usage: possible
+    source: https://crates.io/api/v1/crates/indexmap/2.14.2/dependencies
+  - target: crates/equivalent
+    constraint: ^1.0
+    usage: runtime
+    source: https://crates.io/api/v1/crates/indexmap/2.14.2/dependencies
+  - target: crates/hashbrown
+    constraint: ^0.17
+    usage: runtime
+    source: https://crates.io/api/v1/crates/indexmap/2.14.2/dependencies
+  - target: crates/quickcheck
+    constraint: ^1.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/indexmap/2.14.2/dependencies
+  - target: crates/rayon
+    constraint: ^1.9
+    usage: possible
+    source: https://crates.io/api/v1/crates/indexmap/2.14.2/dependencies
+  - target: crates/serde
+    constraint: ^1.0.220
+    usage: possible
+    source: https://crates.io/api/v1/crates/indexmap/2.14.2/dependencies
+  - target: crates/serde_core
+    constraint: ^1.0.220
+    usage: possible
+    source: https://crates.io/api/v1/crates/indexmap/2.14.2/dependencies
+  - target: crates/sval
+    constraint: ^2
+    usage: possible
+    source: https://crates.io/api/v1/crates/indexmap/2.14.2/dependencies
 id: "indexmap"
 name: "indexmap"
 kind: "package"

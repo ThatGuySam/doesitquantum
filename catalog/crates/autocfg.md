@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Automatic cfg for Rust compiler features.
+description_source: https://crates.io/api/v1/crates/autocfg
+latest_known_version: 1.5.1
+latest_known_version_source: https://crates.io/api/v1/crates/autocfg
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: build-time-only
+  reason: This tool helps compile or package software during a build.
+aliases: []
+registry: crates/autocfg
+dependencies: []
 id: "autocfg"
 name: "autocfg"
 kind: "package"

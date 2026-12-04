@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Wordwrap a string with ANSI escape codes.
+description_source: https://registry.npmjs.org/wrap-ansi/latest
+latest_known_version: 10.0.2
+latest_known_version_source: https://registry.npmjs.org/wrap-ansi/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: npm/wrap-ansi
+dependencies:
+  - target: npm/ansi-styles
+    constraint: ^6.2.3
+    usage: runtime
+    source: https://registry.npmjs.org/wrap-ansi/latest
+  - target: npm/string-width
+    constraint: ^8.2.0
+    usage: runtime
+    source: https://registry.npmjs.org/wrap-ansi/latest
 id: "wrap-ansi"
 name: "wrap-ansi"
 kind: "package"

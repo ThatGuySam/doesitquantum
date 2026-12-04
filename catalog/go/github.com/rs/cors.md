@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: You can configure it by passing an option struct to cors.New.
+description_source: https://pkg.go.dev/github.com/rs/cors
+latest_known_version: v1.11.1
+latest_known_version_source: https://proxy.golang.org/github.com/rs/cors/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: go/github.com/rs/cors
+dependencies: []
 id: "github.com/rs/cors"
 name: "github.com/rs/cors"
 kind: "package"

@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Fastest 5KB JS implementation of secp256k1 ECDH and ECDSA signatures compliant with RFC6979.
+description_source: https://registry.npmjs.org/@noble%2Fsecp256k1/latest
+latest_known_version: 3.2.0
+latest_known_version_source: https://registry.npmjs.org/@noble%2Fsecp256k1/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: npm/@noble/secp256k1
 id: "@noble/secp256k1"
 name: "@noble/secp256k1"
 kind: "package"

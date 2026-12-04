@@ -1,5 +1,26 @@
 ---
-schema_version: 2
+schema_version: 3
+description: AWS SDK for JavaScript SignatureV4a package.
+description_source: https://registry.npmjs.org/@aws-sdk%2Fsignature-v4a/latest
+latest_known_version: 3.1138.0
+latest_known_version_source: https://registry.npmjs.org/@aws-sdk%2Fsignature-v4a/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: npm/@aws-sdk/signature-v4a
+dependencies:
+  - target: npm/@smithy/signature-v4a
+    constraint: ^3.6.2
+    usage: runtime
+    source: https://registry.npmjs.org/@aws-sdk%2Fsignature-v4a/latest
+  - target: npm/tslib
+    constraint: ^2.6.2
+    usage: runtime
+    source: https://registry.npmjs.org/@aws-sdk%2Fsignature-v4a/latest
 id: "@aws-sdk/signature-v4a"
 name: "@aws-sdk/signature-v4a"
 kind: "package"

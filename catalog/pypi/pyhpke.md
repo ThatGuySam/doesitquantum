@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: A Python implementation of HPKE.
+description_source: https://pypi.org/pypi/pyhpke/json
+latest_known_version: 0.6.5
+latest_known_version_source: https://pypi.org/pypi/pyhpke/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: pypi/pyhpke
 id: "pyhpke"
 name: "pyhpke"
 kind: "package"

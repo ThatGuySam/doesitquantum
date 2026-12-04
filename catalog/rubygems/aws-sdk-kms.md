@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Official AWS Ruby gem for AWS Key Management Service (KMS).
+description_source: https://rubygems.org/api/v1/gems/aws-sdk-kms.json
+latest_known_version: 1.146.0
+latest_known_version_source: https://rubygems.org/api/v1/gems/aws-sdk-kms.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: rubygems/aws-sdk-kms
 id: "aws-sdk-kms"
 name: "aws-sdk-kms"
 kind: "package"

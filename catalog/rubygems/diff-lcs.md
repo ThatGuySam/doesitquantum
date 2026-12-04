@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Diff::LCS computes the difference between two Enumerable sequences using the McIlroy-Hunt longest common subsequence.
+description_source: https://rubygems.org/api/v1/gems/diff-lcs.json
+latest_known_version: 2.1.0
+latest_known_version_source: https://rubygems.org/api/v1/gems/diff-lcs.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: rubygems/diff-lcs
+dependencies: []
 id: "diff-lcs"
 name: "diff-lcs"
 kind: "package"

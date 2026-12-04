@@ -1,5 +1,34 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A lightweight logging facade for Rust.
+description_source: https://crates.io/api/v1/crates/log
+latest_known_version: 0.4.35
+latest_known_version_source: https://crates.io/api/v1/crates/log
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/log
+dependencies:
+  - target: crates/serde_core
+    constraint: ^1.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/log/0.4.35/dependencies
+  - target: crates/sval
+    constraint: ^2.16
+    usage: possible
+    source: https://crates.io/api/v1/crates/log/0.4.35/dependencies
+  - target: crates/sval_ref
+    constraint: ^2.16
+    usage: possible
+    source: https://crates.io/api/v1/crates/log/0.4.35/dependencies
+  - target: crates/value-bag
+    constraint: ^1.12
+    usage: possible
+    source: https://crates.io/api/v1/crates/log/0.4.35/dependencies
 id: "log"
 name: "log"
 kind: "package"

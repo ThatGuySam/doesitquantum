@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: An HTTP/1.1 client, written from scratch for Node.js.
+description_source: https://registry.npmjs.org/undici/latest
+latest_known_version: 8.14.1
+latest_known_version_source: https://registry.npmjs.org/undici/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: npm/undici
 id: "undici"
 name: "undici"
 kind: "package"

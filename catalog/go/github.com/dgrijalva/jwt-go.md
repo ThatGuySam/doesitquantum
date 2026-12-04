@@ -1,5 +1,18 @@
 ---
-schema_version: 2
+schema_version: 3
+description: See README.md for more info.
+description_source: https://pkg.go.dev/github.com/dgrijalva/jwt-go
+latest_known_version: v3.2.0+incompatible
+latest_known_version_source: https://proxy.golang.org/github.com/dgrijalva/jwt-go/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: go/github.com/dgrijalva/jwt-go
+dependencies: []
 id: "github.com/dgrijalva/jwt-go"
 name: "github.com/dgrijalva/jwt-go"
 kind: "package"

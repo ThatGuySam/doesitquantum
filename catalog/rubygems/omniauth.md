@@ -1,5 +1,34 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A generalized Rack framework for multiple-provider authentication.
+description_source: https://rubygems.org/api/v1/gems/omniauth.json
+latest_known_version: 2.4.2
+latest_known_version_source: https://rubygems.org/api/v1/gems/omniauth.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: rubygems/omniauth
+dependencies:
+  - target: rubygems/hashie
+    constraint: ">= 3.5.2"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/omniauth.json
+  - target: rubygems/logger
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/omniauth.json
+  - target: rubygems/rack
+    constraint: ">= 2.2.8"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/omniauth.json
+  - target: rubygems/rack-protection
+    constraint: ">= 2.2.0"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/omniauth.json
 id: "omniauth"
 name: "omniauth"
 kind: "package"

@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: CLI arguments parser.
+description_source: https://registry.npmjs.org/argparse/latest
+latest_known_version: 3.0.4
+latest_known_version_source: https://registry.npmjs.org/argparse/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: npm/argparse
+dependencies: []
 id: "argparse"
 name: "argparse"
 kind: "package"

@@ -1,5 +1,34 @@
 ---
-schema_version: 1
+schema_version: 3
+description: This Rust crate runs a C compiler from a Cargo build script.
+description_source: https://crates.io/api/v1/crates/cc
+latest_known_version: 1.13.0
+latest_known_version_source: https://crates.io/api/v1/crates/cc
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/cc
+dependencies:
+  - target: crates/find-msvc-tools
+    constraint: ^0.1.17
+    usage: runtime
+    source: https://crates.io/api/v1/crates/cc/1.13.0/dependencies
+  - target: crates/jobserver
+    constraint: ^0.1.32
+    usage: possible
+    source: https://crates.io/api/v1/crates/cc/1.13.0/dependencies
+  - target: crates/libc
+    constraint: ^0.2.168
+    usage: possible
+    source: https://crates.io/api/v1/crates/cc/1.13.0/dependencies
+  - target: crates/shlex
+    constraint: ^2.0.1
+    usage: runtime
+    source: https://crates.io/api/v1/crates/cc/1.13.0/dependencies
 id: "cc"
 name: "cc"
 kind: "package"

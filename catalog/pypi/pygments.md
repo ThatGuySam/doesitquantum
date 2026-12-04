@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Pygments is a syntax highlighting package written in Python.
+description_source: https://pypi.org/pypi/pygments/json
+latest_known_version: 2.21.0
+latest_known_version_source: https://pypi.org/pypi/pygments/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: pypi/pygments
+dependencies:
+  - target: pypi/colorama
+    constraint: ">=0.4.6"
+    usage: possible
+    source: https://pypi.org/pypi/pygments/json
 id: "pygments"
 name: "pygments"
 kind: "package"

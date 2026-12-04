@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Saml Python Toolkit.
+description_source: https://pypi.org/pypi/python3-saml/json
+latest_known_version: 1.16.0
+latest_known_version_source: https://pypi.org/pypi/python3-saml/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: pypi/python3-saml
 id: "python3-saml"
 name: "python3-saml"
 kind: "package"

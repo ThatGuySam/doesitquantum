@@ -1,5 +1,38 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Pythonic WebAuthn.
+description_source: https://pypi.org/pypi/webauthn/json
+latest_known_version: 3.0.1
+latest_known_version_source: https://pypi.org/pypi/webauthn/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: pypi/webauthn
+dependencies:
+  - target: pypi/cbor2
+    constraint: ">=6.1.2"
+    usage: runtime
+    source: https://pypi.org/pypi/webauthn/json
+  - target: pypi/cryptography
+    constraint: ">=49.0.0"
+    usage: runtime
+    source: https://pypi.org/pypi/webauthn/json
+  - target: pypi/pyasn1
+    constraint: ">=0.6.2"
+    usage: runtime
+    source: https://pypi.org/pypi/webauthn/json
+  - target: pypi/pyasn1-modules
+    constraint: ">=0.4.2"
+    usage: runtime
+    source: https://pypi.org/pypi/webauthn/json
+  - target: pypi/pyopenssl
+    constraint: ">=26.3.0"
+    usage: runtime
+    source: https://pypi.org/pypi/webauthn/json
 id: "webauthn"
 name: "webauthn"
 kind: "package"

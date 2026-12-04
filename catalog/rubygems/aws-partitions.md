@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Provides interfaces to enumerate AWS partitions, regions, and services.
+description_source: https://rubygems.org/api/v1/gems/aws-partitions.json
+latest_known_version: 1.1316.0
+latest_known_version_source: https://rubygems.org/api/v1/gems/aws-partitions.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: types-or-data-only
+  reason: This product supplies types, interfaces or data for other software to use.
+aliases: []
+registry: rubygems/aws-partitions
+dependencies: []
 id: "aws-partitions"
 name: "aws-partitions"
 kind: "package"

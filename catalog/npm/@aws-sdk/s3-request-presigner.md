@@ -1,5 +1,42 @@
 ---
-schema_version: 2
+schema_version: 3
+description: This AWS SDK package generates signed URLs for Amazon S3 requests.
+description_source: https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-s3-request-presigner/
+latest_known_version: 3.1185.0
+latest_known_version_source: https://registry.npmjs.org/@aws-sdk%2Fs3-request-presigner/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: npm/@aws-sdk/s3-request-presigner
+dependencies:
+  - target: npm/@aws-sdk/core
+    constraint: ^3.981.3
+    usage: runtime
+    source: https://registry.npmjs.org/@aws-sdk%2Fs3-request-presigner/latest
+  - target: npm/@aws-sdk/signature-v4-multi-region
+    constraint: ^3.996.53
+    usage: runtime
+    source: https://registry.npmjs.org/@aws-sdk%2Fs3-request-presigner/latest
+  - target: npm/@aws-sdk/types
+    constraint: ^3.975.2
+    usage: runtime
+    source: https://registry.npmjs.org/@aws-sdk%2Fs3-request-presigner/latest
+  - target: npm/@smithy/core
+    constraint: ^3.42.0
+    usage: runtime
+    source: https://registry.npmjs.org/@aws-sdk%2Fs3-request-presigner/latest
+  - target: npm/@smithy/types
+    constraint: ^4.21.0
+    usage: runtime
+    source: https://registry.npmjs.org/@aws-sdk%2Fs3-request-presigner/latest
+  - target: npm/tslib
+    constraint: ^2.6.2
+    usage: runtime
+    source: https://registry.npmjs.org/@aws-sdk%2Fs3-request-presigner/latest
 id: "@aws-sdk/s3-request-presigner"
 name: "@aws-sdk/s3-request-presigner"
 kind: "package"

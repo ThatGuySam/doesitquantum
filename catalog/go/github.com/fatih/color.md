@@ -1,5 +1,30 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Package color is an ANSI color package to output colorized or SGR defined output to the standard output.
+description_source: https://pkg.go.dev/github.com/fatih/color
+latest_known_version: v1.19.0
+latest_known_version_source: https://proxy.golang.org/github.com/fatih/color/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: go/github.com/fatih/color
+dependencies:
+  - target: go/github.com/mattn/go-colorable
+    constraint: v0.1.14
+    usage: possible
+    source: https://proxy.golang.org/github.com/fatih/color/@v/v1.19.0.mod
+  - target: go/github.com/mattn/go-isatty
+    constraint: v0.0.20
+    usage: possible
+    source: https://proxy.golang.org/github.com/fatih/color/@v/v1.19.0.mod
+  - target: go/golang.org/x/sys
+    constraint: v0.42.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/fatih/color/@v/v1.19.0.mod
 id: "github.com/fatih/color"
 name: "github.com/fatih/color"
 kind: "package"

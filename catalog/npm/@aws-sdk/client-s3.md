@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: AWS SDK for JavaScript S3 Client for Node.js, Browser and React Native.
+description_source: https://registry.npmjs.org/@aws-sdk%2Fclient-s3/latest
+latest_known_version: 3.1185.0
+latest_known_version_source: https://registry.npmjs.org/@aws-sdk%2Fclient-s3/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: npm/@aws-sdk/client-s3
 id: "@aws-sdk/client-s3"
 name: "@aws-sdk/client-s3"
 kind: "package"

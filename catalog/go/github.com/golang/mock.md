@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Gomock is a mocking framework for the Go programming language.
+description_source: https://pkg.go.dev/github.com/golang/mock
+latest_known_version: v1.6.0
+latest_known_version_source: https://proxy.golang.org/github.com/golang/mock/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: A documented dependency provides network or public-key operations.
+aliases: []
+registry: go/github.com/golang/mock
+dependencies:
+  - target: go/golang.org/x/mod
+    constraint: v0.4.2
+    usage: possible
+    source: https://proxy.golang.org/github.com/golang/mock/@v/v1.6.0.mod
+  - target: go/golang.org/x/tools
+    constraint: v0.1.1
+    usage: possible
+    source: https://proxy.golang.org/github.com/golang/mock/@v/v1.6.0.mod
 id: "github.com/golang/mock"
 name: "github.com/golang/mock"
 kind: "package"

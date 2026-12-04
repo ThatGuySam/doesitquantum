@@ -1,5 +1,42 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Traits for cryptographic hash functions and message authentication codes.
+description_source: https://crates.io/api/v1/crates/digest
+latest_known_version: 0.11.3
+latest_known_version_source: https://crates.io/api/v1/crates/digest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/digest
+dependencies:
+  - target: crates/blobby
+    constraint: ^0.4
+    usage: possible
+    source: https://crates.io/api/v1/crates/digest/0.11.3/dependencies
+  - target: crates/block-buffer
+    constraint: ^0.12
+    usage: possible
+    source: https://crates.io/api/v1/crates/digest/0.11.3/dependencies
+  - target: crates/const-oid
+    constraint: ^0.10
+    usage: possible
+    source: https://crates.io/api/v1/crates/digest/0.11.3/dependencies
+  - target: crates/crypto-common
+    constraint: ^0.2
+    usage: runtime
+    source: https://crates.io/api/v1/crates/digest/0.11.3/dependencies
+  - target: crates/ctutils
+    constraint: ^0.4
+    usage: possible
+    source: https://crates.io/api/v1/crates/digest/0.11.3/dependencies
+  - target: crates/zeroize
+    constraint: ^1.7
+    usage: possible
+    source: https://crates.io/api/v1/crates/digest/0.11.3/dependencies
 id: "digest"
 name: "digest"
 kind: "package"

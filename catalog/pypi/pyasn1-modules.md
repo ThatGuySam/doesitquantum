@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A collection of ASN.1-based protocols modules.
+description_source: https://pypi.org/pypi/pyasn1-modules/json
+latest_known_version: 0.4.2
+latest_known_version_source: https://pypi.org/pypi/pyasn1-modules/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: pypi/pyasn1-modules
+dependencies:
+  - target: pypi/pyasn1
+    constraint: <0.7.0,>=0.6.1
+    usage: runtime
+    source: https://pypi.org/pypi/pyasn1-modules/json
 id: "pyasn1-modules"
 name: "pyasn1-modules"
 kind: "package"

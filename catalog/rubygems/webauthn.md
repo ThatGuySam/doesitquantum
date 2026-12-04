@@ -1,5 +1,46 @@
 ---
-schema_version: 2
+schema_version: 3
+description: This Ruby gem adds server-side WebAuthn support for passkeys and security keys.
+description_source: https://rubygems.org/api/v1/gems/webauthn.json
+latest_known_version: 3.5.2
+latest_known_version_source: https://rubygems.org/api/v1/gems/webauthn.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: rubygems/webauthn
+dependencies:
+  - target: rubygems/android_key_attestation
+    constraint: ~> 0.3.0
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/webauthn.json
+  - target: rubygems/bindata
+    constraint: ~> 2.4
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/webauthn.json
+  - target: rubygems/cbor
+    constraint: ~> 0.6.2.2
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/webauthn.json
+  - target: rubygems/cose
+    constraint: ~> 1.4
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/webauthn.json
+  - target: rubygems/openssl
+    constraint: ">= 2.2"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/webauthn.json
+  - target: rubygems/safety_net_attestation
+    constraint: ~> 0.5.0
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/webauthn.json
+  - target: rubygems/tpm-key_attestation
+    constraint: ~> 0.14.0
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/webauthn.json
 id: "webauthn"
 name: "webauthn"
 kind: "package"

@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Get the first fulfilled promise that satisfies the provided testing function.
+description_source: https://registry.npmjs.org/p-locate/latest
+latest_known_version: 7.0.0
+latest_known_version_source: https://registry.npmjs.org/p-locate/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: npm/p-locate
+dependencies:
+  - target: npm/p-limit
+    constraint: ^7.2.0
+    usage: runtime
+    source: https://registry.npmjs.org/p-locate/latest
 id: "p-locate"
 name: "p-locate"
 kind: "package"

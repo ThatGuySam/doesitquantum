@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A simple to use, efficient, and full-featured Command Line Argument Parser.
+description_source: https://crates.io/api/v1/crates/clap
+latest_known_version: 4.6.10
+latest_known_version_source: https://crates.io/api/v1/crates/clap
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/clap
+dependencies:
+  - target: crates/clap_builder
+    constraint: =4.6.10
+    usage: runtime
+    source: https://crates.io/api/v1/crates/clap/4.6.10/dependencies
+  - target: crates/clap_derive
+    constraint: =4.6.9
+    usage: possible
+    source: https://crates.io/api/v1/crates/clap/4.6.10/dependencies
 id: "clap"
 name: "clap"
 kind: "package"

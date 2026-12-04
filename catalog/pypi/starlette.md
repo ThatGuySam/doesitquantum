@@ -1,5 +1,54 @@
 ---
-schema_version: 1
+schema_version: 3
+description: The little ASGI library that shines.
+description_source: https://pypi.org/pypi/starlette/json
+latest_known_version: 1.10.0
+latest_known_version_source: https://pypi.org/pypi/starlette/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: A documented dependency provides network or public-key operations.
+aliases: []
+registry: pypi/starlette
+dependencies:
+  - target: pypi/anyio
+    constraint: <5,>=4.0.0
+    usage: runtime
+    source: https://pypi.org/pypi/starlette/json
+  - target: pypi/httpx
+    constraint: <0.29.0,>=0.27.0
+    usage: possible
+    source: https://pypi.org/pypi/starlette/json
+  - target: pypi/httpx2
+    constraint: ">=2.0.0"
+    usage: possible
+    source: https://pypi.org/pypi/starlette/json
+  - target: pypi/itsdangerous
+    constraint: "*"
+    usage: possible
+    source: https://pypi.org/pypi/starlette/json
+  - target: pypi/jinja2
+    constraint: "*"
+    usage: possible
+    source: https://pypi.org/pypi/starlette/json
+  - target: pypi/opentelemetry-api
+    constraint: "*"
+    usage: possible
+    source: https://pypi.org/pypi/starlette/json
+  - target: pypi/python-multipart
+    constraint: ">=0.0.18"
+    usage: possible
+    source: https://pypi.org/pypi/starlette/json
+  - target: pypi/pyyaml
+    constraint: "*"
+    usage: possible
+    source: https://pypi.org/pypi/starlette/json
+  - target: pypi/typing-extensions
+    constraint: ">=4.10.0"
+    usage: possible
+    source: https://pypi.org/pypi/starlette/json
 id: "starlette"
 name: "starlette"
 kind: "package"

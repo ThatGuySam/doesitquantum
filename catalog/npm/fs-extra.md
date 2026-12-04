@@ -1,5 +1,30 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Fs-extra contains methods that aren't included in the vanilla Node.js fs package.
+description_source: https://registry.npmjs.org/fs-extra/latest
+latest_known_version: 11.4.1
+latest_known_version_source: https://registry.npmjs.org/fs-extra/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: npm/fs-extra
+dependencies:
+  - target: npm/graceful-fs
+    constraint: ^4.2.0
+    usage: runtime
+    source: https://registry.npmjs.org/fs-extra/latest
+  - target: npm/jsonfile
+    constraint: ^6.0.1
+    usage: runtime
+    source: https://registry.npmjs.org/fs-extra/latest
+  - target: npm/universalify
+    constraint: ^2.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/fs-extra/latest
 id: "fs-extra"
 name: "fs-extra"
 kind: "package"

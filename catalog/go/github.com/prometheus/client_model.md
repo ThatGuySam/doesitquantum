@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: The generated Go code is still used in the public, stable API of client_golang until v2.
+description_source: https://pkg.go.dev/github.com/prometheus/client_model
+latest_known_version: v0.6.3
+latest_known_version_source: https://proxy.golang.org/github.com/prometheus/client_model/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: go/github.com/prometheus/client_model
+dependencies:
+  - target: go/google.golang.org/protobuf
+    constraint: v1.36.12
+    usage: possible
+    source: https://proxy.golang.org/github.com/prometheus/client_model/@v/v0.6.3.mod
 id: "github.com/prometheus/client_model"
 name: "github.com/prometheus/client_model"
 kind: "package"

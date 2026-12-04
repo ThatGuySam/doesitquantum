@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Extract the non-magic parent path from a glob string.
+description_source: https://registry.npmjs.org/glob-parent/latest
+latest_known_version: 7.0.0
+latest_known_version_source: https://registry.npmjs.org/glob-parent/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: npm/glob-parent
+dependencies:
+  - target: npm/minimatch
+    constraint: 10.2.6
+    usage: runtime
+    source: https://registry.npmjs.org/glob-parent/latest
 id: "glob-parent"
 name: "glob-parent"
 kind: "package"

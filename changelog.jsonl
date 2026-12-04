@@ -757,3 +757,5 @@
 {"date": "2026-12-04", "type": "corrected", "ecosystem": "os", "id": "windows", "summary": "Consolidated release entries into one product. Historical assessments and source links are in the version notes."}
 {"date": "2026-12-04", "type": "corrected", "ecosystem": "os", "id": "windows-server", "summary": "Consolidated release entries into one product. Historical assessments and source links are in the version notes."}
 {"date": "2026-12-04", "type": "corrected", "ecosystem": "tool", "id": "tls", "summary": "Consolidated release entries into one product. Historical assessments and source links are in the version notes."}
+{"date":"2026-12-04","type":"status","ecosystem":"crates","id":"hyper","capability":"key_exchange","from":"not-applicable","to":"needs-info","summary":"Recorded the product's own network operation under the updated applicability rule."}
+{"date":"2026-12-04","type":"status","ecosystem":"crates","id":"socket2","capability":"key_exchange","from":"not-applicable","to":"needs-info","summary":"Recorded the product's own network operation under the updated applicability rule."}

@@ -1,5 +1,34 @@
 ---
-schema_version: 1
+schema_version: 3
+description: "Warning: Packages here are experimental and unreliable."
+description_source: https://pkg.go.dev/golang.org/x/exp
+latest_known_version: v0.0.0-20261204195416-b0c589a68986
+latest_known_version_source: https://proxy.golang.org/golang.org/x/exp/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: A documented dependency provides network or public-key operations.
+aliases: []
+registry: go/golang.org/x/exp
+dependencies:
+  - target: go/github.com/google/go-cmp
+    constraint: v0.6.0
+    usage: possible
+    source: https://proxy.golang.org/golang.org/x/exp/@v/v0.0.0-20261204195416-b0c589a68986.mod
+  - target: go/golang.org/x/mod
+    constraint: v0.43.0
+    usage: possible
+    source: https://proxy.golang.org/golang.org/x/exp/@v/v0.0.0-20261204195416-b0c589a68986.mod
+  - target: go/golang.org/x/tools
+    constraint: v0.53.1-0.20261126161324-9b1bd87ef490
+    usage: possible
+    source: https://proxy.golang.org/golang.org/x/exp/@v/v0.0.0-20261204195416-b0c589a68986.mod
+  - target: go/golang.org/x/tools/go/packages/packagestest
+    constraint: v0.1.1-deprecated
+    usage: possible
+    source: https://proxy.golang.org/golang.org/x/exp/@v/v0.0.0-20261204195416-b0c589a68986.mod
 id: "golang.org/x/exp"
 name: "golang.org/x/exp"
 kind: "package"

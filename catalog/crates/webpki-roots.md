@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Mozilla's CA root certificates for use with webpki.
+description_source: https://crates.io/api/v1/crates/webpki-roots
+latest_known_version: 1.0.12
+latest_known_version_source: https://crates.io/api/v1/crates/webpki-roots
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/webpki-roots
+dependencies:
+  - target: crates/rustls-pki-types
+    constraint: ^1.8
+    usage: runtime
+    source: https://crates.io/api/v1/crates/webpki-roots/1.0.12/dependencies
 id: "webpki-roots"
 name: "webpki-roots"
 kind: "package"

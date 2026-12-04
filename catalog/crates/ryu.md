@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Fast floating point to string conversion.
+description_source: https://crates.io/api/v1/crates/ryu
+latest_known_version: 1.0.23
+latest_known_version_source: https://crates.io/api/v1/crates/ryu
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/ryu
+dependencies:
+  - target: crates/no-panic
+    constraint: ^0.1
+    usage: possible
+    source: https://crates.io/api/v1/crates/ryu/1.0.23/dependencies
 id: "ryu"
 name: "ryu"
 kind: "package"

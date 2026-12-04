@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: This module provides Go packages for common cryptographic operations.
+description_source: https://pkg.go.dev/golang.org/x/crypto
+latest_known_version: v0.60.0
+latest_known_version_source: https://proxy.golang.org/golang.org/x/crypto/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: go/golang.org/x/crypto
 id: "golang.org/x/crypto"
 name: "golang.org/x/crypto"
 kind: "package"

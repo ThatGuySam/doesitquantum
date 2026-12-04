@@ -1,5 +1,22 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Amazon Web Services Signature Version 4 signing library.
+description_source: https://rubygems.org/api/v1/gems/aws-sigv4.json
+latest_known_version: 1.12.1
+latest_known_version_source: https://rubygems.org/api/v1/gems/aws-sigv4.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: rubygems/aws-sigv4
+dependencies:
+  - target: rubygems/aws-eventstream
+    constraint: ~> 1, >= 1.0.2
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/aws-sigv4.json
 id: "aws-sigv4"
 name: "aws-sigv4"
 kind: "package"

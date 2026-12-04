@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: A tool for signing Python package distributions.
+description_source: https://pypi.org/pypi/sigstore/json
+latest_known_version: 4.6.0
+latest_known_version_source: https://pypi.org/pypi/sigstore/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: pypi/sigstore
 id: "sigstore"
 name: "sigstore"
 kind: "package"

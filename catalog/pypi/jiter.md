@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Fast iterable JSON parser.
+description_source: https://pypi.org/pypi/jiter/json
+latest_known_version: 0.19.0
+latest_known_version_source: https://pypi.org/pypi/jiter/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: pypi/jiter
+dependencies: []
 id: "jiter"
 name: "jiter"
 kind: "package"

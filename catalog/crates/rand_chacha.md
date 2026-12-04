@@ -1,5 +1,30 @@
 ---
-schema_version: 1
+schema_version: 3
+description: ChaCha random number generator.
+description_source: https://crates.io/api/v1/crates/rand_chacha
+latest_known_version: 0.10.0
+latest_known_version_source: https://crates.io/api/v1/crates/rand_chacha
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/rand_chacha
+dependencies:
+  - target: crates/ppv-lite86
+    constraint: ^0.2.14
+    usage: runtime
+    source: https://crates.io/api/v1/crates/rand_chacha/0.10.0/dependencies
+  - target: crates/rand_core
+    constraint: ^0.10.0
+    usage: runtime
+    source: https://crates.io/api/v1/crates/rand_chacha/0.10.0/dependencies
+  - target: crates/serde
+    constraint: ^1.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/rand_chacha/0.10.0/dependencies
 id: "rand_chacha"
 name: "rand_chacha"
 kind: "package"

@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Lightweight debugging utility for Node.js and the browser.
+description_source: https://registry.npmjs.org/debug/latest
+latest_known_version: 4.4.3
+latest_known_version_source: https://registry.npmjs.org/debug/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: npm/debug
+dependencies:
+  - target: npm/ms
+    constraint: ^2.1.3
+    usage: runtime
+    source: https://registry.npmjs.org/debug/latest
 id: "debug"
 name: "debug"
 kind: "package"

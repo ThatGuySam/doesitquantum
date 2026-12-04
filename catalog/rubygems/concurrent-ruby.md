@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Modern concurrency tools including agents, futures, promises, thread pools, actors, supervisors, and more.
+description_source: https://rubygems.org/api/v1/gems/concurrent-ruby.json
+latest_known_version: 1.3.8
+latest_known_version_source: https://rubygems.org/api/v1/gems/concurrent-ruby.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: rubygems/concurrent-ruby
+dependencies: []
 id: "concurrent-ruby"
 name: "concurrent-ruby"
 kind: "package"

@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: "Determine whether characters have the XID_Start or XID_Continue properties according to Unicode Standard Annex #31."
+description_source: https://crates.io/api/v1/crates/unicode-ident
+latest_known_version: 1.0.27
+latest_known_version_source: https://crates.io/api/v1/crates/unicode-ident
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: crates/unicode-ident
+dependencies: []
 id: "unicode-ident"
 name: "unicode-ident"
 kind: "package"

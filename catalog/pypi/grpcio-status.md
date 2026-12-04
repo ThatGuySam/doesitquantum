@@ -1,5 +1,30 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Status proto mapping for gRPC.
+description_source: https://pypi.org/pypi/grpcio-status/json
+latest_known_version: 1.86.0
+latest_known_version_source: https://pypi.org/pypi/grpcio-status/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: A documented dependency provides network or public-key operations.
+aliases: []
+registry: pypi/grpcio-status
+dependencies:
+  - target: pypi/googleapis-common-protos
+    constraint: ">=1.5.5"
+    usage: runtime
+    source: https://pypi.org/pypi/grpcio-status/json
+  - target: pypi/grpcio
+    constraint: ">=1.86.0"
+    usage: runtime
+    source: https://pypi.org/pypi/grpcio-status/json
+  - target: pypi/protobuf
+    constraint: <8.0.0,>=6.33.5
+    usage: runtime
+    source: https://pypi.org/pypi/grpcio-status/json
 id: "grpcio-status"
 name: "grpcio-status"
 kind: "package"

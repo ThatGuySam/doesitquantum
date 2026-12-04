@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Strip ANSI escape codes from a string.
+description_source: https://registry.npmjs.org/strip-ansi/latest
+latest_known_version: 7.2.0
+latest_known_version_source: https://registry.npmjs.org/strip-ansi/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: npm/strip-ansi
+dependencies:
+  - target: npm/ansi-regex
+    constraint: ^6.2.2
+    usage: runtime
+    source: https://registry.npmjs.org/strip-ansi/latest
 id: "strip-ansi"
 name: "strip-ansi"
 kind: "package"

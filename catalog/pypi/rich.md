@@ -1,5 +1,30 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Render rich text, tables, progress bars, syntax highlighting, markdown and more to the terminal.
+description_source: https://pypi.org/pypi/rich/json
+latest_known_version: 15.0.0
+latest_known_version_source: https://pypi.org/pypi/rich/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: A documented dependency provides network or public-key operations.
+aliases: []
+registry: pypi/rich
+dependencies:
+  - target: pypi/ipywidgets
+    constraint: <9,>=7.5.1
+    usage: possible
+    source: https://pypi.org/pypi/rich/json
+  - target: pypi/markdown-it-py
+    constraint: ">=2.2.0"
+    usage: runtime
+    source: https://pypi.org/pypi/rich/json
+  - target: pypi/pygments
+    constraint: <3.0.0,>=2.13.0
+    usage: runtime
+    source: https://pypi.org/pypi/rich/json
 id: "rich"
 name: "rich"
 kind: "package"

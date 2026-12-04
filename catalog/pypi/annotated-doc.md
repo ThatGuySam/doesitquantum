@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Document parameters, class attributes, return types, and variables inline, with Annotated.
+description_source: https://pypi.org/pypi/annotated-doc/json
+latest_known_version: 0.0.7
+latest_known_version_source: https://pypi.org/pypi/annotated-doc/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: pypi/annotated-doc
+dependencies: []
 id: "annotated-doc"
 name: "annotated-doc"
 kind: "package"

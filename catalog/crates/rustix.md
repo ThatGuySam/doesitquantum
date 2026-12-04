@@ -1,5 +1,46 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Safe Rust bindings to POSIX/Unix/Linux/Winsock-like syscalls.
+description_source: https://crates.io/api/v1/crates/rustix
+latest_known_version: 1.1.6
+latest_known_version_source: https://crates.io/api/v1/crates/rustix
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/rustix
+dependencies:
+  - target: crates/bitflags
+    constraint: ^2.9.2
+    usage: runtime
+    source: https://crates.io/api/v1/crates/rustix/1.1.6/dependencies
+  - target: crates/errno
+    constraint: ^0.3.10
+    usage: possible
+    source: https://crates.io/api/v1/crates/rustix/1.1.6/dependencies
+  - target: crates/libc
+    constraint: ^0.2.182
+    usage: possible
+    source: https://crates.io/api/v1/crates/rustix/1.1.6/dependencies
+  - target: crates/linux-raw-sys
+    constraint: ^0.12
+    usage: possible
+    source: https://crates.io/api/v1/crates/rustix/1.1.6/dependencies
+  - target: crates/rustc-std-workspace-alloc
+    constraint: ^1.0.1
+    usage: possible
+    source: https://crates.io/api/v1/crates/rustix/1.1.6/dependencies
+  - target: crates/rustc-std-workspace-core
+    constraint: ^1.0.1
+    usage: possible
+    source: https://crates.io/api/v1/crates/rustix/1.1.6/dependencies
+  - target: crates/windows-sys
+    constraint: ">=0.52, <0.62"
+    usage: possible
+    source: https://crates.io/api/v1/crates/rustix/1.1.6/dependencies
 id: "rustix"
 name: "rustix"
 kind: "package"

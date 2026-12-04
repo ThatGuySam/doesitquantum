@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: The correct fast glob implementation in JavaScript.
+description_source: https://registry.npmjs.org/glob/latest
+latest_known_version: 15.0.0
+latest_known_version_source: https://registry.npmjs.org/glob/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: npm/glob
+dependencies:
+  - target: npm/minimatch
+    constraint: ^11.0.5
+    usage: runtime
+    source: https://registry.npmjs.org/glob/latest
+  - target: npm/path-scurry
+    constraint: ^4.1.0
+    usage: runtime
+    source: https://registry.npmjs.org/glob/latest
 id: "glob"
 name: "glob"
 kind: "package"

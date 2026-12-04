@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Package logrus is a structured logger for Go, completely API compatible with the standard library logger.
+description_source: https://pkg.go.dev/github.com/sirupsen/logrus
+latest_known_version: v1.10.2
+latest_known_version_source: https://proxy.golang.org/github.com/sirupsen/logrus/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: go/github.com/sirupsen/logrus
+dependencies:
+  - target: go/github.com/stretchr/testify
+    constraint: v1.12.1
+    usage: possible
+    source: https://proxy.golang.org/github.com/sirupsen/logrus/@v/v1.10.2.mod
+  - target: go/golang.org/x/sys
+    constraint: v0.13.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/sirupsen/logrus/@v/v1.10.2.mod
 id: "github.com/sirupsen/logrus"
 name: "github.com/sirupsen/logrus"
 kind: "package"

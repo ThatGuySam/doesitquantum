@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: OpenSSL bindings.
+description_source: https://crates.io/api/v1/crates/openssl
+latest_known_version: 0.10.82
+latest_known_version_source: https://crates.io/api/v1/crates/openssl
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: crates/openssl
 id: "openssl"
 name: "openssl"
 kind: "package"

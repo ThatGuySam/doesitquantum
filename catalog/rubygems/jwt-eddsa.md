@@ -1,5 +1,30 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Extends the ruby-jwt gem with EdDSA signing, verification and JWK importing/exporting.
+description_source: https://rubygems.org/api/v1/gems/jwt-eddsa.json
+latest_known_version: 2.0.0
+latest_known_version_source: https://rubygems.org/api/v1/gems/jwt-eddsa.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: rubygems/jwt-eddsa
+dependencies:
+  - target: rubygems/base64
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/jwt-eddsa.json
+  - target: rubygems/ed25519
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/jwt-eddsa.json
+  - target: rubygems/jwt
+    constraint: ">= 2.9.0"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/jwt-eddsa.json
 id: "jwt-eddsa"
 name: "jwt-eddsa"
 kind: "package"

@@ -1,5 +1,34 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Resolve like require.resolve() on behalf of files asynchronously and synchronously.
+description_source: https://registry.npmjs.org/resolve/latest
+latest_known_version: 1.22.14
+latest_known_version_source: https://registry.npmjs.org/resolve/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: npm/resolve
+dependencies:
+  - target: npm/es-errors
+    constraint: ^1.3.0
+    usage: runtime
+    source: https://registry.npmjs.org/resolve/latest
+  - target: npm/is-core-module
+    constraint: ^2.18.0
+    usage: runtime
+    source: https://registry.npmjs.org/resolve/latest
+  - target: npm/path-parse
+    constraint: ^1.0.7
+    usage: runtime
+    source: https://registry.npmjs.org/resolve/latest
+  - target: npm/supports-preserve-symlinks-flag
+    constraint: ^1.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/resolve/latest
 id: "resolve"
 name: "resolve"
 kind: "package"

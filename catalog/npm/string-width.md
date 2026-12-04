@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Get the visual width of a string - the number of columns required to display it.
+description_source: https://registry.npmjs.org/string-width/latest
+latest_known_version: 9.0.0
+latest_known_version_source: https://registry.npmjs.org/string-width/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: npm/string-width
+dependencies:
+  - target: npm/get-east-asian-width
+    constraint: ^1.7.0
+    usage: runtime
+    source: https://registry.npmjs.org/string-width/latest
+  - target: npm/strip-ansi
+    constraint: ^7.2.0
+    usage: runtime
+    source: https://registry.npmjs.org/string-width/latest
 id: "string-width"
 name: "string-width"
 kind: "package"

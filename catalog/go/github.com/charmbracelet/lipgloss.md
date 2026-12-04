@@ -1,5 +1,42 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Style definitions for nice terminal layouts.
+description_source: https://pkg.go.dev/github.com/charmbracelet/lipgloss
+latest_known_version: v1.1.1
+latest_known_version_source: https://proxy.golang.org/github.com/charmbracelet/lipgloss/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: go/github.com/charmbracelet/lipgloss
+dependencies:
+  - target: go/github.com/aymanbagabas/go-udiff
+    constraint: v0.2.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/charmbracelet/lipgloss/@v/v1.1.1.mod
+  - target: go/github.com/charmbracelet/x/ansi
+    constraint: v0.8.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/charmbracelet/lipgloss/@v/v1.1.1.mod
+  - target: go/github.com/charmbracelet/x/cellbuf
+    constraint: v0.0.13-0.20250311204145-2c3ea96c31dd
+    usage: possible
+    source: https://proxy.golang.org/github.com/charmbracelet/lipgloss/@v/v1.1.1.mod
+  - target: go/github.com/charmbracelet/x/exp/golden
+    constraint: v0.0.0-20240806155701-69247e0abc2a
+    usage: possible
+    source: https://proxy.golang.org/github.com/charmbracelet/lipgloss/@v/v1.1.1.mod
+  - target: go/github.com/muesli/termenv
+    constraint: v0.16.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/charmbracelet/lipgloss/@v/v1.1.1.mod
+  - target: go/github.com/rivo/uniseg
+    constraint: v0.4.7
+    usage: possible
+    source: https://proxy.golang.org/github.com/charmbracelet/lipgloss/@v/v1.1.1.mod
 id: "github.com/charmbracelet/lipgloss"
 name: "github.com/charmbracelet/lipgloss"
 kind: "package"

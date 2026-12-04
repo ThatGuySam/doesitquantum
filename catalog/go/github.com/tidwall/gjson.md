@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Package gjson provides searching for json strings.
+description_source: https://pkg.go.dev/github.com/tidwall/gjson
+latest_known_version: v1.21.2
+latest_known_version_source: https://proxy.golang.org/github.com/tidwall/gjson/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: go/github.com/tidwall/gjson
+dependencies:
+  - target: go/github.com/tidwall/match
+    constraint: v1.2.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/tidwall/gjson/@v/v1.21.2.mod
+  - target: go/github.com/tidwall/pretty
+    constraint: v1.3.1
+    usage: possible
+    source: https://proxy.golang.org/github.com/tidwall/gjson/@v/v1.21.2.mod
 id: "github.com/tidwall/gjson"
 name: "github.com/tidwall/gjson"
 kind: "package"

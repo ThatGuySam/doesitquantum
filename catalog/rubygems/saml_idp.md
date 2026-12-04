@@ -1,5 +1,42 @@
 ---
-schema_version: 2
+schema_version: 3
+description: SAML IdP (Identity Provider) Library for Ruby.
+description_source: https://rubygems.org/api/v1/gems/saml_idp.json
+latest_known_version: 1.0.0
+latest_known_version_source: https://rubygems.org/api/v1/gems/saml_idp.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: rubygems/saml_idp
+dependencies:
+  - target: rubygems/activesupport
+    constraint: ">= 5.2"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/saml_idp.json
+  - target: rubygems/builder
+    constraint: ">= 3.0"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/saml_idp.json
+  - target: rubygems/nokogiri
+    constraint: ">= 1.6.2"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/saml_idp.json
+  - target: rubygems/ostruct
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/saml_idp.json
+  - target: rubygems/rexml
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/saml_idp.json
+  - target: rubygems/xmlenc
+    constraint: ">= 0.7.1"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/saml_idp.json
 id: "saml_idp"
 name: "saml_idp"
 kind: "package"

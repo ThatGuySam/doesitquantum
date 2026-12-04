@@ -1,5 +1,34 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Powerful and Pythonic XML processing library combining libxml2/libxslt with the ElementTree API.
+description_source: https://pypi.org/pypi/lxml/json
+latest_known_version: 6.2.1
+latest_known_version_source: https://pypi.org/pypi/lxml/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: pypi/lxml
+dependencies:
+  - target: pypi/beautifulsoup4
+    constraint: "*"
+    usage: possible
+    source: https://pypi.org/pypi/lxml/json
+  - target: pypi/cssselect
+    constraint: ">=0.7"
+    usage: possible
+    source: https://pypi.org/pypi/lxml/json
+  - target: pypi/html5lib
+    constraint: "*"
+    usage: possible
+    source: https://pypi.org/pypi/lxml/json
+  - target: pypi/lxml-html-clean
+    constraint: "*"
+    usage: possible
+    source: https://pypi.org/pypi/lxml/json
 id: "lxml"
 name: "lxml"
 kind: "package"

@@ -1,5 +1,58 @@
 ---
-schema_version: 2
+schema_version: 3
+description: JSON Web Token implementation (symmetric and asymmetric).
+description_source: https://registry.npmjs.org/jsonwebtoken/latest
+latest_known_version: 9.0.3
+latest_known_version_source: https://registry.npmjs.org/jsonwebtoken/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: npm/jsonwebtoken
+dependencies:
+  - target: npm/jws
+    constraint: ^4.0.1
+    usage: runtime
+    source: https://registry.npmjs.org/jsonwebtoken/latest
+  - target: npm/lodash.includes
+    constraint: ^4.3.0
+    usage: runtime
+    source: https://registry.npmjs.org/jsonwebtoken/latest
+  - target: npm/lodash.isboolean
+    constraint: ^3.0.3
+    usage: runtime
+    source: https://registry.npmjs.org/jsonwebtoken/latest
+  - target: npm/lodash.isinteger
+    constraint: ^4.0.4
+    usage: runtime
+    source: https://registry.npmjs.org/jsonwebtoken/latest
+  - target: npm/lodash.isnumber
+    constraint: ^3.0.3
+    usage: runtime
+    source: https://registry.npmjs.org/jsonwebtoken/latest
+  - target: npm/lodash.isplainobject
+    constraint: ^4.0.6
+    usage: runtime
+    source: https://registry.npmjs.org/jsonwebtoken/latest
+  - target: npm/lodash.isstring
+    constraint: ^4.0.1
+    usage: runtime
+    source: https://registry.npmjs.org/jsonwebtoken/latest
+  - target: npm/lodash.once
+    constraint: ^4.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/jsonwebtoken/latest
+  - target: npm/ms
+    constraint: ^2.1.1
+    usage: runtime
+    source: https://registry.npmjs.org/jsonwebtoken/latest
+  - target: npm/semver
+    constraint: ^7.5.4
+    usage: runtime
+    source: https://registry.npmjs.org/jsonwebtoken/latest
 id: "jsonwebtoken"
 name: "jsonwebtoken"
 kind: "package"

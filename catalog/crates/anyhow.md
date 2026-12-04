@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Flexible concrete Error type built on std::error::Error.
+description_source: https://crates.io/api/v1/crates/anyhow
+latest_known_version: 1.0.105
+latest_known_version_source: https://crates.io/api/v1/crates/anyhow
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: crates/anyhow
+dependencies: []
 id: "anyhow"
 name: "anyhow"
 kind: "package"

@@ -1,5 +1,34 @@
 ---
-schema_version: 1
+schema_version: 3
+description: High-level concurrency and networking framework on top of asyncio or Trio.
+description_source: https://pypi.org/pypi/anyio/json
+latest_known_version: 4.16.0
+latest_known_version_source: https://pypi.org/pypi/anyio/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: pypi/anyio
+dependencies:
+  - target: pypi/exceptiongroup
+    constraint: ">=1.0.2"
+    usage: possible
+    source: https://pypi.org/pypi/anyio/json
+  - target: pypi/idna
+    constraint: ">=2.8"
+    usage: runtime
+    source: https://pypi.org/pypi/anyio/json
+  - target: pypi/trio
+    constraint: ">=0.32.0"
+    usage: possible
+    source: https://pypi.org/pypi/anyio/json
+  - target: pypi/typing-extensions
+    constraint: ">=4.16.0"
+    usage: possible
+    source: https://pypi.org/pypi/anyio/json
 id: "anyio"
 name: "anyio"
 kind: "package"

@@ -1,5 +1,26 @@
 ---
-schema_version: 2
+schema_version: 3
+description: JSON Web Token implementation in Python.
+description_source: https://pypi.org/pypi/pyjwt/json
+latest_known_version: 2.15.1
+latest_known_version_source: https://pypi.org/pypi/pyjwt/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: pypi/pyjwt
+dependencies:
+  - target: pypi/cryptography
+    constraint: ">=3.4.0"
+    usage: possible
+    source: https://pypi.org/pypi/pyjwt/json
+  - target: pypi/typing-extensions
+    constraint: ">=4.0"
+    usage: possible
+    source: https://pypi.org/pypi/pyjwt/json
 id: "pyjwt"
 name: "pyjwt"
 kind: "package"

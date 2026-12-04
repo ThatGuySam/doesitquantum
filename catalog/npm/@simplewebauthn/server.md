@@ -1,5 +1,58 @@
 ---
-schema_version: 2
+schema_version: 3
+description: SimpleWebAuthn for Servers.
+description_source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
+latest_known_version: 14.1.0
+latest_known_version_source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: npm/@simplewebauthn/server
+dependencies:
+  - target: npm/@hexagon/base64
+    constraint: ^1.1.27
+    usage: runtime
+    source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
+  - target: npm/@levischuck/tiny-cbor
+    constraint: ^0.2.2
+    usage: runtime
+    source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
+  - target: npm/@peculiar/asn1-android
+    constraint: ^2.6.0
+    usage: runtime
+    source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
+  - target: npm/@peculiar/asn1-ecc
+    constraint: ^2.6.1
+    usage: runtime
+    source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
+  - target: npm/@peculiar/asn1-rsa
+    constraint: ^2.6.1
+    usage: runtime
+    source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
+  - target: npm/@peculiar/asn1-schema
+    constraint: ^2.6.0
+    usage: runtime
+    source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
+  - target: npm/@peculiar/asn1-x509
+    constraint: ^2.6.1
+    usage: runtime
+    source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
+  - target: npm/@peculiar/asn1-x509-post-quantum
+    constraint: ^2.9.4
+    usage: runtime
+    source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
+  - target: npm/@peculiar/x509
+    constraint: ^2.1.0
+    usage: runtime
+    source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
+  - target: npm/reflect-metadata
+    constraint: ^0.2.2
+    usage: runtime
+    source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
 id: "@simplewebauthn/server"
 name: "@simplewebauthn/server"
 kind: "package"

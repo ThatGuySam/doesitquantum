@@ -1,5 +1,30 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Sprockets is a Rack-based asset packaging system that concatenates and serves JavaScript, CoffeeScript, CSS, Sass.
+description_source: https://rubygems.org/api/v1/gems/sprockets.json
+latest_known_version: 4.4.1
+latest_known_version_source: https://rubygems.org/api/v1/gems/sprockets.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: rubygems/sprockets
+dependencies:
+  - target: rubygems/concurrent-ruby
+    constraint: ~> 1.1
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/sprockets.json
+  - target: rubygems/logger
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/sprockets.json
+  - target: rubygems/rack
+    constraint: ">= 2.2.4, < 4"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/sprockets.json
 id: "sprockets"
 name: "sprockets"
 kind: "package"

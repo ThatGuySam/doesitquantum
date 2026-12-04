@@ -1,5 +1,38 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Simple, battle-tested conventions and helpers for building web pages.
+description_source: https://rubygems.org/api/v1/gems/actionview.json
+latest_known_version: 8.1.4.1
+latest_known_version_source: https://rubygems.org/api/v1/gems/actionview.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: rubygems/actionview
+dependencies:
+  - target: rubygems/activesupport
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/actionview.json
+  - target: rubygems/builder
+    constraint: ~> 3.1
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/actionview.json
+  - target: rubygems/erubi
+    constraint: ~> 1.11
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/actionview.json
+  - target: rubygems/rails-dom-testing
+    constraint: ~> 2.2
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/actionview.json
+  - target: rubygems/rails-html-sanitizer
+    constraint: ~> 1.6, >= 1.7.2
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/actionview.json
 id: "actionview"
 name: "actionview"
 kind: "package"

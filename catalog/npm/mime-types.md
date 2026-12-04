@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: The ultimate javascript content-type utility.
+description_source: https://registry.npmjs.org/mime-types/latest
+latest_known_version: 3.0.2
+latest_known_version_source: https://registry.npmjs.org/mime-types/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: npm/mime-types
+dependencies:
+  - target: npm/mime-db
+    constraint: ^1.54.0
+    usage: runtime
+    source: https://registry.npmjs.org/mime-types/latest
 id: "mime-types"
 name: "mime-types"
 kind: "package"

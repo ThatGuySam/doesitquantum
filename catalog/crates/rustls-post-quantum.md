@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: This Rust crate adds key exchange algorithms to the rustls TLS library.
+description_source: https://crates.io/api/v1/crates/rustls-post-quantum
+latest_known_version: 0.2.4
+latest_known_version_source: https://crates.io/api/v1/crates/rustls-post-quantum
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: crates/rustls-post-quantum
 id: "rustls-post-quantum"
 name: "rustls-post-quantum"
 kind: "package"

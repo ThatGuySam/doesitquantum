@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Simple, modern and high performance file watching and code reload in python.
+description_source: https://pypi.org/pypi/watchfiles/json
+latest_known_version: 1.3.0
+latest_known_version_source: https://pypi.org/pypi/watchfiles/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: pypi/watchfiles
+dependencies:
+  - target: pypi/anyio
+    constraint: ">=3.0.0"
+    usage: runtime
+    source: https://pypi.org/pypi/watchfiles/json
 id: "watchfiles"
 name: "watchfiles"
 kind: "package"

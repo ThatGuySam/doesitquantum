@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Pure-Python implementation of ASN.1 types and DER/BER/CER codecs (X.208).
+description_source: https://pypi.org/pypi/pyasn1/json
+latest_known_version: 0.6.5
+latest_known_version_source: https://pypi.org/pypi/pyasn1/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: pypi/pyasn1
+dependencies: []
 id: "pyasn1"
 name: "pyasn1"
 kind: "package"

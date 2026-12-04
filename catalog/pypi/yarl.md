@@ -1,5 +1,30 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Yet another URL library.
+description_source: https://pypi.org/pypi/yarl/json
+latest_known_version: 1.25.1
+latest_known_version_source: https://pypi.org/pypi/yarl/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: pypi/yarl
+dependencies:
+  - target: pypi/idna
+    constraint: ">=2.0"
+    usage: runtime
+    source: https://pypi.org/pypi/yarl/json
+  - target: pypi/multidict
+    constraint: ">=4.0"
+    usage: runtime
+    source: https://pypi.org/pypi/yarl/json
+  - target: pypi/propcache
+    constraint: ">=0.2.1"
+    usage: runtime
+    source: https://pypi.org/pypi/yarl/json
 id: "yarl"
 name: "yarl"
 kind: "package"

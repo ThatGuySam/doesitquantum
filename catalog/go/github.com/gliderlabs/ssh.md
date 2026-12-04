@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Package ssh wraps the crypto/ssh package with a higher-level API for building SSH servers.
+description_source: https://pkg.go.dev/github.com/gliderlabs/ssh
+latest_known_version: v0.3.8
+latest_known_version_source: https://proxy.golang.org/github.com/gliderlabs/ssh/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: go/github.com/gliderlabs/ssh
 id: "github.com/gliderlabs/ssh"
 name: "github.com/gliderlabs/ssh"
 kind: "package"

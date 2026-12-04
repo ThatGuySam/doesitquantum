@@ -1,5 +1,30 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Single assignment cells and lazy values.
+description_source: https://crates.io/api/v1/crates/once_cell
+latest_known_version: 1.21.4
+latest_known_version_source: https://crates.io/api/v1/crates/once_cell
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/once_cell
+dependencies:
+  - target: crates/critical-section
+    constraint: ^1.1.3
+    usage: possible
+    source: https://crates.io/api/v1/crates/once_cell/1.21.4/dependencies
+  - target: crates/parking_lot_core
+    constraint: ^0.9.10
+    usage: possible
+    source: https://crates.io/api/v1/crates/once_cell/1.21.4/dependencies
+  - target: crates/portable-atomic
+    constraint: ^1.8
+    usage: possible
+    source: https://crates.io/api/v1/crates/once_cell/1.21.4/dependencies
 id: "once_cell"
 name: "once_cell"
 kind: "package"

@@ -1,5 +1,50 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A Rust port of Google's SwissTable hash map.
+description_source: https://crates.io/api/v1/crates/hashbrown
+latest_known_version: 0.17.2
+latest_known_version_source: https://crates.io/api/v1/crates/hashbrown
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/hashbrown
+dependencies:
+  - target: crates/allocator-api2
+    constraint: ^0.2.9
+    usage: possible
+    source: https://crates.io/api/v1/crates/hashbrown/0.17.2/dependencies
+  - target: crates/equivalent
+    constraint: ^1.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/hashbrown/0.17.2/dependencies
+  - target: crates/foldhash
+    constraint: ^0.2.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/hashbrown/0.17.2/dependencies
+  - target: crates/rayon
+    constraint: ^1.9.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/hashbrown/0.17.2/dependencies
+  - target: crates/rustc-std-workspace-alloc
+    constraint: ^1.0.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/hashbrown/0.17.2/dependencies
+  - target: crates/rustc-std-workspace-core
+    constraint: ^1.0.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/hashbrown/0.17.2/dependencies
+  - target: crates/serde
+    constraint: ^1.0.220
+    usage: possible
+    source: https://crates.io/api/v1/crates/hashbrown/0.17.2/dependencies
+  - target: crates/serde_core
+    constraint: ^1.0.221
+    usage: possible
+    source: https://crates.io/api/v1/crates/hashbrown/0.17.2/dependencies
 id: "hashbrown"
 name: "hashbrown"
 kind: "package"

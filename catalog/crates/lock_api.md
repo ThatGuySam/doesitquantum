@@ -1,5 +1,30 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Wrappers to create fully-featured Mutex and RwLock types.
+description_source: https://crates.io/api/v1/crates/lock_api
+latest_known_version: 0.5.0
+latest_known_version_source: https://crates.io/api/v1/crates/lock_api
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/lock_api
+dependencies:
+  - target: crates/owning_ref
+    constraint: ^0.4.1
+    usage: possible
+    source: https://crates.io/api/v1/crates/lock_api/0.5.0/dependencies
+  - target: crates/scopeguard
+    constraint: ^1.2.0
+    usage: runtime
+    source: https://crates.io/api/v1/crates/lock_api/0.5.0/dependencies
+  - target: crates/serde
+    constraint: ^1.0.229
+    usage: possible
+    source: https://crates.io/api/v1/crates/lock_api/0.5.0/dependencies
 id: "lock_api"
 name: "lock_api"
 kind: "package"

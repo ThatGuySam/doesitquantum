@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: This Ruby library provides a client for OAuth and OpenID Connect.
+description_source: https://rubygems.org/api/v1/gems/oauth2.json
+latest_known_version: 2.1.0
+latest_known_version_source: https://rubygems.org/api/v1/gems/oauth2.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: rubygems/oauth2
 id: "oauth2"
 name: "oauth2"
 kind: "package"

@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Rustls is a modern TLS library written in Rust.
+description_source: https://crates.io/api/v1/crates/rustls
+latest_known_version: 0.23.48
+latest_known_version_source: https://crates.io/api/v1/crates/rustls
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: crates/rustls
 id: "rustls"
 name: "rustls"
 kind: "package"

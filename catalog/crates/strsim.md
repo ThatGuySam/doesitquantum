@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Implementations of string similarity metrics.
+description_source: https://crates.io/api/v1/crates/strsim
+latest_known_version: 0.11.1
+latest_known_version_source: https://crates.io/api/v1/crates/strsim
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: crates/strsim
+dependencies: []
 id: "strsim"
 name: "strsim"
 kind: "package"

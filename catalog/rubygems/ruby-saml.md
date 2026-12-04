@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: SAML Ruby toolkit.
+description_source: https://rubygems.org/api/v1/gems/ruby-saml.json
+latest_known_version: 1.18.1
+latest_known_version_source: https://rubygems.org/api/v1/gems/ruby-saml.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: rubygems/ruby-saml
 id: "ruby-saml"
 name: "ruby-saml"
 kind: "package"

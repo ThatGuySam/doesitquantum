@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: The core traits and types in for the futures library.
+description_source: https://crates.io/api/v1/crates/futures-core
+latest_known_version: 0.3.34
+latest_known_version_source: https://crates.io/api/v1/crates/futures-core
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/futures-core
+dependencies:
+  - target: crates/portable-atomic
+    constraint: ^1.3
+    usage: possible
+    source: https://crates.io/api/v1/crates/futures-core/0.3.34/dependencies
 id: "futures-core"
 name: "futures-core"
 kind: "package"

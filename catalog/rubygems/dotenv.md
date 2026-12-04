@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Loads environment variables from `.env.
+description_source: https://rubygems.org/api/v1/gems/dotenv.json
+latest_known_version: 3.2.0
+latest_known_version_source: https://rubygems.org/api/v1/gems/dotenv.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: rubygems/dotenv
+dependencies: []
 id: "dotenv"
 name: "dotenv"
 kind: "package"

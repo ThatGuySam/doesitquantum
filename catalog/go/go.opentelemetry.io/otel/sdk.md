@@ -1,5 +1,58 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Package sdk provides the OpenTelemetry default SDK for Go.
+description_source: https://pkg.go.dev/go.opentelemetry.io/otel/sdk
+latest_known_version: v1.48.0
+latest_known_version_source: https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: go/go.opentelemetry.io/otel/sdk
+dependencies:
+  - target: go/github.com/go-logr/logr
+    constraint: v1.4.4
+    usage: possible
+    source: https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.48.0.mod
+  - target: go/github.com/google/go-cmp
+    constraint: v0.7.0
+    usage: possible
+    source: https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.48.0.mod
+  - target: go/github.com/google/uuid
+    constraint: v1.6.0
+    usage: possible
+    source: https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.48.0.mod
+  - target: go/github.com/stretchr/testify
+    constraint: v1.12.1
+    usage: possible
+    source: https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.48.0.mod
+  - target: go/go.opentelemetry.io/otel
+    constraint: v1.48.0
+    usage: possible
+    source: https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.48.0.mod
+  - target: go/go.opentelemetry.io/otel/metric
+    constraint: v1.48.0
+    usage: possible
+    source: https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.48.0.mod
+  - target: go/go.opentelemetry.io/otel/sdk/metric
+    constraint: v1.48.0
+    usage: possible
+    source: https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.48.0.mod
+  - target: go/go.opentelemetry.io/otel/trace
+    constraint: v1.48.0
+    usage: possible
+    source: https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.48.0.mod
+  - target: go/go.uber.org/goleak
+    constraint: v1.3.0
+    usage: possible
+    source: https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.48.0.mod
+  - target: go/golang.org/x/sys
+    constraint: v0.50.0
+    usage: possible
+    source: https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.48.0.mod
 id: "go.opentelemetry.io/otel/sdk"
 name: "go.opentelemetry.io/otel/sdk"
 kind: "package"

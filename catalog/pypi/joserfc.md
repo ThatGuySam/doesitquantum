@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: The ultimate Python library for JOSE RFCs, including JWS, JWE, JWK, JWA, JWT.
+description_source: https://pypi.org/pypi/joserfc/json
+latest_known_version: 1.8.0
+latest_known_version_source: https://pypi.org/pypi/joserfc/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: pypi/joserfc
 id: "joserfc"
 name: "joserfc"
 kind: "package"

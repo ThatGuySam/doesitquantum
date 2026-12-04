@@ -1,5 +1,82 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Create and decode JWTs in a strongly typed way.
+description_source: https://crates.io/api/v1/crates/jsonwebtoken
+latest_known_version: 12.0.0
+latest_known_version_source: https://crates.io/api/v1/crates/jsonwebtoken
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: crates/jsonwebtoken
+dependencies:
+  - target: crates/aws-lc-rs
+    constraint: ^1.15.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/jsonwebtoken/12.0.0/dependencies
+  - target: crates/base64
+    constraint: ^0.23
+    usage: runtime
+    source: https://crates.io/api/v1/crates/jsonwebtoken/12.0.0/dependencies
+  - target: crates/ed25519-dalek
+    constraint: ^3
+    usage: possible
+    source: https://crates.io/api/v1/crates/jsonwebtoken/12.0.0/dependencies
+  - target: crates/getrandom
+    constraint: ^0.4
+    usage: possible
+    source: https://crates.io/api/v1/crates/jsonwebtoken/12.0.0/dependencies
+  - target: crates/hmac
+    constraint: ^0.13
+    usage: possible
+    source: https://crates.io/api/v1/crates/jsonwebtoken/12.0.0/dependencies
+  - target: crates/js-sys
+    constraint: ^0.3
+    usage: possible
+    source: https://crates.io/api/v1/crates/jsonwebtoken/12.0.0/dependencies
+  - target: crates/p256
+    constraint: ^0.14
+    usage: possible
+    source: https://crates.io/api/v1/crates/jsonwebtoken/12.0.0/dependencies
+  - target: crates/p384
+    constraint: ^0.14
+    usage: possible
+    source: https://crates.io/api/v1/crates/jsonwebtoken/12.0.0/dependencies
+  - target: crates/pem
+    constraint: ^4
+    usage: possible
+    source: https://crates.io/api/v1/crates/jsonwebtoken/12.0.0/dependencies
+  - target: crates/rsa
+    constraint: ^0.10
+    usage: possible
+    source: https://crates.io/api/v1/crates/jsonwebtoken/12.0.0/dependencies
+  - target: crates/serde
+    constraint: ^1.0.228
+    usage: runtime
+    source: https://crates.io/api/v1/crates/jsonwebtoken/12.0.0/dependencies
+  - target: crates/serde_json
+    constraint: ^1.0
+    usage: runtime
+    source: https://crates.io/api/v1/crates/jsonwebtoken/12.0.0/dependencies
+  - target: crates/sha2
+    constraint: ^0.11
+    usage: possible
+    source: https://crates.io/api/v1/crates/jsonwebtoken/12.0.0/dependencies
+  - target: crates/signature
+    constraint: ^3
+    usage: runtime
+    source: https://crates.io/api/v1/crates/jsonwebtoken/12.0.0/dependencies
+  - target: crates/simple_asn1
+    constraint: ^0.6
+    usage: possible
+    source: https://crates.io/api/v1/crates/jsonwebtoken/12.0.0/dependencies
+  - target: crates/zeroize
+    constraint: ^1.8.2
+    usage: runtime
+    source: https://crates.io/api/v1/crates/jsonwebtoken/12.0.0/dependencies
 id: "jsonwebtoken"
 name: "jsonwebtoken"
 kind: "package"

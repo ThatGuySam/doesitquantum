@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: This Go module provides Proton's implementation of OpenPGP and related cryptographic packages.
+description_source: https://pkg.go.dev/github.com/ProtonMail/go-crypto
+latest_known_version: v1.5.2
+latest_known_version_source: https://proxy.golang.org/github.com/!proton!mail/go-crypto/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: go/github.com/ProtonMail/go-crypto
 id: "github.com/ProtonMail/go-crypto"
 name: "github.com/ProtonMail/go-crypto"
 kind: "package"

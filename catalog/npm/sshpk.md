@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: A library for finding and using SSH public keys.
+description_source: https://registry.npmjs.org/sshpk/latest
+latest_known_version: 1.18.0
+latest_known_version_source: https://registry.npmjs.org/sshpk/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: npm/sshpk
 id: "sshpk"
 name: "sshpk"
 kind: "package"

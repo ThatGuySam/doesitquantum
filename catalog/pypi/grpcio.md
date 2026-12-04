@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: HTTP/2-based RPC framework.
+description_source: https://pypi.org/pypi/grpcio/json
+latest_known_version: 1.86.0
+latest_known_version_source: https://pypi.org/pypi/grpcio/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: pypi/grpcio
 id: "grpcio"
 name: "grpcio"
 kind: "package"

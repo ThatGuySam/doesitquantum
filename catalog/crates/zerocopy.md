@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Zerocopy makes zero-cost memory manipulation effortless.
+description_source: https://crates.io/api/v1/crates/zerocopy
+latest_known_version: 0.8.66
+latest_known_version_source: https://crates.io/api/v1/crates/zerocopy
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/zerocopy
+dependencies:
+  - target: crates/zerocopy-derive
+    constraint: =0.8.66
+    usage: possible
+    source: https://crates.io/api/v1/crates/zerocopy/0.8.66/dependencies
 id: "zerocopy"
 name: "zerocopy"
 kind: "package"

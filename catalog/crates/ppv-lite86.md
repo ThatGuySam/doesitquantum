@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Cross-platform cryptography-oriented low-level SIMD library.
+description_source: https://crates.io/api/v1/crates/ppv-lite86
+latest_known_version: 0.2.21
+latest_known_version_source: https://crates.io/api/v1/crates/ppv-lite86
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/ppv-lite86
+dependencies:
+  - target: crates/zerocopy
+    constraint: ^0.8.23
+    usage: runtime
+    source: https://crates.io/api/v1/crates/ppv-lite86/0.2.21/dependencies
 id: "ppv-lite86"
 name: "ppv-lite86"
 kind: "package"

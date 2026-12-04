@@ -1,5 +1,34 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Package zerolog provides a lightweight logging library dedicated to JSON logging.
+description_source: https://pkg.go.dev/github.com/rs/zerolog
+latest_known_version: v1.35.1
+latest_known_version_source: https://proxy.golang.org/github.com/rs/zerolog/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: go/github.com/rs/zerolog
+dependencies:
+  - target: go/github.com/coreos/go-systemd/v22
+    constraint: v22.7.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/rs/zerolog/@v/v1.35.1.mod
+  - target: go/github.com/mattn/go-colorable
+    constraint: v0.1.14
+    usage: possible
+    source: https://proxy.golang.org/github.com/rs/zerolog/@v/v1.35.1.mod
+  - target: go/github.com/pkg/errors
+    constraint: v0.9.1
+    usage: possible
+    source: https://proxy.golang.org/github.com/rs/zerolog/@v/v1.35.1.mod
+  - target: go/github.com/rs/xid
+    constraint: v1.6.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/rs/zerolog/@v/v1.35.1.mod
 id: "github.com/rs/zerolog"
 name: "github.com/rs/zerolog"
 kind: "package"

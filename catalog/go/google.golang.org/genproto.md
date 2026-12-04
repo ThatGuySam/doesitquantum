@@ -1,5 +1,118 @@
 ---
-schema_version: 1
+schema_version: 3
+description: IMPORTANT This repository is currently experimental.
+description_source: https://pkg.go.dev/google.golang.org/genproto
+latest_known_version: v0.0.0-20261202194610-22e8acf14972
+latest_known_version_source: https://proxy.golang.org/google.golang.org/genproto/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: A documented dependency provides network or public-key operations.
+aliases: []
+registry: go/google.golang.org/genproto
+dependencies:
+  - target: go/cloud.google.com/go/aiplatform
+    constraint: v1.127.1
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/cloud.google.com/go/appengine
+    constraint: v1.17.1
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/cloud.google.com/go/bigquery
+    constraint: v1.86.4
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/cloud.google.com/go/cloudtasks
+    constraint: v1.21.1
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/cloud.google.com/go/container
+    constraint: v1.56.1
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/cloud.google.com/go/containeranalysis
+    constraint: v0.21.1
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/cloud.google.com/go/dataflow
+    constraint: v0.18.1
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/cloud.google.com/go/dataproc/v2
+    constraint: v2.28.1
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/cloud.google.com/go/documentai
+    constraint: v1.52.0
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/cloud.google.com/go/domains
+    constraint: v0.18.1
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/cloud.google.com/go/iam
+    constraint: v1.15.1
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/cloud.google.com/go/language
+    constraint: v1.20.1
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/cloud.google.com/go/logging
+    constraint: v1.21.1
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/cloud.google.com/go/longrunning
+    constraint: v1.5.0
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/cloud.google.com/go/recommender
+    constraint: v1.21.1
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/cloud.google.com/go/securitycenter
+    constraint: v1.49.1
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/cloud.google.com/go/servicedirectory
+    constraint: v1.19.1
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/cloud.google.com/go/spanner
+    constraint: v1.96.2
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/cloud.google.com/go/video
+    constraint: v1.36.0
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/cloud.google.com/go/videointelligence
+    constraint: v1.19.1
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/github.com/golang/protobuf
+    constraint: v1.5.4
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/google.golang.org/genproto/googleapis/api
+    constraint: v0.0.0-20261123191846-1e707ab9fbc2
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/google.golang.org/genproto/googleapis/rpc
+    constraint: v0.0.0-20261123191846-1e707ab9fbc2
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/google.golang.org/grpc
+    constraint: v1.85.0
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
+  - target: go/google.golang.org/protobuf
+    constraint: v1.36.12
+    usage: possible
+    source: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261202194610-22e8acf14972.mod
 id: "google.golang.org/genproto"
 name: "google.golang.org/genproto"
 kind: "package"

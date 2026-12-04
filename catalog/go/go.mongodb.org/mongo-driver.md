@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: The MongoDB supported driver for Go.
+description_source: https://pkg.go.dev/go.mongodb.org/mongo-driver
+latest_known_version: v1.17.10
+latest_known_version_source: https://proxy.golang.org/go.mongodb.org/mongo-driver/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: go/go.mongodb.org/mongo-driver
 id: "go.mongodb.org/mongo-driver"
 name: "go.mongodb.org/mongo-driver"
 kind: "package"

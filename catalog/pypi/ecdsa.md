@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: ECDSA cryptographic signature library (pure python).
+description_source: https://pypi.org/pypi/ecdsa/json
+latest_known_version: 0.19.2
+latest_known_version_source: https://pypi.org/pypi/ecdsa/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: pypi/ecdsa
 id: "ecdsa"
 name: "ecdsa"
 kind: "package"

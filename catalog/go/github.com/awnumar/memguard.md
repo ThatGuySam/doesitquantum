@@ -1,5 +1,34 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Package memguard implements a secure software enclave for the storage of sensitive information in memory.
+description_source: https://pkg.go.dev/github.com/awnumar/memguard
+latest_known_version: v0.23.0
+latest_known_version_source: https://proxy.golang.org/github.com/awnumar/memguard/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: A documented dependency provides network or public-key operations.
+aliases: []
+registry: go/github.com/awnumar/memguard
+dependencies:
+  - target: go/github.com/awnumar/memcall
+    constraint: v0.4.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/awnumar/memguard/@v/v0.23.0.mod
+  - target: go/golang.org/x/crypto
+    constraint: v0.41.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/awnumar/memguard/@v/v0.23.0.mod
+  - target: go/golang.org/x/sys
+    constraint: v0.35.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/awnumar/memguard/@v/v0.23.0.mod
+  - target: go/lukechampine.com/frand
+    constraint: v1.5.1
+    usage: possible
+    source: https://proxy.golang.org/github.com/awnumar/memguard/@v/v0.23.0.mod
 id: "github.com/awnumar/memguard"
 name: "github.com/awnumar/memguard"
 kind: "package"

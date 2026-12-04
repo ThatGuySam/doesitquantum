@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Net::LDAP for Ruby (also called net-ldap) implements client access for the Lightweight Directory Access Protocol.
+description_source: https://rubygems.org/api/v1/gems/net-ldap.json
+latest_known_version: 0.21.0
+latest_known_version_source: https://rubygems.org/api/v1/gems/net-ldap.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: rubygems/net-ldap
 id: "net-ldap"
 name: "net-ldap"
 kind: "package"

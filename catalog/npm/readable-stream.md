@@ -1,5 +1,38 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Node.js Streams, a user-land copy of the stream library from Node.js.
+description_source: https://registry.npmjs.org/readable-stream/latest
+latest_known_version: 4.8.0
+latest_known_version_source: https://registry.npmjs.org/readable-stream/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: npm/readable-stream
+dependencies:
+  - target: npm/abort-controller
+    constraint: ^3.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/readable-stream/latest
+  - target: npm/buffer
+    constraint: ^6.0.3
+    usage: runtime
+    source: https://registry.npmjs.org/readable-stream/latest
+  - target: npm/events
+    constraint: ^3.3.0
+    usage: runtime
+    source: https://registry.npmjs.org/readable-stream/latest
+  - target: npm/process
+    constraint: ^0.11.10
+    usage: runtime
+    source: https://registry.npmjs.org/readable-stream/latest
+  - target: npm/string_decoder
+    constraint: ^1.3.0
+    usage: runtime
+    source: https://registry.npmjs.org/readable-stream/latest
 id: "readable-stream"
 name: "readable-stream"
 kind: "package"

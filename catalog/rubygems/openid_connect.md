@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: OpenID Connect Server and Client Library.
+description_source: https://rubygems.org/api/v1/gems/openid_connect.json
+latest_known_version: 2.5.0
+latest_known_version_source: https://rubygems.org/api/v1/gems/openid_connect.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: rubygems/openid_connect
 id: "openid_connect"
 name: "openid_connect"
 kind: "package"

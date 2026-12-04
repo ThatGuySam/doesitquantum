@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Fast multiple substring searching.
+description_source: https://crates.io/api/v1/crates/aho-corasick
+latest_known_version: 1.1.5
+latest_known_version_source: https://crates.io/api/v1/crates/aho-corasick
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/aho-corasick
+dependencies:
+  - target: crates/log
+    constraint: ^0.4.17
+    usage: possible
+    source: https://crates.io/api/v1/crates/aho-corasick/1.1.5/dependencies
+  - target: crates/memchr
+    constraint: ^2.4.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/aho-corasick/1.1.5/dependencies
 id: "aho-corasick"
 name: "aho-corasick"
 kind: "package"

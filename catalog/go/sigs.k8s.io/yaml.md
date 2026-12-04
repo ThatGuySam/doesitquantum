@@ -1,5 +1,34 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Kubernetes-sigs/yaml is a permanent fork of ghodss/yaml.
+description_source: https://pkg.go.dev/sigs.k8s.io/yaml
+latest_known_version: v1.6.0
+latest_known_version_source: https://proxy.golang.org/sigs.k8s.io/yaml/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: go/sigs.k8s.io/yaml
+dependencies:
+  - target: go/github.com/google/go-cmp
+    constraint: v0.5.9
+    usage: possible
+    source: https://proxy.golang.org/sigs.k8s.io/yaml/@v/v1.6.0.mod
+  - target: go/go.yaml.in/yaml/v2
+    constraint: v2.4.2
+    usage: possible
+    source: https://proxy.golang.org/sigs.k8s.io/yaml/@v/v1.6.0.mod
+  - target: go/go.yaml.in/yaml/v3
+    constraint: v3.0.3
+    usage: possible
+    source: https://proxy.golang.org/sigs.k8s.io/yaml/@v/v1.6.0.mod
+  - target: go/sigs.k8s.io/randfill
+    constraint: v1.0.0
+    usage: possible
+    source: https://proxy.golang.org/sigs.k8s.io/yaml/@v/v1.6.0.mod
 id: "sigs.k8s.io/yaml"
 name: "sigs.k8s.io/yaml"
 kind: "package"

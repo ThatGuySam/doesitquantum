@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Package term provides support functions for dealing with terminals, as commonly found on UNIX systems.
+description_source: https://pkg.go.dev/golang.org/x/term
+latest_known_version: v0.48.0
+latest_known_version_source: https://proxy.golang.org/golang.org/x/term/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: go/golang.org/x/term
+dependencies:
+  - target: go/golang.org/x/sys
+    constraint: v0.50.0
+    usage: possible
+    source: https://proxy.golang.org/golang.org/x/term/@v/v0.48.0.mod
 id: "golang.org/x/term"
 name: "golang.org/x/term"
 kind: "package"

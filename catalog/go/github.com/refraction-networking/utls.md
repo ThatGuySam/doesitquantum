@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Package tls partially implements TLS 1.2, as specified in RFC 5246, and TLS 1.3, as specified in RFC 8446.
+description_source: https://pkg.go.dev/github.com/refraction-networking/utls
+latest_known_version: v1.8.2
+latest_known_version_source: https://proxy.golang.org/github.com/refraction-networking/utls/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: go/github.com/refraction-networking/utls
 id: "github.com/refraction-networking/utls"
 name: "github.com/refraction-networking/utls"
 kind: "package"

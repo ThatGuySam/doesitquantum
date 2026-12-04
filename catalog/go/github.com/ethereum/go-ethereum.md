@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Package ethereum defines interfaces for interacting with Ethereum.
+description_source: https://pkg.go.dev/github.com/ethereum/go-ethereum
+latest_known_version: v1.17.11
+latest_known_version_source: https://proxy.golang.org/github.com/ethereum/go-ethereum/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: go/github.com/ethereum/go-ethereum
 id: "github.com/ethereum/go-ethereum"
 name: "github.com/ethereum/go-ethereum"
 kind: "package"

@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A very fast and expressive template engine.
+description_source: https://pypi.org/pypi/jinja2/json
+latest_known_version: 3.1.6
+latest_known_version_source: https://pypi.org/pypi/jinja2/json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: pypi/jinja2
+dependencies:
+  - target: pypi/babel
+    constraint: ">=2.7"
+    usage: possible
+    source: https://pypi.org/pypi/jinja2/json
+  - target: pypi/markupsafe
+    constraint: ">=2.0"
+    usage: runtime
+    source: https://pypi.org/pypi/jinja2/json
 id: "jinja2"
 name: "jinja2"
 kind: "package"

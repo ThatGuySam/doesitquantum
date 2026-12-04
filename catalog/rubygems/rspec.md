@@ -1,5 +1,30 @@
 ---
-schema_version: 1
+schema_version: 3
+description: BDD for Ruby.
+description_source: https://rubygems.org/api/v1/gems/rspec.json
+latest_known_version: 3.13.2
+latest_known_version_source: https://rubygems.org/api/v1/gems/rspec.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: rubygems/rspec
+dependencies:
+  - target: rubygems/rspec-core
+    constraint: ~> 3.13.0
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/rspec.json
+  - target: rubygems/rspec-expectations
+    constraint: ~> 3.13.0
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/rspec.json
+  - target: rubygems/rspec-mocks
+    constraint: ~> 3.13.0
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/rspec.json
 id: "rspec"
 name: "rspec"
 kind: "package"

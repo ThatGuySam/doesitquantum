@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Get the first path that exists on disk of multiple paths.
+description_source: https://registry.npmjs.org/locate-path/latest
+latest_known_version: 8.0.0
+latest_known_version_source: https://registry.npmjs.org/locate-path/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: npm/locate-path
+dependencies:
+  - target: npm/p-locate
+    constraint: ^6.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/locate-path/latest
 id: "locate-path"
 name: "locate-path"
 kind: "package"

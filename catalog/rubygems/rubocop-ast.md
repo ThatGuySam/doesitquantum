@@ -1,5 +1,34 @@
 ---
-schema_version: 1
+schema_version: 3
+description: RuboCop's Node and NodePattern classes.
+description_source: https://rubygems.org/api/v1/gems/rubocop-ast.json
+latest_known_version: 1.54.0
+latest_known_version_source: https://rubygems.org/api/v1/gems/rubocop-ast.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: rubygems/rubocop-ast
+dependencies:
+  - target: rubygems/ast
+    constraint: ~> 2.4
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/rubocop-ast.json
+  - target: rubygems/parser
+    constraint: ">= 3.3.7.2"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/rubocop-ast.json
+  - target: rubygems/prism
+    constraint: ">= 1.7"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/rubocop-ast.json
+  - target: rubygems/racc
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v1/gems/rubocop-ast.json
 id: "rubocop-ast"
 name: "rubocop-ast"
 kind: "package"

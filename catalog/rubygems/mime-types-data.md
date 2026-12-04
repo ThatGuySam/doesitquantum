@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Mime-types-data provides a registry for information about MIME media type definitions.
+description_source: https://rubygems.org/api/v1/gems/mime-types-data.json
+latest_known_version: 3.2026.1202
+latest_known_version_source: https://rubygems.org/api/v1/gems/mime-types-data.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: rubygems/mime-types-data
+dependencies: []
 id: "mime-types-data"
 name: "mime-types-data"
 kind: "package"

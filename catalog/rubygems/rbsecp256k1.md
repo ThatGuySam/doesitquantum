@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Native extension gem for secp256k1 ECDSA and Schnorr signatures.
+description_source: https://rubygems.org/api/v1/gems/rbsecp256k1.json
+latest_known_version: 6.0.2
+latest_known_version_source: https://rubygems.org/api/v1/gems/rbsecp256k1.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: rubygems/rbsecp256k1
 id: "rbsecp256k1"
 name: "rbsecp256k1"
 kind: "package"

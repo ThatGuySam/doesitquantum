@@ -1,5 +1,18 @@
 ---
-schema_version: 1
+schema_version: 3
+description: A regular expression to match all Emoji-only symbols as per the Unicode Standard.
+description_source: https://registry.npmjs.org/emoji-regex/latest
+latest_known_version: 11.0.0
+latest_known_version_source: https://registry.npmjs.org/emoji-regex/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The documented operation does not open network connections or use public keys.
+aliases: []
+registry: npm/emoji-regex
+dependencies: []
 id: "emoji-regex"
 name: "emoji-regex"
 kind: "package"

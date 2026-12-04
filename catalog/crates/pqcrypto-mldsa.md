@@ -1,5 +1,42 @@
 ---
-schema_version: 2
+schema_version: 3
+description: This Rust crate implements the ML-DSA digital signature algorithm.
+description_source: https://crates.io/api/v1/crates/pqcrypto-mldsa
+latest_known_version: 0.1.2
+latest_known_version_source: https://crates.io/api/v1/crates/pqcrypto-mldsa
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: crates/pqcrypto-mldsa
+dependencies:
+  - target: crates/libc
+    constraint: ^0.2.0
+    usage: runtime
+    source: https://crates.io/api/v1/crates/pqcrypto-mldsa/0.1.2/dependencies
+  - target: crates/paste
+    constraint: ^1.0
+    usage: runtime
+    source: https://crates.io/api/v1/crates/pqcrypto-mldsa/0.1.2/dependencies
+  - target: crates/pqcrypto-internals
+    constraint: ^0.2.6
+    usage: runtime
+    source: https://crates.io/api/v1/crates/pqcrypto-mldsa/0.1.2/dependencies
+  - target: crates/pqcrypto-traits
+    constraint: ^0.3.5
+    usage: runtime
+    source: https://crates.io/api/v1/crates/pqcrypto-mldsa/0.1.2/dependencies
+  - target: crates/serde
+    constraint: ^1.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/pqcrypto-mldsa/0.1.2/dependencies
+  - target: crates/serde-big-array
+    constraint: ^0.5.1
+    usage: possible
+    source: https://crates.io/api/v1/crates/pqcrypto-mldsa/0.1.2/dependencies
 id: "pqcrypto-mldsa"
 name: "pqcrypto-mldsa"
 kind: "package"

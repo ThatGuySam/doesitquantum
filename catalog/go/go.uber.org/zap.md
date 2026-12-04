@@ -1,5 +1,34 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Package zap provides fast, structured, leveled logging.
+description_source: https://pkg.go.dev/go.uber.org/zap
+latest_known_version: v1.28.0
+latest_known_version_source: https://proxy.golang.org/go.uber.org/zap/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: go/go.uber.org/zap
+dependencies:
+  - target: go/github.com/stretchr/testify
+    constraint: v1.8.1
+    usage: possible
+    source: https://proxy.golang.org/go.uber.org/zap/@v/v1.28.0.mod
+  - target: go/go.uber.org/goleak
+    constraint: v1.3.0
+    usage: possible
+    source: https://proxy.golang.org/go.uber.org/zap/@v/v1.28.0.mod
+  - target: go/go.uber.org/multierr
+    constraint: v1.10.0
+    usage: possible
+    source: https://proxy.golang.org/go.uber.org/zap/@v/v1.28.0.mod
+  - target: go/go.yaml.in/yaml/v3
+    constraint: v3.0.4
+    usage: possible
+    source: https://proxy.golang.org/go.uber.org/zap/@v/v1.28.0.mod
 id: "go.uber.org/zap"
 name: "go.uber.org/zap"
 kind: "package"

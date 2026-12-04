@@ -1,5 +1,22 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Typenum is a Rust library for type-level numbers evaluated at compile time.
+description_source: https://crates.io/api/v1/crates/typenum
+latest_known_version: 1.20.1
+latest_known_version_source: https://crates.io/api/v1/crates/typenum
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: crates/typenum
+dependencies:
+  - target: crates/scale-info
+    constraint: ^1.0
+    usage: possible
+    source: https://crates.io/api/v1/crates/typenum/1.20.1/dependencies
 id: "typenum"
 name: "typenum"
 kind: "package"

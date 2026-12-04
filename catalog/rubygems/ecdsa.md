@@ -1,5 +1,18 @@
 ---
-schema_version: 2
+schema_version: 3
+description: This gem implements the Ellipctic Curve Digital Signature Algorithm (ECDSA) almost entirely in pure Ruby.
+description_source: https://rubygems.org/api/v1/gems/ecdsa.json
+latest_known_version: 1.2.0
+latest_known_version_source: https://rubygems.org/api/v1/gems/ecdsa.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: rubygems/ecdsa
+dependencies: []
 id: "ecdsa"
 name: "ecdsa"
 kind: "package"

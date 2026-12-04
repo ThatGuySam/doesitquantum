@@ -1,5 +1,26 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Trace the original position through a source map.
+description_source: https://registry.npmjs.org/@jridgewell%2Ftrace-mapping/latest
+latest_known_version: 0.3.31
+latest_known_version_source: https://registry.npmjs.org/@jridgewell%2Ftrace-mapping/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: npm/@jridgewell/trace-mapping
+dependencies:
+  - target: npm/@jridgewell/resolve-uri
+    constraint: ^3.1.0
+    usage: runtime
+    source: https://registry.npmjs.org/@jridgewell%2Ftrace-mapping/latest
+  - target: npm/@jridgewell/sourcemap-codec
+    constraint: ^1.4.14
+    usage: runtime
+    source: https://registry.npmjs.org/@jridgewell%2Ftrace-mapping/latest
 id: "@jridgewell/trace-mapping"
 name: "@jridgewell/trace-mapping"
 kind: "package"

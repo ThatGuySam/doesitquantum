@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Package circl provides a collection of cryptographic primitives.
+description_source: https://pkg.go.dev/github.com/cloudflare/circl
+latest_known_version: v1.6.5
+latest_known_version_source: https://proxy.golang.org/github.com/cloudflare/circl/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: go/github.com/cloudflare/circl
 id: "github.com/cloudflare/circl"
 name: "github.com/cloudflare/circl"
 kind: "package"

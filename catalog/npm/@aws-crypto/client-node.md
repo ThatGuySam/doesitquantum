@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: The *client-node* module includes all of the modules you need to use the AWS Encryption SDK for JavaScript with Node.js.
+description_source: https://registry.npmjs.org/@aws-crypto%2Fclient-node/latest
+latest_known_version: 5.0.2
+latest_known_version_source: https://registry.npmjs.org/@aws-crypto%2Fclient-node/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: npm/@aws-crypto/client-node
 id: "@aws-crypto/client-node"
 name: "@aws-crypto/client-node"
 kind: "package"

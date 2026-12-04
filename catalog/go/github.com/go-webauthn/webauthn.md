@@ -1,5 +1,54 @@
 ---
-schema_version: 2
+schema_version: 3
+description: This library.
+description_source: https://pkg.go.dev/github.com/go-webauthn/webauthn
+latest_known_version: v0.18.2
+latest_known_version_source: https://proxy.golang.org/github.com/go-webauthn/webauthn/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: go/github.com/go-webauthn/webauthn
+dependencies:
+  - target: go/github.com/fxamacker/cbor/v2
+    constraint: v2.9.4
+    usage: possible
+    source: https://proxy.golang.org/github.com/go-webauthn/webauthn/@v/v0.18.2.mod
+  - target: go/github.com/go-viper/mapstructure/v2
+    constraint: v2.5.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/go-webauthn/webauthn/@v/v0.18.2.mod
+  - target: go/github.com/go-webauthn/x
+    constraint: v0.3.1
+    usage: possible
+    source: https://proxy.golang.org/github.com/go-webauthn/webauthn/@v/v0.18.2.mod
+  - target: go/github.com/golang-jwt/jwt/v5
+    constraint: v5.3.1
+    usage: possible
+    source: https://proxy.golang.org/github.com/go-webauthn/webauthn/@v/v0.18.2.mod
+  - target: go/github.com/google/go-tpm
+    constraint: v0.9.8
+    usage: possible
+    source: https://proxy.golang.org/github.com/go-webauthn/webauthn/@v/v0.18.2.mod
+  - target: go/github.com/google/uuid
+    constraint: v1.6.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/go-webauthn/webauthn/@v/v0.18.2.mod
+  - target: go/github.com/stretchr/testify
+    constraint: v1.12.1
+    usage: possible
+    source: https://proxy.golang.org/github.com/go-webauthn/webauthn/@v/v0.18.2.mod
+  - target: go/github.com/tinylib/msgp
+    constraint: v1.6.4
+    usage: possible
+    source: https://proxy.golang.org/github.com/go-webauthn/webauthn/@v/v0.18.2.mod
+  - target: go/go.uber.org/mock
+    constraint: v0.6.0
+    usage: possible
+    source: https://proxy.golang.org/github.com/go-webauthn/webauthn/@v/v0.18.2.mod
 id: "github.com/go-webauthn/webauthn"
 name: "github.com/go-webauthn/webauthn"
 kind: "package"

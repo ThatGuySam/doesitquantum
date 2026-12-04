@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Databases on Rails.
+description_source: https://rubygems.org/api/v1/gems/activerecord.json
+latest_known_version: 8.1.4.1
+latest_known_version_source: https://rubygems.org/api/v1/gems/activerecord.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
+registry: rubygems/activerecord
 id: "activerecord"
 name: "activerecord"
 kind: "package"

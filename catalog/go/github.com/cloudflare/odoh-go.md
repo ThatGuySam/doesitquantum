@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: This library implements draft -06 of Oblivious DoH.
+description_source: https://pkg.go.dev/github.com/cloudflare/odoh-go
+latest_known_version: v1.0.0
+latest_known_version_source: https://proxy.golang.org/github.com/cloudflare/odoh-go/@latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: go/github.com/cloudflare/odoh-go
 id: "github.com/cloudflare/odoh-go"
 name: "github.com/cloudflare/odoh-go"
 kind: "package"

@@ -1,5 +1,42 @@
 ---
-schema_version: 1
+schema_version: 3
+description: Yargs the modern, pirate-themed, successor to optimist.
+description_source: https://registry.npmjs.org/yargs/latest
+latest_known_version: 18.2.0
+latest_known_version_source: https://registry.npmjs.org/yargs/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The available metadata leaves runtime network or public-key use unresolved.
+aliases: []
+registry: npm/yargs
+dependencies:
+  - target: npm/cliui
+    constraint: ^9.0.1
+    usage: runtime
+    source: https://registry.npmjs.org/yargs/latest
+  - target: npm/escalade
+    constraint: ^3.1.1
+    usage: runtime
+    source: https://registry.npmjs.org/yargs/latest
+  - target: npm/get-caller-file
+    constraint: ^2.0.5
+    usage: runtime
+    source: https://registry.npmjs.org/yargs/latest
+  - target: npm/string-width
+    constraint: ^8.2.1
+    usage: runtime
+    source: https://registry.npmjs.org/yargs/latest
+  - target: npm/y18n
+    constraint: ^5.0.5
+    usage: runtime
+    source: https://registry.npmjs.org/yargs/latest
+  - target: npm/yargs-parser
+    constraint: ^22.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/yargs/latest
 id: "yargs"
 name: "yargs"
 kind: "package"

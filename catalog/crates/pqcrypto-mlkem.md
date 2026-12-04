@@ -1,5 +1,17 @@
 ---
-schema_version: 2
+schema_version: 3
+description: This Rust crate implements the ML-KEM key encapsulation algorithm.
+description_source: https://crates.io/api/v1/crates/pqcrypto-mlkem
+latest_known_version: 0.1.1
+latest_known_version_source: https://crates.io/api/v1/crates/pqcrypto-mlkem
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
+registry: crates/pqcrypto-mlkem
 id: "pqcrypto-mlkem"
 name: "pqcrypto-mlkem"
 kind: "package"
