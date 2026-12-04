@@ -52,6 +52,12 @@ scope_sources:
     quote: '"name":"openssl","req":"^0.10.75"'
     published: null
     accessed: '2026-12-03'
+  - id: windows-schannel
+    url: https://docs.rs/native-tls/0.2.18/native_tls/
+    title: native-tls platform providers
+    published: null
+    accessed: '2026-12-03'
+    quote: This crate uses SChannel on Windows
 scopes:
   - id: tls
     label: Rust native TLS on supported platforms
@@ -100,7 +106,7 @@ scopes:
         applies_when: Inspect the target platform and the loaded TLS backend.
         feature: Windows Schannel backend
         source_refs:
-          - key-exchange-1
+          - windows-schannel
         selection: eligible
         evaluation:
           status: unresolved

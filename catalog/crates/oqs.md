@@ -49,7 +49,7 @@ scope_sources:
   - id: oqs-native
     url: https://docs.rs/oqs/latest/oqs/
     title: oqs Rust binding
-    quote: Rust bindings for liboqs
+    quote: Friendly bindings to liboqs
     published: null
     accessed: '2026-12-03'
 scopes:
