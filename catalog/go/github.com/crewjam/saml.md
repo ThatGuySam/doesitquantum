@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "github.com/crewjam/saml"
 name: "github.com/crewjam/saml"
 kind: "package"
@@ -32,6 +32,46 @@ signatures:
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: file-encryption
+scope_sources:
+  - url: https://raw.githubusercontent.com/crewjam/saml/main/service_provider.go
+    title: raw.githubusercontent.com · service_provider.go
+    published: null
+    accessed: '2026-12-03'
+    quote: RSA-OAEP-MGF1P with a SHA-1 digest
+    id: key-exchange-1
+  - url: https://github.com/crewjam/saml
+    title: crewjam/saml repository description
+    published: null
+    accessed: '2026-12-03'
+    quote: SAML library for go
+    id: signatures-1
+scopes:
+  - id: file-encryption
+    label: SAML signing and assertion encryption
+    operation: file-encryption
+    plane: at-rest
+    applies_when: Review the package’s key exchange and signature paths where it is used.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: not-pq
+        note: The encrypted assertion path uses RSA-OAEP key transport.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Review the package’s key exchange and signature paths where it is used.

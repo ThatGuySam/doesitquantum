@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "gcp-cli"
 name: "gcloud CLI transport"
 kind: "cloud-service"
@@ -31,6 +31,50 @@ responsibility: "customer-configured"
 docs_url: "https://docs.cloud.google.com/sdk/gcloud/reference/topic/startup"
 docs_title: "gcloud topic startup | Google Cloud SDK | Google Cloud Documentation"
 how_to_check: "Check the installed CLI interpreter and TLS build before treating SDK guarantees as gcloud guarantees."
+headline_scope: tls
+scope_sources:
+- url: https://docs.cloud.google.com/sdk/gcloud/reference/topic/startup
+  title: gcloud topic startup | Google Cloud SDK | Google Cloud Documentation
+  published: null
+  accessed: '2026-12-03'
+  quote: Python interpreter selection and environment variables.
+  id: key-exchange-1
+scopes:
+- id: tls
+  label: gcloud outbound HTTPS
+  operation: tls
+  plane: data
+  applies_when: Check the installed CLI interpreter and TLS build before treating SDK guarantees as gcloud guarantees.
+  roles:
+  - client
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  claims:
+  - role: client
+    capability: key_exchange
+    status: unknown
+    note: The CLI can select a different Python interpreter, so the deployed TLS group is undetermined.
+    source_refs:
+    - key-exchange-1
+  dependency_review:
+    key_exchange: partial
+    signatures: unreviewed
+  requirements:
+  - id: requirement-1
+    role: client
+    capability: key_exchange
+    group: python
+    target: runtime/python
+    version_constraint: Installed gcloud interpreter
+    applies_when: Check the installed CLI interpreter and TLS build before treating SDK guarantees as gcloud guarantees.
+    feature: gcloud Python runtime selection
+    source_refs:
+    - key-exchange-1
+    selection: unresolved
+    evaluation:
+      status: unresolved
+      note: The installation can select different Python builds and their SSL libraries.
 ---
 
 Check the installed CLI interpreter and TLS build before treating SDK guarantees as gcloud guarantees.

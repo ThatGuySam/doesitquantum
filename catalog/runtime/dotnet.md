@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "dotnet"
 name: ".NET"
 kind: "runtime"
@@ -8,16 +8,21 @@ vendor: "Microsoft"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: "needs-info"
   since_version: null
-  algorithm: null
-  note: "inherits from: schannel on Windows or openssl on Linux; 8, 9 and 10 have platform-specific TLS behavior; 10 separately exposes an MLKem API."
+  algorithm: "X25519MLKEM768"
+  note: "SslStream inherits the system TLS provider. On Linux with stock OpenSSL 3.5 and default groups the library offers the hybrid; the .NET release alone does not identify the provider, policy or peer."
   sources:
     - url: "https://learn.microsoft.com/en-us/dotnet/core/extensions/sslstream-troubleshooting"
-      title: "Troubleshoot SslStream authentication issues - .NET | Microsoft Learn"
+      title: "Troubleshoot SslStream authentication issues"
       published: null
       accessed: "2026-12-03"
-      quote: "Schannel on Windows) or low-level system libraries (like OpenSSL on Linux)"
+      quote: "interop with either the OS API (such as Schannel on Windows) or low-level system libraries (like OpenSSL on Linux)"
+    - url: "https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/"
+      title: "OpenSSL 3.5 supported TLS groups"
+      published: null
+      accessed: "2026-12-03"
+      quote: "The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares."
 signatures:
   status: "pq-opt-in"
   since_version: "10"
@@ -42,6 +47,116 @@ statements:
     accessed: "2026-12-03"
     kind: "release-notes"
     quote: ".NET 10 includes support for three new asymmetric algorithms: ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FIPS 205)."
+  - url: "https://learn.microsoft.com/en-us/dotnet/standard/security/cross-platform-cryptography"
+    title: "Cross-platform cryptography in .NET"
+    published: null
+    accessed: "2026-12-03"
+    quote: "MLDsaOpenSsl: OpenSSL 3.5.0+"
+    publisher: "Microsoft"
+    kind: "documentation"
+headline_scope: tls
+scope_sources:
+  - url: https://learn.microsoft.com/en-us/dotnet/core/extensions/sslstream-troubleshooting
+    title: Troubleshoot SslStream authentication issues - .NET | Microsoft Learn
+    published: null
+    accessed: '2026-12-03'
+    quote: Schannel on Windows) or low-level system libraries (like OpenSSL on Linux)
+    id: key-exchange-1
+  - url: https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/libraries
+    title: What's new in .NET libraries for .NET 10 | Microsoft Learn
+    published: null
+    accessed: '2026-12-03'
+    quote: '.NET 10 includes support for three new asymmetric algorithms: ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FIPS 205).'
+    id: signatures-1
+scopes:
+  - id: tls
+    label: .NET SslStream TLS
+    operation: tls
+    plane: data
+    applies_when: The platform TLS implementation used by SslStream on the installed .NET build.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: needs-info
+        note: The TLS implementation varies by OS and by the active platform provider.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+      - role: server
+        capability: key_exchange
+        status: needs-info
+        note: The TLS implementation varies by OS and by the active platform provider.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: system-tls
+        target: tool/schannel
+        version_constraint: Installed Windows Schannel build
+        applies_when: The platform TLS implementation used by SslStream on the installed .NET build.
+        feature: Windows SslStream provider
+        source_refs:
+          - key-exchange-1
+        selection: eligible
+        evaluation:
+          status: unresolved
+          note: Determine the servicing level and group policy.
+      - id: requirement-2
+        role: client
+        capability: key_exchange
+        group: system-tls
+        target: tool/openssl
+        version_constraint: OpenSSL 3.5 or later
+        applies_when: The platform TLS implementation used by SslStream on the installed .NET build.
+        feature: Selected OpenSSL TLS implementation
+        source_refs:
+          - key-exchange-1
+        selection: eligible
+        evaluation:
+          status: unresolved
+          note: Check the Linux system library and effective TLS group list.
+  - id: mldsa-api
+    label: .NET 10 ML-DSA API
+    operation: signing
+    plane: data
+    applies_when: An application invoking the .NET 10 ML-DSA API on a platform where IsSupported is true.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: signatures
+        status: pq-opt-in
+        note: Use supported System.Security.Cryptography types on a capable platform.
+        basis: primary
+        since_version: '10'
+        algorithm: ML-DSA, SLH-DSA
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check both the OS TLS provider and the PQ API’s IsSupported property.
@@ -49,3 +164,4 @@ Check both the OS TLS provider and the PQ API’s IsSupported property.
 ## Official statements
 
 - [What&#39;s new in .NET libraries for .NET 10](<https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/libraries>) · read 2026-12-03
+- [Cross-platform cryptography in .NET](<https://learn.microsoft.com/en-us/dotnet/standard/security/cross-platform-cryptography>) · read 2026-12-03

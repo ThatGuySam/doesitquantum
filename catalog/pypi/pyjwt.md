@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "pyjwt"
 name: "pyjwt"
 kind: "package"
@@ -37,6 +37,75 @@ signatures:
 summary: "Check JWS signing and verification where this dependency is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: token-signing
+scope_sources:
+  - url: https://pypi.org/pypi/pyjwt/json
+    title: PyPI publisher metadata for pyjwt
+    published: null
+    accessed: '2026-12-03'
+    quote: JSON Web Token implementation in Python
+    id: key-exchange-1
+  - url: https://pyjwt.readthedocs.io/en/stable/algorithms.html
+    title: pyjwt.readthedocs.io · Digital Signature Algorithms
+    published: null
+    accessed: '2026-12-03'
+    quote: 'This library currently supports:'
+    id: signatures-1
+  - url: https://github.com/jpadilla/pyjwt/pull/1256
+    title: Open upstream tracker
+    published: '2026-11-20'
+    accessed: '2026-12-03'
+    quote: Add support for ML-DSA
+    id: signatures-2
+  - id: registry-1
+    url: https://pypi.org/pypi/pyjwt/2.15.1/json
+    title: pyjwt 2.15.1 registry dependency declaration
+    quote: cryptography>=3.4.0
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: token-signing
+    label: JWT signing and verification
+    operation: token-signing
+    plane: data
+    applies_when: Check JWS signing and verification where this dependency is used.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - signatures-2
+      - registry-1
+    claims:
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: The released signature list contains classical and symmetric algorithms.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: partial
+    requirements:
+      - id: requirement-1
+        role: local
+        capability: signatures
+        group: cryptography
+        target: pypi/cryptography
+        version_constraint: cryptography>=3.4.0; extra == "crypto"
+        applies_when: Check JWS signing and verification where this dependency is used.
+        feature: Optional asymmetric JWT signing provider
+        source_refs:
+          - registry-1
+        selection: eligible
+        evaluation:
+          status: unresolved
+          note: The 2.15.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check JWS signing and verification where this dependency is used.

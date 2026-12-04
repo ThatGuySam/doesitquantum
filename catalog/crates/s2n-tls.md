@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "s2n-tls"
 name: "s2n-tls"
 kind: "package"
@@ -37,6 +37,83 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://github.com/aws/s2n-tls/releases/tag/v1.5.6
+    title: aws/s2n-tls v1.5.6 release notes
+    published: '2024-10-23'
+    accessed: '2026-12-03'
+    quote: Add new MLKEM TLS Policies
+    id: key-exchange-1
+  - url: https://docs.rs/crate/s2n-tls-sys/0.3.20/source/lib/tls/s2n_signature_scheme.c
+    title: docs.rs · s2n_signature_scheme.c
+    published: null
+    accessed: '2026-12-03'
+    quote: ML-DSA
+    id: signatures-1
+  - url: https://github.com/aws/s2n-tls/releases/tag/v1.5.19
+    title: aws/s2n-tls v1.5.19 release notes
+    published: '2025-05-22'
+    accessed: '2026-12-03'
+    quote: Adds support for post-quantum ML-DSA certificates
+    id: signatures-2
+scopes:
+  - id: tls
+    label: s2n TLS configured hybrid policy
+    operation: tls
+    plane: data
+    applies_when: The native s2n TLS build linked by the crate, with a compatible ML-KEM policy and credentials.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-opt-in
+        note: Upstream native v1.5.6 added ML-KEM security policies and coincides with Rust 0.3.5. Select a compatible policy and provider.
+        basis: primary
+        since_version: 0.3.5
+        algorithm: hybrid ML-KEM
+        source_refs:
+          - key-exchange-1
+      - role: client
+        capability: signatures
+        status: pq-opt-in
+        note: Select a compatible provider and certificate policy. Native s2n-tls v1.5.19 added the support.
+        basis: primary
+        since_version: 0.3.20
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+          - signatures-2
+      - role: server
+        capability: key_exchange
+        status: pq-opt-in
+        note: Upstream native v1.5.6 added ML-KEM security policies and coincides with Rust 0.3.5. Select a compatible policy and provider.
+        basis: primary
+        since_version: 0.3.5
+        algorithm: hybrid ML-KEM
+        source_refs:
+          - key-exchange-1
+      - role: server
+        capability: signatures
+        status: pq-opt-in
+        note: Select a compatible provider and certificate policy. Native s2n-tls v1.5.19 added the support.
+        basis: primary
+        since_version: 0.3.20
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

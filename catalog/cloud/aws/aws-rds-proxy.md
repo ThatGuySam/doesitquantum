@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "aws-rds-proxy"
 name: "RDS Proxy client TLS"
 kind: "cloud-service"
@@ -39,6 +39,39 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "RDS Proxy currently does not support hybrid post-quantum named groups."
+headline_scope: tls
+scope_sources:
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html
+  title: RDS Proxy concepts and terminology - Amazon Relational Database Service
+  published: null
+  accessed: '2026-12-03'
+  quote: RDS Proxy currently does not support hybrid post-quantum named groups.
+  id: key-exchange-1
+scopes:
+- id: tls
+  label: RDS Proxy database TLS listener
+  operation: tls
+  plane: data
+  applies_when: The managed RDS Proxy endpoint and its published supported key exchange groups.
+  roles:
+  - server
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  claims:
+  - role: server
+    capability: key_exchange
+    status: not-pq
+    note: The managed RDS Proxy endpoint and its published supported key exchange groups.
+    basis: primary
+    since_version: null
+    algorithm: null
+    source_refs:
+    - key-exchange-1
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Evaluate a direct database connection if hybrid key exchange is required.

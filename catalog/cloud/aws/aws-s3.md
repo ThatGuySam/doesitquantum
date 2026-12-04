@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "aws-s3"
 name: "S3 regional, S3 Tables and S3 Express One Zone"
 kind: "cloud-service"
@@ -49,6 +49,47 @@ statements:
     accessed: "2026-12-03"
     kind: "announcement"
     quote: "Post-quantum TLS key exchange for Amazon S3 is available for all clients configured to use the ML-KEM key exchange algorithm, where you receive the benefits of the post-quantum TLS key exchange."
+headline_scope: tls
+scope_sources:
+- url: https://aws.amazon.com/about-aws/whats-new/2025/11/s3-post-quantum-tls-key-exchange-endpoints/
+  title: Amazon S3 now supports post-quantum TLS key exchange on S3 endpoints - AWS
+  published: '2025-11-19'
+  accessed: '2026-12-03'
+  quote: available for all clients configured to use the ML-KEM key exchange algorithm
+  id: key-exchange-1
+- url: https://docs.aws.amazon.com/general/latest/gr/s3.html
+  title: Amazon S3 endpoints and quotas
+  published: null
+  accessed: '2026-12-03'
+  quote: s3tables.us-east-2.amazonaws.com
+  id: key-exchange-2
+scopes:
+- id: tls
+  label: S3 endpoint HTTPS
+  operation: tls
+  plane: data
+  applies_when: The documented S3 public endpoint set, when a client offers the hybrid group.
+  roles:
+  - server
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  - key-exchange-2
+  claims:
+  - role: server
+    capability: key_exchange
+    status: pq-default
+    note: The documented S3 public endpoint set, when a client offers the hybrid group.
+    basis: primary
+    since_version: '2025-11-19'
+    algorithm: Hybrid ML-KEM
+    source_refs:
+    - key-exchange-1
+    - key-exchange-2
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Upgrade the client used for data uploads and downloads on these endpoints.

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "gorm.io/driver/postgres"
 name: "gorm.io/driver/postgres"
 kind: "package"
@@ -32,6 +32,64 @@ signatures:
 summary: "Check pgx through database/sql for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://github.com/go-gorm/postgres
+    title: go-gorm/postgres repository description
+    published: null
+    accessed: '2026-12-03'
+    quote: GORM PostgreSQL driver
+    id: key-exchange-1
+  - url: https://github.com/go-gorm/postgres
+    title: go-gorm/postgres repository description
+    published: null
+    accessed: '2026-12-03'
+    quote: GORM PostgreSQL driver
+    id: signatures-1
+  - id: registry-1
+    url: https://proxy.golang.org/gorm.io/driver/postgres/@v/v1.6.3.mod
+    title: gorm.io/driver/postgres v1.6.3 registry dependency declaration
+    quote: github.com/jackc/pgx/v5 v5.10.0
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: GORM PostgreSQL driver TLS
+    operation: tls
+    plane: data
+    applies_when: Check pgx through database/sql for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from pgx through database/sql.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: v5
+        target: go/github.com/jackc/pgx/v5
+        version_constraint: v5.10.0
+        applies_when: Check pgx through database/sql for the effective algorithms.
+        feature: Database connection driver
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The v1.6.3 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check pgx through database/sql for the effective algorithms.

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "botan"
 name: "Botan"
 kind: "software"
@@ -47,6 +47,91 @@ statements:
     accessed: "2026-12-03"
     kind: "release-notes"
     quote: "In TLS enable the hybrid x25519/ML-KEM-768 post quantum secure key exchange by default for clients and servers."
+headline_scope: tls
+scope_sources:
+  - url: https://botan.randombit.net/news.html
+    title: Botan 3.7.0 release notes
+    published: '2025-02-04'
+    accessed: '2026-12-03'
+    quote: by default for clients and servers
+    id: key-exchange-1
+  - url: https://botan.randombit.net/handbook/api_ref/tls.html
+    title: Botan TLS policies
+    published: null
+    accessed: '2026-12-03'
+    quote: X25519MLKEM768
+    id: key-exchange-2
+  - url: https://botan.randombit.net/news.html
+    title: Botan 3.6.0 release notes
+    published: null
+    accessed: '2026-12-03'
+    quote: Add support for FIPS 204 ML-DSA
+    id: signatures-1
+scopes:
+  - id: tls
+    label: Botan TLS default group policy
+    operation: tls
+    plane: data
+    applies_when: The Botan TLS release with hybrid groups enabled by default for clients and servers.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: The application must use Botan’s TLS stack with a policy permitting this group, and the peer must negotiate it. Classical groups remain available.
+        basis: primary
+        since_version: 3.7.0
+        algorithm: X25519MLKEM768
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        note: The application must use Botan’s TLS stack with a policy permitting this group, and the peer must negotiate it. Classical groups remain available.
+        basis: primary
+        since_version: 3.7.0
+        algorithm: X25519MLKEM768
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: mldsa-api
+    label: Botan ML-DSA primitive
+    operation: signing
+    plane: data
+    applies_when: Botan enables hybrid key exchange in its default TLS client and server policy. Applications can also use its post-quantum signature APIs.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - signatures-1
+    claims:
+      - role: local
+        capability: signatures
+        status: pq-opt-in
+        note: Callers select the signature algorithm and use compatible keys. This rating covers the cryptographic APIs.
+        basis: primary
+        since_version: 3.6.0
+        algorithm: ML-DSA and SLH-DSA
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Botan enables hybrid key exchange in its default TLS client and server policy. Applications can also use its post-quantum signature APIs.

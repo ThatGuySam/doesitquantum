@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "crypto/mldsa"
 name: "crypto/mldsa"
 kind: "package"
@@ -32,6 +32,55 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: primitive-api
+scope_sources:
+  - url: https://raw.githubusercontent.com/golang/go/go1.27.0/src/crypto/mldsa/mldsa.go
+    title: raw.githubusercontent.com · mldsa.go
+    published: null
+    accessed: '2026-12-03'
+    quote: Package mldsa implements the post-quantum ML-DSA signature scheme
+    id: key-exchange-1
+  - url: https://go.dev/doc/go1.27#crypto_mldsa
+    title: go.dev · crypto_mldsa
+    published: null
+    accessed: '2026-12-03'
+    quote: package implements the post-quantum ML-DSA signature
+    id: signatures-1
+scopes:
+  - id: primitive-api
+    label: Local public-key cryptography APIs
+    operation: primitive-api
+    plane: data
+    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: not-applicable
+        note: Check the recorded algorithm, minimum version and provider for the feature you use.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+      - role: local
+        capability: signatures
+        status: pq-opt-in
+        note: Go applications must call the ML-DSA API.
+        basis: primary
+        since_version: '1.27'
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

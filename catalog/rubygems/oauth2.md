@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "oauth2"
 name: "oauth2"
 kind: "package"
@@ -32,6 +32,64 @@ signatures:
 summary: "Check Faraday and its selected adapter for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://rubygems.org/api/v1/gems/oauth2.json
+    title: RubyGems publisher metadata for oauth2
+    published: null
+    accessed: '2026-12-03'
+    quote: 🔐 A Ruby wrapper for the OAuth 2.0 Authorization Framework, including the OAuth 2.1 draft spec, and OpenID Connect (OIDC)
+    id: key-exchange-1
+  - url: https://rubygems.org/api/v1/gems/oauth2.json
+    title: RubyGems publisher metadata for oauth2
+    published: null
+    accessed: '2026-12-03'
+    quote: 🔐 A Ruby wrapper for the OAuth 2.0 Authorization Framework, including the OAuth 2.1 draft spec, and OpenID Connect (OIDC)
+    id: signatures-1
+  - id: registry-1
+    url: https://rubygems.org/api/v2/rubygems/oauth2/versions/2.1.0.json
+    title: oauth2 2.1.0 registry dependency declaration
+    quote: '{"name":"faraday","requirements":">= 0.17.3, < 4.0"}'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: Ruby OAuth2 outbound HTTPS
+    operation: tls
+    plane: data
+    applies_when: Check Faraday and its selected adapter for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from Faraday and its selected adapter.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: faraday
+        target: rubygems/faraday
+        version_constraint: '>= 0.17.3, < 4.0'
+        applies_when: Check Faraday and its selected adapter for the effective algorithms.
+        feature: HTTP transport for token requests
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 2.1.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check Faraday and its selected adapter for the effective algorithms.

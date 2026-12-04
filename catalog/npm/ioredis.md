@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "ioredis"
 name: "ioredis"
 kind: "package"
@@ -32,6 +32,66 @@ signatures:
 summary: "Check Node.js tls for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://raw.githubusercontent.com/redis/ioredis/main/README.md
+    title: raw.githubusercontent.com · README.md
+    published: null
+    accessed: '2026-12-03'
+    quote: 'tls: {}'
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/redis/ioredis/main/README.md
+    title: raw.githubusercontent.com · README.md
+    published: null
+    accessed: '2026-12-03'
+    quote: 'tls: {}'
+    id: signatures-1
+  - id: provider-evidence
+    url: https://raw.githubusercontent.com/redis/ioredis/main/lib/connectors/StandaloneConnector.ts
+    title: ioredis TLS connector
+    published: null
+    accessed: '2026-12-03'
+    quote: this.stream = createTLSConnection(connectionOptions);
+scopes:
+  - id: tls
+    label: Database client TLS
+    operation: tls
+    plane: data
+    applies_when: Check Node.js tls for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: needs-info
+        note: The configured ioredis TLS connection uses Node TLS. The installed Node build and settings determine the offer.
+        source_refs:
+          - provider-evidence
+        basis: primary
+        since_version: null
+        algorithm: null
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: requirement-1
+        target: runtime/nodejs
+        version_constraint: Installed provider and application settings
+        applies_when: Check Node.js tls for the effective algorithms.
+        feature: TLS group implementation
+        source_refs:
+          - provider-evidence
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The configured ioredis TLS connection uses Node TLS. The installed Node build and settings determine the offer.
 ---
 
 Check Node.js tls for the effective algorithms.

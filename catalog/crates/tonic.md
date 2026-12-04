@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "tonic"
 name: "tonic"
 kind: "package"
@@ -8,16 +8,21 @@ vendor: "grpc"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: "pq-opt-in"
   since_version: null
-  algorithm: null
-  note: "Inherits from rustls when TLS features are enabled."
+  algorithm: "X25519MLKEM768"
+  note: "Enable TLS using tonic's tls-aws-lc feature and resolve Rustls 0.23.48 or later in the 0.23 series. The AWS-LC provider then prefers the hybrid with a compatible peer."
   sources:
-    - url: "https://docs.rs/crate/tonic/latest/features"
-      title: "docs.rs · features"
+    - url: "https://docs.rs/crate/tonic/latest/source/Cargo.toml"
+      title: "Tonic 0.14.9 published feature manifest"
       published: null
       accessed: "2026-12-03"
-      quote: "tls-aws-lc"
+      quote: "tls-aws-lc = [ \"_tls-any\", \"tokio-rustls/aws-lc-rs\", ]"
+    - url: "https://github.com/rustls/rustls/releases/tag/v/0.23.48"
+      title: "Rustls 0.23.48 release notes"
+      published: "2026-12-03"
+      accessed: "2026-12-03"
+      quote: "The aws-lc-rs provider now prefers X25519MLKEM768 key exchange regardless of crate features."
 signatures:
   status: "unknown"
   since_version: null
@@ -32,6 +37,89 @@ signatures:
 summary: "Check rustls when TLS features are enabled for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://docs.rs/crate/tonic/latest/source/Cargo.toml
+    title: Tonic 0.14.9 published feature manifest
+    published: null
+    accessed: '2026-12-03'
+    quote: tls-aws-lc = [ "_tls-any", "tokio-rustls/aws-lc-rs", ]
+    id: key-exchange-1
+  - url: https://github.com/rustls/rustls/releases/tag/v/0.23.48
+    title: Rustls 0.23.48 release notes
+    published: '2026-12-03'
+    accessed: '2026-12-03'
+    quote: The aws-lc-rs provider now prefers X25519MLKEM768 key exchange regardless of crate features.
+    id: key-exchange-2
+  - url: https://docs.rs/crate/tonic/latest/features
+    title: docs.rs · features
+    published: null
+    accessed: '2026-12-03'
+    quote: tls-aws-lc
+    id: signatures-1
+  - id: registry-1
+    url: https://index.crates.io/to/ni/tonic
+    title: tonic 0.14.9 registry dependency declaration
+    quote: '"name":"tokio-rustls","req":"^0.26.1"'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: Tonic TLS with AWS-LC
+    operation: tls
+    plane: data
+    applies_when: Check rustls when TLS features are enabled for the effective algorithms.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - signatures-1
+      - registry-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-opt-in
+        note: Enable TLS using tonic's tls-aws-lc feature and resolve Rustls 0.23.48 or later in the 0.23 series. The AWS-LC provider then prefers the hybrid
+          with a compatible peer.
+        basis: primary
+        since_version: null
+        algorithm: X25519MLKEM768
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+      - role: server
+        capability: key_exchange
+        status: pq-opt-in
+        note: Enable TLS using tonic's tls-aws-lc feature and resolve Rustls 0.23.48 or later in the 0.23 series. The AWS-LC provider then prefers the hybrid
+          with a compatible peer.
+        basis: primary
+        since_version: null
+        algorithm: X25519MLKEM768
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: tokio-rustls
+        target: crates/tokio-rustls
+        version_constraint: ^0.26.1 (optional)
+        applies_when: Check rustls when TLS features are enabled for the effective algorithms.
+        feature: Optional TLS integration
+        source_refs:
+          - registry-1
+          - key-exchange-1
+        selection: eligible
+        evaluation:
+          status: unresolved
+          note: The 0.14.9 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check rustls when TLS features are enabled for the effective algorithms.

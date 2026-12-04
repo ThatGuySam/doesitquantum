@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "azure-api"
 name: "Resource Manager public API TLS"
 kind: "cloud-service"
@@ -35,6 +35,36 @@ check:
 docs_url: "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/control-plane-and-data-plane"
 docs_title: "Control plane and data plane operations - Azure Resource Manager | Microsoft Learn"
 how_to_check: "Check Resource Manager independently of Front Door when assessing Azure API traffic."
+headline_scope: tls
+scope_sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tls-support
+  title: Azure Resource Manager TLS version support
+  published: null
+  accessed: '2026-12-03'
+  quote: Azure Resource Manager will no longer support TLS 1.1 or earlier.
+  id: key-exchange-1
+scopes:
+- id: tls
+  label: Resource Manager HTTPS endpoint
+  operation: tls
+  plane: data
+  applies_when: Check Resource Manager independently of Front Door when assessing Azure API traffic.
+  roles:
+  - server
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  claims:
+  - role: server
+    capability: key_exchange
+    status: unknown
+    note: The documented TLS version floor leaves the Resource Manager key exchange group unknown.
+    source_refs:
+    - key-exchange-1
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Check Resource Manager independently of Front Door when assessing Azure API traffic.

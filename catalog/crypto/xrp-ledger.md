@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "xrp-ledger"
 name: "XRP Ledger"
 kind: "protocol"
@@ -32,6 +32,48 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Full transition for PQ signatures (targeting 2028)"
+headline_scope: transaction-signing
+scope_sources:
+  - url: https://xrpl.org/docs/concepts/accounts/cryptographic-keys#signing-algorithms
+    title: 'XRP Ledger: Cryptographic Keys'
+    published: null
+    accessed: '2026-12-03'
+    quote: Many client libraries (such as xrpl.js) use Ed25519 as the default cryptographic algorithm
+    id: signatures-1
+  - url: https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/
+    title: 'Ripple: Post-Quantum Readiness on the XRP Ledger'
+    published: null
+    accessed: '2026-12-03'
+    quote: Full transition for PQ signatures (targeting 2028)
+    id: signatures-2
+scopes:
+  - id: transaction-signing
+    label: XRP Ledger transaction signing
+    operation: transaction-signing
+    plane: data
+    applies_when: The documented transaction authorization or verification operation named in this scope. Node transport and other signature paths are separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: The default varies by client. Ripple's roadmap targets a transition to post-quantum signatures by 2028. The signing schemes in the current
+          mainnet documentation are elliptic-curve schemes.
+        basis: primary
+        since_version: null
+        algorithm: Ed25519 and ECDSA (secp256k1)
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 # XRP Ledger

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "sui"
 name: "Sui"
 kind: "protocol"
@@ -32,6 +32,48 @@ signatures:
       published: "2026-08-06"
       accessed: "2026-12-03"
       quote: "native account authentication on Mainnet is targeted for Q1 2027."
+headline_scope: transaction-signing
+scope_sources:
+  - url: https://github.com/MystenLabs/ts-sdks/blob/main/packages/docs/content/sui/cryptography/keypairs.mdx
+    title: 'Mysten Labs: Sui SDK keypairs'
+    published: null
+    accessed: '2026-12-03'
+    quote: To use the Ed25519 scheme
+    id: signatures-1
+  - url: https://www.sui.io/blog/making-sui-quantum-ready
+    title: 'Sui: Making Sui Quantum Ready'
+    published: '2026-08-06'
+    accessed: '2026-12-03'
+    quote: native account authentication on Mainnet is targeted for Q1 2027.
+    id: signatures-2
+scopes:
+  - id: transaction-signing
+    label: Sui ordinary account authorization
+    operation: transaction-signing
+    plane: data
+    applies_when: The documented transaction authorization or verification operation named in this scope. Node transport and other signature paths are separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: Sui reports native ML-DSA-65 accounts on testnet. Mainnet account authentication is targeted for Q1 2027 and mainnet quantum-safe vaults for
+          the first half of 2027. The rating covers native mainnet account signatures.
+        basis: primary
+        since_version: null
+        algorithm: Ed25519, ECDSA (secp256k1 and secp256r1)
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 # Sui

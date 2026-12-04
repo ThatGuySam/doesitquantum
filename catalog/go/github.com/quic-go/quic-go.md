@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "github.com/quic-go/quic-go"
 name: "github.com/quic-go/quic-go"
 kind: "package"
@@ -32,6 +32,71 @@ signatures:
 summary: "Check Go crypto/tls for QUIC for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://github.com/quic-go/quic-go
+    title: quic-go/quic-go repository description
+    published: null
+    accessed: '2026-12-03'
+    quote: A production-ready QUIC implementation in pure Go
+    id: key-exchange-1
+  - url: https://github.com/quic-go/quic-go
+    title: quic-go/quic-go repository description
+    published: null
+    accessed: '2026-12-03'
+    quote: A production-ready QUIC implementation in pure Go
+    id: signatures-1
+  - id: quic-go-tls
+    url: https://quic-go.net/docs/quic/connection/
+    title: quic-go connection TLS configuration
+    quote: TLS configuration callbacks, e.g.
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: QUIC handshake using Go TLS
+    operation: tls
+    plane: data
+    applies_when: Check Go crypto/tls for QUIC for the effective algorithms.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - quic-go-tls
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from Go crypto/tls for QUIC.
+        source_refs:
+          - key-exchange-1
+      - role: server
+        capability: key_exchange
+        status: unknown
+        note: Inherits from Go crypto/tls for QUIC.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: tls
+        target: go/crypto/tls
+        version_constraint: Go 1.24 or later for standardized ML-KEM
+        applies_when: Check Go crypto/tls for QUIC for the effective algorithms.
+        feature: Go crypto/tls implementation
+        source_refs:
+          - quic-go-tls
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The compiled Go toolchain and supplied tls.Config determine the supported groups.
 ---
 
 Check Go crypto/tls for QUIC for the effective algorithms.

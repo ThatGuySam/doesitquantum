@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "github.com/aws/aws-sdk-go-v2"
 name: "github.com/aws/aws-sdk-go-v2"
 kind: "package"
@@ -32,6 +32,64 @@ signatures:
 summary: "Check Go net/http and crypto/tls for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://github.com/aws/aws-sdk-go-v2
+    title: aws/aws-sdk-go-v2 repository description
+    published: null
+    accessed: '2026-12-03'
+    quote: AWS SDK for the Go programming language.
+    id: key-exchange-1
+  - url: https://github.com/aws/aws-sdk-go-v2
+    title: aws/aws-sdk-go-v2 repository description
+    published: null
+    accessed: '2026-12-03'
+    quote: AWS SDK for the Go programming language.
+    id: signatures-1
+  - id: aws-go-tls
+    url: https://docs.aws.amazon.com/sdk-for-go/v2/developer-guide/enforcing-tls.html
+    title: AWS SDK for Go v2 TLS configuration
+    quote: a custom HTTP client whose transport specifies a tls.Config
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: AWS SDK Go v2 outbound HTTPS
+    operation: tls
+    plane: data
+    applies_when: AWS SDK for Go v2 using the Go standard HTTP/TLS transport. Custom transports can select a different TLS implementation.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - aws-go-tls
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from Go net/http and crypto/tls.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: tls
+        target: go/crypto/tls
+        version_constraint: Go 1.24 or later for standardized ML-KEM
+        applies_when: AWS SDK for Go v2 using the Go standard HTTP/TLS transport. Custom transports can select a different TLS implementation.
+        feature: Go crypto/tls implementation
+        source_refs:
+          - aws-go-tls
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The compiled Go toolchain and supplied tls.Config determine the supported groups.
 ---
 
 Check Go net/http and crypto/tls for the effective algorithms.

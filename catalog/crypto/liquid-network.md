@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "liquid-network"
 name: "Liquid Network"
 kind: "protocol"
@@ -32,6 +32,49 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "On March 3, 2026, we confirmed the first post-quantum-signed transaction on the Liquid Network."
+headline_scope: transaction-signing
+scope_sources:
+  - url: https://blog.blockstream.com/blockstream-research-demonstrates-quantum-resistant-transaction-signing-on-liquid-using-simplicity-smart-contracts
+    title: 'Blockstream: Post-quantum signatures on Liquid'
+    published: '2026-03-03'
+    accessed: '2026-12-03'
+    quote: The verifier implements a variant of SHRINCS, a compact hash-based post-quantum signature scheme developed by Blockstream Research specifically
+      for blockchain use cases.
+    id: signatures-1
+  - url: https://blockstream.com/quantum
+    title: 'Blockstream: Bitcoin and quantum computing'
+    published: null
+    accessed: '2026-12-03'
+    quote: On March 3, 2026, we confirmed the first post-quantum-signed transaction on the Liquid Network.
+    id: signatures-2
+scopes:
+  - id: transaction-signing
+    label: Liquid Simplicity spending verification
+    operation: transaction-signing
+    plane: data
+    applies_when: The documented transaction authorization or verification operation named in this scope. Node transport and other signature paths are separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: local
+        capability: signatures
+        status: pq-opt-in
+        note: Blockstream reported a post-quantum-signed Liquid mainnet transaction on March 3, 2026. The signature check belongs to the chosen spending
+          contract. Federation signing and ordinary spend paths have a separate scope.
+        basis: primary
+        since_version: null
+        algorithm: SHRINCS (Simplicity contracts)
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 # Liquid Network

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "gcp-api"
 name: "Google Cloud API TLS on supported Google Front Ends"
 kind: "cloud-service"
@@ -44,6 +44,47 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "Because Google Cloud endpoints support this group, the handshake selects it, helping secure data in transit against retrospective decryption attacks."
+headline_scope: tls
+scope_sources:
+- url: https://docs.cloud.google.com/swift/post-quantum-cryptography
+  title: Post-quantum cryptography (PQC) support | Swift | Google Cloud Documentation
+  published: null
+  accessed: '2026-12-03'
+  quote: Because Google Cloud endpoints support this group, the handshake selects it
+  id: key-exchange-1
+- url: https://docs.cloud.google.com/docs/security/overview/whitepaper
+  title: Google security overview | Security | Google Cloud Documentation
+  published: null
+  accessed: '2026-12-03'
+  quote: the Google Front End (GFE), and our Application Layer Transport Security (ALTS) protocol using the ML-KEM (FIPS 203) algorithm.
+  id: key-exchange-2
+scopes:
+- id: tls
+  label: Documented Google Cloud API HTTPS
+  operation: tls
+  plane: data
+  applies_when: Offer X25519MLKEM768 over TLS 1.3 and check the endpoint used by the client.
+  roles:
+  - server
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  - key-exchange-2
+  claims:
+  - role: server
+    capability: key_exchange
+    status: pq-default
+    note: Offer X25519MLKEM768 over TLS 1.3 and check the endpoint used by the client.
+    basis: primary
+    since_version: null
+    algorithm: X25519MLKEM768
+    source_refs:
+    - key-exchange-1
+    - key-exchange-2
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Offer X25519MLKEM768 over TLS 1.3 and check the endpoint used by the client.

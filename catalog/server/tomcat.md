@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "tomcat"
 name: "Apache Tomcat"
 kind: "server"
@@ -42,6 +42,128 @@ signatures:
 summary: "Check the connector implementation and the JDK or OpenSSL it actually loads."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://tomcat.apache.org/tomcat-11.0-doc/ssl-howto.html
+    title: Apache Tomcat 11 (11.0.29) - SSL/TLS Configuration How-To
+    published: null
+    accessed: '2026-12-03'
+    quote: encrypted communications capabilities through JSSE
+    id: key-exchange-1
+  - url: https://openjdk.org/jeps/527
+    title: 'JEP 527: Post-Quantum Hybrid Key Exchange for TLS 1.3'
+    published: null
+    accessed: '2026-12-03'
+    quote: will place the X25519MLKEM768 hybrid scheme at the front of that list
+    id: key-exchange-2
+  - url: https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/
+    title: SSL_CTX_set1_curves - OpenSSL Documentation
+    published: null
+    accessed: '2026-12-03'
+    quote: The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares.
+    id: key-exchange-3
+  - url: https://www.oracle.com/java/technologies/javase/25-0-5-relnotes.html
+    title: Java™ SE Development Kit 25, 25.0.5 Release Notes
+    published: null
+    accessed: '2026-12-03'
+    quote: The X25519MLKEM768 group is enabled by default and is the most preferred group.
+    id: key-exchange-4
+  - id: tomcat-connector
+    url: https://tomcat.apache.org/tomcat-10.0-doc/config/http.html#SSL_Support_-_SSLHostConfig
+    title: Apache Tomcat TLS connector reference
+    quote: The NIO and NIO2 connectors use either the JSSE Java SSL implementation or an OpenSSL implementation
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: Tomcat SunJSSE HTTPS connector
+    operation: tls
+    plane: data
+    applies_when: Tomcat terminating TLS through SunJSSE with a JDK that enables the hybrid group.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - key-exchange-3
+      - key-exchange-4
+      - tomcat-connector
+    claims:
+      - role: server
+        capability: key_exchange
+        status: needs-info
+        note: SunJSSE can supply hybrid key exchange. The connector and JDK release determine the actual groups.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - tomcat-connector
+          - key-exchange-2
+          - key-exchange-4
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: server
+        capability: key_exchange
+        group: java
+        target: runtime/java
+        version_constraint: JDK 27 or 25.0.5 on the 25 line
+        applies_when: Tomcat terminating TLS through SunJSSE with a JDK that enables the hybrid group.
+        feature: TLS group implementation
+        source_refs:
+          - tomcat-connector
+          - key-exchange-4
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: Identify the connector, JDK and effective named group settings.
+  - id: openssl-listener
+    label: Tomcat OpenSSL HTTPS connector
+    operation: tls
+    plane: data
+    applies_when: Tomcat terminating TLS through the OpenSSL-backed connector.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - key-exchange-3
+      - key-exchange-4
+      - tomcat-connector
+    claims:
+      - role: server
+        capability: key_exchange
+        status: needs-info
+        note: OpenSSL supplies the group when available. Check the native connector’s library and group selection.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - tomcat-connector
+          - key-exchange-3
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: server
+        capability: key_exchange
+        group: openssl
+        target: tool/openssl
+        version_constraint: OpenSSL 3.5 or later
+        applies_when: Tomcat terminating TLS through the OpenSSL-backed connector.
+        feature: TLS group implementation
+        source_refs:
+          - tomcat-connector
+          - key-exchange-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: Inspect the native connector build and enabled groups.
 ---
 
 Check the connector implementation and the JDK or OpenSSL it actually loads.

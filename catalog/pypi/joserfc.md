@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "joserfc"
 name: "joserfc"
 kind: "package"
@@ -32,6 +32,67 @@ signatures:
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: file-encryption
+scope_sources:
+  - url: https://pypi.org/pypi/joserfc/json
+    title: PyPI publisher metadata for joserfc
+    published: null
+    accessed: '2026-12-03'
+    quote: The ultimate Python library for JOSE RFCs, including JWS, JWE, JWK, JWA, JWT
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/authlib/joserfc/main/src/joserfc/_rfc7518/jws_algs.py
+    title: raw.githubusercontent.com · jws_algs.py
+    published: null
+    accessed: '2026-12-03'
+    quote: RSAAlgorithm(256, True)
+    id: signatures-1
+  - id: registry-1
+    url: https://pypi.org/pypi/joserfc/1.8.0/json
+    title: joserfc 1.8.0 registry dependency declaration
+    quote: cryptography>=45.0.1
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: file-encryption
+    label: JOSE signing and encryption
+    operation: file-encryption
+    plane: at-rest
+    applies_when: Review the package’s key exchange and signature paths where it is used.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims:
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: The built-in JWS algorithms are classical or symmetric. Extensions may supply others.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: partial
+    requirements:
+      - id: requirement-1
+        role: local
+        capability: signatures
+        group: cryptography
+        target: pypi/cryptography
+        version_constraint: cryptography>=45.0.1
+        applies_when: Review the package’s key exchange and signature paths where it is used.
+        feature: JOSE signature primitives
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 1.8.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Review the package’s key exchange and signature paths where it is used.

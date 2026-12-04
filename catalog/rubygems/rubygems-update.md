@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "rubygems-update"
 name: "rubygems-update"
 kind: "package"
@@ -32,6 +32,60 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "github.com/ruby"
+statements:
+  - url: "https://github.com/ruby/rubygems/releases/tag/v4.1.0"
+    title: "RubyGems 4.1.0 release notes"
+    published: "2026-11-16"
+    accessed: "2026-12-03"
+    quote: "Rubygems: Add PQC ML-DSA support for cryptographically signed gems workflow."
+    publisher: "RubyGems"
+    kind: "release-notes"
+headline_scope: package-signing
+scope_sources:
+  - url: https://rubygems.org/api/v1/gems/rubygems-update.json
+    title: RubyGems publisher metadata for rubygems-update
+    published: null
+    accessed: '2026-12-03'
+    quote: A package (also known as a library) contains a set of functionality that can be invoked by a Ruby program, such as
+    id: key-exchange-1
+  - url: https://github.com/ruby/rubygems/releases/tag/v4.1.0
+    title: ruby/rubygems v4.1.0 release notes
+    published: '2026-11-16'
+    accessed: '2026-12-03'
+    quote: Add PQC ML-DSA support for cryptographically signed gems workflow.
+    id: signatures-1
+scopes:
+  - id: package-signing
+    label: RubyGems package signing
+    operation: package-signing
+    plane: update
+    applies_when: The explicitly configured gem signature operation on supporting RubyGems and OpenSSL versions.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: signatures
+        status: pq-opt-in
+        note: Configure signed gems and a compatible provider and signing key.
+        basis: primary
+        since_version: 4.1.0
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.
+
+## Official statements
+
+- [RubyGems 4.1.0 release notes](<https://github.com/ruby/rubygems/releases/tag/v4.1.0>) · 2026-11-16

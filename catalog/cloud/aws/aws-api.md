@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "aws-api"
 name: "Service API TLS (KMS, ACM and Secrets Manager)"
 kind: "cloud-service"
@@ -56,6 +56,39 @@ statements:
     accessed: "2026-12-03"
     kind: "announcement"
     quote: "Amazon Web Services (AWS) is excited to announce that the latest hybrid post-quantum key agreement standards for TLS have been deployed to three AWS services."
+headline_scope: tls
+scope_sources:
+- url: https://aws.amazon.com/blogs/security/ml-kem-post-quantum-tls-now-supported-in-aws-kms-acm-and-secrets-manager/
+  title: ML-KEM post-quantum TLS now supported in AWS KMS, ACM, and Secrets Manager | AWS Security Blog
+  published: '2025-04-07'
+  accessed: '2026-12-03'
+  quote: AWS service HTTPS endpoints will be responsible for selecting ML-KEM when offered by clients.
+  id: key-exchange-1
+scopes:
+- id: tls
+  label: Documented service HTTPS endpoints
+  operation: tls
+  plane: data
+  applies_when: AWS HTTPS endpoints identified in the readiness table, with a client offering ML-KEM. Check region and FIPS scope.
+  roles:
+  - server
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  claims:
+  - role: server
+    capability: key_exchange
+    status: pq-default
+    note: AWS HTTPS endpoints identified in the readiness table, with a client offering ML-KEM. Check region and FIPS scope.
+    basis: primary
+    since_version: '2025-04-07'
+    algorithm: Hybrid ECDH + ML-KEM
+    source_refs:
+    - key-exchange-1
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Use a hybrid-capable client and check the AWS readiness table for the service, region and FIPS endpoint.

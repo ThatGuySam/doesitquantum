@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "openssl"
 name: "openssl"
 kind: "package"
@@ -42,6 +42,150 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "github.com/ruby"
+statements:
+  - url: "https://github.com/ruby/openssl/releases/tag/v4.0.0"
+    title: "Ruby OpenSSL 4.0.0 release notes"
+    published: "2025-12-15"
+    accessed: "2026-12-03"
+    quote: "ssl: add post-quantum cryptography (PQC) tests"
+    publisher: "Ruby OpenSSL"
+    kind: "release-notes"
+headline_scope: tls
+scope_sources:
+  - url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/NEWS.md
+    title: raw.githubusercontent.com · NEWS.md
+    published: null
+    accessed: '2026-12-03'
+    quote: The default TLS keyshares have been changed to offer X25519MLKEM768
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/ruby/openssl/v4.0.0/test/openssl/test_ssl.rb
+    title: raw.githubusercontent.com · test_ssl.rb
+    published: null
+    accessed: '2026-12-03'
+    quote: PQC algorithm ML-KEM (FIPS 203) is supported on OpenSSL 3.5 or later.
+    id: key-exchange-2
+  - url: https://raw.githubusercontent.com/ruby/openssl/v4.0.0/test/openssl/test_ssl.rb
+    title: raw.githubusercontent.com · test_ssl.rb
+    published: null
+    accessed: '2026-12-03'
+    quote: PQC algorithm ML-DSA (FIPS 204) is supported on OpenSSL 3.5 or later.
+    id: signatures-1
+  - url: https://raw.githubusercontent.com/ruby/openssl/v4.0.0/test/openssl/test_pkey.rb
+    title: raw.githubusercontent.com · test_pkey.rb
+    published: null
+    accessed: '2026-12-03'
+    quote: pkey = OpenSSL::PKey.generate_key("ML-DSA-44")
+    id: signatures-2
+  - id: ruby-ssl-context
+    url: https://ruby.github.io/openssl/OpenSSL/SSL.html
+    title: Ruby OpenSSL TLS connection parameters
+    quote: to set up the parameters for a TLS
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: Ruby OpenSSL binding TLS
+    operation: tls
+    plane: data
+    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - signatures-1
+      - signatures-2
+      - ruby-ssl-context
+    claims:
+      - role: client
+        capability: key_exchange
+        status: needs-info
+        note: The gem provides bindings. The linked build and socket context determine the effective group list.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - ruby-ssl-context
+      - role: server
+        capability: key_exchange
+        status: needs-info
+        note: The gem provides bindings. The linked build and socket context determine the effective group list.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - ruby-ssl-context
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: openssl
+        target: tool/openssl
+        version_constraint: OpenSSL 3.5 or later for built-in hybrid TLS
+        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        feature: Linked native OpenSSL TLS implementation
+        source_refs:
+          - key-exchange-1
+          - ruby-ssl-context
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The OpenSSL release supports the group. Verify the library loaded by the gem.
+  - id: signing-api
+    label: Ruby OpenSSL explicit signature API
+    operation: signing
+    plane: data
+    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: local
+        capability: signatures
+        status: pq-opt-in
+        note: Upstream tests ML-DSA signing and TLS with OpenSSL 3.5 or later.
+        basis: primary
+        since_version: 4.0.0
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: partial
+    requirements:
+      - id: requirement-1
+        role: local
+        capability: signatures
+        group: openssl
+        target: tool/openssl
+        version_constraint: Native OpenSSL library with ML-DSA
+        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        feature: Native ML-DSA support
+        source_refs:
+          - signatures-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: Use the installed library and gem versions to verify availability.
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.
+
+## Official statements
+
+- [Ruby OpenSSL 4.0.0 release notes](<https://github.com/ruby/openssl/releases/tag/v4.0.0>) · 2025-12-15

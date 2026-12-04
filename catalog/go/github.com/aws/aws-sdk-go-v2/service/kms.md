@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "github.com/aws/aws-sdk-go-v2/service/kms"
 name: "github.com/aws/aws-sdk-go-v2/service/kms"
 kind: "package"
@@ -32,6 +32,64 @@ signatures:
 summary: "Check Go HTTPS and AWS KMS operations for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://github.com/aws/aws-sdk-go-v2
+    title: aws/aws-sdk-go-v2 repository description
+    published: null
+    accessed: '2026-12-03'
+    quote: AWS SDK for the Go programming language.
+    id: key-exchange-1
+  - url: https://github.com/aws/aws-sdk-go-v2
+    title: aws/aws-sdk-go-v2 repository description
+    published: null
+    accessed: '2026-12-03'
+    quote: AWS SDK for the Go programming language.
+    id: signatures-1
+  - id: registry-1
+    url: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/service/kms/@v/v1.63.3.mod
+    title: github.com/aws/aws-sdk-go-v2/service/kms v1.63.3 registry dependency declaration
+    quote: github.com/aws/aws-sdk-go-v2 v1.49.0
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: AWS KMS Go API HTTPS
+    operation: tls
+    plane: data
+    applies_when: Check Go HTTPS and AWS KMS operations for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from Go HTTPS and AWS KMS operations.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: aws-sdk-go-v2
+        target: go/github.com/aws/aws-sdk-go-v2
+        version_constraint: v1.49.0
+        applies_when: Check Go HTTPS and AWS KMS operations for the effective algorithms.
+        feature: Shared AWS SDK request transport
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The v1.63.3 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check Go HTTPS and AWS KMS operations for the effective algorithms.

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "sshpk"
 name: "sshpk"
 kind: "package"
@@ -32,6 +32,76 @@ signatures:
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: primitive-api
+scope_sources:
+  - url: https://raw.githubusercontent.com/joyent/node-sshpk/master/README.md
+    title: raw.githubusercontent.com · README.md
+    published: null
+    accessed: '2026-12-03'
+    quote: createDiffieHellman
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/joyent/node-sshpk/master/README.md
+    title: raw.githubusercontent.com · README.md
+    published: null
+    accessed: '2026-12-03'
+    quote: ed25519
+    id: signatures-1
+  - id: registry-1
+    url: https://registry.npmjs.org/sshpk/1.18.0
+    title: sshpk 1.18.0 registry dependency declaration
+    quote: '"tweetnacl":"~0.14.0"'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: primitive-api
+    label: SSH keys and signatures
+    operation: primitive-api
+    plane: data
+    applies_when: Review the package’s key exchange and signature paths where it is used.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: not-pq
+        note: This package exposes Diffie–Hellman on classical keys.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: The supported key types are classical.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: partial
+    requirements:
+      - id: requirement-1
+        role: local
+        capability: signatures
+        group: tweetnacl
+        target: npm/tweetnacl
+        version_constraint: ~0.14.0
+        applies_when: Review the package’s key exchange and signature paths where it is used.
+        feature: Ed25519 implementation
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 1.18.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Review the package’s key exchange and signature paths where it is used.

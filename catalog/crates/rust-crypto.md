@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "rust-crypto"
 name: "rust-crypto"
 kind: "package"
@@ -8,16 +8,16 @@ vendor: "DaGenix"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "unknown"
+  status: "not-pq"
   since_version: null
-  algorithm: null
-  note: "Check Classical public-key agreement."
+  algorithm: "Curve25519"
+  note: "The rust-crypto 0.2.36 public-key implementation exposes classical Curve25519 and Ed25519 modules. This covers the DaGenix crate."
   sources:
-    - url: "https://crates.io/api/v1/crates/rust-crypto"
-      title: "crates.io publisher metadata for rust-crypto"
+    - url: "https://docs.rs/crate/rust-crypto/0.2.36/source/src/lib.rs"
+      title: "rust-crypto 0.2.36 public module list"
       published: null
       accessed: "2026-12-03"
-      quote: "A (mostly) pure-Rust implementation of various common cryptographic algorithms."
+      quote: "pub mod curve25519; pub mod digest; pub mod ed25519;"
 signatures:
   status: "not-pq"
   since_version: null
@@ -32,6 +32,55 @@ signatures:
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: primitive-api
+scope_sources:
+  - url: https://docs.rs/crate/rust-crypto/0.2.36/source/src/lib.rs
+    title: rust-crypto 0.2.36 public module list
+    published: null
+    accessed: '2026-12-03'
+    quote: pub mod curve25519; pub mod digest; pub mod ed25519;
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/DaGenix/rust-crypto/master/src/lib.rs
+    title: raw.githubusercontent.com · lib.rs
+    published: null
+    accessed: '2026-12-03'
+    quote: pub mod ed25519;
+    id: signatures-1
+scopes:
+  - id: primitive-api
+    label: Local public-key cryptography APIs
+    operation: primitive-api
+    plane: data
+    applies_when: Review the package’s key exchange and signature paths where it is used.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: not-pq
+        note: The rust-crypto 0.2.36 public-key implementation exposes classical Curve25519 and Ed25519 modules. This covers the DaGenix crate.
+        basis: primary
+        since_version: null
+        algorithm: Curve25519
+        source_refs:
+          - key-exchange-1
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: The crate exposes Ed25519 signatures.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Review the package’s key exchange and signature paths where it is used.

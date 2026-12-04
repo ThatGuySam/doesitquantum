@@ -49,6 +49,13 @@ statements:
     accessed: "2026-12-03"
     kind: "announcement"
     quote: "The default order prefers a mutually supported hybrid group, then falls back to approved classical groups."
+  - url: "https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy"
+    title: "Azure Front Door TLS key exchange policy"
+    published: null
+    accessed: "2026-12-03"
+    quote: "Standard is the default key exchange policy for new and existing profiles."
+    publisher: "Microsoft Azure"
+    kind: "policy"
 headline_scope: tls-leg
 scope_sources:
   - id: tls-policy-1
@@ -97,3 +104,4 @@ Use a TLS 1.3 client that offers a hybrid group and check custom-domain policies
 ## Official statements
 
 - [Azure Front Door now Supports Post-Quantum Resilient Hybrid TLS 1.3 &#124; Microsoft Community Hub](<https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/azure-front-door-now-supports-post-quantum-resilient-hybrid-tls-1-3/4571081>) · 2026-11-06
+- [Azure Front Door TLS key exchange policy](<https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy>) · read 2026-12-03

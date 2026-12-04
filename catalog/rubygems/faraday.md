@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "faraday"
 name: "faraday"
 kind: "package"
@@ -32,6 +32,64 @@ signatures:
 summary: "Check configured Faraday adapter, usually net-http for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://rubygems.org/api/v1/gems/faraday.json
+    title: RubyGems publisher metadata for faraday
+    published: null
+    accessed: '2026-12-03'
+    quote: HTTP/REST API client library.
+    id: key-exchange-1
+  - url: https://rubygems.org/api/v1/gems/faraday.json
+    title: RubyGems publisher metadata for faraday
+    published: null
+    accessed: '2026-12-03'
+    quote: HTTP/REST API client library.
+    id: signatures-1
+  - id: registry-1
+    url: https://rubygems.org/api/v2/rubygems/faraday/versions/2.15.1.json
+    title: faraday 2.15.1 registry dependency declaration
+    quote: '{"name":"faraday-net_http","requirements":">= 2.0, < 3.6"}'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: Faraday Net::HTTP adapter TLS
+    operation: tls
+    plane: data
+    applies_when: Check configured Faraday adapter, usually net-http for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from configured Faraday adapter, usually net-http.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: faraday-net-http
+        target: rubygems/faraday-net_http
+        version_constraint: '>= 2.0, < 3.6'
+        applies_when: Check configured Faraday adapter, usually net-http for the effective algorithms.
+        feature: Default HTTP adapter when selected
+        source_refs:
+          - registry-1
+        selection: eligible
+        evaluation:
+          status: unresolved
+          note: The 2.15.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check configured Faraday adapter, usually net-http for the effective algorithms.

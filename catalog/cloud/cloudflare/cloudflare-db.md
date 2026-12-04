@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "cloudflare-db"
 name: "Hyperdrive to customer database"
 kind: "cloud-service"
@@ -32,6 +32,36 @@ responsibility_note: "Cloudflare operates Hyperdrive. The customer controls the 
 docs_url: "https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/"
 docs_title: "SSL/TLS certificates · Cloudflare Hyperdrive docs"
 how_to_check: "Verify Hyperdrive-to-database TLS independently of the Worker binding."
+headline_scope: tls
+scope_sources:
+- url: https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/
+  title: SSL/TLS certificates · Cloudflare Hyperdrive docs
+  published: null
+  accessed: '2026-12-03'
+  quote: all Hyperdrive configurations are encrypted with SSL/TLS
+  id: key-exchange-1
+scopes:
+- id: tls
+  label: Hyperdrive to customer database TLS
+  operation: tls
+  plane: data
+  applies_when: Verify Hyperdrive-to-database TLS independently of the Worker binding.
+  roles:
+  - client
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  claims:
+  - role: client
+    capability: key_exchange
+    status: unknown
+    note: Hyperdrive documents connecting over TLS to the database, without identifying its hybrid groups.
+    source_refs:
+    - key-exchange-1
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Verify Hyperdrive-to-database TLS independently of the Worker binding.

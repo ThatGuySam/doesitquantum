@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "ruby"
 name: "Ruby / OpenSSL"
 kind: "runtime"
@@ -42,6 +42,87 @@ signatures:
 summary: "Check the Ruby/OpenSSL gem and the loaded SSL library."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://raw.githubusercontent.com/ruby/openssl/master/README.md
+    title: raw.githubusercontent.com/ruby/openssl/master/README.md
+    published: null
+    accessed: '2026-12-03'
+    quote: provides access to SSL/TLS and general-purpose cryptography based on the OpenSSL library.
+    id: key-exchange-1
+  - url: https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/
+    title: SSL_CTX_set1_curves - OpenSSL Documentation
+    published: null
+    accessed: '2026-12-03'
+    quote: The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares.
+    id: key-exchange-2
+  - url: https://raw.githubusercontent.com/ruby/openssl/master/README.md
+    title: raw.githubusercontent.com/ruby/openssl/master/README.md
+    published: null
+    accessed: '2026-12-03'
+    quote: provides access to SSL/TLS and general-purpose cryptography based on the OpenSSL library.
+    id: signatures-1
+  - url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c
+    title: raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c
+    published: null
+    accessed: '2026-12-03'
+    quote: TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,
+    id: signatures-2
+scopes:
+  - id: tls
+    label: Ruby/OpenSSL TLS binding
+    operation: tls
+    plane: data
+    applies_when: Ruby/OpenSSL linked to OpenSSL 3.5 or later, using its stock TLS groups.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: A client using the stated build gets the default OpenSSL hybrid key share.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+      - role: server
+        capability: key_exchange
+        status: needs-info
+        note: The named OpenSSL version supplies the hybrid group. Confirm the listener and peer group selection.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: openssl
+        target: tool/openssl
+        version_constraint: OpenSSL 3.5 or later
+        applies_when: Ruby/OpenSSL linked to OpenSSL 3.5 or later, using its stock TLS groups.
+        feature: Selected OpenSSL TLS implementation
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The required TLS feature is supplied by OpenSSL on this path. Check the loaded library and group policy.
 ---
 
 Check the Ruby/OpenSSL gem and the loaded SSL library.

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "dovecot"
 name: "Dovecot"
 kind: "server"
@@ -42,6 +42,86 @@ signatures:
 summary: "Check the library and the effective ssl_curve_list for IMAP or POP TLS."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://doc.dovecot.org/main/core/summaries/settings.html
+    title: All Settings | Dovecot CE
+    published: null
+    accessed: '2026-12-03'
+    quote: ssl_curve_list Default <defaults from the SSL library>
+    id: key-exchange-1
+  - url: https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/
+    title: SSL_CTX_set1_curves - OpenSSL Documentation
+    published: null
+    accessed: '2026-12-03'
+    quote: The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares.
+    id: key-exchange-2
+  - url: https://doc.dovecot.org/main/core/summaries/settings.html
+    title: All Settings | Dovecot CE
+    published: null
+    accessed: '2026-12-03'
+    quote: ssl_curve_list Default <defaults from the SSL library>
+    id: signatures-1
+  - url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c
+    title: raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c
+    published: null
+    accessed: '2026-12-03'
+    quote: TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,
+    id: signatures-2
+scopes:
+  - id: tls
+    label: IMAP and POP TLS listener
+    operation: tls
+    plane: data
+    applies_when: Dovecot using the linked OpenSSL 3.5 or later and its default ssl_curve_list. A compatible client is required.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        note: 'inherits from: openssl >= 3.5; the default ssl_curve_list delegates to the SSL library.'
+        basis: primary
+        since_version: null
+        algorithm: X25519MLKEM768
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+      - role: server
+        capability: signatures
+        status: pq-opt-in
+        note: 'inherits from: openssl >= 3.5 on the OpenSSL-backed TLS path with a matching certificate and enabled scheme.'
+        basis: primary
+        since_version: null
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: server
+        capability: key_exchange
+        group: openssl
+        target: tool/openssl
+        version_constraint: OpenSSL 3.5 or later
+        applies_when: Dovecot using the linked OpenSSL 3.5 or later and its default ssl_curve_list. A compatible client is required.
+        feature: TLS group implementation
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: Dovecot delegates groups to the selected SSL library unless overridden.
 ---
 
 Check the library and the effective ssl_curve_list for IMAP or POP TLS.

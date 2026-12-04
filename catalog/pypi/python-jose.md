@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "python-jose"
 name: "python-jose"
 kind: "package"
@@ -32,6 +32,139 @@ signatures:
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: file-encryption
+scope_sources:
+  - url: https://raw.githubusercontent.com/mpdavis/python-jose/master/jose/constants.py
+    title: raw.githubusercontent.com · constants.py
+    published: null
+    accessed: '2026-12-03'
+    quote: RSA_OAEP
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/mpdavis/python-jose/master/jose/constants.py
+    title: raw.githubusercontent.com · constants.py
+    published: null
+    accessed: '2026-12-03'
+    quote: ES256 = "ES256"
+    id: signatures-1
+  - id: registry-1
+    url: https://pypi.org/pypi/python-jose/3.5.0/json
+    title: python-jose 3.5.0 registry dependency declaration
+    quote: cryptography>=3.4.0
+    published: null
+    accessed: '2026-12-03'
+  - id: registry-2
+    url: https://pypi.org/pypi/python-jose/3.5.0/json
+    title: python-jose 3.5.0 registry dependency declaration
+    quote: pycryptodome<4.0.0,>=3.3.1
+    published: null
+    accessed: '2026-12-03'
+  - id: registry-3
+    url: https://pypi.org/pypi/python-jose/3.5.0/json
+    title: python-jose 3.5.0 registry dependency declaration
+    quote: ecdsa!=0.15
+    published: null
+    accessed: '2026-12-03'
+  - id: registry-4
+    url: https://pypi.org/pypi/python-jose/3.5.0/json
+    title: python-jose 3.5.0 registry dependency declaration
+    quote: rsa!=4.1.1,!=4.4,<5.0,>=4.0
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: file-encryption
+    label: Python JOSE cryptographic operations
+    operation: file-encryption
+    plane: at-rest
+    applies_when: Review the package’s key exchange and signature paths where it is used.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+      - registry-2
+      - registry-3
+      - registry-4
+    claims:
+      - role: local
+        capability: key_exchange
+        status: not-pq
+        note: The JWE key management algorithm list is classical or symmetric.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: The JWS signature algorithm list is classical or symmetric.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: requirement-1
+        role: local
+        capability: key_exchange
+        group: jose-backend
+        target: pypi/cryptography
+        version_constraint: cryptography>=3.4.0; extra == "cryptography"
+        applies_when: Review the package’s key exchange and signature paths where it is used.
+        feature: Optional JOSE cryptography backend
+        source_refs:
+          - registry-1
+        selection: eligible
+        evaluation:
+          status: unresolved
+          note: The 3.5.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+      - id: requirement-2
+        role: local
+        capability: key_exchange
+        group: jose-backend
+        target: pypi/pycryptodome
+        version_constraint: pycryptodome<4.0.0,>=3.3.1; extra == "pycryptodome"
+        applies_when: Review the package’s key exchange and signature paths where it is used.
+        feature: Optional JOSE PyCryptodome backend
+        source_refs:
+          - registry-2
+        selection: eligible
+        evaluation:
+          status: unresolved
+          note: The 3.5.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+      - id: requirement-3
+        role: local
+        capability: signatures
+        group: ecdsa
+        target: pypi/ecdsa
+        version_constraint: ecdsa!=0.15
+        applies_when: Review the package’s key exchange and signature paths where it is used.
+        feature: ECDSA for the native JOSE backend
+        source_refs:
+          - registry-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 3.5.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+      - id: requirement-4
+        role: local
+        capability: signatures
+        group: rsa
+        target: pypi/rsa
+        version_constraint: rsa!=4.1.1,!=4.4,<5.0,>=4.0
+        applies_when: Review the package’s key exchange and signature paths where it is used.
+        feature: RSA for the native JOSE backend
+        source_refs:
+          - registry-4
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 3.5.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Review the package’s key exchange and signature paths where it is used.

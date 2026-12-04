@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "uvicorn"
 name: "uvicorn"
 kind: "package"
@@ -32,6 +32,66 @@ signatures:
 summary: "Check Python ssl and linked OpenSSL for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://pypi.org/pypi/uvicorn/json
+    title: PyPI publisher metadata for uvicorn
+    published: null
+    accessed: '2026-12-03'
+    quote: The lightning-fast ASGI server.
+    id: key-exchange-1
+  - url: https://pypi.org/pypi/uvicorn/json
+    title: PyPI publisher metadata for uvicorn
+    published: null
+    accessed: '2026-12-03'
+    quote: The lightning-fast ASGI server.
+    id: signatures-1
+  - id: provider-evidence
+    url: https://raw.githubusercontent.com/Kludex/uvicorn/master/uvicorn/config.py
+    title: Uvicorn Python SSLContext
+    published: null
+    accessed: '2026-12-03'
+    quote: ctx = ssl.SSLContext(ssl_version)
+scopes:
+  - id: tls
+    label: Uvicorn HTTPS listener
+    operation: tls
+    plane: data
+    applies_when: Check Python ssl and linked OpenSSL for the effective algorithms.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: server
+        capability: key_exchange
+        status: needs-info
+        note: The named provider is Python ssl. Verify the linked OpenSSL version and the chosen SSLContext.
+        source_refs:
+          - provider-evidence
+        basis: primary
+        since_version: null
+        algorithm: null
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: server
+        capability: key_exchange
+        group: requirement-1
+        target: runtime/python
+        version_constraint: Installed provider and application settings
+        applies_when: Check Python ssl and linked OpenSSL for the effective algorithms.
+        feature: TLS group implementation
+        source_refs:
+          - provider-evidence
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The named provider is Python ssl. Verify the linked OpenSSL version and the chosen SSLContext.
 ---
 
 Check Python ssl and linked OpenSSL for the effective algorithms.

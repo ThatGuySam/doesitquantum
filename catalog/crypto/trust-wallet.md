@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "trust-wallet"
 name: "Trust Wallet"
 kind: "app"
@@ -42,6 +42,65 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "is a 64-byte Ed25519 signature of the serialized"
+headline_scope: wallet-signing
+scope_sources:
+  - url: https://github.com/trustwallet/wallet-core
+    title: 'Trust Wallet Core: README'
+    published: null
+    accessed: '2026-12-03'
+    quote: Trust Wallet products leverage wallet core
+    id: signatures-1
+  - url: https://raw.githubusercontent.com/trustwallet/wallet-core/master/registry.json
+    title: 'Trust Wallet Core: network and curve registry'
+    published: null
+    accessed: '2026-12-03'
+    quote: '"curve": "secp256k1"'
+    id: signatures-2
+  - url: https://ethereum.org/roadmap/security/quantum-resistance/
+    title: Post-quantum cryptography on Ethereum
+    published: null
+    accessed: '2026-12-03'
+    quote: Every standard Ethereum account (externally owned account, or EOA) uses ECDSA on the secp256k1 curve to sign transactions.
+    id: signatures-3
+  - url: https://solana.com/developers/docs/core/transactions/transaction-structure#signatures
+    title: Solana transaction structure
+    published: null
+    accessed: '2026-12-03'
+    quote: is a 64-byte Ed25519 signature of the serialized
+    id: signatures-4
+scopes:
+  - id: wallet-signing
+    label: Trust Wallet Ethereum and Solana transaction signing
+    operation: wallet-signing
+    plane: at-rest
+    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections
+      are separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - signatures-1
+      - signatures-2
+      - signatures-3
+      - signatures-4
+    claims:
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: Trust Wallet uses Wallet Core. The rating covers ordinary Ethereum and Solana account transactions. Chain-specific account types and Wallet
+          Core capabilities vary.
+        basis: primary
+        since_version: null
+        algorithm: ECDSA (secp256k1) and Ed25519
+        source_refs:
+          - signatures-1
+          - signatures-2
+          - signatures-3
+          - signatures-4
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 # Trust Wallet

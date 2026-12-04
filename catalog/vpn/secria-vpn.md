@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "secria-vpn"
 name: "Secria VPN"
 kind: "app"
@@ -37,6 +37,79 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "For the VPN, WireGuard gets an ML-KEM-1024 key on every connection."
+  - url: "https://secria.me/whitepaper/vpn/"
+    title: "Secria VPN white paper"
+    published: null
+    accessed: "2026-12-03"
+    quote: "Every request between the API and a VPN server also carries an ML-DSA-65 (FIPS 204) signature under a pinned key."
+    publisher: "Secria"
+    kind: "documentation"
+headline_scope: vpn
+scope_sources:
+  - url: https://secria.me/faq/
+    title: Secria FAQ
+    published: null
+    accessed: '2026-12-03'
+    quote: For the VPN, WireGuard gets an ML-KEM-1024 key on every connection.
+    id: key-exchange-1
+  - id: session-psk
+    url: https://secria.me/whitepaper/vpn/
+    title: Secria VPN whitepaper
+    quote: a fresh per-connection preshared key sealed to an ML-KEM-1024
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: vpn
+    label: Secria app-to-relay WireGuard tunnel
+    operation: vpn
+    plane: data
+    applies_when: The Secria app and relay using the vendor’s documented fresh per-connection preshared key exchange.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - session-psk
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: Secria documents a fresh ML-KEM-protected preshared key on the app-to-relay path.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - session-psk
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        note: Secria documents a fresh ML-KEM-protected preshared key on the app-to-relay path.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - session-psk
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: wireguard
+        target: vpn/wireguard
+        version_constraint: Secria’s documented WireGuard tunnel
+        applies_when: The Secria app and relay using the vendor’s documented fresh per-connection preshared key exchange.
+        feature: WireGuard tunnel consuming the hybrid-established preshared key
+        source_refs:
+          - session-psk
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: WireGuard receives the fresh preshared key. The separate Secria exchange protects its delivery.
 ---
 
 Secria reports that each connection from its VPN app adds a fresh post-quantum secret to the WireGuard tunnel.
@@ -44,3 +117,4 @@ Secria reports that each connection from its VPN app adds a fresh post-quantum s
 ## Official statements
 
 - [Secria FAQ: Mail, VPN, Workspace and privacy answers](<https://secria.me/faq/>) · read 2026-12-03
+- [Secria VPN white paper](<https://secria.me/whitepaper/vpn/>) · read 2026-12-03

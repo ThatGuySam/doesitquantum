@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "aws-lc-rs"
 name: "aws-lc-rs"
 kind: "package"
@@ -40,6 +40,13 @@ confidence: "primary"
 statement_hosts:
   - "github.com/aws"
 statements:
+  - url: "https://github.com/aws/aws-lc-rs/releases/tag/v1.18.0"
+    title: "AWS-LC for Rust 1.18.0 release notes"
+    published: "2026-08-07"
+    accessed: "2026-12-03"
+    quote: "The ML-DSA signature APIs are now stable"
+    publisher: "AWS"
+    kind: "release-notes"
   - url: "https://github.com/aws/aws-lc-rs/releases/tag/v1.10.0"
     title: "Release aws-lc-rs v1.10.0 · aws/aws-lc-rs"
     publisher: "aws"
@@ -47,10 +54,68 @@ statements:
     accessed: "2026-12-03"
     kind: "release-notes"
     quote: "Added support for ML-KEM 512, 768, and 1024"
+headline_scope: primitive-api
+scope_sources:
+  - url: https://github.com/aws/aws-lc-rs/releases/tag/v1.10.0
+    title: aws/aws-lc-rs v1.10.0 release notes
+    published: '2024-10-03'
+    accessed: '2026-12-03'
+    quote: Added support for ML-KEM 512, 768, and 1024
+    id: key-exchange-1
+  - url: https://github.com/aws/aws-lc-rs/releases/tag/v1.13.0
+    title: aws/aws-lc-rs v1.13.0 release notes
+    published: '2025-04-01'
+    accessed: '2026-12-03'
+    quote: ML-DSA support in `unstable` module
+    id: signatures-1
+  - url: https://github.com/aws/aws-lc-rs/releases/tag/v1.18.0
+    title: AWS-LC Rust 1.18.0 release notes
+    published: null
+    accessed: '2026-12-03'
+    quote: The ML-DSA signature APIs are now stable
+    id: signatures-2
+scopes:
+  - id: primitive-api
+    label: Local public-key cryptography APIs
+    operation: primitive-api
+    plane: data
+    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: local
+        capability: key_exchange
+        status: pq-opt-in
+        note: Use the KEM API. It stabilized in 1.12.0.
+        basis: primary
+        since_version: 1.10.0
+        algorithm: ML-KEM
+        source_refs:
+          - key-exchange-1
+      - role: local
+        capability: signatures
+        status: pq-opt-in
+        note: First shipped in the unstable module and stabilized in 1.18.0.
+        basis: primary
+        since_version: 1.13.0
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.
 
 ## Official statements
 
+- [AWS-LC for Rust 1.18.0 release notes](<https://github.com/aws/aws-lc-rs/releases/tag/v1.18.0>) · 2026-08-07
 - [Release aws-lc-rs v1.10.0 · aws/aws-lc-rs](<https://github.com/aws/aws-lc-rs/releases/tag/v1.10.0>) · 2024-10-03

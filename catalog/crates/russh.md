@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "russh"
 name: "russh"
 kind: "package"
@@ -37,6 +37,127 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: ssh
+scope_sources:
+  - url: https://docs.rs/crate/russh/0.54.6/source/src/negotiation.rs
+    title: docs.rs · negotiation.rs
+    published: null
+    accessed: '2026-12-03'
+    quote: 'const SAFE_KEX_ORDER: &[kex::Name] = &[ kex::MLKEM768X25519_SHA256,'
+    id: key-exchange-1
+  - url: https://github.com/Eugeny/russh/releases/tag/v0.54.6
+    title: Eugeny/russh v0.54.6 release notes
+    published: '2025-11-24'
+    accessed: '2026-12-03'
+    quote: Add ML-KEM post-quantum hybrid key exchange support
+    id: key-exchange-2
+  - url: https://docs.rs/crate/russh/0.65.4/source/src/negotiation.rs
+    title: docs.rs · negotiation.rs
+    published: null
+    accessed: '2026-12-03'
+    quote: Algorithm::Ed25519, Algorithm::Ecdsa
+    id: signatures-1
+  - id: registry-1
+    url: https://index.crates.io/ru/ss/russh
+    title: russh 0.65.4 registry dependency declaration
+    quote: '"name":"ml-kem","req":"^0.3"'
+    published: null
+    accessed: '2026-12-03'
+  - id: registry-2
+    url: https://index.crates.io/ru/ss/russh
+    title: russh 0.65.4 registry dependency declaration
+    quote: '"name":"ssh-key","req":"=0.7.0-rc.12"'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: ssh
+    label: Russh client and server SSH transport
+    operation: ssh
+    plane: data
+    applies_when: Russh 0.54.6 or later using its documented hybrid-first SSH order with a compatible peer.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - signatures-1
+      - registry-1
+      - registry-2
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: The first supported version lists the hybrid first in its safe default preference order.
+        basis: primary
+        since_version: 0.54.6
+        algorithm: mlkem768x25519-sha256
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+      - role: client
+        capability: signatures
+        status: not-pq
+        note: The shipped SSH host key preferences list classical algorithms.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        note: The first supported version lists the hybrid first in its safe default preference order.
+        basis: primary
+        since_version: 0.54.6
+        algorithm: mlkem768x25519-sha256
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+      - role: server
+        capability: signatures
+        status: not-pq
+        note: The shipped SSH host key preferences list classical algorithms.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: ml-kem
+        target: crates/ml-kem
+        version_constraint: ^0.3
+        applies_when: Russh 0.54.6 or later using its documented hybrid-first SSH order with a compatible peer.
+        feature: ML-KEM component of SSH hybrid exchange
+        source_refs:
+          - registry-1
+          - key-exchange-1
+          - key-exchange-2
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 0.65.4 registry record declares this package. Check the installed version and selected configuration for the named operation.
+      - id: requirement-2
+        role: client
+        capability: signatures
+        group: ssh-key
+        target: crates/ssh-key
+        version_constraint: =0.7.0-rc.12
+        applies_when: Russh 0.54.6 or later using its documented hybrid-first SSH order with a compatible peer.
+        feature: SSH key parsing and signature algorithms
+        source_refs:
+          - registry-2
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 0.65.4 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

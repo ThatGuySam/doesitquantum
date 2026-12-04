@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "acme-client"
 name: "acme-client"
 kind: "package"
@@ -32,6 +32,64 @@ signatures:
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://rubygems.org/api/v1/gems/acme-client.json
+    title: RubyGems publisher metadata for acme-client
+    published: null
+    accessed: '2026-12-03'
+    quote: Client for the ACME protocol.
+    id: key-exchange-1
+  - url: https://rubygems.org/api/v1/gems/acme-client.json
+    title: RubyGems publisher metadata for acme-client
+    published: null
+    accessed: '2026-12-03'
+    quote: Client for the ACME protocol.
+    id: signatures-1
+  - id: registry-1
+    url: https://rubygems.org/api/v2/rubygems/acme-client/versions/2.0.36.json
+    title: acme-client 2.0.36 registry dependency declaration
+    quote: '{"name":"faraday","requirements":">= 1.0, < 3.0.0"}'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: ACME client HTTPS
+    operation: tls
+    plane: data
+    applies_when: Review the package’s key exchange and signature paths where it is used.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from Faraday and its configured adapter for HTTPS.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: faraday
+        target: rubygems/faraday
+        version_constraint: '>= 1.0, < 3.0.0'
+        applies_when: Review the package’s key exchange and signature paths where it is used.
+        feature: HTTP transport for ACME API requests
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 2.0.36 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Review the package’s key exchange and signature paths where it is used.

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "quinn"
 name: "quinn"
 kind: "package"
@@ -42,6 +42,95 @@ signatures:
 summary: "Check rustls or a configured QUIC TLS backend for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: quic
+scope_sources:
+  - url: https://docs.rs/crate/quinn/latest/features
+    title: docs.rs · features
+    published: null
+    accessed: '2026-12-03'
+    quote: rustls-aws-lc-rs
+    id: key-exchange-1
+  - url: https://docs.rs/crate/quinn/0.11.12/source/Cargo.toml
+    title: Quinn Cargo manifest
+    published: null
+    accessed: '2026-12-03'
+    quote: '"runtime-tokio", "rustls-ring", "bloom",'
+    id: key-exchange-2
+  - url: https://github.com/rustls/rustls/releases/tag/v/0.23.48
+    title: Rustls 0.23.48 release notes
+    published: null
+    accessed: '2026-12-03'
+    quote: The aws-lc-rs provider now prefers X25519MLKEM768 key exchange regardless of crate features.
+    id: key-exchange-3
+  - url: https://docs.rs/crate/quinn/latest/features
+    title: docs.rs · features
+    published: null
+    accessed: '2026-12-03'
+    quote: rustls-aws-lc-rs
+    id: signatures-1
+  - id: registry-1
+    url: https://index.crates.io/qu/in/quinn
+    title: quinn 0.11.12 registry dependency declaration
+    quote: '"name":"rustls","req":"^0.23.5"'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: quic
+    label: Quinn QUIC TLS handshake
+    operation: quic
+    plane: data
+    applies_when: Check rustls or a configured QUIC TLS backend for the effective algorithms.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - key-exchange-3
+      - signatures-1
+      - registry-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: needs-info
+        note: Quinn’s default features select Rustls with ring. An AWS-LC build can offer X25519MLKEM768. Check the resolved Rustls version and provider.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+      - role: server
+        capability: key_exchange
+        status: needs-info
+        note: Quinn’s default features select Rustls with ring. An AWS-LC build can offer X25519MLKEM768. Check the resolved Rustls version and provider.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: rustls
+        target: crates/rustls
+        version_constraint: ^0.23.5 (optional)
+        applies_when: Check rustls or a configured QUIC TLS backend for the effective algorithms.
+        feature: Optional Rustls QUIC TLS integration
+        source_refs:
+          - registry-1
+        selection: eligible
+        evaluation:
+          status: unresolved
+          note: The 0.11.12 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check rustls or a configured QUIC TLS backend for the effective algorithms.

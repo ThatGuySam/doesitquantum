@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "azure"
 name: "Microsoft Azure"
 kind: "cloud-service"
@@ -51,6 +51,20 @@ statements:
     kind: "roadmap"
     quote: "Microsoft’s roadmap aims to complete transition of its services and products by 2033"
     target_date: "2033"
+headline_scope: provider-portfolio
+scopes:
+- id: provider-portfolio
+  label: Azure product portfolio
+  operation: provider-portfolio
+  plane: data
+  applies_when: The provider’s cataloged products have individually assessed operations.
+  roles: []
+  role_coverage: unreviewed
+  claims: []
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Azure is not fully post-quantum because Front Door’s hybrid viewer TLS stops at the edge and Key Vault certificate keys remain classical.

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "fido2"
 name: "fido2"
 kind: "package"
@@ -32,6 +32,68 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: webauthn
+scope_sources:
+  - url: https://raw.githubusercontent.com/Yubico/python-fido2/main/fido2/ctap2/pin.py
+    title: raw.githubusercontent.com · pin.py
+    published: null
+    accessed: '2026-12-03'
+    quote: ec.SECP256R1()
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/Yubico/python-fido2/2.2.1/fido2/cose.py
+    title: raw.githubusercontent.com · cose.py
+    published: null
+    accessed: '2026-12-03'
+    quote: algs.extend([MLDSA44, MLDSA65, MLDSA87])
+    id: signatures-1
+  - id: registry-1
+    url: https://pypi.org/pypi/fido2/2.2.1/json
+    title: fido2 2.2.1 registry dependency declaration
+    quote: cryptography!=35,<52,>=2.6
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: webauthn
+    label: FIDO2 relying-party verification
+    operation: webauthn
+    plane: data
+    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims:
+      - role: server
+        capability: signatures
+        status: pq-default
+        note: The supported COSE algorithm list includes these with a compatible cryptography provider. The authenticator still chooses a supported credential
+          type.
+        basis: primary
+        since_version: 2.2.1
+        algorithm: ML-DSA-44, ML-DSA-65 and ML-DSA-87
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: partial
+    requirements:
+      - id: requirement-1
+        role: server
+        capability: signatures
+        group: cryptography
+        target: pypi/cryptography
+        version_constraint: cryptography!=35,<52,>=2.6
+        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        feature: Public-key credential verification provider
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 2.2.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

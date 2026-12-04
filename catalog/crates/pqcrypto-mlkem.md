@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "pqcrypto-mlkem"
 name: "pqcrypto-mlkem"
 kind: "package"
@@ -32,6 +32,55 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: kem
+scope_sources:
+  - url: https://crates.io/api/v1/crates/pqcrypto-mlkem
+    title: crates.io · pqcrypto-mlkem
+    published: null
+    accessed: '2026-12-03'
+    quote: Post-Quantum Key-Encapsulation Mechanism mlkem
+    id: key-exchange-1
+  - url: https://crates.io/api/v1/crates/pqcrypto-mlkem
+    title: crates.io publisher metadata for pqcrypto-mlkem
+    published: null
+    accessed: '2026-12-03'
+    quote: Post-Quantum Key-Encapsulation Mechanism mlkem
+    id: signatures-1
+scopes:
+  - id: kem
+    label: Local KEM or key agreement API
+    operation: kem
+    plane: data
+    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: pq-opt-in
+        note: Use an ML-KEM module explicitly.
+        basis: primary
+        since_version: 0.1.0
+        algorithm: ML-KEM
+        source_refs:
+          - key-exchange-1
+      - role: local
+        capability: signatures
+        status: not-applicable
+        note: Check the recorded algorithm, minimum version and provider for the feature you use.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

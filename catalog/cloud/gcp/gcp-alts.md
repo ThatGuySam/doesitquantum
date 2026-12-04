@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "gcp-alts"
 name: "Internal service-to-service ALTS"
 kind: "cloud-service"
@@ -39,6 +39,39 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "The client initiates a combined elliptic curve and quantum-safe key exchange."
+headline_scope: alts
+scope_sources:
+- url: https://docs.cloud.google.com/docs/security/encryption-in-transit
+  title: Encryption in transit for Google Cloud | Security | Google Cloud Documentation
+  published: null
+  accessed: '2026-12-03'
+  quote: The client initiates a combined elliptic curve and quantum-safe key exchange.
+  id: key-exchange-1
+scopes:
+- id: alts
+  label: Google-managed ALTS peer exchange
+  operation: alts
+  plane: data
+  applies_when: The Google-managed ALTS transport. Application-managed traffic requires its own assessment.
+  roles:
+  - peer
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  claims:
+  - role: peer
+    capability: key_exchange
+    status: pq-default
+    note: The Google-managed ALTS transport. Application-managed traffic requires its own assessment.
+    basis: primary
+    since_version: null
+    algorithm: Elliptic curve + quantum-safe KEM (ML-KEM supported)
+    source_refs:
+    - key-exchange-1
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Count this for Google-managed ALTS links and check application-managed traffic separately.

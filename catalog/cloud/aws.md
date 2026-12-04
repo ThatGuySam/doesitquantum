@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "aws"
 name: "AWS"
 kind: "cloud-service"
@@ -61,6 +61,20 @@ statements:
     accessed: "2026-12-03"
     kind: "status"
     quote: "The endpoints transparently enforce use of PQ key exchange for any client that advertises support for ML-KEM."
+headline_scope: provider-portfolio
+scopes:
+- id: provider-portfolio
+  label: AWS product portfolio
+  operation: provider-portfolio
+  plane: data
+  applies_when: The provider’s cataloged products have individually assessed operations.
+  roles: []
+  role_coverage: unreviewed
+  claims: []
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 AWS is not fully post-quantum because RDS Proxy lacks hybrid key exchange and ACM public certificates use classical keys.

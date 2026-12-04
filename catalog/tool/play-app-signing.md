@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "play-app-signing"
 name: "Google Play App Signing (new apps)"
 kind: "software"
@@ -32,6 +32,56 @@ signatures:
 summary: "Google Play automatically signs new apps with a hybrid key. Android 17 and later verify the hybrid APK signature."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: code-signing
+scope_sources:
+  - url: https://support.google.com/googleplay/android-developer/answer/9842756?hl=en
+    title: Use Play App Signing
+    published: null
+    accessed: '2026-12-03'
+    quote: Google uses this key to sign the final APKs delivered to users' devices.
+    id: key-exchange-1
+  - url: https://support.google.com/googleplay/android-developer/answer/9842756?hl=en
+    title: Use Play App Signing
+    published: null
+    accessed: '2026-12-03'
+    quote: automatically enrolled in quantum-ready, hybrid signing with Google-generated keys.
+    id: signatures-1
+scopes:
+  - id: code-signing
+    label: Google Play managed APK signing
+    operation: code-signing
+    plane: update
+    applies_when: New apps automatically enrolled with a Google-generated hybrid signing key. Earlier Android versions verify the classical signature.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: server
+        capability: key_exchange
+        status: not-applicable
+        note: This listing covers the signature on the distributed APK. Verifying it requires the signing public keys, with no session key to exchange.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+      - role: server
+        capability: signatures
+        status: pq-default
+        note: New apps using the default Google-generated keys receive APK Signature Scheme v3.2. Existing apps require an upgrade. Earlier Android versions
+          verify the classical signature.
+        basis: primary
+        since_version: Android 17 (verification)
+        algorithm: RSA-4096 + ML-DSA-65
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Google Play automatically signs new apps with a hybrid key. Android 17 and later verify the hybrid APK signature.

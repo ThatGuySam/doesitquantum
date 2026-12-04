@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "agave"
 name: "Agave (Solana validator)"
 kind: "software"
@@ -32,6 +32,48 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "is a 64-byte Ed25519 signature of the serialized"
+headline_scope: transaction-signing
+scope_sources:
+  - url: https://raw.githubusercontent.com/anza-xyz/agave/master/perf/src/sigverify.rs
+    title: 'Agave: Ed25519 signature verification'
+    published: null
+    accessed: '2026-12-03'
+    quote: pub fn ed25519_verify(
+    id: signatures-1
+  - url: https://solana.com/developers/docs/core/transactions/transaction-structure#signatures
+    title: Solana transaction structure
+    published: null
+    accessed: '2026-12-03'
+    quote: is a 64-byte Ed25519 signature of the serialized
+    id: signatures-2
+scopes:
+  - id: transaction-signing
+    label: Agave ordinary Solana signature verification
+    operation: transaction-signing
+    plane: data
+    applies_when: The documented transaction authorization or verification operation named in this scope. Node transport and other signature paths are separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: This covers the validator's native transaction verification. A separately authored Solana program can check additional signatures as part
+          of its own instructions.
+        basis: primary
+        since_version: null
+        algorithm: Ed25519
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 # Agave (Solana validator)

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "cloudflare-managed-keys"
 name: "R2 and KV internal key management"
 kind: "cloud-service"
@@ -31,6 +31,30 @@ responsibility: "provider-managed"
 docs_url: "https://developers.cloudflare.com/r2/reference/data-security/"
 docs_title: "Data security · Cloudflare R2 docs"
 how_to_check: "Distinguish storage key management from the explicitly callable Workers Web Crypto algorithms."
+headline_scope: storage-encryption
+scope_sources:
+- url: https://developers.cloudflare.com/r2/reference/data-security/
+  title: Data security · Cloudflare R2 docs
+  published: null
+  accessed: '2026-12-03'
+  quote: the same key management systems we use for managing encrypted data across Cloudflare internally
+  id: key-exchange-1
+scopes:
+- id: storage-encryption
+  label: Managed storage key operation
+  operation: storage-encryption
+  plane: at-rest
+  applies_when: Provider-managed keys for storage encryption. The Workers Web Crypto APIs are separate.
+  roles:
+  - local
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  claims: []
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Distinguish storage key management from the explicitly callable Workers Web Crypto algorithms.

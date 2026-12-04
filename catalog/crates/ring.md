@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "ring"
 name: "ring"
 kind: "package"
@@ -37,6 +37,63 @@ signatures:
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: primitive-api
+scope_sources:
+  - url: https://docs.rs/ring/latest/ring/agreement/index.html
+    title: docs.rs · index.html
+    published: null
+    accessed: '2026-12-03'
+    quote: X25519
+    id: key-exchange-1
+  - url: https://github.com/briansmith/ring/issues/1685
+    title: Closed upstream tracker
+    published: '2023-10-02'
+    accessed: '2026-12-03'
+    quote: Add Kyber
+    id: key-exchange-2
+  - url: https://docs.rs/ring/latest/ring/signature/index.html
+    title: docs.rs · index.html
+    published: null
+    accessed: '2026-12-03'
+    quote: ECDSA_*_ASN1
+    id: signatures-1
+scopes:
+  - id: primitive-api
+    label: Local public-key cryptography APIs
+    operation: primitive-api
+    plane: data
+    applies_when: Review the package’s key exchange and signature paths where it is used.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - signatures-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: not-pq
+        note: The agreement API documents classical curve algorithms.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: The signature module lists RSA, ECDSA and Ed25519.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Review the package’s key exchange and signature paths where it is used.

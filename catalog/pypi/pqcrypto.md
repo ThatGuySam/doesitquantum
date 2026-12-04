@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "pqcrypto"
 name: "pqcrypto"
 kind: "package"
@@ -32,6 +32,55 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: primitive-api
+scope_sources:
+  - url: https://pypi.org/pypi/pqcrypto/0.3.0/json
+    title: pypi.org · json
+    published: null
+    accessed: '2026-12-03'
+    quote: '- ml_kem_768'
+    id: key-exchange-1
+  - url: https://pypi.org/pypi/pqcrypto/0.3.0/json
+    title: pypi.org · json
+    published: null
+    accessed: '2026-12-03'
+    quote: '- ml_dsa_65'
+    id: signatures-1
+scopes:
+  - id: primitive-api
+    label: Local public-key cryptography APIs
+    operation: primitive-api
+    plane: data
+    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: pq-opt-in
+        note: Use an ML-KEM module explicitly.
+        basis: primary
+        since_version: 0.3.0
+        algorithm: ML-KEM
+        source_refs:
+          - key-exchange-1
+      - role: local
+        capability: signatures
+        status: pq-opt-in
+        note: Use an ML-DSA module explicitly.
+        basis: primary
+        since_version: 0.3.0
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

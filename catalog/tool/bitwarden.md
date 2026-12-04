@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "bitwarden"
 name: "Bitwarden"
 kind: "app"
@@ -32,6 +32,55 @@ signatures:
 summary: "Check the account encryption version when evaluating vault signing and sharing."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: vault-encryption
+scope_sources:
+  - url: https://bitwarden.com/help/bitwarden-security-white-paper/
+    title: Bitwarden Security Whitepaper | Bitwarden
+    published: null
+    accessed: '2026-12-03'
+    quote: Public-key encryption is performed using RSA in Optimal Asymmetric Encryption Padding (OAEP) mode
+    id: key-exchange-1
+  - url: https://bitwarden.com/help/bitwarden-security-white-paper/
+    title: Bitwarden Security Whitepaper | Bitwarden
+    published: null
+    accessed: '2026-12-03'
+    quote: an RSA key pair for public-key encryption, and an ML-DSA-44 key pair for digital signatures.
+    id: signatures-1
+scopes:
+  - id: vault-encryption
+    label: Vault public-key wrapping and signing
+    operation: vault-encryption
+    plane: data
+    applies_when: The documented Bitwarden account encryption version and its RSA-OAEP encryption and ML-DSA signing APIs. Browser-to-service TLS is separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: not-pq
+        note: Public-key encryption for sharing uses RSA-OAEP on account encryption versions 1 and 2.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+      - role: local
+        capability: signatures
+        status: pq-default
+        note: New accounts from November 2026 use a signing key under account encryption version 2.
+        basis: primary
+        since_version: account encryption v2
+        algorithm: ML-DSA-44
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the account encryption version when evaluating vault signing and sharing.

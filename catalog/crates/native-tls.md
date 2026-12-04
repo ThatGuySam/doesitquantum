@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "native-tls"
 name: "Rust native-tls"
 kind: "software"
@@ -32,6 +32,114 @@ signatures:
 summary: "Inspect the target platform and the loaded TLS backend."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://docs.rs/native-tls/latest/native_tls/
+    title: native_tls - Rust
+    published: null
+    accessed: '2026-12-03'
+    quote: Secure Transport on OSX (via the security-framework crate), and OpenSSL (via the openssl crate) on all other platforms
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/NEWS.md
+    title: OpenSSL 3.5 release notes
+    published: null
+    accessed: '2026-12-03'
+    quote: The default TLS keyshares have been changed to offer X25519MLKEM768
+    id: key-exchange-2
+  - id: registry-1
+    url: https://index.crates.io/na/ti/native-tls
+    title: Rust native-tls 0.2.18 registry dependency declaration
+    quote: '"name":"openssl","req":"^0.10.75"'
+    published: null
+    accessed: '2026-12-03'
+  - id: windows-schannel
+    url: https://docs.rs/native-tls/0.2.18/native_tls/
+    title: native-tls platform providers
+    published: null
+    accessed: '2026-12-03'
+    quote: This crate uses SChannel on Windows
+scopes:
+  - id: tls
+    label: Rust native TLS on supported platforms
+    operation: tls
+    plane: data
+    applies_when: Inspect the target platform and the loaded TLS backend.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - registry-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: needs-info
+        note: On OpenSSL 3.5, the default key shares include X25519MLKEM768. Windows and macOS use their own platform-specific TLS implementations.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+      - role: server
+        capability: key_exchange
+        status: needs-info
+        note: On OpenSSL 3.5, the default key shares include X25519MLKEM768. Windows and macOS use their own platform-specific TLS implementations.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: native-tls
+        target: tool/schannel
+        version_constraint: Windows platform TLS
+        applies_when: Inspect the target platform and the loaded TLS backend.
+        feature: Windows Schannel backend
+        source_refs:
+          - windows-schannel
+        selection: eligible
+        evaluation:
+          status: unresolved
+          note: Verify the installed provider, enabled groups and applicable platform.
+      - id: requirement-2
+        role: client
+        capability: key_exchange
+        group: native-tls
+        target: tool/secure-transport
+        version_constraint: macOS native-tls using Secure Transport
+        applies_when: Inspect the target platform and the loaded TLS backend.
+        feature: macOS Secure Transport backend
+        source_refs:
+          - key-exchange-1
+        selection: eligible
+        evaluation:
+          status: unresolved
+          note: This is the platform backend documented by the reviewed crate. The selected target remains unknown.
+      - id: requirement-3
+        role: client
+        capability: key_exchange
+        group: native-tls
+        target: crates/openssl
+        version_constraint: ^0.10.75
+        applies_when: Inspect the target platform and the loaded TLS backend.
+        feature: OpenSSL backend on platforms other than Windows and macOS
+        source_refs:
+          - registry-1
+          - key-exchange-1
+        selection: eligible
+        evaluation:
+          status: unresolved
+          note: The 0.2.18 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Inspect the target platform and the loaded TLS backend.

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "jwt-jose"
 name: "JWT / JOSE"
 kind: "protocol"
@@ -32,6 +32,46 @@ signatures:
 summary: "Check the JWS algorithm allowlist and the JWE key-management algorithm separately."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: token-signing
+scope_sources:
+  - url: https://www.ietf.org/archive/id/draft-ietf-jose-hpke-pq-pqt-02.html
+    title: JOSE HPKE PQ & PQ/T Algorithm Registrations
+    published: null
+    accessed: '2026-12-03'
+    quote: These algorithms combine ML-KEM with a traditional elliptic curve algorithm
+    id: key-exchange-1
+  - url: https://www.iana.org/assignments/jose
+    title: JSON Object Signing and Encryption (JOSE)
+    published: null
+    accessed: '2026-12-03'
+    quote: ML-DSA-44 as described in US NIST FIPS 204 alg Optional
+    id: signatures-1
+scopes:
+  - id: token-signing
+    label: JOSE message signing format
+    operation: token-signing
+    plane: data
+    applies_when: The named JOSE specification using an explicitly chosen ML-DSA signature algorithm. JWE key management is separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: signatures
+        status: pq-opt-in
+        note: RFC 9964 adds optional JWS algorithms.
+        basis: primary
+        since_version: null
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the JWS algorithm allowlist and the JWE key-management algorithm separately.

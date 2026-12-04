@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "wolfssl"
 name: "wolfSSL"
 kind: "software"
@@ -32,6 +32,56 @@ signatures:
 summary: "Check the configure options used for the embedded build."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://www.wolfssl.com/documentation/manuals/wolfssl/appendix09.html
+    title: I. Experimenting with Post-Quantum Cryptography - wolfSSL Manual
+    published: null
+    accessed: '2026-12-03'
+    quote: By default a wolfSSL client already sends a PQ/T hybrid key share
+    id: key-exchange-1
+  - url: https://www.wolfssl.com/documentation/manuals/wolfssl/appendix09.html
+    title: I. Experimenting with Post-Quantum Cryptography - wolfSSL Manual
+    published: null
+    accessed: '2026-12-03'
+    quote: ML-DSA, SLH-DSA, LMS and XMSS are off by default.
+    id: signatures-1
+scopes:
+  - id: tls
+    label: wolfSSL stock TLS client offer
+    operation: tls
+    plane: data
+    applies_when: The documented wolfSSL build and its stock TLS client settings.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: The stock documented client offers a hybrid key share. Server support depends on the build and configured group selection.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+      - role: server
+        capability: key_exchange
+        status: needs-info
+        note: The stock documented client offers a hybrid key share. Server support depends on the build and configured group selection.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the configure options used for the embedded build.

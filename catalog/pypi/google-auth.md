@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "google-auth"
 name: "google-auth"
 kind: "package"
@@ -32,6 +32,46 @@ signatures:
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: token-signing
+scope_sources:
+  - url: https://pypi.org/pypi/google-auth/json
+    title: PyPI publisher metadata for google-auth
+    published: null
+    accessed: '2026-12-03'
+    quote: Google Authentication Library
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/googleapis/google-auth-library-python/main/google/auth/crypt/rsa.py
+    title: raw.githubusercontent.com · rsa.py
+    published: null
+    accessed: '2026-12-03'
+    quote: RSA cryptography signer and verifier.
+    id: signatures-1
+scopes:
+  - id: token-signing
+    label: Local OAuth credential signing
+    operation: token-signing
+    plane: data
+    applies_when: Review the package’s key exchange and signature paths where it is used.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: The service-account JWT signer uses RSA or classical elliptic curves.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Review the package’s key exchange and signature paths where it is used.

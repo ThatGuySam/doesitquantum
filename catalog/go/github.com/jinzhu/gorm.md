@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "github.com/jinzhu/gorm"
 name: "github.com/jinzhu/gorm"
 kind: "package"
@@ -32,6 +32,43 @@ signatures:
 summary: "Check selected database driver for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://github.com/jinzhu/gorm
+    title: jinzhu/gorm repository description
+    published: null
+    accessed: '2026-12-03'
+    quote: GORM V1, V2 moved to https://github.com/go-gorm/gorm
+    id: key-exchange-1
+  - url: https://github.com/jinzhu/gorm
+    title: jinzhu/gorm repository description
+    published: null
+    accessed: '2026-12-03'
+    quote: GORM V1, V2 moved to https://github.com/go-gorm/gorm
+    id: signatures-1
+scopes:
+  - id: tls
+    label: TLS database client connection
+    operation: tls
+    plane: data
+    applies_when: Check selected database driver for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from selected database driver.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check selected database driver for the effective algorithms.

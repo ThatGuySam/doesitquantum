@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "openssl"
 name: "openssl"
 kind: "package"
@@ -37,6 +37,127 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/NEWS.md
+    title: raw.githubusercontent.com · NEWS.md
+    published: null
+    accessed: '2026-12-03'
+    quote: The default TLS keyshares have been changed to offer X25519MLKEM768
+    id: key-exchange-1
+  - url: https://github.com/rust-openssl/rust-openssl/pull/2532
+    title: Open upstream tracker
+    published: '2025-12-03'
+    accessed: '2026-12-03'
+    quote: Add bindings for ML-KEM
+    id: key-exchange-2
+  - url: https://raw.githubusercontent.com/sfackler/rust-openssl/master/openssl/CHANGELOG.md
+    title: raw.githubusercontent.com · CHANGELOG.md
+    published: null
+    accessed: '2026-12-03'
+    quote: which binds a context string to an ML-DSA signing or verification operation.
+    id: signatures-1
+  - id: rust-openssl-ssl
+    url: https://docs.rs/openssl/latest/openssl/ssl/index.html
+    title: Rust OpenSSL TLS connector and acceptor
+    quote: '`SslConnector` and `SslAcceptor` should be used in most cases'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: Rust OpenSSL binding TLS
+    operation: tls
+    plane: data
+    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - signatures-1
+      - rust-openssl-ssl
+    claims:
+      - role: client
+        capability: key_exchange
+        status: needs-info
+        note: The binding exposes this TLS role. The linked build’s version and configuration determine effective group support.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - rust-openssl-ssl
+          - key-exchange-1
+      - role: server
+        capability: key_exchange
+        status: needs-info
+        note: The binding exposes this TLS role. The linked build’s version and configuration determine effective group support.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - rust-openssl-ssl
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: openssl
+        target: tool/openssl
+        version_constraint: OpenSSL 3.5 or later for the hybrid group
+        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        feature: Linked OpenSSL TLS implementation
+        source_refs:
+          - rust-openssl-ssl
+          - key-exchange-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: Check the OpenSSL build loaded by the crate and the connector or acceptor configuration.
+  - id: mldsa-api
+    label: Rust OpenSSL ML-DSA operation
+    operation: signing
+    plane: data
+    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - signatures-1
+    claims:
+      - role: local
+        capability: signatures
+        status: pq-opt-in
+        note: This release documents named ML-DSA key import and signing context support with OpenSSL 3.5 or later.
+        basis: primary
+        since_version: 0.10.79
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: partial
+    requirements:
+      - id: requirement-1
+        role: local
+        capability: signatures
+        group: openssl
+        target: tool/openssl
+        version_constraint: OpenSSL 3.5 or later
+        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        feature: Linked ML-DSA implementation
+        source_refs:
+          - signatures-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The binding supplies the signing interface. The loaded library determines support.
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

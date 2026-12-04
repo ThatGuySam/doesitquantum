@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "gcp-kms-kem"
 name: "Cloud KMS key encapsulation"
 kind: "cloud-service"
@@ -45,6 +45,55 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "Cloud Key Management Service supports ML-KEM-768 and ML-KEM-1024, which were standardized by NIST in FIPS-203, and X-Wing, a hybrid KEM that combines ML-KEM-768 with X25519."
+headline_scope: kem
+scope_sources:
+- url: https://docs.cloud.google.com/kms/docs/key-encapsulation-mechanisms
+  title: Key encapsulation mechanisms | Cloud Key Management Service | Google Cloud Documentation
+  published: null
+  accessed: '2026-12-03'
+  quote: Cloud Key Management Service supports ML-KEM-768 and ML-KEM-1024
+  id: key-exchange-1
+- url: https://docs.cloud.google.com/kms/docs/key-encapsulation-mechanisms
+  title: Key encapsulation mechanisms | Cloud Key Management Service | Google Cloud Documentation
+  published: null
+  accessed: '2026-12-03'
+  quote: Decapsulating a shared secret using the private key for a KEM key.
+  id: signatures-1
+scopes:
+- id: kem
+  label: Cloud KMS server decapsulation
+  operation: kem
+  plane: data
+  applies_when: Cloud KMS decapsulates with the selected ML-KEM private key. The caller encapsulates locally against the public key.
+  roles:
+  - server
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  - signatures-1
+  claims:
+  - role: server
+    capability: key_exchange
+    status: pq-opt-in
+    note: Cloud KMS decapsulates with the selected ML-KEM private key. The caller encapsulates locally against the public key.
+    basis: primary
+    since_version: 2025-09-23 (preview)
+    algorithm: ML-KEM-768/1024 or X-Wing
+    source_refs:
+    - key-exchange-1
+  - role: server
+    capability: signatures
+    status: not-applicable
+    note: This entry covers only the named cryptographic operation.
+    basis: primary
+    since_version: null
+    algorithm: null
+    source_refs:
+    - signatures-1
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Create a KEM key, encapsulate locally with its public key and ask Cloud KMS to decapsulate.

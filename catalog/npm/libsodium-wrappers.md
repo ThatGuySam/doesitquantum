@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "libsodium-wrappers"
 name: "libsodium-wrappers"
 kind: "package"
@@ -37,6 +37,63 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: primitive-api
+scope_sources:
+  - url: https://cdn.jsdelivr.net/npm/libsodium-wrappers@0.8.3/dist/modules/libsodium-wrappers.js
+    title: cdn.jsdelivr.net · libsodium-wrappers.js
+    published: null
+    accessed: '2026-12-03'
+    quote: crypto_kem_xwing_keypair
+    id: key-exchange-1
+  - url: https://github.com/jedisct1/libsodium.js/issues/365
+    title: Closed upstream tracker
+    published: '2026-03-19'
+    accessed: '2026-12-03'
+    quote: Is ML-KEM already usable?
+    id: key-exchange-2
+  - url: https://doc.libsodium.org/public-key_cryptography/public-key_signatures
+    title: doc.libsodium.org · public-key_signatures
+    published: null
+    accessed: '2026-12-03'
+    quote: Ed25519
+    id: signatures-1
+scopes:
+  - id: primitive-api
+    label: Local public-key cryptography APIs
+    operation: primitive-api
+    plane: data
+    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - signatures-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: pq-opt-in
+        note: Use crypto_kem or the X-Wing API explicitly. The older crypto_kx path uses X25519.
+        basis: primary
+        since_version: 0.8.3
+        algorithm: ML-KEM-768 and X-Wing
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: The documented signing API uses Ed25519.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

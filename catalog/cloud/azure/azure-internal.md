@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "azure-internal"
 name: "Datacenter-to-datacenter traffic"
 kind: "cloud-service"
@@ -31,6 +31,20 @@ responsibility: "provider-managed"
 docs_url: "https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-overview"
 docs_title: "Azure encryption overview | Microsoft Learn"
 how_to_check: "Assess the internal service protocol separately from link encryption."
+headline_scope: internal-transport
+scopes:
+- id: internal-transport
+  label: Azure service-to-service transport
+  operation: internal-transport
+  plane: data
+  applies_when: The named Azure internal service path. Documented MACsec link encryption covers a separate layer.
+  roles: []
+  role_coverage: unreviewed
+  claims: []
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Assess the internal service protocol separately from link encryption.

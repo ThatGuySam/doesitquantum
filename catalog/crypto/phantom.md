@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "phantom"
 name: "Phantom"
 kind: "app"
@@ -37,6 +37,56 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Every standard Ethereum account (externally owned account, or EOA) uses ECDSA on the secp256k1 curve to sign transactions."
+headline_scope: wallet-signing
+scope_sources:
+  - url: https://docs.phantom.com/sdks/browser-sdk/sign-and-send-transaction
+    title: 'Phantom Connect: Sign and send transactions'
+    published: null
+    accessed: '2026-12-03'
+    quote: Sign and send transactions on Solana and Ethereum using the Phantom Connect Browser SDK.
+    id: signatures-1
+  - url: https://solana.com/developers/docs/core/transactions/transaction-structure#signatures
+    title: Solana transaction structure
+    published: null
+    accessed: '2026-12-03'
+    quote: is a 64-byte Ed25519 signature of the serialized
+    id: signatures-2
+  - url: https://ethereum.org/roadmap/security/quantum-resistance/
+    title: Post-quantum cryptography on Ethereum
+    published: null
+    accessed: '2026-12-03'
+    quote: Every standard Ethereum account (externally owned account, or EOA) uses ECDSA on the secp256k1 curve to sign transactions.
+    id: signatures-3
+scopes:
+  - id: wallet-signing
+    label: Phantom Solana and Ethereum transaction signing
+    operation: wallet-signing
+    plane: at-rest
+    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections
+      are separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - signatures-1
+      - signatures-2
+      - signatures-3
+    claims:
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: The Phantom Connect SDK documents transaction signing on Solana and Ethereum. The rating covers the ordinary account paths on those chains.
+        basis: primary
+        since_version: null
+        algorithm: Ed25519 and ECDSA (secp256k1)
+        source_refs:
+          - signatures-1
+          - signatures-2
+          - signatures-3
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 # Phantom

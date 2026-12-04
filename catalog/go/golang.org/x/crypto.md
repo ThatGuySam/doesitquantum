@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "golang.org/x/crypto"
 name: "golang.org/x/crypto"
 kind: "package"
@@ -32,6 +32,104 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "pkg.go.dev"
+statements:
+  - url: "https://pkg.go.dev/golang.org/x/crypto/ssh"
+    title: "Go x/crypto SSH package documentation"
+    published: null
+    accessed: "2026-12-03"
+    quote: "KeyExchangeMLKEM768X25519 is supported from Go 1.24."
+    publisher: "Go"
+    kind: "documentation"
+headline_scope: ssh
+scope_sources:
+  - url: https://raw.githubusercontent.com/golang/crypto/v0.38.0/ssh/mlkem.go
+    title: raw.githubusercontent.com · mlkem.go
+    published: null
+    accessed: '2026-12-03'
+    quote: mlkem768x25519-sha256
+    id: key-exchange-1
+  - url: https://github.com/golang/crypto/commit/4465db3225a5d7b6f86e015ad0a10ab81342aca1
+    title: 'ssh: add the ML-DSA public key algorithms'
+    published: '2026-09-29'
+    accessed: '2026-12-03'
+    quote: They require Go 1.27 and come last in the preference lists,
+    id: signatures-1
+scopes:
+  - id: ssh
+    label: x/crypto SSH transport
+    operation: ssh
+    plane: data
+    applies_when: The module’s ssh subpackage on Go 1.24 or later, with the compatible SSH key exchange enabled.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: This status is for its ssh subpackage on Go 1.24 or later.
+        basis: primary
+        since_version: v0.38.0
+        algorithm: mlkem768x25519-sha256
+        source_refs:
+          - key-exchange-1
+      - role: client
+        capability: signatures
+        status: pq-opt-in
+        note: The SSH subpackage supports ML-DSA with explicitly provisioned credentials on Go 1.27 or later. The default preferences put classical keys
+          first.
+        basis: primary
+        since_version: v0.58.0
+        algorithm: ssh-mldsa-44, ssh-mldsa-65 and ssh-mldsa-87
+        source_refs:
+          - signatures-1
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        note: This status is for its ssh subpackage on Go 1.24 or later.
+        basis: primary
+        since_version: v0.38.0
+        algorithm: mlkem768x25519-sha256
+        source_refs:
+          - key-exchange-1
+      - role: server
+        capability: signatures
+        status: pq-opt-in
+        note: The SSH subpackage supports ML-DSA with explicitly provisioned credentials on Go 1.27 or later. The default preferences put classical keys
+          first.
+        basis: primary
+        since_version: v0.58.0
+        algorithm: ssh-mldsa-44, ssh-mldsa-65 and ssh-mldsa-87
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: ssh
+        target: go/golang.org/x/crypto/ssh
+        version_constraint: Module release with the hybrid group
+        applies_when: The module’s ssh subpackage on Go 1.24 or later, with the compatible SSH key exchange enabled.
+        feature: The module’s SSH handshake implementation
+        source_refs:
+          - key-exchange-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The SSH subpackage supplies the operation. Other x/crypto packages have separate scopes.
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.
+
+## Official statements
+
+- [Go x/crypto SSH package documentation](<https://pkg.go.dev/golang.org/x/crypto/ssh>) · read 2026-12-03

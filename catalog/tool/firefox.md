@@ -50,7 +50,22 @@ confidence: "primary"
 statement_hosts:
   - "www.mozilla.org"
   - "www.firefox.com"
+  - "firefox-admin-docs.mozilla.org"
 statements:
+  - url: "https://firefox-admin-docs.mozilla.org/reference/policies/postquantumkeyagreementenabled/"
+    title: "Firefox policy: PostQuantumKeyAgreementEnabled"
+    published: "2026-12-01"
+    accessed: "2026-12-03"
+    quote: "Firefox offers hybrid X25519 + ML-KEM-768 key agreement by default, so most deployments do not need this policy."
+    publisher: "Mozilla"
+    kind: "policy"
+  - url: "https://firefox-admin-docs.mozilla.org/reference/policies/cnsa2keyagreementenabled/"
+    title: "Firefox policy: CNSA2KeyAgreementEnabled"
+    published: "2026-12-01"
+    accessed: "2026-12-03"
+    quote: "ML-KEM-1024 is not offered by default."
+    publisher: "Mozilla"
+    kind: "policy"
   - url: "https://www.firefox.com/en-US/firefox/132.0/releasenotes/"
     title: "Firefox 132.0 Release Notes"
     publisher: "Mozilla"
@@ -69,9 +84,15 @@ scope_sources:
   - id: desktop-preference
     url: https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_132_0_RELEASE/modules/libpref/init/StaticPrefList.yaml
     title: raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_132_0_RELEASE/modules/libpref/init/StaticPrefList.yaml
-    quote: "security.tls.enable_kyber type: RelaxedAtomicBool value: @IS_NOT_ANDROID@"
+    quote: 'security.tls.enable_kyber type: RelaxedAtomicBool value: @IS_NOT_ANDROID@'
     published: null
     accessed: 2026-12-03
+  - id: browser-tls-provider
+    url: https://firefox-source-docs.mozilla.org/networking/sec-necko-components.html
+    title: Firefox NSS networking implementation
+    published: null
+    accessed: '2026-12-03'
+    quote: will call into NSS for security functionality
 scopes:
   - id: outbound-https
     label: Outbound HTTPS
@@ -93,16 +114,32 @@ scopes:
           - firefox-132-release
           - desktop-preference
         note: Firefox’s tagged desktop preference enables hybrid TLS 1.3 key exchange. HTTP/3 and Android have separate rollout thresholds.
-        since_version: "132"
+        since_version: '132'
         algorithm: X25519MLKEM768
     dependency_review:
-      key_exchange: unreviewed
+      key_exchange: partial
       signatures: unreviewed
-    requirements: []
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: requirement-1
+        target: tool/nss
+        version_constraint: Browser build using its documented bundled TLS implementation
+        applies_when: Firefox 132 desktop uses the default TLS preference for HTTPS over TCP with a compatible peer.
+        feature: Browser TLS implementation
+        source_refs:
+          - browser-tls-provider
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: Firefox routes TLS via NSS. Firefox’s release preferences and bundled NSS build determine the offer.
 ---
 
 Check the Firefox version, platform and transport.
 
 ## Official statements
 
+- [Firefox policy: PostQuantumKeyAgreementEnabled](<https://firefox-admin-docs.mozilla.org/reference/policies/postquantumkeyagreementenabled/>) · 2026-12-01
+- [Firefox policy: CNSA2KeyAgreementEnabled](<https://firefox-admin-docs.mozilla.org/reference/policies/cnsa2keyagreementenabled/>) · 2026-12-01
 - [Firefox 132.0 Release Notes](<https://www.firefox.com/en-US/firefox/132.0/releasenotes/>) · 2024-10-29

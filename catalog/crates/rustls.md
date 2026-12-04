@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "rustls"
 name: "rustls"
 kind: "package"
@@ -45,6 +45,13 @@ confidence: "primary"
 statement_hosts:
   - "github.com/rustls"
 statements:
+  - url: "https://github.com/rustls/rustls/releases/tag/v/0.23.48"
+    title: "Rustls 0.23.48 release notes"
+    published: "2026-12-03"
+    accessed: "2026-12-03"
+    quote: "The aws-lc-rs provider now prefers X25519MLKEM768 key exchange regardless of crate features."
+    publisher: "Rustls"
+    kind: "release-notes"
   - url: "https://github.com/rustls/rustls/releases/tag/v%2F0.23.44"
     title: "Release 0.23.44 · rustls/rustls"
     publisher: "rustls"
@@ -66,12 +73,149 @@ statements:
     accessed: "2026-12-03"
     kind: "release-notes"
     quote: "Support for post-quantum-secure key exchange using X25519MLKEM768 when using the aws-lc-rs provider."
+headline_scope: tls
+scope_sources:
+  - url: https://github.com/rustls/rustls/releases/tag/v%2F0.23.27
+    title: rustls/rustls v/0.23.27 release notes
+    published: '2025-05-05'
+    accessed: '2026-12-03'
+    quote: Prefer post-quantum key exchange algorithms by default.
+    id: key-exchange-1
+  - url: https://github.com/rustls/rustls/releases/tag/v%2F0.23.22
+    title: rustls/rustls v/0.23.22 release notes
+    published: '2025-01-30'
+    accessed: '2026-12-03'
+    quote: This is supported by default, but offered at a low algorithm negotiation priority
+    id: key-exchange-2
+  - url: https://github.com/rustls/rustls/releases/tag/v/0.23.48
+    title: Rustls 0.23.48 release notes
+    published: null
+    accessed: '2026-12-03'
+    quote: The aws-lc-rs provider now prefers X25519MLKEM768 key exchange regardless of crate features.
+    id: key-exchange-3
+  - url: https://github.com/rustls/rustls/releases/tag/v%2F0.23.44
+    title: rustls/rustls v/0.23.44 release notes
+    published: '2026-09-07'
+    accessed: '2026-12-03'
+    quote: Support for post-quantum secure ML-DSA certificates is now enabled by default
+    id: signatures-1
+  - id: rustls-aws-lc
+    url: https://rustls.dev/docs/rustls/manual/_05_defaults/index.html
+    title: Rustls TLS defaults
+    quote: is available when using the aws-lc-rs provider
+    published: null
+    accessed: '2026-12-03'
+  - id: registry-2
+    url: https://index.crates.io/ru/st/rustls
+    title: rustls 0.23.47 registry dependency declaration
+    quote: '"name":"aws-lc-rs","req":"^1.18"'
+    published: null
+    accessed: '2026-12-03'
+  - id: registry-3
+    url: https://index.crates.io/ru/st/rustls
+    title: rustls 0.23.47 registry dependency declaration
+    quote: '"name":"webpki","req":"^0.103.14"'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: Rustls 0.23 TLS using AWS-LC
+    operation: tls
+    plane: data
+    applies_when: Rustls 0.23.27 or later with the default AWS-LC and hybrid preference, or 0.23.48 or later on the 0.23 line using the AWS-LC provider.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - key-exchange-3
+      - signatures-1
+      - rustls-aws-lc
+      - registry-2
+      - registry-3
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: AWS-LC offered the hybrid in 0.23.22 and prioritized it with default features from 0.23.27. From 0.23.48, AWS-LC prefers it even without prefer-post-quantum.
+        basis: primary
+        since_version: 0.23.27
+        algorithm: X25519MLKEM768
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+      - role: client
+        capability: signatures
+        status: pq-opt-in
+        note: The default aws-lc-rs provider supports ML-DSA. Authentication requires configuring certificates and trust in a private hierarchy.
+        basis: primary
+        since_version: 0.23.44
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        note: AWS-LC offered the hybrid in 0.23.22 and prioritized it with default features from 0.23.27. From 0.23.48, AWS-LC prefers it even without prefer-post-quantum.
+        basis: primary
+        since_version: 0.23.27
+        algorithm: X25519MLKEM768
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+      - role: server
+        capability: signatures
+        status: pq-opt-in
+        note: The default aws-lc-rs provider supports ML-DSA. Authentication requires configuring certificates and trust in a private hierarchy.
+        basis: primary
+        since_version: 0.23.44
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: aws-lc-rs
+        target: crates/aws-lc-rs
+        version_constraint: ^1.18 (optional)
+        applies_when: Rustls 0.23.27 or later with the default AWS-LC and hybrid preference, or 0.23.48 or later on the 0.23 line using the AWS-LC provider.
+        feature: Selected TLS crypto provider
+        source_refs:
+          - registry-2
+          - rustls-aws-lc
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 0.23.47 registry record declares this package. Check the installed version and selected configuration for the named operation.
+      - id: requirement-2
+        role: client
+        capability: signatures
+        group: rustls-webpki
+        target: crates/rustls-webpki
+        version_constraint: ^0.103.14
+        applies_when: Rustls 0.23.27 or later with the default AWS-LC and hybrid preference, or 0.23.48 or later on the 0.23 line using the AWS-LC provider.
+        feature: Certificate signature verification
+        source_refs:
+          - registry-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 0.23.47 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.
 
 ## Official statements
 
+- [Rustls 0.23.48 release notes](<https://github.com/rustls/rustls/releases/tag/v/0.23.48>) · 2026-12-03
 - [Release 0.23.44 · rustls/rustls](<https://github.com/rustls/rustls/releases/tag/v%2F0.23.44>) · 2026-09-07
 - [Release 0.23.27 · rustls/rustls](<https://github.com/rustls/rustls/releases/tag/v%2F0.23.27>) · 2025-05-05
 - [Release 0.23.22 · rustls/rustls](<https://github.com/rustls/rustls/releases/tag/v%2F0.23.22>) · 2025-01-30

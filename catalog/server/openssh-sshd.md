@@ -60,6 +60,13 @@ confidence: "primary"
 statement_hosts:
   - "www.openssh.org"
 statements:
+  - url: "https://www.openssh.org/releasenotes.html"
+    title: "OpenSSH 10.6p2 release notes"
+    published: "2026-11-05"
+    accessed: "2026-12-03"
+    quote: "enable the post-quantum hybrid signature scheme ssh-mldsa44-ed25519 as an allowed CA signature algorithm."
+    publisher: "OpenSSH"
+    kind: "release-notes"
   - url: "https://www.openssh.org/pq.html"
     title: "OpenSSH: Post-Quantum Cryptography"
     publisher: "OpenBSD"
@@ -136,4 +143,5 @@ Check the host key actually negotiated as well as KexAlgorithms.
 
 ## Official statements
 
+- [OpenSSH 10.6p2 release notes](<https://www.openssh.org/releasenotes.html>) · 2026-11-05
 - [OpenSSH: Post-Quantum Cryptography](<https://www.openssh.org/pq.html>) · read 2026-12-03

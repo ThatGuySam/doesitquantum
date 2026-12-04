@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "cloudflare-workers-sign"
 name: "Workers Web Crypto signing"
 kind: "cloud-service"
@@ -45,6 +45,55 @@ statements:
     accessed: "2026-12-03"
     kind: "release-notes"
     quote: "The Workers Web Crypto API now supports ML-KEM-768, ML-KEM-1024, ML-DSA-44, ML-DSA-65, and ML-DSA-87."
+headline_scope: signing
+scope_sources:
+- url: https://developers.cloudflare.com/changelog/post/2026-09-28-webcrypto-modern-algorithms/
+  title: Web Crypto adds ML-KEM and ML-DSA support · Changelog
+  published: '2026-10-01'
+  accessed: '2026-12-03'
+  quote: ML-DSA signs and verifies data.
+  id: key-exchange-1
+- url: https://developers.cloudflare.com/changelog/post/2026-09-28-webcrypto-modern-algorithms/
+  title: Web Crypto adds ML-KEM and ML-DSA support · Changelog
+  published: '2026-10-01'
+  accessed: '2026-12-03'
+  quote: ML-DSA signs and verifies data.
+  id: signatures-1
+scopes:
+- id: signing
+  label: Workers Web Crypto signing
+  operation: signing
+  plane: data
+  applies_when: The signing operation invoked inside a Worker with modern Web Crypto algorithms enabled. HTTPS transport is separate.
+  roles:
+  - local
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  - signatures-1
+  claims:
+  - role: local
+    capability: key_exchange
+    status: not-applicable
+    note: This entry covers only the named cryptographic operation.
+    basis: primary
+    since_version: null
+    algorithm: null
+    source_refs:
+    - key-exchange-1
+  - role: local
+    capability: signatures
+    status: pq-opt-in
+    note: The signing operation invoked inside a Worker with modern Web Crypto algorithms enabled. HTTPS transport is separate.
+    basis: primary
+    since_version: 2026-10-01 (webcrypto_modern_algorithms)
+    algorithm: ML-DSA-44/65/87
+    source_refs:
+    - signatures-1
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Enable webcrypto_modern_algorithms and explicitly choose an ML-DSA signing key.

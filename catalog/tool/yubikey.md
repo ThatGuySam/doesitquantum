@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "yubikey"
 name: "YubiKey"
 kind: "app"
@@ -42,6 +42,55 @@ signatures:
 summary: "Check the device generation and PIV or FIDO application before assigning a status."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: device-signing
+scope_sources:
+  - url: https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-piv.html
+    title: Smart Card - PIV Compatible Specifics — YubiKey Technical Manual documentation
+    published: null
+    accessed: '2026-12-03'
+    quote: The YubiKey 5 Series supports the following algorithms on the PIV smart card application.
+    id: key-exchange-1
+  - url: https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-piv.html
+    title: Smart Card - PIV Compatible Specifics — YubiKey Technical Manual documentation
+    published: null
+    accessed: '2026-12-03'
+    quote: The YubiKey 5 Series supports the following algorithms on the PIV smart card application.
+    id: signatures-1
+scopes:
+  - id: device-signing
+    label: YubiKey 5 PIV key operations
+    operation: device-signing
+    plane: data
+    applies_when: The production YubiKey 5 Series PIV applet. The separate evaluation device and FIDO are separate scopes.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: not-pq
+        note: Production YubiKey 5 PIV lists classical keys; the next-generation evaluation device offers ML-KEM.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: Production 5-series PIV signing uses RSA or elliptic-curve keys; the separate beta offers ML-DSA.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the device generation and PIV or FIDO application before assigning a status.

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "cloudflare-cert"
 name: "Public edge certificates"
 kind: "cloud-service"
@@ -47,6 +47,55 @@ statements:
     kind: "announcement"
     quote: "These processes happen in the open, and we’ll share more updates as they proceed, through to the first Merkle Tree Certificates in early 2027."
     target_date: "2027"
+headline_scope: certificate-signing
+scope_sources:
+- url: https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/
+  title: Free Universal SSL/TLS certificates · Cloudflare SSL/TLS docs
+  published: null
+  accessed: '2026-12-03'
+  quote: Universal SSL
+  id: key-exchange-1
+- url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
+  title: PQC in Cloudflare products · Cloudflare SSL/TLS docs
+  published: null
+  accessed: '2026-12-03'
+  quote: Signatures 📝 Planned via Merkle Tree Certificates
+  id: signatures-1
+scopes:
+- id: certificate-signing
+  label: Public edge certificate authentication
+  operation: certificate-signing
+  plane: data
+  applies_when: Continue using the public edge certificate and track the Merkle Tree Certificate rollout.
+  roles:
+  - server
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  - signatures-1
+  claims:
+  - role: server
+    capability: key_exchange
+    status: not-applicable
+    note: This entry covers only the named cryptographic operation.
+    basis: primary
+    since_version: null
+    algorithm: null
+    source_refs:
+    - key-exchange-1
+  - role: server
+    capability: signatures
+    status: not-pq
+    note: Continue using the public edge certificate and track the Merkle Tree Certificate rollout.
+    basis: primary
+    since_version: null
+    algorithm: null
+    source_refs:
+    - signatures-1
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Continue using the public edge certificate and track the Merkle Tree Certificate rollout.

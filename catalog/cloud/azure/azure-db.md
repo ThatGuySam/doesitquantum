@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "azure-db"
 name: "Azure SQL Database client TLS"
 kind: "cloud-service"
@@ -32,6 +32,36 @@ responsibility_note: "Azure operates the service. The customer configures its TL
 docs_url: "https://learn.microsoft.com/en-us/azure/azure-sql/database/connectivity-settings?view=azuresql"
 docs_title: "Connectivity Settings - Azure SQL Database and SQL database in Fabric | Microsoft Learn"
 how_to_check: "Check the SQL driver and endpoint handshake before claiming hybrid TLS."
+headline_scope: tls
+scope_sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-sql/database/connectivity-settings?view=azuresql
+  title: Connectivity Settings - Azure SQL Database and SQL database in Fabric | Microsoft Learn
+  published: null
+  accessed: '2026-12-03'
+  quote: The minimum Transport Layer Security (TLS) version setting allows customers to choose which version of TLS their SQL database uses.
+  id: key-exchange-1
+scopes:
+- id: tls
+  label: Azure SQL database TLS
+  operation: tls
+  plane: data
+  applies_when: Check the SQL driver and endpoint handshake before claiming hybrid TLS.
+  roles:
+  - server
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  claims:
+  - role: server
+    capability: key_exchange
+    status: unknown
+    note: The minimum version setting identifies the TLS protocol, not its negotiated groups.
+    source_refs:
+    - key-exchange-1
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Check the SQL driver and endpoint handshake before claiming hybrid TLS.

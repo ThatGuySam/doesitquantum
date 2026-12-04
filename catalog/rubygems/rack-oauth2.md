@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "rack-oauth2"
 name: "rack-oauth2"
 kind: "package"
@@ -32,6 +32,95 @@ signatures:
 summary: "Check configured HTTPS transport for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://rubygems.org/api/v1/gems/rack-oauth2.json
+    title: RubyGems publisher metadata for rack-oauth2
+    published: null
+    accessed: '2026-12-03'
+    quote: OAuth 2.0 Server & Client Library. Both Bearer token type are supported.
+    id: key-exchange-1
+  - url: https://rubygems.org/api/v1/gems/rack-oauth2.json
+    title: RubyGems publisher metadata for rack-oauth2
+    published: null
+    accessed: '2026-12-03'
+    quote: OAuth 2.0 Server & Client Library. Both Bearer token type are supported.
+    id: signatures-1
+  - id: registry-1
+    url: https://rubygems.org/api/v2/rubygems/rack-oauth2/versions/2.3.0.json
+    title: rack-oauth2 2.3.0 registry dependency declaration
+    quote: '{"name":"json-jwt","requirements":">= 1.11.0"}'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: Rack OAuth outbound HTTPS
+    operation: tls
+    plane: data
+    applies_when: Check configured HTTPS transport for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from configured HTTPS transport.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: faraday
+        target: rubygems/faraday
+        version_constraint: ~> 2.0
+        applies_when: Check configured HTTPS transport for the effective algorithms.
+        feature: OAuth HTTP transport
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 2.3.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+  - id: token-signing
+    label: Rack OAuth token processing
+    operation: token-signing
+    plane: data
+    applies_when: Check configured HTTPS transport for the effective algorithms.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: partial
+    requirements:
+      - id: requirement-1
+        role: local
+        capability: signatures
+        group: json-jwt
+        target: rubygems/json-jwt
+        version_constraint: '>= 1.11.0'
+        applies_when: Check configured HTTPS transport for the effective algorithms.
+        feature: JWT token signature processing
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 2.3.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check configured HTTPS transport for the effective algorithms.

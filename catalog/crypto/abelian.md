@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "abelian"
 name: "Abelian"
 kind: "protocol"
@@ -32,6 +32,47 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "running with post-quantum signatures since mainnet launch"
+headline_scope: transaction-signing
+scope_sources:
+  - url: https://www.pqabelian.io/en
+    title: 'Abelian: network cryptography'
+    published: null
+    accessed: '2026-12-03'
+    quote: Abelian's post-quantum signatures are lattice-based, drawn from the pqringct and pqringctx constructions.
+    id: signatures-1
+  - url: https://pqabelian.io/en/dashboard
+    title: Abelian network dashboard
+    published: null
+    accessed: '2026-12-03'
+    quote: running with post-quantum signatures since mainnet launch
+    id: signatures-2
+scopes:
+  - id: transaction-signing
+    label: Mainnet Abelian transaction signatures
+    operation: transaction-signing
+    plane: data
+    applies_when: The documented transaction authorization or verification operation named in this scope. Node transport and other signature paths are separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: local
+        capability: signatures
+        status: pq-default
+        note: The Abelian network dashboard reports use of post-quantum signatures since the 2022 mainnet launch.
+        basis: primary
+        since_version: null
+        algorithm: PQRingCT and PQRingCTX
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 # Abelian

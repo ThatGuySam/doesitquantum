@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "secria-mail"
 name: "Secria Mail"
 kind: "app"
@@ -37,6 +37,83 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "Secria Mail seals every message in your mailbox with ML-KEM-1024 and X25519 on every plan, including free."
+  - url: "https://secria.me/whitepaper/mail/"
+    title: "Secria Mail protocol white paper"
+    published: null
+    accessed: "2026-12-03"
+    quote: "Message keys are exchanged with hybrid ML-KEM-1024 + X25519 encapsulation, providing defense against harvest-now-decrypt-later attacks."
+    publisher: "Secria"
+    kind: "documentation"
+headline_scope: storage-encryption
+scope_sources:
+  - url: https://secria.me/post-quantum-email/
+    title: Post-quantum email, on by default on every plan
+    published: null
+    accessed: '2026-12-03'
+    quote: Secria Mail seals every message in your mailbox with ML-KEM-1024 and X25519 on every plan, including free.
+    id: key-exchange-1
+  - id: peer-envelope
+    url: https://secria.me/whitepaper/mail/#52-stage-1-per-recipient-key-encapsulation
+    title: Secria Mail per-recipient encapsulation
+    published: null
+    accessed: '2026-12-03'
+    quote: For each Secria recipient, the sender performs a hybrid key exchange
+  - id: incoming-envelope
+    url: https://secria.me/whitepaper/mail/#122-receiving-from-non-secria-senders
+    title: Secria Mail external incoming mail
+    published: null
+    accessed: '2026-12-03'
+    quote: The server generates the ML-KEM ciphertext and X25519 DH shared secret
+scopes:
+  - id: storage-encryption
+    label: Secria-to-Secria message envelopes
+    operation: messaging
+    plane: data
+    applies_when: Secria-to-Secria mail. The sender and recipient apps are the cryptographic peers.
+    roles:
+      - peer
+    role_coverage: complete
+    role_source_refs:
+      - peer-envelope
+    claims:
+      - role: peer
+        capability: key_exchange
+        status: pq-default
+        note: Secria documents hybrid ML-KEM-1024 and X25519 key wrapping for the recipient in the default message envelope.
+        source_refs:
+          - peer-envelope
+          - key-exchange-1
+        basis: primary
+        since_version: null
+        algorithm: ML-KEM-1024 + X25519
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: external-mail-storage
+    label: Incoming external mail at-rest sealing
+    operation: storage-encryption
+    plane: at-rest
+    applies_when: Incoming external mail after delivery to Secria. The incoming SMTP connection has a separate assessment.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - incoming-envelope
+    claims:
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        note: Secria’s server seals received external messages with the hybrid wrap before storage.
+        source_refs:
+          - incoming-envelope
+        basis: primary
+        since_version: null
+        algorithm: ML-KEM-1024 + X25519
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Secria reports that its apps seal stored mailbox messages with hybrid key exchange on every plan, including the free plan.
@@ -44,3 +121,4 @@ Secria reports that its apps seal stored mailbox messages with hybrid key exchan
 ## Official statements
 
 - [Post-quantum email, on by default](<https://secria.me/post-quantum-email/>) · read 2026-12-03
+- [Secria Mail protocol white paper](<https://secria.me/whitepaper/mail/>) · read 2026-12-03

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "cloudflare-r2"
 name: "R2 public bucket viewer TLS"
 kind: "cloud-service"
@@ -48,6 +48,63 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "Cloudflare post-quantum key agreements are only supported in protocols based on TLS 1.3 (including HTTP/3)."
+headline_scope: tls
+scope_sources:
+- url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
+  title: PQC in Cloudflare products · Cloudflare SSL/TLS docs
+  published: null
+  accessed: '2026-12-03'
+  quote: Key agreement ✅ X25519MLKEM768
+  id: key-exchange-1
+- url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
+  title: PQC in Cloudflare products · Cloudflare SSL/TLS docs
+  published: null
+  accessed: '2026-12-03'
+  quote: R2 public buckets
+  id: key-exchange-2
+- url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
+  title: PQC in Cloudflare products · Cloudflare SSL/TLS docs
+  published: null
+  accessed: '2026-12-03'
+  quote: Signatures 📝 Planned via Merkle Tree Certificates
+  id: signatures-1
+scopes:
+- id: tls
+  label: Public R2 bucket HTTPS
+  operation: tls
+  plane: data
+  applies_when: Public bucket delivery through the Cloudflare edge with compatible TLS 1.3 clients.
+  roles:
+  - server
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  - key-exchange-2
+  - signatures-1
+  claims:
+  - role: server
+    capability: key_exchange
+    status: pq-default
+    note: Public bucket delivery through the Cloudflare edge with compatible TLS 1.3 clients.
+    basis: primary
+    since_version: null
+    algorithm: X25519MLKEM768
+    source_refs:
+    - key-exchange-1
+    - key-exchange-2
+  - role: server
+    capability: signatures
+    status: not-pq
+    note: Public bucket delivery through the Cloudflare edge with compatible TLS 1.3 clients.
+    basis: primary
+    since_version: null
+    algorithm: null
+    source_refs:
+    - signatures-1
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Use a hybrid-capable client for public buckets and verify the S3-compatible account endpoint separately.

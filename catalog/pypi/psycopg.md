@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "psycopg"
 name: "psycopg"
 kind: "package"
@@ -32,6 +32,43 @@ signatures:
 summary: "Check libpq and its TLS provider for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://pypi.org/pypi/psycopg/json
+    title: PyPI publisher metadata for psycopg
+    published: null
+    accessed: '2026-12-03'
+    quote: PostgreSQL database adapter for Python
+    id: key-exchange-1
+  - url: https://pypi.org/pypi/psycopg/json
+    title: PyPI publisher metadata for psycopg
+    published: null
+    accessed: '2026-12-03'
+    quote: PostgreSQL database adapter for Python
+    id: signatures-1
+scopes:
+  - id: tls
+    label: MQTT or database client TLS
+    operation: tls
+    plane: data
+    applies_when: Check libpq and its TLS provider for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from libpq and its TLS provider.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check libpq and its TLS provider for the effective algorithms.

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "hyper-rustls"
 name: "hyper-rustls"
 kind: "package"
@@ -37,6 +37,105 @@ signatures:
 summary: "Check rustls and its selected crypto provider for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://raw.githubusercontent.com/rustls/hyper-rustls/main/Cargo.toml
+    title: hyper-rustls package manifest
+    published: null
+    accessed: '2026-12-03'
+    quote: aws-lc-rs = ["rustls/aws_lc_rs"]
+    id: key-exchange-1
+  - url: https://github.com/rustls/rustls/releases/tag/v/0.23.48
+    title: Rustls 0.23.48 release notes
+    published: null
+    accessed: '2026-12-03'
+    quote: The aws-lc-rs provider now prefers X25519MLKEM768 key exchange regardless of crate features.
+    id: key-exchange-2
+  - url: https://raw.githubusercontent.com/rustls/hyper-rustls/main/Cargo.toml
+    title: hyper-rustls package manifest
+    published: null
+    accessed: '2026-12-03'
+    quote: aws-lc-rs = ["rustls/aws_lc_rs"]
+    id: signatures-1
+  - id: hyper-rustls-connector
+    url: https://docs.rs/hyper-rustls/0.27.10/hyper_rustls/
+    title: hyper-rustls HTTPS connector
+    quote: A pure-Rust HTTPS connector for hyper, based on Rustls.
+    published: null
+    accessed: '2026-12-03'
+  - id: registry-2
+    url: https://index.crates.io/hy/pe/hyper-rustls
+    title: hyper-rustls 0.27.10 registry dependency declaration
+    quote: '"name":"rustls","req":"^0.23"'
+    published: null
+    accessed: '2026-12-03'
+  - id: registry-3
+    url: https://index.crates.io/hy/pe/hyper-rustls
+    title: hyper-rustls 0.27.10 registry dependency declaration
+    quote: '"name":"tokio-rustls","req":"^0.26"'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: hyper Rustls outbound HTTPS
+    operation: tls
+    plane: data
+    applies_when: Check rustls and its selected crypto provider for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - signatures-1
+      - hyper-rustls-connector
+      - registry-2
+      - registry-3
+    claims:
+      - role: client
+        capability: key_exchange
+        status: needs-info
+        note: With AWS-LC, Rustls 0.23.48 prefers X25519MLKEM768 regardless of features. Earlier Rustls releases and custom providers can negotiate differently.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: rustls
+        target: crates/rustls
+        version_constraint: ^0.23
+        applies_when: Check rustls and its selected crypto provider for the effective algorithms.
+        feature: Rustls TLS engine
+        source_refs:
+          - registry-2
+          - hyper-rustls-connector
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 0.27.10 registry record declares this package. Check the installed version and selected configuration for the named operation.
+      - id: requirement-2
+        role: client
+        capability: key_exchange
+        group: tokio-rustls
+        target: crates/tokio-rustls
+        version_constraint: ^0.26
+        applies_when: Check rustls and its selected crypto provider for the effective algorithms.
+        feature: Tokio TLS connector
+        source_refs:
+          - registry-3
+          - hyper-rustls-connector
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 0.27.10 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check rustls and its selected crypto provider for the effective algorithms.

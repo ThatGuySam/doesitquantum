@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "ruby-saml"
 name: "ruby-saml"
 kind: "package"
@@ -32,6 +32,46 @@ signatures:
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: file-encryption
+scope_sources:
+  - url: https://rubygems.org/api/v1/gems/ruby-saml.json
+    title: RubyGems publisher metadata for ruby-saml
+    published: null
+    accessed: '2026-12-03'
+    quote: SAML Ruby toolkit. Add SAML support to your Ruby software using this library
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/saml-toolkits/ruby-saml/master/lib/xml_security.rb
+    title: raw.githubusercontent.com · xml_security.rb
+    published: null
+    accessed: '2026-12-03'
+    quote: RSA_SHA256
+    id: signatures-1
+scopes:
+  - id: file-encryption
+    label: Local JOSE or XML crypto
+    operation: file-encryption
+    plane: at-rest
+    applies_when: Review the package’s key exchange and signature paths where it is used.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: Shipped XML signature constants use classical algorithms.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Review the package’s key exchange and signature paths where it is used.

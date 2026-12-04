@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "authlib"
 name: "authlib"
 kind: "package"
@@ -32,6 +32,97 @@ signatures:
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: file-encryption
+scope_sources:
+  - url: https://raw.githubusercontent.com/authlib/authlib/v1.9.11/authlib/jose/rfc7518/jwe_algs.py
+    title: raw.githubusercontent.com · jwe_algs.py
+    published: null
+    accessed: '2026-12-03'
+    quote: RSAES OAEP using default parameters
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/authlib/authlib/v1.9.11/authlib/jose/rfc7518/jws_algs.py
+    title: raw.githubusercontent.com · jws_algs.py
+    published: null
+    accessed: '2026-12-03'
+    quote: 'RSAAlgorithm(256), # RS256'
+    id: signatures-1
+  - id: registry-1
+    url: https://pypi.org/pypi/authlib/1.9.11/json
+    title: authlib 1.9.11 registry dependency declaration
+    quote: joserfc>=1.6.8
+    published: null
+    accessed: '2026-12-03'
+  - id: registry-2
+    url: https://pypi.org/pypi/authlib/1.9.11/json
+    title: authlib 1.9.11 registry dependency declaration
+    quote: joserfc>=1.6.8
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: file-encryption
+    label: Authlib JOSE signing and encryption
+    operation: file-encryption
+    plane: at-rest
+    applies_when: Review the package’s key exchange and signature paths where it is used.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+      - registry-2
+    claims:
+      - role: local
+        capability: key_exchange
+        status: not-pq
+        note: Authlib’s bundled JWE key management list is classical or symmetric.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: Authlib’s bundled JWS algorithm list is classical or symmetric.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: requirement-1
+        role: local
+        capability: key_exchange
+        group: joserfc
+        target: pypi/joserfc
+        version_constraint: joserfc>=1.6.8
+        applies_when: Review the package’s key exchange and signature paths where it is used.
+        feature: JOSE encryption implementation
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 1.9.11 registry record declares this package. Check the installed version and selected configuration for the named operation.
+      - id: requirement-2
+        role: local
+        capability: signatures
+        group: joserfc
+        target: pypi/joserfc
+        version_constraint: joserfc>=1.6.8
+        applies_when: Review the package’s key exchange and signature paths where it is used.
+        feature: JOSE signature handling
+        source_refs:
+          - registry-2
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 1.9.11 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Review the package’s key exchange and signature paths where it is used.

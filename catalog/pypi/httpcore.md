@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "httpcore"
 name: "httpcore"
 kind: "package"
@@ -32,6 +32,66 @@ signatures:
 summary: "Check Python ssl for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://pypi.org/pypi/httpcore/json
+    title: PyPI publisher metadata for httpcore
+    published: null
+    accessed: '2026-12-03'
+    quote: A minimal low-level HTTP client.
+    id: key-exchange-1
+  - url: https://pypi.org/pypi/httpcore/json
+    title: PyPI publisher metadata for httpcore
+    published: null
+    accessed: '2026-12-03'
+    quote: A minimal low-level HTTP client.
+    id: signatures-1
+  - id: provider-evidence
+    url: https://raw.githubusercontent.com/encode/httpcore/master/httpcore/_ssl.py
+    title: HTTPCore default SSL context
+    published: null
+    accessed: '2026-12-03'
+    quote: context = ssl.create_default_context()
+scopes:
+  - id: tls
+    label: Outbound HTTPS client
+    operation: tls
+    plane: data
+    applies_when: Check Python ssl for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: needs-info
+        note: The named provider is Python ssl. Verify the linked OpenSSL version and the chosen SSLContext.
+        source_refs:
+          - provider-evidence
+        basis: primary
+        since_version: null
+        algorithm: null
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: requirement-1
+        target: runtime/python
+        version_constraint: Installed provider and application settings
+        applies_when: Check Python ssl for the effective algorithms.
+        feature: TLS group implementation
+        source_refs:
+          - provider-evidence
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The named provider is Python ssl. Verify the linked OpenSSL version and the chosen SSLContext.
 ---
 
 Check Python ssl for the effective algorithms.

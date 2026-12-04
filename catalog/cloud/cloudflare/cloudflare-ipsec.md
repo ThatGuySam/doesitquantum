@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "cloudflare-ipsec"
 name: "IPsec private connectivity (IKEv2)"
 kind: "cloud-service"
@@ -47,6 +47,55 @@ statements:
     accessed: "2026-12-03"
     kind: "announcement"
     quote: "To advance that goal, we’ve made post-quantum encryption in Cloudflare IPsec generally available."
+headline_scope: ikev2
+scope_sources:
+- url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-and-zero-trust/
+  title: Post-quantum cryptography in Cloudflare One · Cloudflare SSL/TLS docs
+  published: null
+  accessed: '2026-12-03'
+  quote: supports post-quantum key agreement with compatible third-party network devices using standard IKEv2
+  id: key-exchange-1
+- url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
+  title: PQC in Cloudflare products · Cloudflare SSL/TLS docs
+  published: null
+  accessed: '2026-12-03'
+  quote: Signatures Not yet
+  id: signatures-1
+scopes:
+- id: ikev2
+  label: Third-party IPsec IKEv2 tunnel
+  operation: ikev2
+  plane: data
+  applies_when: A Cloudflare IPsec tunnel to a compatible branch device with compatible IKEv2 proposals configured.
+  roles:
+  - peer
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  - signatures-1
+  claims:
+  - role: peer
+    capability: key_exchange
+    status: pq-opt-in
+    note: A Cloudflare IPsec tunnel to a compatible branch device with compatible IKEv2 proposals configured.
+    basis: primary
+    since_version: null
+    algorithm: ML-KEM-768/1024 + DH group 20
+    source_refs:
+    - key-exchange-1
+  - role: peer
+    capability: signatures
+    status: not-pq
+    note: A Cloudflare IPsec tunnel to a compatible branch device with compatible IKEv2 proposals configured.
+    basis: primary
+    since_version: null
+    algorithm: null
+    source_refs:
+    - signatures-1
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Configure compatible IKEv2 proposals at the branch connector and Cloudflare.

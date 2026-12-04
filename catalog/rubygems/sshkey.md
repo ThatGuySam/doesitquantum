@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "sshkey"
 name: "sshkey"
 kind: "package"
@@ -32,6 +32,55 @@ signatures:
 summary: "Check Classical SSH key generation and fingerprints where this dependency is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: primitive-api
+scope_sources:
+  - url: https://rubygems.org/api/v1/gems/sshkey.json
+    title: RubyGems publisher metadata for sshkey
+    published: null
+    accessed: '2026-12-03'
+    quote: Generate private/public SSH keypairs using pure Ruby
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/bensie/sshkey/master/README.md
+    title: raw.githubusercontent.com · README.md
+    published: null
+    accessed: '2026-12-03'
+    quote: Generate and inspect SSH keys (RSA, ECDSA, and Ed25519, plus reading existing DSA keys)
+    id: signatures-1
+scopes:
+  - id: primitive-api
+    label: Local public-key operations
+    operation: primitive-api
+    plane: data
+    applies_when: Check Classical SSH key generation and fingerprints where this dependency is used.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: not-applicable
+        note: Check Classical SSH key generation and fingerprints where this dependency is used.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: The gem generates classical signing keys.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check Classical SSH key generation and fingerprints where this dependency is used.

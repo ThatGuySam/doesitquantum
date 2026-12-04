@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "github.com/cloudflare/circl"
 name: "github.com/cloudflare/circl"
 kind: "package"
@@ -32,6 +32,55 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: primitive-api
+scope_sources:
+  - url: https://github.com/cloudflare/circl/releases/tag/v1.4.0
+    title: cloudflare/circl v1.4.0 release notes
+    published: '2024-08-20'
+    accessed: '2026-12-03'
+    quote: 'New: ML-KEM compatible with FIPS-203.'
+    id: key-exchange-1
+  - url: https://github.com/cloudflare/circl/releases/tag/v1.5.0
+    title: cloudflare/circl v1.5.0 release notes
+    published: '2024-10-10'
+    accessed: '2026-12-03'
+    quote: New:** ML-DSA, Module-Lattice-based Digital Signature Algorithm.
+    id: signatures-1
+scopes:
+  - id: primitive-api
+    label: Local public-key cryptography APIs
+    operation: primitive-api
+    plane: data
+    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: pq-opt-in
+        note: Use an ML-KEM API explicitly. X-Wing was added in v1.6.0.
+        basis: primary
+        since_version: v1.4.0
+        algorithm: ML-KEM
+        source_refs:
+          - key-exchange-1
+      - role: local
+        capability: signatures
+        status: pq-opt-in
+        note: Use the signing API explicitly. SLH-DSA was added in v1.6.2.
+        basis: primary
+        since_version: v1.5.0
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

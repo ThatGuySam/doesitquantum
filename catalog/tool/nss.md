@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "nss"
 name: "NSS"
 kind: "software"
@@ -62,6 +62,102 @@ signatures:
 summary: "Check NSS defaults separately from Firefox preferences."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_105.html
+    title: NSS 3.105 release notes — Firefox Source Docs documentation
+    published: null
+    accessed: '2026-12-03'
+    quote: libssl support for mlkem768x25519
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/mozilla/nss/NSS_3_134_RTM/lib/ssl/sslsock.c
+    title: raw.githubusercontent.com/mozilla/nss/NSS_3_134_RTM/lib/ssl/sslsock.c
+    published: null
+    accessed: '2026-12-03'
+    quote: HYGROUP(mlkem768, x25519, 256, MLKEM768, X25519, PR_TRUE)
+    id: key-exchange-2
+  - url: https://raw.githubusercontent.com/mozilla/nss/NSS_3_134_RTM/lib/ssl/sslsock.c
+    title: raw.githubusercontent.com/mozilla/nss/NSS_3_134_RTM/lib/ssl/sslsock.c
+    published: null
+    accessed: '2026-12-03'
+    quote: ss->namedGroupPreferences[i] = &ssl_named_groups[i]
+    id: key-exchange-3
+  - url: https://raw.githubusercontent.com/mozilla/nss/NSS_3_105_RTM/lib/ssl/sslsock.c
+    title: raw.githubusercontent.com/mozilla/nss/NSS_3_105_RTM/lib/ssl/sslsock.c
+    published: null
+    accessed: '2026-12-03'
+    quote: '{ ssl_grp_ec_curve25519, 256, ssl_kea_ecdh, SEC_OID_CURVE25519, PR_TRUE }'
+    id: key-exchange-4
+  - url: https://raw.githubusercontent.com/mozilla/nss/NSS_3_117_RTM/lib/ssl/sslsock.c
+    title: raw.githubusercontent.com/mozilla/nss/NSS_3_117_RTM/lib/ssl/sslsock.c
+    published: null
+    accessed: '2026-12-03'
+    quote: '{ ssl_grp_ec_curve25519, 256, ssl_kea_ecdh'
+    id: key-exchange-5
+  - url: https://raw.githubusercontent.com/mozilla/nss/NSS_3_118_RTM/lib/ssl/sslsock.c
+    title: raw.githubusercontent.com/mozilla/nss/NSS_3_118_RTM/lib/ssl/sslsock.c
+    published: null
+    accessed: '2026-12-03'
+    quote: HYGROUP(mlkem768, x25519, 256, MLKEM768, X25519, PR_TRUE)
+    id: key-exchange-6
+  - url: https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_128.html
+    title: NSS 3.128 release notes — Firefox Source Docs documentation
+    published: null
+    accessed: '2026-12-03'
+    quote: ML-DSA tests for Sign/Verify, certificates and pkcs12.
+    id: signatures-1
+  - url: https://raw.githubusercontent.com/mozilla/nss/NSS_3_128_RTM/lib/ssl/ssl3con.c
+    title: raw.githubusercontent.com/mozilla/nss/NSS_3_128_RTM/lib/ssl/ssl3con.c
+    published: null
+    accessed: '2026-12-03'
+    quote: ssl_sig_mldsa44, ssl_sig_mldsa65, ssl_sig_mldsa87,
+    id: signatures-2
+scopes:
+  - id: tls
+    label: NSS 3.118 and later default TLS groups
+    operation: tls
+    plane: data
+    applies_when: NSS 3.118 or later with the library group preferences. Firefox has its own policy.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - key-exchange-3
+      - key-exchange-4
+      - key-exchange-5
+      - key-exchange-6
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: The preference table advertises the hybrid first. An application can alter group preferences, and server selection depends on the peer.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-2
+          - key-exchange-3
+          - key-exchange-6
+      - role: server
+        capability: key_exchange
+        status: needs-info
+        note: The preference table advertises the hybrid first. An application can alter group preferences, and server selection depends on the peer.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-2
+          - key-exchange-3
+          - key-exchange-6
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check NSS defaults separately from Firefox preferences.

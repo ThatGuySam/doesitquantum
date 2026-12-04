@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "azure-app-gateway"
 name: "Application Gateway v2 TLS"
 kind: "cloud-service"
@@ -32,6 +32,51 @@ responsibility_note: "Azure manages the gateway. The customer configures its TLS
 docs_url: "https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-ssl-policy-overview"
 docs_title: "TLS policy overview for Azure Application Gateway | Microsoft Learn"
 how_to_check: "Check the TLS group at the gateway frontend and backend independently."
+headline_scope: tls
+scope_sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-ssl-policy-overview
+  title: TLS policy overview for Azure Application Gateway | Microsoft Learn
+  published: null
+  accessed: '2026-12-03'
+  quote: The connections to backend servers prefer TLS 1.3 when available
+  id: key-exchange-1
+scopes:
+- id: tls
+  label: Application Gateway to backend TLS
+  operation: tls
+  plane: data
+  applies_when: Check the TLS group at the gateway frontend and backend independently.
+  roles:
+  - client
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  claims:
+  - role: client
+    capability: key_exchange
+    status: unknown
+    note: The backend TLS version preference does not establish the group offered by Application Gateway.
+    source_refs:
+    - key-exchange-1
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
+- id: frontend-tls
+  label: Client to Application Gateway TLS
+  operation: tls
+  plane: data
+  applies_when: TLS terminated by the Application Gateway frontend. The backend connection has a separate scope.
+  roles:
+  - server
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  claims: []
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Check the TLS group at the gateway frontend and backend independently.

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "metamask"
 name: "MetaMask"
 kind: "app"
@@ -32,6 +32,49 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Every standard Ethereum account (externally owned account, or EOA) uses ECDSA on the secp256k1 curve to sign transactions."
+headline_scope: wallet-signing
+scope_sources:
+  - url: https://support.metamask.com/configure/transactions/what-is-a-signature-in-metamask/
+    title: 'MetaMask: What is a signature?'
+    published: null
+    accessed: '2026-12-03'
+    quote: Signatures involve using MetaMask to verify that you are the originator of a transaction or message.
+    id: signatures-1
+  - url: https://ethereum.org/roadmap/security/quantum-resistance/
+    title: Post-quantum cryptography on Ethereum
+    published: null
+    accessed: '2026-12-03'
+    quote: Every standard Ethereum account (externally owned account, or EOA) uses ECDSA on the secp256k1 curve to sign transactions.
+    id: signatures-2
+scopes:
+  - id: wallet-signing
+    label: MetaMask Ethereum account signing
+    operation: wallet-signing
+    plane: at-rest
+    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections
+      are separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: This covers Ethereum externally owned account transactions signed by MetaMask. Snaps and other supported account types have their own authorization
+          paths.
+        basis: primary
+        since_version: null
+        algorithm: ECDSA (secp256k1)
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 # MetaMask

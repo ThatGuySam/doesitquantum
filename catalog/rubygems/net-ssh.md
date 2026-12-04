@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "net-ssh"
 name: "net-ssh"
 kind: "package"
@@ -37,6 +37,85 @@ signatures:
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: ssh
+scope_sources:
+  - url: https://raw.githubusercontent.com/net-ssh/net-ssh/master/lib/net/ssh/transport/algorithms.rb
+    title: raw.githubusercontent.com · algorithms.rb
+    published: null
+    accessed: '2026-12-03'
+    quote: 'kex: %w[ecdh-sha2-nistp521'
+    id: key-exchange-1
+  - url: https://github.com/net-ssh/net-ssh/pull/1005
+    title: Open upstream tracker
+    published: '2026-06-19'
+    accessed: '2026-12-03'
+    quote: Add OpenSSL-backed ML-KEM key exchange
+    id: key-exchange-2
+  - url: https://raw.githubusercontent.com/net-ssh/net-ssh/master/lib/net/ssh/transport/algorithms.rb
+    title: raw.githubusercontent.com · algorithms.rb
+    published: null
+    accessed: '2026-12-03'
+    quote: 'host_key: %w[ecdsa-sha2-nistp521-cert-v01@openssh.com'
+    id: signatures-1
+  - id: registry-1
+    url: https://rubygems.org/api/v2/rubygems/net-ssh/versions/8.2.0.json
+    title: net-ssh 8.2.0 registry dependency declaration
+    quote: '{"name":"openssl","requirements":">= 3.2.0"}'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: ssh
+    label: Net::SSH outbound transport
+    operation: ssh
+    plane: data
+    applies_when: Review the package’s key exchange and signature paths where it is used.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - signatures-1
+      - registry-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: not-pq
+        note: The supported key exchange algorithms are classical and ML-KEM is tracked in PR 1005.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+      - role: client
+        capability: signatures
+        status: not-pq
+        note: The released host and user authentication lists are classical.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: openssl
+        target: rubygems/openssl
+        version_constraint: '>= 3.2.0'
+        applies_when: Review the package’s key exchange and signature paths where it is used.
+        feature: Primitive implementation for Net::SSH key exchange
+        source_refs:
+          - registry-1
+          - key-exchange-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 8.2.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Review the package’s key exchange and signature paths where it is used.

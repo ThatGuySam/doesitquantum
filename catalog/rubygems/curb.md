@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "curb"
 name: "curb"
 kind: "package"
@@ -32,6 +32,59 @@ signatures:
 summary: "Check libcurl and its configured TLS backend for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://rubygems.org/api/v1/gems/curb.json
+    title: RubyGems publisher metadata for curb
+    published: null
+    accessed: '2026-12-03'
+    quote: Curb (probably CUrl-RuBy or something) provides Ruby-language bindings for the libcurl(3), a fully-featured client-side URL transfer library.
+      cURL and libcurl live at
+    id: key-exchange-1
+  - url: https://rubygems.org/api/v1/gems/curb.json
+    title: RubyGems publisher metadata for curb
+    published: null
+    accessed: '2026-12-03'
+    quote: Curb (probably CUrl-RuBy or something) provides Ruby-language bindings for the libcurl(3), a fully-featured client-side URL transfer library.
+      cURL and libcurl live at
+    id: signatures-1
+scopes:
+  - id: tls
+    label: Curb outbound HTTPS
+    operation: tls
+    plane: data
+    applies_when: Check libcurl and its configured TLS backend for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from libcurl and its configured TLS backend.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: curl
+        target: tool/curl
+        version_constraint: libcurl and active TLS backend used by Curb
+        applies_when: Check libcurl and its configured TLS backend for the effective algorithms.
+        feature: libcurl HTTPS implementation
+        source_refs:
+          - key-exchange-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The Ruby binding uses libcurl, which can be built with different TLS providers.
 ---
 
 Check libcurl and its configured TLS backend for the effective algorithms.
