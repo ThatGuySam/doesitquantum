@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "rustls-webpki"
 name: "rustls-webpki"
 kind: "package"
@@ -47,6 +47,75 @@ statements:
     accessed: "2026-12-03"
     kind: "release-notes"
     quote: "Add unstable support for the post-quantum ML-DSA signature algorithms when using aws-lc-rs."
+headline_scope: certificate-signing
+scope_sources:
+  - url: https://crates.io/api/v1/crates/rustls-webpki
+    title: crates.io publisher metadata for rustls-webpki
+    published: null
+    accessed: '2026-12-03'
+    quote: Web PKI X.509 Certificate Verification.
+    id: key-exchange-1
+  - url: https://github.com/rustls/webpki/releases/tag/v%2F0.103.4
+    title: rustls/webpki v/0.103.4 release notes
+    published: '2025-07-10'
+    accessed: '2026-12-03'
+    quote: Add unstable support for the post-quantum ML-DSA signature algorithms when using aws-lc-rs.
+    id: signatures-1
+  - url: https://github.com/rustls/webpki/releases/tag/v/0.103.14
+    title: rustls-webpki 0.103.14 release notes
+    published: null
+    accessed: '2026-12-03'
+    quote: Support stable ML-DSA
+    id: signatures-2
+  - id: registry-1
+    url: https://index.crates.io/ru/st/rustls-webpki
+    title: rustls-webpki 0.103.17 registry dependency declaration
+    quote: '"name":"aws-lc-rs","req":"^1.18"'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: certificate-signing
+    label: WebPKI certificate verification
+    operation: certificate-signing
+    plane: data
+    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - signatures-2
+      - registry-1
+    claims:
+      - role: local
+        capability: signatures
+        status: pq-opt-in
+        note: First verified behind aws-lc-rs-unstable. The 0.103.14 release supports the stable provider APIs.
+        basis: primary
+        since_version: 0.103.4
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: partial
+    requirements:
+      - id: requirement-1
+        role: local
+        capability: signatures
+        group: aws-lc-rs
+        target: crates/aws-lc-rs
+        version_constraint: ^1.18 (optional)
+        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        feature: Provider for ML-DSA signature verification
+        source_refs:
+          - registry-1
+        selection: eligible
+        evaluation:
+          status: unresolved
+          note: The 0.103.17 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

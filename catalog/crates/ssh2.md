@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "ssh2"
 name: "ssh2"
 kind: "package"
@@ -32,6 +32,64 @@ signatures:
 summary: "Check libssh2 and its crypto backend for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: ssh
+scope_sources:
+  - url: https://raw.githubusercontent.com/alexcrichton/ssh2-rs/master/README.md
+    title: ssh2-rs README
+    published: null
+    accessed: '2026-12-03'
+    quote: This library depends on OpenSSL.
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/alexcrichton/ssh2-rs/master/README.md
+    title: ssh2-rs README
+    published: null
+    accessed: '2026-12-03'
+    quote: This library depends on OpenSSL.
+    id: signatures-1
+  - id: registry-1
+    url: https://index.crates.io/ss/h2/ssh2
+    title: ssh2 0.9.7 registry dependency declaration
+    quote: '"name":"libssh2-sys","req":"^0.3.4"'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: ssh
+    label: Rust ssh2 outbound SSH
+    operation: ssh
+    plane: data
+    applies_when: Check libssh2 and its crypto backend for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: The Rust wrapper uses libssh2 and the configured cryptographic backend. The README does not establish SSH negotiation results.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: libssh2-sys
+        target: crates/libssh2-sys
+        version_constraint: ^0.3.4
+        applies_when: Check libssh2 and its crypto backend for the effective algorithms.
+        feature: Native libssh2 binding
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 0.9.7 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check libssh2 and its crypto backend for the effective algorithms.

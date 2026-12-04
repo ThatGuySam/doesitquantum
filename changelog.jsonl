@@ -555,3 +555,42 @@
 {"date":"2026-12-03","type":"corrected","id":"pycryptodomex","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
 {"date":"2026-12-03","type":"corrected","id":"pynacl","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
 {"date":"2026-12-03","type":"corrected","id":"rsa","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"age","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for age Rust file encryption."}
+{"date":"2026-12-03","type":"corrected","id":"hpke","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Rust HPKE KEM selection."}
+{"date":"2026-12-03","type":"corrected","id":"hyper-rustls","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for hyper Rustls outbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"native-tls","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Rust native TLS on supported platforms."}
+{"date":"2026-12-03","type":"corrected","id":"openssl","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Rust OpenSSL binding TLS."}
+{"date":"2026-12-03","type":"corrected","id":"oqs","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for oqs KEM and signature binding."}
+{"date":"2026-12-03","type":"corrected","id":"quinn","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Quinn QUIC TLS handshake."}
+{"date":"2026-12-03","type":"corrected","id":"reqwest","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Reqwest outbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"russh","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Russh client and server SSH transport."}
+{"date":"2026-12-03","type":"corrected","id":"rustls","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Rustls 0.23 TLS using AWS-LC."}
+{"date":"2026-12-03","type":"corrected","id":"rustls-post-quantum","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Explicit Rustls post-quantum provider."}
+{"date":"2026-12-03","type":"corrected","id":"rustls-platform-verifier","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for TLS peer certificate verification."}
+{"date":"2026-12-03","type":"corrected","id":"rustls-webpki","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for WebPKI certificate verification."}
+{"date":"2026-12-03","type":"corrected","id":"s2n-tls","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for s2n TLS configured hybrid policy."}
+{"date":"2026-12-03","type":"corrected","id":"sequoia-openpgp","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Sequoia OpenPGP file encryption and signatures."}
+{"date":"2026-12-03","type":"corrected","id":"ssh2","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Rust ssh2 outbound SSH."}
+{"date":"2026-12-03","type":"corrected","id":"libssh2-sys","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Native libssh2 outbound SSH binding."}
+{"date":"2026-12-03","type":"corrected","id":"tokio-rustls","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Tokio Rustls TLS connector or acceptor."}
+{"date":"2026-12-03","type":"corrected","id":"tonic","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Tonic TLS with AWS-LC."}
+{"date":"2026-12-03","type":"corrected","id":"x-wing","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Rust X-Wing KEM API."}
+{"date":"2026-12-03","type":"corrected","id":"jsonwebtoken","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Rust JWT signing and verification."}
+{"date":"2026-12-03","type":"corrected","id":"ssh-key","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for SSH key encoding and signing."}
+{"date":"2026-12-03","type":"corrected","id":"aws-lc-rs","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"ed25519-dalek","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"k256","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"p256","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"p384","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"p521","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"ring","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"rsa","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"rust-crypto","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"fips203","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Local KEM or key agreement API."}
+{"date":"2026-12-03","type":"corrected","id":"ml-kem","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Local KEM or key agreement API."}
+{"date":"2026-12-03","type":"corrected","id":"pqcrypto-mlkem","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Local KEM or key agreement API."}
+{"date":"2026-12-03","type":"corrected","id":"x25519-dalek","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Local KEM or key agreement API."}
+{"date":"2026-12-03","type":"corrected","id":"fips204","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Local signature API."}
+{"date":"2026-12-03","type":"corrected","id":"ml-dsa","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Local signature API."}
+{"date":"2026-12-03","type":"corrected","id":"pqcrypto-mldsa","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Local signature API."}
+{"date":"2026-12-03","type":"corrected","id":"slh-dsa","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Local signature API."}

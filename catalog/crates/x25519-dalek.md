@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "x25519-dalek"
 name: "x25519-dalek"
 kind: "package"
@@ -32,6 +32,55 @@ signatures:
 summary: "Check X25519 where this dependency is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: kem
+scope_sources:
+  - url: https://crates.io/api/v1/crates/x25519-dalek
+    title: crates.io publisher metadata for x25519-dalek
+    published: null
+    accessed: '2026-12-03'
+    quote: X25519 elliptic curve Diffie-Hellman key exchange
+    id: key-exchange-1
+  - url: https://crates.io/api/v1/crates/x25519-dalek
+    title: crates.io publisher metadata for x25519-dalek
+    published: null
+    accessed: '2026-12-03'
+    quote: X25519 elliptic curve Diffie-Hellman key exchange in pure-Rust, using curve25519-dalek.
+    id: signatures-1
+scopes:
+  - id: kem
+    label: Local KEM or key agreement API
+    operation: kem
+    plane: data
+    applies_when: Check X25519 where this dependency is used.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: not-pq
+        note: The crate implements X25519 Diffie–Hellman.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+      - role: local
+        capability: signatures
+        status: not-applicable
+        note: Check X25519 where this dependency is used.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check X25519 where this dependency is used.

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "hpke"
 name: "hpke"
 kind: "package"
@@ -42,6 +42,113 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: kem
+scope_sources:
+  - url: https://docs.rs/crate/hpke/0.14.0/source/Cargo.toml
+    title: docs.rs · Cargo.toml
+    published: null
+    accessed: '2026-12-03'
+    quote: dep:ml-kem
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/rozbb/rust-hpke/master/README.md
+    title: raw.githubusercontent.com · README.md
+    published: null
+    accessed: '2026-12-03'
+    quote: Enables the ML-KEM-768+X25519 (aka XWing) hybrid post-quantum KEM
+    id: key-exchange-2
+  - url: https://docs.rs/crate/hpke/0.15.2/source/CHANGELOG.md
+    title: HPKE 0.15.2 changelog
+    published: '2026-11-26'
+    accessed: '2026-12-03'
+    quote: Added `kem::XWingRejectNonContrib`
+    id: key-exchange-3
+  - url: https://crates.io/api/v1/crates/hpke
+    title: crates.io publisher metadata for hpke
+    published: null
+    accessed: '2026-12-03'
+    quote: An implementation of the HPKE hybrid encryption standard (RFC 9180) in pure Rust
+    id: signatures-1
+  - id: registry-1
+    url: https://index.crates.io/hp/ke/hpke
+    title: hpke 0.15.2 registry dependency declaration
+    quote: '"name":"ml-kem","req":"^0.3"'
+    published: null
+    accessed: '2026-12-03'
+  - id: registry-2
+    url: https://index.crates.io/hp/ke/hpke
+    title: hpke 0.15.2 registry dependency declaration
+    quote: '"name":"x-wing","req":"^0.1.1"'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: kem
+    label: Rust HPKE KEM selection
+    operation: kem
+    plane: data
+    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - key-exchange-3
+      - signatures-1
+      - registry-1
+      - registry-2
+    claims:
+      - role: local
+        capability: key_exchange
+        status: pq-opt-in
+        note: Select a compatible HPKE suite. Version 0.15.2 adds a fallible X-Wing variant that rejects non-contributory inputs.
+        basis: primary
+        since_version: 0.14.0
+        algorithm: ML-KEM and X-Wing
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+      - role: local
+        capability: signatures
+        status: not-applicable
+        note: Check the recorded algorithm, minimum version and provider for the feature you use.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: local
+        capability: key_exchange
+        group: kem-backend
+        target: crates/ml-kem
+        version_constraint: ^0.3 (optional)
+        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        feature: Optional ML-KEM implementation
+        source_refs:
+          - registry-1
+        selection: eligible
+        evaluation:
+          status: unresolved
+          note: The 0.15.2 registry record declares this package. Check the installed version and selected configuration for the named operation.
+      - id: requirement-2
+        role: local
+        capability: key_exchange
+        group: kem-backend
+        target: crates/x-wing
+        version_constraint: ^0.1.1 (optional)
+        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        feature: Optional X-Wing KEM
+        source_refs:
+          - registry-2
+        selection: eligible
+        evaluation:
+          status: unresolved
+          note: The 0.15.2 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.
