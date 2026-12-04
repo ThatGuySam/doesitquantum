@@ -37,6 +37,13 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "Secria Mail seals every message in your mailbox with ML-KEM-1024 and X25519 on every plan, including free."
+  - url: "https://secria.me/whitepaper/mail/"
+    title: "Secria Mail protocol white paper"
+    published: null
+    accessed: "2026-12-03"
+    quote: "Message keys are exchanged with hybrid ML-KEM-1024 + X25519 encapsulation, providing defense against harvest-now-decrypt-later attacks."
+    publisher: "Secria"
+    kind: "documentation"
 ---
 
 Secria reports that its apps seal stored mailbox messages with hybrid key exchange on every plan, including the free plan.
@@ -44,3 +51,4 @@ Secria reports that its apps seal stored mailbox messages with hybrid key exchan
 ## Official statements
 
 - [Post-quantum email, on by default](<https://secria.me/post-quantum-email/>) · read 2026-12-03
+- [Secria Mail protocol white paper](<https://secria.me/whitepaper/mail/>) · read 2026-12-03

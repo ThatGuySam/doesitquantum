@@ -224,3 +224,4 @@
 {"date":"2026-12-03","type":"status","ecosystem":"npm","id":"@aws-crypto/client-node","capability":"key_exchange","from":"unknown","to":"not-pq","summary":"The Node.js SDK's documented public-key key-wrapping path is Raw RSA. AWS KMS symmetric keyrings use a separate symmetric wrapping path."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"os","id":"alma-10","summary":"Added first-party post-quantum statements."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"os","id":"ubuntu-26-10","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"messaging","id":"secria-mail","summary":"Added first-party post-quantum statements."}
