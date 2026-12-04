@@ -62,6 +62,12 @@ scope_sources:
     quote: WireGuard handshakes between peers on Tailscale v1.106 or later include ML-KEM-768
     published: 2026-12-02
     accessed: 2026-12-03
+  - id: tailnet-lock
+    url: https://tailscale.com/docs/concepts/tailnet-lock-whitepaper
+    title: Tailnet Lock key and node authentication
+    published: null
+    accessed: '2026-12-03'
+    quote: TLKs are Ed25519 keys, which are used to sign new node keys (used for WireGuard sessions) and changes to Tailnet Lock configuration.
 scopes:
   - id: peer-tunnel
     label: Peer tunnel
@@ -83,6 +89,30 @@ scopes:
         note: Tailscale enables the ML-KEM-768 hybrid WireGuard handshake between compatible peers.
         since_version: 1.106.3
         algorithm: ML-KEM-768 (Noise IKhfs)
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: tailnet-lock
+    label: Tailnet Lock node-key signatures
+    operation: signing
+    plane: control
+    applies_when: Tailnet Lock signing new node keys or a change to Tailnet Lock configuration.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - tailnet-lock
+    claims:
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: Tailnet Lock uses Ed25519 signatures to authorize the documented node-key operations.
+        source_refs:
+          - tailnet-lock
+        basis: primary
+        since_version: null
+        algorithm: Ed25519
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
