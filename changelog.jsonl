@@ -225,3 +225,4 @@
 {"date":"2026-12-03","type":"corrected","ecosystem":"os","id":"alma-10","summary":"Added first-party post-quantum statements."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"os","id":"ubuntu-26-10","summary":"Added first-party post-quantum statements."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"messaging","id":"secria-mail","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"cloud","id":"azure-front-door","summary":"Added first-party post-quantum statements."}
