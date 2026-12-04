@@ -739,3 +739,4 @@
 {"date":"2026-12-03","id":"grpcio","ecosystem":"pypi","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
 {"date":"2026-12-03","id":"oqs","ecosystem":"crates","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
 {"date":"2026-12-03","id":"native-tls","ecosystem":"crates","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
+{"date":"2026-12-03","type":"corrected","id":"jwe","ecosystem":"npm","summary":"Restored the existing non-crypto projection for the placeholder release."}
