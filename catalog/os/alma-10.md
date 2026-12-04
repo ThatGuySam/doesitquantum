@@ -47,6 +47,20 @@ signatures:
 summary: "The BaseOS x86_64 index pairs OpenSSL 3.5.9 with OpenSSH 9.9p1."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "wiki.almalinux.org"
+statements:
+  - url: "https://wiki.almalinux.org/release-notes/10.1.html"
+    title: "AlmaLinux 10.1 Release Notes"
+    published: "2025-11-24"
+    accessed: "2026-12-03"
+    quote: "The system-wide cryptographic policies enable post-quantum cryptography (PQC) algorithms in all policies by default."
+    publisher: "AlmaLinux"
+    kind: "release-notes"
 ---
 
 The BaseOS x86_64 index pairs OpenSSL 3.5.9 with OpenSSH 9.9p1.
+
+## Official statements
+
+- [AlmaLinux 10.1 Release Notes](<https://wiki.almalinux.org/release-notes/10.1.html>) · 2025-11-24

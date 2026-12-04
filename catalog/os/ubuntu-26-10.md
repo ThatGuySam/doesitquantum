@@ -55,7 +55,15 @@ confidence: "primary"
 statement_hosts:
   - "ubuntu.com"
   - "documentation.ubuntu.com"
+  - "lists.ubuntu.com"
 statements:
+  - url: "https://lists.ubuntu.com/archives/ubuntu-announce/2026-October/000330.html"
+    title: "Ubuntu 26.10 released"
+    published: "2026-10-15"
+    accessed: "2026-12-03"
+    quote: "post-quantum-ready package signing"
+    publisher: "Canonical"
+    kind: "announcement"
   - url: "https://ubuntu.com/blog/ubuntu-26-10-security"
     title: "What’s new in security for Ubuntu 26.10?"
     published: "2026-10-06"
@@ -76,5 +84,6 @@ The release pocket pairs OpenSSL 4.0.3-1ubuntu1 with OpenSSH 1:10.5p1-1ubuntu2.
 
 ## Official statements
 
+- [Ubuntu 26.10 released](<https://lists.ubuntu.com/archives/ubuntu-announce/2026-October/000330.html>) · 2026-10-15
 - [What’s new in security for Ubuntu 26.10?](<https://ubuntu.com/blog/ubuntu-26-10-security>) · 2026-10-06
 - [Ubuntu 26.10 release notes](<https://documentation.ubuntu.com/release-notes/26.10/>) · read 2026-12-03

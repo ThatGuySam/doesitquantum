@@ -1,6 +1,6 @@
 # First-party post-quantum evidence, round two
 
-Reviewed publisher material on December 3, 2026. The branch adds official statements to 29 more entries and changes 18 capability ratings so far. 269 entries marked as using public-key cryptography directly or indirectly still have at least one unresolved capability. The search notes record the scope of the checks and sources that need another pass.
+Reviewed publisher material on December 3, 2026. The branch adds official statements to 30 more entries and changes 18 capability ratings so far. 269 entries marked as using public-key cryptography directly or indirectly still have at least one unresolved capability. The search notes record the scope of the checks and sources that need another pass.
 
 ## Catalog counts
 
@@ -14,7 +14,7 @@ Stored statuses at baseline `cad589c` and at this checkpoint. Each capability is
 | go | 136 | 1 → 5 | 40 → 37 | 0 → 0 | 40 → 38 | 0 → 0 |
 | messaging | 7 | 6 → 6 | 0 → 0 | 0 → 0 | 1 → 1 | 0 → 0 |
 | npm | 141 | 1 → 4 | 19 → 17 | 0 → 0 | 17 → 17 | 0 → 0 |
-| os | 45 | 9 → 14 | 4 → 4 | 10 → 10 | 24 → 24 | 0 → 0 |
+| os | 45 | 9 → 15 | 4 → 4 | 10 → 10 | 24 → 24 | 0 → 0 |
 | pypi | 133 | 1 → 3 | 31 → 30 | 0 → 0 | 33 → 32 | 0 → 0 |
 | rubygems | 141 | 0 → 2 | 44 → 44 | 0 → 0 | 44 → 43 | 0 → 0 |
 | runtime | 11 | 6 → 7 | 1 → 0 | 1 → 2 | 2 → 2 | 0 → 0 |
@@ -22,7 +22,7 @@ Stored statuses at baseline `cad589c` and at this checkpoint. Each capability is
 | tool | 49 | 12 → 19 | 4 → 4 | 1 → 1 | 18 → 16 | 0 → 0 |
 | vpn | 12 | 9 → 10 | 0 → 0 | 0 → 0 | 6 → 5 | 0 → 0 |
 | web | 1 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
-| **Total** | 962 | 124 → 153 | 187 → 178 | 20 → 21 | 242 → 233 | 1 → 1 |
+| **Total** | 962 | 124 → 154 | 187 → 178 | 20 → 21 | 242 → 233 | 1 → 1 |
 
 ## Changed ratings
 
