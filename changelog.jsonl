@@ -742,3 +742,4 @@
 {"date":"2026-12-03","type":"corrected","id":"jwe","ecosystem":"npm","summary":"Restored the existing non-crypto projection for the placeholder release."}
 {"date":"2026-12-04","ecosystem":"tool","id":"libsodium","summary":"Automated catalog review: citation repair.","type":"corrected"}
 {"date":"2026-12-04","ecosystem":"cloud","id":"gcp-sdk","summary":"Automated catalog review: citation repair.","type":"corrected"}
+{"date":"2026-12-04","ecosystem":"cloud","id":"aws-rds-mysql","summary":"Automated catalog review: citation repair.","type":"corrected"}
