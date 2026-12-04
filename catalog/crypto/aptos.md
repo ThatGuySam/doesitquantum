@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "aptos"
 name: "Aptos"
 kind: "protocol"
@@ -37,6 +37,56 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "SLH_DSA_SHA2_128S_SIGNATURE = 107,"
+headline_scope: transaction-signing
+scope_sources:
+  - url: https://aptos.dev/network/blockchain/accounts
+    title: 'Aptos documentation: Accounts'
+    published: null
+    accessed: '2026-12-03'
+    quote: The Aptos blockchain defaults to Ed25519 signature transactions.
+    id: signatures-1
+  - url: https://github.com/aptos-foundation/AIPs/blob/main/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md
+    title: 'AIP-137: Post-quantum Aptos accounts'
+    published: null
+    accessed: '2026-12-03'
+    quote: Post-quantum Aptos accounts via SLH-DSA-SHA2-128s signatures
+    id: signatures-2
+  - url: https://raw.githubusercontent.com/aptos-labs/aptos-core/main/types/src/on_chain_config/aptos_features.rs
+    title: 'Aptos Core: on-chain feature registry'
+    published: null
+    accessed: '2026-12-03'
+    quote: SLH_DSA_SHA2_128S_SIGNATURE = 107,
+    id: signatures-3
+scopes:
+  - id: transaction-signing
+    label: Aptos standard account transaction signing
+    operation: transaction-signing
+    plane: data
+    applies_when: The documented transaction authorization or verification operation named in this scope. Node transport and other signature paths are separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - signatures-1
+      - signatures-2
+      - signatures-3
+    claims:
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: Accepted AIP-137 specifies SLH-DSA-SHA2-128s. On December 3, 2026, Aptos's public configuration showed feature 107 disabled on mainnet and
+          testnet and enabled on devnet.
+        basis: primary
+        since_version: null
+        algorithm: Ed25519 (default), ECDSA (supported account modes)
+        source_refs:
+          - signatures-1
+          - signatures-2
+          - signatures-3
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 # Aptos

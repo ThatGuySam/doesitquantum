@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "bnb-smart-chain"
 name: "BNB Smart Chain"
 kind: "protocol"
@@ -32,6 +32,48 @@ signatures:
       published: "2026-05-14"
       accessed: "2026-12-03"
       quote: "ECDSA (secp256k1)"
+headline_scope: transaction-signing
+scope_sources:
+  - url: https://raw.githubusercontent.com/bnb-chain/bsc/master/crypto/signature_cgo.go
+    title: BNB Smart Chain signing implementation
+    published: null
+    accessed: '2026-12-03'
+    quote: Sign calculates an ECDSA signature.
+    id: signatures-1
+  - url: https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report
+    title: 'BNB Chain: BSC Post-Quantum Cryptography Migration Report'
+    published: '2026-05-14'
+    accessed: '2026-12-03'
+    quote: ECDSA (secp256k1)
+    id: signatures-2
+scopes:
+  - id: transaction-signing
+    label: BNB Smart Chain transaction signing
+    operation: transaction-signing
+    plane: data
+    applies_when: The documented transaction authorization or verification operation named in this scope. Node transport and other signature paths are separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: BNB Chain's May 2026 migration report evaluates ML-DSA-44 transaction signatures and post-quantum vote aggregation on a modified client. The
+          evaluation has a separate scope from deployed BSC transaction rules.
+        basis: primary
+        since_version: null
+        algorithm: ECDSA (secp256k1)
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 # BNB Smart Chain

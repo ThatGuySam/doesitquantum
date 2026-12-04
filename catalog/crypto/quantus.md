@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "quantus"
 name: "Quantus"
 kind: "protocol"
@@ -32,6 +32,47 @@ signatures:
       published: "2026-09-16"
       accessed: "2026-12-03"
       quote: "Quantus mainnet is live."
+headline_scope: transaction-signing
+scope_sources:
+  - url: https://docs.quantus.com/deep-dives/pqc/
+    title: 'Quantus documentation: Post-Quantum Cryptography'
+    published: null
+    accessed: '2026-12-03'
+    quote: Every Quantus transaction is signed with ML-DSA-87
+    id: signatures-1
+  - url: https://www.quantus.com/blog/weekly-update-09-16-2026/
+    title: 'Quantus: mainnet announcement'
+    published: '2026-09-16'
+    accessed: '2026-12-03'
+    quote: Quantus mainnet is live.
+    id: signatures-2
+scopes:
+  - id: transaction-signing
+    label: Quantus mainnet transaction signing
+    operation: transaction-signing
+    plane: data
+    applies_when: The documented transaction authorization or verification operation named in this scope. Node transport and other signature paths are separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: local
+        capability: signatures
+        status: pq-default
+        note: The Quantus team announced mainnet in September 2026. The algorithm here is the transaction runtime scheme described in the project documentation.
+        basis: primary
+        since_version: null
+        algorithm: ML-DSA-87
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 # Quantus

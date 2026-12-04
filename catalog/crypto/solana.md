@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "solana"
 name: "Solana"
 kind: "protocol"
@@ -37,6 +37,83 @@ signatures:
       published: "2026-12-03"
       accessed: "2026-12-03"
       quote: "Quantumglow is planned to be live by the end of 2027."
+headline_scope: transaction-signing
+scope_sources:
+  - url: https://solana.com/developers/docs/core/transactions/transaction-structure#signatures
+    title: Solana transaction structure
+    published: null
+    accessed: '2026-12-03'
+    quote: is a 64-byte Ed25519 signature of the serialized
+    id: signatures-1
+  - url: https://blueshift.gg/research/quantum-proofing-solana
+    title: 'Blueshift: Quantum-Proofing Solana'
+    published: '2026-04-27'
+    accessed: '2026-12-03'
+    quote: The vault operates as a standard Solana program. No SIMDs, no validator upgrades, no governance votes. It works today, on mainnet
+    id: signatures-2
+  - url: https://solana.com/news/solana-is-going-post-quantum
+    title: Solana Foundation's post-quantum roadmap
+    published: '2026-12-03'
+    accessed: '2026-12-03'
+    quote: Quantumglow is planned to be live by the end of 2027.
+    id: signatures-3
+scopes:
+  - id: transaction-signing
+    label: Solana optional Winternitz vault verification
+    operation: transaction-signing
+    plane: data
+    applies_when: The documented transaction authorization or verification operation named in this scope. Node transport and other signature paths are separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - signatures-1
+      - signatures-2
+      - signatures-3
+    claims:
+      - role: local
+        capability: signatures
+        status: pq-opt-in
+        note: Blueshift reports that its optional Winternitz vault runs on mainnet as a program. Its withdrawal authorization is separate from the native
+          Ed25519 transaction signature. On December 3, 2026 the Solana Foundation targeted Q1 2027 for a native recovery-key program and the end of 2027
+          for Quantumglow consensus activation.
+        basis: primary
+        since_version: null
+        algorithm: Winternitz one-time signatures (vault), Ed25519 (native)
+        source_refs:
+          - signatures-1
+          - signatures-2
+          - signatures-3
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: ordinary-transactions
+    label: Ordinary Solana transaction verification
+    operation: transaction-signing
+    plane: data
+    applies_when: Standard Solana transaction signatures.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - signatures-1
+      - signatures-2
+      - signatures-3
+    claims:
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: Ordinary transactions use Ed25519. The Winternitz vault adds a separate spending condition.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 # Solana

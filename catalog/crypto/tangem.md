@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "tangem"
 name: "Tangem Wallet"
 kind: "app"
@@ -37,6 +37,49 @@ signatures:
       published: "2020-01-19"
       accessed: "2026-12-03"
       quote: "Bitcoin has traditionally used ECDSA signatures over the secp256k1 curve with SHA256 hashes for authenticating transactions."
+headline_scope: wallet-signing
+scope_sources:
+  - url: https://tangem.com/en-GB/learning-hub/post/seedless-wallets/
+    title: 'Tangem: How Seedless Wallets Work'
+    published: null
+    accessed: '2026-12-03'
+    quote: uses an Elliptic Curve Digital Signature Algorithm (ECDSA) for Bitcoin and similar networks
+    id: signatures-1
+  - url: https://bips.dev/340/
+    title: 'BIP 340: Schnorr Signatures for secp256k1'
+    published: '2020-01-19'
+    accessed: '2026-12-03'
+    quote: Bitcoin has traditionally used ECDSA signatures over the secp256k1 curve with SHA256 hashes for authenticating transactions.
+    id: signatures-3
+scopes:
+  - id: wallet-signing
+    label: Tangem Bitcoin spending
+    operation: wallet-signing
+    plane: at-rest
+    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections
+      are separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - signatures-1
+      - signatures-3
+    claims:
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: The card signs transactions for the chosen network. Tangem documents AES-256 encryption for the card-to-app NFC link. The NFC transport and
+          future network migrations have separate scopes from Bitcoin signing.
+        basis: primary
+        since_version: null
+        algorithm: ECDSA (secp256k1)
+        source_refs:
+          - signatures-1
+          - signatures-3
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 # Tangem Wallet

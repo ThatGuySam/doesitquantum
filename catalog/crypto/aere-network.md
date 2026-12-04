@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "aere-network"
 name: "Aere Network"
 kind: "protocol"
@@ -27,6 +27,40 @@ signatures:
       published: "2026-07-18"
       accessed: "2026-12-03"
       quote: "an account or smart contract on Aere can require a quantum-resistant signature before it moves value"
+headline_scope: transaction-signing
+scope_sources:
+  - url: https://app.aere.network/press-release-post-quantum.html
+    title: 'Aere: mainnet signature verification release'
+    published: '2026-07-18'
+    accessed: '2026-12-03'
+    quote: an account or smart contract on Aere can require a quantum-resistant signature before it moves value
+    id: signatures-1
+scopes:
+  - id: transaction-signing
+    label: Opt-in Aere spending signatures
+    operation: transaction-signing
+    plane: data
+    applies_when: The documented transaction authorization or verification operation named in this scope. Node transport and other signature paths are separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - signatures-1
+    claims:
+      - role: local
+        capability: signatures
+        status: pq-opt-in
+        note: Aere reports that its signature verification precompiles activated on July 12, 2026. An account or contract can require one of those signatures
+          for a spend. The release describes mainnet consensus signing as ECDSA.
+        basis: primary
+        since_version: block 9,189,161
+        algorithm: Falcon-512, Falcon-1024, ML-DSA-44 and SLH-DSA-128s (opt-in)
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 # Aere Network

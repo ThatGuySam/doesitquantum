@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "minima"
 name: "Minima"
 kind: "protocol"
@@ -27,6 +27,39 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Minima uses the Winternitz One-Time Signature Scheme (WOTSS) as its digital signature scheme"
+headline_scope: transaction-signing
+scope_sources:
+  - url: https://github.com/minima-global/docs/blob/main/content/docs/learn/keys-signatures.mdx#digital-signature-schemes
+    title: 'Minima documentation: Keys and Signatures'
+    published: null
+    accessed: '2026-12-03'
+    quote: Minima uses the Winternitz One-Time Signature Scheme (WOTSS) as its digital signature scheme
+    id: signatures-1
+scopes:
+  - id: transaction-signing
+    label: Minima transaction signing
+    operation: transaction-signing
+    plane: data
+    applies_when: The documented transaction authorization or verification operation named in this scope. Node transport and other signature paths are separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - signatures-1
+    claims:
+      - role: local
+        capability: signatures
+        status: pq-default
+        note: The level-three keys in the project's tree of keys sign transactions. Intermediate proofs tie those keys back to the root public key.
+        basis: primary
+        since_version: null
+        algorithm: Winternitz one-time signatures with Merkle proofs
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 # Minima

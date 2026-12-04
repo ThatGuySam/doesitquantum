@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "tron"
 name: "TRON"
 kind: "protocol"
@@ -27,6 +27,39 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "TRON uses ECDSA over the secp256k1 curve"
+headline_scope: transaction-signing
+scope_sources:
+  - url: https://developers.tron.network/docs/transaction-signature-validation
+    title: 'TRON: Signature validation'
+    published: null
+    accessed: '2026-12-03'
+    quote: TRON uses ECDSA over the secp256k1 curve
+    id: signatures-1
+scopes:
+  - id: transaction-signing
+    label: TRON transaction authorization
+    operation: transaction-signing
+    plane: data
+    applies_when: The documented transaction authorization or verification operation named in this scope. Node transport and other signature paths are separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - signatures-1
+    claims:
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: TRON's documentation describes the same signature scheme for ordinary single-signature and weighted multisignature accounts.
+        basis: primary
+        since_version: null
+        algorithm: ECDSA (secp256k1)
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 # TRON

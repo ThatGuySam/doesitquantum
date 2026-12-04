@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "mochimo"
 name: "Mochimo"
 kind: "protocol"
@@ -27,6 +27,39 @@ signatures:
       published: "2026-04-09"
       accessed: "2026-12-03"
       quote: "Every Mochimo transaction is protected by a WOTS+ signature."
+headline_scope: transaction-signing
+scope_sources:
+  - url: https://mochimo.org/assets/files/mochimo_wp_EN.pdf#page=17
+    title: Mochimo whitepaper, page 17
+    published: '2026-04-09'
+    accessed: '2026-12-03'
+    quote: Every Mochimo transaction is protected by a WOTS+ signature.
+    id: signatures-1
+scopes:
+  - id: transaction-signing
+    label: Mochimo transaction signing
+    operation: transaction-signing
+    plane: data
+    applies_when: The documented transaction authorization or verification operation named in this scope. Node transport and other signature paths are separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - signatures-1
+    claims:
+      - role: local
+        capability: signatures
+        status: pq-default
+        note: The project's transaction design uses Winternitz one-time signatures.
+        basis: primary
+        since_version: null
+        algorithm: WOTS+
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 # Mochimo

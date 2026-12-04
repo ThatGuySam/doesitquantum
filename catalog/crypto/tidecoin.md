@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "tidecoin"
 name: "Tidecoin"
 kind: "protocol"
@@ -32,6 +32,48 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Tidecoin has four additional signature schemes from NIST's PQC process (Falcon-1024, ML-DSA-44/65/87) already implemented and tested."
+headline_scope: transaction-signing
+scope_sources:
+  - url: https://tidecoin.org/technology/falcon
+    title: 'Tidecoin: FALCON-512'
+    published: null
+    accessed: '2026-12-03'
+    quote: Tidecoin has used FALCON-512 as its only signature scheme since genesis block (December 27, 2020)
+    id: signatures-1
+  - url: https://tidecoin.org/technology
+    title: 'Tidecoin: Technology'
+    published: null
+    accessed: '2026-12-03'
+    quote: Tidecoin has four additional signature schemes from NIST's PQC process (Falcon-1024, ML-DSA-44/65/87) already implemented and tested.
+    id: signatures-2
+scopes:
+  - id: transaction-signing
+    label: Tidecoin transaction signing
+    operation: transaction-signing
+    plane: data
+    applies_when: The documented transaction authorization or verification operation named in this scope. Node transport and other signature paths are separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: local
+        capability: signatures
+        status: pq-default
+        note: Tidecoin dates genesis to December 27, 2020. Its technology page lists Falcon-1024 and three ML-DSA parameter sets as implemented and tested,
+          with mainnet activation pending.
+        basis: primary
+        since_version: null
+        algorithm: Falcon-512
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 # Tidecoin

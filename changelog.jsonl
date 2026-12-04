@@ -425,3 +425,37 @@
 {"date":"2026-12-03","type":"corrected","id":"winscp","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for WinSCP outbound SSH."}
 {"date":"2026-12-03","type":"corrected","id":"wolfssl","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for wolfSSL stock TLS client offer."}
 {"date":"2026-12-03","type":"corrected","id":"yubikey","ecosystem":"tool","summary":"Reviewed Client, Server and Dependencies for YubiKey 5 PIV key operations."}
+{"date":"2026-12-03","type":"corrected","id":"bitcoin-com-wallet","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Bitcoin.com Wallet Bitcoin spending."}
+{"date":"2026-12-03","type":"corrected","id":"bitget-wallet","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Bitget Wallet Ethereum account signing."}
+{"date":"2026-12-03","type":"corrected","id":"blockchain-com-wallet","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Blockchain.com self-custodial Bitcoin spending."}
+{"date":"2026-12-03","type":"corrected","id":"coinbase-wallet","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Coinbase Wallet Ethereum account signing."}
+{"date":"2026-12-03","type":"corrected","id":"ledger-hardware-wallets","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Ledger Bitcoin transaction signing."}
+{"date":"2026-12-03","type":"corrected","id":"metamask","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for MetaMask Ethereum account signing."}
+{"date":"2026-12-03","type":"corrected","id":"phantom","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Phantom Solana and Ethereum transaction signing."}
+{"date":"2026-12-03","type":"corrected","id":"tangem","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Tangem Bitcoin spending."}
+{"date":"2026-12-03","type":"corrected","id":"trezor","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Trezor Bitcoin transaction signing."}
+{"date":"2026-12-03","type":"corrected","id":"trust-wallet","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Trust Wallet Ethereum and Solana transaction signing."}
+{"date":"2026-12-03","type":"corrected","id":"abelian","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Mainnet Abelian transaction signatures."}
+{"date":"2026-12-03","type":"corrected","id":"aere-network","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Opt-in Aere spending signatures."}
+{"date":"2026-12-03","type":"corrected","id":"agave","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Agave ordinary Solana signature verification."}
+{"date":"2026-12-03","type":"corrected","id":"algorand","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Algorand opt-in Falcon account signing."}
+{"date":"2026-12-03","type":"corrected","id":"aptos","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Aptos standard account transaction signing."}
+{"date":"2026-12-03","type":"corrected","id":"bitcoin","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Bitcoin transaction signing."}
+{"date":"2026-12-03","type":"corrected","id":"bnb-smart-chain","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for BNB Smart Chain transaction signing."}
+{"date":"2026-12-03","type":"corrected","id":"cellframe","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Cellframe default digital signing."}
+{"date":"2026-12-03","type":"corrected","id":"ethereum","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Ethereum standard externally owned account signing."}
+{"date":"2026-12-03","type":"corrected","id":"liquid-network","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Liquid Simplicity spending verification."}
+{"date":"2026-12-03","type":"corrected","id":"minima","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Minima transaction signing."}
+{"date":"2026-12-03","type":"corrected","id":"mochimo","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Mochimo transaction signing."}
+{"date":"2026-12-03","type":"corrected","id":"near-protocol","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for NEAR optional ML-DSA transaction signing."}
+{"date":"2026-12-03","type":"corrected","id":"nervos-ckb","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Nervos CKB SPHINCS+ lock-script verification."}
+{"date":"2026-12-03","type":"corrected","id":"qrl","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for QRL transaction signing."}
+{"date":"2026-12-03","type":"corrected","id":"quantus","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Quantus mainnet transaction signing."}
+{"date":"2026-12-03","type":"corrected","id":"solana","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Solana optional Winternitz vault verification."}
+{"date":"2026-12-03","type":"corrected","id":"stellar","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Stellar Soroban contract account verification."}
+{"date":"2026-12-03","type":"corrected","id":"sui","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Sui ordinary account authorization."}
+{"date":"2026-12-03","type":"corrected","id":"tidecoin","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Tidecoin transaction signing."}
+{"date":"2026-12-03","type":"corrected","id":"tron","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for TRON transaction authorization."}
+{"date":"2026-12-03","type":"corrected","id":"xrp-ledger","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for XRP Ledger transaction signing."}
+{"date":"2026-12-03","type":"corrected","id":"bitcoin-core","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for Bitcoin Core BIP 324 peer transport."}
+{"date":"2026-12-03","type":"corrected","id":"libsecp256k1","ecosystem":"crypto","summary":"Reviewed Client, Server and Dependencies for secp256k1 primitive implementations."}

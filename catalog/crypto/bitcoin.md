@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "bitcoin"
 name: "Bitcoin"
 kind: "protocol"
@@ -47,6 +47,72 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Requires: TBD Post Quantum Signature BIP"
+headline_scope: transaction-signing
+scope_sources:
+  - url: https://bips.dev/324/#shared-secret-derivation
+    title: 'BIP 324: Version 2 P2P Encrypted Transport Protocol'
+    published: '2019-03-08'
+    accessed: '2026-12-03'
+    quote: the initiator generates an ephemeral secp256k1 keypair
+    id: key-exchange-1
+  - url: https://bips.dev/340/
+    title: 'BIP 340: Schnorr Signatures for secp256k1'
+    published: '2020-01-19'
+    accessed: '2026-12-03'
+    quote: Bitcoin has traditionally used ECDSA signatures over the secp256k1 curve with SHA256 hashes for authenticating transactions.
+    id: signatures-1
+  - url: https://bips.dev/340/#abstract
+    title: 'BIP 340: Schnorr signature specification'
+    published: null
+    accessed: '2026-12-03'
+    quote: Schnorr signatures over the elliptic curve secp256k1
+    id: signatures-2
+  - url: https://bips.dev/360/
+    title: 'BIP 360: Pay-to-Merkle-Root (P2MR)'
+    published: null
+    accessed: '2026-12-03'
+    quote: 'Status: Draft'
+    id: signatures-3
+  - url: https://bips.dev/361/
+    title: 'BIP 361: Post Quantum Migration and Legacy Signature Sunset'
+    published: null
+    accessed: '2026-12-03'
+    quote: 'Requires: TBD Post Quantum Signature BIP'
+    id: signatures-4
+scopes:
+  - id: transaction-signing
+    label: Bitcoin transaction signing
+    operation: transaction-signing
+    plane: data
+    applies_when: The documented transaction authorization or verification operation named in this scope. Node transport and other signature paths are separate.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - signatures-2
+      - signatures-3
+      - signatures-4
+    claims:
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: Legacy and SegWit v0 spends use ECDSA. Taproot uses Schnorr. BIP 360 (Pay-to-Merkle-Root, assigned December 2024) and BIP 361 (migration and
+          legacy signature sunset, assigned February 2026) were drafts on December 3, 2026. BIP 360 proposes removing the Taproot key path for the new output
+          type. BIP 361 depends on a future post-quantum output type.
+        basis: primary
+        since_version: null
+        algorithm: ECDSA and BIP 340 Schnorr (secp256k1)
+        source_refs:
+          - signatures-1
+          - signatures-2
+          - signatures-3
+          - signatures-4
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 # Bitcoin
