@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "php"
 name: "PHP OpenSSL streams"
 kind: "runtime"
@@ -62,6 +62,104 @@ statements:
     quote: "The Sodium extension adds post-quantum key encapsulation (X-Wing and ML-KEM-768), IP address encryption, and the SHAKE and TurboSHAKE extendable-output functions."
     publisher: "PHP"
     kind: "release-notes"
+headline_scope: tls
+scope_sources:
+  - url: https://www.php.net/manual/en/openssl.requirements.php
+    title: 'PHP: Requirements - Manual'
+    published: null
+    accessed: '2026-12-03'
+    quote: '>= 1.1.1, < 4.0'
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/php/php-src/PHP-8.4/ext/openssl/xp_ssl.c
+    title: raw.githubusercontent.com/php/php-src/PHP-8.4/ext/openssl/xp_ssl.c
+    published: null
+    accessed: '2026-12-03'
+    quote: SSL_CTX_set_ecdh_auto(ctx, 1);
+    id: key-exchange-2
+  - url: https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/
+    title: SSL_CTX_set1_curves - OpenSSL Documentation
+    published: null
+    accessed: '2026-12-03'
+    quote: The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares.
+    id: key-exchange-3
+  - url: https://www.php.net/manual/en/openssl.requirements.php
+    title: 'PHP: Requirements - Manual'
+    published: null
+    accessed: '2026-12-03'
+    quote: PHP 7.1-8.0 requires OpenSSL >= 1.0.1, < 3.0.
+    id: key-exchange-4
+  - url: https://www.php.net/manual/en/openssl.requirements.php
+    title: 'PHP: Requirements - Manual'
+    published: null
+    accessed: '2026-12-03'
+    quote: '>= 1.1.1, < 4.0'
+    id: signatures-1
+  - url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c
+    title: raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c
+    published: null
+    accessed: '2026-12-03'
+    quote: TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,
+    id: signatures-2
+scopes:
+  - id: tls
+    label: PHP streams using OpenSSL TLS
+    operation: tls
+    plane: data
+    applies_when: PHP with the OpenSSL extension linked to OpenSSL 3.5 or later, using its stock group list.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - key-exchange-3
+      - key-exchange-4
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: A client using the stated build gets the default OpenSSL hybrid key share.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+      - role: server
+        capability: key_exchange
+        status: needs-info
+        note: The named OpenSSL version supplies the hybrid group. Confirm the listener and peer group selection.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: openssl
+        target: tool/openssl
+        version_constraint: OpenSSL 3.5 or later
+        applies_when: PHP with the OpenSSL extension linked to OpenSSL 3.5 or later, using its stock group list.
+        feature: Selected OpenSSL TLS implementation
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The required TLS feature is supplied by OpenSSL on this path. Check the loaded library and group policy.
 ---
 
 Check the OpenSSL library reported by the PHP installation serving the application.

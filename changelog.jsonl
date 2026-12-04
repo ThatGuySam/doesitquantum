@@ -346,3 +346,14 @@
 {"date":"2026-12-03","type":"corrected","id":"windows-server-2025","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Windows Schannel TLS."}
 {"date":"2026-12-03","type":"corrected","id":"watchos-iphone-pairing","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Apple Watch and iPhone pairing."}
 {"date":"2026-12-03","type":"corrected","id":"omarchy","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Omarchy stock OpenSSL outbound TLS."}
+{"date":"2026-12-03","type":"corrected","id":"bun","ecosystem":"runtime","summary":"Reviewed Client, Server and Dependencies for Bun BoringSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"deno","ecosystem":"runtime","summary":"Reviewed Client, Server and Dependencies for Deno rustls-backed TLS."}
+{"date":"2026-12-03","type":"corrected","id":"dotnet","ecosystem":"runtime","summary":"Reviewed Client, Server and Dependencies for .NET SslStream TLS."}
+{"date":"2026-12-03","type":"corrected","id":"erlang-otp","ecosystem":"runtime","summary":"Reviewed Client, Server and Dependencies for OTP 29 TLS through ssl."}
+{"date":"2026-12-03","type":"corrected","id":"go","ecosystem":"runtime","summary":"Reviewed Client, Server and Dependencies for Go crypto/tls with default groups."}
+{"date":"2026-12-03","type":"corrected","id":"java","ecosystem":"runtime","summary":"Reviewed Client, Server and Dependencies for SunJSSE TLS with hybrid group default."}
+{"date":"2026-12-03","type":"corrected","id":"nodejs","ecosystem":"runtime","summary":"Reviewed Client, Server and Dependencies for Official Node.js 22.20 TLS."}
+{"date":"2026-12-03","type":"corrected","id":"php","ecosystem":"runtime","summary":"Reviewed Client, Server and Dependencies for PHP streams using OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"python","ecosystem":"runtime","summary":"Reviewed Client, Server and Dependencies for CPython ssl with OpenSSL 3.5 or later."}
+{"date":"2026-12-03","type":"corrected","id":"ruby","ecosystem":"runtime","summary":"Reviewed Client, Server and Dependencies for Ruby/OpenSSL TLS binding."}
+{"date":"2026-12-03","type":"corrected","id":"rust","ecosystem":"runtime","summary":"Reviewed Client, Server and Dependencies for Rust standard library TCP and UDP."}

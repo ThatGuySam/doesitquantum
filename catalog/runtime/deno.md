@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "deno"
 name: "Deno"
 kind: "runtime"
@@ -55,6 +55,83 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "Deno 2.9 implements the NIST post-quantum algorithms from the WICG Modern Algorithms in the Web Cryptography API draft: ML-DSA and SLH-DSA signatures, and ML-KEM key encapsulation."
+headline_scope: tls
+scope_sources:
+  - url: https://raw.githubusercontent.com/denoland/deno/v2.9.8/Cargo.toml
+    title: raw.githubusercontent.com/denoland/deno/v2.9.8/Cargo.toml
+    published: null
+    accessed: '2026-12-03'
+    quote: rustls = { version = "=0.23.40", default-features = false
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/rustls/rustls/v/0.23.40/rustls/Cargo.toml
+    title: Rustls 0.23.40 Cargo features
+    published: null
+    accessed: '2026-12-03'
+    quote: prefer-post-quantum = ["aws_lc_rs"]
+    id: key-exchange-2
+  - url: https://raw.githubusercontent.com/rustls/rustls/v/0.23.40/rustls/src/crypto/aws_lc_rs/mod.rs
+    title: raw.githubusercontent.com/rustls/rustls/v/0.23.40/rustls/src/crypto/aws_lc_rs/mod.rs
+    published: null
+    accessed: '2026-12-03'
+    quote: '#[cfg(not(feature = "prefer-post-quantum"))] kx_group::X25519MLKEM768,'
+    id: key-exchange-3
+scopes:
+  - id: tls
+    label: Deno rustls-backed TLS
+    operation: tls
+    plane: data
+    applies_when: Check Deno’s enabled rustls features and effective provider.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - key-exchange-3
+    claims:
+      - role: client
+        capability: key_exchange
+        status: needs-info
+        note: Deno pins rustls and changes group ordering through feature selection. Verify the shipped build and provider.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+      - role: server
+        capability: key_exchange
+        status: needs-info
+        note: Deno pins rustls and changes group ordering through feature selection. Verify the shipped build and provider.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: rustls
+        target: crates/rustls
+        version_constraint: rustls 0.23.40 in the documented manifest
+        applies_when: Check Deno’s enabled rustls features and effective provider.
+        feature: Deno rustls transport
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The manifest names rustls and its features. PQ preference depends on the selected crypto provider and group order.
 ---
 
 Check Deno’s enabled rustls features and effective provider.

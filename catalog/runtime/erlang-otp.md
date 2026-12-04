@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "erlang-otp"
 name: "Erlang/OTP (TLS and SSH)"
 kind: "runtime"
@@ -49,6 +49,111 @@ statements:
     quote: "The post-quantum hybrid algorithm x25519mlkem768 is now the most preferred key exchange group in the default configuration."
     publisher: "Erlang/OTP"
     kind: "release-notes"
+headline_scope: tls
+scope_sources:
+  - url: https://www.erlang.org/blog/highlights-otp-29/
+    title: Erlang/OTP 29 Highlights
+    published: null
+    accessed: '2026-12-03'
+    quote: by default the most preferred key exchange algorithm is now a hybrid quantum-resistant algorithm combining ML-KEM-768 with X25519.
+    id: key-exchange-1
+  - url: https://www.erlang.org/downloads/29
+    title: Erlang/OTP 29 release
+    published: null
+    accessed: '2026-12-03'
+    quote: ML-DSA and SLH-DSA the most preferred signature algorithms where such a certificate is configured.
+    id: signatures-1
+scopes:
+  - id: tls
+    label: OTP 29 TLS through ssl
+    operation: tls
+    plane: data
+    applies_when: OTP 29 using the stock TLS group list with a compatible peer and a matching certificate for any PQ signature scheme.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: Use a crypto backend that supports the hybrid group. OTP can negotiate a classical exchange with an older peer.
+        basis: primary
+        since_version: '29.0'
+        algorithm: ML-KEM-768 + X25519
+        source_refs:
+          - key-exchange-1
+      - role: client
+        capability: signatures
+        status: pq-opt-in
+        note: TLS can use these signatures when the operator provisions a suitable certificate and the peer supports it. The signature rating applies to
+          TLS.
+        basis: primary
+        since_version: '29.0'
+        algorithm: ML-DSA or SLH-DSA (TLS)
+        source_refs:
+          - signatures-1
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        note: Use a crypto backend that supports the hybrid group. OTP can negotiate a classical exchange with an older peer.
+        basis: primary
+        since_version: '29.0'
+        algorithm: ML-KEM-768 + X25519
+        source_refs:
+          - key-exchange-1
+      - role: server
+        capability: signatures
+        status: pq-opt-in
+        note: TLS can use these signatures when the operator provisions a suitable certificate and the peer supports it. The signature rating applies to
+          TLS.
+        basis: primary
+        since_version: '29.0'
+        algorithm: ML-DSA or SLH-DSA (TLS)
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: otp-ssh
+    label: OTP 29 SSH transport
+    operation: ssh
+    plane: data
+    applies_when: OTP 29 using stock SSH key exchange and a peer that accepts the preferred hybrid group.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: Use a crypto backend that supports the hybrid group. OTP can negotiate a classical exchange with an older peer.
+        basis: primary
+        since_version: '29.0'
+        algorithm: ML-KEM-768 + X25519
+        source_refs:
+          - key-exchange-1
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        note: Use a crypto backend that supports the hybrid group. OTP can negotiate a classical exchange with an older peer.
+        basis: primary
+        since_version: '29.0'
+        algorithm: ML-KEM-768 + X25519
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 OTP 29 prefers hybrid key exchange for TLS and SSH connections to compatible peers.
