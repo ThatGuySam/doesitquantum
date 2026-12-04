@@ -52,6 +52,12 @@ scope_sources:
     quote: can be built to use
     published: null
     accessed: '2026-12-03'
+  - id: curl-backends-table
+    url: https://curl.se/docs/ssl-compared.html
+    title: curl TLS library comparison
+    published: null
+    accessed: '2026-12-03'
+    quote: GnuTLS wolfSSL mbedTLS Schannel rustls
 scopes:
   - id: tls
     label: curl outbound HTTPS
@@ -89,6 +95,7 @@ scopes:
         feature: Eligible curl TLS backend
         source_refs:
           - curl-backends
+          - curl-backends-table
         selection: eligible
         evaluation:
           status: unresolved
@@ -103,6 +110,7 @@ scopes:
         feature: Eligible curl TLS backend
         source_refs:
           - curl-backends
+          - curl-backends-table
         selection: eligible
         evaluation:
           status: unresolved
@@ -117,6 +125,7 @@ scopes:
         feature: Eligible curl TLS backend
         source_refs:
           - curl-backends
+          - curl-backends-table
         selection: eligible
         evaluation:
           status: unresolved
@@ -131,6 +140,7 @@ scopes:
         feature: Eligible curl TLS backend
         source_refs:
           - curl-backends
+          - curl-backends-table
         selection: eligible
         evaluation:
           status: unresolved
@@ -145,6 +155,7 @@ scopes:
         feature: Eligible curl TLS backend
         source_refs:
           - curl-backends
+          - curl-backends-table
         selection: eligible
         evaluation:
           status: unresolved
@@ -153,16 +164,17 @@ scopes:
         role: client
         capability: key_exchange
         group: tls-backend
-        target: tool/secure-transport
+        target: crates/rustls
         version_constraint: Installed curl backend and version
         applies_when: curl outbound HTTPS. The selected TLS backend and build determine the offered groups.
         feature: Eligible curl TLS backend
         source_refs:
           - curl-backends
+          - curl-backends-table
         selection: eligible
         evaluation:
           status: unresolved
-          note: Identify the selected backend using curl -V before assigning group support.
+          note: curl lists this backend as experimental. Determine the linked Rustls provider before applying an algorithm rating.
 ---
 
 Read curl -V to identify the TLS backend before assigning a default.

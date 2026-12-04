@@ -726,3 +726,6 @@
 {"date":"2026-12-03","id":"dropbear","ecosystem":"server","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
 {"date":"2026-12-03","id":"tectia-quantum-safe","ecosystem":"server","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
 {"date":"2026-12-03","id":"tailscale","ecosystem":"vpn","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
+{"date":"2026-12-03","id":"curl","ecosystem":"tool","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
+{"date":"2026-12-03","id":"chrome","ecosystem":"tool","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
+{"date":"2026-12-03","id":"firefox","ecosystem":"tool","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}

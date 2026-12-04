@@ -101,10 +101,16 @@ scope_sources:
     accessed: 2026-12-03
   - id: chrome-131-mlkem
     url: https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html
-    title: "Google Online Security Blog: A new path for Kyber on the web"
+    title: 'Google Online Security Blog: A new path for Kyber on the web'
     quote: Chrome will switch from supporting Kyber to ML-KEM
     published: 2024-09-13
     accessed: 2026-12-03
+  - id: browser-tls-provider
+    url: https://www.chromium.org/Home/chromium-security/quarterly-updates/
+    title: Chromium TLS implementation
+    published: null
+    accessed: '2026-12-03'
+    quote: technologies underlying HTTPS via the Chrome Root Program and our BoringSSL library
 scopes:
   - id: outbound-https
     label: Outbound HTTPS
@@ -126,12 +132,26 @@ scopes:
           - chrome-124-default
           - chrome-131-mlkem
         note: Chrome 124 enabled draft Kyber by default on desktop. Chrome 131 switched the default offer to standardized hybrid ML-KEM.
-        since_version: "131"
+        since_version: '131'
         algorithm: X25519Kyber768Draft00, then X25519MLKEM768
     dependency_review:
-      key_exchange: unreviewed
+      key_exchange: partial
       signatures: unreviewed
-    requirements: []
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: requirement-1
+        target: tool/boringssl
+        version_constraint: Browser build using its documented bundled TLS implementation
+        applies_when: Desktop Chrome 131 or later with default TLS policy and a compatible TLS 1.3 peer.
+        feature: Browser TLS implementation
+        source_refs:
+          - browser-tls-provider
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: Chrome’s BoringSSL integration supplies TLS. Chrome’s own policy and pinned library revision control its key offer.
 ---
 
 Check the TLS group separately from the browser’s certificate trust policy.
