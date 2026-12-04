@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "httpx"
 name: "httpx"
 kind: "package"
@@ -32,6 +32,64 @@ signatures:
 summary: "Check httpcore and Python ssl for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://raw.githubusercontent.com/encode/httpx/master/docs/advanced/ssl.md
+    title: HTTPX SSL documentation source
+    published: null
+    accessed: '2026-12-03'
+    quote: ctx = ssl.create_default_context(cafile=certifi.where())
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/encode/httpx/master/docs/advanced/ssl.md
+    title: HTTPX SSL documentation source
+    published: null
+    accessed: '2026-12-03'
+    quote: ctx = ssl.create_default_context(cafile=certifi.where())
+    id: signatures-1
+  - id: registry-1
+    url: https://pypi.org/pypi/httpx/0.29.0/json
+    title: httpx 0.29.0 registry dependency declaration
+    quote: httpcore==1.*
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: HTTPX default outbound HTTPS
+    operation: tls
+    plane: data
+    applies_when: Check httpcore and Python ssl for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: HTTPX uses a Python SSL context. The linked OpenSSL version, peer and certificate determine the negotiated protection.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: httpcore
+        target: pypi/httpcore
+        version_constraint: httpcore==1.*
+        applies_when: Check httpcore and Python ssl for the effective algorithms.
+        feature: HTTPX standard HTTP transport
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 0.29.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check httpcore and Python ssl for the effective algorithms.

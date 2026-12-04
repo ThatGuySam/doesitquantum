@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "pysaml2"
 name: "pysaml2"
 kind: "package"
@@ -32,6 +32,37 @@ signatures:
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: assertion-signing
+scope_sources:
+  - url: https://pypi.org/pypi/pysaml2/json
+    title: PyPI publisher metadata for pysaml2
+    published: null
+    accessed: '2026-12-03'
+    quote: Python implementation of SAML Version 2 Standard
+    id: key-exchange-1
+  - url: https://pypi.org/pypi/pysaml2/json
+    title: PyPI publisher metadata for pysaml2
+    published: null
+    accessed: '2026-12-03'
+    quote: Python implementation of SAML Version 2 Standard
+    id: signatures-1
+scopes:
+  - id: assertion-signing
+    label: Local SAML and XML signature processing
+    operation: assertion-signing
+    plane: data
+    applies_when: Review the package’s key exchange and signature paths where it is used.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Review the package’s key exchange and signature paths where it is used.

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "pgpy"
 name: "pgpy"
 kind: "package"
@@ -32,6 +32,55 @@ signatures:
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: file-encryption
+scope_sources:
+  - url: https://raw.githubusercontent.com/SecurityInnovation/PGPy/master/pgpy/constants.py
+    title: raw.githubusercontent.com · constants.py
+    published: null
+    accessed: '2026-12-03'
+    quote: RSAEncryptOrSign
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/SecurityInnovation/PGPy/master/pgpy/constants.py
+    title: raw.githubusercontent.com · constants.py
+    published: null
+    accessed: '2026-12-03'
+    quote: EdDSA
+    id: signatures-1
+scopes:
+  - id: file-encryption
+    label: OpenPGP message encryption and signing
+    operation: file-encryption
+    plane: at-rest
+    applies_when: Review the package’s key exchange and signature paths where it is used.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: not-pq
+        note: The OpenPGP public-key enum lists RSA and classical elliptic curves.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: The OpenPGP public-key enum lists classical signatures.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Review the package’s key exchange and signature paths where it is used.

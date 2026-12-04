@@ -502,3 +502,56 @@
 {"date":"2026-12-03","type":"corrected","id":"node-forge","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
 {"date":"2026-12-03","type":"corrected","id":"node-rsa","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
 {"date":"2026-12-03","type":"corrected","id":"tweetnacl","ecosystem":"npm","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"aiohttp","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for aiohttp client HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"aiobotocore","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for aiobotocore default HTTP session."}
+{"date":"2026-12-03","type":"corrected","id":"boto3","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Boto3 AWS API HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"botocore","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Botocore standard AWS HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"s3transfer","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for S3 transfer API HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"google-cloud-kms","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Cloud KMS Python gRPC TLS."}
+{"date":"2026-12-03","type":"corrected","id":"httpx","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for HTTPX default outbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"httpx2","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for HTTPX2 outbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"httpcore2","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for HTTPCore2 outbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"openai","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for OpenAI Python SDK HTTPX2 transport."}
+{"date":"2026-12-03","type":"corrected","id":"pymongo","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for PyMongo TLS with OCSP extra."}
+{"date":"2026-12-03","type":"corrected","id":"requests","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Requests HTTPS adapters."}
+{"date":"2026-12-03","type":"corrected","id":"urllib3","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for urllib3 HTTPS using Python SSL."}
+{"date":"2026-12-03","type":"corrected","id":"asyncssh","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for AsyncSSH client and server transport."}
+{"date":"2026-12-03","type":"corrected","id":"paramiko","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Paramiko SSH transport."}
+{"date":"2026-12-03","type":"corrected","id":"pymysql","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for PyMySQL RSA password wrapping."}
+{"date":"2026-12-03","type":"corrected","id":"pyopenssl","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for pyOpenSSL TLS with loaded provider."}
+{"date":"2026-12-03","type":"corrected","id":"liboqs-python","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Python liboqs KEM and signature wrapper."}
+{"date":"2026-12-03","type":"corrected","id":"djangorestframework-simplejwt","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Django REST JWT signing and verification."}
+{"date":"2026-12-03","type":"corrected","id":"authlib","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Authlib JOSE signing and encryption."}
+{"date":"2026-12-03","type":"corrected","id":"fido2","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for FIDO2 relying-party verification."}
+{"date":"2026-12-03","type":"corrected","id":"joserfc","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for JOSE signing and encryption."}
+{"date":"2026-12-03","type":"corrected","id":"jwcrypto","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for JWE and JWS cryptographic operations."}
+{"date":"2026-12-03","type":"corrected","id":"pyhpke","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for HPKE KEM selection."}
+{"date":"2026-12-03","type":"corrected","id":"pyjwt","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for JWT signing and verification."}
+{"date":"2026-12-03","type":"corrected","id":"python-jose","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Python JOSE cryptographic operations."}
+{"date":"2026-12-03","type":"corrected","id":"webauthn","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Python WebAuthn relying-party verification."}
+{"date":"2026-12-03","type":"corrected","id":"tlslite-ng","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for TLS Lite client and server TLS."}
+{"date":"2026-12-03","type":"corrected","id":"fsspec","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for fsspec HTTP filesystem transport."}
+{"date":"2026-12-03","type":"corrected","id":"grpcio","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for grpcio C-core TLS."}
+{"date":"2026-12-03","type":"corrected","id":"truststore","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for System certificate trust integration."}
+{"date":"2026-12-03","type":"corrected","id":"uvicorn","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Uvicorn HTTPS listener."}
+{"date":"2026-12-03","type":"corrected","id":"httpcore","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Outbound HTTPS client."}
+{"date":"2026-12-03","type":"corrected","id":"pip","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Outbound HTTPS client."}
+{"date":"2026-12-03","type":"corrected","id":"snowflake-connector-python","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Outbound HTTPS client."}
+{"date":"2026-12-03","type":"corrected","id":"paho-mqtt","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for MQTT or database client TLS."}
+{"date":"2026-12-03","type":"corrected","id":"psycopg","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for MQTT or database client TLS."}
+{"date":"2026-12-03","type":"corrected","id":"redis","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for MQTT or database client TLS."}
+{"date":"2026-12-03","type":"corrected","id":"websockets","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Secure WebSocket endpoint."}
+{"date":"2026-12-03","type":"corrected","id":"m2crypto","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for OpenSSL binding TLS."}
+{"date":"2026-12-03","type":"corrected","id":"google-auth","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Local OAuth credential signing."}
+{"date":"2026-12-03","type":"corrected","id":"pysaml2","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Local SAML and XML signature processing."}
+{"date":"2026-12-03","type":"corrected","id":"python3-saml","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Local SAML and XML signature processing."}
+{"date":"2026-12-03","type":"corrected","id":"xmlsec","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Local SAML and XML signature processing."}
+{"date":"2026-12-03","type":"corrected","id":"sigstore","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Artifact signing."}
+{"date":"2026-12-03","type":"corrected","id":"pgpy","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for OpenPGP message encryption and signing."}
+{"date":"2026-12-03","type":"corrected","id":"cryptography","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"ecdsa","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"pqcrypto","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"pycryptodome","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"pycryptodomex","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"pynacl","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"rsa","ecosystem":"pypi","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}

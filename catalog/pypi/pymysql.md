@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "pymysql"
 name: "pymysql"
 kind: "package"
@@ -32,6 +32,90 @@ signatures:
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: database-auth
+scope_sources:
+  - url: https://raw.githubusercontent.com/PyMySQL/PyMySQL/main/pymysql/_auth.py
+    title: raw.githubusercontent.com · _auth.py
+    published: null
+    accessed: '2026-12-03'
+    quote: 'def sha2_rsa_encrypt(password, salt, public_key):'
+    id: key-exchange-1
+  - url: https://pypi.org/pypi/pymysql/json
+    title: PyPI publisher metadata for pymysql
+    published: null
+    accessed: '2026-12-03'
+    quote: Pure Python MySQL Driver
+    id: signatures-1
+  - id: registry-1
+    url: https://pypi.org/pypi/pymysql/1.2.4/json
+    title: pymysql 1.2.4 registry dependency declaration
+    quote: cryptography>=46.0.7
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: database-auth
+    label: PyMySQL RSA password wrapping
+    operation: database-auth
+    plane: data
+    applies_when: The documented SHA-2 plugin password-wrapping path. Network TLS is a separate Python SSLContext operation.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: not-pq
+        note: This applies to the package’s own classical RSA password wrapping. TLS inherits Python ssl.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: cryptography
+        target: pypi/cryptography
+        version_constraint: cryptography>=46.0.7; extra == "rsa"
+        applies_when: The documented SHA-2 plugin password-wrapping path. Network TLS is a separate Python SSLContext operation.
+        feature: RSA authentication extra
+        source_refs:
+          - registry-1
+          - key-exchange-1
+        selection: eligible
+        evaluation:
+          status: unresolved
+          note: The 1.2.4 registry record declares this package. Check the installed version and selected configuration for the named operation.
+  - id: database-tls
+    label: PyMySQL database connection TLS
+    operation: tls
+    plane: data
+    applies_when: Review the package’s key exchange and signature paths where it is used.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: This applies to the package’s own classical RSA password wrapping. TLS inherits Python ssl.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Review the package’s key exchange and signature paths where it is used.

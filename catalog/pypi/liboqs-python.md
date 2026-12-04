@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "liboqs-python"
 name: "liboqs-python"
 kind: "package"
@@ -32,6 +32,83 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: primitive-api
+scope_sources:
+  - url: https://github.com/open-quantum-safe/liboqs/releases/tag/0.11.0
+    title: open-quantum-safe/liboqs 0.11.0 release notes
+    published: '2024-09-27'
+    accessed: '2026-12-03'
+    quote: This release updates ML-KEM implementations to their
+    id: key-exchange-1
+  - url: https://github.com/open-quantum-safe/liboqs/releases/tag/0.12.0
+    title: open-quantum-safe/liboqs 0.12.0 release notes
+    published: '2024-12-10'
+    accessed: '2026-12-03'
+    quote: This release updates the ML-DSA implementation to the
+    id: signatures-1
+scopes:
+  - id: primitive-api
+    label: Python liboqs KEM and signature wrapper
+    operation: primitive-api
+    plane: data
+    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: pq-opt-in
+        note: Select an enabled KEM from the loaded liboqs 0.11.0 or later for final ML-KEM.
+        basis: primary
+        since_version: null
+        algorithm: ML-KEM
+        source_refs:
+          - key-exchange-1
+      - role: local
+        capability: signatures
+        status: pq-opt-in
+        note: Select an enabled algorithm from liboqs 0.12.0 or later for final ML-DSA.
+        basis: primary
+        since_version: null
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: requirement-1
+        role: local
+        capability: key_exchange
+        group: liboqs
+        target: tool/liboqs
+        version_constraint: liboqs 0.11.0 or later
+        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        feature: Native ML-KEM library
+        source_refs:
+          - key-exchange-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: Check the actual native liboqs library loaded by the wrapper.
+      - id: requirement-2
+        role: local
+        capability: signatures
+        group: liboqs
+        target: tool/liboqs
+        version_constraint: liboqs 0.12.0 or later
+        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        feature: Native ML-DSA library
+        source_refs:
+          - signatures-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: Check the actual native signature provider loaded by the wrapper.
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "urllib3"
 name: "urllib3"
 kind: "package"
@@ -32,6 +32,64 @@ signatures:
 summary: "Check Python ssl and linked OpenSSL for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://raw.githubusercontent.com/urllib3/urllib3/main/src/urllib3/util/ssl_.py
+    title: raw.githubusercontent.com · ssl_.py
+    published: null
+    accessed: '2026-12-03'
+    quote: context = SSLContext(
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/urllib3/urllib3/main/src/urllib3/util/ssl_.py
+    title: raw.githubusercontent.com · ssl_.py
+    published: null
+    accessed: '2026-12-03'
+    quote: context = SSLContext(
+    id: signatures-1
+  - id: urllib3-ssl
+    url: https://urllib3.readthedocs.io/en/2.4.0/changelog.html
+    title: urllib3 TLS provider changes
+    quote: an `ssl` module compiled with LibreSSL, CiscoSSL, wolfSSL, and all other OpenSSL alternatives
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: urllib3 HTTPS using Python SSL
+    operation: tls
+    plane: data
+    applies_when: Check Python ssl and linked OpenSSL for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - urllib3-ssl
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from Python ssl and linked OpenSSL.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: python
+        target: runtime/python
+        version_constraint: The running Python interpreter and ssl/OpenSSL build
+        applies_when: Check Python ssl and linked OpenSSL for the effective algorithms.
+        feature: CPython SSLContext for this TLS operation
+        source_refs:
+          - urllib3-ssl
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: Check the OpenSSL version loaded by the Python interpreter and the effective SSLContext.
 ---
 
 Check Python ssl and linked OpenSSL for the effective algorithms.

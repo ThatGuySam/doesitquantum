@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "boto3"
 name: "boto3"
 kind: "package"
@@ -32,6 +32,64 @@ signatures:
 summary: "Check botocore and urllib3 for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://raw.githubusercontent.com/boto/boto3/develop/boto3/session.py
+    title: Boto3 session source
+    published: null
+    accessed: '2026-12-03'
+    quote: self._session = botocore.session.get_session()
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/boto/boto3/develop/boto3/session.py
+    title: Boto3 session source
+    published: null
+    accessed: '2026-12-03'
+    quote: self._session = botocore.session.get_session()
+    id: signatures-1
+  - id: registry-1
+    url: https://pypi.org/pypi/boto3/1.44.18/json
+    title: boto3 1.44.18 registry dependency declaration
+    quote: botocore<1.45.0,>=1.44.18
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: Boto3 AWS API HTTPS
+    operation: tls
+    plane: data
+    applies_when: Check botocore and urllib3 for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Boto3 constructs its default session with botocore. The transport, request signer and service configuration determine the algorithms.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: botocore
+        target: pypi/botocore
+        version_constraint: botocore<1.45.0,>=1.44.18
+        applies_when: Check botocore and urllib3 for the effective algorithms.
+        feature: Service request and HTTPS transport
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 1.44.18 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check botocore and urllib3 for the effective algorithms.

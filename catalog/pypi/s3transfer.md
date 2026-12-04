@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "s3transfer"
 name: "s3transfer"
 kind: "package"
@@ -32,6 +32,64 @@ signatures:
 summary: "Check botocore or AWS CRT for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://pypi.org/pypi/s3transfer/json
+    title: PyPI publisher metadata for s3transfer
+    published: null
+    accessed: '2026-12-03'
+    quote: An Amazon S3 Transfer Manager
+    id: key-exchange-1
+  - url: https://pypi.org/pypi/s3transfer/json
+    title: PyPI publisher metadata for s3transfer
+    published: null
+    accessed: '2026-12-03'
+    quote: An Amazon S3 Transfer Manager
+    id: signatures-1
+  - id: registry-1
+    url: https://pypi.org/pypi/s3transfer/0.19.3/json
+    title: s3transfer 0.19.3 registry dependency declaration
+    quote: botocore<2.0a.0,>=1.37.4
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: S3 transfer API HTTPS
+    operation: tls
+    plane: data
+    applies_when: Check botocore or AWS CRT for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from botocore or AWS CRT.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: botocore
+        target: pypi/botocore
+        version_constraint: botocore<2.0a.0,>=1.37.4
+        applies_when: Check botocore or AWS CRT for the effective algorithms.
+        feature: Standard S3 request transport
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 0.19.3 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check botocore or AWS CRT for the effective algorithms.

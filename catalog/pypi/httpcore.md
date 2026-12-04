@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "httpcore"
 name: "httpcore"
 kind: "package"
@@ -32,6 +32,43 @@ signatures:
 summary: "Check Python ssl for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://pypi.org/pypi/httpcore/json
+    title: PyPI publisher metadata for httpcore
+    published: null
+    accessed: '2026-12-03'
+    quote: A minimal low-level HTTP client.
+    id: key-exchange-1
+  - url: https://pypi.org/pypi/httpcore/json
+    title: PyPI publisher metadata for httpcore
+    published: null
+    accessed: '2026-12-03'
+    quote: A minimal low-level HTTP client.
+    id: signatures-1
+scopes:
+  - id: tls
+    label: Outbound HTTPS client
+    operation: tls
+    plane: data
+    applies_when: Check Python ssl for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from Python ssl.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check Python ssl for the effective algorithms.

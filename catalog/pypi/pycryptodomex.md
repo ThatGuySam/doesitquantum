@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "pycryptodomex"
 name: "pycryptodomex"
 kind: "package"
@@ -42,6 +42,51 @@ signatures:
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: primitive-api
+scope_sources:
+  - url: https://pypi.org/pypi/pycryptodomex/json
+    title: PyPI pycryptodomex release metadata
+    published: null
+    accessed: '2026-12-03'
+    quote: 3.24.2
+    id: key-exchange-1
+  - url: https://github.com/Legrandin/pycryptodome/releases/tag/v4.2.0
+    title: PyCryptodome v4.2.0 release notes
+    published: null
+    accessed: '2026-12-03'
+    quote: New module Crypto.PublicKey.MLKEM, for ML-KEM keys (FIPS 203).
+    id: key-exchange-2
+  - url: https://pypi.org/pypi/pycryptodomex/json
+    title: PyPI pycryptodomex release metadata
+    published: null
+    accessed: '2026-12-03'
+    quote: 3.24.2
+    id: signatures-1
+  - url: https://github.com/Legrandin/pycryptodome/releases/tag/v4.1.0
+    title: PyCryptodome v4.1.0 release notes
+    published: null
+    accessed: '2026-12-03'
+    quote: New module Crypto.Signature.mldsa, for ML-DSA and HashML-DSA signatures
+    id: signatures-2
+scopes:
+  - id: primitive-api
+    label: Local public-key cryptography APIs
+    operation: primitive-api
+    plane: data
+    applies_when: Review the package’s key exchange and signature paths where it is used.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - signatures-1
+      - signatures-2
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Review the package’s key exchange and signature paths where it is used.

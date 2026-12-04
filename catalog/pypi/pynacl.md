@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "pynacl"
 name: "pynacl"
 kind: "package"
@@ -32,6 +32,55 @@ signatures:
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: primitive-api
+scope_sources:
+  - url: https://pynacl.readthedocs.io/en/latest/public/
+    title: pynacl.readthedocs.io · public
+    published: null
+    accessed: '2026-12-03'
+    quote: Curve25519
+    id: key-exchange-1
+  - url: https://pynacl.readthedocs.io/en/latest/signing/
+    title: pynacl.readthedocs.io · signing
+    published: null
+    accessed: '2026-12-03'
+    quote: Ed25519
+    id: signatures-1
+scopes:
+  - id: primitive-api
+    label: Local public-key cryptography APIs
+    operation: primitive-api
+    plane: data
+    applies_when: Review the package’s key exchange and signature paths where it is used.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: not-pq
+        note: The public-key encryption API uses a Curve25519 box.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: The signing API implements Ed25519.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Review the package’s key exchange and signature paths where it is used.

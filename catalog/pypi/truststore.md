@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "truststore"
 name: "truststore"
 kind: "package"
@@ -32,6 +32,37 @@ signatures:
 summary: "Check system TLS integration or Python ssl context for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: certificate-signing
+scope_sources:
+  - url: https://pypi.org/pypi/truststore/json
+    title: PyPI publisher metadata for truststore
+    published: null
+    accessed: '2026-12-03'
+    quote: Verify certificates using native system trust stores
+    id: key-exchange-1
+  - url: https://pypi.org/pypi/truststore/json
+    title: PyPI publisher metadata for truststore
+    published: null
+    accessed: '2026-12-03'
+    quote: Verify certificates using native system trust stores
+    id: signatures-1
+scopes:
+  - id: certificate-signing
+    label: System certificate trust integration
+    operation: certificate-signing
+    plane: data
+    applies_when: Check system TLS integration or Python ssl context for the effective algorithms.
+    roles:
+      - local
+    role_coverage: partial
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check system TLS integration or Python ssl context for the effective algorithms.

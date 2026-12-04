@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "botocore"
 name: "botocore"
 kind: "package"
@@ -32,6 +32,64 @@ signatures:
 summary: "Check urllib3 and Python ssl or a CRT-backed path for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://raw.githubusercontent.com/boto/botocore/develop/botocore/httpsession.py
+    title: botocore HTTPS session source
+    published: null
+    accessed: '2026-12-03'
+    quote: from urllib3.poolmanager import PoolKey
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/boto/botocore/develop/botocore/httpsession.py
+    title: botocore HTTPS session source
+    published: null
+    accessed: '2026-12-03'
+    quote: from urllib3.poolmanager import PoolKey
+    id: signatures-1
+  - id: registry-1
+    url: https://pypi.org/pypi/botocore/1.44.18/json
+    title: botocore 1.44.18 registry dependency declaration
+    quote: urllib3!=2.2.0,<3,>=1.25.4
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: Botocore standard AWS HTTPS
+    operation: tls
+    plane: data
+    applies_when: The standard urllib3 HTTP session. CRT paths use a separate backend.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: The standard botocore HTTPS session uses urllib3. The linked TLS provider and any optional CRT path determine negotiation.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: urllib3
+        target: pypi/urllib3
+        version_constraint: urllib3!=2.2.0,<3,>=1.25.4
+        applies_when: The standard urllib3 HTTP session. CRT paths use a separate backend.
+        feature: HTTPS connection pool on the standard path
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 1.44.18 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check urllib3 and Python ssl or a CRT-backed path for the effective algorithms.

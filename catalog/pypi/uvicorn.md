@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "uvicorn"
 name: "uvicorn"
 kind: "package"
@@ -32,6 +32,43 @@ signatures:
 summary: "Check Python ssl and linked OpenSSL for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://pypi.org/pypi/uvicorn/json
+    title: PyPI publisher metadata for uvicorn
+    published: null
+    accessed: '2026-12-03'
+    quote: The lightning-fast ASGI server.
+    id: key-exchange-1
+  - url: https://pypi.org/pypi/uvicorn/json
+    title: PyPI publisher metadata for uvicorn
+    published: null
+    accessed: '2026-12-03'
+    quote: The lightning-fast ASGI server.
+    id: signatures-1
+scopes:
+  - id: tls
+    label: Uvicorn HTTPS listener
+    operation: tls
+    plane: data
+    applies_when: Check Python ssl and linked OpenSSL for the effective algorithms.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: server
+        capability: key_exchange
+        status: unknown
+        note: Inherits from Python ssl and linked OpenSSL.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check Python ssl and linked OpenSSL for the effective algorithms.

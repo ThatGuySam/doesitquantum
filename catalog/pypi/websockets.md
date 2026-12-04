@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "websockets"
 name: "websockets"
 kind: "package"
@@ -32,6 +32,50 @@ signatures:
 summary: "Check asyncio and Python ssl for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://pypi.org/pypi/websockets/json
+    title: PyPI publisher metadata for websockets
+    published: null
+    accessed: '2026-12-03'
+    quote: An implementation of the WebSocket Protocol (RFC 6455 & 7692)
+    id: key-exchange-1
+  - url: https://pypi.org/pypi/websockets/json
+    title: PyPI publisher metadata for websockets
+    published: null
+    accessed: '2026-12-03'
+    quote: An implementation of the WebSocket Protocol (RFC 6455 & 7692)
+    id: signatures-1
+scopes:
+  - id: tls
+    label: Secure WebSocket endpoint
+    operation: tls
+    plane: data
+    applies_when: Check asyncio and Python ssl for the effective algorithms.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from asyncio and Python ssl.
+        source_refs:
+          - key-exchange-1
+      - role: server
+        capability: key_exchange
+        status: unknown
+        note: Inherits from asyncio and Python ssl.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check asyncio and Python ssl for the effective algorithms.
