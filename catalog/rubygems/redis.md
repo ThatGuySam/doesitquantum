@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "redis"
 name: "redis"
 kind: "package"
@@ -32,6 +32,64 @@ signatures:
 summary: "Check redis-client and Ruby OpenSSL for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://rubygems.org/api/v1/gems/redis.json
+    title: RubyGems publisher metadata for redis
+    published: null
+    accessed: '2026-12-03'
+    quote: A Ruby client that tries to match Redis' API one-to-one, while still providing an idiomatic interface.
+    id: key-exchange-1
+  - url: https://rubygems.org/api/v1/gems/redis.json
+    title: RubyGems publisher metadata for redis
+    published: null
+    accessed: '2026-12-03'
+    quote: A Ruby client that tries to match Redis' API one-to-one, while still providing an idiomatic interface.
+    id: signatures-1
+  - id: registry-1
+    url: https://rubygems.org/api/v2/rubygems/redis/versions/6.1.1.json
+    title: redis 6.1.1 registry dependency declaration
+    quote: '{"name":"redis-client","requirements":"= 0.31.0"}'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: Redis gem TLS connection
+    operation: tls
+    plane: data
+    applies_when: Check redis-client and Ruby OpenSSL for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from redis-client and Ruby OpenSSL.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: redis-client
+        target: rubygems/redis-client
+        version_constraint: = 0.31.0
+        applies_when: Check redis-client and Ruby OpenSSL for the effective algorithms.
+        feature: Underlying Redis client
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 6.1.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check redis-client and Ruby OpenSSL for the effective algorithms.

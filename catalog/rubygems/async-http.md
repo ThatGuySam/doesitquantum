@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "async-http"
 name: "async-http"
 kind: "package"
@@ -32,6 +32,50 @@ signatures:
 summary: "Check async-io or io-endpoint and Ruby OpenSSL for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://rubygems.org/api/v1/gems/async-http.json
+    title: RubyGems publisher metadata for async-http
+    published: null
+    accessed: '2026-12-03'
+    quote: A HTTP client and server library.
+    id: key-exchange-1
+  - url: https://rubygems.org/api/v1/gems/async-http.json
+    title: RubyGems publisher metadata for async-http
+    published: null
+    accessed: '2026-12-03'
+    quote: A HTTP client and server library.
+    id: signatures-1
+scopes:
+  - id: tls
+    label: Async HTTP client or listener TLS
+    operation: tls
+    plane: data
+    applies_when: Check async-io or io-endpoint and Ruby OpenSSL for the effective algorithms.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from async-io or io-endpoint and Ruby OpenSSL.
+        source_refs:
+          - key-exchange-1
+      - role: server
+        capability: key_exchange
+        status: unknown
+        note: Inherits from async-io or io-endpoint and Ruby OpenSSL.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check async-io or io-endpoint and Ruby OpenSSL for the effective algorithms.

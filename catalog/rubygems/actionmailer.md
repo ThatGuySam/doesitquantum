@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "actionmailer"
 name: "actionmailer"
 kind: "package"
@@ -32,6 +32,64 @@ signatures:
 summary: "Check Mail and Net::SMTP using Ruby OpenSSL for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://rubygems.org/api/v1/gems/actionmailer.json
+    title: RubyGems publisher metadata for actionmailer
+    published: null
+    accessed: '2026-12-03'
+    quote: Email on Rails. Compose, deliver, and test emails using the familiar controller/view pattern. First-class support for multipart email and attachments.
+    id: key-exchange-1
+  - url: https://rubygems.org/api/v1/gems/actionmailer.json
+    title: RubyGems publisher metadata for actionmailer
+    published: null
+    accessed: '2026-12-03'
+    quote: Email on Rails. Compose, deliver, and test emails using the familiar controller/view pattern. First-class support for multipart email and attachments.
+    id: signatures-1
+  - id: registry-1
+    url: https://rubygems.org/api/v2/rubygems/actionmailer/versions/8.1.4.1.json
+    title: actionmailer 8.1.4.1 registry dependency declaration
+    quote: '{"name":"mail","requirements":">= 2.8.0"}'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: Action Mailer SMTP delivery
+    operation: tls
+    plane: data
+    applies_when: Check Mail and Net::SMTP using Ruby OpenSSL for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from Mail and Net::SMTP using Ruby OpenSSL.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: mail
+        target: rubygems/mail
+        version_constraint: '>= 2.8.0'
+        applies_when: Check Mail and Net::SMTP using Ruby OpenSSL for the effective algorithms.
+        feature: SMTP delivery through Mail
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 8.1.4.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check Mail and Net::SMTP using Ruby OpenSSL for the effective algorithms.

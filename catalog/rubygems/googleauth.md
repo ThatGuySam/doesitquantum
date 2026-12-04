@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "googleauth"
 name: "googleauth"
 kind: "package"
@@ -32,6 +32,46 @@ signatures:
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: token-signing
+scope_sources:
+  - url: https://rubygems.org/api/v1/gems/googleauth.json
+    title: RubyGems publisher metadata for googleauth
+    published: null
+    accessed: '2026-12-03'
+    quote: Implements simple authorization for accessing Google APIs, and provides support for Application Default Credentials.
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/googleapis/google-auth-library-ruby/main/lib/googleauth/service_account.rb
+    title: raw.githubusercontent.com · service_account.rb
+    published: null
+    accessed: '2026-12-03'
+    quote: OpenSSL::PKey::RSA.new(private_key)
+    id: signatures-1
+scopes:
+  - id: token-signing
+    label: Local token signing and verification
+    operation: token-signing
+    plane: data
+    applies_when: Review the package’s key exchange and signature paths where it is used.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: The shipped service-account JWT signing path uses RSA.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Review the package’s key exchange and signature paths where it is used.

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "doorkeeper-openid_connect"
 name: "doorkeeper-openid_connect"
 kind: "package"
@@ -32,6 +32,58 @@ signatures:
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: token-signing
+scope_sources:
+  - url: https://rubygems.org/api/v1/gems/doorkeeper-openid_connect.json
+    title: RubyGems publisher metadata for doorkeeper-openid_connect
+    published: null
+    accessed: '2026-12-03'
+    quote: OpenID Connect extension for Doorkeeper.
+    id: key-exchange-1
+  - url: https://rubygems.org/api/v1/gems/doorkeeper-openid_connect.json
+    title: RubyGems publisher metadata for doorkeeper-openid_connect
+    published: null
+    accessed: '2026-12-03'
+    quote: OpenID Connect extension for Doorkeeper.
+    id: signatures-1
+  - id: registry-1
+    url: https://rubygems.org/api/v2/rubygems/doorkeeper-openid_connect/versions/2.1.1.json
+    title: doorkeeper-openid_connect 2.1.1 registry dependency declaration
+    quote: '{"name":"jwt","requirements":">= 2.5"}'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: token-signing
+    label: Doorkeeper OIDC token signing
+    operation: token-signing
+    plane: data
+    applies_when: Review the package’s key exchange and signature paths where it is used.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: partial
+    requirements:
+      - id: requirement-1
+        role: server
+        capability: signatures
+        group: jwt
+        target: rubygems/jwt
+        version_constraint: '>= 2.5'
+        applies_when: Review the package’s key exchange and signature paths where it is used.
+        feature: JWT library used for identity tokens
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 2.1.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Review the package’s key exchange and signature paths where it is used.

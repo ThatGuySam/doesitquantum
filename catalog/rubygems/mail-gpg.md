@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "mail-gpg"
 name: "mail-gpg"
 kind: "package"
@@ -32,6 +32,81 @@ signatures:
 summary: "Check GPGME and installed GnuPG for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: file-encryption
+scope_sources:
+  - url: https://rubygems.org/api/v1/gems/mail-gpg.json
+    title: RubyGems publisher metadata for mail-gpg
+    published: null
+    accessed: '2026-12-03'
+    quote: GPG/MIME encryption plugin for the Ruby Mail Library This tiny gem adds GPG capabilities to Mail::Message and ActionMailer::Base. Because privacy
+      matters.
+    id: key-exchange-1
+  - url: https://rubygems.org/api/v1/gems/mail-gpg.json
+    title: RubyGems publisher metadata for mail-gpg
+    published: null
+    accessed: '2026-12-03'
+    quote: GPG/MIME encryption plugin for the Ruby Mail Library This tiny gem adds GPG capabilities to Mail::Message and ActionMailer::Base. Because privacy
+      matters.
+    id: signatures-1
+  - id: registry-1
+    url: https://rubygems.org/api/v2/rubygems/mail-gpg/versions/0.4.6.json
+    title: mail-gpg 0.4.6 registry dependency declaration
+    quote: '{"name":"gpgme","requirements":"~> 2.0, >= 2.0.2"}'
+    published: null
+    accessed: '2026-12-03'
+  - id: registry-2
+    url: https://rubygems.org/api/v2/rubygems/mail-gpg/versions/0.4.6.json
+    title: mail-gpg 0.4.6 registry dependency declaration
+    quote: '{"name":"gpgme","requirements":"~> 2.0, >= 2.0.2"}'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: file-encryption
+    label: GPG/MIME message encryption and signing
+    operation: file-encryption
+    plane: at-rest
+    applies_when: Check GPGME and installed GnuPG for the effective algorithms.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+      - registry-2
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: requirement-1
+        role: local
+        capability: key_exchange
+        group: gpgme
+        target: rubygems/gpgme
+        version_constraint: ~> 2.0, >= 2.0.2
+        applies_when: Check GPGME and installed GnuPG for the effective algorithms.
+        feature: OpenPGP encryption binding
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 0.4.6 registry record declares this package. Check the installed version and selected configuration for the named operation.
+      - id: requirement-2
+        role: local
+        capability: signatures
+        group: gpgme
+        target: rubygems/gpgme
+        version_constraint: ~> 2.0, >= 2.0.2
+        applies_when: Check GPGME and installed GnuPG for the effective algorithms.
+        feature: OpenPGP signing binding
+        source_refs:
+          - registry-2
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 0.4.6 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check GPGME and installed GnuPG for the effective algorithms.

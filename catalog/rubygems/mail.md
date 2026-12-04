@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "mail"
 name: "mail"
 kind: "package"
@@ -32,6 +32,43 @@ signatures:
 summary: "Check Net::SMTP, Net::IMAP or Net::POP using Ruby OpenSSL for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://rubygems.org/api/v1/gems/mail.json
+    title: RubyGems publisher metadata for mail
+    published: null
+    accessed: '2026-12-03'
+    quote: A really Ruby Mail handler.
+    id: key-exchange-1
+  - url: https://rubygems.org/api/v1/gems/mail.json
+    title: RubyGems publisher metadata for mail
+    published: null
+    accessed: '2026-12-03'
+    quote: A really Ruby Mail handler.
+    id: signatures-1
+scopes:
+  - id: tls
+    label: Mail client TLS
+    operation: tls
+    plane: data
+    applies_when: Check Net::SMTP, Net::IMAP or Net::POP using Ruby OpenSSL for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from Net::SMTP, Net::IMAP or Net::POP using Ruby OpenSSL.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check Net::SMTP, Net::IMAP or Net::POP using Ruby OpenSSL for the effective algorithms.

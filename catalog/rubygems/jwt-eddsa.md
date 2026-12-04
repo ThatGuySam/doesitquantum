@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "jwt-eddsa"
 name: "jwt-eddsa"
 kind: "package"
@@ -32,6 +32,88 @@ signatures:
 summary: "Check EdDSA for ruby-jwt where this dependency is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: token-signing
+scope_sources:
+  - url: https://rubygems.org/api/v1/gems/jwt-eddsa.json
+    title: RubyGems publisher metadata for jwt-eddsa
+    published: null
+    accessed: '2026-12-03'
+    quote: Extends the ruby-jwt gem with EdDSA signing, verification and JWK importing/exporting
+    id: key-exchange-1
+  - url: https://rubygems.org/api/v1/gems/jwt-eddsa.json
+    title: RubyGems publisher metadata for jwt-eddsa
+    published: null
+    accessed: '2026-12-03'
+    quote: EdDSA
+    id: signatures-1
+  - id: registry-1
+    url: https://rubygems.org/api/v2/rubygems/jwt-eddsa/versions/2.0.0.json
+    title: jwt-eddsa 2.0.0 registry dependency declaration
+    quote: '{"name":"ed25519","requirements":">= 0"}'
+    published: null
+    accessed: '2026-12-03'
+  - id: registry-2
+    url: https://rubygems.org/api/v2/rubygems/jwt-eddsa/versions/2.0.0.json
+    title: jwt-eddsa 2.0.0 registry dependency declaration
+    quote: '{"name":"jwt","requirements":">= 2.9.0"}'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: token-signing
+    label: Ruby JWT EdDSA signing extension
+    operation: token-signing
+    plane: data
+    applies_when: Check EdDSA for ruby-jwt where this dependency is used.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+      - registry-2
+    claims:
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: This extension adds EdDSA to ruby-jwt.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: partial
+    requirements:
+      - id: requirement-1
+        role: local
+        capability: signatures
+        group: ed25519
+        target: rubygems/ed25519
+        version_constraint: '>= 0'
+        applies_when: Check EdDSA for ruby-jwt where this dependency is used.
+        feature: Ed25519 signature implementation
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 2.0.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+      - id: requirement-2
+        role: local
+        capability: signatures
+        group: jwt
+        target: rubygems/jwt
+        version_constraint: '>= 2.9.0'
+        applies_when: Check EdDSA for ruby-jwt where this dependency is used.
+        feature: JWS serialization and verification API
+        source_refs:
+          - registry-2
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 2.0.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check EdDSA for ruby-jwt where this dependency is used.

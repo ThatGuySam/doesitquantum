@@ -661,3 +661,62 @@
 {"date":"2026-12-03","type":"corrected","id":"github.com/cloudflare/circl","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
 {"date":"2026-12-03","type":"corrected","id":"github.com/decred/dcrd/dcrec/secp256k1/v4","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
 {"date":"2026-12-03","type":"corrected","id":"github.com/tink-crypto/tink-go/v2","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"actionmailer","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Action Mailer SMTP delivery."}
+{"date":"2026-12-03","type":"corrected","id":"aws-sdk-kms","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for AWS KMS Ruby SDK HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"aws-sdk-s3","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for AWS S3 Ruby SDK HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"faraday","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Faraday Net::HTTP adapter TLS."}
+{"date":"2026-12-03","type":"corrected","id":"faraday-net_http","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Faraday Net::HTTP adapter TLS."}
+{"date":"2026-12-03","type":"corrected","id":"oauth2","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Ruby OAuth2 outbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"redis","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Redis gem TLS connection."}
+{"date":"2026-12-03","type":"corrected","id":"signet","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Signet OAuth outbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"acme-client","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for ACME client HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"aws-sdk-core","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for AWS Ruby SDK HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"aws-sigv4","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for AWS SigV4 and SigV4a request signing."}
+{"date":"2026-12-03","type":"corrected","id":"curb","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Curb outbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"net-http","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Net::HTTP outbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"net-ssh","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Net::SSH outbound transport."}
+{"date":"2026-12-03","type":"corrected","id":"net-scp","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Net::SCP SSH transport."}
+{"date":"2026-12-03","type":"corrected","id":"net-sftp","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Net::SFTP SSH transport."}
+{"date":"2026-12-03","type":"corrected","id":"openssl","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Ruby OpenSSL binding TLS."}
+{"date":"2026-12-03","type":"corrected","id":"eth","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Ruby Ethereum signing."}
+{"date":"2026-12-03","type":"corrected","id":"gpgme","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for GPGME local signing and file encryption."}
+{"date":"2026-12-03","type":"corrected","id":"mail-gpg","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for GPG/MIME message encryption and signing."}
+{"date":"2026-12-03","type":"corrected","id":"jwt-eddsa","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Ruby JWT EdDSA signing extension."}
+{"date":"2026-12-03","type":"corrected","id":"doorkeeper-openid_connect","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Doorkeeper OIDC token signing."}
+{"date":"2026-12-03","type":"corrected","id":"omniauth-saml","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for OmniAuth SAML assertion verification."}
+{"date":"2026-12-03","type":"corrected","id":"openid_connect","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Ruby OpenID Connect tokens."}
+{"date":"2026-12-03","type":"corrected","id":"rack-oauth2","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Rack OAuth outbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"webauthn","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Ruby WebAuthn relying-party verification."}
+{"date":"2026-12-03","type":"corrected","id":"rubygems-update","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for RubyGems package signing."}
+{"date":"2026-12-03","type":"corrected","id":"rbnacl","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Ruby NaCl public-key APIs."}
+{"date":"2026-12-03","type":"corrected","id":"bundler","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Outbound HTTPS client."}
+{"date":"2026-12-03","type":"corrected","id":"excon","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Outbound HTTPS client."}
+{"date":"2026-12-03","type":"corrected","id":"http","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Outbound HTTPS client."}
+{"date":"2026-12-03","type":"corrected","id":"httparty","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Outbound HTTPS client."}
+{"date":"2026-12-03","type":"corrected","id":"httpclient","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Outbound HTTPS client."}
+{"date":"2026-12-03","type":"corrected","id":"httpx","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Outbound HTTPS client."}
+{"date":"2026-12-03","type":"corrected","id":"vault","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Outbound HTTPS client."}
+{"date":"2026-12-03","type":"corrected","id":"activerecord","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Database client TLS."}
+{"date":"2026-12-03","type":"corrected","id":"mongo","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Database client TLS."}
+{"date":"2026-12-03","type":"corrected","id":"mysql2","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Database client TLS."}
+{"date":"2026-12-03","type":"corrected","id":"pg","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Database client TLS."}
+{"date":"2026-12-03","type":"corrected","id":"redis-client","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Database client TLS."}
+{"date":"2026-12-03","type":"corrected","id":"activestorage","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Configured cloud storage transport."}
+{"date":"2026-12-03","type":"corrected","id":"net-ldap","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for LDAP client TLS."}
+{"date":"2026-12-03","type":"corrected","id":"rails","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Rails HTTPS application server."}
+{"date":"2026-12-03","type":"corrected","id":"puma","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Rails HTTPS application server."}
+{"date":"2026-12-03","type":"corrected","id":"railties","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Rails integration TLS."}
+{"date":"2026-12-03","type":"corrected","id":"grpc","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for gRPC TLS endpoint."}
+{"date":"2026-12-03","type":"corrected","id":"async-http","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Async HTTP client or listener TLS."}
+{"date":"2026-12-03","type":"corrected","id":"actioncable","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for WebSocket transport."}
+{"date":"2026-12-03","type":"corrected","id":"mail","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Mail client TLS."}
+{"date":"2026-12-03","type":"corrected","id":"googleauth","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Local token signing and verification."}
+{"date":"2026-12-03","type":"corrected","id":"jwt","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Local token signing and verification."}
+{"date":"2026-12-03","type":"corrected","id":"json-jwt","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Local JOSE or XML crypto."}
+{"date":"2026-12-03","type":"corrected","id":"ruby-saml","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Local JOSE or XML crypto."}
+{"date":"2026-12-03","type":"corrected","id":"saml_idp","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for SAML assertion issuance."}
+{"date":"2026-12-03","type":"corrected","id":"xmldsig","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for XML signature operations."}
+{"date":"2026-12-03","type":"corrected","id":"ecdsa","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Local public-key operations."}
+{"date":"2026-12-03","type":"corrected","id":"ed25519","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Local public-key operations."}
+{"date":"2026-12-03","type":"corrected","id":"rbsecp256k1","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Local public-key operations."}
+{"date":"2026-12-03","type":"corrected","id":"sshkey","ecosystem":"rubygems","summary":"Reviewed Client, Server and Dependencies for Local public-key operations."}

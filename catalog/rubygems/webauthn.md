@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "webauthn"
 name: "webauthn"
 kind: "package"
@@ -32,6 +32,58 @@ signatures:
 summary: "Check WebAuthn and COSE signatures where this dependency is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: webauthn
+scope_sources:
+  - url: https://rubygems.org/api/v1/gems/webauthn.json
+    title: RubyGems publisher metadata for webauthn
+    published: null
+    accessed: '2026-12-03'
+    quote: WebAuthn ruby server library ― Make your application a W3C Web Authentication conformant Relying Party and allow your users to authenticate with
+    id: key-exchange-1
+  - url: https://rubygems.org/api/v1/gems/webauthn.json
+    title: RubyGems publisher metadata for webauthn
+    published: null
+    accessed: '2026-12-03'
+    quote: WebAuthn ruby server library ― Make your application a W3C Web Authentication conformant Relying Party and allow your users to authenticate with
+    id: signatures-1
+  - id: registry-1
+    url: https://rubygems.org/api/v2/rubygems/webauthn/versions/3.5.2.json
+    title: webauthn 3.5.2 registry dependency declaration
+    quote: '{"name":"openssl","requirements":">= 2.2"}'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: webauthn
+    label: Ruby WebAuthn relying-party verification
+    operation: webauthn
+    plane: data
+    applies_when: Check WebAuthn and COSE signatures where this dependency is used.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: partial
+    requirements:
+      - id: requirement-1
+        role: server
+        capability: signatures
+        group: openssl
+        target: rubygems/openssl
+        version_constraint: '>= 2.2'
+        applies_when: Check WebAuthn and COSE signatures where this dependency is used.
+        feature: Credential signature verification backend
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 3.5.2 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check WebAuthn and COSE signatures where this dependency is used.

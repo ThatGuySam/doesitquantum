@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "omniauth-saml"
 name: "omniauth-saml"
 kind: "package"
@@ -32,6 +32,58 @@ signatures:
 summary: "Check ruby-saml for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: assertion-signing
+scope_sources:
+  - url: https://rubygems.org/api/v1/gems/omniauth-saml.json
+    title: RubyGems publisher metadata for omniauth-saml
+    published: null
+    accessed: '2026-12-03'
+    quote: A generic SAML strategy for OmniAuth.
+    id: key-exchange-1
+  - url: https://rubygems.org/api/v1/gems/omniauth-saml.json
+    title: RubyGems publisher metadata for omniauth-saml
+    published: null
+    accessed: '2026-12-03'
+    quote: A generic SAML strategy for OmniAuth.
+    id: signatures-1
+  - id: registry-1
+    url: https://rubygems.org/api/v2/rubygems/omniauth-saml/versions/2.2.5.json
+    title: omniauth-saml 2.2.5 registry dependency declaration
+    quote: '{"name":"ruby-saml","requirements":"~> 1.18"}'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: assertion-signing
+    label: OmniAuth SAML assertion verification
+    operation: assertion-signing
+    plane: data
+    applies_when: Check ruby-saml for the effective algorithms.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: partial
+    requirements:
+      - id: requirement-1
+        role: local
+        capability: signatures
+        group: ruby-saml
+        target: rubygems/ruby-saml
+        version_constraint: ~> 1.18
+        applies_when: Check ruby-saml for the effective algorithms.
+        feature: SAML assertion handling implementation
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 2.2.5 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check ruby-saml for the effective algorithms.

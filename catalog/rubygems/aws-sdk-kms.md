@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "aws-sdk-kms"
 name: "aws-sdk-kms"
 kind: "package"
@@ -32,6 +32,64 @@ signatures:
 summary: "Check aws-sdk-core transport and remote AWS KMS operations for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://rubygems.org/api/v1/gems/aws-sdk-kms.json
+    title: RubyGems publisher metadata for aws-sdk-kms
+    published: null
+    accessed: '2026-12-03'
+    quote: Official AWS Ruby gem for AWS Key Management Service (KMS). This gem is part of the AWS SDK for Ruby.
+    id: key-exchange-1
+  - url: https://rubygems.org/api/v1/gems/aws-sdk-kms.json
+    title: RubyGems publisher metadata for aws-sdk-kms
+    published: null
+    accessed: '2026-12-03'
+    quote: Official AWS Ruby gem for AWS Key Management Service (KMS). This gem is part of the AWS SDK for Ruby.
+    id: signatures-1
+  - id: registry-1
+    url: https://rubygems.org/api/v2/rubygems/aws-sdk-kms/versions/1.145.0.json
+    title: aws-sdk-kms 1.145.0 registry dependency declaration
+    quote: '{"name":"aws-sdk-core","requirements":"~> 3, >= 3.270.0"}'
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: AWS KMS Ruby SDK HTTPS
+    operation: tls
+    plane: data
+    applies_when: Check aws-sdk-core transport and remote AWS KMS operations for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from aws-sdk-core transport and remote AWS KMS operations.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: aws-sdk-core
+        target: rubygems/aws-sdk-core
+        version_constraint: ~> 3, >= 3.270.0
+        applies_when: Check aws-sdk-core transport and remote AWS KMS operations for the effective algorithms.
+        feature: Shared AWS API HTTPS transport
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The 1.145.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check aws-sdk-core transport and remote AWS KMS operations for the effective algorithms.
