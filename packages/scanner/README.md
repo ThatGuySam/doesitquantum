@@ -23,6 +23,30 @@ allows targets outside the selected directory. It opens no network connections
 and executes no scanned file. Partial scans still produce a report and exit 0.
 Invalid arguments and output errors exit 2.
 
+## Run the browser demo
+
+Use Rust 1.99.1 with the `wasm32-unknown-unknown` target. From this
+directory, run `bash scripts/build-web.sh`. On Tiki, submit it through
+`mq2`. The script builds with two Cargo jobs and stages six static files in
+`target/web/`. Serve that directory over HTTPS or from a loopback HTTP
+server with `application/wasm` for `diq_scanner.wasm`.
+
+The page loads the worker source and Wasm before enabling the file controls.
+It then applies `connect-src 'none'`. It can restart the worker from memory
+after cancellation. Files are read inside the worker in spans of at most
+256 KiB. The same Rust scan emits the CLI JSON schema, including partial
+coverage. Browser-supplied path labels and errors reflect the browser's file
+access.
+
+The build rejects Wasm larger than 768 KiB raw or 320 KiB after `gzip -9`.
+The browser build has a 64 MiB Wasm linear memory ceiling. The shared parser
+caps its per-file object-table cache at 8 MiB and a single table request at
+2 MiB. The browser also caps its retained JSON output at 16 MiB before adding
+a record describing any truncated output.
+
+See [stage 2 verification](docs/tiki-stage-2.md) for the local network
+test, parity fixtures, and NTT validation.
+
 ## Read the report
 
 - Evidence records carry the exact matched bytes as text or a decoded identifier,
@@ -41,6 +65,9 @@ Invalid arguments and output errors exit 2.
 - The contextual TLS table rule requires the whole versioned group sequence in
   read-only data plus a Go build-info marker. It reports a possible table
   association. Individual values such as `0x11ec` carry no result.
+- The NTT rule requires both complete ML-KEM roots tables near one another in
+  read-only data. It identifies the ML-KEM/Kyber implementation family and
+  leaves runtime use unknown. One copied table is insufficient.
 - Coverage records identify architecture slices, inspected byte ranges and
   reasons for omitted regions. A missing hit or skipped region leaves support
   unknown. JSON uses schema version 1 and includes the same uncertainty wording
@@ -65,8 +92,10 @@ identify these limits when reached. Unsupported formats, thin archive external
 members, compressed data, debug data and unavailable tables can leave gaps.
 Packed files, dynamic loading, optimization and stripping can hide evidence.
 Java archives, ASAR, CMS, embedded certificate discovery, verification of
-application signatures, general NTT fingerprints and captures are outside this
-stage.
+application signatures, other NTT layouts, and captures remain outside the
+supported formats. Browser reports currently contain file evidence only.
+Local catalog matching still needs a signed snapshot with verified artifact
+identities.
 
 ## Contribute a rule
 
