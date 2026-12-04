@@ -301,3 +301,48 @@
 {"date":"2026-12-03","type":"corrected","id":"npm","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for npm registry package signatures."}
 {"date":"2026-12-03","type":"corrected","id":"stripe","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Stripe public API HTTPS."}
 {"date":"2026-12-03","type":"corrected","id":"vercel","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Vercel edge inbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"alma-8","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"alma-9","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"alma-10","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"alpine-3-20","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"alpine-3-21","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"alpine-3-22","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"alpine-3-23","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"alpine-3-24","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"amazon-linux-2","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"amazon-linux-2023","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"arch-linux","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"debian-11","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"debian-12","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"debian-13","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"fedora-45","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"rhel-8","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"rhel-9","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"rhel-10","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"rocky-8","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"rocky-9","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"rocky-10","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"ubuntu-20-04","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"ubuntu-22-04","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"ubuntu-24-04","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"ubuntu-25-10","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"ubuntu-26-04","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"ubuntu-26-10","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Packaged OpenSSL TLS."}
+{"date":"2026-12-03","type":"corrected","id":"android-14","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Android Conscrypt TLS."}
+{"date":"2026-12-03","type":"corrected","id":"android-15","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Android Conscrypt TLS."}
+{"date":"2026-12-03","type":"corrected","id":"android-16","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Android Conscrypt TLS."}
+{"date":"2026-12-03","type":"corrected","id":"ios-17","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for System networking outbound TLS."}
+{"date":"2026-12-03","type":"corrected","id":"ios-18","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for System networking outbound TLS."}
+{"date":"2026-12-03","type":"corrected","id":"macos-13","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for System networking outbound TLS."}
+{"date":"2026-12-03","type":"corrected","id":"macos-14","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for System networking outbound TLS."}
+{"date":"2026-12-03","type":"corrected","id":"macos-15","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for System networking outbound TLS."}
+{"date":"2026-12-03","type":"corrected","id":"ios-26","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for System networking outbound TLS."}
+{"date":"2026-12-03","type":"corrected","id":"macos-26","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for System networking outbound TLS."}
+{"date":"2026-12-03","type":"corrected","id":"windows-10","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Windows Schannel TLS."}
+{"date":"2026-12-03","type":"corrected","id":"windows-11-23h2","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Windows Schannel TLS."}
+{"date":"2026-12-03","type":"corrected","id":"windows-11-24h2","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Windows Schannel TLS."}
+{"date":"2026-12-03","type":"corrected","id":"windows-11-25h2","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Windows Schannel TLS."}
+{"date":"2026-12-03","type":"corrected","id":"windows-server-2022","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Windows Schannel TLS."}
+{"date":"2026-12-03","type":"corrected","id":"windows-server-2025","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Windows Schannel TLS."}
+{"date":"2026-12-03","type":"corrected","id":"watchos-iphone-pairing","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Apple Watch and iPhone pairing."}
+{"date":"2026-12-03","type":"corrected","id":"omarchy","ecosystem":"os","summary":"Reviewed Client, Server and Dependencies for Omarchy stock OpenSSL outbound TLS."}

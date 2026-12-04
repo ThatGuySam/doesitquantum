@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "omarchy"
 name: "Omarchy"
 kind: "os"
@@ -52,6 +52,89 @@ signatures:
 summary: "On Omarchy 4.5.0, OpenSSL and OpenSSH prefer hybrid key exchange with compatible peers. Applications can opt into ML-DSA signatures through OpenSSL."
 last_verified: "2026-12-03"
 confidence: "observed"
+headline_scope: tls
+scope_sources:
+  - url: https://omarchy.org/manual/updates/
+    title: Omarchy Manual — Updates
+    published: null
+    accessed: '2026-12-03'
+    quote: New installations start on the stable channel
+    id: key-exchange-1
+  - url: https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/
+    title: OpenSSL — TLS group defaults
+    published: null
+    accessed: '2026-12-03'
+    quote: The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares.
+    id: key-exchange-2
+  - url: https://www.openssh.org/pq.html
+    title: OpenSSH — Post-Quantum Cryptography
+    published: null
+    accessed: '2026-12-03'
+    quote: it was made the new default scheme in OpenSSH 10.0
+    id: key-exchange-3
+  - url: https://github.com/ThatGuySam/doesitquantum/blob/main/catalog/os/omarchy.md#local-verification
+    title: Observed TLS negotiation and SSH client preference on Omarchy 4.5.0-3
+    published: '2026-12-03'
+    accessed: '2026-12-03'
+    quote: 'Negotiated TLS1.3 group: X25519MLKEM768'
+    id: key-exchange-4
+  - url: https://docs.openssl.org/3.6/man7/EVP_SIGNATURE-ML-DSA/
+    title: OpenSSL 3.6 — ML-DSA signatures
+    published: null
+    accessed: '2026-12-03'
+    quote: The ML-DSA-44, ML-DSA-65 and ML-DSA-87 EVP_PKEY implementations support key generation, and one-shot sign and verify
+    id: signatures-1
+  - url: https://github.com/ThatGuySam/doesitquantum/blob/main/catalog/os/omarchy.md#local-verification
+    title: Observed OpenSSL ML-DSA-65 signing on Omarchy 4.5.0-3
+    published: '2026-12-03'
+    accessed: '2026-12-03'
+    quote: Signature Verified Successfully
+    id: signatures-2
+scopes:
+  - id: tls
+    label: Omarchy stock OpenSSL outbound TLS
+    operation: tls
+    plane: data
+    applies_when: Omarchy 4.5.0 stable and applications using the documented OpenSSL defaults.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - key-exchange-3
+      - key-exchange-4
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: The documented OpenSSL default group and recorded Omarchy handshake agree for the tested stock path.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-2
+          - key-exchange-4
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: openssl
+        target: tool/openssl
+        version_constraint: OpenSSL 3.5 or later
+        applies_when: Omarchy 4.5.0 stable and applications using the documented OpenSSL defaults.
+        feature: OpenSSL default TLS group list
+        source_refs:
+          - key-exchange-2
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The catalog records the stock OpenSSL path. Verify the consuming application and build.
 ---
 
 On Omarchy 4.5.0, OpenSSL and OpenSSH prefer hybrid key exchange with compatible peers. Applications can opt into ML-DSA signatures through OpenSSL.

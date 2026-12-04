@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "alpine-3-20"
 name: "Alpine Linux 3.20"
 kind: "os"
@@ -42,6 +42,141 @@ signatures:
 summary: "The x86_64 main repository pairs OpenSSL 3.3.7-r0 with OpenSSH 9.7_p1-r6."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://pkgs.alpinelinux.org/package/v3.20/main/x86_64/openssl
+    title: openssl - Alpine Linux packages
+    published: null
+    accessed: '2026-12-03'
+    quote: Version 3.3.7-r0
+    id: key-exchange-1
+  - url: https://pkgs.alpinelinux.org/package/v3.20/main/x86_64/openssh
+    title: openssh - Alpine Linux packages
+    published: null
+    accessed: '2026-12-03'
+    quote: Version 9.7_p1-r6
+    id: key-exchange-2
+  - url: https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/
+    title: SSL_CTX_set1_curves - OpenSSL Documentation
+    published: null
+    accessed: '2026-12-03'
+    quote: Support for ML-KEM was added in OpenSSL 3.5.
+    id: key-exchange-3
+  - url: https://www.openssh.org/pq.html
+    title: 'OpenSSH: Post-Quantum Cryptography'
+    published: null
+    accessed: '2026-12-03'
+    quote: OpenSSH has offered post-quantum key agreement (KexAlgorithms) by default since release 9.0
+    id: key-exchange-4
+  - id: ssh-default
+    url: https://www.openssh.org/pq.html
+    title: OpenSSH post-quantum cryptography
+    quote: OpenSSH has offered post-quantum key agreement (KexAlgorithms) by default since release 9.0
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: Packaged OpenSSL TLS
+    operation: tls
+    plane: data
+    applies_when: The cataloged distribution package snapshot, for applications using packaged OpenSSL 3.3.7-r0 and the built-in TLS groups.
+    roles:
+      - client
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - key-exchange-3
+      - key-exchange-4
+    claims:
+      - role: client
+        capability: key_exchange
+        status: not-pq
+        note: Packaged OpenSSL 3.3.7-r0 predates built-in ML-KEM. This applies to applications that select the stock TLS provider.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - key-exchange-3
+      - role: server
+        capability: key_exchange
+        status: not-pq
+        note: Packaged OpenSSL 3.3.7-r0 predates built-in ML-KEM. This applies to applications that select the stock TLS provider.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+          - key-exchange-3
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: openssl
+        target: tool/openssl
+        version_constraint: OpenSSL 3.5 or later for built-in ML-KEM
+        applies_when: The cataloged distribution package snapshot, for applications using packaged OpenSSL 3.3.7-r0 and the built-in TLS groups.
+        feature: Built-in TLS ML-KEM
+        source_refs:
+          - key-exchange-1
+          - key-exchange-3
+        selection: selected
+        evaluation:
+          status: blocked
+          note: Packaged OpenSSL 3.3.7-r0 predates built-in ML-KEM. Use a compatible TLS build when this group is required.
+          bound_version: 3.3.7-r0
+          source_refs:
+            - key-exchange-1
+            - key-exchange-3
+  - id: openssh-client
+    label: Packaged OpenSSH client transport
+    operation: ssh
+    plane: data
+    applies_when: The packaged OpenSSH 9.7_p1 client using its default KexAlgorithms with a compatible peer.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - key-exchange-3
+      - key-exchange-4
+      - ssh-default
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: OpenSSH defaults to a hybrid key exchange from 9.0. The cataloged client package is on a qualifying release.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-2
+          - ssh-default
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: openssh-client
+        target: tool/openssh-client
+        version_constraint: OpenSSH 9.0 or later
+        applies_when: The packaged OpenSSH 9.7_p1 client using its default KexAlgorithms with a compatible peer.
+        feature: Packaged SSH client transport
+        source_refs:
+          - key-exchange-2
+          - ssh-default
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The package provides the SSH client implementation for this scope.
 ---
 
 The x86_64 main repository pairs OpenSSL 3.3.7-r0 with OpenSSH 9.7_p1-r6.
