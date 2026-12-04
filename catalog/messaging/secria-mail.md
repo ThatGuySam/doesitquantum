@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "secria-mail"
 name: "Secria Mail"
 kind: "app"
@@ -44,6 +44,39 @@ statements:
     quote: "Message keys are exchanged with hybrid ML-KEM-1024 + X25519 encapsulation, providing defense against harvest-now-decrypt-later attacks."
     publisher: "Secria"
     kind: "documentation"
+headline_scope: storage-encryption
+scope_sources:
+  - url: https://secria.me/post-quantum-email/
+    title: Post-quantum email, on by default on every plan
+    published: null
+    accessed: '2026-12-03'
+    quote: Secria Mail seals every message in your mailbox with ML-KEM-1024 and X25519 on every plan, including free.
+    id: key-exchange-1
+scopes:
+  - id: storage-encryption
+    label: Mailbox sealing
+    operation: storage-encryption
+    plane: at-rest
+    applies_when: Secria’s vendor-reported mailbox sealing operation for stored mail on every plan. External SMTP is a separate connection.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: pq-default
+        note: The rating covers encryption of the mailbox copy. Ordinary delivery to another email provider has a separate transport path.
+        basis: primary
+        since_version: null
+        algorithm: ML-KEM-1024 + X25519
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Secria reports that its apps seal stored mailbox messages with hybrid key exchange on every plan, including the free plan.

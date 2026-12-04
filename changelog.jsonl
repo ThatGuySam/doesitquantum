@@ -380,3 +380,8 @@
 {"date":"2026-12-03","type":"corrected","id":"surfshark-dausos","ecosystem":"vpn","summary":"Reviewed Client, Server and Dependencies for Surfshark Dausos tunnel."}
 {"date":"2026-12-03","type":"corrected","id":"surfshark-wireguard","ecosystem":"vpn","summary":"Reviewed Client, Server and Dependencies for Surfshark WireGuard app-to-server tunnel."}
 {"date":"2026-12-03","type":"corrected","id":"wireguard-protocol","ecosystem":"vpn","summary":"Reviewed Client, Server and Dependencies for Stock WireGuard peer handshake."}
+{"date":"2026-12-03","type":"corrected","id":"secria-mail","ecosystem":"messaging","summary":"Reviewed Client, Server and Dependencies for Mailbox sealing."}
+{"date":"2026-12-03","type":"corrected","id":"signal-protocol","ecosystem":"messaging","summary":"Reviewed Client, Server and Dependencies for PQXDH initial session establishment."}
+{"date":"2026-12-03","type":"corrected","id":"simplex","ecosystem":"messaging","summary":"Reviewed Client, Server and Dependencies for SimpleX direct-chat ratchet."}
+{"date":"2026-12-03","type":"corrected","id":"tuta","ecosystem":"messaging","summary":"Reviewed Client, Server and Dependencies for Tuta-to-Tuta message encryption."}
+{"date":"2026-12-03","type":"corrected","id":"whatsapp","ecosystem":"messaging","summary":"Reviewed Client, Server and Dependencies for WhatsApp message-session key agreement."}

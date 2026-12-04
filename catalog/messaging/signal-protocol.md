@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "signal-protocol"
 name: "Signal protocol"
 kind: "protocol"
@@ -47,6 +47,87 @@ statements:
     accessed: "2026-12-03"
     kind: "announcement"
     quote: "Signal is rolling out a new version of the Signal Protocol with the Triple Ratchet."
+headline_scope: messaging
+scope_sources:
+  - url: https://signal.org/docs/specifications/pqxdh/
+    title: The PQXDH Key Agreement Protocol
+    published: null
+    accessed: '2026-12-03'
+    quote: PQXDH provides post-quantum forward secrecy
+    id: key-exchange-1
+  - url: https://signal.org/docs/specifications/pqxdh/
+    title: The PQXDH Key Agreement Protocol
+    published: null
+    accessed: '2026-12-03'
+    quote: Authentication in PQXDH is not quantum-secure.
+    id: signatures-1
+  - url: https://signal.org/docs/specifications/doubleratchet/
+    title: The Double Ratchet Algorithm, revision 4
+    published: '2025-11-04'
+    accessed: '2026-12-03'
+    quote: For hybrid post-quantum security, this protocol is recommended to be the ML-KEM Braid protocol
+    id: key-exchange-2
+scopes:
+  - id: messaging
+    label: PQXDH initial session establishment
+    operation: messaging
+    plane: data
+    applies_when: The specified PQXDH exchange between compatible device peers. The later ratchet has a separate specification.
+    roles:
+      - peer
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: peer
+        capability: key_exchange
+        status: pq-default
+        note: PQXDH adds a post-quantum KEM to initial key agreement. The later Triple Ratchet combines the classical Double Ratchet with SPQR for ongoing
+          hybrid rekeying.
+        basis: primary
+        since_version: PQXDH
+        algorithm: PQXDH; Triple Ratchet with SPQR (ML-KEM Braid)
+        source_refs:
+          - key-exchange-1
+      - role: peer
+        capability: signatures
+        status: not-pq
+        note: PQXDH signs prekeys with the classical identity key. Mutual authentication also relies on elliptic-curve Diffie-Hellman.
+        basis: primary
+        since_version: null
+        algorithm: XEdDSA (Curve25519)
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: triple-ratchet
+    label: Triple Ratchet hybrid rekeying
+    operation: messaging
+    plane: data
+    applies_when: A Triple Ratchet implementation using the recommended ML-KEM Braid for ongoing hybrid rekeying.
+    roles:
+      - peer
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-2
+      - signatures-1
+    claims:
+      - role: peer
+        capability: key_exchange
+        status: pq-opt-in
+        note: An implementation can select the ML-KEM Braid for the hybrid ratchet described by this specification.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 PQXDH protects session setup. The later Triple Ratchet adds ongoing hybrid rekeying.

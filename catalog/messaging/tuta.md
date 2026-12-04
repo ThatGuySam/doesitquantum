@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "tuta"
 name: "Tuta Mail"
 kind: "app"
@@ -57,6 +57,80 @@ statements:
     accessed: "2026-12-03"
     kind: "status"
     quote: "Tuta Mail enables TutaCrypt, a protocol to exchange messages using quantum-safe encryption, for all users after two years of continuous roll-out."
+headline_scope: messaging
+scope_sources:
+  - url: https://tuta.com/blog/post-quantum-cryptography
+    title: Tuta Offers Post Quantum Cryptography For Email
+    published: '2026-08-26'
+    accessed: '2026-12-03'
+    quote: as of March 2026 all Tuta accounts are protected with post-quantum encryption.
+    id: key-exchange-1
+  - url: https://tuta.com/support/security
+    title: 'Tuta Support: Security and Privacy'
+    published: null
+    accessed: '2026-12-03'
+    quote: When both parties use Tuta, all emails are automatically end-to-end encrypted (asymmetric encryption).
+    id: key-exchange-2
+  - url: https://tuta.com/documents/tuta-crypt-spec.pdf
+    title: TutaCrypt Protocol Specification 1.0
+    published: '2024-03-11'
+    accessed: '2026-12-03'
+    quote: an Elliptic-Curve-Diffie-Hellmann key exchange (x25519) to agree on a shared secret.
+    id: key-exchange-3
+  - url: https://github.com/tutao/tutanota/blob/master/src/platform-kit/base/base-crypto/PublicKeySignatureFacade.ts
+    title: Tuta public encryption key signature implementation
+    published: null
+    accessed: '2026-12-03'
+    quote: this.ed25519Facade.sign(privateIdentityKey.object, encodedKeyPairForSigning)
+    id: signatures-1
+  - url: https://tuta.com/documents/tuta-crypt-spec.pdf
+    title: TutaCrypt Protocol Specification 1.0
+    published: '2024-03-11'
+    accessed: '2026-12-03'
+    quote: authentication in the protocol is only based on the ECDH between static identity keys.
+    id: signatures-2
+scopes:
+  - id: messaging
+    label: Tuta-to-Tuta message encryption
+    operation: messaging
+    plane: data
+    applies_when: Mail encrypted between Tuta accounts using the documented TutaCrypt rollout. External mail has a separate scope.
+    roles:
+      - peer
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - key-exchange-3
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: peer
+        capability: key_exchange
+        status: pq-default
+        note: Current clients automatically use TutaCrypt for new end-to-end encrypted mail between Tuta accounts. The dates refer to account rollout. Earlier
+          mail can still use legacy keys.
+        basis: primary
+        since_version: March 2024 (new accounts) / March 2026 (all accounts)
+        algorithm: TutaCrypt (X25519 + Kyber-1024)
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+      - role: peer
+        capability: signatures
+        status: not-pq
+        note: Tuta signs public encryption keys with classical Ed25519. The mail protocol uses classical X25519 identity keys for sender authentication.
+        basis: primary
+        since_version: null
+        algorithm: Ed25519 (public encryption key signatures)
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Tuta Mail uses TutaCrypt by default for new mail between Tuta accounts.
