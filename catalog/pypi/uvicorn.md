@@ -46,6 +46,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: The lightning-fast ASGI server.
     id: signatures-1
+  - id: provider-evidence
+    url: https://raw.githubusercontent.com/Kludex/uvicorn/master/uvicorn/config.py
+    title: Uvicorn Python SSLContext
+    published: null
+    accessed: '2026-12-03'
+    quote: ctx = ssl.SSLContext(ssl_version)
 scopes:
   - id: tls
     label: Uvicorn HTTPS listener
@@ -61,14 +67,31 @@ scopes:
     claims:
       - role: server
         capability: key_exchange
-        status: unknown
-        note: Inherits from Python ssl and linked OpenSSL.
+        status: needs-info
+        note: The named provider is Python ssl. Verify the linked OpenSSL version and the chosen SSLContext.
         source_refs:
-          - key-exchange-1
+          - provider-evidence
+        basis: primary
+        since_version: null
+        algorithm: null
     dependency_review:
-      key_exchange: unreviewed
+      key_exchange: partial
       signatures: unreviewed
-    requirements: []
+    requirements:
+      - id: requirement-1
+        role: server
+        capability: key_exchange
+        group: requirement-1
+        target: runtime/python
+        version_constraint: Installed provider and application settings
+        applies_when: Check Python ssl and linked OpenSSL for the effective algorithms.
+        feature: TLS group implementation
+        source_refs:
+          - provider-evidence
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The named provider is Python ssl. Verify the linked OpenSSL version and the chosen SSLContext.
 ---
 
 Check Python ssl and linked OpenSSL for the effective algorithms.

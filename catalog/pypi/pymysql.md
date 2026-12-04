@@ -52,6 +52,12 @@ scope_sources:
     quote: cryptography>=46.0.7
     published: null
     accessed: '2026-12-03'
+  - id: provider-evidence
+    url: https://raw.githubusercontent.com/PyMySQL/PyMySQL/main/pymysql/connections.py
+    title: PyMySQL database TLS provider
+    published: null
+    accessed: '2026-12-03'
+    quote: self.ctx.wrap_socket(self._sock, server_hostname=self.host)
 scopes:
   - id: database-auth
     label: PyMySQL RSA password wrapping
@@ -108,14 +114,31 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: unknown
-        note: This applies to the package’s own classical RSA password wrapping. TLS inherits Python ssl.
+        status: needs-info
+        note: The named provider is Python ssl. Verify the linked OpenSSL version and the chosen SSLContext.
         source_refs:
-          - key-exchange-1
+          - provider-evidence
+        basis: primary
+        since_version: null
+        algorithm: null
     dependency_review:
-      key_exchange: unreviewed
+      key_exchange: partial
       signatures: unreviewed
-    requirements: []
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: requirement-1
+        target: runtime/python
+        version_constraint: Installed provider and application settings
+        applies_when: Review the package’s key exchange and signature paths where it is used.
+        feature: TLS group implementation
+        source_refs:
+          - provider-evidence
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The named provider is Python ssl. Verify the linked OpenSSL version and the chosen SSLContext.
 ---
 
 Review the package’s key exchange and signature paths where it is used.

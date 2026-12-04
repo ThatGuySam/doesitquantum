@@ -59,10 +59,10 @@ scope_sources:
     id: signatures-1
 scopes:
   - id: tls
-    label: grpcio C-core TLS
+    label: grpcio 1.86.0 bundled BoringSSL TLS
     operation: tls
     plane: data
-    applies_when: gRPC TLS credentials using the bundled or selected gRPC C-core provider.
+    applies_when: grpcio 1.86.0 built with default bundled BoringSSL and using TLS credentials and compatible peers. System OpenSSL builds are separate.
     roles:
       - client
       - server
@@ -95,9 +95,24 @@ scopes:
           - key-exchange-1
           - key-exchange-2
     dependency_review:
-      key_exchange: unreviewed
+      key_exchange: partial
       signatures: unreviewed
-    requirements: []
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: requirement-1
+        target: tool/boringssl
+        version_constraint: BoringSSL bundled by grpcio 1.86.0
+        applies_when: grpcio 1.86.0 built with default bundled BoringSSL and using TLS credentials and compatible peers. System OpenSSL builds are separate.
+        feature: Default C-core TLS group provider
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The documented source selects bundled BoringSSL by default and lists its hybrid group.
 ---
 
 Check gRPC C-core TLS provider for the effective algorithms.

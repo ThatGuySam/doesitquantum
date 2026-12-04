@@ -733,3 +733,7 @@
 {"date":"2026-12-03","id":"mysql2","ecosystem":"npm","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
 {"date":"2026-12-03","id":"pg","ecosystem":"npm","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
 {"date":"2026-12-03","id":"ws","ecosystem":"npm","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
+{"date":"2026-12-03","id":"uvicorn","ecosystem":"pypi","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
+{"date":"2026-12-03","id":"httpcore","ecosystem":"pypi","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
+{"date":"2026-12-03","id":"pymysql","ecosystem":"pypi","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
+{"date":"2026-12-03","id":"grpcio","ecosystem":"pypi","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
