@@ -32,6 +32,20 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "github.com/ruby"
+statements:
+  - url: "https://github.com/ruby/rubygems/releases/tag/v4.1.0"
+    title: "RubyGems 4.1.0 release notes"
+    published: "2026-11-16"
+    accessed: "2026-12-03"
+    quote: "Rubygems: Add PQC ML-DSA support for cryptographically signed gems workflow."
+    publisher: "RubyGems"
+    kind: "release-notes"
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.
+
+## Official statements
+
+- [RubyGems 4.1.0 release notes](<https://github.com/ruby/rubygems/releases/tag/v4.1.0>) · 2026-11-16

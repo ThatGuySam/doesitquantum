@@ -1,6 +1,6 @@
 # First-party post-quantum evidence, round two
 
-Reviewed publisher material on December 3, 2026. The branch adds official statements to 27 more entries and changes 16 capability ratings so far. 271 entries marked as using public-key cryptography directly or indirectly still have at least one unresolved capability. The search notes record the scope of the checks and sources that need another pass.
+Reviewed publisher material on December 3, 2026. The branch adds official statements to 29 more entries and changes 17 capability ratings so far. 270 entries marked as using public-key cryptography directly or indirectly still have at least one unresolved capability. The search notes record the scope of the checks and sources that need another pass.
 
 ## Catalog counts
 
@@ -16,13 +16,13 @@ Stored statuses at baseline `cad589c` and at this checkpoint. Each capability is
 | npm | 141 | 1 → 4 | 19 → 18 | 0 → 0 | 17 → 17 | 0 → 0 |
 | os | 45 | 9 → 14 | 4 → 4 | 10 → 10 | 24 → 24 | 0 → 0 |
 | pypi | 133 | 1 → 3 | 31 → 30 | 0 → 0 | 33 → 32 | 0 → 0 |
-| rubygems | 141 | 0 → 0 | 44 → 44 | 0 → 0 | 44 → 44 | 0 → 0 |
+| rubygems | 141 | 0 → 2 | 44 → 44 | 0 → 0 | 44 → 43 | 0 → 0 |
 | runtime | 11 | 6 → 7 | 1 → 0 | 1 → 2 | 2 → 2 | 0 → 0 |
 | server | 16 | 4 → 8 | 0 → 0 | 0 → 0 | 8 → 6 | 0 → 0 |
 | tool | 49 | 12 → 19 | 4 → 4 | 1 → 1 | 18 → 16 | 0 → 0 |
 | vpn | 12 | 9 → 10 | 0 → 0 | 0 → 0 | 6 → 5 | 0 → 0 |
 | web | 1 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
-| **Total** | 962 | 124 → 151 | 187 → 179 | 20 → 21 | 242 → 234 | 1 → 1 |
+| **Total** | 962 | 124 → 153 | 187 → 179 | 20 → 21 | 242 → 233 | 1 → 1 |
 
 ## Changed ratings
 
@@ -36,6 +36,7 @@ Stored statuses at baseline `cad589c` and at this checkpoint. Each capability is
 - [`npm/jwe`](<catalog/npm/jwe.md>) · key exchange · `unknown` → `not-applicable`. The source revision identified by the npm 1.0.0 release is a placeholder without a JWE implementation. [1](<https://raw.githubusercontent.com/dwyl/jwe/f566b53aa95b6b37a001b6bcb8eb68643579c084/README.md>)
 - [`pypi/pyhpke`](<catalog/pypi/pyhpke.md>) · key exchange · `unknown` → `not-pq`. The PyHPKE 0.6.5 built-in KEM registry contains classical DHKEM schemes. [1](<https://raw.githubusercontent.com/dajiaji/pyhpke/v0.6.5/src/pyhpke/consts.py>)
 - [`pypi/webauthn`](<catalog/pypi/webauthn.md>) · signatures · `unknown` → `pq-opt-in`. Register and verify using configured ML-DSA algorithms, a compatible backend and a supporting authenticator. The release supports credential verification, with classical defaults for registration. [1](<https://duo-labs.github.io/py_webauthn/advanced_use_cases.html#pqc-algorithm-support>) · [2](<https://github.com/duo-labs/py_webauthn/releases/tag/v3.0.0>)
+- [`rubygems/eth`](<catalog/rubygems/eth.md>) · signatures · `unknown` → `not-pq`. The eth.rb 0.5.18 Ethereum key and signing path use secp256k1. [1](<https://raw.githubusercontent.com/q9f/eth.rb/v0.5.18/lib/eth/key.rb>) · [2](<https://raw.githubusercontent.com/q9f/eth.rb/v0.5.18/lib/eth/key.rb>)
 - [`runtime/dotnet`](<catalog/runtime/dotnet.md>) · key exchange · `unknown` → `needs-info`. SslStream inherits the system TLS provider. On Linux with stock OpenSSL 3.5 and default groups the library offers the hybrid; the .NET release alone does not identify the provider, policy or peer. [1](<https://learn.microsoft.com/en-us/dotnet/core/extensions/sslstream-troubleshooting>) · [2](<https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/>)
 - [`server/dropbear`](<catalog/server/dropbear.md>) · signatures · `unknown` → `not-pq`. The stock Dropbear SSH key utility documents classical private-key formats for the server and client. This rating covers SSH authentication in the documented build. [1](<https://raw.githubusercontent.com/mkj/dropbear/DROPBEAR_2025.87/manpages/dropbearkey.1>)
 - [`server/tectia-quantum-safe`](<catalog/server/tectia-quantum-safe.md>) · signatures · `unknown` → `not-pq`. The Tectia 6.6 and 7.0 administrator manuals list classical SSH host signatures for server authentication. [1](<https://docs.ssh.com/manuals/server-admin/66/serverauth-pk.html>) · [2](<https://docs.ssh.com/manuals/server-admin/70/serverauth-pk.html>)
@@ -102,3 +103,7 @@ Rustls, the ranked Rust cryptographic package, documents a provider default that
 ### Go modules
 
 The Go SSH package documents ML-KEM. go-oidc 3.22.0 and Proton Mail Go Crypto 1.5.0 announce ML-DSA support. The Sigstore steering committee's October plan explicitly includes Cosign verification. Cosign's latest release notes did not establish shipped support for this scope. JWX's reviewed v2 and v3 algorithm registries are classical or symmetric. The current repository README advertises post-quantum support for its separate v4 module. ODoH Go's released default HPKE suite is X25519. [Go SSH](https://pkg.go.dev/golang.org/x/crypto/ssh) · [go-oidc release](https://github.com/coreos/go-oidc/releases/tag/v3.22.0) · [Proton Mail release](https://github.com/ProtonMail/go-crypto/releases/tag/v1.5.0) · [Sigstore roadmap](https://blog.sigstore.dev/pqc-sigstore/) · [Cosign 3.1.6](https://github.com/sigstore/cosign/releases/tag/v3.1.6) · [JWX v4](https://github.com/lestrrat-go/jwx/releases/tag/v4.7.1) · [ODoH Go v1.0.0](https://raw.githubusercontent.com/cloudflare/odoh-go/v1.0.0/odoh.go)
+
+### RubyGems
+
+RubyGems 4.1.0 adds ML-DSA to the signed-gem workflow. That workflow is separate from HTTPS transport to a registry. The OpenSSL gem's release notes record its post-quantum TLS tests. The tagged eth.rb key path identifies secp256k1. [RubyGems 4.1.0](https://github.com/ruby/rubygems/releases/tag/v4.1.0) · [Ruby OpenSSL 4.0.0](https://github.com/ruby/openssl/releases/tag/v4.0.0) · [eth.rb 0.5.18](https://raw.githubusercontent.com/q9f/eth.rb/v0.5.18/lib/eth/key.rb)

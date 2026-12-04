@@ -42,6 +42,20 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+statement_hosts:
+  - "github.com/ruby"
+statements:
+  - url: "https://github.com/ruby/openssl/releases/tag/v4.0.0"
+    title: "Ruby OpenSSL 4.0.0 release notes"
+    published: "2025-12-15"
+    accessed: "2026-12-03"
+    quote: "ssl: add post-quantum cryptography (PQC) tests"
+    publisher: "Ruby OpenSSL"
+    kind: "release-notes"
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.
+
+## Official statements
+
+- [Ruby OpenSSL 4.0.0 release notes](<https://github.com/ruby/openssl/releases/tag/v4.0.0>) · 2025-12-15

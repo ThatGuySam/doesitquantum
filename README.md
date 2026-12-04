@@ -26,10 +26,10 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 | --- | ---: | ---: | ---: |
 | ✅ Post-quantum by default | 127 | 118 | 13 |
 | 🔶 Available with setup | 88 | 65 | 108 |
-| ❌ Not post-quantum | 102 | 70 | 144 |
+| ❌ Not post-quantum | 103 | 70 | 145 |
 | 🟠 Needs more info | 20 | 21 | 3 |
 | ➖ Not applicable | 438 | 509 | 461 |
-| ❓ Unknown | 181 | 179 | 233 |
+| ❓ Unknown | 180 | 179 | 232 |
 | 🟡 Partly | 6 | — | — |
 
 ### Cloud
@@ -703,7 +703,7 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 - ❌ **[ecdsa](https://doesitquantum.com/rubygems/ecdsa/)** · Key exchange: not applicable · ❌ Signatures: not post-quantum · [Roles unknown](https://doesitquantum.com/rubygems/ecdsa/#dependencies) · [raw.githubusercontent.com](<https://raw.githubusercontent.com/DavidEGrayson/ruby_ecdsa/master/README.md>) · [Entry](catalog/rubygems/ecdsa.md)
 - ❌ **[ed25519](https://doesitquantum.com/rubygems/ed25519/)** · Key exchange: not applicable · ❌ Signatures: not post-quantum · [Roles unknown](https://doesitquantum.com/rubygems/ed25519/#dependencies) · [Entry](catalog/rubygems/ed25519.md)
 - ➖ **[erubi](https://doesitquantum.com/rubygems/erubi/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/rubygems/erubi.md)
-- ❓ **[eth](https://doesitquantum.com/rubygems/eth/)** · Key exchange: not applicable · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/rubygems/eth/#dependencies) · [Entry](catalog/rubygems/eth.md)
+- ❌ **[eth](https://doesitquantum.com/rubygems/eth/)** · Key exchange: not applicable · ❌ Signatures: not post-quantum · [Roles unknown](https://doesitquantum.com/rubygems/eth/#dependencies) · [eth.rb 0.5.18 Ethereum key type](<https://raw.githubusercontent.com/q9f/eth.rb/v0.5.18/lib/eth/key.rb>) · [Entry](catalog/rubygems/eth.md)
 - ❓ **[excon](https://doesitquantum.com/rubygems/excon/)** · Key exchange: unknown · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/rubygems/excon/#dependencies) · [Entry](catalog/rubygems/excon.md)
 - ❓ **[faraday](https://doesitquantum.com/rubygems/faraday/)** · Key exchange: unknown · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/rubygems/faraday/#dependencies) · [Entry](catalog/rubygems/faraday.md)
 - ❓ **[faraday-net&#95;http](https://doesitquantum.com/rubygems/faraday-net_http/)** · Key exchange: unknown · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/rubygems/faraday-net_http/#dependencies) · [Entry](catalog/rubygems/faraday-net_http.md)
@@ -751,7 +751,7 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 - ➖ **[omniauth](https://doesitquantum.com/rubygems/omniauth/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/rubygems/omniauth.md)
 - ❓ **[omniauth-saml](https://doesitquantum.com/rubygems/omniauth-saml/)** · Key exchange: unknown · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/rubygems/omniauth-saml/#dependencies) · [Entry](catalog/rubygems/omniauth-saml.md)
 - ❓ **[openid&#95;connect](https://doesitquantum.com/rubygems/openid_connect/)** · Key exchange: unknown · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/rubygems/openid_connect/#dependencies) · [Entry](catalog/rubygems/openid_connect.md)
-- ✅ **[openssl](https://doesitquantum.com/rubygems/openssl/)** · Key exchange: post-quantum by default · 🔶 Signatures: available with setup since 4.0.0 · [Roles unknown](https://doesitquantum.com/rubygems/openssl/#dependencies) · [raw.githubusercontent.com](<https://raw.githubusercontent.com/ruby/openssl/v4.0.0/test/openssl/test_ssl.rb>) · [raw.githubusercontent.com](<https://raw.githubusercontent.com/ruby/openssl/v4.0.0/test/openssl/test_pkey.rb>) · [Entry](catalog/rubygems/openssl.md)
+- ✅ **[openssl](https://doesitquantum.com/rubygems/openssl/)** · Key exchange: post-quantum by default · 🔶 Signatures: available with setup since 4.0.0 · [Roles unknown](https://doesitquantum.com/rubygems/openssl/#dependencies) · [Ruby OpenSSL 4.0.0 release notes](<https://github.com/ruby/openssl/releases/tag/v4.0.0>) · [raw.githubusercontent.com](<https://raw.githubusercontent.com/ruby/openssl/v4.0.0/test/openssl/test_ssl.rb>) · [Entry](catalog/rubygems/openssl.md)
 - ➖ **[parallel](https://doesitquantum.com/rubygems/parallel/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/rubygems/parallel.md)
 - ➖ **[parser](https://doesitquantum.com/rubygems/parser/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/rubygems/parser.md)
 - ❓ **[pg](https://doesitquantum.com/rubygems/pg/)** · Key exchange: unknown · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/rubygems/pg/#dependencies) · [Entry](catalog/rubygems/pg.md)
@@ -785,7 +785,7 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 - ➖ **[rubocop-ast](https://doesitquantum.com/rubygems/rubocop-ast/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/rubygems/rubocop-ast.md)
 - ➖ **[ruby-progressbar](https://doesitquantum.com/rubygems/ruby-progressbar/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/rubygems/ruby-progressbar.md)
 - ❓ **[ruby-saml](https://doesitquantum.com/rubygems/ruby-saml/)** · Key exchange: unknown · ❌ Signatures: not post-quantum · [Roles unknown](https://doesitquantum.com/rubygems/ruby-saml/#dependencies) · [raw.githubusercontent.com](<https://raw.githubusercontent.com/saml-toolkits/ruby-saml/master/lib/xml_security.rb>) · [Entry](catalog/rubygems/ruby-saml.md)
-- ❓ **[rubygems-update](https://doesitquantum.com/rubygems/rubygems-update/)** · Key exchange: unknown · 🔶 Signatures: available with setup since 4.1.0 · [Roles unknown](https://doesitquantum.com/rubygems/rubygems-update/#dependencies) · [ruby/rubygems v4.1.0 release notes](<https://github.com/ruby/rubygems/releases/tag/v4.1.0>) · [Entry](catalog/rubygems/rubygems-update.md)
+- ❓ **[rubygems-update](https://doesitquantum.com/rubygems/rubygems-update/)** · Key exchange: unknown · 🔶 Signatures: available with setup since 4.1.0 · [Roles unknown](https://doesitquantum.com/rubygems/rubygems-update/#dependencies) · [RubyGems 4.1.0 release notes](<https://github.com/ruby/rubygems/releases/tag/v4.1.0>) · [Entry](catalog/rubygems/rubygems-update.md)
 - ➖ **[rubyzip](https://doesitquantum.com/rubygems/rubyzip/)** · Key exchange: not applicable · ➖ Signatures: not applicable · Roles N/A · [Entry](catalog/rubygems/rubyzip.md)
 - ❓ **[saml&#95;idp](https://doesitquantum.com/rubygems/saml_idp/)** · Key exchange: not applicable · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/rubygems/saml_idp/#dependencies) · [Entry](catalog/rubygems/saml_idp.md)
 - ❓ **[signet](https://doesitquantum.com/rubygems/signet/)** · Key exchange: unknown · ❌ Signatures: not post-quantum · [Roles unknown](https://doesitquantum.com/rubygems/signet/#dependencies) · [raw.githubusercontent.com](<https://raw.githubusercontent.com/googleapis/signet/main/lib/signet/oauth_2/client.rb>) · [Entry](catalog/rubygems/signet.md)

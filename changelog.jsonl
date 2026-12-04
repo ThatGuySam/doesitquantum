@@ -218,3 +218,6 @@
 {"date":"2026-12-03","type":"status","ecosystem":"go","id":"github.com/lestrrat-go/jwx/v2","capability":"signatures","from":"unknown","to":"not-pq","summary":"The v2.1.7 built-in JWS algorithm registry lists classical or symmetric algorithms."}
 {"date":"2026-12-03","type":"status","ecosystem":"go","id":"github.com/lestrrat-go/jwx/v3","capability":"key_exchange","from":"unknown","to":"not-pq","summary":"The v3.5.1 built-in JWE algorithm list uses classical asymmetric key management or symmetric algorithms."}
 {"date":"2026-12-03","type":"status","ecosystem":"go","id":"github.com/lestrrat-go/jwx/v3","capability":"signatures","from":"unknown","to":"not-pq","summary":"The v3.5.1 built-in JWS algorithm registry lists classical or symmetric algorithms. The separate v4 module has its own post-quantum support."}
+{"date":"2026-12-03","type":"status","ecosystem":"rubygems","id":"eth","capability":"signatures","from":"unknown","to":"not-pq","summary":"The eth.rb 0.5.18 Ethereum key and signing path use secp256k1."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"rubygems","id":"openssl","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"corrected","ecosystem":"rubygems","id":"rubygems-update","summary":"Added first-party post-quantum statements."}
