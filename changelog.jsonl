@@ -221,3 +221,4 @@
 {"date":"2026-12-03","type":"status","ecosystem":"rubygems","id":"eth","capability":"signatures","from":"unknown","to":"not-pq","summary":"The eth.rb 0.5.18 Ethereum key and signing path use secp256k1."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"rubygems","id":"openssl","summary":"Added first-party post-quantum statements."}
 {"date":"2026-12-03","type":"corrected","ecosystem":"rubygems","id":"rubygems-update","summary":"Added first-party post-quantum statements."}
+{"date":"2026-12-03","type":"status","ecosystem":"npm","id":"@aws-crypto/client-node","capability":"key_exchange","from":"unknown","to":"not-pq","summary":"The Node.js SDK's documented public-key key-wrapping path is Raw RSA. AWS KMS symmetric keyrings use a separate symmetric wrapping path."}

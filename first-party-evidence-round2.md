@@ -1,6 +1,6 @@
 # First-party post-quantum evidence, round two
 
-Reviewed publisher material on December 3, 2026. The branch adds official statements to 29 more entries and changes 17 capability ratings so far. 270 entries marked as using public-key cryptography directly or indirectly still have at least one unresolved capability. The search notes record the scope of the checks and sources that need another pass.
+Reviewed publisher material on December 3, 2026. The branch adds official statements to 29 more entries and changes 18 capability ratings so far. 269 entries marked as using public-key cryptography directly or indirectly still have at least one unresolved capability. The search notes record the scope of the checks and sources that need another pass.
 
 ## Catalog counts
 
@@ -13,7 +13,7 @@ Stored statuses at baseline `cad589c` and at this checkpoint. Each capability is
 | crypto | 34 | 0 → 0 | 11 → 11 | 0 → 0 | 0 → 0 | 0 → 0 |
 | go | 136 | 1 → 5 | 40 → 37 | 0 → 0 | 40 → 38 | 0 → 0 |
 | messaging | 7 | 6 → 6 | 0 → 0 | 0 → 0 | 1 → 1 | 0 → 0 |
-| npm | 141 | 1 → 4 | 19 → 18 | 0 → 0 | 17 → 17 | 0 → 0 |
+| npm | 141 | 1 → 4 | 19 → 17 | 0 → 0 | 17 → 17 | 0 → 0 |
 | os | 45 | 9 → 14 | 4 → 4 | 10 → 10 | 24 → 24 | 0 → 0 |
 | pypi | 133 | 1 → 3 | 31 → 30 | 0 → 0 | 33 → 32 | 0 → 0 |
 | rubygems | 141 | 0 → 2 | 44 → 44 | 0 → 0 | 44 → 43 | 0 → 0 |
@@ -22,7 +22,7 @@ Stored statuses at baseline `cad589c` and at this checkpoint. Each capability is
 | tool | 49 | 12 → 19 | 4 → 4 | 1 → 1 | 18 → 16 | 0 → 0 |
 | vpn | 12 | 9 → 10 | 0 → 0 | 0 → 0 | 6 → 5 | 0 → 0 |
 | web | 1 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
-| **Total** | 962 | 124 → 153 | 187 → 179 | 20 → 21 | 242 → 233 | 1 → 1 |
+| **Total** | 962 | 124 → 153 | 187 → 178 | 20 → 21 | 242 → 233 | 1 → 1 |
 
 ## Changed ratings
 
@@ -33,6 +33,7 @@ Stored statuses at baseline `cad589c` and at this checkpoint. Each capability is
 - [`go/github.com/lestrrat-go/jwx/v2`](<catalog/go/github.com/lestrrat-go/jwx/v2.md>) · signatures · `unknown` → `not-pq`. The v2.1.7 built-in JWS algorithm registry lists classical or symmetric algorithms. [1](<https://raw.githubusercontent.com/lestrrat-go/jwx/v2.1.7/jwa/signature_gen.go>)
 - [`go/github.com/lestrrat-go/jwx/v3`](<catalog/go/github.com/lestrrat-go/jwx/v3.md>) · key exchange · `unknown` → `not-pq`. The v3.5.1 built-in JWE algorithm list uses classical asymmetric key management or symmetric algorithms. [1](<https://raw.githubusercontent.com/lestrrat-go/jwx/v3.5.1/jwa/key_encryption_gen.go>)
 - [`go/github.com/lestrrat-go/jwx/v3`](<catalog/go/github.com/lestrrat-go/jwx/v3.md>) · signatures · `unknown` → `not-pq`. The v3.5.1 built-in JWS algorithm registry lists classical or symmetric algorithms. The separate v4 module has its own post-quantum support. [1](<https://raw.githubusercontent.com/lestrrat-go/jwx/v3.5.1/jwa/signature_gen.go>)
+- [`npm/@aws-crypto/client-node`](<catalog/npm/@aws-crypto/client-node.md>) · key exchange · `unknown` → `not-pq`. The Node.js SDK's documented public-key key-wrapping path is Raw RSA. AWS KMS symmetric keyrings use a separate symmetric wrapping path. [1](<https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/use-raw-rsa-keyring.html>) · [2](<https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/use-kms-keyring.html>)
 - [`npm/jwe`](<catalog/npm/jwe.md>) · key exchange · `unknown` → `not-applicable`. The source revision identified by the npm 1.0.0 release is a placeholder without a JWE implementation. [1](<https://raw.githubusercontent.com/dwyl/jwe/f566b53aa95b6b37a001b6bcb8eb68643579c084/README.md>)
 - [`pypi/pyhpke`](<catalog/pypi/pyhpke.md>) · key exchange · `unknown` → `not-pq`. The PyHPKE 0.6.5 built-in KEM registry contains classical DHKEM schemes. [1](<https://raw.githubusercontent.com/dajiaji/pyhpke/v0.6.5/src/pyhpke/consts.py>)
 - [`pypi/webauthn`](<catalog/pypi/webauthn.md>) · signatures · `unknown` → `pq-opt-in`. Register and verify using configured ML-DSA algorithms, a compatible backend and a supporting authenticator. The release supports credential verification, with classical defaults for registration. [1](<https://duo-labs.github.io/py_webauthn/advanced_use_cases.html#pqc-algorithm-support>) · [2](<https://github.com/duo-labs/py_webauthn/releases/tag/v3.0.0>)

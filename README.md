@@ -26,10 +26,10 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 | --- | ---: | ---: | ---: |
 | ✅ Post-quantum by default | 127 | 118 | 13 |
 | 🔶 Available with setup | 88 | 65 | 108 |
-| ❌ Not post-quantum | 103 | 70 | 145 |
+| ❌ Not post-quantum | 104 | 71 | 145 |
 | 🟠 Needs more info | 20 | 21 | 3 |
 | ➖ Not applicable | 438 | 509 | 461 |
-| ❓ Unknown | 180 | 179 | 232 |
+| ❓ Unknown | 179 | 178 | 232 |
 | 🟡 Partly | 6 | — | — |
 
 ### Cloud
@@ -336,7 +336,7 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 
 ### npm
 
-- ❓ **[@aws-crypto/client-node](https://doesitquantum.com/npm/%40aws-crypto/client-node/)** · Key exchange: unknown · ❌ Signatures: not post-quantum · [Roles unknown](https://doesitquantum.com/npm/%40aws-crypto/client-node/#dependencies) · [Entry](catalog/npm/%40aws-crypto/client-node.md)
+- ❌ **[@aws-crypto/client-node](https://doesitquantum.com/npm/%40aws-crypto/client-node/)** · Key exchange: not post-quantum · ❌ Signatures: not post-quantum · [Roles unknown](https://doesitquantum.com/npm/%40aws-crypto/client-node/#dependencies) · [Entry](catalog/npm/%40aws-crypto/client-node.md)
 - ❓ **[@aws-sdk/client-s3](https://doesitquantum.com/npm/%40aws-sdk/client-s3/)** · Key exchange: unknown · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/npm/%40aws-sdk/client-s3/#dependencies) · [Entry](catalog/npm/%40aws-sdk/client-s3.md)
 - ❓ **[@aws-sdk/s3-request-presigner](https://doesitquantum.com/npm/%40aws-sdk/s3-request-presigner/)** · Key exchange: not applicable · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/npm/%40aws-sdk/s3-request-presigner/#dependencies) · [raw.githubusercontent.com](<https://raw.githubusercontent.com/aws/aws-sdk-js-v3/main/packages/s3-request-presigner/README.md>) · [Entry](catalog/npm/%40aws-sdk/s3-request-presigner.md)
 - ❌ **[@aws-sdk/signature-v4a](https://doesitquantum.com/npm/%40aws-sdk/signature-v4a/)** · Key exchange: not applicable · ❌ Signatures: not post-quantum · [Roles unknown](https://doesitquantum.com/npm/%40aws-sdk/signature-v4a/#dependencies) · [Entry](catalog/npm/%40aws-sdk/signature-v4a.md)

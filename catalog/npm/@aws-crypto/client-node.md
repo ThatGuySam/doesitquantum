@@ -8,16 +8,21 @@ vendor: "aws"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "unknown"
+  status: "not-pq"
   since_version: null
-  algorithm: null
-  note: "Check AWS KMS or configured keyring."
+  algorithm: "RSA key wrapping"
+  note: "The Node.js SDK's documented public-key key-wrapping path is Raw RSA. AWS KMS symmetric keyrings use a separate symmetric wrapping path."
   sources:
-    - url: "https://registry.npmjs.org/@aws-crypto%2Fclient-node/latest"
-      title: "npm publisher metadata for @aws-crypto/client-node"
+    - url: "https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/use-raw-rsa-keyring.html"
+      title: "AWS Encryption SDK Raw RSA keyrings"
       published: null
       accessed: "2026-12-03"
-      quote: "The *client-node* module includes all of the modules you need to use the AWS Encryption SDK for JavaScript with Node.js."
+      quote: "The Raw RSA keyring performs asymmetric encryption and decryption of data keys in local memory with an RSA public and private keys that you provide."
+    - url: "https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/use-kms-keyring.html"
+      title: "AWS Encryption SDK KMS keyrings"
+      published: null
+      accessed: "2026-12-03"
+      quote: "support AWS KMS keyrings that use symmetric encryption KMS keys."
 signatures:
   status: "not-pq"
   since_version: null
