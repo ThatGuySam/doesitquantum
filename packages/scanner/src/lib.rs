@@ -129,7 +129,21 @@ impl Scanner {
 
     /// Inspect one bounded byte buffer. The label is only used for reporting.
     pub fn inspect(&self, label: String, bytes: &[u8]) -> FileReport {
-        binary::inspect(&self.0, label, bytes)
+        self.inspect_reader(label, bytes.len() as u64, |offset, out| {
+            let offset = offset as usize;
+            out.copy_from_slice(&bytes[offset..offset + out.len()]);
+            Ok(())
+        })
+    }
+    /// Inspect a bounded input without retaining its file-backed section data.
+    /// The reader must fill the supplied span or return an error.
+    pub fn inspect_reader(
+        &self,
+        label: String,
+        size: u64,
+        read_at: impl Fn(u64, &mut [u8]) -> std::io::Result<()>,
+    ) -> FileReport {
+        binary::inspect(&self.0, label, size, &read_at)
     }
 }
 

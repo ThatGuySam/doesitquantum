@@ -126,14 +126,22 @@ impl Rules {
         self.oids.get(der).map(|&index| &self.rules[index])
     }
 
+    pub fn overlap(&self) -> (usize, usize) {
+        (self.matcher.max_pattern_len() + 1, 32)
+    }
+
     pub fn find<'a, 'data: 'a>(
         &'a self,
         bytes: &'data [u8],
         group_table_context: bool,
+        ends: std::ops::RangeInclusive<usize>,
     ) -> impl Iterator<Item = (usize, &'a Rule, Signal, String)> + 'a {
         self.matcher
             .find_overlapping_iter(bytes)
             .filter_map(move |hit| {
+                if !ends.contains(&hit.end()) {
+                    return None;
+                }
                 let (rule, pattern) = self.patterns[hit.pattern().as_usize()];
                 let rule = &self.rules[rule];
                 let start = hit.start();
@@ -228,15 +236,15 @@ mod tests {
         let rules = Rules::load().unwrap();
         let text = b"prefix-ML-KEM-768\0ML-KEM-768\0sntrup761x25519-sha512@openssh.com";
         let found: Vec<_> = rules
-            .find(text, false)
+            .find(text, false, 1..=text.len())
             .map(|(_, _, _, matched)| matched)
             .collect();
         assert_eq!(found, ["ML-KEM-768", "sntrup761x25519-sha512@openssh.com"]);
         let table = [0xec, 0x11, 29, 0, 23, 0, 24, 0, 25, 0];
-        assert_eq!(rules.find(&table[..2], true).count(), 0);
-        assert_eq!(rules.find(&table, false).count(), 0);
+        assert_eq!(rules.find(&table[..2], true, 1..=2).count(), 0);
+        assert_eq!(rules.find(&table, false, 1..=table.len()).count(), 0);
         assert_eq!(
-            rules.find(&table, true).next().unwrap().2,
+            rules.find(&table, true, 1..=table.len()).next().unwrap().2,
             Signal::TlsGroupTable
         );
     }
