@@ -242,3 +242,62 @@
 {"date":"2026-12-03","type":"corrected","id":"aws-sdk","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Go SDK outbound HTTPS."}
 {"date":"2026-12-03","type":"corrected","id":"aws-ssh","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for EC2-managed SSH key provisioning."}
 {"date":"2026-12-03","type":"corrected","id":"aws-vpn","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Site-to-Site VPN IKEv2 tunnel."}
+{"date":"2026-12-03","type":"corrected","id":"akamai","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Akamai product portfolio."}
+{"date":"2026-12-03","type":"corrected","id":"aws","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for AWS product portfolio."}
+{"date":"2026-12-03","type":"corrected","id":"azure","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Azure product portfolio."}
+{"date":"2026-12-03","type":"corrected","id":"cloudflare","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Cloudflare product portfolio."}
+{"date":"2026-12-03","type":"corrected","id":"gcp","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Google Cloud product portfolio."}
+{"date":"2026-12-03","type":"corrected","id":"github","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for GitHub product portfolio."}
+{"date":"2026-12-03","type":"corrected","id":"azure-api","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Resource Manager HTTPS endpoint."}
+{"date":"2026-12-03","type":"corrected","id":"azure-app-gateway","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Application Gateway to backend TLS."}
+{"date":"2026-12-03","type":"corrected","id":"azure-blob","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Storage account HTTPS endpoint."}
+{"date":"2026-12-03","type":"corrected","id":"azure-cert","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Key Vault certificate key operations."}
+{"date":"2026-12-03","type":"corrected","id":"azure-cli","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Azure CLI outbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"azure-db","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Azure SQL database TLS."}
+{"date":"2026-12-03","type":"corrected","id":"azure-expressroute","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for ExpressRoute Direct MACsec."}
+{"date":"2026-12-03","type":"corrected","id":"azure-internal","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Azure service-to-service transport."}
+{"date":"2026-12-03","type":"corrected","id":"azure-key-vault-kem","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Managed public-key wrapping."}
+{"date":"2026-12-03","type":"corrected","id":"azure-key-vault-sign","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Key Vault and Managed HSM signing."}
+{"date":"2026-12-03","type":"corrected","id":"azure-sdk","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for SDK HTTPS via Windows Schannel."}
+{"date":"2026-12-03","type":"corrected","id":"azure-ssh","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Azure VM SSH key provisioning."}
+{"date":"2026-12-03","type":"corrected","id":"azure-vpn","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Site-to-site VPN IKE exchange."}
+{"date":"2026-12-03","type":"corrected","id":"cloudflare-api","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Cloudflare API HTTPS listener."}
+{"date":"2026-12-03","type":"corrected","id":"cloudflare-cert","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Public edge certificate authentication."}
+{"date":"2026-12-03","type":"corrected","id":"cloudflare-d1","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Worker-to-D1 managed connection."}
+{"date":"2026-12-03","type":"corrected","id":"cloudflare-db","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Hyperdrive to customer database TLS."}
+{"date":"2026-12-03","type":"corrected","id":"cloudflare-internal","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Managed internal service TLS."}
+{"date":"2026-12-03","type":"corrected","id":"cloudflare-ipsec","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Third-party IPsec IKEv2 tunnel."}
+{"date":"2026-12-03","type":"corrected","id":"cloudflare-keyless","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Delegated Keyless SSL signing."}
+{"date":"2026-12-03","type":"corrected","id":"cloudflare-managed-keys","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Managed storage key operation."}
+{"date":"2026-12-03","type":"corrected","id":"cloudflare-r2","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Public R2 bucket HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"cloudflare-r2-api","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Account-specific R2 S3 API HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"cloudflare-sdk","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Node Wrangler outbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"cloudflare-sdk-go","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Go SDK outbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"cloudflare-ssh","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for SSH proxy ingress."}
+{"date":"2026-12-03","type":"corrected","id":"cloudflare-tunnel","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for cloudflared to edge over QUIC."}
+{"date":"2026-12-03","type":"corrected","id":"cloudflare-warp","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Cloudflare One Client MASQUE tunnel."}
+{"date":"2026-12-03","type":"corrected","id":"cloudflare-workers-kem","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Workers Web Crypto encapsulation."}
+{"date":"2026-12-03","type":"corrected","id":"cloudflare-workers-sign","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Workers Web Crypto signing."}
+{"date":"2026-12-03","type":"corrected","id":"digitalocean","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Load Balancer inbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"fly","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Fly Proxy inbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"gcp-alts","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Google-managed ALTS peer exchange."}
+{"date":"2026-12-03","type":"corrected","id":"gcp-api","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Documented Google Cloud API HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"gcp-cas","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for CA Service certificate signing."}
+{"date":"2026-12-03","type":"corrected","id":"gcp-cli","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for gcloud outbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"gcp-db","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Direct Cloud SQL instance TLS."}
+{"date":"2026-12-03","type":"corrected","id":"gcp-interconnect","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Cloud Interconnect MACsec."}
+{"date":"2026-12-03","type":"corrected","id":"gcp-kms-kem","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Cloud KMS server decapsulation."}
+{"date":"2026-12-03","type":"corrected","id":"gcp-kms-sign","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Cloud KMS server signing."}
+{"date":"2026-12-03","type":"corrected","id":"gcp-sdk","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Google Cloud Rust SDK outbound TLS."}
+{"date":"2026-12-03","type":"corrected","id":"gcp-ssh","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Compute Engine guest OpenSSH listener."}
+{"date":"2026-12-03","type":"corrected","id":"gcp-storage","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for storage.googleapis.com HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"gcp-vpn","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Cloud VPN IKE key exchange."}
+{"date":"2026-12-03","type":"corrected","id":"github-https","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for GitHub web and Git HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"github-oidc","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Actions OIDC token issuance."}
+{"date":"2026-12-03","type":"corrected","id":"github-pages","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for GitHub Pages custom-domain HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"github-ssh","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for GitHub Git SSH endpoint."}
+{"date":"2026-12-03","type":"corrected","id":"letsencrypt","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for ACME public certificate signing."}
+{"date":"2026-12-03","type":"corrected","id":"netlify","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Netlify managed website HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"npm","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for npm registry package signatures."}
+{"date":"2026-12-03","type":"corrected","id":"stripe","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Stripe public API HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"vercel","ecosystem":"cloud","summary":"Reviewed Client, Server and Dependencies for Vercel edge inbound HTTPS."}

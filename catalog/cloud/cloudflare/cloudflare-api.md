@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "cloudflare-api"
 name: "Cloudflare API TLS"
 kind: "cloud-service"
@@ -63,6 +63,63 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "Cloudflare post-quantum key agreements are only supported in protocols based on TLS 1.3 (including HTTP/3)."
+headline_scope: tls
+scope_sources:
+- url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
+  title: PQC in Cloudflare products · Cloudflare SSL/TLS docs
+  published: null
+  accessed: '2026-12-03'
+  quote: Key agreement ✅ X25519MLKEM768
+  id: key-exchange-1
+- url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
+  title: PQC in Cloudflare products · Cloudflare SSL/TLS docs
+  published: null
+  accessed: '2026-12-03'
+  quote: Signatures 📝 Planned via Merkle Tree Certificates
+  id: signatures-1
+- url: https://api.cloudflare.com/
+  title: observed handshake
+  published: '2026-12-03'
+  accessed: '2026-12-03'
+  quote: 'Signature type: ecdsa_secp256r1_sha256'
+  id: signatures-2
+scopes:
+- id: tls
+  label: Cloudflare API HTTPS listener
+  operation: tls
+  plane: data
+  applies_when: Use a TLS 1.3 client with hybrid key exchange for api.cloudflare.com.
+  roles:
+  - server
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  - signatures-1
+  - signatures-2
+  claims:
+  - role: server
+    capability: key_exchange
+    status: pq-default
+    note: Use a TLS 1.3 client with hybrid key exchange for api.cloudflare.com.
+    basis: primary
+    since_version: null
+    algorithm: X25519MLKEM768
+    source_refs:
+    - key-exchange-1
+  - role: server
+    capability: signatures
+    status: not-pq
+    note: Use a TLS 1.3 client with hybrid key exchange for api.cloudflare.com.
+    basis: primary
+    since_version: null
+    algorithm: null
+    source_refs:
+    - signatures-1
+    - signatures-2
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Use a TLS 1.3 client with hybrid key exchange for api.cloudflare.com.

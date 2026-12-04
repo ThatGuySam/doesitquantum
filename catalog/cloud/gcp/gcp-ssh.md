@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "gcp-ssh"
 name: "Compute Engine VM SSH"
 kind: "cloud-service"
@@ -40,6 +40,53 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "VMs running OpenSSH 10.0 or later also support mlkem768x25519-sha256 by default."
+headline_scope: ssh
+scope_sources:
+- url: https://docs.cloud.google.com/compute/docs/connect/ssh-best-practices/post-quantum-ssh
+  title: Best practices for using post-quantum SSH | Compute Engine | Google Cloud Documentation
+  published: null
+  accessed: '2026-12-03'
+  quote: VMs running OpenSSH 10.0 or later also support mlkem768x25519-sha256 by default.
+  id: key-exchange-1
+scopes:
+- id: ssh
+  label: Compute Engine guest OpenSSH listener
+  operation: ssh
+  plane: data
+  applies_when: Compute Engine guest VMs running stock OpenSSH 10.0 or later, with a compatible SSH client.
+  roles:
+  - server
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  claims:
+  - role: server
+    capability: key_exchange
+    status: pq-default
+    note: Compute Engine guest VMs running stock OpenSSH 10.0 or later, with a compatible SSH client.
+    basis: primary
+    since_version: guest OpenSSH 10.0
+    algorithm: mlkem768x25519-sha256
+    source_refs:
+    - key-exchange-1
+  dependency_review:
+    key_exchange: partial
+    signatures: unreviewed
+  requirements:
+  - id: requirement-1
+    role: server
+    capability: key_exchange
+    group: openssh-sshd
+    target: server/openssh-sshd
+    version_constraint: OpenSSH 10.0 or later
+    applies_when: Compute Engine guest VMs running stock OpenSSH 10.0 or later, with a compatible SSH client.
+    feature: Guest SSH hybrid transport
+    source_refs:
+    - key-exchange-1
+    selection: selected
+    evaluation:
+      status: unresolved
+      note: The VM’s guest SSH daemon supplies the documented key exchange. Verify the image and configuration.
 ---
 
 Update OpenSSH in both the VM and the client and check host and user key types separately.

@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "gcp"
 name: "Google Cloud"
 kind: "cloud-service"
@@ -48,6 +48,20 @@ statements:
     kind: "roadmap"
     quote: "We plan to achieve full PQC readiness by 2029, when our efforts converge."
     target_date: "2029"
+headline_scope: provider-portfolio
+scopes:
+- id: provider-portfolio
+  label: Google Cloud product portfolio
+  operation: provider-portfolio
+  plane: data
+  applies_when: The provider’s cataloged products have individually assessed operations.
+  roles: []
+  role_coverage: unreviewed
+  claims: []
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Google Cloud is not fully post-quantum because the load-balancer rollout covers frontends and CA Service still lists RSA and ECDSA.

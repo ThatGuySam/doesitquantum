@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "gcp-kms-sign"
 name: "Cloud KMS application signing"
 kind: "cloud-service"
@@ -51,6 +51,55 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "Due to the lack of a standard for hybridization of post-quantum and classical digital signatures, only the standalone implementations are supported."
+headline_scope: signing
+scope_sources:
+- url: https://docs.cloud.google.com/kms/docs/release-notes
+  title: Cloud KMS release notes | Cloud Key Management Service | Google Cloud Documentation
+  published: null
+  accessed: '2026-12-03'
+  quote: PQC) signing algorithms in General Availability
+  id: key-exchange-1
+- url: https://docs.cloud.google.com/kms/docs/digital-signatures
+  title: Digital signatures | Cloud Key Management Service | Google Cloud Documentation
+  published: null
+  accessed: '2026-12-03'
+  quote: ML-DSA-44, ML-DSA-65, ML-DSA-87 (or their external-μ variants) and SLH-DSA-SHA2-128s
+  id: signatures-1
+scopes:
+- id: signing
+  label: Cloud KMS server signing
+  operation: signing
+  plane: data
+  applies_when: Create a PQ signing key and update consumers to verify the chosen algorithm.
+  roles:
+  - server
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  - signatures-1
+  claims:
+  - role: server
+    capability: key_exchange
+    status: not-applicable
+    note: This entry covers only the named cryptographic operation.
+    basis: primary
+    since_version: null
+    algorithm: null
+    source_refs:
+    - key-exchange-1
+  - role: server
+    capability: signatures
+    status: pq-opt-in
+    note: Create a PQ signing key and update consumers to verify the chosen algorithm.
+    basis: primary
+    since_version: GA 2026-07-16
+    algorithm: ML-DSA-44/65/87 or SLH-DSA-SHA2-128s
+    source_refs:
+    - signatures-1
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Create a PQ signing key and update consumers to verify the chosen algorithm.

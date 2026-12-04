@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "github"
 name: "GitHub"
 kind: "cloud-service"
@@ -51,6 +51,20 @@ statements:
     kind: "announcement"
     quote: "We’ll enable the new algorithm on September 17, 2025 for GitHub.com and GitHub Enterprise Cloud with data residency (with the exception of the US region)."
     target_date: "2025-09-17"
+headline_scope: provider-portfolio
+scopes:
+- id: provider-portfolio
+  label: GitHub product portfolio
+  operation: provider-portfolio
+  plane: data
+  applies_when: The provider’s cataloged products have individually assessed operations.
+  roles: []
+  role_coverage: unreviewed
+  claims: []
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 No. GitHub SSH supports hybrid key exchange and Actions OIDC still advertises RS256.

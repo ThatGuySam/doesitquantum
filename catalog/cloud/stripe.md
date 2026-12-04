@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "stripe"
 name: "Stripe public API TLS"
 kind: "cloud-service"
@@ -39,6 +39,43 @@ check:
     port: 443
 docs_url: "https://docs.stripe.com/api/authentication"
 docs_title: "Stripe API reference"
+headline_scope: tls
+scope_sources:
+- url: https://docs.stripe.com/api
+  title: Stripe API reference
+  published: null
+  accessed: '2026-12-03'
+  quote: Make all API requests over HTTPS.
+  id: key-exchange-1
+- url: https://docs.stripe.com/api
+  title: Stripe API reference
+  published: null
+  accessed: '2026-12-03'
+  quote: Make all API requests over HTTPS.
+  id: signatures-1
+scopes:
+- id: tls
+  label: Stripe public API HTTPS
+  operation: tls
+  plane: data
+  applies_when: Stripe requires HTTPS for the public API. Its current TLS groups and certificate signatures remain unknown.
+  roles:
+  - server
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  - signatures-1
+  claims:
+  - role: server
+    capability: key_exchange
+    status: unknown
+    note: The API requires HTTPS. Its offered key exchange groups remain unverified.
+    source_refs:
+    - key-exchange-1
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Stripe requires HTTPS for the public API. Its current TLS groups and certificate signatures remain unknown.

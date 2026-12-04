@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "cloudflare-ssh"
 name: "Access for Infrastructure SSH proxy"
 kind: "cloud-service"
@@ -43,6 +43,89 @@ statements:
     accessed: "2026-12-03"
     kind: "status"
     quote: "The proxy defaults to post-quantum encryption across both ingress and egress SSH connections."
+headline_scope: ssh-server
+scope_sources:
+- url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
+  title: PQC in Cloudflare products · Cloudflare SSL/TLS docs
+  published: null
+  accessed: '2026-12-03'
+  quote: The proxy defaults to post-quantum encryption across both ingress and egress SSH connections.
+  id: key-exchange-1
+- url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
+  title: PQC in Cloudflare products · Cloudflare SSL/TLS docs
+  published: null
+  accessed: '2026-12-03'
+  quote: Host keys Not yet Short-lived certificates Not yet
+  id: signatures-1
+scopes:
+- id: ssh-server
+  label: SSH proxy ingress
+  operation: ssh
+  plane: data
+  applies_when: Cloudflare Access acting as the SSH proxy with a compatible endpoint on this leg.
+  roles:
+  - server
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  - signatures-1
+  claims:
+  - role: server
+    capability: key_exchange
+    status: pq-default
+    note: Cloudflare Access acting as the SSH proxy with a compatible endpoint on this leg.
+    basis: primary
+    since_version: null
+    algorithm: mlkem768x25519-sha256
+    source_refs:
+    - key-exchange-1
+  - role: server
+    capability: signatures
+    status: not-pq
+    note: Cloudflare Access acting as the SSH proxy with a compatible endpoint on this leg.
+    basis: primary
+    since_version: null
+    algorithm: null
+    source_refs:
+    - signatures-1
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
+- id: ssh-client
+  label: SSH proxy egress
+  operation: ssh
+  plane: data
+  applies_when: Cloudflare Access acting as the SSH proxy with a compatible endpoint on this leg.
+  roles:
+  - client
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  - signatures-1
+  claims:
+  - role: client
+    capability: key_exchange
+    status: pq-default
+    note: Cloudflare Access acting as the SSH proxy with a compatible endpoint on this leg.
+    basis: primary
+    since_version: null
+    algorithm: mlkem768x25519-sha256
+    source_refs:
+    - key-exchange-1
+  - role: client
+    capability: signatures
+    status: not-pq
+    note: Cloudflare Access acting as the SSH proxy with a compatible endpoint on this leg.
+    basis: primary
+    since_version: null
+    algorithm: null
+    source_refs:
+    - signatures-1
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Use compatible SSH endpoints on both sides of the Access proxy.

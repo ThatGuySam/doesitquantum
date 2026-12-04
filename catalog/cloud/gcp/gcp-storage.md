@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "gcp-storage"
 name: "Cloud Storage public API TLS"
 kind: "cloud-service"
@@ -53,6 +53,54 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "Because Google Cloud endpoints support this group, the handshake selects it, helping secure data in transit against retrospective decryption attacks."
+headline_scope: tls
+scope_sources:
+- url: https://docs.cloud.google.com/swift/post-quantum-cryptography
+  title: Post-quantum cryptography (PQC) support | Swift | Google Cloud Documentation
+  published: null
+  accessed: '2026-12-03'
+  quote: Because Google Cloud endpoints support this group, the handshake selects it
+  id: key-exchange-1
+- url: https://storage.googleapis.com/
+  title: observed handshake
+  published: '2026-12-03'
+  accessed: '2026-12-03'
+  quote: 'Negotiated TLS1.3 group: X25519MLKEM768'
+  id: key-exchange-2
+- url: https://storage.googleapis.com/
+  title: observed handshake
+  published: '2026-12-03'
+  accessed: '2026-12-03'
+  quote: 'Signature type: ecdsa_secp256r1_sha256'
+  id: signatures-1
+scopes:
+- id: tls
+  label: storage.googleapis.com HTTPS
+  operation: tls
+  plane: data
+  applies_when: The storage.googleapis.com HTTPS endpoint. Other storage frontends are separate.
+  roles:
+  - server
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  - key-exchange-2
+  - signatures-1
+  claims:
+  - role: server
+    capability: key_exchange
+    status: needs-info
+    note: The catalog records one negotiated hybrid handshake. The published Google Cloud wording does not identify a Storage-wide default.
+    basis: primary
+    since_version: null
+    algorithm: null
+    source_refs:
+    - key-exchange-1
+    - key-exchange-2
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Offer the hybrid group to storage.googleapis.com and verify the session for your client.

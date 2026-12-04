@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "azure-cli"
 name: "Azure CLI transport"
 kind: "cloud-service"
@@ -31,6 +31,50 @@ responsibility: "customer-configured"
 docs_url: "https://github.com/Azure/azure-cli/blob/dev/src/azure-cli/requirements.py3.windows.txt"
 docs_title: "Azure CLI Python dependencies for Windows"
 how_to_check: "Identify the TLS library bundled with the installed Azure CLI and verify the destination group."
+headline_scope: tls
+scope_sources:
+- url: https://github.com/Azure/azure-cli/blob/dev/src/azure-cli/requirements.py3.windows.txt
+  title: Azure CLI Python dependencies for Windows
+  published: null
+  accessed: '2026-12-03'
+  quote: urllib3==2.7.0
+  id: key-exchange-1
+scopes:
+- id: tls
+  label: Azure CLI outbound HTTPS
+  operation: tls
+  plane: data
+  applies_when: Identify the TLS library bundled with the installed Azure CLI and verify the destination group.
+  roles:
+  - client
+  role_coverage: complete
+  role_source_refs:
+  - key-exchange-1
+  claims:
+  - role: client
+    capability: key_exchange
+    status: unknown
+    note: The Windows package names urllib3 but leaves the installed client’s key share unverified.
+    source_refs:
+    - key-exchange-1
+  dependency_review:
+    key_exchange: partial
+    signatures: unreviewed
+  requirements:
+  - id: requirement-1
+    role: client
+    capability: key_exchange
+    group: urllib3
+    target: pypi/urllib3
+    version_constraint: 2.7.0 in the documented Windows dependency list
+    applies_when: Identify the TLS library bundled with the installed Azure CLI and verify the destination group.
+    feature: Installed Azure CLI HTTPS transport
+    source_refs:
+    - key-exchange-1
+    selection: selected
+    evaluation:
+      status: unresolved
+      note: The dependency list pins urllib3 but does not establish its linked TLS library or group policy.
 ---
 
 Identify the TLS library bundled with the installed Azure CLI and verify the destination group.

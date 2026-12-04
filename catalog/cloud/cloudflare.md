@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "cloudflare"
 name: "Cloudflare"
 kind: "cloud-service"
@@ -59,6 +59,20 @@ statements:
     accessed: "2026-12-03"
     kind: "status"
     quote: "Most internal connections have been migrated to X25519MLKEM768."
+headline_scope: provider-portfolio
+scopes:
+- id: provider-portfolio
+  label: Cloudflare product portfolio
+  operation: provider-portfolio
+  plane: data
+  applies_when: The provider’s cataloged products have individually assessed operations.
+  roles: []
+  role_coverage: unreviewed
+  claims: []
+  dependency_review:
+    key_exchange: unreviewed
+    signatures: unreviewed
+  requirements: []
 ---
 
 Cloudflare is not fully post-quantum because public edge authentication and part of its internal key exchange migration remain unfinished.
