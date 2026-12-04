@@ -1,8 +1,9 @@
 import { readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { publicEntry } from "./as-of"
-import { duplicateMatches } from "./duplicates"
+import { duplicateMatches, duplicateProblems } from "./duplicates"
 import { checkChangelog } from "./changelog"
+import { mergeProducts } from "./merge"
 import { loadMarkdownCatalog } from "./markdown"
 import { generateReadme } from "./readme"
 
@@ -10,9 +11,11 @@ const root = join(import.meta.dir, "..")
 const [command, ...args] = process.argv.slice(2)
 
 try {
-  if (!["validate", "convert", "duplicates:audit", "readme:apply", "readme:check"].includes(command ?? "") ||
-    args.some((arg) => arg !== "--strict-quotes")) {
-    throw new Error("Usage: bun scripts/catalog.ts validate|convert|duplicates:audit|readme:apply|readme:check [--strict-quotes]")
+  const merge = command === "duplicates:fix"
+  if (!["validate", "convert", "duplicates:audit", "duplicates:fix", "readme:apply", "readme:check"].includes(command ?? "") ||
+    (merge ? args.length !== 2 || !["--dry-run", "--apply"].includes(args[0] ?? "") :
+      args.some((arg) => arg !== "--strict-quotes"))) {
+    throw new Error("Usage: bun scripts/catalog.ts validate|convert|duplicates:audit|readme:apply|readme:check [--strict-quotes]\n       bun scripts/catalog.ts duplicates:fix --dry-run|--apply PLAN.json")
   }
   const { items, problems, warnings } = loadMarkdownCatalog(root, {
     strictQuotes: args.includes("--strict-quotes"),
@@ -21,9 +24,13 @@ try {
   if (problems.length) throw new Error(problems.join("\n"))
   if (command === "duplicates:audit") {
     console.log(JSON.stringify(duplicateMatches(items), null, 2))
+  } else if (merge) {
+    console.log(JSON.stringify(mergeProducts(root, items, args[1] ?? "", args[0] === "--apply"), null, 2))
   } else if (command === "convert") {
     console.log(JSON.stringify(items.map(({ entry }) => publicEntry(entry)), null, 2))
   } else {
+    const duplicates = duplicateProblems(root, items)
+    if (duplicates.length) throw new Error(duplicates.join("\n"))
     checkChangelog(root, items, process.env.CATALOG_BASE_SHA)
     if (command !== "validate") {
       const path = join(root, "README.md")

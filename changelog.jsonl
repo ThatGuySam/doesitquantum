@@ -743,3 +743,17 @@
 {"date":"2026-12-04","ecosystem":"tool","id":"libsodium","summary":"Automated catalog review: citation repair.","type":"corrected"}
 {"date":"2026-12-04","ecosystem":"cloud","id":"gcp-sdk","summary":"Automated catalog review: citation repair.","type":"corrected"}
 {"date":"2026-12-04","ecosystem":"cloud","id":"aws-rds-mysql","summary":"Automated catalog review: citation repair.","type":"corrected"}
+{"date": "2026-12-04", "type": "corrected", "ecosystem": "os", "id": "alma", "summary": "Consolidated release entries into one product. Historical assessments and source links are in the version notes."}
+{"date": "2026-12-04", "type": "corrected", "ecosystem": "os", "id": "alpine", "summary": "Consolidated release entries into one product. Historical assessments and source links are in the version notes."}
+{"date": "2026-12-04", "type": "corrected", "ecosystem": "os", "id": "amazon-linux", "summary": "Consolidated release entries into one product. Historical assessments and source links are in the version notes."}
+{"date": "2026-12-04", "type": "corrected", "ecosystem": "os", "id": "android", "summary": "Consolidated release entries into one product. Historical assessments and source links are in the version notes."}
+{"date": "2026-12-04", "type": "corrected", "ecosystem": "os", "id": "debian", "summary": "Consolidated release entries into one product. Historical assessments and source links are in the version notes."}
+{"date": "2026-12-04", "type": "corrected", "ecosystem": "os", "id": "fedora", "summary": "Moved the release-specific listing to a stable product route and retained its evidence and redirect."}
+{"date": "2026-12-04", "type": "corrected", "ecosystem": "os", "id": "ios", "summary": "Consolidated release entries into one product. Historical assessments and source links are in the version notes."}
+{"date": "2026-12-04", "type": "corrected", "ecosystem": "os", "id": "macos", "summary": "Consolidated release entries into one product. Historical assessments and source links are in the version notes."}
+{"date": "2026-12-04", "type": "corrected", "ecosystem": "os", "id": "rhel", "summary": "Consolidated release entries into one product. Historical assessments and source links are in the version notes."}
+{"date": "2026-12-04", "type": "corrected", "ecosystem": "os", "id": "rocky", "summary": "Consolidated release entries into one product. Historical assessments and source links are in the version notes."}
+{"date": "2026-12-04", "type": "corrected", "ecosystem": "os", "id": "ubuntu", "summary": "Consolidated release entries into one product. Historical assessments and source links are in the version notes."}
+{"date": "2026-12-04", "type": "corrected", "ecosystem": "os", "id": "windows", "summary": "Consolidated release entries into one product. Historical assessments and source links are in the version notes."}
+{"date": "2026-12-04", "type": "corrected", "ecosystem": "os", "id": "windows-server", "summary": "Consolidated release entries into one product. Historical assessments and source links are in the version notes."}
+{"date": "2026-12-04", "type": "corrected", "ecosystem": "tool", "id": "tls", "summary": "Consolidated release entries into one product. Historical assessments and source links are in the version notes."}

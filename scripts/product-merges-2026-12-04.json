@@ -1,0 +1,367 @@
+[
+  {
+    "target": "os/alma",
+    "name": "AlmaLinux",
+    "current": "os/alma-10",
+    "releases": [
+      {
+        "entry": "os/alma-8",
+        "version": "8",
+        "released": null,
+        "source": "https://wiki.almalinux.org/release-notes/"
+      },
+      {
+        "entry": "os/alma-9",
+        "version": "9",
+        "released": null,
+        "source": "https://wiki.almalinux.org/release-notes/"
+      },
+      {
+        "entry": "os/alma-10",
+        "version": "10.3",
+        "released": null,
+        "source": "https://wiki.almalinux.org/release-notes/",
+        "verified_green": [
+          "key_exchange"
+        ]
+      }
+    ]
+  },
+  {
+    "target": "os/alpine",
+    "name": "Alpine Linux",
+    "current": "os/alpine-3-24",
+    "releases": [
+      {
+        "entry": "os/alpine-3-20",
+        "version": "3.20",
+        "released": "2024-05-22",
+        "source": "https://alpinelinux.org/releases/"
+      },
+      {
+        "entry": "os/alpine-3-21",
+        "version": "3.21",
+        "released": "2024-12-05",
+        "source": "https://alpinelinux.org/releases/"
+      },
+      {
+        "entry": "os/alpine-3-22",
+        "version": "3.22",
+        "released": "2025-05-30",
+        "source": "https://alpinelinux.org/releases/"
+      },
+      {
+        "entry": "os/alpine-3-23",
+        "version": "3.23",
+        "released": "2025-12-03",
+        "source": "https://alpinelinux.org/releases/"
+      },
+      {
+        "entry": "os/alpine-3-24",
+        "version": "3.24",
+        "released": "2026-06-09",
+        "source": "https://alpinelinux.org/releases/"
+      }
+    ]
+  },
+  {
+    "target": "os/amazon-linux",
+    "name": "Amazon Linux",
+    "current": "os/amazon-linux-2023",
+    "releases": [
+      {
+        "entry": "os/amazon-linux-2",
+        "version": "2",
+        "released": null,
+        "source": "https://docs.aws.amazon.com/linux/al2023/ug/amzn2-al2023-ami.html"
+      },
+      {
+        "entry": "os/amazon-linux-2023",
+        "version": "2023.12",
+        "released": null,
+        "source": "https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes.html"
+      }
+    ]
+  },
+  {
+    "target": "os/android",
+    "name": "Android",
+    "current": "os/android-16",
+    "releases": [
+      {
+        "entry": "os/android-14",
+        "version": "14",
+        "released": null,
+        "source": "https://source.android.com/docs/setup/reference/build-numbers"
+      },
+      {
+        "entry": "os/android-15",
+        "version": "15",
+        "released": null,
+        "source": "https://source.android.com/docs/setup/reference/build-numbers"
+      },
+      {
+        "entry": "os/android-16",
+        "version": "16",
+        "released": null,
+        "source": "https://source.android.com/docs/setup/reference/build-numbers"
+      }
+    ]
+  },
+  {
+    "target": "os/debian",
+    "name": "Debian",
+    "current": "os/debian-13",
+    "releases": [
+      {
+        "entry": "os/debian-11",
+        "version": "11",
+        "released": null,
+        "source": "https://www.debian.org/releases/"
+      },
+      {
+        "entry": "os/debian-12",
+        "version": "12",
+        "released": null,
+        "source": "https://www.debian.org/releases/"
+      },
+      {
+        "entry": "os/debian-13",
+        "version": "13",
+        "released": "2025-08-09",
+        "source": "https://www.debian.org/releases/"
+      }
+    ]
+  },
+  {
+    "target": "os/fedora",
+    "name": "Fedora Linux",
+    "current": "os/fedora-45",
+    "releases": [
+      {
+        "entry": "os/fedora-45",
+        "version": "45",
+        "released": null,
+        "source": "https://fedoraproject.org/workstation/download/"
+      }
+    ]
+  },
+  {
+    "target": "os/ios",
+    "name": "iOS",
+    "current": "os/ios-26",
+    "releases": [
+      {
+        "entry": "os/ios-17",
+        "version": "17",
+        "released": null,
+        "source": "https://support.apple.com/en-us/100100"
+      },
+      {
+        "entry": "os/ios-18",
+        "version": "18",
+        "released": null,
+        "source": "https://support.apple.com/en-us/100100"
+      },
+      {
+        "entry": "os/ios-26",
+        "version": "26",
+        "released": null,
+        "source": "https://support.apple.com/en-us/100100"
+      }
+    ]
+  },
+  {
+    "target": "os/macos",
+    "name": "macOS",
+    "current": "os/macos-26",
+    "releases": [
+      {
+        "entry": "os/macos-13",
+        "version": "13",
+        "released": null,
+        "source": "https://support.apple.com/en-us/100100"
+      },
+      {
+        "entry": "os/macos-14",
+        "version": "14",
+        "released": null,
+        "source": "https://support.apple.com/en-us/100100"
+      },
+      {
+        "entry": "os/macos-15",
+        "version": "15",
+        "released": null,
+        "source": "https://support.apple.com/en-us/100100"
+      },
+      {
+        "entry": "os/macos-26",
+        "version": "26",
+        "released": null,
+        "source": "https://support.apple.com/en-us/100100"
+      }
+    ]
+  },
+  {
+    "target": "os/rhel",
+    "name": "Red Hat Enterprise Linux",
+    "current": "os/rhel-10",
+    "releases": [
+      {
+        "entry": "os/rhel-8",
+        "version": "8",
+        "released": null,
+        "source": "https://access.redhat.com/articles/3078"
+      },
+      {
+        "entry": "os/rhel-9",
+        "version": "9",
+        "released": null,
+        "source": "https://access.redhat.com/articles/3078"
+      },
+      {
+        "entry": "os/rhel-10",
+        "version": "10",
+        "released": null,
+        "source": "https://access.redhat.com/articles/3078"
+      }
+    ]
+  },
+  {
+    "target": "os/rocky",
+    "name": "Rocky Linux",
+    "current": "os/rocky-10",
+    "releases": [
+      {
+        "entry": "os/rocky-8",
+        "version": "8",
+        "released": null,
+        "source": "https://dl.rockylinux.org/pub/rocky/"
+      },
+      {
+        "entry": "os/rocky-9",
+        "version": "9",
+        "released": null,
+        "source": "https://dl.rockylinux.org/pub/rocky/"
+      },
+      {
+        "entry": "os/rocky-10",
+        "version": "10",
+        "released": null,
+        "source": "https://dl.rockylinux.org/pub/rocky/"
+      }
+    ]
+  },
+  {
+    "target": "os/ubuntu",
+    "name": "Ubuntu",
+    "current": "os/ubuntu-26-10",
+    "releases": [
+      {
+        "entry": "os/ubuntu-20-04",
+        "version": "20.04",
+        "released": null,
+        "source": "https://wiki.ubuntu.com/Releases"
+      },
+      {
+        "entry": "os/ubuntu-22-04",
+        "version": "22.04",
+        "released": null,
+        "source": "https://wiki.ubuntu.com/Releases"
+      },
+      {
+        "entry": "os/ubuntu-24-04",
+        "version": "24.04",
+        "released": null,
+        "source": "https://wiki.ubuntu.com/Releases"
+      },
+      {
+        "entry": "os/ubuntu-25-10",
+        "version": "25.10",
+        "released": null,
+        "source": "https://wiki.ubuntu.com/Releases"
+      },
+      {
+        "entry": "os/ubuntu-26-04",
+        "version": "26.04",
+        "released": null,
+        "source": "https://wiki.ubuntu.com/Releases"
+      },
+      {
+        "entry": "os/ubuntu-26-10",
+        "version": "26.10",
+        "released": null,
+        "source": "https://wiki.ubuntu.com/Releases"
+      }
+    ]
+  },
+  {
+    "target": "os/windows",
+    "name": "Windows",
+    "current": "os/windows-11-25h2",
+    "releases": [
+      {
+        "entry": "os/windows-10",
+        "version": "10",
+        "released": null,
+        "source": "https://learn.microsoft.com/en-us/windows/release-health/release-information"
+      },
+      {
+        "entry": "os/windows-11-23h2",
+        "version": "11 23H2",
+        "released": null,
+        "source": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information"
+      },
+      {
+        "entry": "os/windows-11-24h2",
+        "version": "11 24H2",
+        "released": null,
+        "source": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information"
+      },
+      {
+        "entry": "os/windows-11-25h2",
+        "version": "11 25H2",
+        "released": null,
+        "source": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information"
+      }
+    ]
+  },
+  {
+    "target": "os/windows-server",
+    "name": "Windows Server",
+    "current": "os/windows-server-2025",
+    "releases": [
+      {
+        "entry": "os/windows-server-2022",
+        "version": "2022",
+        "released": "2021-08-18",
+        "source": "https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info"
+      },
+      {
+        "entry": "os/windows-server-2025",
+        "version": "2025",
+        "released": "2024-11-01",
+        "source": "https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info"
+      }
+    ]
+  },
+  {
+    "target": "tool/tls",
+    "name": "TLS",
+    "current": "tool/tls-1-3",
+    "releases": [
+      {
+        "entry": "tool/tls-1-2",
+        "version": "1.2",
+        "released": null,
+        "source": "https://www.rfc-editor.org/info/rfc5246"
+      },
+      {
+        "entry": "tool/tls-1-3",
+        "version": "1.3",
+        "released": null,
+        "source": "https://www.rfc-editor.org/info/rfc8446"
+      }
+    ]
+  }
+]

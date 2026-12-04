@@ -58,8 +58,12 @@ export function duplicateMatches(items: CatalogItem[]): Match[] {
     if (!entry.parent) continue
     const parent = byKey.get(`${entry.ecosystem}/${entry.parent}`)
     const separator = entry.name.indexOf(":")
-    if (parent && separator >= 0 &&
-        normalize(entry.name.slice(0, separator)) === normalize(parent.entry.name)) {
+    const parentName = normalize(parent?.entry.name ?? "")
+    const vendor = normalize(entry.vendor ?? "")
+    const name = normalize(entry.name)
+    if (parent && ((separator >= 0 && normalize(entry.name.slice(0, separator)) === parentName) ||
+        (vendor && parentName.startsWith(vendor + " ") && name.startsWith(vendor + " ") &&
+          !name.startsWith(parentName + " ")))) {
       add(item, parent, "repeated parent prefix")
     }
   }

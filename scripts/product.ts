@@ -31,6 +31,9 @@ export interface VersionNote {
   scopes?: Scope[]
   headline_scope?: string
   statements?: Entry["statements"]
+  statement_hosts?: string[]
+  docs_url?: string
+  console_url?: string
 }
 
 export interface ProductFields {

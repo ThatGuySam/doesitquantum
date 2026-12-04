@@ -1,4 +1,5 @@
 import { assessEntry } from "../packages/cli/src/verdict"
+import { as_of } from "./as-of"
 import { assessCells, CELL_ROLES, cellLabel } from "./assessment"
 import { type CatalogItem, entryKey } from "./markdown"
 import { officialSources } from "./readme-sources"
@@ -67,9 +68,8 @@ function assessCatalog(items: CatalogItem[]) {
       ? undefined
       : (byKey.get(`${entry.ecosystem}/${entry.parent}`) ??
         (candidates.length === 1 ? candidates[0]?.entry : undefined))
-    const { keyExchange, signatures } = assessEntry(entry, entry.vendor ?? parent?.name ?? entry.name)
-    const headline = keyExchange.status === "not-applicable" ? signatures.status : keyExchange.status
-    return { ...item, parent, keyExchange, signatures, headline }
+    const { keyExchange, signatures, overallStatus } = assessEntry(entry, entry.vendor ?? parent?.name ?? entry.name)
+    return { ...item, parent, keyExchange, signatures, headline: overallStatus }
   })
 }
 
@@ -103,7 +103,7 @@ export function generateReadme(readme: string, items: CatalogItem[]): string {
   const keyExchangeCounts = new Map<Status, number>()
   const signatureCounts = new Map<Status, number>()
   const rows = assessments.map(({ entry, path, parent, keyExchange, signatures, headline }) => {
-    const products = productsByParent.get(entry)
+    const products = productsByParent.get(entry)?.filter(({ headline }) => headline !== "not-applicable")
     const provider = entry.kind === "cloud-service" && products?.length ? providerAnswer(products) : undefined
     const status = provider?.status ?? headline
     headlineCounts.set(status, (headlineCounts.get(status) ?? 0) + 1)
@@ -119,14 +119,17 @@ export function generateReadme(readme: string, items: CatalogItem[]): string {
     )
     const { scope_id, label, cells } = assessCells(entry)
     const states = CELL_ROLES.map((role) => cellLabel(role, cells[role].status))
-    const roles = scope_id
+    const roles = scope_id || entry.dependency_assessment
       ? `${text(label)} · ${states[0]} / ${states[1]} / [${states[2]}](${site}#dependencies)`
       : states[0] === "N/A" ? "Roles N/A" : "[Roles unknown](" + site + "#dependencies)"
     const row = [
       `- ${EMOJI[status]} **[${text(entry.name)}](${site})**`,
+      ...(entry.description ? [text(entry.description)] : []),
+      ...(entry.schema_version === 3 ? [`As of ${text(as_of(entry).version ?? "unknown")}`] : []),
       provider?.phrase ?? keyPhrase,
       signaturePhrase,
       roles,
+      ...(entry.applicability?.value === "not-applicable" ? [text(entry.applicability.reason)] : []),
       ...links,
       `[Entry](${urlPath(path)})`,
     ].join(" · ")
@@ -137,14 +140,16 @@ export function generateReadme(readme: string, items: CatalogItem[]): string {
   const lines = [
     `**${items.length} entries across ${groups.size} ecosystems.**`,
     "",
-    "The first icon marks the headline answer. Key exchange decides the answer, or signatures if key exchange is not applicable. Cloud provider headlines count products that are post-quantum by default. 📋 See products for signature status.",
+    "The first icon marks the headline answer. The answer follows key exchange, signatures for signing-only products, or runtime dependencies for products that inherit their status. Cloud provider headlines count applicable products that are post-quantum by default. 📋 See products for signature status.",
+    "",
+    "The counts cover applicable results. Rows within each group are ordered by when the status changed.",
     "",
     "Scoped roles are listed in Client / Server / Dependencies order. The third result links to the dependency evidence.",
     "",
     "| Status | Headline | Key exchange | Signatures |",
     "| --- | ---: | ---: | ---: |",
   ]
-  for (const status of Object.keys(STATUS_LABELS).filter(isStatus)) {
+  for (const status of Object.keys(STATUS_LABELS).filter(isStatus).filter((status) => status !== "not-applicable")) {
     lines.push(`| ${EMOJI[status]} ${STATUS_LABELS[status]} | ${headlineCounts.get(status) ?? 0} | ${keyExchangeCounts.get(status) ?? 0} | ${signatureCounts.get(status) ?? 0} |`)
   }
   lines.push(`| ${EMOJI.partly} Partly | ${headlineCounts.get("partly") ?? 0} | — | — |`)
@@ -157,7 +162,8 @@ export function generateReadme(readme: string, items: CatalogItem[]): string {
     const providers = Map.groupBy(group, ({ parent }) => parent)
     for (const [provider, entries] of [...providers].toSorted(([a], [b]) => compare(parentName(a), parentName(b)))) {
       if (provider) lines.push(`#### ${text(provider.name)}`, "")
-      for (const { row } of entries.toSorted((a, b) => compare(a.entry.name, b.entry.name) || compare(a.path, b.path))) {
+      for (const { row } of entries.toSorted((a, b) => (b.entry.status_changed ?? "").localeCompare(a.entry.status_changed ?? "") ||
+        compare(a.entry.name, b.entry.name) || compare(a.path, b.path))) {
         lines.push(row)
       }
       lines.push("")
