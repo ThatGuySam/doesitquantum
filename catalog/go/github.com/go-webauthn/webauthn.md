@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "github.com/go-webauthn/webauthn"
 name: "github.com/go-webauthn/webauthn"
 kind: "package"
@@ -32,6 +32,46 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: webauthn
+scope_sources:
+  - url: https://github.com/go-webauthn/webauthn
+    title: go-webauthn/webauthn repository description
+    published: null
+    accessed: '2026-12-03'
+    quote: FIDO2 Conformant WebAuthn and Passkey backend library for golang
+    id: key-exchange-1
+  - url: https://github.com/go-webauthn/webauthn/releases/tag/v0.18.0
+    title: go-webauthn/webauthn v0.18.0 release notes
+    published: '2026-08-27'
+    accessed: '2026-12-03'
+    quote: Cryptography with support for ML-DSA-44, ML-DSA-65, and ML-DSA-87 when used with go 1.27.
+    id: signatures-1
+scopes:
+  - id: webauthn
+    label: Go WebAuthn relying-party verification
+    operation: webauthn
+    plane: data
+    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: server
+        capability: signatures
+        status: pq-opt-in
+        note: Requires Go 1.27 and a compatible authenticator and credential policy.
+        basis: primary
+        since_version: v0.18.0
+        algorithm: ML-DSA-44, ML-DSA-65 and ML-DSA-87
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

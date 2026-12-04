@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "github.com/go-sql-driver/mysql"
 name: "github.com/go-sql-driver/mysql"
 kind: "package"
@@ -32,6 +32,46 @@ signatures:
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: database-auth
+scope_sources:
+  - url: https://raw.githubusercontent.com/go-sql-driver/mysql/master/auth.go
+    title: raw.githubusercontent.com · auth.go
+    published: null
+    accessed: '2026-12-03'
+    quote: RegisterServerPubKey registers a server RSA public key
+    id: key-exchange-1
+  - url: https://github.com/go-sql-driver/mysql
+    title: go-sql-driver/mysql repository description
+    published: null
+    accessed: '2026-12-03'
+    quote: Go MySQL Driver is a MySQL driver for Go's (golang) database/sql package
+    id: signatures-1
+scopes:
+  - id: database-auth
+    label: MySQL RSA authentication path
+    operation: database-auth
+    plane: data
+    applies_when: The driver’s RSA public-key password authentication path, separate from the TLS connection.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: not-pq
+        note: This applies to the driver’s RSA password wrapping. Its TLS connection inherits Go crypto/tls.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Review the package’s key exchange and signature paths where it is used.

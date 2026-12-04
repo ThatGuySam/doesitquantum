@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "github.com/cloudflare/odoh-go"
 name: "github.com/cloudflare/odoh-go"
 kind: "package"
@@ -37,6 +37,63 @@ signatures:
 summary: "Check ODoH HPKE encryption where this dependency is used."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: kem
+scope_sources:
+  - url: https://raw.githubusercontent.com/cloudflare/odoh-go/v1.0.0/odoh.go
+    title: ODoH Go 1.0.0 default HPKE suite
+    published: null
+    accessed: '2026-12-03'
+    quote: ODOH_DEFAULT_KEMID hpke.KEMID = hpke.DHKEM_X25519
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/cloudflare/odoh-go/v1.0.0/odoh.go
+    title: ODoH Go 1.0.0 default key construction
+    published: null
+    accessed: '2026-12-03'
+    quote: return CreateKeyPairFromSeed(ODOH_DEFAULT_KEMID, ODOH_DEFAULT_KDFID, ODOH_DEFAULT_AEADID, seed)
+    id: key-exchange-2
+  - url: https://github.com/cloudflare/odoh-go
+    title: cloudflare/odoh-go repository description
+    published: null
+    accessed: '2026-12-03'
+    quote: Oblivious DoH library in Go
+    id: signatures-1
+scopes:
+  - id: kem
+    label: Oblivious DoH message encryption
+    operation: kem
+    plane: data
+    applies_when: Check ODoH HPKE encryption where this dependency is used.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - signatures-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: not-pq
+        note: The v1.0.0 Oblivious DoH default HPKE suite uses classical X25519. This rating is for the package's default ODoH encryption.
+        basis: primary
+        since_version: null
+        algorithm: DHKEM(X25519)
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+      - role: local
+        capability: signatures
+        status: not-applicable
+        note: Check ODoH HPKE encryption where this dependency is used.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check ODoH HPKE encryption where this dependency is used.

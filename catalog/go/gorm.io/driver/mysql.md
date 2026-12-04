@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "gorm.io/driver/mysql"
 name: "gorm.io/driver/mysql"
 kind: "package"
@@ -32,6 +32,64 @@ signatures:
 summary: "Check go-sql-driver/mysql for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: tls
+scope_sources:
+  - url: https://github.com/go-gorm/mysql
+    title: go-gorm/mysql repository description
+    published: null
+    accessed: '2026-12-03'
+    quote: GORM mysql driver
+    id: key-exchange-1
+  - url: https://github.com/go-gorm/mysql
+    title: go-gorm/mysql repository description
+    published: null
+    accessed: '2026-12-03'
+    quote: GORM mysql driver
+    id: signatures-1
+  - id: registry-1
+    url: https://proxy.golang.org/gorm.io/driver/mysql/@v/v1.6.0.mod
+    title: gorm.io/driver/mysql v1.6.0 registry dependency declaration
+    quote: github.com/go-sql-driver/mysql v1.8.1
+    published: null
+    accessed: '2026-12-03'
+scopes:
+  - id: tls
+    label: GORM MySQL driver TLS
+    operation: tls
+    plane: data
+    applies_when: Check go-sql-driver/mysql for the effective algorithms.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - registry-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Inherits from go-sql-driver/mysql.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: mysql
+        target: go/github.com/go-sql-driver/mysql
+        version_constraint: v1.8.1
+        applies_when: Check go-sql-driver/mysql for the effective algorithms.
+        feature: Database connection driver
+        source_refs:
+          - registry-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The v1.6.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check go-sql-driver/mysql for the effective algorithms.

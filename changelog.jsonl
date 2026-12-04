@@ -594,3 +594,70 @@
 {"date":"2026-12-03","type":"corrected","id":"ml-dsa","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Local signature API."}
 {"date":"2026-12-03","type":"corrected","id":"pqcrypto-mldsa","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Local signature API."}
 {"date":"2026-12-03","type":"corrected","id":"slh-dsa","ecosystem":"crates","summary":"Reviewed Client, Server and Dependencies for Local signature API."}
+{"date":"2026-12-03","type":"corrected","id":"cloud.google.com/go/storage","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Cloud Storage Go HTTP client."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/aws/aws-sdk-go-v2","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for AWS SDK Go v2 outbound HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/aws/aws-sdk-go-v2/config","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for AWS Go SDK credential and service HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/aws/aws-sdk-go-v2/service/kms","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for AWS KMS Go API HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/aws/aws-sdk-go-v2/service/s3","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Amazon S3 Go API HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/charmbracelet/ssh","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Go wrapper SSH listener."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/gliderlabs/ssh","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Go wrapper SSH listener."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/btcsuite/btcd/btcec/v2","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Bitcoin secp256k1 cryptography."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/coreos/go-oidc/v3","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for OpenID Connect token verification."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/crewjam/saml","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for SAML signing and assertion encryption."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/cloudflare/odoh-go","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Oblivious DoH message encryption."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/open-quantum-safe/liboqs-go","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Go native liboqs wrapper."}
+{"date":"2026-12-03","type":"corrected","id":"golang.org/x/crypto","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for x/crypto SSH transport."}
+{"date":"2026-12-03","type":"corrected","id":"golang.org/x/crypto/ssh","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Go SSH client and server transport."}
+{"date":"2026-12-03","type":"corrected","id":"crypto/tls","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Go standard library TLS handshake."}
+{"date":"2026-12-03","type":"corrected","id":"go-crypto-tls","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Go standard library TLS handshake."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/quic-go/quic-go","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for QUIC handshake using Go TLS."}
+{"date":"2026-12-03","type":"corrected","id":"google.golang.org/grpc","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for gRPC with Go TLS credentials."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/refraction-networking/utls","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for uTLS outbound ClientHello profiles."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/go-sql-driver/mysql","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for MySQL RSA authentication path."}
+{"date":"2026-12-03","type":"corrected","id":"gorm.io/driver/mysql","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for GORM MySQL driver TLS."}
+{"date":"2026-12-03","type":"corrected","id":"gorm.io/driver/postgres","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for GORM PostgreSQL driver TLS."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/ethereum/go-ethereum","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Geth peer transport."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/go-webauthn/webauthn","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Go WebAuthn relying-party verification."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/miekg/dns","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for DNSSEC record signing and verification."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/markbates/goth","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Goth OAuth provider HTTPS."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/prometheus/client_golang","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Prometheus HTTP API client TLS."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/prometheus/common","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Prometheus common outbound HTTP TLS."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/sigstore/cosign/v3","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Cosign artifact signing."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/zitadel/oidc/v3","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for OIDC token signing and verification."}
+{"date":"2026-12-03","type":"corrected","id":"sigs.k8s.io/controller-runtime","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Controller Kubernetes API client TLS."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/aws/aws-sdk-go","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Outbound HTTPS client."}
+{"date":"2026-12-03","type":"corrected","id":"google.golang.org/api","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Outbound HTTPS client."}
+{"date":"2026-12-03","type":"corrected","id":"k8s.io/client-go","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Outbound HTTPS client."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/gin-gonic/gin","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Go HTTPS server."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/gofiber/fiber/v2","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Go HTTPS server."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/labstack/echo/v4","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Go HTTPS server."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/gorilla/websocket","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for HTTP/2 or WebSocket TLS endpoints."}
+{"date":"2026-12-03","type":"corrected","id":"golang.org/x/net","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for HTTP/2 or WebSocket TLS endpoints."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/go-redis/redis/v8","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for TLS database client connection."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/jackc/pgx/v5","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for TLS database client connection."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/jinzhu/gorm","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for TLS database client connection."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/jmoiron/sqlx","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for TLS database client connection."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/lib/pq","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for TLS database client connection."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/redis/go-redis/v9","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for TLS database client connection."}
+{"date":"2026-12-03","type":"corrected","id":"go.mongodb.org/mongo-driver","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for TLS database client connection."}
+{"date":"2026-12-03","type":"corrected","id":"go.mongodb.org/mongo-driver/v2","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for TLS database client connection."}
+{"date":"2026-12-03","type":"corrected","id":"gorm.io/gorm","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for TLS database client connection."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/docker/docker","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Docker daemon and registry TLS."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/dgrijalva/jwt-go","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Local JWT signing and verification."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/golang-jwt/jwt","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Local JWT signing and verification."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/golang-jwt/jwt/v4","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Local JWT signing and verification."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/golang-jwt/jwt/v5","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Local JWT signing and verification."}
+{"date":"2026-12-03","type":"corrected","id":"golang.org/x/oauth2","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Local OAuth token signing."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/go-jose/go-jose","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Local JOSE encryption and signatures."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/go-jose/go-jose/v4","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Local JOSE encryption and signatures."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/lestrrat-go/jwx/v2","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Local JOSE encryption and signatures."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/lestrrat-go/jwx/v3","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Local JOSE encryption and signatures."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/lestrrat-go/jwx/v4","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Local JOSE encryption and signatures."}
+{"date":"2026-12-03","type":"corrected","id":"filippo.io/age","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Local file encryption."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/ProtonMail/go-crypto","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Local file encryption."}
+{"date":"2026-12-03","type":"corrected","id":"crypto/mldsa","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"crypto/mlkem","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"crypto/x509","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/cloudflare/circl","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/decred/dcrd/dcrec/secp256k1/v4","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}
+{"date":"2026-12-03","type":"corrected","id":"github.com/tink-crypto/tink-go/v2","ecosystem":"go","summary":"Reviewed Client, Server and Dependencies for Local public-key cryptography APIs."}

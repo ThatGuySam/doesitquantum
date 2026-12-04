@@ -1,5 +1,5 @@
 ---
-schema_version: 1
+schema_version: 2
 id: "crypto/mlkem"
 name: "crypto/mlkem"
 kind: "package"
@@ -32,6 +32,55 @@ signatures:
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
+headline_scope: primitive-api
+scope_sources:
+  - url: https://go.dev/doc/go1.24#crypto-mlkem
+    title: go.dev · crypto-mlkem
+    published: null
+    accessed: '2026-12-03'
+    quote: ML-KEM-768 and ML-KEM-1024.
+    id: key-exchange-1
+  - url: https://raw.githubusercontent.com/golang/go/go1.24.0/src/crypto/mlkem/mlkem.go
+    title: raw.githubusercontent.com · mlkem.go
+    published: null
+    accessed: '2026-12-03'
+    quote: Package mlkem implements the quantum-resistant key encapsulation method
+    id: signatures-1
+scopes:
+  - id: primitive-api
+    label: Local public-key cryptography APIs
+    operation: primitive-api
+    plane: data
+    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: pq-opt-in
+        note: Go applications must call the ML-KEM API.
+        basis: primary
+        since_version: '1.24'
+        algorithm: ML-KEM-768 and ML-KEM-1024
+        source_refs:
+          - key-exchange-1
+      - role: local
+        capability: signatures
+        status: not-applicable
+        note: Check the recorded algorithm, minimum version and provider for the feature you use.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.
