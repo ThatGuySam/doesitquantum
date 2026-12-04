@@ -55,6 +55,18 @@ scope_sources:
     accessed: '2026-12-03'
     quote: 'enabled by default when Tectia Quantum Safe Edition license is installed:'
     id: key-exchange-1
+  - id: signature-evidence-1
+    url: https://docs.ssh.com/manuals/server-admin/66/serverauth-pk.html
+    title: 'Tectia Server 6.6: Server Authentication with Public Keys'
+    published: null
+    accessed: '2026-12-03'
+    quote: The server is authenticated with a digital signature based on an RSA, DSA, ECDSA or Ed25519 public-key algorithm.
+  - id: signature-evidence-2
+    url: https://docs.ssh.com/manuals/server-admin/70/serverauth-pk.html
+    title: 'Tectia Server 7.0: Server Authentication with Public Keys'
+    published: null
+    accessed: '2026-12-03'
+    quote: The server is authenticated with a digital signature based on an RSA, DSA, ECDSA or Ed25519 public-key algorithm.
 scopes:
   - id: ssh
     label: Quantum Safe Edition SSH listener
@@ -77,6 +89,16 @@ scopes:
         algorithm: Hybrid ECDH with a post-quantum KEM
         source_refs:
           - key-exchange-1
+      - role: server
+        capability: signatures
+        status: not-pq
+        note: The Tectia 6.6 and 7.0 administrator manuals list classical SSH host signatures for server authentication.
+        source_refs:
+          - signature-evidence-1
+          - signature-evidence-2
+        basis: primary
+        since_version: null
+        algorithm: RSA, DSA, ECDSA, Ed25519
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

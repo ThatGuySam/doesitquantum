@@ -72,6 +72,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: '"mlkem768x25519-sha256", 0, &kex_mlkem768'
     id: key-exchange-3
+  - id: signature-evidence-1
+    url: https://raw.githubusercontent.com/mkj/dropbear/DROPBEAR_2025.87/manpages/dropbearkey.1
+    title: Dropbear 2025.87 dropbearkey manual
+    published: null
+    accessed: '2026-12-03'
+    quote: \fIRSA\fR, \fIDSS\fR, \fIECDSA\fR, or \fIEd25519\fR format SSH private key
 scopes:
   - id: ssh
     label: Dropbear upstream SSH listener
@@ -97,6 +103,16 @@ scopes:
           - key-exchange-1
           - key-exchange-2
           - key-exchange-3
+      - role: server
+        capability: signatures
+        status: not-pq
+        note: The stock Dropbear SSH key utility documents classical private-key formats for the server and client. This rating covers SSH authentication
+          in the documented build.
+        source_refs:
+          - signature-evidence-1
+        basis: primary
+        since_version: null
+        algorithm: RSA, DSS, ECDSA, Ed25519
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

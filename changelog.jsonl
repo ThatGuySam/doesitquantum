@@ -723,3 +723,5 @@
 {"date":"2026-12-03","id":"aws-ssh","ecosystem":"cloud","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
 {"date":"2026-12-03","id":"gcp-storage","ecosystem":"cloud","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
 {"date":"2026-12-03","id":"secria-mail","ecosystem":"messaging","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
+{"date":"2026-12-03","id":"dropbear","ecosystem":"server","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
+{"date":"2026-12-03","id":"tectia-quantum-safe","ecosystem":"server","type":"corrected","summary":"Refined evidence and requirements for the reviewed operations."}
