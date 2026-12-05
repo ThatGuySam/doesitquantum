@@ -1,6 +1,6 @@
 # Site handoff for catalog schema 3
 
-The public catalog has 931 products and 45 former routes. The private site currently mirrors the Markdown reader under `src/catalog-source/`. Update that reader for v3 or build from the public converter. `bun run convert` in the catalog checkout returns the same array shape with the new fields.
+The public catalog has 923 products and 55 former routes. The private site currently mirrors the Markdown reader under `src/catalog-source/`. Update that reader for v3 or build from the public converter. `bun run convert` in the catalog checkout returns the same array shape with the new fields.
 
 | Site use | Catalog field |
 | --- | --- |

@@ -199,7 +199,7 @@ function checkRequirement(
   if (target === undefined
     ? !isRecord(external) || !nonEmpty(external.name) || !httpsUrl(external.url)
     : external !== undefined || !catalogKey(target)) {
-    problems.push(`${at}: expected a canonical target key or an external supplier with an HTTPS URL`)
+    problems.push(`${at}: expected a catalog target key or an external supplier with an HTTPS URL`)
   }
   if (!isRecord(evaluation) || !nonEmpty(evaluation.note) ||
     !["met", "setup", "blocked", "unresolved"].some((value) => value === evaluation.status)) {
@@ -284,6 +284,8 @@ export function checkScopes(entry: Record<string, unknown>, problems: string[]):
 
 export function requirementProblems(entries: Entry[]): string[] {
   const byKey = new Map(entries.map((entry) => [`${entry.ecosystem}/${entry.id}`, entry]))
+  const aliasKeys = new Map(entries.flatMap((entry) =>
+    (entry.aliases ?? []).map((alias) => [alias, `${entry.ecosystem}/${entry.id}`] as const)))
   const problems: string[] = []
   const edges = new Map<string, Set<string>>()
   for (const [key, entry] of byKey) {
@@ -293,14 +295,18 @@ export function requirementProblems(entries: Entry[]): string[] {
       for (const requirement of scope.requirements) {
         if (!("target" in requirement)) continue
         const at = `${key}#${scope.id}/${requirement.id}`
-        const supplier = byKey.get(requirement.target)
+        const resolved = aliasKeys.get(requirement.target) ?? requirement.target
+        const supplier = byKey.get(resolved)
         if (!supplier) {
           problems.push(`${at}: missing supplier ${requirement.target}`)
           continue
         }
-        targets.add(requirement.target)
+        targets.add(resolved)
         if (requirement.evaluation.status === "unresolved") continue
-        const sources = assessmentSources(supplier)
+        const boundVersion = requirement.evaluation.bound_version
+        const release = supplier.versions?.find(({ registry, version }) =>
+          registry === requirement.target && version === boundVersion)
+        const sources = assessmentSources(release ?? supplier)
         for (const ref of requirement.evaluation.source_refs) {
           const [owner, id] = qualified(ref)
           if (owner && !sources.has(id)) problems.push(`${at}: missing supplier source ${ref}`)

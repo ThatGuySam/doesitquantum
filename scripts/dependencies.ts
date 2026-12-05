@@ -30,16 +30,28 @@ function registryLink(target: string, fallback: string): string {
 }
 
 function registryFinding(edge: DirectDependency, target: Entry | undefined): WaitingOn {
-  const requested = /^(?:=\s*)?(v?\d+(?:\.\d+){1,3}(?:-[\w.-]+)?)$/.exec(edge.constraint)?.[1]
-  const installed = target?.latest_known_version
-  const bound = edge.usage === "runtime" && requested &&
-    installed && requested.replace(/^v/, "") === installed.replace(/^v/, "") ? installed : null
+  const requested = /^(?:=\s*)?(v?\d+(?:\.\d+){1,3}(?:[-+][\w.-]+)?)$/.exec(edge.constraint)?.[1]
+  const version = requested?.replace(/^v/, "")
+  const archive = version ? target?.versions?.find((item) =>
+    item.registry === edge.target && item.version.replace(/^v/, "") === version) : undefined
+  const historicCoordinate = target?.versions?.some((item) =>
+    item.registry === edge.target && item.registry !== target?.registry)
+  const installed = archive?.version ?? (historicCoordinate ? null : target?.latest_known_version)
+  const bound = edge.usage === "runtime" && version &&
+    installed && version === installed.replace(/^v/, "") ? installed : null
   let status: Status = "needs-info"
   if (bound && target) {
-    const evidence = target.key_exchange.status === "not-applicable" ? target.signatures : target.key_exchange
-    status = target.dependency_assessment?.status ??
-      (evidence.since_version || evidence.sources.some(({ url, quote }) => url.includes(bound) || quote?.includes(bound))
-        ? statusAtVersion(evidence, bound, ownStatus(target)) : "needs-info")
+    const evidenceSubject = archive ? { ...target, key_exchange: archive.key_exchange, signatures: archive.signatures } : target
+    const evidence = evidenceSubject.key_exchange.status === "not-applicable"
+      ? evidenceSubject.signatures : evidenceSubject.key_exchange
+    if (archive) {
+      status = statusAtVersion(evidence, bound, ownStatus(evidenceSubject))
+    } else {
+      const versioned = Boolean(evidence.since_version && /^v?\d+(?:\.\d+)*$/.test(evidence.since_version)) ||
+        evidence.sources.some(({ url, quote }) => url.includes(bound) || quote?.includes(bound))
+      status = target.dependency_assessment?.status ??
+        (versioned ? statusAtVersion(evidence, bound, ownStatus(target)) : "needs-info")
+    }
   }
   return {
     target: target ? `${target.ecosystem}/${target.id}` : edge.target,
@@ -49,7 +61,9 @@ function registryFinding(edge: DirectDependency, target: Entry | undefined): Wai
 }
 
 export function applyDependencyAssessments(entries: Entry[]) {
-  const byKey = new Map(entries.map((entry) => [`${entry.ecosystem}/${entry.id}`, entry]))
+  const byKey = new Map<string, Entry>(entries.flatMap((entry) =>
+    [`${entry.ecosystem}/${entry.id}`, ...(entry.aliases ?? []), ...(entry.versions ?? []).flatMap(({ registry }) =>
+      registry ? [registry] : [])].map((key) => [key, entry] as const)))
   const byCoordinate = new Map(entries.flatMap((entry) => entry.registry ? [[entry.registry, entry]] : []))
   const inherited = entries.filter((entry) =>
     entry.applicability?.value === "applicable" && entry.applicability.reason_code !== "direct" &&
@@ -66,7 +80,8 @@ export function applyDependencyAssessments(entries: Entry[]) {
       const findings = new Map<string, WaitingOn>()
       for (const edge of entry.dependencies ?? []) {
         const target = byCoordinate.get(edge.target) ?? byKey.get(edge.target)
-        if (target?.applicability?.value === "not-applicable") continue
+        if (target?.applicability?.value === "not-applicable" && !target.versions?.some((item) =>
+          item.registry === edge.target && item.applicability?.value === "applicable")) continue
         findings.set(`${edge.target} ${edge.constraint}`, registryFinding(edge, target))
       }
       const documented = new Map<string, WaitingOn>()

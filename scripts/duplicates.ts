@@ -50,11 +50,14 @@ export function duplicateMatches(items: CatalogItem[]): Match[] {
   }
   group(({ entry }) => {
     const name = releaseName(entry.name)
-    return normalize(entry.ecosystem === "go" && name.includes("/") ? name.replace(/^go /i, "") : name)
+    if (entry.ecosystem !== "go" || !name.includes("/")) return normalize(name)
+    return normalize(name.replace(/^go /i, "").replace(/(?:\/v\d+|\.v\d+)$/i, ""))
   }, "normalized product name")
   group(({ entry }) => entry.vendor && (entry.upstream_url || entry.docs_url)
     ? `${normalize(entry.vendor)} ${upstream(entry.upstream_url ?? entry.docs_url ?? "")}` : null, "same vendor and upstream URL")
   group(({ entry }) => entry.registry ?? registryCoordinate(entry.ecosystem, entry.id), "registry coordinate")
+  group(({ entry }) => entry.ecosystem === "go"
+    ? entry.id.replace(/(?:\/v\d+|\.v\d+)$/i, "") : null, "Go module release family")
   const byKey = new Map(items.map((item) => [entryKey(item.entry), item]))
   for (const item of items) {
     const { entry } = item

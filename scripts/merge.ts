@@ -45,6 +45,9 @@ function versionNote(entry: Entry, release: Release): VersionNote {
     ...(entry.statements && { statements: entry.statements, statement_hosts: entry.statement_hosts }),
     ...(entry.docs_url && { docs_url: entry.docs_url }),
     ...(entry.console_url && { console_url: entry.console_url }),
+    ...(entry.registry && { registry: entry.registry }),
+    ...(entry.dependencies && { dependencies: entry.dependencies }),
+    ...(entry.applicability && { applicability: entry.applicability }),
   }
 }
 

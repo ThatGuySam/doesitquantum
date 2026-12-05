@@ -1,10 +1,10 @@
 # Applicability review on 2026-12-04
 
-The starting catalog at `06e69e4` had 962 entries. Both capabilities were marked not applicable on 438 of them. The new catalog has 931 entries and 246 remain not applicable. The brief's 532 is not the count in this checkout. The original key-exchange column alone had 509 N/A results, including signing-only products.
+The starting catalog at `06e69e4` had 962 entries. Both capabilities were marked not applicable on 438 of them. The new catalog has 923 entries and 246 remain not applicable. The brief's 532 is not the count in this checkout. The original key-exchange column alone had 509 N/A results, including signing-only products.
 
 Registry metadata was fetched for the five package ecosystems. Of 432 previously inapplicable registry entries, 432 have a saved dependency list, including empty lists where the registry or manifest lists no applicable dependency declarations for review. Non-registry products were checked against their published architecture or documentation. Registry version metadata does not always prove runtime use or the selected version.
 
-184 entries now take their answer from dependencies. Their own client and server cells remain N/A. All 184 currently need more information about runtime use, the selected version, or that version's status. Direct networking products are applicable even when the operation uses plain sockets or symmetric protection.
+182 entries now take their answer from dependencies. Their own client and server cells remain N/A. All 182 currently need more information about runtime use, the selected version, or that version's status. Direct networking products are applicable even when the operation uses plain sockets or symmetric protection.
 
 ## Counts by ecosystem
 
@@ -13,7 +13,7 @@ Registry metadata was fetched for the five package ecosystems. Of 432 previously
 | cloud | 95 | 95 | 3 | 0 | 0 | 95 | 4 |
 | crates | 141 | 141 | 102 | 30 | 70 | 141 | 141 |
 | crypto | 34 | 34 | 0 | 0 | 0 | 34 | 10 |
-| go | 136 | 135 | 69 | 30 | 39 | 135 | 135 |
+| go | 136 | 127 | 69 | 30 | 37 | 127 | 127 |
 | messaging | 7 | 7 | 0 | 0 | 0 | 7 | 1 |
 | npm | 141 | 141 | 99 | 72 | 27 | 141 | 141 |
 | os | 45 | 16 | 0 | 0 | 0 | 16 | 14 |
@@ -24,7 +24,7 @@ Registry metadata was fetched for the five package ecosystems. Of 432 previously
 | tool | 49 | 48 | 1 | 0 | 0 | 48 | 29 |
 | vpn | 12 | 12 | 0 | 0 | 0 | 12 | 6 |
 | web | 1 | 1 | 0 | 0 | 0 | 1 | 0 |
-| **Total** | **962** | **931** | **438** | **246** | **184** | **931** | **781** |
+| **Total** | **962** | **923** | **438** | **246** | **182** | **923** | **773** |
 
 ## Counts by reason
 
@@ -38,9 +38,9 @@ The previous schema had no reason codes. The before column assigns a comparable 
 | `platform-binary-of-parent` | 1 | 1 |
 | `symmetric-or-hash-only` | 2 | 0 |
 | Applicable or unresolved without a reason code | 524 | 0 |
-| `direct` | — | 329 |
-| `dependency` | — | 201 |
-| `unreviewed` | — | 155 |
+| `direct` | — | 324 |
+| `dependency` | — | 199 |
+| `unreviewed` | — | 154 |
 
 ## Reason samples
 
@@ -119,11 +119,10 @@ No current entries.
 ### dependency
 
 - A documented dependency provides network or public-key operations. Check [crates/backtrace](https://crates.io/crates/backtrace) at `^0.3.58`. [crates/tokio](../../catalog/crates/tokio.md)
+- A documented dependency provides network or public-key operations. Check [go/github.com/gkampitakis/go-snaps](https://pkg.go.dev/github.com/gkampitakis/go-snaps) at `v0.5.15`. [go/github.com/onsi/ginkgo](../../catalog/go/github.com/onsi/ginkgo.md)
 - A documented dependency provides network or public-key operations. Check [go/github.com/awnumar/memcall](https://pkg.go.dev/github.com/awnumar/memcall) at `v0.4.0`. [go/github.com/awnumar/memguard](../../catalog/go/github.com/awnumar/memguard.md)
 - A documented dependency provides network or public-key operations. Check [go/github.com/gabriel-vasile/mimetype](https://pkg.go.dev/github.com/gabriel-vasile/mimetype) at `v1.4.16`. [go/github.com/go-playground/validator/v10](../../catalog/go/github.com/go-playground/validator/v10.md)
 - A documented dependency provides network or public-key operations. Check [go/golang.org/x/mod](https://pkg.go.dev/golang.org/x/mod) at `v0.4.2`. [go/github.com/golang/mock](../../catalog/go/github.com/golang/mock.md)
-- A documented dependency provides network or public-key operations. Check [go/github.com/go-task/slim-sprig](https://pkg.go.dev/github.com/go-task/slim-sprig) at `v0.0.0-20210107165309-348f09dbbbc0`. [go/github.com/onsi/ginkgo](../../catalog/go/github.com/onsi/ginkgo.md)
-- A documented dependency provides network or public-key operations. Check [go/github.com/gkampitakis/go-snaps](https://pkg.go.dev/github.com/gkampitakis/go-snaps) at `v0.5.15`. [go/github.com/onsi/ginkgo/v2](../../catalog/go/github.com/onsi/ginkgo/v2.md)
 - A documented dependency provides network or public-key operations. Check [go/go.yaml.in/yaml/v3](https://pkg.go.dev/go.yaml.in/yaml/v3) at `v3.0.5`. [go/github.com/onsi/gomega](../../catalog/go/github.com/onsi/gomega.md)
 - A documented dependency provides network or public-key operations. Check [go/github.com/andybalholm/cascadia](https://pkg.go.dev/github.com/andybalholm/cascadia) at `v1.3.5`. [go/github.com/puerkitobio/goquery](../../catalog/go/github.com/puerkitobio/goquery.md)
 - A documented dependency provides network or public-key operations. Check [go/github.com/go-openapi/spec](https://pkg.go.dev/github.com/go-openapi/spec) at `v0.20.4`. [go/github.com/swaggo/swag](../../catalog/go/github.com/swaggo/swag.md)
@@ -138,6 +137,7 @@ No current entries.
 - A documented dependency provides network or public-key operations. Check [pypi/anyio](https://doesitquantum.com/pypi/anyio/) at `>=4.1.0`. [pypi/fastapi](../../catalog/pypi/fastapi.md)
 - A documented dependency provides network or public-key operations. Check [pypi/grpcio](https://doesitquantum.com/pypi/grpcio/) at `<2.0.0,>=1.59.0`. [pypi/googleapis-common-protos](../../catalog/pypi/googleapis-common-protos.md)
 - A documented dependency provides network or public-key operations. Check [pypi/googleapis-common-protos](https://doesitquantum.com/pypi/googleapis-common-protos/) at `>=1.5.5`. [pypi/grpcio-status](../../catalog/pypi/grpcio-status.md)
+- A documented dependency provides network or public-key operations. Check [pypi/flit-core](https://pypi.org/project/flit-core) at `<5,>=3.4`. [pypi/markdown-it-py](../../catalog/pypi/markdown-it-py.md)
 
 ### unreviewed
 
@@ -207,7 +207,7 @@ Each ecosystem shows up to 20 formerly inapplicable entries. Entries with a chan
 - needs-info · `unreviewed` · [go/github.com/json-iterator/go](../../catalog/go/github.com/json-iterator/go.md)
 - needs-info · `unreviewed` · [go/github.com/olekukonko/tablewriter](../../catalog/go/github.com/olekukonko/tablewriter.md)
 - needs-info · `dependency` · [go/github.com/onsi/ginkgo](../../catalog/go/github.com/onsi/ginkgo.md)
-- needs-info · `dependency` · [go/github.com/onsi/ginkgo/v2](../../catalog/go/github.com/onsi/ginkgo/v2.md)
+- needs-info · `dependency` · [go/github.com/onsi/ginkgo](../../catalog/go/github.com/onsi/ginkgo.md)
 - needs-info · `dependency` · [go/github.com/onsi/gomega](../../catalog/go/github.com/onsi/gomega.md)
 - needs-info · `dependency` · [go/github.com/puerkitobio/goquery](../../catalog/go/github.com/puerkitobio/goquery.md)
 - needs-info · `unreviewed` · [go/github.com/rs/zerolog](../../catalog/go/github.com/rs/zerolog.md)

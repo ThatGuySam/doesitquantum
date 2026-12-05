@@ -2,63 +2,76 @@
 schema_version: 3
 description: This Go library creates, parses, signs, and validates JSON Web Tokens.
 description_source: https://github.com/golang-jwt/jwt
-latest_known_version: v3.2.2+incompatible
-latest_known_version_source: https://proxy.golang.org/github.com/golang-jwt/jwt/@latest
+latest_known_version: v5.4.0
+latest_known_version_source: https://proxy.golang.org/github.com/golang-jwt/jwt/v5/@latest
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-03
 applicability:
   value: applicable
   reason_code: direct
   reason: The product has documented network or public-key operations.
-aliases: []
-registry: go/github.com/golang-jwt/jwt
+aliases:
+  - go/github.com/golang-jwt/jwt/v4
+  - go/github.com/golang-jwt/jwt/v5
+registry: go/github.com/golang-jwt/jwt/v5
 dependencies: []
-id: "github.com/golang-jwt/jwt"
-name: "github.com/golang-jwt/jwt"
-kind: "package"
-ecosystem: "go"
-vendor: "golang-jwt"
+id: github.com/golang-jwt/jwt
+name: golang-jwt
+kind: package
+ecosystem: go
+vendor: golang-jwt
 parent: null
-uses_public_key_crypto: "yes"
+uses_public_key_crypto: yes
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://github.com/golang-jwt/jwt"
-      title: "golang-jwt/jwt repository description"
+    - url: https://github.com/golang-jwt/jwt
+      title: golang-jwt/jwt repository description
       published: null
-      accessed: "2026-12-03"
-      quote: "Go implementation of JSON Web Tokens (JWT)."
+      accessed: 2026-12-03
+      quote: Go implementation of JSON Web Tokens (JWT).
 signatures:
-  status: "not-pq"
+  status: not-pq
   since_version: null
   algorithm: null
-  note: "The legacy module line uses classical and symmetric algorithm implementations."
+  note: The bundled supported methods are classical or symmetric and ML-DSA is tracked in issue 508.
   sources:
-    - url: "https://raw.githubusercontent.com/golang-jwt/jwt/v3.2.2/rsa.go"
-      title: "raw.githubusercontent.com · rsa.go"
+    - url: https://raw.githubusercontent.com/golang-jwt/jwt/v5.3.1/ed25519.go
+      title: raw.githubusercontent.com · ed25519.go
       published: null
-      accessed: "2026-12-03"
-      quote: "SigningMethodRS256"
-summary: "Check JWT signature algorithm selection where this dependency is used."
-last_verified: "2026-12-03"
-confidence: "primary"
+      accessed: 2026-12-03
+      quote: SigningMethodEdDSA
+    - url: https://github.com/golang-jwt/jwt/issues/508
+      title: Open upstream tracker
+      published: 2026-05-07
+      accessed: 2026-12-03
+      quote: Support for ML-DSA (FIPS-204) post-quantum signing algorithm
+summary: Check JWT signature algorithm selection where this dependency is used.
+last_verified: 2026-12-03
+confidence: primary
 headline_scope: token-signing
 scope_sources:
   - url: https://github.com/golang-jwt/jwt
     title: golang-jwt/jwt repository description
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Go implementation of JSON Web Tokens (JWT).
     id: key-exchange-1
-  - url: https://raw.githubusercontent.com/golang-jwt/jwt/v3.2.2/rsa.go
-    title: raw.githubusercontent.com · rsa.go
+  - url: https://raw.githubusercontent.com/golang-jwt/jwt/v5.3.1/ed25519.go
+    title: raw.githubusercontent.com · ed25519.go
     published: null
-    accessed: '2026-12-03'
-    quote: SigningMethodRS256
+    accessed: 2026-12-03
+    quote: SigningMethodEdDSA
     id: signatures-1
+  - url: https://github.com/golang-jwt/jwt/issues/508
+    title: Open upstream tracker
+    published: 2026-05-07
+    accessed: 2026-12-03
+    quote: Support for ML-DSA (FIPS-204) post-quantum signing algorithm
+    id: signatures-2
 scopes:
   - id: token-signing
     label: Local JWT signing and verification
@@ -71,20 +84,252 @@ scopes:
     role_source_refs:
       - key-exchange-1
       - signatures-1
+      - signatures-2
     claims:
       - role: local
         capability: signatures
         status: not-pq
-        note: The legacy module line uses classical and symmetric algorithm implementations.
+        note: The bundled supported methods are classical or symmetric and ML-DSA is tracked in issue 508.
         basis: primary
         since_version: null
         algorithm: null
         source_refs:
           - signatures-1
+          - signatures-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+versions:
+  - version: v3.2.2+incompatible
+    released: 2021-07-30
+    source: https://proxy.golang.org/github.com/golang-jwt/jwt/@latest
+    key_exchange:
+      status: not-applicable
+      since_version: null
+      algorithm: null
+      note: ""
+      sources:
+        - url: https://github.com/golang-jwt/jwt
+          title: golang-jwt/jwt repository description
+          published: null
+          accessed: 2026-12-03
+          quote: Go implementation of JSON Web Tokens (JWT).
+    signatures:
+      status: not-pq
+      since_version: null
+      algorithm: null
+      note: The legacy module line uses classical and symmetric algorithm implementations.
+      sources:
+        - url: https://raw.githubusercontent.com/golang-jwt/jwt/v3.2.2/rsa.go
+          title: raw.githubusercontent.com · rsa.go
+          published: null
+          accessed: 2026-12-03
+          quote: SigningMethodRS256
+    summary: Check JWT signature algorithm selection where this dependency is used.
+    scopes:
+      - id: token-signing
+        label: Local JWT signing and verification
+        operation: token-signing
+        plane: data
+        applies_when: Check JWT signature algorithm selection where this dependency is used.
+        roles:
+          - local
+        role_coverage: complete
+        role_source_refs:
+          - key-exchange-1
+          - signatures-1
+        claims:
+          - role: local
+            capability: signatures
+            status: not-pq
+            note: The legacy module line uses classical and symmetric algorithm implementations.
+            basis: primary
+            since_version: null
+            algorithm: null
+            source_refs:
+              - signatures-1
+        dependency_review:
+          key_exchange: unreviewed
+          signatures: unreviewed
+        requirements: []
+    headline_scope: token-signing
+    scope_sources:
+      - url: https://github.com/golang-jwt/jwt
+        title: golang-jwt/jwt repository description
+        published: null
+        accessed: 2026-12-03
+        quote: Go implementation of JSON Web Tokens (JWT).
+        id: key-exchange-1
+      - url: https://raw.githubusercontent.com/golang-jwt/jwt/v3.2.2/rsa.go
+        title: raw.githubusercontent.com · rsa.go
+        published: null
+        accessed: 2026-12-03
+        quote: SigningMethodRS256
+        id: signatures-1
+    registry: go/github.com/golang-jwt/jwt
+    dependencies: []
+    applicability:
+      value: applicable
+      reason_code: direct
+      reason: The product has documented network or public-key operations.
+  - version: v4.5.2
+    released: 2025-03-21
+    source: https://proxy.golang.org/github.com/golang-jwt/jwt/v4/@latest
+    key_exchange:
+      status: not-applicable
+      since_version: null
+      algorithm: null
+      note: ""
+      sources:
+        - url: https://github.com/golang-jwt/jwt
+          title: golang-jwt/jwt repository description
+          published: null
+          accessed: 2026-12-03
+          quote: Go implementation of JSON Web Tokens (JWT).
+    signatures:
+      status: not-pq
+      since_version: null
+      algorithm: null
+      note: The v4 bundled signature implementations are classical and symmetric.
+      sources:
+        - url: https://raw.githubusercontent.com/golang-jwt/jwt/v4.5.2/ed25519.go
+          title: raw.githubusercontent.com · ed25519.go
+          published: null
+          accessed: 2026-12-03
+          quote: SigningMethodEdDSA
+    summary: Check JWT signature algorithm selection where this dependency is used.
+    scopes:
+      - id: token-signing
+        label: Local JWT signing and verification
+        operation: token-signing
+        plane: data
+        applies_when: Check JWT signature algorithm selection where this dependency is used.
+        roles:
+          - local
+        role_coverage: complete
+        role_source_refs:
+          - key-exchange-1
+          - signatures-1
+        claims:
+          - role: local
+            capability: signatures
+            status: not-pq
+            note: The v4 bundled signature implementations are classical and symmetric.
+            basis: primary
+            since_version: null
+            algorithm: null
+            source_refs:
+              - signatures-1
+        dependency_review:
+          key_exchange: unreviewed
+          signatures: unreviewed
+        requirements: []
+    headline_scope: token-signing
+    scope_sources:
+      - url: https://github.com/golang-jwt/jwt
+        title: golang-jwt/jwt repository description
+        published: null
+        accessed: 2026-12-03
+        quote: Go implementation of JSON Web Tokens (JWT).
+        id: key-exchange-1
+      - url: https://raw.githubusercontent.com/golang-jwt/jwt/v4.5.2/ed25519.go
+        title: raw.githubusercontent.com · ed25519.go
+        published: null
+        accessed: 2026-12-03
+        quote: SigningMethodEdDSA
+        id: signatures-1
+    registry: go/github.com/golang-jwt/jwt/v4
+    dependencies: []
+    applicability:
+      value: applicable
+      reason_code: direct
+      reason: The product has documented network or public-key operations.
+  - version: v5.4.0
+    released: 2026-11-30
+    source: https://proxy.golang.org/github.com/golang-jwt/jwt/v5/@latest
+    key_exchange:
+      status: not-applicable
+      since_version: null
+      algorithm: null
+      note: ""
+      sources:
+        - url: https://github.com/golang-jwt/jwt
+          title: golang-jwt/jwt repository description
+          published: null
+          accessed: 2026-12-03
+          quote: Go implementation of JSON Web Tokens (JWT).
+    signatures:
+      status: not-pq
+      since_version: null
+      algorithm: null
+      note: The bundled supported methods are classical or symmetric and ML-DSA is tracked in issue 508.
+      sources:
+        - url: https://raw.githubusercontent.com/golang-jwt/jwt/v5.3.1/ed25519.go
+          title: raw.githubusercontent.com · ed25519.go
+          published: null
+          accessed: 2026-12-03
+          quote: SigningMethodEdDSA
+        - url: https://github.com/golang-jwt/jwt/issues/508
+          title: Open upstream tracker
+          published: 2026-05-07
+          accessed: 2026-12-03
+          quote: Support for ML-DSA (FIPS-204) post-quantum signing algorithm
+    summary: Check JWT signature algorithm selection where this dependency is used.
+    scopes:
+      - id: token-signing
+        label: Local JWT signing and verification
+        operation: token-signing
+        plane: data
+        applies_when: Check JWT signature algorithm selection where this dependency is used.
+        roles:
+          - local
+        role_coverage: complete
+        role_source_refs:
+          - key-exchange-1
+          - signatures-1
+          - signatures-2
+        claims:
+          - role: local
+            capability: signatures
+            status: not-pq
+            note: The bundled supported methods are classical or symmetric and ML-DSA is tracked in issue 508.
+            basis: primary
+            since_version: null
+            algorithm: null
+            source_refs:
+              - signatures-1
+              - signatures-2
+        dependency_review:
+          key_exchange: unreviewed
+          signatures: unreviewed
+        requirements: []
+    headline_scope: token-signing
+    scope_sources:
+      - url: https://github.com/golang-jwt/jwt
+        title: golang-jwt/jwt repository description
+        published: null
+        accessed: 2026-12-03
+        quote: Go implementation of JSON Web Tokens (JWT).
+        id: key-exchange-1
+      - url: https://raw.githubusercontent.com/golang-jwt/jwt/v5.3.1/ed25519.go
+        title: raw.githubusercontent.com · ed25519.go
+        published: null
+        accessed: 2026-12-03
+        quote: SigningMethodEdDSA
+        id: signatures-1
+      - url: https://github.com/golang-jwt/jwt/issues/508
+        title: Open upstream tracker
+        published: 2026-05-07
+        accessed: 2026-12-03
+        quote: Support for ML-DSA (FIPS-204) post-quantum signing algorithm
+        id: signatures-2
+    registry: go/github.com/golang-jwt/jwt/v5
+    dependencies: []
+    applicability:
+      value: applicable
+      reason_code: direct
+      reason: The product has documented network or public-key operations.
 ---
 
 Check JWT signature algorithm selection where this dependency is used.

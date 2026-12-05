@@ -950,3 +950,10 @@
 {"date":"2026-12-04","type":"corrected","ecosystem":"pypi","id":"yarl","summary":"Updated overall applicability. The runtime dependency or the status of its selected version needs review."}
 {"date":"2026-12-04","type":"corrected","ecosystem":"crates","id":"zerocopy","summary":"Updated overall applicability. The runtime dependency or the status of its selected version needs review."}
 {"date":"2026-12-04","type":"corrected","ecosystem":"pypi","id":"zipp","summary":"Updated overall applicability. The runtime dependency or the status of its selected version needs review."}
+{"date":"2026-12-04","type":"corrected","ecosystem":"go","id":"github.com/go-jose/go-jose","summary":"Combined Go module major releases under one route and retained the registry coordinates and evidence for each release."}
+{"date":"2026-12-04","type":"status","ecosystem":"go","id":"github.com/go-jose/go-jose","capability":"signatures","from":"not-pq","to":"pq-opt-in","summary":"The product headline now uses the latest cataloged module release."}
+{"date":"2026-12-04","type":"corrected","ecosystem":"go","id":"github.com/golang-jwt/jwt","summary":"Combined Go module major releases under one route and retained the registry coordinates and evidence for each release."}
+{"date":"2026-12-04","type":"corrected","ecosystem":"go","id":"github.com/lestrrat-go/jwx","summary":"Combined Go module major releases under one route and retained the registry coordinates and evidence for each release."}
+{"date":"2026-12-04","type":"corrected","ecosystem":"go","id":"github.com/onsi/ginkgo","summary":"Combined Go module major releases under one route and retained the registry coordinates and evidence for each release."}
+{"date":"2026-12-04","type":"corrected","ecosystem":"go","id":"go.mongodb.org/mongo-driver","summary":"Combined Go module major releases under one route and retained the registry coordinates and evidence for each release."}
+{"date":"2026-12-04","type":"corrected","ecosystem":"go","id":"gopkg.in/yaml","summary":"Combined Go module major releases under one route and retained the registry coordinates and evidence for each release."}

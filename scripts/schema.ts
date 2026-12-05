@@ -1,6 +1,6 @@
 import { isCatalogId, matchesSegment, SLUG } from "./identity"
 import { checkScopes, type Scope } from "./assessment"
-import { checkProduct, type DependencyAssessment, type ProductFields } from "./product"
+import { checkProduct, checkRegistryMetadata, type DependencyAssessment, type ProductFields } from "./product"
 
 /** Status wording for the public catalog and generated README.
  * @public
@@ -370,6 +370,7 @@ export function entryProblems(value: unknown): string[] {
           seen.add(version.version)
           checkCapability(`${at}.key_exchange`, version.key_exchange, problems)
           checkCapability(`${at}.signatures`, version.signatures, problems)
+          checkRegistryMetadata(version, problems, `${at}.`)
           checkScopes(version, problems)
           checkStatements({ ...value, ...version, statements: version.statements }, problems)
         })

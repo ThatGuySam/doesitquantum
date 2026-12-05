@@ -34,6 +34,9 @@ export interface VersionNote {
   statement_hosts?: string[]
   docs_url?: string
   console_url?: string
+  registry?: string
+  dependencies?: DirectDependency[]
+  applicability?: Applicability
 }
 
 export interface ProductFields {
@@ -78,7 +81,7 @@ export function plainSentence(value: unknown): value is string {
 
 export function checkProduct(value: Record<string, unknown>, problems: string[]) {
   const { description, description_source, latest_known_version, latest_known_version_source,
-    latest_known_version_checked, status_changed, applicability, aliases, dependencies } = value
+    latest_known_version_checked, status_changed, applicability, aliases } = value
   if (description === null ? description_source !== null :
     !plainSentence(description) || /\b(?:post[- ]quantum|quantum[- ]safe|not applicable|needs (?:setup|info))\b/i.test(description) ||
     !httpsUrl(description_source)) {
@@ -107,10 +110,17 @@ export function checkProduct(value: Record<string, unknown>, problems: string[])
     problems.push("aliases: expected unique former ecosystem/id paths")
   }
   if (value.upstream_url !== undefined && !httpsUrl(value.upstream_url)) problems.push("upstream_url: expected HTTPS")
-  if (value.registry !== undefined && !catalogKey(value.registry)) problems.push("registry: expected ecosystem/coordinate")
+  checkRegistryMetadata(value, problems)
+}
+
+export function checkRegistryMetadata(value: Record<string, unknown>, problems: string[], prefix = "") {
+  const { dependencies } = value
+  if (value.registry !== undefined && !catalogKey(value.registry)) {
+    problems.push(`${prefix}registry: expected ecosystem/coordinate`)
+  }
   if (dependencies !== undefined && (!Array.isArray(dependencies) || !dependencies.every((dep) =>
     isRecord(dep) && catalogKey(dep.target) && nonEmpty(dep.constraint) &&
     (dep.usage === "runtime" || dep.usage === "possible") && httpsUrl(dep.source)))) {
-    problems.push("dependencies: expected catalog targets, constraints, usage and registry sources")
+    problems.push(`${prefix}dependencies: expected catalog targets, constraints, usage and registry sources`)
   }
 }

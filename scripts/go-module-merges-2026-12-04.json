@@ -1,0 +1,128 @@
+[
+  {
+    "target": "go/github.com/go-jose/go-jose",
+    "name": "go-jose",
+    "current": "go/github.com/go-jose/go-jose/v4",
+    "releases": [
+      {
+        "entry": "go/github.com/go-jose/go-jose",
+        "version": "v2.6.3+incompatible",
+        "released": "2024-03-07",
+        "source": "https://proxy.golang.org/github.com/go-jose/go-jose/@latest"
+      },
+      {
+        "entry": "go/github.com/go-jose/go-jose/v4",
+        "version": "v4.1.9",
+        "released": "2026-11-05",
+        "source": "https://proxy.golang.org/github.com/go-jose/go-jose/v4/@latest"
+      }
+    ]
+  },
+  {
+    "target": "go/github.com/golang-jwt/jwt",
+    "name": "golang-jwt",
+    "current": "go/github.com/golang-jwt/jwt/v5",
+    "releases": [
+      {
+        "entry": "go/github.com/golang-jwt/jwt",
+        "version": "v3.2.2+incompatible",
+        "released": "2021-07-30",
+        "source": "https://proxy.golang.org/github.com/golang-jwt/jwt/@latest"
+      },
+      {
+        "entry": "go/github.com/golang-jwt/jwt/v4",
+        "version": "v4.5.2",
+        "released": "2025-03-21",
+        "source": "https://proxy.golang.org/github.com/golang-jwt/jwt/v4/@latest"
+      },
+      {
+        "entry": "go/github.com/golang-jwt/jwt/v5",
+        "version": "v5.4.0",
+        "released": "2026-11-30",
+        "source": "https://proxy.golang.org/github.com/golang-jwt/jwt/v5/@latest"
+      }
+    ]
+  },
+  {
+    "target": "go/github.com/lestrrat-go/jwx",
+    "name": "JWX",
+    "current": "go/github.com/lestrrat-go/jwx/v4",
+    "releases": [
+      {
+        "entry": "go/github.com/lestrrat-go/jwx/v2",
+        "version": "v2.1.7",
+        "released": "2026-06-29",
+        "source": "https://proxy.golang.org/github.com/lestrrat-go/jwx/v2/@latest"
+      },
+      {
+        "entry": "go/github.com/lestrrat-go/jwx/v3",
+        "version": "v3.5.1",
+        "released": "2026-12-02",
+        "source": "https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@latest"
+      },
+      {
+        "entry": "go/github.com/lestrrat-go/jwx/v4",
+        "version": "v4.7.1",
+        "released": "2026-12-02",
+        "source": "https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@latest"
+      }
+    ]
+  },
+  {
+    "target": "go/github.com/onsi/ginkgo",
+    "name": "Ginkgo",
+    "current": "go/github.com/onsi/ginkgo/v2",
+    "releases": [
+      {
+        "entry": "go/github.com/onsi/ginkgo",
+        "version": "v1.16.5",
+        "released": "2021-10-11",
+        "source": "https://proxy.golang.org/github.com/onsi/ginkgo/@latest"
+      },
+      {
+        "entry": "go/github.com/onsi/ginkgo/v2",
+        "version": "v2.35.0",
+        "released": "2026-12-01",
+        "source": "https://proxy.golang.org/github.com/onsi/ginkgo/v2/@latest"
+      }
+    ]
+  },
+  {
+    "target": "go/go.mongodb.org/mongo-driver",
+    "name": "MongoDB Go driver",
+    "current": "go/go.mongodb.org/mongo-driver/v2",
+    "releases": [
+      {
+        "entry": "go/go.mongodb.org/mongo-driver",
+        "version": "v1.17.10",
+        "released": "2026-09-10",
+        "source": "https://proxy.golang.org/go.mongodb.org/mongo-driver/@latest"
+      },
+      {
+        "entry": "go/go.mongodb.org/mongo-driver/v2",
+        "version": "v2.10.1",
+        "released": "2026-11-19",
+        "source": "https://proxy.golang.org/go.mongodb.org/mongo-driver/v2/@latest"
+      }
+    ]
+  },
+  {
+    "target": "go/gopkg.in/yaml",
+    "name": "Go YAML",
+    "current": "go/gopkg.in/yaml.v3",
+    "releases": [
+      {
+        "entry": "go/gopkg.in/yaml.v2",
+        "version": "v2.4.0",
+        "released": "2020-11-17",
+        "source": "https://proxy.golang.org/gopkg.in/yaml.v2/@latest"
+      },
+      {
+        "entry": "go/gopkg.in/yaml.v3",
+        "version": "v3.0.1",
+        "released": "2022-05-27",
+        "source": "https://proxy.golang.org/gopkg.in/yaml.v3/@latest"
+      }
+    ]
+  }
+]

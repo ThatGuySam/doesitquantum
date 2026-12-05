@@ -62,7 +62,7 @@ that resemble booleans or numbers. Use `null` for unknown nullable values.
 | `status_changed` | Date the overall answer last changed. |
 | `applicability` | A `value`, `reason_code`, and one plain sentence in `reason`. |
 | `aliases` | Former `ecosystem/id` routes, unique in the catalog. |
-| `versions` | Optional release notes, each with `version`, nullable `released` date, HTTPS `source`, assessed capabilities and their citations, and the old `summary`. Former scoped evidence and vendor statements can stay with the release. |
+| `versions` | Optional release notes, each with `version`, nullable `released` date, HTTPS `source`, assessed capabilities and their citations, and the old `summary`. Former scoped evidence, vendor statements, registry coordinates and dependencies can stay with the release. |
 | `dependencies` | Optional direct registry metadata. Each edge has a `target` registry coordinate, `constraint`, `usage` of `runtime` or `possible`, and its HTTPS `source`. |
 | `registry`, `upstream_url` | Optional registry identity and official product URL for duplicate checks. |
 | `confidence` | `primary`, `observed`, `secondary`, or `unverified`. |
@@ -134,9 +134,8 @@ bun scripts/catalog.ts duplicates:fix --dry-run path/to/reviewed-plan.json
 bun scripts/catalog.ts duplicates:fix --apply path/to/reviewed-plan.json
 ```
 
-Make a plan with the shape in
-[scripts/product-merges-2026-12-04.json](scripts/product-merges-2026-12-04.json).
-The dated plan records the completed migration. Run a dry run on the input
+Make a plan using the completed [OS and protocol merges](scripts/product-merges-2026-12-04.json)
+or [Go module merges](scripts/go-module-merges-2026-12-04.json) as a guide. Run a dry run on the input
 catalog before applying a new plan. `bun run verify` fails on unreviewed
 candidate pairs and stale exceptions. Give each intentional exception a
 specific reason in [scripts/duplicate-allowlist.json](scripts/duplicate-allowlist.json).

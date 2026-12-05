@@ -466,6 +466,8 @@ test("finds version duplicates, normalized registry coordinates and repeated pro
   const candidates: Entry[] = [
     { ...entry, ecosystem: "os", id: "alpine-3-20", name: "Alpine Linux 3.20" },
     { ...entry, ecosystem: "os", id: "alpine-3-24", name: "Alpine Linux 3.24" },
+    { ...entry, ecosystem: "go", id: "example.org/test", name: "Example package" },
+    { ...entry, ecosystem: "go", id: "example.org/test/v2", name: "example.org/test/v2" },
     { ...entry, ecosystem: "pypi", id: "test_name", name: "One" },
     { ...entry, ecosystem: "pypi", id: "test-name", name: "Two" },
     { ...entry, ecosystem: "cloud", id: "akamai", name: "Akamai delivery", vendor: "Akamai" },
@@ -474,6 +476,7 @@ test("finds version duplicates, normalized registry coordinates and repeated pro
   expect(duplicateMatches(candidates.map((entry) => ({ entry, path: entryFile(entry) }))))
     .toEqual([
       { keys: ["cloud/akamai", "cloud/akamai-edge"], rules: ["repeated parent prefix"] },
+      { keys: ["go/example.org/test", "go/example.org/test/v2"], rules: ["Go module release family"] },
       { keys: ["os/alpine-3-20", "os/alpine-3-24"], rules: ["normalized product name"] },
       { keys: ["pypi/test-name", "pypi/test_name"], rules: ["registry coordinate"] },
     ])

@@ -238,6 +238,7 @@ function walk(root: string): string[] {
 /** An image or runtime dependency can match an entry in several catalog ecosystems. */
 function findEntry(entries: Entry[], dependency: Dependency): Entry | undefined {
   const name = dependency.name.toLowerCase()
+  const coordinate = `${dependency.ecosystem}/${name}`
   if (dependency.ecosystem === "image" || dependency.ecosystem === "runtime") {
     const aliases: Record<string, string> = { node: "nodejs", golang: "go", httpd: "apache-httpd" }
     const id = aliases[name] ?? name
@@ -248,7 +249,9 @@ function findEntry(entries: Entry[], dependency: Dependency): Entry | undefined 
     )
   }
   return entries.find(
-    (entry) => entry.ecosystem === dependency.ecosystem && entry.id.toLowerCase() === name,
+    (entry) => entry.ecosystem === dependency.ecosystem &&
+      (entry.id.toLowerCase() === name || entry.registry?.toLowerCase() === coordinate ||
+        entry.aliases?.some((alias) => alias.toLowerCase() === coordinate)),
   )
 }
 
@@ -286,15 +289,25 @@ export function scan(root: string, entries: Entry[]): ScanReport {
       unlisted.push(dependency)
       continue
     }
-    const { keyExchange, signatures } = assessEntry(entry)
+    const coordinate = `${dependency.ecosystem}/${dependency.name.toLowerCase()}`
+    const version = dependency.version?.replace(/^v/, "")
+    const releaseTag = dependency.ecosystem === "image" && version && /^\d+(?:\.\d+)*$/.test(version)
+    const release = (dependency.exact || releaseTag) && version ? entry.versions?.find((item) =>
+      item.version.replace(/^v/, "") === version && (!item.registry || item.registry.toLowerCase() === coordinate)) : undefined
+    const assessed = release ? { ...entry, key_exchange: release.key_exchange, signatures: release.signatures } : entry
+    const { keyExchange, signatures } = assessEntry(assessed)
+    const historicalBranch = !release && entry.versions?.some(({ registry }) =>
+      registry?.toLowerCase() === coordinate && registry !== entry.registry)
     const inherited = entry.dependency_assessment
     const sameVersion = dependency.exact && dependency.version !== null &&
       dependency.version.replace(/^v/, "") === entry.latest_known_version?.replace(/^v/, "")
     findings.push({
       dependency,
       entry,
-      keyExchange: statusAtVersion(entry.key_exchange, dependency.version, keyExchange.status),
-      signatures: statusAtVersion(entry.signatures, dependency.version, signatures.status),
+      keyExchange: historicalBranch ? "needs-info" :
+        statusAtVersion(assessed.key_exchange, dependency.version, keyExchange.status),
+      signatures: historicalBranch ? "needs-info" :
+        statusAtVersion(assessed.signatures, dependency.version, signatures.status),
       ...(inherited && { dependencies: sameVersion ? inherited.status : "needs-info" }),
     })
   }
