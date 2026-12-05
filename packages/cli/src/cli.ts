@@ -50,25 +50,26 @@ function splitHost(target: string, fallbackPort: number): { host: string; port: 
 }
 
 function describe(entry: Entry): string {
-  const { status, fullyPostQuantum, keyExchange, signatures } = assessEntry(entry)
+  const algorithmEntry = entry.kind === "algorithm"
+  const { status, fullyPostQuantum, keyExchange, signatures } = assessEntry(entry, algorithmEntry ? "the standards body" : undefined)
   const basis = entry.dependency_assessment ? "dependencies" :
     entry.schema_version === 3 && keyExchange.status === "not-applicable" &&
       signatures.status !== "not-applicable" ? "signatures" : "key exchange"
-  const algorithm = entry.kind === "algorithm"
-  const lines = [`${entry.name}: ${algorithm ? entry.summary : `${VERDICT_LABEL[status]} (${basis})`}`]
+  const lines = [`${entry.name}: ${algorithmEntry ? entry.summary : `${VERDICT_LABEL[status]} (${basis})`}`]
   if (entry.description) lines.push(`  ${entry.description}`)
-  if (entry.schema_version === 3) lines.push(`  As of ${as_of(entry).version ?? "unknown"}`)
-  if (!algorithm) lines.push(`  ${entry.summary}`)
+  if (entry.schema_version === 3 && !algorithmEntry) lines.push(`  As of ${as_of(entry).version ?? "unknown"}`)
+  if (!algorithmEntry) lines.push(`  ${entry.summary}`)
   if (entry.applicability?.value === "not-applicable") lines.push(`  ${entry.applicability.reason}`)
   if (entry.dependency_assessment) {
     lines.push(`  Dependencies: ${entry.dependency_assessment.note}`)
     for (const item of entry.dependency_assessment.waiting_on) lines.push(`    - ${item.target} ${item.constraint} (${item.status}) · ${item.url}`)
   }
-  if (fullyPostQuantum && !algorithm) lines.push(`  ${FULLY_LABEL}`)
+  if (fullyPostQuantum && !algorithmEntry) lines.push(`  ${FULLY_LABEL}`)
   for (const [label, capability, assessment] of [
     ["Key exchange", entry.key_exchange, keyExchange],
     ["Signatures", entry.signatures, signatures],
   ] as const) {
+    if (algorithmEntry && assessment.status === "not-applicable") continue
     const since = capability.since_version === null ? "" : ` since ${capability.since_version}`
     const algorithm = capability.algorithm === null ? "" : ` (${capability.algorithm})`
     lines.push(`  ${label}: ${STATUS_LABEL[assessment.status]}${since}${algorithm}. ${assessment.evidence}.`)
