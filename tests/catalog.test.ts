@@ -175,6 +175,22 @@ test("uses signatures for the headline when key exchange is not applicable", () 
   expect(rows).toContain("| ❌ Not post-quantum | 1 | 0 | 1 |")
 })
 
+test("lists build tools after counted entries and excludes them from coverage totals", () => {
+  const buildOnly: Entry = {
+    ...entry, id: "build-only", name: "Build tool", status_changed: "2026-12-05",
+    applicability: { value: "not-applicable", reason_code: "build-time-only", reason: "Runs at build time." },
+    key_exchange: { ...entry.signatures, status: "not-applicable" },
+    signatures: { ...entry.signatures, status: "not-applicable" },
+  }
+  const rows = renderRows([buildOnly, entry])
+  expect(rows).toContain("**1 counted entries across 1 ecosystems.** 1 listed but not counted.")
+  const tool = rows.findIndex((row) => row.includes("Build tool"))
+  const product = rows.findIndex((row) => row.includes("Test Product"))
+  expect(tool).toBeGreaterThan(product)
+  expect(rows[tool]).toContain("Runs at build time.")
+  expect(rows).toContain("| ✅ Post-quantum by default | 1 | 1 | 0 |")
+})
+
 test.each([
   { statuses: ["pq-default", "pq-default"], mark: "✅", answer: "Yes", count: 2 },
   { statuses: ["pq-opt-in", "unknown"], mark: "❌", answer: "Not yet", count: 0 },
@@ -401,6 +417,31 @@ test("only a documented, selected blocker in an unsatisfied group is waiting on"
     ...listener,
     dependency_review: { ...listener.dependency_review, key_exchange: { status: "none", note: "None", source_refs: ["release"] } },
   }] }))).toThrow("review must match the requirements")
+})
+
+test("listed-only targets and aliases do not appear in scoped or inherited waiting-on lists", () => {
+  const na = { ...entry.signatures, status: "not-applicable" as const }
+  const buildOnly: Entry = {
+    ...entry, id: "build", ecosystem: "tool", aliases: ["tool/crypto"], registry: "npm/build",
+    key_exchange: na, signatures: na,
+    applicability: { value: "not-applicable", reason_code: "build-time-only", reason: "Runs at build time." },
+  }
+  const consumer: Entry = {
+    ...scoped, headline_scope: listener.id, scopes: [listener],
+  }
+  const cells = assessCells(consumer, new Set(["tool/build", "tool/crypto"])).cells
+  expect(cells.dependencies.waiting_on).toEqual([])
+  expect(cells.dependencies.requirements).toEqual([])
+  expect(cells.dependencies.status).not.toBe("not-pq")
+
+  const inherited: Entry = {
+    ...consumer, key_exchange: na, signatures: na,
+    applicability: { value: "applicable", reason_code: "dependency", reason: "Uses a runtime dependency." },
+    scope_sources: [quoted],
+    dependencies: [{ target: "npm/build", constraint: "1.0.0", usage: "runtime", source: "https://example.com/registry" }],
+  }
+  applyDependencyAssessments([inherited, buildOnly])
+  expect(inherited.dependency_assessment).toMatchObject({ status: "needs-info", waiting_on: [] })
 })
 
 test("dependency keys resolve exact ecosystems and evidence and reject cycles", () => {

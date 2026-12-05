@@ -80,8 +80,7 @@ export function applyDependencyAssessments(entries: Entry[]) {
       const findings = new Map<string, WaitingOn>()
       for (const edge of entry.dependencies ?? []) {
         const target = byCoordinate.get(edge.target) ?? byKey.get(edge.target)
-        if (target?.applicability?.value === "not-applicable" && !target.versions?.some((item) =>
-          item.registry === edge.target && item.applicability?.value === "applicable")) continue
+        if (target?.applicability?.value === "not-applicable") continue
         findings.set(`${edge.target} ${edge.constraint}`, registryFinding(edge, target))
       }
       const documented = new Map<string, WaitingOn>()
@@ -89,6 +88,8 @@ export function applyDependencyAssessments(entries: Entry[]) {
         if (requirement.selection === "eligible") continue
         const evaluation = requirement.evaluation
         const target = "target" in requirement ? requirement.target : requirement.external.name
+        const supplier = "target" in requirement ? byKey.get(target) : undefined
+        if (supplier?.applicability?.value === "not-applicable") continue
         const refs = [...requirement.source_refs, ...(evaluation.status === "unresolved" ? [] : evaluation.source_refs)]
         const source = "external" in requirement ? requirement.external.url :
           [...entry.key_exchange.sources, ...entry.signatures.sources, ...(entry.scope_sources ?? [])]
@@ -100,7 +101,6 @@ export function applyDependencyAssessments(entries: Entry[]) {
         const key = `${target} ${requirement.version_constraint}`
         const existing = documented.get(key)
         if (existing && rank[existing.status] <= rank[status]) continue
-        const supplier = byKey.get(target)
         documented.set(key, {
           target, constraint: requirement.version_constraint, source, status,
           version: evaluation.status === "unresolved" ? null : evaluation.bound_version,

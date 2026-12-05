@@ -98,7 +98,11 @@ export function generateReadme(readme: string, items: CatalogItem[]): string {
   }
 
   const assessments = assessCatalog(items)
-  const productsByParent = Map.groupBy(assessments, ({ parent }) => parent)
+  const listedOnly = assessments.filter(({ entry }) => entry.applicability?.value === "not-applicable")
+  const excluded = new Set(listedOnly.flatMap(({ entry }) => [entryKey(entry), ...(entry.aliases ?? [])]))
+  const counted = assessments.filter(({ entry }) => !excluded.has(entryKey(entry)))
+  const countedEcosystems = new Set(counted.map(({ entry }) => entry.ecosystem)).size
+  const productsByParent = Map.groupBy(counted, ({ parent }) => parent)
   const headlineCounts = new Map<HeadlineStatus, number>()
   const keyExchangeCounts = new Map<Status, number>()
   const signatureCounts = new Map<Status, number>()
@@ -106,9 +110,11 @@ export function generateReadme(readme: string, items: CatalogItem[]): string {
     const products = productsByParent.get(entry)?.filter(({ headline }) => headline !== "not-applicable")
     const provider = entry.kind === "cloud-service" && products?.length ? providerAnswer(products) : undefined
     const status = provider?.status ?? headline
-    headlineCounts.set(status, (headlineCounts.get(status) ?? 0) + 1)
-    keyExchangeCounts.set(keyExchange.status, (keyExchangeCounts.get(keyExchange.status) ?? 0) + 1)
-    signatureCounts.set(signatures.status, (signatureCounts.get(signatures.status) ?? 0) + 1)
+    if (!excluded.has(entryKey(entry))) {
+      headlineCounts.set(status, (headlineCounts.get(status) ?? 0) + 1)
+      keyExchangeCounts.set(keyExchange.status, (keyExchangeCounts.get(keyExchange.status) ?? 0) + 1)
+      signatureCounts.set(signatures.status, (signatureCounts.get(signatures.status) ?? 0) + 1)
+    }
     const site = `https://doesitquantum.com/${urlPath(entryKey(entry))}/`
     const keyPhrase = `Key exchange: ${statusLabel(entry.key_exchange, keyExchange.status)}`
     const signaturePhrase = provider
@@ -117,7 +123,7 @@ export function generateReadme(readme: string, items: CatalogItem[]): string {
     const links = officialSources(entry, parent).map(
       ({ title, url }) => `[${text(title)}](<${url.replaceAll("&", "&amp;")}>)`,
     )
-    const { scope_id, label, cells } = assessCells(entry)
+    const { scope_id, label, cells } = assessCells(entry, excluded)
     const states = CELL_ROLES.map((role) => cellLabel(role, cells[role].status))
     const roles = scope_id || entry.dependency_assessment
       ? `${text(label)} · ${states[0]} / ${states[1]} / [${states[2]}](${site}#dependencies)`
@@ -138,11 +144,11 @@ export function generateReadme(readme: string, items: CatalogItem[]): string {
 
   const groups = Map.groupBy(rows, ({ entry }) => entry.ecosystem)
   const lines = [
-    `**${items.length} entries across ${groups.size} ecosystems.**`,
+    `**${counted.length} counted entries across ${countedEcosystems} ecosystems.** ${listedOnly.length} listed but not counted.`,
     "",
     "The first icon marks the headline answer. The answer follows key exchange, signatures for signing-only products, or runtime dependencies for products that inherit their status. Cloud provider headlines count applicable products that are post-quantum by default. 📋 See products for signature status.",
     "",
-    "The counts cover applicable results. Rows within each group are ordered by when the status changed.",
+    "The counts cover applicable results. Rows within each group list counted entries first, then use the status-change date.",
     "",
     "Scoped roles are listed in Client / Server / Dependencies order. The third result links to the dependency evidence.",
     "",
@@ -162,7 +168,8 @@ export function generateReadme(readme: string, items: CatalogItem[]): string {
     const providers = Map.groupBy(group, ({ parent }) => parent)
     for (const [provider, entries] of [...providers].toSorted(([a], [b]) => compare(parentName(a), parentName(b)))) {
       if (provider) lines.push(`#### ${text(provider.name)}`, "")
-      for (const { row } of entries.toSorted((a, b) => (b.entry.status_changed ?? "").localeCompare(a.entry.status_changed ?? "") ||
+      for (const { row } of entries.toSorted((a, b) => Number(excluded.has(entryKey(a.entry))) - Number(excluded.has(entryKey(b.entry))) ||
+        (b.entry.status_changed ?? "").localeCompare(a.entry.status_changed ?? "") ||
         compare(a.entry.name, b.entry.name) || compare(a.path, b.path))) {
         lines.push(row)
       }

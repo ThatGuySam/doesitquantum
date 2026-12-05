@@ -370,9 +370,10 @@ function groupStatus(group: Requirement[]) {
   return "unresolved"
 }
 
-function dependencyCell(scope: Scope, feature: Feature) {
+function dependencyCell(scope: Scope, feature: Feature, excluded?: ReadonlySet<string>) {
   const review = scope.dependency_review[feature]
-  const requirements = scope.requirements.filter((requirement) => requirement.capability === feature)
+  const requirements = scope.requirements.filter((requirement) => requirement.capability === feature &&
+    (!("target" in requirement) || !excluded?.has(requirement.target)))
   const groups = Map.groupBy(requirements, ({ group }) => group)
   const blockingGroups = new Set([...groups].filter(([, group]) => groupStatus(group) === "blocked").map(([key]) => key))
   const waitingOn = requirements.filter(({ group, selection }) => blockingGroups.has(group) && selection === "selected")
@@ -400,7 +401,7 @@ function dependencyCell(scope: Scope, feature: Feature) {
   return { ...cell, requirements, waiting_on: waitingOn }
 }
 
-function scopeAssessment(entry: Entry, scope: Scope) {
+function scopeAssessment(entry: Entry, scope: Scope, excluded?: ReadonlySet<string>) {
   const feature = entry.key_exchange.status === "not-applicable" ||
     (scope.claims.some(({ capability }) => capability === "signatures") &&
       !scope.claims.some(({ capability }) => capability === "key_exchange"))
@@ -411,7 +412,7 @@ function scopeAssessment(entry: Entry, scope: Scope) {
       client: claimCell(entry, scope, client, capability),
       server: claimCell(entry, scope, "server", capability),
       ...(scope.roles.includes("local") && { local: claimCell(entry, scope, "local", capability) }),
-      dependencies: dependencyCell(scope, capability),
+      dependencies: dependencyCell(scope, capability, excluded),
     }
   }
   const capabilities = {
@@ -423,7 +424,7 @@ function scopeAssessment(entry: Entry, scope: Scope) {
   return { scope_id: scope.id, label: scope.label, applies_when: scope.applies_when, feature, cells, capabilities }
 }
 
-export function assessCells(entry: Entry) {
+export function assessCells(entry: Entry, excluded?: ReadonlySet<string>) {
   if (entry.dependency_assessment) {
     const dependency = entry.dependency_assessment
     const label = "Runtime dependencies"
@@ -444,7 +445,7 @@ export function assessCells(entry: Entry) {
   }
   const scope = entry.scopes?.find(({ id }) => id === entry.headline_scope)
   const method = { version: 2, policy_date: "2026-12-03", dependency_fragment: "#dependencies" } as const
-  if (scope) return { ...method, ...scopeAssessment(entry, scope) }
+  if (scope) return { ...method, ...scopeAssessment(entry, scope, excluded) }
   const nonCrypto = entry.uses_public_key_crypto === "no" &&
     entry.key_exchange.status === "not-applicable" && entry.signatures.status === "not-applicable"
   const label = nonCrypto ? "Documented operation" : "Operation unreviewed"
@@ -470,9 +471,9 @@ export function assessCells(entry: Entry) {
   }
 }
 
-export function assessAdditionalScopes(entry: Entry) {
+export function assessAdditionalScopes(entry: Entry, excluded?: ReadonlySet<string>) {
   return (entry.scopes ?? []).filter(({ id }) => id !== entry.headline_scope)
-    .map((scope) => scopeAssessment(entry, scope))
+    .map((scope) => scopeAssessment(entry, scope, excluded))
 }
 
 export function cellLabel(role: CellRole, status: Status): string {
