@@ -16,7 +16,7 @@ verification date.
 
 <!-- BEGIN GENERATED CATALOG -->
 
-**695 counted entries across 15 ecosystems.** 246 listed but not counted.
+**700 counted entries across 15 ecosystems.** 246 listed but not counted.
 
 The first icon marks the headline answer. The answer follows key exchange, signatures for signing-only products, or runtime dependencies for products that inherit their status. Cloud provider headlines count applicable products that are post-quantum by default. 📋 See products for signature status.
 
@@ -26,10 +26,10 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 
 | Status | Headline | Key exchange | Signatures |
 | --- | ---: | ---: | ---: |
-| ✅ Post-quantum by default | 135 | 121 | 18 |
+| ✅ Post-quantum by default | 138 | 124 | 18 |
 | 🔶 Available with setup | 83 | 60 | 99 |
-| ❌ Not post-quantum | 102 | 69 | 140 |
-| 🟠 Needs more info | 195 | 14 | 2 |
+| ❌ Not post-quantum | 102 | 69 | 144 |
+| 🟠 Needs more info | 197 | 16 | 3 |
 | ❓ Unknown | 174 | 173 | 210 |
 | 🟡 Partly | 6 | — | — |
 
@@ -59,6 +59,11 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 
 ### Cloud
 
+- ✅ **[DigitalOcean App Platform HTTPS](https://doesitquantum.com/cloud/digitalocean-app-platform/)** · App Platform builds and hosts applications with a managed public HTTPS ingress. · As of unknown · Key exchange: post-quantum by default · ❌ Signatures: not post-quantum · Observed App Platform demo ingress · N/A / Yes / [Unknown](https://doesitquantum.com/cloud/digitalocean-app-platform/#dependencies) · [Use an External CDN in Front of an App Platform App](<https://docs.digitalocean.com/products/app-platform/how-to/configure-external-cdn/>) · [Entry](catalog/cloud/digitalocean-app-platform.md)
+- ✅ **[DigitalOcean Spaces CDN HTTPS](https://doesitquantum.com/cloud/digitalocean-spaces-cdn/)** · Spaces CDN serves objects from Spaces Standard Storage through edge caches. · As of unknown · Key exchange: post-quantum by default · ❌ Signatures: not post-quantum · Observed Spaces CDN edge · N/A / Yes / [Unknown](https://doesitquantum.com/cloud/digitalocean-spaces-cdn/#dependencies) · [How DigitalOcean is Preparing for Post-Quantum Cryptography](<https://www.digitalocean.com/blog/post-quantum-cryptography-at-digitalocean>) · [Entry](catalog/cloud/digitalocean-spaces-cdn.md)
+- 🟠 **[Railway Public Networking HTTPS](https://doesitquantum.com/cloud/railway/)** · Railway publishes deployed services on provider-managed HTTPS endpoints. · As of unknown · Key exchange: needs more info · ❌ Signatures: not post-quantum · Railway-managed public HTTPS · N/A / Needs info / [Unknown](https://doesitquantum.com/cloud/railway/#dependencies) · [Railway Public Networking Specs &#38; Limits](<https://docs.railway.com/networking/public-networking/specs-and-limits>) · [Entry](catalog/cloud/railway.md)
+- ✅ **[Render Web Services HTTPS](https://doesitquantum.com/cloud/render/)** · Render Web Services deploys and hosts public web applications. · As of unknown · Key exchange: post-quantum by default · ❌ Signatures: not post-quantum · Observed Render Web Service demo · N/A / Yes / [Unknown](https://doesitquantum.com/cloud/render/#dependencies) · [Web Services](<https://render.com/docs/web-services>) · [Entry](catalog/cloud/render.md)
+- 🟠 **[Scaleway Edge Services HTTPS](https://doesitquantum.com/cloud/scaleway-edge-services/)** · Scaleway Edge Services provides managed caching and HTTPS for Object Storage and Load Balancers. · As of unknown · Key exchange: needs more info · 🟠 Signatures: needs more info · Scaleway Edge Services custom domain · N/A / Needs info / [Unknown](https://doesitquantum.com/cloud/scaleway-edge-services/#dependencies) · [Scaleway Edge Services](<https://www.scaleway.com/en/edge-services/>) · [Entry](catalog/cloud/scaleway-edge-services.md)
 - 🟡 **[Akamai delivery](https://doesitquantum.com/cloud/akamai/)** · Akamai delivers websites and other content through its edge network. · As of unknown · Partly · 1 of 2 products post-quantum by default · 📋 Signatures: see products · Akamai product portfolio · Unknown / Unknown / [Unknown](https://doesitquantum.com/cloud/akamai/#dependencies) · [Future-Proofing the Internet: Akamai Achieves End-to-End PQC](<https://www.akamai.com/blog/security/2026/aug/future-proofing-internet-akamai-achieves-end-to-end-pqc>) · [Post-Quantum Cryptography: What’s Next for Edge Security](<https://www.akamai.com/blog/security/post-quantum-cryptography-whats-next-edge-security>) · [Entry](catalog/cloud/akamai.md)
 - 🟡 **[AWS](https://doesitquantum.com/cloud/aws/)** · AWS supplies cloud computing, storage, networking, and managed software services. · As of unknown · Partly · 7 of 21 products post-quantum by default · 📋 Signatures: see products · AWS product portfolio · Unknown / Unknown / [Unknown](https://doesitquantum.com/cloud/aws/#dependencies) · [Accelerating the adoption of post-quantum cryptography](<https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/>) · [AWS post-quantum cryptography migration plan](<https://aws.amazon.com/blogs/security/aws-post-quantum-cryptography-migration-plan/>) · [Entry](catalog/cloud/aws.md)
 - 🟡 **[Cloudflare](https://doesitquantum.com/cloud/cloudflare/)** · Cloudflare operates a network for delivery, security, and application hosting. · As of unknown · Partly · 9 of 20 products post-quantum by default · 📋 Signatures: see products · Cloudflare product portfolio · Unknown / Unknown / [Unknown](https://doesitquantum.com/cloud/cloudflare/#dependencies) · [Building a certificate authority for the whole Internet](<https://blog.cloudflare.com/cloudflare-certificate-authority/>) · [Cloudflare targets 2029 for full post-quantum security](<https://blog.cloudflare.com/post-quantum-roadmap/>) · [Entry](catalog/cloud/cloudflare.md)
