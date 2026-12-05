@@ -957,3 +957,4 @@
 {"date":"2026-12-04","type":"corrected","ecosystem":"go","id":"github.com/onsi/ginkgo","summary":"Combined Go module major releases under one route and retained the registry coordinates and evidence for each release."}
 {"date":"2026-12-04","type":"corrected","ecosystem":"go","id":"go.mongodb.org/mongo-driver","summary":"Combined Go module major releases under one route and retained the registry coordinates and evidence for each release."}
 {"date":"2026-12-04","type":"corrected","ecosystem":"go","id":"gopkg.in/yaml","summary":"Combined Go module major releases under one route and retained the registry coordinates and evidence for each release."}
+{"date":"2026-12-05","type":"corrected","ecosystem":"tool","id":"schannel","summary":"Cite the Microsoft Schannel FAQ with Windows 11 update requirements for hybrid TLS key exchange."}

@@ -51,7 +51,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "X.509 certificates using ML-DSA"
 summary: "Check Windows servicing level and the supported-groups policy."
-last_verified: "2026-12-03"
+last_verified: "2026-12-05"
 confidence: "primary"
 statement_hosts:
   - "techcommunity.microsoft.com"
@@ -63,6 +63,13 @@ statements:
     accessed: "2026-12-03"
     kind: "announcement"
     quote: "With the October 2026 security update, Windows expands that foundation with pure post-quantum key exchange and authentication."
+  - url: "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389"
+    title: "Windows, TLS 1.3 and Post Quantum Crypto FAQ"
+    publisher: "Microsoft"
+    published: "2026-09-14"
+    accessed: "2026-12-05"
+    kind: "documentation"
+    quote: "TLS Hybrid Key Exchange using ML-KEM groups is available on Windows 11 starting with update KB5089573 for 24H2 and 25H2 and KB5095091 for 26H1."
 headline_scope: tls
 scope_sources:
   - url: https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later
@@ -156,3 +163,4 @@ Check Windows servicing level and the supported-groups policy.
 ## Official statements
 
 - [Preparing for a Post-Quantum Future with TLS in Windows &#124; Microsoft Community Hub](<https://techcommunity.microsoft.com/blog/microsoft-security-blog/preparing-for-a-post-quantum-future-with-tls-in-windows/4572619>) · 2026-11-17
+- [Windows, TLS 1.3 and Post Quantum Crypto FAQ](<https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389>) · 2026-09-14
