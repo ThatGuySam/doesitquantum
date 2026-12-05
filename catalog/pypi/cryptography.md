@@ -57,7 +57,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "composite ML-DSA-44 and Ed25519 keys for OpenSSH ssh-mldsa44-ed25519 keys."
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
-last_verified: "2026-12-03"
+last_verified: "2026-12-05"
 confidence: "primary"
 statement_hosts:
   - "cryptography.io"
