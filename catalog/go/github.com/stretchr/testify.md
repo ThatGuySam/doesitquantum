@@ -51,7 +51,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "A toolkit with common assertions and mocks that plays nicely with the standard library"
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: "2026-12-05"
 confidence: "primary"
 ---
 
