@@ -64,7 +64,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Support stable ML-DSA"
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
-last_verified: "2026-12-03"
+last_verified: "2026-12-05"
 confidence: "primary"
 statement_hosts:
   - "github.com/rustls"
