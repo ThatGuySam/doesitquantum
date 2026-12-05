@@ -19,3 +19,10 @@ openssl s_client -connect "$host:443" -servername "$host" \
 - DigitalOcean reports post-quantum cipher support on the Spaces CDN. The tested bucket belongs to Aesthetic Computer. [DigitalOcean announcement](https://www.digitalocean.com/blog/post-quantum-cryptography-at-digitalocean) · [Aesthetic Computer deployment report](https://tangled.org/aesthetic.computer/core/blob/1a1c5ac28d51acfd86e9bcdcfbacdf28891919c0/oven/REPORT.md)
 - DigitalOcean and Render publish the tested app endpoints as demos. [DigitalOcean demo](https://www.digitalocean.com/community/tutorials/ai-coding-agent-tickets-to-reviewed-pull-requests) · [Render demo](https://render.com/tutorials/firstdeploy/what-is-render)
 - Railway documents ECDSA certificates for its public edge. Railway and Scaleway key exchange remains unconfirmed at the service level. [Railway public networking](https://docs.railway.com/networking/public-networking/specs-and-limits) · [Scaleway Edge Services](https://www.scaleway.com/en/edge-services/)
+
+## Catalog and map handoff
+
+The five hosting entries reached production on December 5, 2026, from catalog revision [`b2b699a`](https://github.com/ThatGuySam/doesitquantum/commit/b2b699a88713092927554c4ac73ab1c88b3bf242). Chromium found all five through map search and opened Render’s two algorithm paths. [Validation run](https://github.com/ThatGuySam/doesitquantum/actions/runs/47565427004) · [Dependency map](https://doesitquantum.com/map/) · [Live version receipt](https://doesitquantum.com/version.json)
+
+- For the measured endpoints and their scope, start with [Spaces CDN](../../catalog/cloud/digitalocean-spaces-cdn.md), [App Platform](../../catalog/cloud/digitalocean-app-platform.md), and [Render Web Services](../../catalog/cloud/render.md).
+- For the remaining evidence gaps, start with [Railway](../../catalog/cloud/railway.md) and [Scaleway Edge Services](../../catalog/cloud/scaleway-edge-services.md). If either provider identifies its supported key exchange groups or publishes a representative endpoint, verify that HTTPS scope before changing its rating.
