@@ -39,7 +39,7 @@ signatures:
     published: '2026-10-27'
     accessed: '2026-12-05'
     quote: vulnerable to Shor’s Algorithm
-summary: This algorithm does not support post-quantum encryption.
+summary: This algorithm does not support post-quantum encryption or signatures.
 last_verified: '2026-12-05'
 confidence: primary
 description: A public-key algorithm based on integer factorization for encryption and digital signatures.
@@ -55,6 +55,6 @@ applicability:
 aliases: []
 ---
 
-This algorithm does not support post-quantum encryption.
+This algorithm does not support post-quantum encryption or signatures.
 
 NIST IR 8547 identifies RSA key establishment and signatures as vulnerable to Shor’s algorithm.

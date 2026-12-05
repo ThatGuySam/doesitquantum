@@ -235,7 +235,11 @@ test("algorithm entries use their own status wording and have quoted first-party
     const capability = entry.key_exchange.status === "not-applicable" ? entry.signatures : entry.key_exchange
     expect(capability.sources.every(({ quote }) => Boolean(quote))).toBe(true)
     if (capability.status === "not-pq") {
-      const operation = capability === entry.signatures ? "signatures" : "encryption"
+      const operation = capability === entry.signatures
+        ? "signatures"
+        : entry.signatures.status === "not-pq"
+          ? "encryption or signatures"
+          : "encryption"
       expect(entry.summary).toBe(`This algorithm does not support post-quantum ${operation}.`)
     } else if (capability.status === "pq-default") {
       expect(["Post-quantum algorithm", "Hybrid: post-quantum combined with a classical algorithm"])

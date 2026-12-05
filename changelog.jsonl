@@ -982,3 +982,4 @@
 {"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "ssh-mldsa87-p384", "summary": "Hybrid: post-quantum combined with a classical algorithm"}
 {"date":"2026-12-05","type":"corrected","ecosystem":"cloud","id":"aws-alb","summary":"Hybrid post-quantum key exchange is on by default for HTTPS listeners created in the AWS console and needs setup for listeners created through the API, CLI or infrastructure as code."}
 {"date":"2026-12-05","type":"corrected","ecosystem":"cloud","id":"aws-nlb","summary":"Hybrid post-quantum key exchange is on by default for TLS listeners created in the AWS console and needs setup for listeners created through the API, CLI or infrastructure as code."}
+{"date":"2026-12-05","type":"corrected","ecosystem":"standard","id":"rsa","summary":"Clarify that RSA supports neither post-quantum encryption nor post-quantum signatures."}
