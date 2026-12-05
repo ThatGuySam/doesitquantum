@@ -62,6 +62,7 @@ that resemble booleans or numbers. Use `null` for unknown nullable values.
 | `status_changed` | Date the overall answer last changed. |
 | `applicability` | A `value`, `reason_code`, and one plain sentence in `reason`. |
 | `aliases` | Former `ecosystem/id` routes, unique in the catalog. |
+| `scopes`, `headline_scope`, `scope_sources` | Optional client and server assessments for specific operations or configurations, the scope used for headline cells, and their cited evidence. |
 | `versions` | Optional release notes, each with `version`, nullable `released` date, HTTPS `source`, assessed capabilities and their citations, and the old `summary`. Former scoped evidence, vendor statements, registry coordinates and dependencies can stay with the release. |
 | `dependencies` | Optional direct registry metadata. Each edge has a `target` registry coordinate, `constraint`, `usage` of `runtime` or `possible`, and its HTTPS `source`. |
 | `registry`, `upstream_url` | Optional registry identity and official product URL for duplicate checks. |
@@ -73,6 +74,11 @@ Introduce new statuses and provider fields through a reviewed schema and
 consumer update. The initial import retained older records with missing quotes.
 The validator warns only for the exact inherited claims. Add the quotes when
 editing one of those claims. The strict check reports all remaining gaps.
+
+Keep provisioning methods for the same product in one entry. Record each
+default in a named scope with its own conditions, claims and evidence. Use
+the weaker default for the headline scope and product capabilities, describe
+the difference in `summary`, and retain any retired routes in `aliases`.
 
 For a status change, append a single JSON object with `date`, `type`
 (`status`), `ecosystem`, `id`, `capability` (`key_exchange` or

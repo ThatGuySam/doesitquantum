@@ -1,11 +1,9 @@
 {
   "cloud/akamai cloud/akamai-edge": "The parent summarizes delivery across connections. This entry measures the separate client-to-edge connection.",
   "cloud/akamai cloud/akamai-origin": "The parent summarizes delivery across connections. This entry measures the separate edge-to-origin connection.",
-  "cloud/aws-alb-api cloud/aws-alb-console": "The listener policy depends on provisioning. New console listeners and API, IaC or existing listeners have different defaults.",
   "cloud/aws-aurora-pg cloud/aws-origin": "The shared vendor page covers two distinct operations or products, Aurora PostgreSQL client TLS and CloudFront to custom HTTPS origin.",
   "cloud/aws-aurora-pg cloud/aws-rds-pg": "The shared vendor page covers two distinct operations or products, Aurora PostgreSQL client TLS and RDS for PostgreSQL client TLS.",
   "cloud/aws-cli cloud/aws-sdk": "The CLI is a released command-line program. The SDK entry covers a family of language libraries.",
-  "cloud/aws-nlb-api cloud/aws-nlb-console": "The listener policy depends on provisioning. New console listeners and API, IaC or existing listeners have different defaults.",
   "cloud/aws-origin cloud/aws-rds-pg": "The shared vendor page covers two distinct operations or products, CloudFront to custom HTTPS origin and RDS for PostgreSQL client TLS.",
   "cloud/azure-key-vault-kem cloud/azure-key-vault-sign": "The shared vendor page covers two distinct operations or products, Key Vault and Managed HSM key wrapping and Key Vault and Managed HSM asymmetric signing.",
   "cloud/cloudflare-api cloud/cloudflare-d1": "The shared vendor page covers two distinct operations or products, Cloudflare API TLS and Worker to D1 binding.",

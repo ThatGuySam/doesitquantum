@@ -43,6 +43,12 @@ old changelog IDs and Atom item IDs. New applicability corrections are in
 the append-only changelog. Keep saved stack selections working by resolving
 aliases on load.
 
+The AWS Application and Network Load Balancer entries use the existing
+`scopes` fields for their console and API provisioning defaults. The detail
+page can render the headline and additional scopes with the existing cell
+details component. Show the product `summary` above those details and
+resolve the former provisioning routes through `aliases`.
+
 The catalog CI verifies the converter and README. The site's mirrored
 reader, site index, redirect output and Atom rendering need verification in
 the site repository before the next release.
