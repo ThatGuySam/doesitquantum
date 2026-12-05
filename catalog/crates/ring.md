@@ -47,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "ECDSA_*_ASN1"
 summary: "Review the package’s key exchange and signature paths where it is used."
-last_verified: "2026-12-03"
+last_verified: "2026-12-05"
 confidence: "primary"
 headline_scope: primitive-api
 scope_sources:
