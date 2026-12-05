@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Ruby is a general-purpose programming language.
+description_source: https://www.ruby-lang.org/en/about/
+latest_known_version: 4.0.10
+latest_known_version_source: https://www.ruby-lang.org/en/downloads/
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
 id: "ruby"
 name: "Ruby / OpenSSL"
 kind: "runtime"

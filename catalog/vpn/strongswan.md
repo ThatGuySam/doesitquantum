@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: strongSwan implements IPsec VPNs and the IKE protocols.
+description_source: https://github.com/strongswan/strongswan
+latest_known_version: 6.1.0
+latest_known_version_source: https://api.github.com/repos/strongswan/strongswan/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "strongswan"
 name: "strongSwan"
 kind: "app"

@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: The Does It Quantum CLI checks package manifests and reports cryptographic support.
+description_source: https://github.com/ThatGuySam/doesitquantum/blob/08444d3462a9447040e55a648e8e9022059db378/packages/cli/README.md#what-the-probes-measure
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The command-line tool opens TCP connections to inspect server offers.
+aliases: []
 id: does-it-quantum-cli
 name: Does It Quantum CLI
 kind: software
@@ -8,16 +19,16 @@ vendor: Does It Quantum
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: not-applicable
+  status: not-pq
   since_version: null
   algorithm: null
   note: The CLI uses Bun TCP sockets for its TLS and SSH probes. It reads the server's initial reply and stops.
   sources:
     - url: https://github.com/ThatGuySam/doesitquantum/blob/08444d3462a9447040e55a648e8e9022059db378/packages/cli/README.md#what-the-probes-measure
       title: Does It Quantum CLI · What the probes measure
-      published: "2026-12-03"
-      accessed: "2026-12-03"
-      quote: "The CLI does not perform key exchange or verify signatures."
+      published: 2026-12-03
+      accessed: 2026-12-03
+      quote: The CLI does not perform key exchange or verify signatures.
 signatures:
   status: not-applicable
   since_version: null

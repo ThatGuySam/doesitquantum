@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-description: Brain-dead simple config-ini parsing.
+description: This Python package parses INI configuration files.
 description_source: https://pypi.org/pypi/iniconfig/json
 latest_known_version: 2.3.1
 latest_known_version_source: https://pypi.org/pypi/iniconfig/json

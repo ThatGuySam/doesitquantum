@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-description: Terminal string styling done right.
+description: Chalk applies colors and text styles to terminal output.
 description_source: https://registry.npmjs.org/chalk/latest
 latest_known_version: 6.0.1
 latest_known_version_source: https://registry.npmjs.org/chalk/latest

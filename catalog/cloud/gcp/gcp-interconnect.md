@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Cloud Interconnect links private networks to Google Cloud.
+description_source: https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/macsec-overview
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The service carries network traffic between private networks and Google Cloud.
+aliases: []
 id: "gcp-interconnect"
 name: "Cloud Interconnect MACsec link keys"
 kind: "cloud-service"
@@ -8,16 +19,16 @@ vendor: "Google Cloud"
 parent: "gcp"
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "not-applicable"
+  status: not-pq
   since_version: null
-  algorithm: "Pre-shared keys"
+  algorithm: Pre-shared keys
   note: ""
   sources:
-    - url: "https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/macsec-overview"
-      title: "MACsec for Cloud Interconnect overview | Google Cloud Documentation"
+    - url: https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/macsec-overview
+      title: MACsec for Cloud Interconnect overview | Google Cloud Documentation
       published: null
-      accessed: "2026-12-03"
-      quote: "set up MACsec by creating MACsec pre-shared keys"
+      accessed: 2026-12-03
+      quote: set up MACsec by creating MACsec pre-shared keys
 signatures:
   status: "not-applicable"
   since_version: null

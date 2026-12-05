@@ -240,16 +240,16 @@ scopes:
           status: unresolved
           note: The package provides the SSH client implementation for this scope.
 schema_version: 3
-description: null
-description_source: null
+description: Ubuntu is a Linux distribution for desktops, servers, and other systems.
+description_source: https://ubuntu.com/desktop
 latest_known_version: "26.10"
-latest_known_version_source: https://wiki.ubuntu.com/Releases
+latest_known_version_source: https://releases.ubuntu.com/
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-03
 applicability:
   value: applicable
-  reason_code: direct
-  reason: The product has documented network or public-key operations.
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
 aliases:
   - os/ubuntu-20-04
   - os/ubuntu-22-04

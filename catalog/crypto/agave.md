@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Agave is a Solana validator and RPC client.
+description_source: https://github.com/anza-xyz/agave
+latest_known_version: v4.4.2
+latest_known_version_source: https://api.github.com/repos/anza-xyz/agave/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "agave"
 name: "Agave (Solana validator)"
 kind: "software"

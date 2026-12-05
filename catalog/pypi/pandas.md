@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-description: Powerful data structures for data analysis, time series, and statistics.
+description: Pandas provides Python data structures for analyzing tables and time series.
 description_source: https://pypi.org/pypi/pandas/json
 latest_known_version: 3.1.2
 latest_known_version_source: https://pypi.org/pypi/pandas/json

@@ -178,16 +178,16 @@ scopes:
           status: unresolved
           note: Apple’s tagged OpenSSH release supplies this client transport.
 schema_version: 3
-description: null
-description_source: null
-latest_known_version: "26"
+description: macOS is Apple's operating system for Mac computers.
+description_source: https://www.apple.com/macos/
+latest_known_version: "27.2.1"
 latest_known_version_source: https://support.apple.com/en-us/100100
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-03
 applicability:
   value: applicable
-  reason_code: direct
-  reason: The product has documented network or public-key operations.
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
 aliases:
   - os/macos-13
   - os/macos-14

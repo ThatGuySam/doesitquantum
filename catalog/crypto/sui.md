@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Sui is a blockchain whose accounts use keys to authorize transactions.
+description_source: https://github.com/MystenLabs/ts-sdks/blob/main/packages/docs/content/sui/cryptography/keypairs.mdx
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "sui"
 name: "Sui"
 kind: "protocol"

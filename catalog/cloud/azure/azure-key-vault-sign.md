@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Azure Key Vault and Managed HSM manage keys and perform digital signatures.
+description_source: https://learn.microsoft.com/en-us/azure/key-vault/keys/about-keys-details
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "azure-key-vault-sign"
 name: "Key Vault and Managed HSM asymmetric signing"
 kind: "cloud-service"

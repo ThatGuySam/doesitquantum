@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-description: A simple to use, efficient, and full-featured Command Line Argument Parser.
+description: Clap parses command-line arguments for Rust programs.
 description_source: https://crates.io/api/v1/crates/clap
 latest_known_version: 4.6.10
 latest_known_version_source: https://crates.io/api/v1/crates/clap

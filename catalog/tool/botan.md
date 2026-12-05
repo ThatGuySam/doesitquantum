@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Botan is a C++ library for cryptographic operations.
+description_source: https://github.com/randombit/botan
+latest_known_version: 3.14.1
+latest_known_version_source: https://botan.randombit.net/releases/
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "botan"
 name: "Botan"
 kind: "software"

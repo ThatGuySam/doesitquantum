@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: AWS Site-to-Site VPN connects external networks to AWS through encrypted tunnels.
+description_source: https://docs.aws.amazon.com/vpn/latest/s2svpn/tunnel-configure.html
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "aws-vpn"
 name: "Site-to-Site VPN (IKEv2)"
 kind: "cloud-service"

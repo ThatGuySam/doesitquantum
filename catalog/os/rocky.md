@@ -186,16 +186,16 @@ scopes:
           status: unresolved
           note: The package provides the SSH client implementation for this scope.
 schema_version: 3
-description: null
-description_source: null
-latest_known_version: "10"
+description: Rocky Linux is an enterprise Linux distribution compatible with Red Hat Enterprise Linux.
+description_source: https://rockylinux.org/
+latest_known_version: "10.3"
 latest_known_version_source: https://dl.rockylinux.org/pub/rocky/
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-03
 applicability:
   value: applicable
-  reason_code: direct
-  reason: The product has documented network or public-key operations.
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
 aliases:
   - os/rocky-10
   - os/rocky-8

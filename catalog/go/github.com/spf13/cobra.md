@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-description: Package cobra is a commander providing a simple interface to create powerful modern CLI interfaces.
+description: Cobra provides a framework for building command-line programs in Go.
 description_source: https://pkg.go.dev/github.com/spf13/cobra
 latest_known_version: v1.10.2
 latest_known_version_source: https://proxy.golang.org/github.com/spf13/cobra/@latest

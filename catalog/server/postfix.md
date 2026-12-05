@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Postfix is a mail transfer agent that routes and delivers email.
+description_source: https://www.postfix.org/
+latest_known_version: 3.11.7
+latest_known_version_source: https://www.postfix.org/announcements/postfix-3.11.7.html
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
 id: "postfix"
 name: "Postfix"
 kind: "server"

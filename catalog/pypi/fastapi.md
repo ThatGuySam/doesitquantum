@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-description: FastAPI framework, high performance, easy to learn, fast to code, ready for production.
+description: FastAPI is a Python framework for building web APIs.
 description_source: https://pypi.org/pypi/fastapi/json
 latest_known_version: 0.165.1
 latest_known_version_source: https://pypi.org/pypi/fastapi/json

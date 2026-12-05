@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Age is a command-line tool and Go library for encrypting files.
+description_source: https://github.com/FiloSottile/age
+latest_known_version: v1.4.0
+latest_known_version_source: https://api.github.com/repos/FiloSottile/age/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "age"
 name: "age"
 kind: "app"

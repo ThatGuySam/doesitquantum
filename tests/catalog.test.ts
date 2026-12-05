@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test"
 import { assessCells, assessAdditionalScopes, type Scope } from "../scripts/assessment"
+import { as_of } from "../scripts/as-of"
+import { applyDependencyAssessments } from "../scripts/dependencies"
+import { duplicateMatches } from "../scripts/duplicates"
 import { checkStatusChanges } from "../scripts/changelog"
 import { entryFile, loadMarkdownCatalog, parseEntry, validateRelationships } from "../scripts/markdown"
 import { generateReadme } from "../scripts/readme"
@@ -412,4 +415,66 @@ test("dependency keys resolve exact ecosystems and evidence and reject cycles", 
   expect(validate(consumer, { ...supplier, scopes: [peerScope, { ...listener, requirements: [{
     ...blockedSupplier, target: "npm/test", evaluation: { ...blockedSupplier.evaluation, source_refs: ["npm/test#release"] },
   }] }] })).toContain("requirement cycle")
+})
+
+test("uses the earliest supported release for green and the newest known release for unverified results", () => {
+  const latest = { ...entry, latest_known_version: "4.0.0" }
+  expect(as_of(latest)).toEqual({ version: "3.0", basis: "earliest-green" })
+  expect(as_of({ ...latest, key_exchange: { ...entry.key_exchange, since_version: "2026-12-04" } }))
+    .toEqual({ version: null, basis: "unknown" })
+  expect(as_of({ ...latest, key_exchange: { ...entry.key_exchange, status: "pq-opt-in" } }))
+    .toEqual({ version: "4.0.0", basis: "latest-known" })
+  const signing = { ...entry.key_exchange, since_version: "3.2" }
+  expect(as_of({ ...latest, signatures: signing })).toEqual({ version: "3.2", basis: "earliest-green" })
+})
+
+test("reports unresolved runtime usage and follows a proved blocking dependency version", () => {
+  const emptyCapability = { ...entry.signatures, status: "not-applicable" as const }
+  const supplier: Entry = {
+    ...entry, id: "supplier", latest_known_version: "3.0.0",
+    key_exchange: {
+      ...entry.key_exchange, since_version: null, status: "not-pq",
+      sources: [{ ...entry.key_exchange.sources[0]!, quote: "Version 3.0.0 uses classical key exchange." }],
+    },
+  }
+  const dependent: Entry = {
+    ...entry, id: "consumer", schema_version: 3,
+    key_exchange: emptyCapability, signatures: emptyCapability,
+    applicability: { value: "applicable", reason_code: "dependency", reason: "It uses a runtime dependency for connections." },
+    dependencies: [
+      { target: "npm/supplier", constraint: "3.0.0", usage: "possible", source: "https://example.com/registry" },
+    ],
+  }
+  applyDependencyAssessments([dependent, supplier])
+  expect(dependent.dependency_assessment?.status).toBe("needs-info")
+  expect(dependent.dependency_assessment?.waiting_on[0]?.version).toBeNull()
+
+  dependent.dependencies = [
+    { target: "npm/supplier", constraint: "3.0.0", usage: "runtime", source: "https://example.com/registry" },
+  ]
+  applyDependencyAssessments([dependent, supplier])
+  const { cells } = assessCells(dependent)
+  expect(cells.client.status).toBe("not-applicable")
+  expect(cells.server.status).toBe("not-applicable")
+  expect(cells.dependencies.status).toBe("not-pq")
+  expect(dependent.dependency_assessment?.waiting_on[0]).toMatchObject({
+    target: "npm/supplier", version: "3.0.0", url: "https://doesitquantum.com/npm/supplier/",
+  })
+})
+
+test("finds version duplicates, normalized registry coordinates and repeated provider prefixes", () => {
+  const candidates: Entry[] = [
+    { ...entry, ecosystem: "os", id: "alpine-3-20", name: "Alpine Linux 3.20" },
+    { ...entry, ecosystem: "os", id: "alpine-3-24", name: "Alpine Linux 3.24" },
+    { ...entry, ecosystem: "pypi", id: "test_name", name: "One" },
+    { ...entry, ecosystem: "pypi", id: "test-name", name: "Two" },
+    { ...entry, ecosystem: "cloud", id: "akamai", name: "Akamai delivery", vendor: "Akamai" },
+    { ...entry, ecosystem: "cloud", id: "akamai-edge", name: "Akamai edge", parent: "akamai", vendor: "Akamai" },
+  ]
+  expect(duplicateMatches(candidates.map((entry) => ({ entry, path: entryFile(entry) }))))
+    .toEqual([
+      { keys: ["cloud/akamai", "cloud/akamai-edge"], rules: ["repeated parent prefix"] },
+      { keys: ["os/alpine-3-20", "os/alpine-3-24"], rules: ["normalized product name"] },
+      { keys: ["pypi/test-name", "pypi/test_name"], rules: ["registry coordinate"] },
+    ])
 })

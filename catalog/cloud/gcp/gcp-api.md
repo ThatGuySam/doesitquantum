@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Google Front Ends accept client requests to supported Google Cloud APIs.
+description_source: https://docs.cloud.google.com/swift/post-quantum-cryptography
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "gcp-api"
 name: "Google Cloud API TLS on supported Google Front Ends"
 kind: "cloud-service"

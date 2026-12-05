@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-description: Simple, modern and high performance file watching and code reload in python.
+description: Watchfiles watches for file changes and can reload Python code.
 description_source: https://pypi.org/pypi/watchfiles/json
 latest_known_version: 1.3.0
 latest_known_version_source: https://pypi.org/pypi/watchfiles/json

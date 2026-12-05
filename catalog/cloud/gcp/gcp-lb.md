@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Google Cloud load balancers distribute traffic across backend services.
+description_source: https://docs.cloud.google.com/load-balancing/docs/use-ssl-policies
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "gcp-lb"
 name: "Application and supported proxy Network Load Balancer frontends"
 kind: "cloud-service"
@@ -9,9 +20,9 @@ parent: "gcp"
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-default"
-  since_version: "2026-10"
+  since_version: null
   algorithm: "X25519MLKEM768"
-  note: ""
+  note: "Earlier catalog scope and release details include 2026-10."
   sources:
     - url: "https://docs.cloud.google.com/load-balancing/docs/post-quantum-tls"
       title: "Post-quantum TLS | Cloud Load Balancing | Google Cloud Documentation"

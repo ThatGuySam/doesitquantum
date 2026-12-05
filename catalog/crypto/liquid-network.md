@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Liquid is a Bitcoin sidechain for moving assets and executing transactions.
+description_source: https://blog.blockstream.com/blockstream-research-demonstrates-quantum-resistant-transaction-signing-on-liquid-using-simplicity-smart-contracts
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "liquid-network"
 name: "Liquid Network"
 kind: "protocol"

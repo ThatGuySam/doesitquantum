@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-description: Nokogiri (鋸) makes it easy and painless to work with XML and HTML from Ruby.
+description: Nokogiri parses and manipulates XML and HTML in Ruby.
 description_source: https://rubygems.org/api/v1/gems/nokogiri.json
 latest_known_version: 1.19.7
 latest_known_version_source: https://rubygems.org/api/v1/gems/nokogiri.json

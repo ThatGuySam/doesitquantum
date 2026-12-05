@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-description: Simple, battle-tested conventions and helpers for building web pages.
+description: Action View renders web pages from templates and helpers in Ruby on Rails.
 description_source: https://rubygems.org/api/v1/gems/actionview.json
 latest_known_version: 8.1.4.1
 latest_known_version_source: https://rubygems.org/api/v1/gems/actionview.json

@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Bitget Wallet manages accounts and tokens on supported blockchains.
+description_source: https://web3.bitget.com/en/academy/how-to-find-your-evm-address
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "bitget-wallet"
 name: "Bitget Wallet"
 kind: "app"

@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Rust is a systems programming language and toolchain.
+description_source: https://www.rust-lang.org/
+latest_known_version: 1.100.1
+latest_known_version_source: https://static.rust-lang.org/dist/channel-rust-stable.toml
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The Rust standard library creates TCP and UDP connections.
+aliases: []
 id: "rust"
 name: "Rust"
 kind: "runtime"
@@ -8,16 +19,16 @@ vendor: "Rust Project"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-pq
   since_version: null
   algorithm: null
-  note: "This entry covers the Rust standard library’s networking APIs. TLS comes from an application dependency."
+  note: This entry covers the Rust standard library’s networking APIs. TLS comes from an application dependency.
   sources:
-    - url: "https://doc.rust-lang.org/std/net/"
-      title: "Rust standard-library networking"
+    - url: https://doc.rust-lang.org/std/net/
+      title: Rust standard-library networking
       published: null
-      accessed: "2026-12-03"
-      quote: "Networking primitives for TCP/UDP communication."
+      accessed: 2026-12-03
+      quote: Networking primitives for TCP/UDP communication.
 signatures:
   status: "not-applicable"
   since_version: null

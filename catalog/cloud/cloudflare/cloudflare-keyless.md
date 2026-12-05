@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Keyless SSL lets Cloudflare use a certificate whose private key stays on an external server.
+description_source: https://developers.cloudflare.com/changelog/post/2026-10-30-keyless-ssl-tls13-ecdsa/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "cloudflare-keyless"
 name: "Keyless SSL customer-held keys"
 kind: "cloud-service"

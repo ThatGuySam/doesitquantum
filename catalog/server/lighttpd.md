@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: lighttpd is a web server for serving HTTP requests.
+description_source: https://www.lighttpd.net/
+latest_known_version: 1.4.85
+latest_known_version_source: https://www.lighttpd.net/
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
 id: "lighttpd"
 name: "lighttpd"
 kind: "server"

@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-description: Package gorm is a full-featured, developer-friendly ORM for Golang.
+description: GORM maps Go structs to relational databases.
 description_source: https://pkg.go.dev/gorm.io/gorm
 latest_known_version: v1.31.2
 latest_known_version_source: https://proxy.golang.org/gorm.io/gorm/@latest

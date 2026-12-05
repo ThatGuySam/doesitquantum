@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Envoy is a proxy for traffic between services and at the network edge.
+description_source: https://github.com/envoyproxy/envoy
+latest_known_version: v1.40.2
+latest_known_version_source: https://api.github.com/repos/envoyproxy/envoy/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
 id: "envoy"
 name: "Envoy"
 kind: "server"

@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-description: An easy-to-use client library for making requests from Ruby.
+description: This Ruby library sends HTTP requests.
 description_source: https://rubygems.org/api/v1/gems/http.json
 latest_known_version: 6.0.4
 latest_known_version_source: https://rubygems.org/api/v1/gems/http.json

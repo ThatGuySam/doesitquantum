@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Azure VPN Gateway connects Azure virtual networks to other networks and devices.
+description_source: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-compliance-crypto
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "azure-vpn"
 name: "VPN Gateway site-to-site custom IKE/IPsec policy"
 kind: "cloud-service"

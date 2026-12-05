@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Application Load Balancer provides configurable TLS security policies for HTTP listeners.
+description_source: https://aws.amazon.com/about-aws/whats-new/2026/11/alb-cnsa-2-0-tls-policies/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "aws-alb-cnsa2"
 name: "Application Load Balancer CNSA 2.0 interop listener"
 kind: "cloud-service"

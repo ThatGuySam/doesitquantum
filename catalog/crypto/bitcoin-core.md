@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Bitcoin Core runs a Bitcoin node and verifies blocks and transactions.
+description_source: https://github.com/bitcoin/bitcoin
+latest_known_version: v32.1
+latest_known_version_source: https://api.github.com/repos/bitcoin/bitcoin/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "bitcoin-core"
 name: "Bitcoin Core"
 kind: "software"

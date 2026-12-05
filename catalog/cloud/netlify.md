@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Netlify hosts websites and manages HTTPS for hosted domains.
+description_source: https://docs.netlify.com/manage/domains/secure-domains-with-https/https-ssl/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "netlify"
 name: "Netlify-managed HTTPS"
 kind: "cloud-service"

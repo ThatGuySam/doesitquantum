@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Firefox is Mozilla's web browser.
+description_source: https://firefox-admin-docs.mozilla.org/reference/policies/postquantumkeyagreementenabled/
+latest_known_version: 161.0.1
+latest_known_version_source: https://product-details.mozilla.org/1.0/firefox_versions.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
 id: "firefox"
 name: "Mozilla Firefox"
 kind: "app"

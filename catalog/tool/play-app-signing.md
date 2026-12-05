@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Play App Signing manages signing keys for Android apps distributed through Google Play.
+description_source: https://support.google.com/googleplay/android-developer/answer/9842756?hl=en
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "play-app-signing"
 name: "Google Play App Signing (new apps)"
 kind: "software"

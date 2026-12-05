@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Fly Proxy routes incoming traffic to applications running on Fly.io.
+description_source: https://docs.fly.io/networking/tls
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "fly"
 name: "Fly.io Fly Proxy TLS"
 kind: "cloud-service"

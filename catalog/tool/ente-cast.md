@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Ente Cast displays photos from an Ente account on a compatible screen.
+description_source: https://ente.com/blog/first-steps-to-post-quantum/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "ente-cast"
 name: "Ente Photos (album casting)"
 kind: "app"

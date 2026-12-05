@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Microsoft Edge is a web browser.
+description_source: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-archive-stable-channel
+latest_known_version: 158.0.4370.33
+latest_known_version_source: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
 id: "edge"
 name: "Microsoft Edge"
 kind: "app"

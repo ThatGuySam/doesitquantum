@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Application Load Balancer distributes HTTP traffic across application targets.
+description_source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "aws-alb-api"
 name: "Application Load Balancer (CLI, IaC or existing listener)"
 kind: "cloud-service"

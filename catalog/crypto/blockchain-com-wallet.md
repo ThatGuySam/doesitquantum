@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: The Blockchain.com Wallet stores cryptocurrency keys and manages transactions.
+description_source: https://support.blockchain.com/hc/en-us/articles/8997347711388-How-do-I-import-a-Bitcoin-address
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "blockchain-com-wallet"
 name: "Blockchain.com DeFi Wallet"
 kind: "app"

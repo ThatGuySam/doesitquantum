@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Dropbear provides a lightweight SSH client and server.
+description_source: https://github.com/mkj/dropbear
+latest_known_version: DROPBEAR_2026.94
+latest_known_version_source: https://api.github.com/repos/mkj/dropbear/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "dropbear"
 name: "Dropbear SSH"
 kind: "server"

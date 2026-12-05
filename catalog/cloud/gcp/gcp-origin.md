@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Google Cloud load balancers open connections to application backends.
+description_source: https://docs.cloud.google.com/load-balancing/docs/post-quantum-tls
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "gcp-origin"
 name: "Load balancer to backend TLS"
 kind: "cloud-service"

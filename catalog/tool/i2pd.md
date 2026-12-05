@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: i2pd is a C++ implementation of an I2P network router.
+description_source: https://github.com/PurpleI2P/i2pd/releases/tag/2.58.0
+latest_known_version: 3.0.0
+latest_known_version_source: https://api.github.com/repos/PurpleI2P/i2pd/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "i2pd"
 name: "i2pd (C++ I2P router)"
 kind: "software"

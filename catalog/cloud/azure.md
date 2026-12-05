@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Microsoft Azure provides cloud computing and managed services.
+description_source: https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-azure
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "azure"
 name: "Microsoft Azure"
 kind: "cloud-service"

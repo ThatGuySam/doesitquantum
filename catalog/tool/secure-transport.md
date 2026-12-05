@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Secure Transport is Apple's older system API for TLS connections.
+description_source: https://developer.apple.com/videos/play/wwdc2025/314/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "secure-transport"
 name: "Secure Transport"
 kind: "software"

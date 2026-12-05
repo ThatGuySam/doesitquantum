@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Cloudflare Tunnel connects services to Cloudflare through an outbound connector.
+description_source: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/
+latest_known_version: 2026.12.0
+latest_known_version_source: https://api.github.com/repos/cloudflare/cloudflared/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "cloudflare-tunnel"
 name: "cloudflared QUIC tunnel"
 kind: "cloud-service"
@@ -9,9 +20,9 @@ parent: "cloudflare"
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-default"
-  since_version: "quic"
+  since_version: null
   algorithm: "X25519MLKEM768"
-  note: ""
+  note: "Earlier catalog scope and release details include quic."
   sources:
     - url: "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/"
       title: "Tunnel run parameters · Cloudflare One docs"

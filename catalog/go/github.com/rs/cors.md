@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: You can configure it by passing an option struct to cors.New.
-description_source: https://pkg.go.dev/github.com/rs/cors
+description: This Go package adds Cross-Origin Resource Sharing headers to HTTP responses.
+description_source: https://github.com/rs/cors
 latest_known_version: v1.11.1
 latest_known_version_source: https://proxy.golang.org/github.com/rs/cors/@latest
 latest_known_version_checked: 2026-12-04

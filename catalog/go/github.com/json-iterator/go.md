@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-description: A high-performance 100% compatible drop-in replacement of "encoding/json".
+description: This Go library encodes and decodes JSON as an alternative to encoding/json.
 description_source: https://pkg.go.dev/github.com/json-iterator/go
 latest_known_version: v1.1.12
 latest_known_version_source: https://proxy.golang.org/github.com/json-iterator/go/@latest

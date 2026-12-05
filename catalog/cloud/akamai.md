@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Akamai delivers websites and other content through its edge network.
+description_source: https://techdocs.akamai.com/property-mgr/docs/pqc-client-to-edge
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "akamai"
 name: "Akamai delivery"
 kind: "cloud-service"

@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Apache Tomcat is a server for Java web applications.
+description_source: https://tomcat.apache.org/
+latest_known_version: 11.0.29
+latest_known_version_source: https://tomcat.apache.org/download-11.cgi
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
 id: "tomcat"
 name: "Apache Tomcat"
 kind: "server"

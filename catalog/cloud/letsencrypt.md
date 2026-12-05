@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Let's Encrypt is a certificate authority that issues TLS certificates.
+description_source: https://letsencrypt.org/2026/11/05/sta-pq-funding
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "letsencrypt"
 name: "Let’s Encrypt production public certificate issuance"
 kind: "cloud-service"

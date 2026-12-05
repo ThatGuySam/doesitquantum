@@ -51,14 +51,17 @@ function splitHost(target: string, fallbackPort: number): { host: string; port: 
 
 function describe(entry: Entry): string {
   const { status, fullyPostQuantum, keyExchange, signatures } = assessEntry(entry)
-  const lines = [`${entry.name}: ${VERDICT_LABEL[status]} (key exchange)`]
+  const basis = entry.dependency_assessment ? "dependencies" :
+    entry.schema_version === 3 && keyExchange.status === "not-applicable" &&
+      signatures.status !== "not-applicable" ? "signatures" : "key exchange"
+  const lines = [`${entry.name}: ${VERDICT_LABEL[status]} (${basis})`]
   if (entry.description) lines.push(`  ${entry.description}`)
   if (entry.schema_version === 3) lines.push(`  As of ${as_of(entry).version ?? "unknown"}`)
   lines.push(`  ${entry.summary}`)
   if (entry.applicability?.value === "not-applicable") lines.push(`  ${entry.applicability.reason}`)
   if (entry.dependency_assessment) {
     lines.push(`  Dependencies: ${entry.dependency_assessment.note}`)
-    for (const item of entry.dependency_assessment.waiting_on) lines.push(`    - ${item.target} ${item.constraint} (${item.status})`)
+    for (const item of entry.dependency_assessment.waiting_on) lines.push(`    - ${item.target} ${item.constraint} (${item.status}) · ${item.url}`)
   }
   if (fullyPostQuantum) lines.push(`  ${FULLY_LABEL}`)
   for (const [label, capability, assessment] of [
@@ -82,13 +85,15 @@ function findingLine(finding: Finding): string {
   const head = `${dependency.name}${version}${range}`.padEnd(34)
   const { keyExchange, signatures } = assessEntry(entry)
   const kex = `key exchange: ${MARK[finding.keyExchange]}`.padEnd(22)
-  return `  ${head} ${kex} signatures: ${MARK[finding.signatures]}   ${entry.summary} (${keyExchange.evidence}. ${signatures.evidence}.)`
+  const inherited = finding.dependencies ? ` dependencies: ${MARK[finding.dependencies]}` : ""
+  return `  ${head} ${kex} signatures: ${MARK[finding.signatures]}${inherited}   ${entry.summary} (${keyExchange.evidence}. ${signatures.evidence}.)`
 }
 
 function runScan(dir: string, entries: Entry[], json: boolean, failOnNotPq: boolean): number {
   const report = scan(resolve(dir), entries)
-  const matters = report.findings.filter((f) => f.entry.uses_public_key_crypto !== "no")
-  const notPq = matters.filter((f) => f.keyExchange === "not-pq" || f.signatures === "not-pq")
+  const matters = report.findings.filter(({ entry }) =>
+    entry.applicability ? entry.applicability.value === "applicable" : entry.uses_public_key_crypto !== "no")
+  const notPq = matters.filter((f) => f.keyExchange === "not-pq" || f.signatures === "not-pq" || f.dependencies === "not-pq")
   if (json) {
     console.log(JSON.stringify(report, null, 2))
     return failOnNotPq && notPq.length > 0 ? 1 : 0
@@ -100,13 +105,13 @@ function runScan(dir: string, entries: Entry[], json: boolean, failOnNotPq: bool
       "Needs setup",
       matters.filter(
         (f) =>
-          !notPq.includes(f) && (f.keyExchange === "pq-opt-in" || f.signatures === "pq-opt-in"),
+          !notPq.includes(f) && (f.keyExchange === "pq-opt-in" || f.signatures === "pq-opt-in" || f.dependencies === "pq-opt-in"),
       ),
     ],
   ]
   const shown = new Set(groups.flatMap(([, list]) => list))
   const remaining = matters.filter((f) => !shown.has(f))
-  const needsInfo = remaining.filter((f) => f.keyExchange === "needs-info" || f.signatures === "needs-info")
+  const needsInfo = remaining.filter((f) => f.keyExchange === "needs-info" || f.signatures === "needs-info" || f.dependencies === "needs-info")
   groups.push(["Needs more info", needsInfo])
   groups.push(["Post-quantum by default, or unknown", remaining.filter((f) => !needsInfo.includes(f))])
   for (const [title, list] of groups) {
@@ -116,7 +121,7 @@ function runScan(dir: string, entries: Entry[], json: boolean, failOnNotPq: bool
     console.log("")
   }
   const quiet = report.findings.length - matters.length
-  console.log(`${quiet} listed dependencies do no public-key cryptography.`)
+  console.log(`${quiet} listed dependencies are outside the network and public-key scope.`)
   console.log(
     `${report.unlisted.length} dependencies are unlisted and their status is unknown.`,
   )
@@ -247,6 +252,8 @@ async function main(argv: string[]): Promise<number> {
   if (command === "local") return runLocal(entries, json)
   if (command === "list") {
     const wanted = entries.filter((entry) => target === "fully" ? assessEntry(entry).fullyPostQuantum : target === undefined || verdict(entry) === target)
+    wanted.sort((a, b) => (b.status_changed ?? "").localeCompare(a.status_changed ?? "") ||
+      a.name.localeCompare(b.name))
     if (json) console.log(JSON.stringify(wanted.map(publicEntry), null, 2))
     else
       for (const entry of wanted)

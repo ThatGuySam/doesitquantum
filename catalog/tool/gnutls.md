@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: GnuTLS is a library that implements TLS and related protocols.
+description_source: https://www.gnutls.org/
+latest_known_version: 3.8.14
+latest_known_version_source: https://www.gnupg.org/ftp/gcrypt/gnutls/v3.8/
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "gnutls"
 name: "GnuTLS"
 kind: "software"

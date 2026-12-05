@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: ALTS authenticates and encrypts connections between Google services.
+description_source: https://docs.cloud.google.com/docs/security/encryption-in-transit
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "gcp-alts"
 name: "Internal service-to-service ALTS"
 kind: "cloud-service"

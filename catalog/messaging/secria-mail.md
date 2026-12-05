@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Secria Mail is a service for sending and receiving encrypted email.
+description_source: https://secria.me/post-quantum-email/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "secria-mail"
 name: "Secria Mail"
 kind: "app"

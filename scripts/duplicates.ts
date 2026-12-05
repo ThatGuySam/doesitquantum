@@ -48,7 +48,10 @@ export function duplicateMatches(items: CatalogItem[]): Match[] {
       group.forEach((item, i) => group.slice(i + 1).forEach((other) => add(item, other, rule)))
     }
   }
-  group(({ entry }) => normalize(releaseName(entry.name)), "normalized product name")
+  group(({ entry }) => {
+    const name = releaseName(entry.name)
+    return normalize(entry.ecosystem === "go" && name.includes("/") ? name.replace(/^go /i, "") : name)
+  }, "normalized product name")
   group(({ entry }) => entry.vendor && (entry.upstream_url || entry.docs_url)
     ? `${normalize(entry.vendor)} ${upstream(entry.upstream_url ?? entry.docs_url ?? "")}` : null, "same vendor and upstream URL")
   group(({ entry }) => entry.registry ?? registryCoordinate(entry.ecosystem, entry.id), "registry coordinate")

@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: AWS Key Management Service holds keys used to establish shared secrets.
+description_source: https://aws.amazon.com/about-aws/whats-new/2026/10/kms-ml-kem-post-quantum/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "aws-kms-kem"
 name: "KMS key encapsulation"
 kind: "cloud-service"

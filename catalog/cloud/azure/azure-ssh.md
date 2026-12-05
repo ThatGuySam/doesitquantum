@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Azure supports SSH access to Linux virtual machines.
+description_source: https://learn.microsoft.com/en-us/azure/virtual-machines/linux/mac-create-ssh-keys
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "azure-ssh"
 name: "Linux VM SSH and Azure-provisioned keys"
 kind: "cloud-service"

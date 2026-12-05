@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Azure services use internal network connections to carry traffic between components.
+description_source: https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-overview
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "azure-internal"
 name: "Datacenter-to-datacenter traffic"
 kind: "cloud-service"

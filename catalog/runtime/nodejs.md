@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Node.js is a runtime for running JavaScript outside the browser.
+description_source: https://github.com/nodejs/node
+latest_known_version: v26.14.0
+latest_known_version_source: https://nodejs.org/dist/index.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
 id: "nodejs"
 name: "Node.js"
 kind: "runtime"
@@ -9,9 +20,9 @@ parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
   status: "pq-default"
-  since_version: "22.20.0 / 24.5.0"
+  since_version: "24.5.0"
   algorithm: "X25519MLKEM768"
-  note: "inherits from: openssl >= 3.5; the 20.x branch ended on 3.0, 22.20 and 24.5 upgraded, and 26.0 bundled 3.5.5."
+  note: "inherits from: openssl >= 3.5; the 20.x branch ended on 3.0, 22.20 and 24.5 upgraded, and 26.0 bundled 3.5.5. Earlier catalog scope and release details include 22.20.0 / 24.5.0."
   sources:
     - url: "https://nodejs.org/en/blog/release/v22.20.0"
       title: "Node.js — Node.js 22.20.0 (LTS)"

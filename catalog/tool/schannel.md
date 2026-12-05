@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Schannel is the Windows security provider that implements TLS.
+description_source: https://learn.microsoft.com/en-us/windows/win32/secauthn/secure-channel
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "schannel"
 name: "Schannel"
 kind: "software"

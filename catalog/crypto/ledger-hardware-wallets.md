@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Ledger hardware wallets store private keys and sign cryptocurrency transactions.
+description_source: https://developers.ledger.com/docs/device-app/references/cryptography-api-examples
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "ledger-hardware-wallets"
 name: "Ledger hardware wallets"
 kind: "app"

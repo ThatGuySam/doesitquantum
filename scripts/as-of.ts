@@ -6,6 +6,11 @@ export type AsOf =
   | { version: string; basis: "earliest-green" | "latest-known" }
   | { version: null; basis: "unknown" }
 
+function releaseVersion(value: string | null): value is string {
+  return value !== null &&
+    /^(?:v|iOS )?\d+(?:\.\d+)*(?:[-+][A-Za-z][\w.-]*)?(?: \(.*\)| series)?$/.test(value)
+}
+
 export function as_of(entry: Entry): AsOf {
   const result = assessEntry(entry)
   if (result.status === "yes" || result.fullyPostQuantum) {
@@ -17,7 +22,7 @@ export function as_of(entry: Entry): AsOf {
       .map(({ since_version }) => since_version)
     let earliest: string | null = null
     for (const version of greenVersions) {
-      if (!version || !/\d/.test(version)) return { version: null, basis: "unknown" }
+      if (!releaseVersion(version)) return { version: null, basis: "unknown" }
       if (earliest === null || earliest === version) {
         earliest = version
         continue

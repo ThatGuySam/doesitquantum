@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Minima is a blockchain network whose nodes can run on user devices.
+description_source: https://github.com/minima-global/docs/blob/main/content/docs/learn/keys-signatures.mdx#digital-signature-schemes
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "minima"
 name: "Minima"
 kind: "protocol"

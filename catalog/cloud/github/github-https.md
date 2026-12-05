@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: GitHub serves its website and Git operations over HTTPS.
+description_source: https://blog.github.com/changelog/2026-04-20-sunsetting-sha-1-in-https-on-github/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "github-https"
 name: "GitHub Git over HTTPS and REST API"
 kind: "cloud-service"

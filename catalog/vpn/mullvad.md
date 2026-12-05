@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Mullvad provides a VPN service and client software.
+description_source: https://mullvad.net/en/blog/mullvad-review-of-2025
+latest_known_version: "2026.6"
+latest_known_version_source: https://github.com/mullvad/mullvadvpn-app/releases
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "mullvad"
 name: "Mullvad VPN"
 kind: "software"
@@ -9,9 +20,9 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-default"
-  since_version: "Linux 2024.1 / macOS 2024.5 / Windows 2025.2 / Android 2025.8 / iOS app 2025.9"
+  since_version: "2024.1 (Linux)"
   algorithm: "WireGuard + ML-KEM and HQC (earlier releases used Classic McEliece)"
-  note: "The official apps negotiate a post-quantum preshared key with a Mullvad relay and mix it into the WireGuard handshake by default. An explicit Off setting disables it."
+  note: "The official apps negotiate a post-quantum preshared key with a Mullvad relay and mix it into the WireGuard handshake by default. An explicit Off setting disables it. Earlier catalog scope and release details include Linux 2024.1 / macOS 2024.5 / Windows 2025.2 / Android 2025.8 / iOS app 2025.9."
   sources:
     - url: "https://mullvad.net/en/blog/mullvad-review-of-2025"
       title: "Mullvad Review of 2025"

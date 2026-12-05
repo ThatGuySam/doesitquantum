@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: DigitalOcean offers cloud infrastructure including managed load balancers.
+description_source: https://docs.digitalocean.com/products/networking/load-balancers/how-to/ssl-termination/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "digitalocean"
 name: "DigitalOcean managed load-balancer TLS"
 kind: "cloud-service"

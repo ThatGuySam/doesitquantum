@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Tectia SSH Server accepts SSH connections for remote access and file transfer.
+description_source: https://www.ssh.com/tectia-server-product-update
+latest_known_version: 7.1.0
+latest_known_version_source: https://www.ssh.com/tectia-server-product-update
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "tectia-quantum-safe"
 name: "Tectia SSH Server (Quantum Safe Edition)"
 kind: "server"
@@ -82,8 +93,7 @@ scopes:
       - role: server
         capability: key_exchange
         status: pq-default
-        note: The Quantum Safe Edition license is required. Older custom configurations can retain their previous preferences. The SSH client must also
-          support and prefer a shared hybrid option.
+        note: The Quantum Safe Edition license is required. Older custom configurations can retain their previous preferences. The SSH client must also support and prefer a shared hybrid option.
         basis: primary
         since_version: '6.6'
         algorithm: Hybrid ECDH with a post-quantum KEM

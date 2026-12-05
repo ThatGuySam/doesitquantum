@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Tectia SSH Client connects to remote SSH servers for file transfer and remote access.
+description_source: https://docs.ssh.com/manuals/client-user/66/csc-algorithms-kexs.html
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "tectia-quantum-safe-client"
 name: "Tectia SSH Client (Quantum Safe Edition)"
 kind: "app"

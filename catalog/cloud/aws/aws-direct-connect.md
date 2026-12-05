@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: AWS Direct Connect links private networks directly to AWS.
+description_source: https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The service carries network traffic over dedicated links.
+aliases: []
 id: "aws-direct-connect"
 name: "Direct Connect data link"
 kind: "cloud-service"
@@ -8,16 +19,16 @@ vendor: "Amazon Web Services"
 parent: "aws"
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "not-applicable"
+  status: not-pq
   since_version: null
   algorithm: null
-  note: "AWS documents static symmetric MACsec keys for the circuit. PQ TLS guidance applies when delivering the key over the management connection."
+  note: AWS documents static symmetric MACsec keys for the circuit. PQ TLS guidance applies when delivering the key over the management connection.
   sources:
-    - url: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html"
-      title: "MAC Security in Direct Connect"
+    - url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html
+      title: MAC Security in Direct Connect
       published: null
-      accessed: "2026-12-03"
-      quote: "Direct Connect supports only static CAK mode but not dynamic CAK mode."
+      accessed: 2026-12-03
+      quote: Direct Connect supports only static CAK mode but not dynamic CAK mode.
 signatures:
   status: "not-applicable"
   since_version: null

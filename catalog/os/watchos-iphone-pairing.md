@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Apple Watch pairs with an iPhone to share settings and data between the two devices.
+description_source: https://www.apple.com/watch/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "watchos-iphone-pairing"
 name: "Apple Watch and iPhone pairing"
 kind: "os"
@@ -62,8 +73,7 @@ scopes:
       - role: peer
         capability: key_exchange
         status: pq-default
-        note: Both devices must meet the OS requirements. Apple documents different ML-KEM variants for the initial pairing and subsequent paired-device
-          connections.
+        note: Both devices must meet the OS requirements. Apple documents different ML-KEM variants for the initial pairing and subsequent paired-device connections.
         basis: primary
         since_version: watchOS 26 and iOS 26
         algorithm: ML-KEM-1024 + ECDH (pairing), ML-KEM-768 + ECDH (paired link)
@@ -72,8 +82,7 @@ scopes:
       - role: peer
         capability: signatures
         status: not-pq
-        note: The devices exchange classical Ed25519 public keys after pairing. Initial pairing authenticates using the watch’s visual secret or PIN-derived
-          secret.
+        note: The devices exchange classical Ed25519 public keys after pairing. Initial pairing authenticates using the watch’s visual secret or PIN-derived secret.
         basis: primary
         since_version: null
         algorithm: Ed25519 (exchanged device keys)

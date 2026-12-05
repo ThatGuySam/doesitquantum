@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: IIS is Microsoft's web server for Windows.
+description_source: https://www.iis.net/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
 id: "iis"
 name: "IIS"
 kind: "server"

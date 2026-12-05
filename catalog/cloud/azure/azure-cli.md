@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: The Azure CLI manages Azure resources from a terminal.
+description_source: https://github.com/Azure/azure-cli/blob/dev/src/azure-cli/requirements.py3.windows.txt
+latest_known_version: azure-cli-2.94.0
+latest_known_version_source: https://api.github.com/repos/Azure/azure-cli/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
 id: "azure-cli"
 name: "Azure CLI transport"
 kind: "cloud-service"

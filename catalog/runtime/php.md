@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: PHP is a scripting language used to build server-side applications.
+description_source: https://www.php.net/releases/8.6/en.php
+latest_known_version: 8.6.0
+latest_known_version_source: https://www.php.net/releases/index.php?json&version=8
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
 id: "php"
 name: "PHP OpenSSL streams"
 kind: "runtime"

@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-description: Package storage provides an easy way to work with Google Cloud Storage.
+description: This Go client library provides access to Google Cloud Storage.
 description_source: https://pkg.go.dev/cloud.google.com/go/storage
 latest_known_version: v1.71.1
 latest_known_version_source: https://proxy.golang.org/cloud.google.com/go/storage/@latest

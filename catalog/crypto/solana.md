@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Solana is a blockchain that runs programs and records transactions.
+description_source: https://blueshift.gg/research/quantum-proofing-solana
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "solana"
 name: "Solana"
 kind: "protocol"

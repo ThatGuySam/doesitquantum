@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: SimpleX is a messaging network and application for messages and calls.
+description_source: https://simplex.chat/blog/20240426-simplex-legally-binding-transparency-v5-7-better-user-experience.html
+latest_known_version: v7.1.5
+latest_known_version_source: https://api.github.com/repos/simplex-chat/simplex-chat/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "simplex"
 name: "SimpleX Chat"
 kind: "app"

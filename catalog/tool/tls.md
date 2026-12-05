@@ -128,10 +128,10 @@ scopes:
       signatures: unreviewed
     requirements: []
 schema_version: 3
-description: null
-description_source: null
+description: TLS is a protocol that encrypts and authenticates connections between clients and servers.
+description_source: https://www.rfc-editor.org/rfc/rfc9846
 latest_known_version: "1.3"
-latest_known_version_source: https://www.rfc-editor.org/info/rfc8446
+latest_known_version_source: https://www.rfc-editor.org/rfc/rfc9846
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-03
 applicability:

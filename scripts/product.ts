@@ -54,7 +54,7 @@ export interface ProductFields {
 export interface DependencyAssessment {
   status: Status
   note: string
-  waiting_on: { target: string; constraint: string; version: string | null; status: Status; source: string }[]
+  waiting_on: { target: string; constraint: string; version: string | null; status: Status; source: string; url: string }[]
 }
 
 export const PRODUCT_KEYS = [

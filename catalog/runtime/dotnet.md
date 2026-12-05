@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: .NET is a platform for building and running applications.
+description_source: https://learn.microsoft.com/en-us/dotnet/core/introduction
+latest_known_version: 11.0.0
+latest_known_version_source: https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/releases-index.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
 id: "dotnet"
 name: ".NET"
 kind: "runtime"

@@ -29,6 +29,8 @@ try {
   } else if (command === "convert") {
     console.log(JSON.stringify(items.map(({ entry }) => publicEntry(entry)), null, 2))
   } else {
+    const older = items.filter(({ entry }) => entry.schema_version !== 3)
+    if (older.length) throw new Error(older.map(({ path }) => `${path}: use schema_version 3`).join("\n"))
     const duplicates = duplicateProblems(root, items)
     if (duplicates.length) throw new Error(duplicates.join("\n"))
     checkChangelog(root, items, process.env.CATALOG_BASE_SHA)

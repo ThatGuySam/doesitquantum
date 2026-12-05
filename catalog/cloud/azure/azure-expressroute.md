@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Azure ExpressRoute connects private networks to Microsoft Azure.
+description_source: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-about-encryption
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The service carries network traffic between private networks and Azure.
+aliases: []
 id: "azure-expressroute"
 name: "ExpressRoute Direct physical link"
 kind: "cloud-service"
@@ -8,16 +19,16 @@ vendor: "Microsoft Azure"
 parent: "azure"
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-pq
   since_version: null
   algorithm: null
-  note: "The optional ExpressRoute Direct MACsec link uses a pre-shared symmetric key. Overlaid IPsec and application TLS have separate settings."
+  note: The optional ExpressRoute Direct MACsec link uses a pre-shared symmetric key. Overlaid IPsec and application TLS have separate settings.
   sources:
-    - url: "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-about-encryption"
-      title: "ExpressRoute encryption"
+    - url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-about-encryption
+      title: ExpressRoute encryption
       published: null
-      accessed: "2026-12-03"
-      quote: "We support the preshared key mode only for MACsec configuration"
+      accessed: 2026-12-03
+      quote: We support the preshared key mode only for MACsec configuration
 signatures:
   status: "not-applicable"
   since_version: null

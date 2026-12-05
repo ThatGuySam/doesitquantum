@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: OpenSSL provides cryptographic libraries and a command-line toolkit for TLS and related tasks.
+description_source: https://openssl-library.org/
+latest_known_version: 4.1.1
+latest_known_version_source: https://openssl-library.org/source/
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "openssl"
 name: "OpenSSL"
 kind: "software"

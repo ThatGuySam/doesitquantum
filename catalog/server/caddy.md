@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Caddy is a web server and reverse proxy that manages HTTPS certificates.
+description_source: https://github.com/caddyserver/caddy
+latest_known_version: v2.11.9
+latest_known_version_source: https://api.github.com/repos/caddyserver/caddy/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
 id: "caddy"
 name: "Caddy"
 kind: "server"

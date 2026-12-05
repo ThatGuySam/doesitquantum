@@ -29,8 +29,15 @@ no telemetry, update check, or catalog download.
 
 `scan` skips symlinks, hidden directories, and common dependency and build
 directories. It examines up to 2,000 regular files under 5 MB. It reads text
-and uses the catalog to interpret dependency versions. Source links are printed
+and uses the catalog to interpret dependency versions. A dependency-only
+finding has its own `dependencies` status. It needs review when the scan
+cannot match the package to the cataloged version. Source links are printed
 as text.
+
+`show` resolves former product routes, including `os/alpine-3-24`, and
+prints the description and “as of” version. `show --json` and `list --json`
+include `as_of`, `overall_status`, and any inherited dependency assessment.
+`list` orders results by `status_changed`, with name as the tie-breaker.
 
 ## What the probes measure
 

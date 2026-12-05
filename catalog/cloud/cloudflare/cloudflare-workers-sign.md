@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Cloudflare Workers exposes Web Crypto APIs for signing and verifying data.
+description_source: https://developers.cloudflare.com/changelog/post/2026-09-28-webcrypto-modern-algorithms/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "cloudflare-workers-sign"
 name: "Workers Web Crypto signing"
 kind: "cloud-service"

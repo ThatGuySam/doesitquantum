@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: iMessage is Apple's service for sending messages between devices.
+description_source: https://security.apple.com/blog/imessage-pq3/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "imessage"
 name: "iMessage"
 kind: "app"
@@ -9,9 +20,9 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-default"
-  since_version: "iOS 17.4 / iPadOS 17.4 / macOS 14.4 / watchOS 10.4"
+  since_version: "iOS 17.4"
   algorithm: "PQ3 (P-256 ECDH + Kyber-1024 at setup; Kyber-768 for periodic rekeying)"
-  note: "PQ3 runs automatically for compatible iMessage device pairs. Full coverage requires PQ3 support on each device that sends or receives a copy, including the sender’s other registered devices."
+  note: "PQ3 runs automatically for compatible iMessage device pairs. Full coverage requires PQ3 support on each device that sends or receives a copy, including the sender’s other registered devices. Earlier catalog scope and release details include iOS 17.4 / iPadOS 17.4 / macOS 14.4 / watchOS 10.4."
   sources:
     - url: "https://help.apple.com/pdf/security/en_US/apple-platform-security-guide.pdf#page=87"
       title: "Apple Platform Security – Quantum-secure cryptography"

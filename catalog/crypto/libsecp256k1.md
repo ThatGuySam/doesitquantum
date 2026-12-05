@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: libsecp256k1 provides elliptic-curve operations for the secp256k1 curve.
+description_source: https://github.com/bitcoin-core/secp256k1
+latest_known_version: v0.8.0
+latest_known_version_source: https://api.github.com/repos/bitcoin-core/secp256k1/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "libsecp256k1"
 name: "libsecp256k1"
 kind: "package"

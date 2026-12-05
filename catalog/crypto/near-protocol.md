@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: NEAR is a blockchain with a reference node implementation called nearcore.
+description_source: https://github.com/near/nearcore/blob/master/CHANGELOG.md#2130
+latest_known_version: 2.14.1
+latest_known_version_source: https://api.github.com/repos/near/nearcore/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "near-protocol"
 name: "NEAR Protocol"
 kind: "protocol"

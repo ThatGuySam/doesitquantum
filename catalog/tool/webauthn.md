@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: WebAuthn lets websites authenticate users with public-key credentials.
+description_source: https://www.w3.org/TR/webauthn-3/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "webauthn"
 name: "WebAuthn / passkeys"
 kind: "protocol"

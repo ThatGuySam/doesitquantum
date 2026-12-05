@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: TRON is a blockchain whose users authorize transactions with digital signatures.
+description_source: https://developers.tron.network/docs/transaction-signature-validation
+latest_known_version: GreatVoyage-v4.8.2.4
+latest_known_version_source: https://api.github.com/repos/tronprotocol/java-tron/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "tron"
 name: "TRON"
 kind: "protocol"

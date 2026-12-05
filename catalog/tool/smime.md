@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: S/MIME defines how email can be signed and encrypted using certificates.
+description_source: https://www.rfc-editor.org/rfc/rfc9936.txt
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "smime"
 name: "S/MIME"
 kind: "protocol"

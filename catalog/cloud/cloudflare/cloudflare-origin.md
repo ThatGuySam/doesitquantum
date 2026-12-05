@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Cloudflare connects to a customer's origin server to fetch content for proxied requests.
+description_source: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "cloudflare-origin"
 name: "Cloudflare to HTTPS origin"
 kind: "cloud-service"
@@ -9,9 +20,9 @@ parent: "cloudflare"
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-default"
-  since_version: "Automatic key exchange (2026-09-08 announcement)"
+  since_version: null
   algorithm: "X25519MLKEM768"
-  note: ""
+  note: "Earlier catalog scope and release details include Automatic key exchange (2026-09-08 announcement)."
   sources:
     - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/"
       title: "Post-quantum between Cloudflare and origin servers · Cloudflare SSL/TLS docs"

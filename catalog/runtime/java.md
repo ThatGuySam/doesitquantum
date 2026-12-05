@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: OpenJDK provides the Java compiler, runtime, and standard libraries.
+description_source: https://openjdk.org/
+latest_known_version: "27"
+latest_known_version_source: https://jdk.java.net/
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
 id: "java"
 name: "Java (OpenJDK / SunJSSE)"
 kind: "runtime"
@@ -9,9 +20,9 @@ parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
   status: "pq-default"
-  since_version: "25.0.5 / 27"
+  since_version: "27"
   algorithm: "X25519MLKEM768"
-  note: "17 and 21.0.13 use classical SunJSSE groups, 25.0.4 still prefers X25519, and 25.0.5 backports the hybrid default from 27."
+  note: "17 and 21.0.13 use classical SunJSSE groups, 25.0.4 still prefers X25519, and 25.0.5 backports the hybrid default from 27. Earlier catalog scope and release details include 25.0.5 / 27."
   sources:
     - url: "https://openjdk.org/jeps/527"
       title: "JEP 527: Post-Quantum Hybrid Key Exchange for TLS 1.3"
@@ -24,7 +35,7 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "will place the X25519MLKEM768 hybrid scheme at the front of that list"
     - url: "https://www.oracle.com/java/technologies/javase/25-0-5-relnotes.html"
-      title: "Java\u2122 SE Development Kit 25, 25.0.5 Release Notes"
+      title: "Java™ SE Development Kit 25, 25.0.5 Release Notes"
       published: null
       accessed: "2026-12-03"
       quote: "The X25519MLKEM768 group is enabled by default and is the most preferred group."

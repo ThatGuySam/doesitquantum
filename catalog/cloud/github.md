@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: GitHub hosts Git repositories and tools for collaborating on software.
+description_source: https://blog.github.com/changelog/2026-09-22-security-improvements-for-ssh/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "github"
 name: "GitHub"
 kind: "cloud-service"

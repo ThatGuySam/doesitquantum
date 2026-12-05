@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: curl is a command-line tool and library for transferring data using URLs.
+description_source: https://github.com/curl/curl
+latest_known_version: curl-8_23_0
+latest_known_version_source: https://api.github.com/repos/curl/curl/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
 id: "curl"
 name: "curl / libcurl"
 kind: "app"

@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-description: The tiniest and the fastest library for terminal output formatting with ANSI colors.
+description: Picocolors adds ANSI colors to terminal output.
 description_source: https://registry.npmjs.org/picocolors/latest
 latest_known_version: 1.1.1
 latest_known_version_source: https://registry.npmjs.org/picocolors/latest

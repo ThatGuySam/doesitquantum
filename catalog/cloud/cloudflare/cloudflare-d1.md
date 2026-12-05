@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Cloudflare D1 provides SQL databases that Workers can access through a binding.
+description_source: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "cloudflare-d1"
 name: "Worker to D1 binding"
 kind: "cloud-service"

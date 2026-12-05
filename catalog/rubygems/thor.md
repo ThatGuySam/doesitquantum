@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-description: Thor is a toolkit for building powerful command-line interfaces.
+description: Thor provides tools for building command-line programs in Ruby.
 description_source: https://rubygems.org/api/v1/gems/thor.json
 latest_known_version: 1.5.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/thor.json

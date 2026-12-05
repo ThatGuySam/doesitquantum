@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: GitHub Pages serves static websites from GitHub repositories.
+description_source: https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "github-pages"
 name: "GitHub Pages managed HTTPS"
 kind: "cloud-service"

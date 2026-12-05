@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: 1Password is a password manager for storing credentials and other secrets.
+description_source: https://1password.com/password-manager/
+latest_known_version: 8.12.48 (macOS)
+latest_known_version_source: https://releases.1password.com/mac/
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "1password"
 name: "1Password"
 kind: "app"

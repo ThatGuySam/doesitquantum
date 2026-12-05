@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: CloudFront fetches content from a custom HTTPS origin server.
+description_source: https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "aws-origin"
 name: "CloudFront to custom HTTPS origin"
 kind: "cloud-service"

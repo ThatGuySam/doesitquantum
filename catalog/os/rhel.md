@@ -211,16 +211,16 @@ scopes:
           status: unresolved
           note: The package provides the SSH client implementation for this scope.
 schema_version: 3
-description: null
-description_source: null
-latest_known_version: "10"
+description: Red Hat Enterprise Linux is a Linux distribution for enterprise workloads.
+description_source: https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux
+latest_known_version: "10.3"
 latest_known_version_source: https://access.redhat.com/articles/3078
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-03
 applicability:
   value: applicable
-  reason_code: direct
-  reason: The product has documented network or public-key operations.
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
 aliases:
   - os/rhel-10
   - os/rhel-8

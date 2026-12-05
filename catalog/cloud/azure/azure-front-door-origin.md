@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Azure Front Door opens connections from its edge to the customer origin.
+description_source: https://learn.microsoft.com/en-us/azure/frontdoor/origin
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "azure-front-door-origin"
 name: "Front Door to Azure service origin"
 kind: "cloud-service"

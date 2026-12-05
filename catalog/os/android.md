@@ -113,16 +113,16 @@ scopes:
           status: unresolved
           note: The shipped module and application must select the documented provider and compatible groups.
 schema_version: 3
-description: null
-description_source: null
-latest_known_version: "16"
+description: Android is an operating system for phones and other connected devices.
+description_source: https://source.android.com/docs/setup/about
+latest_known_version: "17"
 latest_known_version_source: https://source.android.com/docs/setup/reference/build-numbers
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-03
 applicability:
   value: applicable
-  reason_code: direct
-  reason: The product has documented network or public-key operations.
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
 aliases:
   - os/android-14
   - os/android-15

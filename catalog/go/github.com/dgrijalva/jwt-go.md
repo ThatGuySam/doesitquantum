@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: See README.md for more info.
-description_source: https://pkg.go.dev/github.com/dgrijalva/jwt-go
+description: This Go library creates, parses, signs, and validates JSON Web Tokens.
+description_source: https://github.com/dgrijalva/jwt-go
 latest_known_version: v3.2.0+incompatible
 latest_known_version_source: https://proxy.golang.org/github.com/dgrijalva/jwt-go/@latest
 latest_known_version_checked: 2026-12-04

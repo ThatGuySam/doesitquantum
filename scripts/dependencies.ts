@@ -1,5 +1,6 @@
 import { assessCapability } from "../packages/cli/src/evidence"
 import type { DependencyAssessment, DirectDependency } from "./product"
+import { statusAtVersion } from "../packages/cli/src/verdict"
 import type { Entry, Status } from "./schema"
 
 const rank: Record<Status, number> = {
@@ -13,15 +14,38 @@ function ownStatus(entry: Entry): Status {
   return exchange === "not-applicable" ? assessCapability(entry, entry.signatures).status : exchange
 }
 
+function catalogLink(entry: Entry): string {
+  return `https://doesitquantum.com/${entry.ecosystem}/${entry.id.split("/").map(encodeURIComponent).join("/")}/`
+}
+
+function registryLink(target: string, fallback: string): string {
+  const [ecosystem = "", ...path] = target.split("/")
+  const encoded = path.map(encodeURIComponent).join("/")
+  const roots: Record<string, string> = {
+    npm: "https://www.npmjs.com/package/", pypi: "https://pypi.org/project/",
+    crates: "https://crates.io/crates/", rubygems: "https://rubygems.org/gems/", go: "https://pkg.go.dev/",
+  }
+  const root = roots[ecosystem]
+  return root ? root + encoded : fallback
+}
+
 function registryFinding(edge: DirectDependency, target: Entry | undefined): WaitingOn {
   const requested = /^(?:=\s*)?(v?\d+(?:\.\d+){1,3}(?:-[\w.-]+)?)$/.exec(edge.constraint)?.[1]
   const installed = target?.latest_known_version
   const bound = edge.usage === "runtime" && requested &&
     installed && requested.replace(/^v/, "") === installed.replace(/^v/, "") ? installed : null
-  const status = bound && target
-    ? target.dependency_assessment?.status ?? ownStatus(target)
-    : "needs-info"
-  return { target: edge.target, constraint: edge.constraint, version: bound, status, source: edge.source }
+  let status: Status = "needs-info"
+  if (bound && target) {
+    const evidence = target.key_exchange.status === "not-applicable" ? target.signatures : target.key_exchange
+    status = target.dependency_assessment?.status ??
+      (evidence.since_version || evidence.sources.some(({ url, quote }) => url.includes(bound) || quote?.includes(bound))
+        ? statusAtVersion(evidence, bound, ownStatus(target)) : "needs-info")
+  }
+  return {
+    target: target ? `${target.ecosystem}/${target.id}` : edge.target,
+    constraint: edge.constraint, version: bound, status, source: edge.source,
+    url: target ? catalogLink(target) : registryLink(edge.target, edge.source),
+  }
 }
 
 export function applyDependencyAssessments(entries: Entry[]) {
@@ -38,14 +62,15 @@ export function applyDependencyAssessments(entries: Entry[]) {
   for (let pass = 0; pass <= inherited.length; pass++) {
     let changed = false
     for (const entry of inherited) {
-      const scope = entry.scopes?.find(({ id }) => id === entry.headline_scope)
+      const requirements = entry.scopes?.flatMap(({ requirements }) => requirements) ?? []
       const findings = new Map<string, WaitingOn>()
       for (const edge of entry.dependencies ?? []) {
         const target = byCoordinate.get(edge.target) ?? byKey.get(edge.target)
         if (target?.applicability?.value === "not-applicable") continue
         findings.set(`${edge.target} ${edge.constraint}`, registryFinding(edge, target))
       }
-      for (const requirement of scope?.requirements ?? []) {
+      const documented = new Map<string, WaitingOn>()
+      for (const requirement of requirements) {
         if (requirement.selection === "eligible") continue
         const evaluation = requirement.evaluation
         const target = "target" in requirement ? requirement.target : requirement.external.name
@@ -57,11 +82,17 @@ export function applyDependencyAssessments(entries: Entry[]) {
         const greenEvidence = requirement.selection === "selected" && evaluation.status !== "unresolved"
         const status: Status = !greenEvidence ? "needs-info" :
           evaluation.status === "met" ? "pq-default" : evaluation.status === "setup" ? "pq-opt-in" : "not-pq"
-        findings.set(`${target} ${requirement.version_constraint}`, {
+        const key = `${target} ${requirement.version_constraint}`
+        const existing = documented.get(key)
+        if (existing && rank[existing.status] <= rank[status]) continue
+        const supplier = byKey.get(target)
+        documented.set(key, {
           target, constraint: requirement.version_constraint, source, status,
           version: evaluation.status === "unresolved" ? null : evaluation.bound_version,
+          url: supplier ? catalogLink(supplier) : source,
         })
       }
+      for (const [key, finding] of documented) findings.set(key, finding)
       const dependencies = [...findings.values()].toSorted((a, b) =>
         rank[a.status] - rank[b.status] || a.target.localeCompare(b.target))
       const status = dependencies[0]?.status ?? "needs-info"

@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: libsodium is a library for encryption, authentication, and other cryptographic operations.
+description_source: https://github.com/jedisct1/libsodium
+latest_known_version: 1.0.22-RELEASE
+latest_known_version_source: https://api.github.com/repos/jedisct1/libsodium/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "libsodium"
 name: "libsodium"
 kind: "software"

@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: IVPN provides VPN software and servers for routing internet traffic.
+description_source: https://www.ivpn.net/knowledgebase/general/quantum-resistance-faq/
+latest_known_version: 3.16.1 (desktop)
+latest_known_version_source: https://api.github.com/repos/ivpn/desktop-app/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "ivpn"
 name: "IVPN (WireGuard)"
 kind: "app"

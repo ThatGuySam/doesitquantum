@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Cloud KMS stores keys and signs data on behalf of applications.
+description_source: https://docs.cloud.google.com/kms/docs/release-notes
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "gcp-kms-sign"
 name: "Cloud KMS application signing"
 kind: "cloud-service"

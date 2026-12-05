@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Erlang/OTP provides the Erlang runtime and libraries for concurrent and distributed programs.
+description_source: https://github.com/erlang/otp
+latest_known_version: OTP-29.1.3
+latest_known_version_source: https://api.github.com/repos/erlang/otp/releases?per_page=50
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "erlang-otp"
 name: "Erlang/OTP (TLS and SSH)"
 kind: "runtime"

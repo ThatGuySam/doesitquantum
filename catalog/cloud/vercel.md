@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Vercel hosts web applications and serves their deployments over HTTPS.
+description_source: https://vercel.com/changelog/post-quantum-crypto
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "vercel"
 name: "Vercel CDN"
 kind: "cloud-service"
@@ -9,9 +20,9 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-default"
-  since_version: "2025-11-07"
+  since_version: null
   algorithm: null
-  note: ""
+  note: "Earlier catalog scope and release details include 2025-11-07."
   sources:
     - url: "https://vercel.com/changelog/post-quantum-crypto"
       title: "Vercel now supports post-quantum cryptography"
@@ -52,61 +63,61 @@ statements:
     quote: "Vercel now supports post-quantum encryption during TLS handshakes, protecting applications against these future risks."
 headline_scope: tls
 scope_sources:
-- url: https://vercel.com/changelog/post-quantum-crypto
-  title: Vercel now supports post-quantum cryptography
-  published: '2025-11-07'
-  accessed: '2026-12-03'
-  quote: Modern browsers will automatically use it with no configuration or additional cost required.
-  id: key-exchange-1
-- url: https://letsencrypt.org/2026/06/03/pq-certs
-  title: A Post-Quantum Future for Let's Encrypt - Let's Encrypt
-  published: null
-  accessed: '2026-12-03'
-  quote: We are targeting late 2026 for a staging environment that issues MTCs, and 2027 for a production-ready environment.
-  id: signatures-1
-- url: https://vercel.com/changelog/upcoming-change-in-lets-encrypt-chain-of-trust
-  title: Upcoming change in Let's Encrypt Chain of Trust - Vercel
-  published: null
-  accessed: '2026-12-03'
-  quote: Vercel uses Let's Encrypt as its certificate authority (CA) to auto-provision TLS certificates
-  id: signatures-2
+  - url: https://vercel.com/changelog/post-quantum-crypto
+    title: Vercel now supports post-quantum cryptography
+    published: '2025-11-07'
+    accessed: '2026-12-03'
+    quote: Modern browsers will automatically use it with no configuration or additional cost required.
+    id: key-exchange-1
+  - url: https://letsencrypt.org/2026/06/03/pq-certs
+    title: A Post-Quantum Future for Let's Encrypt - Let's Encrypt
+    published: null
+    accessed: '2026-12-03'
+    quote: We are targeting late 2026 for a staging environment that issues MTCs, and 2027 for a production-ready environment.
+    id: signatures-1
+  - url: https://vercel.com/changelog/upcoming-change-in-lets-encrypt-chain-of-trust
+    title: Upcoming change in Let's Encrypt Chain of Trust - Vercel
+    published: null
+    accessed: '2026-12-03'
+    quote: Vercel uses Let's Encrypt as its certificate authority (CA) to auto-provision TLS certificates
+    id: signatures-2
 scopes:
-- id: tls
-  label: Vercel edge inbound HTTPS
-  operation: tls
-  plane: data
-  applies_when: Use a current browser for the Vercel edge and verify any upstream connection separately.
-  roles:
-  - server
-  role_coverage: complete
-  role_source_refs:
-  - key-exchange-1
-  - signatures-1
-  - signatures-2
-  claims:
-  - role: server
-    capability: key_exchange
-    status: pq-default
-    note: Use a current browser for the Vercel edge and verify any upstream connection separately.
-    basis: primary
-    since_version: '2025-11-07'
-    algorithm: null
-    source_refs:
-    - key-exchange-1
-  - role: server
-    capability: signatures
-    status: not-pq
-    note: This covers Vercel-managed Let’s Encrypt certificates.
-    basis: primary
-    since_version: null
-    algorithm: RSA / ECDSA
-    source_refs:
-    - signatures-1
-    - signatures-2
-  dependency_review:
-    key_exchange: unreviewed
-    signatures: unreviewed
-  requirements: []
+  - id: tls
+    label: Vercel edge inbound HTTPS
+    operation: tls
+    plane: data
+    applies_when: Use a current browser for the Vercel edge and verify any upstream connection separately.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        note: Use a current browser for the Vercel edge and verify any upstream connection separately.
+        basis: primary
+        since_version: '2025-11-07'
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+      - role: server
+        capability: signatures
+        status: not-pq
+        note: This covers Vercel-managed Let’s Encrypt certificates.
+        basis: primary
+        since_version: null
+        algorithm: RSA / ECDSA
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Use a current browser for the Vercel edge and verify any upstream connection separately.

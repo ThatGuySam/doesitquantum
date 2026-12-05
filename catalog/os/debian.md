@@ -199,16 +199,16 @@ scopes:
           status: unresolved
           note: The package provides the SSH client implementation for this scope.
 schema_version: 3
-description: null
-description_source: null
-latest_known_version: "13"
+description: Debian is a community-developed operating system distributed with free software.
+description_source: https://www.debian.org/intro/about
+latest_known_version: "13.8"
 latest_known_version_source: https://www.debian.org/releases/
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-03
 applicability:
   value: applicable
-  reason_code: direct
-  reason: The product has documented network or public-key operations.
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
 aliases:
   - os/debian-11
   - os/debian-12

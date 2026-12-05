@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Git is a distributed version control system.
+description_source: https://git-scm.com/about
+latest_known_version: 2.56.1
+latest_known_version_source: https://mirrors.edge.kernel.org/pub/software/scm/git/
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
 id: "git"
 name: "Git (HTTPS transport)"
 kind: "app"

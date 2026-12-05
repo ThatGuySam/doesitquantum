@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Stripe provides APIs and services for accepting and managing payments.
+description_source: https://stripe.com/payments
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "stripe"
 name: "Stripe public API TLS"
 kind: "cloud-service"

@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: R2 exposes an API compatible with the Amazon S3 object storage API.
+description_source: https://developers.cloudflare.com/r2/api/s3/api/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "cloudflare-r2-api"
 name: "R2 account S3-compatible endpoint"
 kind: "cloud-service"

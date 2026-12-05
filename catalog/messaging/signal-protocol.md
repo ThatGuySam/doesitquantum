@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: The Signal Protocol provides encryption for conversations between messaging clients.
+description_source: https://signal.org/docs/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "signal-protocol"
 name: "Signal protocol"
 kind: "protocol"
@@ -9,9 +20,9 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-default"
-  since_version: "PQXDH"
+  since_version: null
   algorithm: "PQXDH; Triple Ratchet with SPQR (ML-KEM Braid)"
-  note: "PQXDH adds a post-quantum KEM to initial key agreement. The later Triple Ratchet combines the classical Double Ratchet with SPQR for ongoing hybrid rekeying."
+  note: "PQXDH adds a post-quantum KEM to initial key agreement. The later Triple Ratchet combines the classical Double Ratchet with SPQR for ongoing hybrid rekeying. Earlier catalog scope and release details include PQXDH."
   sources:
     - url: "https://signal.org/docs/specifications/pqxdh/"
       title: "The PQXDH Key Agreement Protocol"
@@ -83,8 +94,7 @@ scopes:
       - role: peer
         capability: key_exchange
         status: pq-default
-        note: PQXDH adds a post-quantum KEM to initial key agreement. The later Triple Ratchet combines the classical Double Ratchet with SPQR for ongoing
-          hybrid rekeying.
+        note: PQXDH adds a post-quantum KEM to initial key agreement. The later Triple Ratchet combines the classical Double Ratchet with SPQR for ongoing hybrid rekeying.
         basis: primary
         since_version: PQXDH
         algorithm: PQXDH; Triple Ratchet with SPQR (ML-KEM Braid)

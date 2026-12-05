@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Akamai's edge servers accept connections from browsers and other clients.
+description_source: https://techdocs.akamai.com/property-mgr/docs/pqc-client-to-edge
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "akamai-edge"
 name: "Akamai client to edge"
 kind: "cloud-service"
@@ -9,9 +20,9 @@ parent: "akamai"
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-default"
-  since_version: "PQC Client to Edge"
+  since_version: null
   algorithm: "Hybrid ML-KEM"
-  note: ""
+  note: "Earlier catalog scope and release details include PQC Client to Edge."
   sources:
     - url: "https://techdocs.akamai.com/property-mgr/docs/pqc-client-to-edge"
       title: "Post Quantum Cryptography (PQC) Client to Edge"

@@ -18,6 +18,7 @@ export interface Finding {
   entry: Entry
   keyExchange: Status
   signatures: Status
+  dependencies?: Status
 }
 
 export interface ScanReport {
@@ -286,11 +287,15 @@ export function scan(root: string, entries: Entry[]): ScanReport {
       continue
     }
     const { keyExchange, signatures } = assessEntry(entry)
+    const inherited = entry.dependency_assessment
+    const sameVersion = dependency.exact && dependency.version !== null &&
+      dependency.version.replace(/^v/, "") === entry.latest_known_version?.replace(/^v/, "")
     findings.push({
       dependency,
       entry,
       keyExchange: statusAtVersion(entry.key_exchange, dependency.version, keyExchange.status),
       signatures: statusAtVersion(entry.signatures, dependency.version, signatures.status),
+      ...(inherited && { dependencies: sameVersion ? inherited.status : "needs-info" }),
     })
   }
   return { root, files: files.toSorted(), dependencies: chosen.length, findings, unlisted }

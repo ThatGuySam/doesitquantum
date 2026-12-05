@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: OpenVPN creates encrypted network tunnels between clients and servers.
+description_source: https://build.openvpn.net/man/openvpn-2.7/openvpn.8.html
+latest_known_version: v2.7.10
+latest_known_version_source: https://api.github.com/repos/OpenVPN/openvpn/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "openvpn"
 name: "OpenVPN"
 kind: "app"

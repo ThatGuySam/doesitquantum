@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Azure Front Door routes and caches web traffic across Microsoft's edge network.
+description_source: https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "azure-front-door"
 name: "Front Door client TLS"
 kind: "cloud-service"
@@ -9,9 +20,9 @@ parent: "azure"
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-default"
-  since_version: "Standard (public announcement 2026-11-06)"
+  since_version: null
   algorithm: "SecP256r1MLKEM768 / X25519MLKEM768"
-  note: "The Standard policy prefers a mutually supported hybrid group."
+  note: "The Standard policy prefers a mutually supported hybrid group. Earlier catalog scope and release details include Standard (public announcement 2026-11-06)."
   sources:
     - url: "https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy"
       title: "TLS Key Exchange Policy - Azure Front Door | Microsoft Learn"

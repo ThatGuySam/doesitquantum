@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: The XRP Ledger is a blockchain that uses signed transactions to transfer assets.
+description_source: https://xrpl.org/docs/concepts/accounts/cryptographic-keys#signing-algorithms
+latest_known_version: 3.5.0
+latest_known_version_source: https://api.github.com/repos/XRPLF/rippled/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "xrp-ledger"
 name: "XRP Ledger"
 kind: "protocol"

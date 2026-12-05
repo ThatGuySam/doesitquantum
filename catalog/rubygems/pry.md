@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-description: Pry is a runtime developer console and IRB alternative with powerful introspection capabilities.
+description: Pry is an interactive Ruby console for inspecting running code.
 description_source: https://rubygems.org/api/v1/gems/pry.json
 latest_known_version: 0.16.1
 latest_known_version_source: https://rubygems.org/api/v1/gems/pry.json

@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Go is a programming language with a compiler, runtime, and standard library.
+description_source: https://go.dev/doc/
+latest_known_version: 1.27.4
+latest_known_version_source: https://go.dev/dl/?mode=json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
 id: "go"
 name: "Go"
 kind: "runtime"

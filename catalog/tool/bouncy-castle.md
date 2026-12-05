@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Bouncy Castle provides cryptographic libraries for Java and other platforms.
+description_source: https://www.bouncycastle.org/about/
+latest_known_version: "1.87"
+latest_known_version_source: https://www.bouncycastle.org/download/bouncy-castle-java/
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "bouncy-castle"
 name: "Bouncy Castle (Java)"
 kind: "software"

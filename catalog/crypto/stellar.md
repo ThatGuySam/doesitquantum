@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Stellar is a blockchain for payments and smart contracts.
+description_source: https://stellar.org/blog/developers/introducing-bell-protocol-30-on-stellar
+latest_known_version: v30.0.0
+latest_known_version_source: https://api.github.com/repos/stellar/stellar-core/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "stellar"
 name: "Stellar"
 kind: "protocol"

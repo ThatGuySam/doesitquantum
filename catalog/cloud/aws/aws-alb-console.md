@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Application Load Balancer distributes HTTP traffic across application targets.
+description_source: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "aws-alb-console"
 name: "Application Load Balancer (new console listener)"
 kind: "cloud-service"
@@ -9,9 +20,9 @@ parent: "aws"
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-default"
-  since_version: "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09"
+  since_version: null
   algorithm: "X25519MLKEM768"
-  note: ""
+  note: "Earlier catalog scope and release details include ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09."
   sources:
     - url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html"
       title: "Security policies for your Application Load Balancer - Elastic Load Balancing"

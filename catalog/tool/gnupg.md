@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: GnuPG encrypts and signs files and messages using OpenPGP.
+description_source: https://lists.gnupg.org/pipermail/gnupg-announce/2026q3/000516.html
+latest_known_version: 2.5.24
+latest_known_version_source: https://gnupg.org/download/
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "gnupg"
 name: "GnuPG"
 kind: "app"

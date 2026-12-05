@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: CloudFront caches and delivers content through the AWS edge network.
+description_source: https://aws.amazon.com/about-aws/whats-new/2025/09/amazon-cloudfront-TLS-policy-post-quantum-support/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "aws-cloudfront"
 name: "CloudFront viewer TLS"
 kind: "cloud-service"
@@ -9,9 +20,9 @@ parent: "aws"
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-default"
-  since_version: "2025-09-05"
+  since_version: null
   algorithm: "X25519MLKEM768"
-  note: ""
+  note: "Earlier catalog scope and release details include 2025-09-05."
   sources:
     - url: "https://aws.amazon.com/about-aws/whats-new/2025/09/amazon-cloudfront-TLS-policy-post-quantum-support/"
       title: "Amazon CloudFront launches TLS security policy with post-quantum support - AWS"

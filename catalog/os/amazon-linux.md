@@ -196,16 +196,16 @@ scopes:
           status: unresolved
           note: The package provides the SSH client implementation for this scope.
 schema_version: 3
-description: null
-description_source: null
+description: Amazon Linux is a Linux distribution for running applications on AWS.
+description_source: https://aws.amazon.com/linux/amazon-linux-2023/
 latest_known_version: "2023.12"
 latest_known_version_source: https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes.html
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-03
 applicability:
   value: applicable
-  reason_code: direct
-  reason: The product has documented network or public-key operations.
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
 aliases:
   - os/amazon-linux-2
   - os/amazon-linux-2023

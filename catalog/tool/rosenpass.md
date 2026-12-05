@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Rosenpass implements a key exchange and can supply keys to WireGuard.
+description_source: https://rosenpass.eu/
+latest_known_version: v0.2.3
+latest_known_version_source: https://api.github.com/repos/rosenpass/rosenpass/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "rosenpass"
 name: "Rosenpass"
 kind: "software"

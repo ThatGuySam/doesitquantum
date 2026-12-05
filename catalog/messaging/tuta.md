@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Tuta Mail is an encrypted email service.
+description_source: https://tuta.com/blog/post-quantum-cryptography
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "tuta"
 name: "Tuta Mail"
 kind: "app"
@@ -9,9 +20,9 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-default"
-  since_version: "March 2024 (new accounts) / March 2026 (all accounts)"
+  since_version: null
   algorithm: "TutaCrypt (X25519 + Kyber-1024)"
-  note: "Current clients automatically use TutaCrypt for new end-to-end encrypted mail between Tuta accounts. The dates refer to account rollout. Earlier mail can still use legacy keys."
+  note: "Current clients automatically use TutaCrypt for new end-to-end encrypted mail between Tuta accounts. The dates refer to account rollout. Earlier mail can still use legacy keys. Earlier catalog scope and release details include March 2024 (new accounts) / March 2026 (all accounts)."
   sources:
     - url: "https://tuta.com/blog/post-quantum-cryptography"
       title: "Tuta Offers Post Quantum Cryptography For Email"
@@ -108,8 +119,7 @@ scopes:
       - role: peer
         capability: key_exchange
         status: pq-default
-        note: Current clients automatically use TutaCrypt for new end-to-end encrypted mail between Tuta accounts. The dates refer to account rollout. Earlier
-          mail can still use legacy keys.
+        note: Current clients automatically use TutaCrypt for new end-to-end encrypted mail between Tuta accounts. The dates refer to account rollout. Earlier mail can still use legacy keys.
         basis: primary
         since_version: March 2024 (new accounts) / March 2026 (all accounts)
         algorithm: TutaCrypt (X25519 + Kyber-1024)

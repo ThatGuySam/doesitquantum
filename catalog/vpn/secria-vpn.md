@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Secria VPN routes device traffic through a VPN connection.
+description_source: https://secria.me/faq/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "secria-vpn"
 name: "Secria VPN"
 kind: "app"

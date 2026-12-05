@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Network Security Services provides libraries for cryptography and network security.
+description_source: https://firefox-source-docs.mozilla.org/security/nss/
+latest_known_version: "3.134"
+latest_known_version_source: https://firefox-source-docs.mozilla.org/security/nss/releases/index.html
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "nss"
 name: "NSS"
 kind: "software"

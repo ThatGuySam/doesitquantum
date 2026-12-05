@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Nervos CKB is a blockchain that records cells and runs verification scripts.
+description_source: https://docs.nervos.org/docs/ckb-features/native-quantum-resistance
+latest_known_version: v0.210.0
+latest_known_version_source: https://api.github.com/repos/nervosnetwork/ckb/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "nervos-ckb"
 name: "Nervos CKB"
 kind: "protocol"

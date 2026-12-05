@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: I2P is a network for applications that communicate through private tunnels.
+description_source: https://www.i2p.net/en/blog/2026/02/09/i2p-2.11.0-release/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "i2p"
 name: "I2P (Java router)"
 kind: "software"

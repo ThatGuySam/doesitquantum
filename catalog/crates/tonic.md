@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-description: A gRPC over HTTP/2 implementation focused on high performance, interoperability, and flexibility.
+description: Tonic implements gRPC over HTTP/2 in Rust.
 description_source: https://crates.io/api/v1/crates/tonic
 latest_known_version: 0.14.9
 latest_known_version_source: https://crates.io/api/v1/crates/tonic
@@ -94,8 +94,7 @@ scopes:
       - role: client
         capability: key_exchange
         status: pq-opt-in
-        note: Enable TLS using tonic's tls-aws-lc feature and resolve Rustls 0.23.48 or later in the 0.23 series. The AWS-LC provider then prefers the hybrid
-          with a compatible peer.
+        note: Enable TLS using tonic's tls-aws-lc feature and resolve Rustls 0.23.48 or later in the 0.23 series. The AWS-LC provider then prefers the hybrid with a compatible peer.
         basis: primary
         since_version: null
         algorithm: X25519MLKEM768
@@ -105,8 +104,7 @@ scopes:
       - role: server
         capability: key_exchange
         status: pq-opt-in
-        note: Enable TLS using tonic's tls-aws-lc feature and resolve Rustls 0.23.48 or later in the 0.23 series. The AWS-LC provider then prefers the hybrid
-          with a compatible peer.
+        note: Enable TLS using tonic's tls-aws-lc feature and resolve Rustls 0.23.48 or later in the 0.23 series. The AWS-LC provider then prefers the hybrid with a compatible peer.
         basis: primary
         since_version: null
         algorithm: X25519MLKEM768

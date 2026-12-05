@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Dausos is a VPN protocol used by the Surfshark client.
+description_source: https://surfshark.com/blog/dausos-is-automatic-now
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "surfshark-dausos"
 name: "Surfshark VPN (Dausos)"
 kind: "app"

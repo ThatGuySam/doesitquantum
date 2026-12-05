@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: WireGuard is a VPN implementation that creates encrypted network tunnels.
+description_source: https://www.wireguard.com/
+latest_known_version: 1.0.20260223 (wireguard-tools)
+latest_known_version_source: https://git.zx2c4.com/wireguard-tools/refs/tags
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "wireguard"
 name: "WireGuard"
 kind: "app"

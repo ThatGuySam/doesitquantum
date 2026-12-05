@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Amazon EC2 key pairs are used to authenticate SSH sessions to instances.
+description_source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "aws-ssh"
 name: "EC2 Linux SSH and EC2-managed key pairs"
 kind: "cloud-service"

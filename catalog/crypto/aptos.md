@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Aptos is a blockchain for transactions and smart contracts.
+description_source: https://aptos.dev/network/blockchain/accounts
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "aptos"
 name: "Aptos"
 kind: "protocol"

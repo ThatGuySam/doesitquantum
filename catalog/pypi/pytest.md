@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-description: "Pytest: simple powerful testing with Python."
+description: "Pytest discovers and runs tests written in Python."
 description_source: https://pypi.org/pypi/pytest/json
 latest_known_version: 9.2.0
 latest_known_version_source: https://pypi.org/pypi/pytest/json

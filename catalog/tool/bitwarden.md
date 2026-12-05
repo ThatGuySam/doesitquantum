@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Bitwarden is a password manager that stores and shares credentials.
+description_source: https://bitwarden.com/help/bitwarden-security-white-paper/
+latest_known_version: 2026.11.0
+latest_known_version_source: https://github.com/bitwarden/clients/releases
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "bitwarden"
 name: "Bitwarden"
 kind: "app"

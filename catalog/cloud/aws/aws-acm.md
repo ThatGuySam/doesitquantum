@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: AWS Certificate Manager issues and manages TLS certificates.
+description_source: https://docs.aws.amazon.com/acm/latest/userguide/acm-certificate-characteristics.html
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "aws-acm"
 name: "ACM public certificate issuance"
 kind: "cloud-service"

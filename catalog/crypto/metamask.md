@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: MetaMask is a wallet for managing blockchain accounts and signing transactions.
+description_source: https://support.metamask.com/configure/transactions/what-is-a-signature-in-metamask/
+latest_known_version: v13.60.0
+latest_known_version_source: https://api.github.com/repos/MetaMask/metamask-extension/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "metamask"
 name: "MetaMask"
 kind: "app"

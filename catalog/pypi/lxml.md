@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-description: Powerful and Pythonic XML processing library combining libxml2/libxslt with the ElementTree API.
+description: lxml provides Python APIs for processing XML and HTML.
 description_source: https://pypi.org/pypi/lxml/json
 latest_known_version: 6.2.1
 latest_known_version_source: https://pypi.org/pypi/lxml/json

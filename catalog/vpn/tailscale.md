@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Tailscale connects devices in a private network built on WireGuard.
+description_source: https://github.com/tailscale/tailscale
+latest_known_version: v1.106.4
+latest_known_version_source: https://api.github.com/repos/tailscale/tailscale/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "tailscale"
 name: "Tailscale"
 kind: "app"

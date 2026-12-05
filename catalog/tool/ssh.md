@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: SSH is a protocol for secure remote login and other network services.
+description_source: https://www.openssh.org/pq.html
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "ssh"
 name: "SSH"
 kind: "protocol"

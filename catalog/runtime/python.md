@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Python is a programming language with a general-purpose standard library.
+description_source: https://www.python.org/about/
+latest_known_version: 3.15.2
+latest_known_version_source: https://www.python.org/downloads/
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
 id: "python"
 name: "Python ssl (CPython)"
 kind: "runtime"

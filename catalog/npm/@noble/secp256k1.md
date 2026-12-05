@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-description: Fastest 5KB JS implementation of secp256k1 ECDH and ECDSA signatures compliant with RFC6979.
+description: This JavaScript library implements key agreement and signatures on the secp256k1 curve.
 description_source: https://registry.npmjs.org/@noble%2Fsecp256k1/latest
 latest_known_version: 3.2.0
 latest_known_version_source: https://registry.npmjs.org/@noble%2Fsecp256k1/latest

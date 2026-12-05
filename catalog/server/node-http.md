@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: The Node.js HTTP module provides HTTP clients and servers.
+description_source: https://nodejs.org/api/http.html
+latest_known_version: v26.14.0
+latest_known_version_source: https://nodejs.org/dist/index.json
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-04
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: This module opens HTTP connections and accepts network requests.
+aliases: []
 id: "node-http"
 name: "Node.js node:http"
 kind: "server"
@@ -8,16 +19,16 @@ vendor: "Node.js"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-pq
   since_version: null
   algorithm: null
-  note: "The plain HTTP server has no TLS handshake."
+  note: The plain HTTP server has no TLS handshake.
   sources:
-    - url: "https://nodejs.org/api/https.html"
-      title: "HTTPS | Node.js v26.14.0 Documentation"
+    - url: https://nodejs.org/api/https.html
+      title: HTTPS | Node.js v26.14.0 Documentation
       published: null
-      accessed: "2026-12-03"
-      quote: "HTTPS is the HTTP protocol over TLS/SSL. In Node.js this is implemented as a separate module."
+      accessed: 2026-12-03
+      quote: HTTPS is the HTTP protocol over TLS/SSL. In Node.js this is implemented as a separate module.
 signatures:
   status: "not-applicable"
   since_version: null

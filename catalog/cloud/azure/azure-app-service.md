@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Azure App Service and Azure Functions host web applications and event-driven code.
+description_source: https://azure.github.io/AppService/2026/11/09/post-quantum-tls-app-service-azure-functions.html
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "azure-app-service"
 name: "App Service and Functions inbound TLS (rollout)"
 kind: "cloud-service"

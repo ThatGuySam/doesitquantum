@@ -1,6 +1,6 @@
 ---
 schema_version: 3
-description: Package dns implements a full featured interface to the Domain Name System.
+description: This Go library implements the Domain Name System.
 description_source: https://pkg.go.dev/github.com/miekg/dns
 latest_known_version: v1.1.74
 latest_known_version_source: https://proxy.golang.org/github.com/miekg/dns/@latest

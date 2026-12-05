@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Tangem is a hardware cryptocurrency wallet that holds keys on cards or other devices.
+description_source: https://tangem.com/en-GB/learning-hub/post/seedless-wallets/
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "tangem"
 name: "Tangem Wallet"
 kind: "app"

@@ -443,7 +443,7 @@ export function assessCells(entry: Entry) {
     entry.key_exchange.status === "not-applicable" && entry.signatures.status === "not-applicable"
   const label = nonCrypto ? "Documented operation" : "Operation unreviewed"
   const cell = projectCell(label, nonCrypto ? "not-applicable" : "unknown",
-    nonCrypto ? entry.key_exchange.note || entry.summary : "This role and operation have not been assessed.")
+    nonCrypto ? entry.applicability?.reason || entry.key_exchange.note || entry.summary : "This role and operation have not been assessed.")
   return {
     ...method,
     scope_id: null,

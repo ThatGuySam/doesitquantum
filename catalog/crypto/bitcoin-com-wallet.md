@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: The Bitcoin.com Wallet stores keys and sends and receives cryptocurrency.
+description_source: https://support.bitcoin.com/en/articles/3542831-sending-bitcoin-btc
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "bitcoin-com-wallet"
 name: "Bitcoin.com Wallet"
 kind: "app"

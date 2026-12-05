@@ -222,16 +222,16 @@ scopes:
           status: unresolved
           note: Check the optional feature version and effective configuration separately from Schannel.
 schema_version: 3
-description: null
-description_source: null
+description: Windows is Microsoft's operating system for personal computers.
+description_source: https://www.microsoft.com/en-us/windows/windows-11
 latest_known_version: 11 25H2
 latest_known_version_source: https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-03
 applicability:
   value: applicable
-  reason_code: direct
-  reason: The product has documented network or public-key operations.
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
 aliases:
   - os/windows-10
   - os/windows-11-23h2

@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Dovecot is a mail server that provides IMAP and POP3 access.
+description_source: https://doc.dovecot.org/main/
+latest_known_version: 2.4.5
+latest_known_version_source: https://dovecot.org/news
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
 id: "dovecot"
 name: "Dovecot"
 kind: "server"

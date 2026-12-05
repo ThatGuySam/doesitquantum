@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: The OpenSSH client connects to remote systems and can forward traffic over SSH.
+description_source: https://www.openssh.org/pq.html
+latest_known_version: "10.6"
+latest_known_version_source: https://www.openssh.org/releasenotes.html
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "openssh-client"
 name: "OpenSSH client"
 kind: "app"

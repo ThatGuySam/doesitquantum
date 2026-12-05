@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Cloud Storage stores objects that applications can access through an API.
+description_source: https://docs.cloud.google.com/swift/post-quantum-cryptography
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "gcp-storage"
 name: "Cloud Storage public API TLS"
 kind: "cloud-service"

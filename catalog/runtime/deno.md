@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Deno is a runtime for JavaScript and TypeScript.
+description_source: https://github.com/denoland/deno
+latest_known_version: v2.9.8
+latest_known_version_source: https://api.github.com/repos/denoland/deno/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
 id: "deno"
 name: "Deno"
 kind: "runtime"

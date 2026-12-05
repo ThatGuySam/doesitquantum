@@ -41,7 +41,7 @@ result. A reviewer checks the entry identity, whether the cited words support
 the status in scope, the change log, and CI. Vendors follow the same review
 and disclose their affiliation.
 
-## Version 1 format
+## Version 3 format
 
 Start the file with `---`, a YAML mapping, and a closing `---` on its own
 line. Use YAML 1.2 core types. Quote dates, version numbers, and strings
@@ -49,14 +49,22 @@ that resemble booleans or numbers. Use `null` for unknown nullable values.
 
 | Key | Value |
 | --- | --- |
-| `schema_version` | Integer `1`. |
+| `schema_version` | Integer `3`. Historical documents use versions 1 and 2. |
 | `id`, `ecosystem` | Stable lowercase identity. Letters, digits, periods, underscores, hyphens, and at signs are allowed. An ID can have slash-separated segments. Each segment starts with a letter or digit. |
 | `name` | Official product name. |
 | `kind` | `software`, `package`, `os`, `cloud-service`, `runtime`, `server`, `protocol`, or `app`. |
 | `vendor`, `parent` | Vendor name and provider entry ID, each nullable. A parent in the same ecosystem takes priority, otherwise its ID must resolve uniquely. |
 | `uses_public_key_crypto` | `yes`, `no`, or `indirect`. |
 | `key_exchange`, `signatures` | Each has `status`, nullable `since_version` and `algorithm`, a string `note`, and a `sources` list. Each source has an HTTPS `url`, `title`, nullable `published`, `accessed` in YYYY-MM-DD, and an exact `quote` for claimed statuses. |
-| `summary`, `last_verified` | A brief plain-text summary and a YYYY-MM-DD date. |
+| `description`, `description_source` | One plain sentence about what the product is, up to 120 characters, and a first-party HTTPS source. Use nulls for an unknown description. |
+| `summary`, `last_verified` | Status summary and a YYYY-MM-DD evidence check date. |
+| `latest_known_version`, `latest_known_version_source`, `latest_known_version_checked` | Latest version identified in publisher or registry metadata, with its HTTPS source and YYYY-MM-DD lookup date. An unversioned or unverified product uses null for the version. A completed lookup can still keep a source and date. |
+| `status_changed` | Date the overall answer last changed. |
+| `applicability` | A `value`, `reason_code`, and one plain sentence in `reason`. |
+| `aliases` | Former `ecosystem/id` routes, unique in the catalog. |
+| `versions` | Optional release notes, each with `version`, nullable `released` date, HTTPS `source`, assessed capabilities and their citations, and the old `summary`. Former scoped evidence and vendor statements can stay with the release. |
+| `dependencies` | Optional direct registry metadata. Each edge has a `target` registry coordinate, `constraint`, `usage` of `runtime` or `possible`, and its HTTPS `source`. |
+| `registry`, `upstream_url` | Optional registry identity and official product URL for duplicate checks. |
 | `confidence` | `primary`, `observed`, `secondary`, or `unverified`. |
 | Optional product guidance | `responsibility`, `responsibility_note`, `applies_to`, `effective`, `how_to_check`, `console_url`, `docs_url`, `docs_title`, and `check`. Follow the [schema](scripts/schema.ts) and a comparable product entry. |
 
@@ -70,6 +78,68 @@ For a status change, append a single JSON object with `date`, `type`
 (`status`), `ecosystem`, `id`, `capability` (`key_exchange` or
 `signatures`), `from`, `to`, and a short `summary`. The log is
 append-only. Use `added`, `corrected`, or `removed` for other changes.
+
+## Applicability and version display
+
+A product is applicable if it opens network connections, performs public-key
+cryptography, or relies on a dependency that does. Use `direct` for its own
+operations, `dependency` for inherited operations, and `unreviewed` when
+the evidence leaves the operation or dependency use unresolved.
+
+The closed list of reasons for inapplicable products is:
+
+- `no-network-no-public-key` for local operations such as parsing and formatting.
+- `build-time-only` for tools that only run during build or packaging.
+- `types-or-data-only` for data, interfaces, or type declarations.
+- `platform-binary-of-parent` for one platform's distribution of another product. Name the product in the reason.
+- `symmetric-or-hash-only` for shared-key operations or hashing.
+
+A dependency-only product keeps its own client and server cells marked N/A.
+Its overall answer follows the weakest relevant dependency. Use a reviewed
+scope selection or a runtime pin tied to evidence for the selected version
+to assign a definite status. An unresolved range, optional or platform-specific
+dependency, unlisted package, or unknown runtime use gives `needs-info` when
+it could affect the result. Keep the dependency and its source available for
+review. Stats omit inapplicable results.
+
+For a green capability, `since_version` is the earliest product release
+where the status is documented for that scope. Put rollout dates, feature
+names, and separate backport thresholds in the capability note. The exported
+`as_of(entry)` in [scripts/as-of.ts](scripts/as-of.ts) returns
+`{version, basis}`. A green answer uses `earliest-green`. When both
+capabilities are green, it uses the first release where both are documented
+as green. Other answers use `latest-known`. A missing or incomparable
+version uses `{version: null, basis: "unknown"}`. The converter adds
+`as_of`, `overall_status`, and applicable `dependency_assessment` data to
+its existing JSON array.
+
+The initial `status_changed` backfill walked each entry's committed history
+on the first-parent chain, newest to oldest, and used the Git committer date
+of the oldest consecutive snapshot with the same overall answer. A merged
+product starts from the history of its current assessment. A changed answer
+in this migration uses the change date. Keep that date when updating a
+citation or version alone. Freshness tooling should advance it when the
+overall answer changes.
+
+## Duplicate entries
+
+Keep one row per product. Record release-specific differences in `versions`.
+Use the audit to see candidates and the reviewed merge plan to preview a
+merge. The merge checks entry relationships before writing, keeps evidence
+with each version, and records old routes as aliases.
+
+```sh
+bun scripts/catalog.ts duplicates:audit
+bun scripts/catalog.ts duplicates:fix --dry-run path/to/reviewed-plan.json
+bun scripts/catalog.ts duplicates:fix --apply path/to/reviewed-plan.json
+```
+
+Make a plan with the shape in
+[scripts/product-merges-2026-12-04.json](scripts/product-merges-2026-12-04.json).
+The dated plan records the completed migration. Run a dry run on the input
+catalog before applying a new plan. `bun run verify` fails on unreviewed
+candidate pairs and stale exceptions. Give each intentional exception a
+specific reason in [scripts/duplicate-allowlist.json](scripts/duplicate-allowlist.json).
 
 ## Validate locally
 
@@ -85,7 +155,7 @@ bun run verify
 `bun run verify` validates the Markdown and change log, checks that the README
 is current, and runs the catalog and CLI tests. Run
 `bun run validate --strict-quotes` to audit quotes across the entire catalog.
-A versioned example is [AWS CloudFront](catalog/cloud/aws/aws-cloudfront.md).
+See [Alpine Linux](catalog/os/alpine.md) for a product with release notes.
 
 ## Corrections
 

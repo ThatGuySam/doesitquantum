@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: WinSCP is a file transfer client for Windows.
+description_source: https://winscp.net/eng/docs/introduction
+latest_known_version: 6.7.1
+latest_known_version_source: https://winscp.net/eng/download.php
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "winscp"
 name: "WinSCP (SFTP and SCP)"
 kind: "app"

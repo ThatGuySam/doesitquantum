@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Traefik is a reverse proxy and load balancer for applications.
+description_source: https://github.com/traefik/traefik
+latest_known_version: v3.8.0
+latest_known_version_source: https://api.github.com/repos/traefik/traefik/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The product uses network or public-key operations supplied by another component.
+aliases: []
 id: "traefik"
 name: "Traefik"
 kind: "server"
@@ -9,9 +20,9 @@ parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
   status: "pq-default"
-  since_version: "2.11.26 / 3.4.2"
+  since_version: "2.11.26"
   algorithm: "X25519MLKEM768"
-  note: "inherits from: go-crypto-tls >= 1.24 with unset curvePreferences; threshold derived from the tagged builds."
+  note: "inherits from: go-crypto-tls >= 1.24 with unset curvePreferences; threshold derived from the tagged builds. Earlier catalog scope and release details include 2.11.26 / 3.4.2."
   sources:
     - url: "https://raw.githubusercontent.com/traefik/traefik/v3.4.2/go.mod"
       title: "raw.githubusercontent.com/traefik/traefik/v3.4.2/go.mod"

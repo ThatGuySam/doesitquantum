@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Fastly's edge network caches and delivers websites and other content.
+description_source: https://www.fastly.com/blog/future-proofing-tls-encryption-against-quantum-threats
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "fastly"
 name: "Fastly CDN TLS 1.3"
 kind: "cloud-service"
@@ -9,9 +20,9 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-default"
-  since_version: "rollout began 2025-04"
+  since_version: null
   algorithm: "ML-KEM (vendor does not name the group here)"
-  note: ""
+  note: "Earlier catalog scope and release details include rollout began 2025-04."
   sources:
     - url: "https://www.fastly.com/blog/future-proofing-tls-encryption-against-quantum-threats"
       title: "Future-Proofing TLS Encryption Against Quantum Threats"

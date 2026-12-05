@@ -1,5 +1,16 @@
 ---
-schema_version: 2
+schema_version: 3
+description: Algorand is a blockchain for accounts, transactions, and applications.
+description_source: https://dev.algorand.co/concepts/accounts/post-quantum/
+latest_known_version: v5.1.1-stable
+latest_known_version_source: https://api.github.com/repos/algorand/go-algorand/releases/latest
+latest_known_version_checked: 2026-12-04
+status_changed: 2026-12-03
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The product has documented network or public-key operations.
+aliases: []
 id: "algorand"
 name: "Algorand"
 kind: "protocol"
