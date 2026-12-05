@@ -47,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "A macro to ergonomically define an item depending on a large number of #[cfg] parameters. Structured like an if-else chain, the first"
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: "2026-12-05"
 confidence: "primary"
 ---
 
