@@ -33,6 +33,7 @@ const ENTRY_KEYS = [
   "check",
   "statement_hosts",
   "statements",
+  "list_credits",
 ]
 const CHECK_KEYS = ["kind", "host", "port"]
 const CAPABILITY_KEYS = ["status", "since_version", "algorithm", "note", "sources"]

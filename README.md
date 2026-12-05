@@ -16,7 +16,7 @@ verification date.
 
 <!-- BEGIN GENERATED CATALOG -->
 
-**700 counted entries across 15 ecosystems.** 246 listed but not counted.
+**701 counted entries across 15 ecosystems.** 246 listed but not counted.
 
 The first icon marks the headline answer. The answer follows key exchange, signatures for signing-only products, or runtime dependencies for products that inherit their status. Cloud provider headlines count applicable products that are post-quantum by default. 📋 See products for signature status.
 
@@ -29,8 +29,8 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 | ✅ Post-quantum by default | 138 | 124 | 18 |
 | 🔶 Available with setup | 83 | 60 | 99 |
 | ❌ Not post-quantum | 102 | 69 | 144 |
-| 🟠 Needs more info | 197 | 16 | 3 |
-| ❓ Unknown | 174 | 173 | 210 |
+| 🟠 Needs more info | 198 | 17 | 3 |
+| ❓ Unknown | 174 | 173 | 211 |
 | 🟡 Partly | 6 | — | — |
 
 ### Algorithms and standards
@@ -61,6 +61,7 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 
 - ✅ **[DigitalOcean App Platform HTTPS](https://doesitquantum.com/cloud/digitalocean-app-platform/)** · App Platform builds and hosts applications with a managed public HTTPS ingress. · As of unknown · Key exchange: post-quantum by default · ❌ Signatures: not post-quantum · Observed App Platform demo ingress · N/A / Yes / [Unknown](https://doesitquantum.com/cloud/digitalocean-app-platform/#dependencies) · [Use an External CDN in Front of an App Platform App](<https://docs.digitalocean.com/products/app-platform/how-to/configure-external-cdn/>) · [Entry](catalog/cloud/digitalocean-app-platform.md)
 - ✅ **[DigitalOcean Spaces CDN HTTPS](https://doesitquantum.com/cloud/digitalocean-spaces-cdn/)** · Spaces CDN serves objects from Spaces Standard Storage through edge caches. · As of unknown · Key exchange: post-quantum by default · ❌ Signatures: not post-quantum · Observed Spaces CDN edge · N/A / Yes / [Unknown](https://doesitquantum.com/cloud/digitalocean-spaces-cdn/#dependencies) · [How DigitalOcean is Preparing for Post-Quantum Cryptography](<https://www.digitalocean.com/blog/post-quantum-cryptography-at-digitalocean>) · [Entry](catalog/cloud/digitalocean-spaces-cdn.md)
+- 🟠 **[Linear GraphQL API TLS](https://doesitquantum.com/cloud/linear-api/)** · Linear&#39;s public GraphQL API allows clients to read and write Linear data. · As of unknown · Key exchange: needs more info · ❓ Signatures: unknown · Linear GraphQL API HTTPS listener · N/A / Needs info / [Unknown](https://doesitquantum.com/cloud/linear-api/#dependencies) · [Entry](catalog/cloud/linear-api.md)
 - 🟠 **[Railway Public Networking HTTPS](https://doesitquantum.com/cloud/railway/)** · Railway publishes deployed services on provider-managed HTTPS endpoints. · As of unknown · Key exchange: needs more info · ❌ Signatures: not post-quantum · Railway-managed public HTTPS · N/A / Needs info / [Unknown](https://doesitquantum.com/cloud/railway/#dependencies) · [Railway Public Networking Specs &#38; Limits](<https://docs.railway.com/networking/public-networking/specs-and-limits>) · [Entry](catalog/cloud/railway.md)
 - ✅ **[Render Web Services HTTPS](https://doesitquantum.com/cloud/render/)** · Render Web Services deploys and hosts public web applications. · As of unknown · Key exchange: post-quantum by default · ❌ Signatures: not post-quantum · Observed Render Web Service demo · N/A / Yes / [Unknown](https://doesitquantum.com/cloud/render/#dependencies) · [Web Services](<https://render.com/docs/web-services>) · [Entry](catalog/cloud/render.md)
 - 🟠 **[Scaleway Edge Services HTTPS](https://doesitquantum.com/cloud/scaleway-edge-services/)** · Scaleway Edge Services provides managed caching and HTTPS for Object Storage and Load Balancers. · As of unknown · Key exchange: needs more info · 🟠 Signatures: needs more info · Scaleway Edge Services custom domain · N/A / Needs info / [Unknown](https://doesitquantum.com/cloud/scaleway-edge-services/#dependencies) · [Scaleway Edge Services](<https://www.scaleway.com/en/edge-services/>) · [Entry](catalog/cloud/scaleway-edge-services.md)
@@ -76,7 +77,7 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 - 🟡 **[Microsoft Azure](https://doesitquantum.com/cloud/azure/)** · Microsoft Azure provides cloud computing and managed services. · As of unknown · Partly · 1 of 16 products post-quantum by default · 📋 Signatures: see products · Azure product portfolio · Unknown / Unknown / [Unknown](https://doesitquantum.com/cloud/azure/#dependencies) · [Accelerating the quantum-safe timeline](<https://www.microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts/>) · [Quantum-safe security: Progress towards next-generation…](<https://www.microsoft.com/en-us/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/>) · [Entry](catalog/cloud/azure.md)
 - ❓ **[Netlify-managed HTTPS](https://doesitquantum.com/cloud/netlify/)** · Netlify hosts websites and manages HTTPS for hosted domains. · As of unknown · Key exchange: unknown · ❌ Signatures: not post-quantum · Netlify managed website HTTPS · N/A / Unknown / [Unknown](https://doesitquantum.com/cloud/netlify/#dependencies) · [HTTPS &#40;SSL&#41;](<https://docs.netlify.com/manage/domains/secure-domains-with-https/https-ssl/>) · [Entry](catalog/cloud/netlify.md)
 - ❓ **[npm public registry TLS and registry package signatures](https://doesitquantum.com/cloud/npm/)** · npm is a registry for JavaScript packages. · As of unknown · Key exchange: unknown · 🟠 Signatures: needs more info · npm registry package signatures · N/A / Not yet / [Unknown](https://doesitquantum.com/cloud/npm/#dependencies) · [Entry](catalog/cloud/npm.md)
-- ❓ **[Stripe public API TLS](https://doesitquantum.com/cloud/stripe/)** · Stripe provides APIs and services for accepting and managing payments. · As of unknown · Key exchange: unknown · ❓ Signatures: unknown · Stripe public API HTTPS · N/A / Unknown / [Unknown](https://doesitquantum.com/cloud/stripe/#dependencies) · [Stripe API reference](<https://docs.stripe.com/api>) · [Entry](catalog/cloud/stripe.md)
+- ❓ **[Stripe public API TLS](https://doesitquantum.com/cloud/stripe/)** · Stripe provides APIs and services for accepting and managing payments. · As of unknown · Key exchange: unknown · ❓ Signatures: unknown · Stripe public API HTTPS · N/A / Unknown / [Unknown](https://doesitquantum.com/cloud/stripe/#dependencies) · [Securing internet commerce with post-quantum cryptography &#40;PQC&#41;](<https://stripe.com/blog/pqc>) · [Stripe API reference](<https://docs.stripe.com/api>) · [Entry](catalog/cloud/stripe.md)
 - ✅ **[Vercel CDN](https://doesitquantum.com/cloud/vercel/)** · Vercel hosts web applications and serves their deployments over HTTPS. · As of unknown · Key exchange: post-quantum by default · ❌ Signatures: not post-quantum · Vercel edge inbound HTTPS · N/A / Yes / [Unknown](https://doesitquantum.com/cloud/vercel/#dependencies) · [Vercel now supports post-quantum cryptography](<https://vercel.com/changelog/post-quantum-crypto>) · [Upcoming change in Let&#39;s Encrypt Chain of Trust - Vercel](<https://vercel.com/changelog/upcoming-change-in-lets-encrypt-chain-of-trust>) · [Entry](catalog/cloud/vercel.md)
 
 #### Akamai delivery

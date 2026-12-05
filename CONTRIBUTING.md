@@ -67,6 +67,7 @@ that resemble booleans or numbers. Use `null` for unknown nullable values.
 | `dependencies` | Optional direct registry metadata. Each edge has a `target` registry coordinate, `constraint`, `usage` of `runtime` or `possible`, and its HTTPS `source`. |
 | `registry`, `upstream_url` | Optional registry identity and official product URL for duplicate checks. |
 | `confidence` | `primary`, `observed`, `secondary`, or `unverified`. |
+| `list_credits` | Optional object keyed by a stable external list ID. Each value carries the named publisher credit, original and optional record URL, license and terms, supplied notice, dated snapshot URL and SHA-256, and the scoped source record with its observation and access dates, method, selected fields and normalization. |
 | Optional product guidance | `responsibility`, `responsibility_note`, `applies_to`, `effective`, `how_to_check`, `console_url`, `docs_url`, `docs_title`, and `check`. Follow the [schema](scripts/schema.ts) and a comparable product entry. |
 
 The converter warns about unknown front-matter keys and omits them from JSON.

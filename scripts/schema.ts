@@ -71,6 +71,31 @@ interface EndpointCheck {
 const RESPONSIBILITIES = ["provider-managed", "customer-configured", "shared"] as const
 const RESOURCE_SCOPES = ["new-and-existing", "new-only", "existing-need-action", "unknown"] as const
 
+interface ListCredit {
+  name: string
+  publisher: string
+  url: string
+  record_url?: string
+  license: string
+  license_url: string
+  terms_url: string
+  notice: string
+  snapshot: {
+    url: string
+    date: string
+    sha256: string
+  }
+  record: {
+    key: string
+    scope: string
+    accessed: string
+    observed: string
+    method: string
+    normalization: string
+    fields: Record<string, string | number | boolean | null>
+  }
+}
+
 export interface Entry extends Partial<ProductFields> {
   schema_version?: 3
   dependency_assessment?: DependencyAssessment
@@ -97,6 +122,7 @@ export interface Entry extends Partial<ProductFields> {
   check?: EndpointCheck[]
   statement_hosts?: string[]
   statements?: Statement[]
+  list_credits?: Record<string, ListCredit>
   headline_scope?: string
   scopes?: Scope[]
   scope_sources?: Source[]
@@ -196,6 +222,65 @@ function publisherHost(value: unknown): value is string {
   return REPOSITORY_HOSTS.includes(host)
     ? rest.length === 0 && typeof owner === "string" && /^[a-z0-9][a-z0-9_-]*$/.test(owner)
     : owner === undefined && HOST_PATTERN.test(host)
+}
+
+function checkListCredits(value: unknown, problems: string[]): void {
+  if (value === undefined) return
+  if (!isRecord(value)) {
+    problems.push("list_credits: expected an object keyed by list ID")
+    return
+  }
+  for (const [id, credit] of Object.entries(value)) {
+    const at = `list_credits.${id}`
+    if (!matchesSegment(id, SLUG) || !isRecord(credit)) {
+      problems.push(`${at}: expected a valid list ID and credit object`)
+      continue
+    }
+    for (const field of ["name", "publisher", "license", "notice"]) {
+      if (!nonEmpty(credit[field])) problems.push(`${at}.${field}: required`)
+    }
+    for (const field of ["url", "license_url", "terms_url"]) {
+      if (!httpsUrl(credit[field])) problems.push(`${at}.${field}: expected an HTTPS URL`)
+    }
+    if (credit.record_url !== undefined && !httpsUrl(credit.record_url)) {
+      problems.push(`${at}.record_url: expected an HTTPS URL`)
+    }
+
+    const { snapshot, record } = credit
+    if (
+      !isRecord(snapshot) ||
+      !httpsUrl(snapshot.url) ||
+      !calendarDate(snapshot.date) ||
+      typeof snapshot.sha256 !== "string" ||
+      !/^[a-f0-9]{64}$/.test(snapshot.sha256)
+    ) {
+      problems.push(`${at}.snapshot: expected an HTTPS URL, date and SHA-256`)
+    }
+    if (
+      !isRecord(record) ||
+      !calendarDate(record.accessed) ||
+      !calendarDate(record.observed) ||
+      record.observed > record.accessed
+    ) {
+      problems.push(`${at}.record: expected an observation and access date in chronological order`)
+      continue
+    }
+    for (const field of ["key", "scope", "method", "normalization"]) {
+      if (!nonEmpty(record[field])) problems.push(`${at}.record.${field}: required`)
+    }
+    if (
+      !isRecord(record.fields) ||
+      Object.values(record.fields).some(
+        (field) =>
+          field !== null &&
+          typeof field !== "string" &&
+          typeof field !== "boolean" &&
+          !(typeof field === "number" && Number.isFinite(field)),
+      )
+    ) {
+      problems.push(`${at}.record.fields: expected scalar fields from the source record`)
+    }
+  }
 }
 
 function checkStatements(entry: Record<string, unknown>, problems: string[]): void {
@@ -379,6 +464,7 @@ export function entryProblems(value: unknown): string[] {
     }
   }
   checkGuidance(value, problems)
+  checkListCredits(value.list_credits, problems)
   checkStatements(value, problems)
   checkScopes(value, problems)
   return problems

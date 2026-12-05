@@ -988,3 +988,6 @@
 {"date":"2026-12-05","type":"added","ecosystem":"cloud","id":"render","summary":"A tested Render Web Service hostname used hybrid key exchange and an ECDSA handshake signature."}
 {"date":"2026-12-05","type":"added","ecosystem":"cloud","id":"railway","summary":"Railway documents ECDSA certificates. Its public TLS documentation leaves hybrid key exchange unconfirmed."}
 {"date":"2026-12-05","type":"added","ecosystem":"cloud","id":"scaleway-edge-services","summary":"Scaleway documents managed and imported certificates. Hybrid key exchange and post-quantum signatures remain unverified for this custom-domain scope."}
+{"date":"2026-12-05","type":"corrected","ecosystem":"cloud","id":"cloudflare-api","summary":"Added API Tracker's dated hybrid TLS observation alongside Cloudflare's documentation and the existing handshake."}
+{"date":"2026-12-05","type":"corrected","ecosystem":"cloud","id":"stripe","summary":"Recorded API Tracker's classical TLS sample and Stripe's rollout target. Hybrid availability remains unknown."}
+{"date":"2026-12-05","type":"added","ecosystem":"cloud","id":"linear-api","summary":"API Tracker observed hybrid key exchange at api.linear.app. Default group selection and authentication remain unverified."}

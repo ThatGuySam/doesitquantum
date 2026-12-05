@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: null
   algorithm: "X25519MLKEM768"
-  note: ""
+  note: "API Tracker also observed X25519MLKEM768 at api.cloudflare.com on December 5, 2026, using a forced hybrid group offer. The observation confirms support for that offer."
   sources:
     - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
       title: "PQC in Cloudflare products · Cloudflare SSL/TLS docs"
@@ -39,6 +39,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "The Cloudflare API and dashboard."
+    - url: https://apitracker.io/research/post-quantum/archive/2026-12-05/apis.csv
+      title: "API Tracker by Apideck · 2026-12-05 CSV"
+      published: "2026-12-05"
+      accessed: "2026-12-05"
+      quote: "2,Cloudflare,cloudflare,api.cloudflare.com,ready,TLSv1.3,X25519MLKEM768,ECDSA P-256,,2026-12-05"
 signatures:
   status: "not-pq"
   since_version: null
@@ -56,7 +61,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Signature type: ecdsa_secp256r1_sha256"
 summary: "Use a TLS 1.3 client with hybrid key exchange for api.cloudflare.com."
-last_verified: "2026-12-03"
+last_verified: "2026-12-05"
 confidence: "primary"
 responsibility: "provider-managed"
 check:
@@ -74,6 +79,36 @@ statements:
     accessed: "2026-12-03"
     kind: "documentation"
     quote: "Cloudflare post-quantum key agreements are only supported in protocols based on TLS 1.3 (including HTTP/3)."
+list_credits:
+  apideck-post-quantum:
+    name: API Tracker by Apideck
+    publisher: Apideck
+    url: https://apitracker.io/post-quantum
+    license: CC BY 4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    terms_url: https://apitracker.io/post-quantum
+    notice: © 2026 API Tracker. An Apideck product. Product names and trademarks belong to their owners.
+    snapshot:
+      url: https://apitracker.io/research/post-quantum/archive/2026-12-05/apis.csv
+      date: "2026-12-05"
+      sha256: 04beaa6ff79a0ddd8d89c3297be57349c80b2266fb2925bcd6d67940c0744333
+    record:
+      key: api.cloudflare.com
+      scope: "Inbound TLS key exchange at api.cloudflare.com:443"
+      accessed: "2026-12-05"
+      observed: "2026-12-05"
+      method: "Apideck offers three hybrid groups individually on TLS port 443 and uses a normal handshake if none succeeds."
+      normalization: "Selected one host row. Parsed rank as an integer and mapped lastSeen to observed. Preserved the empty stale marker and the remaining CSV values."
+      fields:
+        rank: 2
+        name: "Cloudflare"
+        slug: "cloudflare"
+        host: "api.cloudflare.com"
+        status: "ready"
+        protocol: "TLSv1.3"
+        group: "X25519MLKEM768"
+        cert: "ECDSA P-256"
+        stale: ""
 headline_scope: tls
 scope_sources:
 - url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
@@ -134,6 +169,10 @@ scopes:
 ---
 
 Use a TLS 1.3 client with hybrid key exchange for api.cloudflare.com.
+
+## List credit
+
+[API Tracker by Apideck](https://apitracker.io/post-quantum), [December 5 CSV](https://apitracker.io/research/post-quantum/archive/2026-12-05/apis.csv), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The front matter records the selected row, snapshot hash and field normalization.
 
 ## Official statements
 
