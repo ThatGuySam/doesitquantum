@@ -47,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Raw FFI bindings to platform libraries like libc."
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: "2026-12-05"
 confidence: "primary"
 ---
 
