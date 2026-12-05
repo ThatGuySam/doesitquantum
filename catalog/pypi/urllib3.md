@@ -42,7 +42,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "context = SSLContext("
 summary: "Check Python ssl and linked OpenSSL for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-05"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -59,11 +59,11 @@ scope_sources:
     quote: context = SSLContext(
     id: signatures-1
   - id: urllib3-ssl
-    url: https://urllib3.readthedocs.io/en/2.4.0/changelog.html
-    title: urllib3 TLS provider changes
-    quote: an `ssl` module compiled with LibreSSL, CiscoSSL, wolfSSL, and all other OpenSSL alternatives
+    url: https://raw.githubusercontent.com/urllib3/urllib3/2.8.0/src/urllib3/util/ssl_.py
+    title: urllib3 2.8.0 · SSL context
+    quote: context = SSLContext(PROTOCOL_TLS_CLIENT)
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-05'
 scopes:
   - id: tls
     label: urllib3 HTTPS using Python SSL
