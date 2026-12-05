@@ -52,7 +52,7 @@ that resemble booleans or numbers. Use `null` for unknown nullable values.
 | `schema_version` | Integer `3`. Historical documents use versions 1 and 2. |
 | `id`, `ecosystem` | Stable lowercase identity. Letters, digits, periods, underscores, hyphens, and at signs are allowed. An ID can have slash-separated segments. Each segment starts with a letter or digit. |
 | `name` | Official product name. |
-| `kind` | `software`, `package`, `os`, `cloud-service`, `runtime`, `server`, `protocol`, or `app`. |
+| `kind` | `software`, `package`, `os`, `cloud-service`, `runtime`, `server`, `protocol`, `app`, or `algorithm`. |
 | `vendor`, `parent` | Vendor name and provider entry ID, each nullable. A parent in the same ecosystem takes priority, otherwise its ID must resolve uniquely. |
 | `uses_public_key_crypto` | `yes`, `no`, or `indirect`. |
 | `key_exchange`, `signatures` | Each has `status`, nullable `since_version` and `algorithm`, a string `note`, and a `sources` list. Each source has an HTTPS `url`, `title`, nullable `published`, `accessed` in YYYY-MM-DD, and an exact `quote` for claimed statuses. |
@@ -120,6 +120,10 @@ product starts from the history of its current assessment. A changed answer
 in this migration uses the change date. Keep that date when updating a
 citation or version alone. Freshness tooling should advance it when the
 overall answer changes.
+
+## Algorithm entries
+
+Use the `standard` ecosystem and `kind: algorithm` for cryptographic algorithms and protocol-specific combinations. Keep a specification's publication status in the capability note. A post-quantum design can have a standard in development. Use the exact description of the algorithm's post-quantum status in `summary`, and cite the first-party specification or transition guidance in the assessed capability.
 
 ## Duplicate entries
 

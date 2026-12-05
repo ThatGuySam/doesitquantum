@@ -201,6 +201,11 @@ function shortTitle(title: string): string {
 export function officialSources(entry: Entry, parent?: Entry) {
   const publisher = (entry.vendor ?? parent?.vendor ?? parent?.name ?? entry.name).trim().toLowerCase()
   const hosts = new Set(entry.statement_hosts?.map((host) => host.toLowerCase()))
+  if (entry.kind === "algorithm") {
+    for (const host of ["csrc.nist.gov", "nvlpubs.nist.gov", "www.rfc-editor.org", "datatracker.ietf.org"]) {
+      hosts.add(host)
+    }
+  }
   const statementHosts = new Set(hosts)
   for (const href of [entry.docs_url, entry.console_url]) {
     const url = href && URL.parse(href)

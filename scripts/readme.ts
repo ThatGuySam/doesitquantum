@@ -23,6 +23,7 @@ const ECOSYSTEMS = new Map([
   ["rubygems", "RubyGems"],
   ["runtime", "Runtimes"],
   ["server", "Servers"],
+  ["standard", "Algorithms and standards"],
   ["tool", "Tools and libraries"],
   ["vpn", "VPNs"],
   ["web", "Websites"],
@@ -116,6 +117,7 @@ export function generateReadme(readme: string, items: CatalogItem[]): string {
       signatureCounts.set(signatures.status, (signatureCounts.get(signatures.status) ?? 0) + 1)
     }
     const site = `https://doesitquantum.com/${urlPath(entryKey(entry))}/`
+    const isAlgorithm = entry.kind === "algorithm"
     const keyPhrase = `Key exchange: ${statusLabel(entry.key_exchange, keyExchange.status)}`
     const signaturePhrase = provider
       ? "📋 Signatures: see products"
@@ -131,10 +133,14 @@ export function generateReadme(readme: string, items: CatalogItem[]): string {
     const row = [
       `- ${EMOJI[status]} **[${text(entry.name)}](${site})**`,
       ...(entry.description ? [text(entry.description)] : []),
-      ...(entry.schema_version === 3 ? [`As of ${text(as_of(entry).version ?? "unknown")}`] : []),
-      provider?.phrase ?? keyPhrase,
-      signaturePhrase,
-      roles,
+      ...(isAlgorithm
+        ? [text(entry.summary), text((entry.key_exchange.status === "not-applicable" ? entry.signatures : entry.key_exchange).note)]
+        : [
+            ...(entry.schema_version === 3 ? [`As of ${text(as_of(entry).version ?? "unknown")}`] : []),
+            provider?.phrase ?? keyPhrase,
+            signaturePhrase,
+            roles,
+          ]),
       ...(entry.applicability?.value === "not-applicable" ? [text(entry.applicability.reason)] : []),
       ...links,
       `[Entry](${urlPath(path)})`,

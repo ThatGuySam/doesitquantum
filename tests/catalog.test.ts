@@ -223,6 +223,31 @@ test.each([
   },
 )
 
+test("algorithm entries use their own status wording and have quoted first-party evidence", () => {
+  const root = new URL("..", import.meta.url).pathname
+  const { items, problems } = loadMarkdownCatalog(root)
+  expect(problems).toEqual([])
+  const algorithms = items.filter(({ entry }) => entry.ecosystem === "standard")
+  expect(algorithms.length).toBeGreaterThanOrEqual(21)
+  for (const { entry } of algorithms) {
+    expect(entry.kind).toBe("algorithm")
+    expect(entry.applicability?.value).toBe("applicable")
+    const capability = entry.key_exchange.status === "not-applicable" ? entry.signatures : entry.key_exchange
+    expect(capability.sources.every(({ quote }) => Boolean(quote))).toBe(true)
+    if (capability.status === "not-pq") {
+      const operation = capability === entry.signatures ? "signatures" : "encryption"
+      expect(entry.summary).toBe(`This algorithm does not support post-quantum ${operation}.`)
+    } else if (capability.status === "pq-default") {
+      expect(["Post-quantum algorithm", "Hybrid: post-quantum combined with a classical algorithm"])
+        .toContain(entry.summary)
+    }
+    const line = renderRows([entry]).find((row) => row.includes("**["))
+    expect(line).toBeDefined()
+    expect(line).not.toContain("Not yet")
+    expect(line).toContain(entry.summary)
+  }
+})
+
 test("keeps the generated README within GitHub's UTF-8 byte limit", () => {
   const tooBig = `<!-- BEGIN GENERATED CATALOG --><!-- END GENERATED CATALOG -->${"😀".repeat(128 * 1024)}`
   expect(() => generateReadme(tooBig, [])).toThrow("500 KiB")

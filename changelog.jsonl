@@ -959,3 +959,24 @@
 {"date":"2026-12-04","type":"corrected","ecosystem":"go","id":"gopkg.in/yaml","summary":"Combined Go module major releases under one route and retained the registry coordinates and evidence for each release."}
 {"date":"2026-12-05","type":"corrected","ecosystem":"tool","id":"schannel","summary":"Cite the Microsoft Schannel FAQ with Windows 11 update requirements for hybrid TLS key exchange."}
 {"date":"2026-12-05","type":"corrected","ecosystem":"pypi","id":"urllib3","summary":"Replace the superseded urllib3 2.0.0 TLS provider excerpt with versioned SSL context source."}
+{"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "ml-kem", "summary": "Post-quantum algorithm"}
+{"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "ml-dsa", "summary": "Post-quantum algorithm"}
+{"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "slh-dsa", "summary": "Post-quantum algorithm"}
+{"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "fn-dsa", "summary": "Post-quantum algorithm"}
+{"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "hqc", "summary": "Post-quantum algorithm"}
+{"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "rsa", "summary": "This algorithm does not support post-quantum encryption."}
+{"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "ecdh", "summary": "This algorithm does not support post-quantum encryption."}
+{"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "x25519", "summary": "This algorithm does not support post-quantum encryption."}
+{"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "ecdsa", "summary": "This algorithm does not support post-quantum signatures."}
+{"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "ed25519", "summary": "This algorithm does not support post-quantum signatures."}
+{"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "ffdhe", "summary": "This algorithm does not support post-quantum encryption."}
+{"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "sntrup761", "summary": "Post-quantum algorithm"}
+{"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "x25519mlkem768", "summary": "Hybrid: post-quantum combined with a classical algorithm"}
+{"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "secp256r1mlkem768", "summary": "Hybrid: post-quantum combined with a classical algorithm"}
+{"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "secp384r1mlkem1024", "summary": "Hybrid: post-quantum combined with a classical algorithm"}
+{"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "mlkem768x25519-sha256", "summary": "Hybrid: post-quantum combined with a classical algorithm"}
+{"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "mlkem768nistp256-sha256", "summary": "Hybrid: post-quantum combined with a classical algorithm"}
+{"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "mlkem1024nistp384-sha384", "summary": "Hybrid: post-quantum combined with a classical algorithm"}
+{"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "sntrup761x25519-sha512", "summary": "Hybrid: post-quantum combined with a classical algorithm"}
+{"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "ssh-mldsa44-ed25519", "summary": "Hybrid: post-quantum combined with a classical algorithm"}
+{"date": "2026-12-05", "type": "added", "ecosystem": "standard", "id": "ssh-mldsa87-p384", "summary": "Hybrid: post-quantum combined with a classical algorithm"}

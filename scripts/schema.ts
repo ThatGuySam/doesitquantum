@@ -30,6 +30,7 @@ const KINDS = [
   "server",
   "protocol",
   "app",
+  "algorithm",
 ] as const
 type Kind = (typeof KINDS)[number]
 

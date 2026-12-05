@@ -49,6 +49,7 @@ export function duplicateMatches(items: CatalogItem[]): Match[] {
     }
   }
   group(({ entry }) => {
+    if (entry.kind === "algorithm") return `algorithm:${normalize(entry.name)}`
     const name = releaseName(entry.name)
     if (entry.ecosystem !== "go" || !name.includes("/")) return normalize(name)
     return normalize(name.replace(/^go /i, "").replace(/(?:\/v\d+|\.v\d+)$/i, ""))

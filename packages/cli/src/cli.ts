@@ -54,16 +54,17 @@ function describe(entry: Entry): string {
   const basis = entry.dependency_assessment ? "dependencies" :
     entry.schema_version === 3 && keyExchange.status === "not-applicable" &&
       signatures.status !== "not-applicable" ? "signatures" : "key exchange"
-  const lines = [`${entry.name}: ${VERDICT_LABEL[status]} (${basis})`]
+  const algorithm = entry.kind === "algorithm"
+  const lines = [`${entry.name}: ${algorithm ? entry.summary : `${VERDICT_LABEL[status]} (${basis})`}`]
   if (entry.description) lines.push(`  ${entry.description}`)
   if (entry.schema_version === 3) lines.push(`  As of ${as_of(entry).version ?? "unknown"}`)
-  lines.push(`  ${entry.summary}`)
+  if (!algorithm) lines.push(`  ${entry.summary}`)
   if (entry.applicability?.value === "not-applicable") lines.push(`  ${entry.applicability.reason}`)
   if (entry.dependency_assessment) {
     lines.push(`  Dependencies: ${entry.dependency_assessment.note}`)
     for (const item of entry.dependency_assessment.waiting_on) lines.push(`    - ${item.target} ${item.constraint} (${item.status}) · ${item.url}`)
   }
-  if (fullyPostQuantum) lines.push(`  ${FULLY_LABEL}`)
+  if (fullyPostQuantum && !algorithm) lines.push(`  ${FULLY_LABEL}`)
   for (const [label, capability, assessment] of [
     ["Key exchange", entry.key_exchange, keyExchange],
     ["Signatures", entry.signatures, signatures],
@@ -252,12 +253,16 @@ async function main(argv: string[]): Promise<number> {
   if (command === "local") return runLocal(entries, json)
   if (command === "list") {
     const wanted = entries.filter((entry) => target === "fully" ? assessEntry(entry).fullyPostQuantum : target === undefined || verdict(entry) === target)
-    wanted.sort((a, b) => (b.status_changed ?? "").localeCompare(a.status_changed ?? "") ||
+    wanted.sort((a, b) =>
+      Number(a.applicability?.value === "not-applicable") - Number(b.applicability?.value === "not-applicable") ||
+      (b.status_changed ?? "").localeCompare(a.status_changed ?? "") ||
       a.name.localeCompare(b.name))
     if (json) console.log(JSON.stringify(wanted.map(publicEntry), null, 2))
     else
       for (const entry of wanted)
-        console.log(`${VERDICT_LABEL[verdict(entry)].padEnd(15)} ${entry.name}`)
+        console.log(entry.kind === "algorithm"
+          ? `${entry.name} · ${entry.summary}`
+          : `${VERDICT_LABEL[verdict(entry)].padEnd(15)} ${entry.name}`)
     return 0
   }
   const entry = entries.find((candidate) => `${candidate.ecosystem}/${candidate.id}` === target)
