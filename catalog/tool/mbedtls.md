@@ -28,7 +28,7 @@ signatures:
   status: "pq-opt-in"
   since_version: "3.3.0"
   algorithm: "LMS"
-  note: "LMS verifies assets such as firmware; the original release restricted signature generation to tests."
+  note: "LMS verifies assets such as firmware. TF-PSA-Crypto 1.3.0 in Mbed TLS 4.3.0 documents experimental ML-DSA-87 in the driver layer. Its release notes say applications cannot access ML-DSA."
   sources:
     - url: "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-4.1.0/ChangeLog"
       title: "raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-4.1.0/ChangeLog"
@@ -36,11 +36,18 @@ signatures:
       accessed: "2026-12-03"
       quote: "Signature verification is production-ready, but generation is for testing purposes only."
 summary: "Distinguish firmware verification from TLS certificate authentication."
-last_verified: "2026-12-03"
+last_verified: "2026-12-06"
 confidence: "primary"
 statement_hosts:
   - "raw.githubusercontent.com/mbed-tls"
 statements:
+  - url: "https://raw.githubusercontent.com/Mbed-TLS/TF-PSA-Crypto/1161f3fc92b07e4d9f88a80ea735891de20308a7/ChangeLog"
+    title: "TF-PSA-Crypto 1.3.0 changelog for Mbed TLS 4.3.0"
+    published: "2026-11-16"
+    accessed: "2026-12-06"
+    quote: "ML-DSA is not yet exposed to applications."
+    publisher: "Mbed TLS"
+    kind: "release-notes"
   - url: "https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-4.1.0/ChangeLog"
     title: "Mbed TLS 4.1.0 changelog: LMS signatures"
     published: "2026-03-31"
@@ -71,7 +78,7 @@ scopes:
       - role: local
         capability: signatures
         status: pq-opt-in
-        note: LMS verifies assets such as firmware; the original release restricted signature generation to tests.
+        note: LMS verifies assets such as firmware. TF-PSA-Crypto 1.3.0 in Mbed TLS 4.3.0 documents experimental ML-DSA-87 in the driver layer. Its release notes say applications cannot access ML-DSA.
         basis: primary
         since_version: 3.3.0
         algorithm: LMS
@@ -87,4 +94,5 @@ Distinguish firmware verification from TLS certificate authentication.
 
 ## Official statements
 
+- [TF-PSA-Crypto 1.3.0 changelog for Mbed TLS 4.3.0](<https://raw.githubusercontent.com/Mbed-TLS/TF-PSA-Crypto/1161f3fc92b07e4d9f88a80ea735891de20308a7/ChangeLog>) · 2026-11-16
 - [Mbed TLS 4.1.0 changelog: LMS signatures](<https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-4.1.0/ChangeLog>) · 2026-03-31
