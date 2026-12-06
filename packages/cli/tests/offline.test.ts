@@ -52,6 +52,7 @@ const offlineCommands = [
   { args: ["--help"], status: 0 },
   { args: ["scan", ".", "--json"], status: 0 },
   { args: ["local", "--json"], status: 0 },
+  { args: ["observe", "../observation.jsonl", "--json"], status: 0 },
   { args: ["show", "openssl"], status: 0 },
   { args: ["list"], status: 0 },
   { args: ["list", "fully", "--json"], status: 0 },

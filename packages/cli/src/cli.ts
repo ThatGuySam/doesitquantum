@@ -4,6 +4,7 @@ import { isIP } from "node:net"
 import { resolve } from "node:path"
 import { as_of, publicEntry } from "../../../scripts/as-of"
 import { loadEntries } from "./data"
+import { runObserve } from "./observe"
 import { probeSsh } from "./probe-ssh"
 import { probeTls } from "./probe-tls"
 import { type Finding, scan } from "./scan"
@@ -17,6 +18,7 @@ Usage:
   doesitquantum host <name[:port]>  Ask a TLS server you run whether it supports hybrid ML-KEM
   doesitquantum ssh <name[:port]>   Read what an SSH server you run offers, without logging in
   doesitquantum local               Check the OpenSSH, OpenSSL and runtimes installed on this machine
+  doesitquantum observe <file.jsonl>  Summarize local HTTPS client observations
   doesitquantum show <id>           Show one catalog entry with its evidence
   doesitquantum list [status]       List entries (yes, fully, setup, no, needs-info, unknown, not-applicable)
   doesitquantum validate            Check the Markdown catalog
@@ -233,6 +235,9 @@ async function main(argv: string[]): Promise<number> {
   if (command === undefined || command === "help" || flags.has("--help")) {
     console.log(HELP)
     return 0
+  }
+  if (command === "observe") {
+    return runObserve(argv.filter((_, index) => index !== argv.indexOf(command)))
   }
   if (command === "host" || command === "ssh" || command === "show") {
     if (target === undefined) throw new Error(`"${command}" needs a target. Run doesitquantum help.`)
