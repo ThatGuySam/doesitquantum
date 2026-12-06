@@ -55,7 +55,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Wrappers to create fully-featured Mutex and RwLock types. Compatible with no_std."
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: "2026-12-06"
 confidence: "primary"
 ---
 
