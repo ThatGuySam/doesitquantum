@@ -45,12 +45,20 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Key type: RSA 4096"
-summary: "Continue automating renewal and track the announced MTC staging and production milestones."
-last_verified: "2026-12-03"
+summary: "Let’s Encrypt is aiming for general availability of Merkle Tree Certificates in early February 2027."
+last_verified: "2026-12-06"
 confidence: "primary"
 statement_hosts:
   - "letsencrypt.org"
 statements:
+  - url: "https://letsencrypt.org/2026/12/03/crypto-algorithms"
+    title: "Cryptographic Algorithm Plans and Recommendations"
+    publisher: "Internet Security Research Group"
+    published: "2026-12-03"
+    accessed: "2026-12-06"
+    kind: "roadmap"
+    quote: "we are aiming to make MTCs generally available in early February 2027."
+    target_date: "2027"
   - url: "https://letsencrypt.org/2026/11/05/sta-pq-funding"
     title: "€1M from Sovereign Tech Agency to Fuel Post-Quantum Readiness at Let's Encrypt"
     publisher: "Internet Security Research Group"
@@ -91,7 +99,7 @@ scopes:
   label: ACME public certificate signing
   operation: certificate-signing
   plane: data
-  applies_when: Continue automating renewal and track the announced MTC staging and production milestones.
+  applies_when: Let’s Encrypt is aiming for general availability of Merkle Tree Certificates in early February 2027.
   roles:
   - server
   role_coverage: complete
@@ -112,7 +120,7 @@ scopes:
   - role: server
     capability: signatures
     status: not-pq
-    note: Continue automating renewal and track the announced MTC staging and production milestones.
+    note: Let’s Encrypt is aiming for general availability of Merkle Tree Certificates in early February 2027.
     basis: primary
     since_version: null
     algorithm: RSA / ECDSA
@@ -125,9 +133,10 @@ scopes:
   requirements: []
 ---
 
-Continue automating renewal and track the announced MTC staging and production milestones.
+Let’s Encrypt is aiming for general availability of Merkle Tree Certificates in early February 2027.
 
 ## Official statements
 
+- [Cryptographic Algorithm Plans and Recommendations](<https://letsencrypt.org/2026/12/03/crypto-algorithms>) · 2026-12-03 · Target 2027
 - [€1M from Sovereign Tech Agency to Fuel Post-Quantum Readiness at Let&#39;s Encrypt](<https://letsencrypt.org/2026/11/05/sta-pq-funding>) · 2026-11-05
 - [A Post-Quantum Future for Let&#39;s Encrypt](<https://letsencrypt.org/2026/06/03/pq-certs>) · 2026-06-03 · Target 2027
