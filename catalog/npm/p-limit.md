@@ -47,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Run multiple promise-returning & async functions with limited concurrency"
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: "2026-12-06"
 confidence: "primary"
 ---
 
