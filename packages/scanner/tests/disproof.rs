@@ -478,7 +478,7 @@ fn ntt_requires_two_tables_in_read_only_data() {
     assert_eq!(
         hits(0)[0]["wording"],
         format!(
-            "Found code consistent with ML-KEM/Kyber in {}. Runtime use is unknown.",
+            "Found constants consistent with ML-KEM/Kyber in {}. Implementation and runtime use are unknown.",
             work.0.join("pair").display()
         )
     );

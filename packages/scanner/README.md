@@ -66,14 +66,16 @@ test, parity fixtures, and NTT validation.
   read-only data plus a Go build-info marker. It reports a possible table
   association. Individual values such as `0x11ec` carry no result.
 - The NTT rule requires both complete ML-KEM roots tables near one another in
-  read-only data. It identifies the ML-KEM/Kyber implementation family and
-  leaves runtime use unknown. One copied table is insufficient.
+  read-only data. It reports constants consistent with ML-KEM/Kyber and
+  leaves implementation and runtime use unknown. One copied table is insufficient.
 - Coverage records identify architecture slices, inspected byte ranges and
   reasons for omitted regions. A missing hit or skipped region leaves support
   unknown. JSON uses schema version 1 and includes the same uncertainty wording
   as the text output.
 
 The [local proof](docs/tiki-proof.md) records the smoke inputs and results.
+The [benchmark starter](eval/README.md) builds controlled fixtures and compares
+static signals with independently checked operations.
 
 ## Coverage
 

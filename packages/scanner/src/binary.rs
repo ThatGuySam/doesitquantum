@@ -200,7 +200,7 @@ impl Scan<'_> {
                 rule.algorithm
             ),
             Signal::NttFingerprint => format!(
-                "Found code consistent with {} in {component}. Runtime use is unknown.",
+                "Found constants consistent with {} in {component}. Implementation and runtime use are unknown.",
                 rule.algorithm
             ),
             Signal::Import => {
