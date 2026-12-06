@@ -23,7 +23,7 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from Net::HTTP and Ruby OpenSSL."
+  note: "Inherits from Net::HTTP and Ruby OpenSSL. AWS documents OpenSSL 3.5 or later for the Ruby SDK’s post-quantum TLS path."
   sources:
     - url: "https://rubygems.org/api/v1/gems/aws-sdk-core.json"
       title: "RubyGems publisher metadata for aws-sdk-core"
@@ -42,8 +42,18 @@ signatures:
       accessed: "2026-12-03"
       quote: "Provides API clients for AWS. This gem is part of the official AWS SDK for Ruby."
 summary: "Check Net::HTTP and Ruby OpenSSL for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-06"
 confidence: "primary"
+statement_hosts:
+  - "docs.aws.amazon.com"
+statements:
+  - url: "https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html#pq-tls-ruby"
+    title: "AWS SDK for Ruby hybrid post-quantum TLS guidance"
+    published: null
+    accessed: "2026-12-06"
+    quote: "To use PQ TLS, use this SDK on an operating system distribution that has at least OpenSSL 3.5 installed."
+    publisher: "Amazon Web Services"
+    kind: "documentation"
 headline_scope: tls
 scope_sources:
   - url: https://rubygems.org/api/v1/gems/aws-sdk-core.json
@@ -74,7 +84,7 @@ scopes:
       - role: client
         capability: key_exchange
         status: unknown
-        note: Inherits from Net::HTTP and Ruby OpenSSL.
+        note: Inherits from Net::HTTP and Ruby OpenSSL. AWS documents OpenSSL 3.5 or later for the Ruby SDK’s post-quantum TLS path.
         source_refs:
           - key-exchange-1
     dependency_review:
@@ -84,3 +94,7 @@ scopes:
 ---
 
 Check Net::HTTP and Ruby OpenSSL for the effective algorithms.
+
+## Official statements
+
+- [AWS SDK for Ruby hybrid post-quantum TLS guidance](<https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html#pq-tls-ruby>) · read 2026-12-06
