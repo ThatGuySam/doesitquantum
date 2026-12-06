@@ -23,7 +23,7 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Boto3 constructs its default session with botocore. The transport, request signer and service configuration determine the algorithms."
+  note: "Boto3 constructs its default session with botocore. AWS documents post-quantum TLS by default with the python.org installers for Python 3.14.6 on Windows and macOS. The installed Python runtime and configuration determine the result on other builds."
   sources:
     - url: "https://raw.githubusercontent.com/boto/boto3/develop/boto3/session.py"
       title: "Boto3 session source"
@@ -42,8 +42,18 @@ signatures:
       accessed: "2026-12-03"
       quote: "self._session = botocore.session.get_session()"
 summary: "Check botocore and urllib3 for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-06"
 confidence: "primary"
+statement_hosts:
+  - "docs.aws.amazon.com"
+statements:
+  - url: "https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html#pq-tls-python"
+    title: "Boto3 hybrid post-quantum TLS guidance"
+    published: null
+    accessed: "2026-12-06"
+    quote: "As of Python 3.14.6, the bundled OpenSSL 3.5.7 supports and prefers PQ TLS by default."
+    publisher: "Amazon Web Services"
+    kind: "documentation"
 headline_scope: tls
 scope_sources:
   - url: https://raw.githubusercontent.com/boto/boto3/develop/boto3/session.py
@@ -81,7 +91,7 @@ scopes:
       - role: client
         capability: key_exchange
         status: unknown
-        note: Boto3 constructs its default session with botocore. The transport, request signer and service configuration determine the algorithms.
+        note: Boto3 constructs its default session with botocore. AWS documents post-quantum TLS by default with the python.org installers for Python 3.14.6 on Windows and macOS. The installed Python runtime and configuration determine the result on other builds.
         source_refs:
           - key-exchange-1
     dependency_review:
@@ -105,3 +115,7 @@ scopes:
 ---
 
 Check botocore and urllib3 for the effective algorithms.
+
+## Official statements
+
+- [Boto3 hybrid post-quantum TLS guidance](<https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html#pq-tls-python>) · read 2026-12-06
