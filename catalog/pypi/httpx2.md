@@ -42,7 +42,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "The next generation HTTP client."
 summary: "Check httpcore2 and Python ssl for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-06"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -59,11 +59,11 @@ scope_sources:
     quote: The next generation HTTP client.
     id: signatures-1
   - id: registry-1
-    url: https://pypi.org/pypi/httpx2/2.17.1/json
-    title: httpx2 2.17.1 registry dependency declaration
-    quote: httpcore2==2.17.1
+    url: https://pypi.org/pypi/httpx2/2.18.0/json
+    title: httpx2 2.18.0 registry dependency declaration
+    quote: httpcore2==2.18.0
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-06'
 scopes:
   - id: tls
     label: HTTPX2 outbound HTTPS
@@ -93,7 +93,7 @@ scopes:
         capability: key_exchange
         group: httpcore2
         target: pypi/httpcore2
-        version_constraint: httpcore2==2.17.1; sys_platform != "emscripten"
+        version_constraint: httpcore2==2.18.0; sys_platform != "emscripten"
         applies_when: Check httpcore2 and Python ssl for the effective algorithms.
         feature: HTTP transport on non-Emscripten platforms
         source_refs:
@@ -101,7 +101,7 @@ scopes:
         selection: selected
         evaluation:
           status: unresolved
-          note: The 2.17.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
+          note: The 2.18.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
 Check httpcore2 and Python ssl for the effective algorithms.
