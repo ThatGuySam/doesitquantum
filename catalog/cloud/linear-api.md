@@ -52,7 +52,7 @@ list_credits:
     url: https://apitracker.io/post-quantum
     license: CC BY 4.0
     license_url: https://creativecommons.org/licenses/by/4.0/
-    terms_url: https://apitracker.io/post-quantum
+    terms_url: https://apitracker.io/post-quantum#cite-title
     notice: © 2026 API Tracker. An Apideck product. Product names and trademarks belong to their owners.
     snapshot:
       url: https://apitracker.io/research/post-quantum/archive/2026-12-05/apis.csv
@@ -122,4 +122,4 @@ Linear's GraphQL API accepted hybrid key exchange in a dated test. Default negot
 
 ## List credits
 
-- [API Tracker by Apideck](<https://apitracker.io/post-quantum>) · [Snapshot 2026-12-05](<https://apitracker.io/research/post-quantum/archive/2026-12-05/apis.csv>) · [CC BY 4.0](<https://creativecommons.org/licenses/by/4.0/>) · [Publisher terms](<https://apitracker.io/post-quantum>) · © 2026 API Tracker. An Apideck product. Product names and trademarks belong to their owners. · Selected one host row. Parsed rank as an integer and mapped lastSeen to observed. Preserved the empty stale marker and the remaining CSV values.
+- [API Tracker by Apideck](<https://apitracker.io/post-quantum>) · [Snapshot 2026-12-05](<https://apitracker.io/research/post-quantum/archive/2026-12-05/apis.csv>) · [CC BY 4.0](<https://creativecommons.org/licenses/by/4.0/>) · [Publisher terms](<https://apitracker.io/post-quantum#cite-title>) · © 2026 API Tracker. An Apideck product. Product names and trademarks belong to their owners. · Selected one host row. Parsed rank as an integer and mapped lastSeen to observed. Preserved the empty stale marker and the remaining CSV values.
