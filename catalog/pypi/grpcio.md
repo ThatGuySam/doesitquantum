@@ -47,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "HTTP/2-based RPC framework"
 summary: "Check gRPC C-core TLS provider for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-06"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
