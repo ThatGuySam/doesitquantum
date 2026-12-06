@@ -51,9 +51,10 @@ signatures:
       accessed: "2026-12-03"
       quote: "case PUBKEY_ALGO_MLD87_448: use = PUBKEY_USAGE_CERT | PUBKEY_USAGE_SIG;"
 summary: "Check the actual recipient subkey and OpenPGP profile."
-last_verified: "2026-12-03"
+last_verified: "2026-12-06"
 confidence: "primary"
 statement_hosts:
+  - "raw.githubusercontent.com/gpg"
   - "lists.gnupg.org"
 statements:
   - url: "https://lists.gnupg.org/pipermail/gnupg-announce/2026q3/000516.html"
@@ -61,6 +62,13 @@ statements:
     published: "2026-09-23"
     accessed: "2026-12-03"
     quote: "In 9980 mode support PQC encryption using ML-KEM (aka Kyber)"
+    publisher: "GnuPG"
+    kind: "release-notes"
+  - url: "https://raw.githubusercontent.com/gpg/gnupg/master/NEWS"
+    title: "GnuPG 2.5.25 development notes for CMS signatures"
+    published: null
+    accessed: "2026-12-06"
+    quote: "gpgsm: Support for ML-DSA signing and verification."
     publisher: "GnuPG"
     kind: "release-notes"
 headline_scope: file-encryption
@@ -122,6 +130,9 @@ scopes:
 
 Check the actual recipient subkey and OpenPGP profile.
 
+The development notes for unreleased GnuPG 2.5.25 list ML-DSA signing and verification for gpgsm (CMS).
+
 ## Official statements
 
 - [GnuPG 2.5.24 release announcement](<https://lists.gnupg.org/pipermail/gnupg-announce/2026q3/000516.html>) · 2026-09-23
+- [GnuPG 2.5.25 development notes for CMS signatures](<https://raw.githubusercontent.com/gpg/gnupg/master/NEWS>) · read 2026-12-06
