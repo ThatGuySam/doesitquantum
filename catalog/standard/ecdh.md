@@ -30,7 +30,7 @@ signatures:
   note: ''
   sources: []
 summary: This algorithm does not support post-quantum encryption.
-last_verified: '2026-12-05'
+last_verified: '2026-12-06'
 confidence: primary
 description: An elliptic-curve Diffie–Hellman method for establishing a shared secret.
 description_source: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=11
