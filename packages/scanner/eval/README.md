@@ -73,3 +73,22 @@ source-reviewed capability label with an independently observed operation.
 For TLS, use owned peers and record selected group, handshake completion and
 verification separately. Keep build variants from the same project together
 when holding out examples for testing a new rule.
+
+## Scan the signed OpenSSL archive pair
+
+On Arch with the distribution keyring, `gpgv`, `bsdtar` and `curl`, this
+replays a static comparison across the OpenSSL 3.4.1 and 3.5.0 release
+boundary. It verifies the pinned package digests and signatures, reads the
+two libraries from each archive as data, and prints four scanner reports as
+consecutive JSON documents. It uses the official [Arch package archive](https://archive.archlinux.org/packages/o/openssl/).
+
+```sh
+bash packages/scanner/eval/scan-arch-openssl.sh packages/scanner/target/debug/diq-scanner
+```
+
+The 3.4.1 `libssl` reports the experimental Kyber group name. Upstream uses
+that literal in the diagnostic TLS trace name table. A retained trace entry
+establishes a name association and leaves implementation and negotiation
+unknown. The 3.5.0 `libcrypto` adds identifier, OID and paired-table evidence.
+[OpenSSL 3.4.1 trace table](https://raw.githubusercontent.com/openssl/openssl/openssl-3.4.1/ssl/t1_trce.c)
+· [OpenSSL 3.5.0 release](https://github.com/openssl/openssl/releases/tag/openssl-3.5.0)
