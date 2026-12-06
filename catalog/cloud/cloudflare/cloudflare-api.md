@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: null
   algorithm: "X25519MLKEM768"
-  note: "API Tracker also observed X25519MLKEM768 at api.cloudflare.com on December 5, 2026, using a forced hybrid group offer. The observation confirms support for that offer."
+  note: ""
   sources:
     - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
       title: "PQC in Cloudflare products · Cloudflare SSL/TLS docs"
