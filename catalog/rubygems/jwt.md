@@ -2,9 +2,9 @@
 schema_version: 3
 description: A pure ruby implementation of the RFC 7519 OAuth JSON Web Token (JWT) standard.
 description_source: https://rubygems.org/api/v1/gems/jwt.json
-latest_known_version: 3.3.2
+latest_known_version: 3.4.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/jwt.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-06
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -47,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "RS256 - RSA using SHA-256 hash algorithm"
 summary: "Check JWS signing and verification where this dependency is used."
-last_verified: "2026-12-03"
+last_verified: "2026-12-06"
 confidence: "primary"
 headline_scope: token-signing
 scope_sources:
@@ -63,6 +63,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: RS256 - RSA using SHA-256 hash algorithm
     id: signatures-1
+  - id: release-3-4-0
+    url: https://github.com/jwt/ruby-jwt/releases/tag/v3.4.0
+    title: Ruby JWT 3.4.0 release notes
+    published: '2026-12-05'
+    accessed: '2026-12-06'
+    quote: 3.4.0 (2026-12-05)
 scopes:
   - id: token-signing
     label: Local token signing and verification
