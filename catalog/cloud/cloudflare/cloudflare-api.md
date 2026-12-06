@@ -61,7 +61,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Signature type: ecdsa_secp256r1_sha256"
 summary: "Use a TLS 1.3 client with hybrid key exchange for api.cloudflare.com."
-last_verified: "2026-12-05"
+last_verified: "2026-12-03"
 confidence: "primary"
 responsibility: "provider-managed"
 check:
@@ -129,6 +129,12 @@ scope_sources:
   accessed: '2026-12-03'
   quote: 'Signature type: ecdsa_secp256r1_sha256'
   id: signatures-2
+- url: https://apitracker.io/research/post-quantum/archive/2026-12-05/apis.csv
+  title: "API Tracker by Apideck · 2026-12-05 CSV"
+  published: "2026-12-05"
+  accessed: "2026-12-05"
+  quote: "2,Cloudflare,cloudflare,api.cloudflare.com,ready,TLSv1.3,X25519MLKEM768,ECDSA P-256,,2026-12-05"
+  id: apideck-2026-12-05
 scopes:
 - id: tls
   label: Cloudflare API HTTPS listener
@@ -146,12 +152,13 @@ scopes:
   - role: server
     capability: key_exchange
     status: pq-default
-    note: Use a TLS 1.3 client with hybrid key exchange for api.cloudflare.com.
+    note: "Cloudflare documents hybrid key exchange for compatible clients. Apideck's December 5 forced offer corroborates hybrid group support."
     basis: primary
     since_version: null
     algorithm: X25519MLKEM768
     source_refs:
     - key-exchange-1
+    - apideck-2026-12-05
   - role: server
     capability: signatures
     status: not-pq
@@ -170,9 +177,9 @@ scopes:
 
 Use a TLS 1.3 client with hybrid key exchange for api.cloudflare.com.
 
-## List credit
+## List credits
 
-[API Tracker by Apideck](https://apitracker.io/post-quantum), [December 5 CSV](https://apitracker.io/research/post-quantum/archive/2026-12-05/apis.csv), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The front matter records the selected row, snapshot hash and field normalization.
+- [API Tracker by Apideck](<https://apitracker.io/post-quantum>) · [Snapshot 2026-12-05](<https://apitracker.io/research/post-quantum/archive/2026-12-05/apis.csv>) · [CC BY 4.0](<https://creativecommons.org/licenses/by/4.0/>) · [Publisher terms](<https://apitracker.io/post-quantum>) · © 2026 API Tracker. An Apideck product. Product names and trademarks belong to their owners. · Selected one host row. Parsed rank as an integer and mapped lastSeen to observed. Preserved the empty stale marker and the remaining CSV values.
 
 ## Official statements
 

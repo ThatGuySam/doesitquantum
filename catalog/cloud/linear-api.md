@@ -33,7 +33,7 @@ signatures:
   status: unknown
   since_version: null
   algorithm: null
-  note: "The observation reports the leaf certificate key type. The TLS authentication signature and certificate-chain policy remain unverified."
+  note: "The TLS authentication signature and certificate-chain policy remain unverified."
   sources: []
 summary: "Linear's GraphQL API accepted hybrid key exchange in a dated test. Default negotiation remains unverified."
 last_verified: "2026-12-05"
@@ -120,6 +120,6 @@ scopes:
 
 Linear's GraphQL API accepted hybrid key exchange in a dated test. Default negotiation remains unverified.
 
-## List credit
+## List credits
 
-[API Tracker by Apideck](https://apitracker.io/post-quantum), [December 5 CSV](https://apitracker.io/research/post-quantum/archive/2026-12-05/apis.csv), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The front matter records the selected row, snapshot hash and field normalization.
+- [API Tracker by Apideck](<https://apitracker.io/post-quantum>) · [Snapshot 2026-12-05](<https://apitracker.io/research/post-quantum/archive/2026-12-05/apis.csv>) · [CC BY 4.0](<https://creativecommons.org/licenses/by/4.0/>) · [Publisher terms](<https://apitracker.io/post-quantum>) · © 2026 API Tracker. An Apideck product. Product names and trademarks belong to their owners. · Selected one host row. Parsed rank as an integer and mapped lastSeen to observed. Preserved the empty stale marker and the remaining CSV values.

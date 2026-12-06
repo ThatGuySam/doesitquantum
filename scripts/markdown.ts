@@ -181,6 +181,29 @@ export function parseEntryFields(text: string) {
   return { entry: canonical, warnings }
 }
 
+export function renderListCredit(credit: NonNullable<Entry["list_credits"]>[string]): string {
+  const plain = (value: string) =>
+    value
+      .trim()
+      .replace(/\s+/g, " ")
+      .replace(/[!"#&'()*+<>[\]_\x60\\|~]/g, (char) => `&#${char.charCodeAt(0)};`)
+  const link = (label: string, url: string) =>
+    `[${plain(label)}](<${new URL(url).href.replaceAll("&", "&amp;")}>)`
+  return [
+    link(credit.name, credit.record_url ?? credit.url),
+    link(`Snapshot ${credit.snapshot.date}`, credit.snapshot.url),
+    link(credit.license, credit.license_url),
+    link("Publisher terms", credit.terms_url),
+    plain(credit.notice),
+    plain(credit.record.normalization),
+  ].join(" · ")
+}
+
+export function renderListCredits(credits: NonNullable<Entry["list_credits"]>): string {
+  const lines = Object.values(credits).map((credit) => `- ${renderListCredit(credit)}`)
+  return ["## List credits", "", ...lines].join("\n")
+}
+
 /** Renders the official report links that appear directly on GitHub. */
 export function renderStatements(statements: NonNullable<Entry["statements"]>): string {
   const lines = statements.map(({ title, url, published, accessed, target_date }) => {
@@ -280,11 +303,18 @@ export function loadMarkdownCatalog(dir: string, options = {}) {
     try {
       const text = readEntryText(join(dir, path))
       const result = parseEntry(text, options)
-      if (result.entry.statements?.length) {
-        const body = text.replace(/\r\n/g, "\n").trimEnd()
-        if (!body.endsWith(`\n\n${renderStatements(result.entry.statements)}`)) {
-          problems.push(`${path}: update the Official statements section to match the front matter`)
-        }
+      const body = text.replace(/\r\n/g, "\n").trimEnd()
+      const statements = result.entry.statements?.length
+        ? `\n\n${renderStatements(result.entry.statements)}`
+        : ""
+      if (statements && !body.endsWith(statements)) {
+        problems.push(`${path}: update the Official statements section to match the front matter`)
+      }
+      if (
+        result.entry.list_credits &&
+        !body.endsWith(`\n\n${renderListCredits(result.entry.list_credits)}${statements}`)
+      ) {
+        problems.push(`${path}: update the List credits section to match the front matter`)
       }
       const expected = entryFile(result.entry)
       if (path !== expected) problems.push(`${path}: expected path ${expected}`)

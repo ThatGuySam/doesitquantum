@@ -57,7 +57,7 @@ that resemble booleans or numbers. Use `null` for unknown nullable values.
 | `uses_public_key_crypto` | `yes`, `no`, or `indirect`. |
 | `key_exchange`, `signatures` | Each has `status`, nullable `since_version` and `algorithm`, a string `note`, and a `sources` list. Each source has an HTTPS `url`, `title`, nullable `published`, `accessed` in YYYY-MM-DD, and an exact `quote` for claimed statuses. |
 | `description`, `description_source` | One plain sentence about what the product is, up to 120 characters, and a first-party HTTPS source. Use nulls for an unknown description. |
-| `summary`, `last_verified` | Status summary and a YYYY-MM-DD evidence check date. |
+| `summary`, `last_verified` | Status summary and the YYYY-MM-DD date of the last entry-wide evidence review. |
 | `latest_known_version`, `latest_known_version_source`, `latest_known_version_checked` | Latest version identified in publisher or registry metadata, with its HTTPS source and YYYY-MM-DD lookup date. An unversioned or unverified product uses null for the version. A completed lookup can still keep a source and date. |
 | `status_changed` | Date the overall answer last changed. |
 | `applicability` | A `value`, `reason_code`, and one plain sentence in `reason`. |
@@ -69,6 +69,17 @@ that resemble booleans or numbers. Use `null` for unknown nullable values.
 | `confidence` | `primary`, `observed`, `secondary`, or `unverified`. |
 | `list_credits` | Optional object keyed by a stable external list ID. Each value carries the named publisher credit, original and optional record URL, license and terms, supplied notice, dated snapshot URL and SHA-256, and the scoped source record with its observation and access dates, method, selected fields and normalization. |
 | Optional product guidance | `responsibility`, `responsibility_note`, `applies_to`, `effective`, `how_to_check`, `console_url`, `docs_url`, `docs_title`, and `check`. Follow the [schema](scripts/schema.ts) and a comparable product entry. |
+
+Keep `last_verified` when adding evidence that covers only part of an entry.
+Record when the source was read in `accessed` and when the measurement was
+taken in `list_credits.<id>.record.observed`. Advance `last_verified` after
+reviewing the evidence for the whole entry.
+
+For a credited entry, the Markdown body ends with the `List credits` section
+generated from `list_credits`, followed by `Official statements` when present.
+The validator checks both sections against the front matter. The product
+merge command regenerates them and the README generator includes the full
+credit on each credited row.
 
 The converter warns about unknown front-matter keys and omits them from JSON.
 Introduce new statuses and provider fields through a reviewed schema and

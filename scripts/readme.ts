@@ -1,7 +1,7 @@
 import { assessEntry } from "../packages/cli/src/verdict"
 import { as_of } from "./as-of"
 import { assessCells, CELL_ROLES, cellLabel } from "./assessment"
-import { type CatalogItem, entryKey } from "./markdown"
+import { type CatalogItem, entryKey, renderListCredit } from "./markdown"
 import { officialSources } from "./readme-sources"
 import { type Capability, type Entry, isStatus, type Status, STATUS_LABELS } from "./schema"
 
@@ -143,6 +143,7 @@ export function generateReadme(readme: string, items: CatalogItem[]): string {
           ]),
       ...(entry.applicability?.value === "not-applicable" ? [text(entry.applicability.reason)] : []),
       ...links,
+      ...Object.values(entry.list_credits ?? {}).map(renderListCredit),
       `[Entry](${urlPath(path)})`,
     ].join(" · ")
     return { entry, parent, row, path }

@@ -22,7 +22,7 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "API Tracker recorded TLS 1.3 with X25519 at api.stripe.com on December 5, 2026. Support for hybrid key exchange and the default for compatible clients remain unverified."
+  note: "API Tracker recorded a fallback TLS 1.3 handshake with X25519 at api.stripe.com after its December 5, 2026 hybrid-group probes. Support for hybrid key exchange and the default for compatible clients remain unverified."
   sources:
     - url: "https://docs.stripe.com/api"
       title: "Stripe API reference"
@@ -45,8 +45,8 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Make all API requests over HTTPS."
-summary: "A December 5 sample used classical X25519. Stripe expects hybrid-capable clients to get post-quantum key exchange by December 31, 2026."
-last_verified: "2026-12-05"
+summary: "A December 5 sample used classical X25519. Stripe expects to support post-quantum key exchange for compatible clients by December 31, 2026."
+last_verified: "2026-12-03"
 confidence: "primary"
 responsibility: "provider-managed"
 check:
@@ -142,11 +142,11 @@ scopes:
   requirements: []
 ---
 
-A December 5 sample used classical X25519. Stripe expects hybrid-capable clients to get post-quantum key exchange by December 31, 2026.
+A December 5 sample used classical X25519. Stripe expects to support post-quantum key exchange for compatible clients by December 31, 2026.
 
-## List credit
+## List credits
 
-[API Tracker by Apideck](https://apitracker.io/post-quantum), [December 5 CSV](https://apitracker.io/research/post-quantum/archive/2026-12-05/apis.csv), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The front matter records the selected row, snapshot hash and field normalization.
+- [API Tracker by Apideck](<https://apitracker.io/post-quantum>) · [Snapshot 2026-12-05](<https://apitracker.io/research/post-quantum/archive/2026-12-05/apis.csv>) · [CC BY 4.0](<https://creativecommons.org/licenses/by/4.0/>) · [Publisher terms](<https://apitracker.io/post-quantum>) · © 2026 API Tracker. An Apideck product. Product names and trademarks belong to their owners. · Selected one host row. Parsed rank as an integer and mapped lastSeen to observed. Preserved the empty stale marker and the remaining CSV values.
 
 ## Official statements
 

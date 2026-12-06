@@ -230,7 +230,12 @@ function checkListCredits(value: unknown, problems: string[]): void {
     problems.push("list_credits: expected an object keyed by list ID")
     return
   }
-  for (const [id, credit] of Object.entries(value)) {
+  const credits = Object.entries(value)
+  if (credits.length === 0) {
+    problems.push("list_credits: expected at least one credit")
+    return
+  }
+  for (const [id, credit] of credits) {
     const at = `list_credits.${id}`
     if (!matchesSegment(id, SLUG) || !isRecord(credit)) {
       problems.push(`${at}: expected a valid list ID and credit object`)
@@ -265,11 +270,19 @@ function checkListCredits(value: unknown, problems: string[]): void {
       problems.push(`${at}.record: expected an observation and access date in chronological order`)
       continue
     }
+    if (
+      isRecord(snapshot) &&
+      calendarDate(snapshot.date) &&
+      (snapshot.date < record.observed || snapshot.date > record.accessed)
+    ) {
+      problems.push(`${at}.snapshot.date: expected a date between observation and access`)
+    }
     for (const field of ["key", "scope", "method", "normalization"]) {
       if (!nonEmpty(record[field])) problems.push(`${at}.record.${field}: required`)
     }
     if (
       !isRecord(record.fields) ||
+      Object.keys(record.fields).length === 0 ||
       Object.values(record.fields).some(
         (field) =>
           field !== null &&
@@ -278,7 +291,7 @@ function checkListCredits(value: unknown, problems: string[]): void {
           !(typeof field === "number" && Number.isFinite(field)),
       )
     ) {
-      problems.push(`${at}.record.fields: expected scalar fields from the source record`)
+      problems.push(`${at}.record.fields: expected non-empty scalar fields from the source record`)
     }
   }
 }
