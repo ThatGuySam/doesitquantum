@@ -991,3 +991,4 @@
 {"date":"2026-12-05","type":"corrected","ecosystem":"cloud","id":"cloudflare-api","summary":"Linked an API Tracker observation alongside Cloudflare's documentation and the existing handshake."}
 {"date":"2026-12-05","type":"corrected","ecosystem":"cloud","id":"stripe","summary":"Linked an API Tracker observation and added Stripe's rollout target. Hybrid availability remains unknown."}
 {"date":"2026-12-05","type":"added","ecosystem":"cloud","id":"linear-api","summary":"Added Linear GraphQL API TLS with linked API Tracker evidence. Default group selection and authentication remain unverified."}
+{"date":"2026-12-07","type":"corrected","ecosystem":"pypi","id":"pycryptodome","summary":"Recorded the provisional HPKE hybrid suites in the development changelog."}

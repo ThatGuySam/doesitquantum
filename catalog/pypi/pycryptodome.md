@@ -47,10 +47,11 @@ signatures:
       accessed: "2026-12-03"
       quote: "New module ``Crypto.Signature.slhdsa``, for SLH-DSA and HashSLH-DSA signatures (FIPS 205),"
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
-last_verified: "2026-12-03"
+last_verified: "2026-12-07"
 confidence: "primary"
 statement_hosts:
   - "github.com/legrandin"
+  - "raw.githubusercontent.com/legrandin"
 statements:
   - url: "https://github.com/Legrandin/pycryptodome/releases/tag/v4.6.0"
     title: "PyCryptodome 4.6.0 release notes"
@@ -64,6 +65,13 @@ statements:
     published: null
     accessed: "2026-12-03"
     quote: "New module Crypto.PublicKey.MLKEM, for ML-KEM keys (FIPS 203)."
+    publisher: "PyCryptodome"
+    kind: "release-notes"
+  - url: "https://raw.githubusercontent.com/Legrandin/pycryptodome/master/Changelog.rst"
+    title: "PyCryptodome development changelog for HPKE"
+    published: null
+    accessed: "2026-12-07"
+    quote: "the hybrid KEMs MLKEM768-P256 and MLKEM1024-P384 (HPKE KEM IDs 0x0050 and 0x0051), **provisional**"
     publisher: "PyCryptodome"
     kind: "release-notes"
 headline_scope: primitive-api
@@ -131,3 +139,4 @@ Check the recorded algorithm, minimum version and provider for the feature you u
 
 - [PyCryptodome 4.6.0 release notes](<https://github.com/Legrandin/pycryptodome/releases/tag/v4.6.0>) · 2026-11-22
 - [PyCryptodome 4.2.0 release notes](<https://github.com/Legrandin/pycryptodome/releases/tag/v4.2.0>) · read 2026-12-03
+- [PyCryptodome development changelog for HPKE](<https://raw.githubusercontent.com/Legrandin/pycryptodome/master/Changelog.rst>) · read 2026-12-07
