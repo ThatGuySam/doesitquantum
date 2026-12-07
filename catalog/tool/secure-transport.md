@@ -36,7 +36,7 @@ signatures:
   note: "No PQ signature path was established for legacy Secure Transport."
   sources: []
 summary: "Migrate legacy Secure Transport clients to Network.framework or URLSession."
-last_verified: "2026-12-03"
+last_verified: "2026-12-07"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
