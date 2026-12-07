@@ -996,3 +996,4 @@
 {"date":"2026-12-07","type":"corrected","ecosystem":"go","id":"github.com/golang-jwt/jwt","summary":"Cited merged ML-DSA support for Go 1.27 and later, which is absent from the v5.4.0 release."}
 {"date":"2026-12-07","type":"corrected","ecosystem":"tool","id":"libsodium","summary":"Updated the signature documentation citation to its new URL and cited the explicit statement about crypto_sign."}
 {"date":"2026-12-07","type":"corrected","ecosystem":"standard","id":"ecdsa","summary":"Added the NIST standards transition dates for ECDSA."}
+{"date":"2026-12-07","type":"corrected","ecosystem":"standard","id":"ed25519","summary":"Added the NIST standards transition dates for EdDSA."}
