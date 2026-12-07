@@ -67,7 +67,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Data validation using Python type hints"
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: "2026-12-07"
 confidence: "primary"
 ---
 
