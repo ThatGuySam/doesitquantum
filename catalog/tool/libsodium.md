@@ -40,19 +40,19 @@ signatures:
   algorithm: null
   note: "The documented crypto_sign API uses Ed25519 or Ed25519ph."
   sources:
-    - url: "https://doc.libsodium.org/public-key_cryptography/public-key_signatures"
+    - url: "https://doc.libsodium.org/doc/classical_cryptography/public-key_signatures"
       title: "Public-key signatures | The Sodium crypto library (libsodium)"
       published: null
-      accessed: "2026-12-03"
-      quote: "Edwards-Curve Digital Signature Algorithm (EdDSA)"
-    - url: "https://doc.libsodium.org/public-key_cryptography/public-key_signatures"
+      accessed: "2026-12-07"
+      quote: "`crypto_sign` uses Ed25519. It is a [classical signature scheme](https://libsodium.gitbook.io/doc/classical_cryptography.md), not a post-quantum signature scheme."
+    - url: "https://doc.libsodium.org/doc/classical_cryptography/public-key_signatures"
       title: "Public-key signatures | The Sodium crypto library (libsodium)"
       published: null
       accessed: "2026-12-03"
       quote: "This uses the Ed25519ph signature system"
 summary: "Changing the libsodium version alone does not change the crypto_kx
   wire protocol."
-last_verified: "2026-12-03"
+last_verified: "2026-12-07"
 confidence: "primary"
 headline_scope: primitive-api
 scope_sources:
@@ -68,13 +68,13 @@ scope_sources:
     accessed: '2026-12-04'
     quote: crypto_kx uses X25519 and is not post-quantum secure.
     id: key-exchange-2
-  - url: https://doc.libsodium.org/public-key_cryptography/public-key_signatures
+  - url: https://doc.libsodium.org/doc/classical_cryptography/public-key_signatures
     title: Public-key signatures | The Sodium crypto library (libsodium)
     published: null
-    accessed: '2026-12-03'
-    quote: Edwards-Curve Digital Signature Algorithm (EdDSA)
+    accessed: '2026-12-07'
+    quote: "`crypto_sign` uses Ed25519. It is a [classical signature scheme](https://libsodium.gitbook.io/doc/classical_cryptography.md), not a post-quantum signature scheme."
     id: signatures-1
-  - url: https://doc.libsodium.org/public-key_cryptography/public-key_signatures
+  - url: https://doc.libsodium.org/doc/classical_cryptography/public-key_signatures
     title: Public-key signatures | The Sodium crypto library (libsodium)
     published: null
     accessed: '2026-12-03'
