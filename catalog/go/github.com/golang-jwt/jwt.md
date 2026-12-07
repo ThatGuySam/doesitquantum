@@ -37,20 +37,20 @@ signatures:
   status: not-pq
   since_version: null
   algorithm: null
-  note: The bundled supported methods are classical or symmetric and ML-DSA is tracked in issue 508.
+  note: The bundled supported methods are classical or symmetric and PR 561 adds ML-DSA for Go 1.27 and later. The current v5.4.0 release predates that merge.
   sources:
     - url: https://raw.githubusercontent.com/golang-jwt/jwt/v5.3.1/ed25519.go
       title: raw.githubusercontent.com · ed25519.go
       published: null
       accessed: 2026-12-03
       quote: SigningMethodEdDSA
-    - url: https://github.com/golang-jwt/jwt/issues/508
-      title: Open upstream tracker
-      published: 2026-05-07
-      accessed: 2026-12-03
-      quote: Support for ML-DSA (FIPS-204) post-quantum signing algorithm
+    - url: https://github.com/golang-jwt/jwt/pull/561
+      title: golang-jwt pull request 561
+      published: null
+      accessed: 2026-12-07
+      quote: "Add ML-DSA signing methods for Go 1.27 and later"
 summary: Check JWT signature algorithm selection where this dependency is used.
-last_verified: 2026-12-03
+last_verified: 2026-12-07
 confidence: primary
 headline_scope: token-signing
 scope_sources:
@@ -66,11 +66,11 @@ scope_sources:
     accessed: 2026-12-03
     quote: SigningMethodEdDSA
     id: signatures-1
-  - url: https://github.com/golang-jwt/jwt/issues/508
-    title: Open upstream tracker
-    published: 2026-05-07
-    accessed: 2026-12-03
-    quote: Support for ML-DSA (FIPS-204) post-quantum signing algorithm
+  - url: https://github.com/golang-jwt/jwt/pull/561
+    title: golang-jwt pull request 561
+    published: null
+    accessed: 2026-12-07
+    quote: "Add ML-DSA signing methods for Go 1.27 and later"
     id: signatures-2
 scopes:
   - id: token-signing
@@ -89,7 +89,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-pq
-        note: The bundled supported methods are classical or symmetric and ML-DSA is tracked in issue 508.
+        note: The bundled supported methods are classical or symmetric and PR 561 adds ML-DSA for Go 1.27 and later. The current v5.4.0 release predates that merge.
         basis: primary
         since_version: null
         algorithm: null
@@ -263,7 +263,7 @@ versions:
       status: not-pq
       since_version: null
       algorithm: null
-      note: The bundled supported methods are classical or symmetric and ML-DSA is tracked in issue 508.
+      note: The bundled supported methods are classical or symmetric and PR 561 adds ML-DSA for Go 1.27 and later. The current v5.4.0 release predates that merge.
       sources:
         - url: https://raw.githubusercontent.com/golang-jwt/jwt/v5.3.1/ed25519.go
           title: raw.githubusercontent.com · ed25519.go
@@ -293,7 +293,7 @@ versions:
           - role: local
             capability: signatures
             status: not-pq
-            note: The bundled supported methods are classical or symmetric and ML-DSA is tracked in issue 508.
+            note: The bundled supported methods are classical or symmetric and PR 561 adds ML-DSA for Go 1.27 and later. The current v5.4.0 release predates that merge.
             basis: primary
             since_version: null
             algorithm: null
