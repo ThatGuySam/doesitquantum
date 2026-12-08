@@ -1000,3 +1000,4 @@
 {"date":"2026-12-08","type":"corrected","ecosystem":"pypi","id":"uvicorn","summary":"Updated the latest known version to 0.56.0 and pinned the Python SSLContext citation to that release."}
 {"date":"2026-12-08","type":"corrected","ecosystem":"crates","id":"serde_json","summary":"Updated the latest known version to 1.0.157 and used the package-specific publisher record."}
 {"date":"2026-12-08","type":"status","ecosystem":"crates","id":"ssh-key","summary":"ssh-key 0.7.0 adds two feature-gated ML-DSA composite signature algorithms.","capability":"signatures","from":"not-pq","to":"pq-opt-in"}
+{"date":"2026-12-08","type":"corrected","ecosystem":"crates","id":"libssh2-sys","summary":"Updated both manifest citations to the Rust project repository after ssh2-rs moved."}

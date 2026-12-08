@@ -25,7 +25,7 @@ key_exchange:
   algorithm: null
   note: "The native bindings use libssh2 with a selected build and crypto provider."
   sources:
-    - url: "https://raw.githubusercontent.com/alexcrichton/ssh2-rs/master/libssh2-sys/Cargo.toml"
+    - url: "https://raw.githubusercontent.com/rust-lang/ssh2-rs/master/libssh2-sys/Cargo.toml"
       title: "libssh2-sys package manifest"
       published: null
       accessed: "2026-12-03"
@@ -36,26 +36,26 @@ signatures:
   algorithm: null
   note: "The native bindings use libssh2 with a selected build and crypto provider."
   sources:
-    - url: "https://raw.githubusercontent.com/alexcrichton/ssh2-rs/master/libssh2-sys/Cargo.toml"
+    - url: "https://raw.githubusercontent.com/rust-lang/ssh2-rs/master/libssh2-sys/Cargo.toml"
       title: "libssh2-sys package manifest"
       published: null
       accessed: "2026-12-03"
       quote: "name = \"libssh2-sys\""
 summary: "Check libssh2 and its crypto backend for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-08"
 confidence: "primary"
 headline_scope: ssh
 scope_sources:
-  - url: https://raw.githubusercontent.com/alexcrichton/ssh2-rs/master/libssh2-sys/Cargo.toml
+  - url: https://raw.githubusercontent.com/rust-lang/ssh2-rs/master/libssh2-sys/Cargo.toml
     title: libssh2-sys package manifest
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-08'
     quote: name = "libssh2-sys"
     id: key-exchange-1
-  - url: https://raw.githubusercontent.com/alexcrichton/ssh2-rs/master/libssh2-sys/Cargo.toml
+  - url: https://raw.githubusercontent.com/rust-lang/ssh2-rs/master/libssh2-sys/Cargo.toml
     title: libssh2-sys package manifest
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-08'
     quote: name = "libssh2-sys"
     id: signatures-1
 scopes:
