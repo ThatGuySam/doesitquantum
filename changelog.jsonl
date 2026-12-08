@@ -997,3 +997,4 @@
 {"date":"2026-12-07","type":"corrected","ecosystem":"tool","id":"libsodium","summary":"Updated the signature documentation citation to its new URL and cited the explicit statement about crypto_sign."}
 {"date":"2026-12-07","type":"corrected","ecosystem":"standard","id":"ecdsa","summary":"Added the NIST standards transition dates for ECDSA."}
 {"date":"2026-12-07","type":"corrected","ecosystem":"standard","id":"ed25519","summary":"Added the NIST standards transition dates for EdDSA."}
+{"date":"2026-12-08","type":"corrected","ecosystem":"pypi","id":"uvicorn","summary":"Updated the latest known version to 0.56.0 and pinned the Python SSLContext citation to that release."}

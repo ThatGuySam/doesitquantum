@@ -2,9 +2,9 @@
 schema_version: 3
 description: Uvicorn is an ASGI server for Python web applications.
 description_source: https://pypi.org/pypi/uvicorn/json
-latest_known_version: 0.55.0
+latest_known_version: 0.56.0
 latest_known_version_source: https://pypi.org/pypi/uvicorn/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-08
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -42,7 +42,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "The lightning-fast ASGI server."
 summary: "Check Python ssl and linked OpenSSL for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-08"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -59,11 +59,17 @@ scope_sources:
     quote: The lightning-fast ASGI server.
     id: signatures-1
   - id: provider-evidence
-    url: https://raw.githubusercontent.com/Kludex/uvicorn/master/uvicorn/config.py
-    title: Uvicorn Python SSLContext
+    url: "https://raw.githubusercontent.com/Kludex/uvicorn/0.56.0/uvicorn/config.py"
+    title: "Uvicorn 0.56.0 Python SSLContext"
     published: null
-    accessed: '2026-12-03'
-    quote: ctx = ssl.SSLContext(ssl_version)
+    accessed: "2026-12-08"
+    quote: "ctx = ssl.SSLContext(ssl_version)"
+  - url: "https://github.com/Kludex/uvicorn/releases/tag/0.56.0"
+    title: "Uvicorn 0.56.0 release notes"
+    published: null
+    accessed: "2026-12-08"
+    quote: "Version 0.56.0"
+    id: "release-0-56-0"
 scopes:
   - id: tls
     label: Uvicorn HTTPS listener
