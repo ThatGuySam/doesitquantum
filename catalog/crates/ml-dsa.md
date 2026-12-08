@@ -79,7 +79,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "use ml_dsa::{MlDsa65, KeyGen, signature::{Keypair, Signer, Verifier}};"
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
-last_verified: "2026-12-03"
+last_verified: "2026-12-08"
 confidence: "primary"
 headline_scope: signing
 scope_sources:
