@@ -25,10 +25,10 @@ key_exchange:
   algorithm: null
   note: "Inherits from Node.js tls."
   sources:
-    - url: "https://raw.githubusercontent.com/nodejs/undici/main/lib/core/connect.js"
+    - url: "https://raw.githubusercontent.com/nodejs/undici/v8.14.1/lib/core/connect.js"
       title: "raw.githubusercontent.com · connect.js"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-08"
       quote: "socket = tls.connect("
 signatures:
   status: "unknown"
@@ -36,26 +36,26 @@ signatures:
   algorithm: null
   note: "Inherits from Node.js tls."
   sources:
-    - url: "https://raw.githubusercontent.com/nodejs/undici/main/lib/core/connect.js"
+    - url: "https://raw.githubusercontent.com/nodejs/undici/v8.14.1/lib/core/connect.js"
       title: "raw.githubusercontent.com · connect.js"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-08"
       quote: "socket = tls.connect("
 summary: "Check Node.js tls for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-08"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
-  - url: https://raw.githubusercontent.com/nodejs/undici/main/lib/core/connect.js
+  - url: https://raw.githubusercontent.com/nodejs/undici/v8.14.1/lib/core/connect.js
     title: raw.githubusercontent.com · connect.js
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-08'
     quote: socket = tls.connect(
     id: key-exchange-1
-  - url: https://raw.githubusercontent.com/nodejs/undici/main/lib/core/connect.js
+  - url: https://raw.githubusercontent.com/nodejs/undici/v8.14.1/lib/core/connect.js
     title: raw.githubusercontent.com · connect.js
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-08'
     quote: socket = tls.connect(
     id: signatures-1
   - id: node-tls
@@ -67,9 +67,9 @@ scope_sources:
   - id: undici-connector
     url: https://undici.nodejs.org/api/Connector
     title: Undici connector
-    quote: It opens a `net.Socket` for `http:` targets or a `tls.TLSSocket` for `https:` targets
+    quote: "It opens a net.Socket for http: targets or a tls.TLSSocket for https: targets"
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-08'
 scopes:
   - id: tls
     label: Undici outbound HTTPS
