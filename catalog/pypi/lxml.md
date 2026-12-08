@@ -59,7 +59,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Powerful and Pythonic XML processing library combining libxml2/libxslt with the ElementTree API."
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: "2026-12-08"
 confidence: "primary"
 ---
 
