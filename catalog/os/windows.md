@@ -54,11 +54,19 @@ signatures:
       accessed: 2026-12-03
       quote: X.509 certificates using ML-DSA
 summary: Check the OS build, Schannel group policy and separately serviced OpenSSH feature.
-last_verified: 2026-12-03
+last_verified: 2026-12-08
 confidence: primary
 statement_hosts:
+  - learn.microsoft.com
   - techcommunity.microsoft.com
 statements:
+  - url: "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2"
+    title: "Windows 11, version 26H2 known issues and notifications"
+    publisher: "Microsoft"
+    published: "2026-11-18"
+    accessed: "2026-12-08"
+    kind: "status"
+    quote: "Windows 11, version 26H2 is now available for all eligible devices."
   - url: https://techcommunity.microsoft.com/blog/microsoft-security-blog/preparing-for-a-post-quantum-future-with-tls-in-windows/4572619
     title: Preparing for a Post-Quantum Future with TLS in Windows | Microsoft Community Hub
     publisher: Microsoft
@@ -224,9 +232,9 @@ scopes:
 schema_version: 3
 description: Windows is Microsoft's operating system for personal computers.
 description_source: https://www.microsoft.com/en-us/windows/windows-11
-latest_known_version: 11 25H2
-latest_known_version_source: https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information
-latest_known_version_checked: 2026-12-04
+latest_known_version: 11 26H2
+latest_known_version_source: https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2
+latest_known_version_checked: 2026-12-08
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -892,4 +900,5 @@ Check the OS build, Schannel group policy and separately serviced OpenSSH featur
 
 ## Official statements
 
+- [Windows 11, version 26H2 known issues and notifications](<https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2>) · 2026-11-18
 - [Preparing for a Post-Quantum Future with TLS in Windows &#124; Microsoft Community Hub](<https://techcommunity.microsoft.com/blog/microsoft-security-blog/preparing-for-a-post-quantum-future-with-tls-in-windows/4572619>) · 2026-11-17
