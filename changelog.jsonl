@@ -1003,3 +1003,4 @@
 {"date":"2026-12-08","type":"corrected","ecosystem":"crates","id":"libssh2-sys","summary":"Updated both manifest citations to the Rust project repository after ssh2-rs moved."}
 {"date":"2026-12-08","type":"corrected","ecosystem":"npm","id":"undici","summary":"Pinned the Node.js TLS connector source to v8.14.1 and corrected the documentation excerpt."}
 {"date":"2026-12-08","type":"corrected","ecosystem":"vpn","id":"wireguard","summary":"Replaced the unavailable wireguard-tools tag URL with the upstream refs page."}
+{"date":"2026-12-08","type":"corrected","ecosystem":"runtime","id":"dotnet","summary":"Cited the experimental CompositeMLKem and Hpke APIs in .NET 11."}
