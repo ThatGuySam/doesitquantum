@@ -46,11 +46,19 @@ signatures:
       accessed: "2026-12-03"
       quote: "two families of algorithms for asymmetric signing operations suitable for CAs: RSA and ECDSA."
 summary: "Google Cloud is not fully post-quantum because the load-balancer rollout covers frontends and CA Service still lists RSA and ECDSA."
-last_verified: "2026-12-03"
+last_verified: "2026-12-08"
 confidence: "primary"
 statement_hosts:
+  - "developers.google.com"
   - "cloud.google.com"
 statements:
+  - url: "https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults"
+    title: "Google Trust Services December 2026 issuing CA update"
+    publisher: "Google"
+    published: "2026-12-03"
+    accessed: "2026-12-08"
+    kind: "roadmap"
+    quote: "We plan to make an MTC test endpoint available in January 2027"
   - url: "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap"
     title: "PQC in Plaintext: Google Cloud’s post-quantum cryptography roadmap | Google Cloud Blog"
     publisher: "Google Cloud"
@@ -79,4 +87,5 @@ Google Cloud is not fully post-quantum because the load-balancer rollout covers 
 
 ## Official statements
 
+- [Google Trust Services December 2026 issuing CA update](<https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults>) · 2026-12-03
 - [PQC in Plaintext: Google Cloud’s post-quantum cryptography roadmap &#124; Google Cloud Blog](<https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap>) · 2026-08-11 · Target 2029
