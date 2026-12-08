@@ -42,7 +42,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "A really Ruby Mail handler."
 summary: "Check Net::SMTP, Net::IMAP or Net::POP using Ruby OpenSSL for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-08"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
