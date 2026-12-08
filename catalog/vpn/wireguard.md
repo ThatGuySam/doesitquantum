@@ -3,8 +3,8 @@ schema_version: 3
 description: WireGuard is a VPN implementation that creates encrypted network tunnels.
 description_source: https://www.wireguard.com/
 latest_known_version: 1.0.20260223 (wireguard-tools)
-latest_known_version_source: https://git.zx2c4.com/wireguard-tools/refs/tags
-latest_known_version_checked: 2026-12-04
+latest_known_version_source: https://git.zx2c4.com/wireguard-tools/refs/
+latest_known_version_checked: 2026-12-08
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -51,11 +51,19 @@ signatures:
       accessed: "2026-12-03"
       quote: "Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s"
 summary: "A securely provisioned 256-bit PSK supplements the stock Curve25519 handshake."
-last_verified: "2026-12-03"
+last_verified: "2026-12-08"
 confidence: "primary"
 statement_hosts:
+  - "git.zx2c4.com"
   - "www.wireguard.com"
 statements:
+  - url: "https://git.zx2c4.com/wireguard-tools/refs/"
+    title: "WireGuard tools release tags"
+    publisher: "WireGuard"
+    published: null
+    accessed: "2026-12-08"
+    kind: "release-notes"
+    quote: "v1.0.20260223"
   - url: "https://www.wireguard.com/protocol/"
     title: "Protocol & Cryptography - WireGuard"
     publisher: "WireGuard"
@@ -102,4 +110,5 @@ A securely provisioned 256-bit PSK supplements the stock Curve25519 handshake.
 
 ## Official statements
 
+- [WireGuard tools release tags](<https://git.zx2c4.com/wireguard-tools/refs/>) · read 2026-12-08
 - [Protocol &#38; Cryptography - WireGuard](<https://www.wireguard.com/protocol/>) · read 2026-12-03
