@@ -27,8 +27,8 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 | Status | Headline | Key exchange | Signatures |
 | --- | ---: | ---: | ---: |
 | ✅ Post-quantum by default | 138 | 124 | 18 |
-| 🔶 Available with setup | 83 | 60 | 99 |
-| ❌ Not post-quantum | 102 | 69 | 144 |
+| 🔶 Available with setup | 84 | 60 | 100 |
+| ❌ Not post-quantum | 101 | 69 | 143 |
 | 🟠 Needs more info | 198 | 17 | 3 |
 | ❓ Unknown | 174 | 173 | 211 |
 | 🟡 Partly | 6 | — | — |
@@ -812,6 +812,7 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 
 ### Rust &#40;crates.io&#41;
 
+- 🔶 **[ssh-key](https://doesitquantum.com/crates/ssh-key/)** · This Rust crate reads and writes SSH keys and certificates and supports SSH signatures. · As of 0.7.0 · Key exchange: not applicable · 🔶 Signatures: available with setup since 0.7.0 · SSH key encoding and signing · N/A / N/A / [Unknown](https://doesitquantum.com/crates/ssh-key/#dependencies) · [Entry](catalog/crates/ssh-key.md)
 - 🟠 **[aho-corasick](https://doesitquantum.com/crates/aho-corasick/)** · Fast multiple substring searching. · As of 1.1.5 · Key exchange: not applicable · ➖ Signatures: not applicable · Runtime dependencies · N/A / N/A / [Needs info](https://doesitquantum.com/crates/aho-corasick/#dependencies) · [Entry](catalog/crates/aho-corasick.md)
 - 🟠 **[bitflags](https://doesitquantum.com/crates/bitflags/)** · A macro to generate structures which behave like bitflags. · As of 2.13.2 · Key exchange: not applicable · ➖ Signatures: not applicable · Runtime dependencies · N/A / N/A / [Needs info](https://doesitquantum.com/crates/bitflags/#dependencies) · [Entry](catalog/crates/bitflags.md)
 - 🟠 **[block-buffer](https://doesitquantum.com/crates/block-buffer/)** · Buffer types for block processing of data. · As of 0.12.1 · Key exchange: not applicable · ➖ Signatures: not applicable · Runtime dependencies · N/A / N/A / [Needs info](https://doesitquantum.com/crates/block-buffer/#dependencies) · [Entry](catalog/crates/block-buffer.md)
@@ -918,7 +919,6 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 - 🔶 **[s2n-tls](https://doesitquantum.com/crates/s2n-tls/)** · A C99 implementation of the TLS/SSL protocols. · As of 0.3.49 · Key exchange: available with setup since 0.3.5 · 🔶 Signatures: available with setup since 0.3.20 · s2n TLS configured hybrid policy · Setup / Setup / [Unknown](https://doesitquantum.com/crates/s2n-tls/#dependencies) · [aws/s2n-tls v1.5.19 release notes](<https://github.com/aws/s2n-tls/releases/tag/v1.5.19>) · [aws/s2n-tls v1.5.6 release notes](<https://github.com/aws/s2n-tls/releases/tag/v1.5.6>) · [Entry](catalog/crates/s2n-tls.md)
 - 🔶 **[sequoia-openpgp](https://doesitquantum.com/crates/sequoia-openpgp/)** · OpenPGP data types and associated machinery. · As of 2.5.1 · Key exchange: available with setup since 2.4.0 · 🔶 Signatures: available with setup since 2.4.0 · Sequoia OpenPGP file encryption and signatures · N/A / N/A / [Needs info](https://doesitquantum.com/crates/sequoia-openpgp/#dependencies) · [Entry](catalog/crates/sequoia-openpgp.md)
 - 🔶 **[slh-dsa](https://doesitquantum.com/crates/slh-dsa/)** · Pure Rust implementation of SLH-DSA &#40;aka SPHINCS&#43;&#41; as described in the FIPS-205 standard. · As of 0.2.0 · Key exchange: not applicable · 🔶 Signatures: available with setup since 0.1.0 · Local signature API · N/A / N/A / [Unknown](https://doesitquantum.com/crates/slh-dsa/#dependencies) · [raw.githubusercontent.com](<https://raw.githubusercontent.com/RustCrypto/signatures/master/slh-dsa/CHANGELOG.md>) · [Entry](catalog/crates/slh-dsa.md)
-- ❌ **[ssh-key](https://doesitquantum.com/crates/ssh-key/)** · This Rust crate reads and writes SSH keys and certificates and supports SSH signatures. · As of 0.6.7 · Key exchange: not applicable · ❌ Signatures: not post-quantum · SSH key encoding and signing · N/A / N/A / [Needs info](https://doesitquantum.com/crates/ssh-key/#dependencies) · [raw.githubusercontent.com](<https://raw.githubusercontent.com/RustCrypto/SSH/master/ssh-key/src/algorithm.rs>) · [Entry](catalog/crates/ssh-key.md)
 - ❓ **[ssh2](https://doesitquantum.com/crates/ssh2/)** · Bindings to libssh2 for interacting with SSH servers and executing remote commands, forwarding local ports, etc. · As of 0.9.7 · Key exchange: unknown · ❓ Signatures: unknown · Rust ssh2 outbound SSH · Unknown / N/A / [Needs info](https://doesitquantum.com/crates/ssh2/#dependencies) · [Entry](catalog/crates/ssh2.md)
 - ❓ **[tokio-rustls](https://doesitquantum.com/crates/tokio-rustls/)** · Asynchronous TLS/SSL streams for Tokio using Rustls. · As of 0.26.6 · Key exchange: unknown · ❓ Signatures: unknown · Tokio Rustls TLS connector or acceptor · Unknown / Unknown / [Needs info](https://doesitquantum.com/crates/tokio-rustls/#dependencies) · [Tokio Rustls README](<https://raw.githubusercontent.com/rustls/tokio-rustls/main/README.md>) · [Entry](catalog/crates/tokio-rustls.md)
 - 🔶 **[x-wing](https://doesitquantum.com/crates/x-wing/)** · Pure Rust implementation of the X-Wing Key Encapsulation Mechanism &#40;draft 06&#41;. · As of 0.1.1 · Key exchange: available with setup since 0.1.0 · ➖ Signatures: not applicable · Rust X-Wing KEM API · N/A / N/A / [Needs info](https://doesitquantum.com/crates/x-wing/#dependencies) · [Entry](catalog/crates/x-wing.md)
