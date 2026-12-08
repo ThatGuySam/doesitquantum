@@ -1004,3 +1004,4 @@
 {"date":"2026-12-08","type":"corrected","ecosystem":"npm","id":"undici","summary":"Pinned the Node.js TLS connector source to v8.14.1 and corrected the documentation excerpt."}
 {"date":"2026-12-08","type":"corrected","ecosystem":"vpn","id":"wireguard","summary":"Replaced the unavailable wireguard-tools tag URL with the upstream refs page."}
 {"date":"2026-12-08","type":"corrected","ecosystem":"runtime","id":"dotnet","summary":"Cited the experimental CompositeMLKem and Hpke APIs in .NET 11."}
+{"date":"2026-12-08","type":"corrected","ecosystem":"os","id":"amazon-linux","summary":"Recorded Amazon Linux 2023.12.20261204 as the latest release while retaining the October package snapshot as such."}

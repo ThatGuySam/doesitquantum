@@ -44,11 +44,18 @@ signatures:
       accessed: 2026-12-03
       quote: post-quantum digital signatures using the Module-Lattice-Based Digital Signature Standard
 summary: The 2023.12.20261021 package snapshot pairs OpenSSL 3.5.8 with OpenSSH 9.9p1.
-last_verified: 2026-12-03
+last_verified: 2026-12-08
 confidence: primary
 statement_hosts:
   - docs.aws.amazon.com
 statements:
+  - url: "https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-2023.12.20261204.html"
+    title: "Amazon Linux 2023 version 2023.12.20261204 release notes"
+    publisher: "Amazon Web Services"
+    published: null
+    accessed: "2026-12-08"
+    kind: "release-notes"
+    quote: "These are the release notes for Amazon Linux 2023 (AL2023) version 2023.12.20261204."
   - url: https://docs.aws.amazon.com/linux/al2023/ug/crypto-policies-pq.html
     title: Enable Post-Quantum Cryptography (PQC) on AL2023 - Amazon Linux 2023
     publisher: Amazon Web Services
@@ -198,9 +205,9 @@ scopes:
 schema_version: 3
 description: Amazon Linux is a Linux distribution for running applications on AWS.
 description_source: https://aws.amazon.com/linux/amazon-linux-2023/
-latest_known_version: "2023.12"
-latest_known_version_source: https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes.html
-latest_known_version_checked: 2026-12-04
+latest_known_version: 2023.12.20261204
+latest_known_version_source: https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-2023.12.20261204.html
+latest_known_version_checked: 2026-12-08
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -554,4 +561,5 @@ The 2023.12.20261021 package snapshot pairs OpenSSL 3.5.8 with OpenSSH 9.9p1.
 
 ## Official statements
 
+- [Amazon Linux 2023 version 2023.12.20261204 release notes](<https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-2023.12.20261204.html>) · read 2026-12-08
 - [Enable Post-Quantum Cryptography &#40;PQC&#41; on AL2023 - Amazon Linux 2023](<https://docs.aws.amazon.com/linux/al2023/ug/crypto-policies-pq.html>) · read 2026-12-03
