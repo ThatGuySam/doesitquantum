@@ -998,3 +998,4 @@
 {"date":"2026-12-07","type":"corrected","ecosystem":"standard","id":"ecdsa","summary":"Added the NIST standards transition dates for ECDSA."}
 {"date":"2026-12-07","type":"corrected","ecosystem":"standard","id":"ed25519","summary":"Added the NIST standards transition dates for EdDSA."}
 {"date":"2026-12-08","type":"corrected","ecosystem":"pypi","id":"uvicorn","summary":"Updated the latest known version to 0.56.0 and pinned the Python SSLContext citation to that release."}
+{"date":"2026-12-08","type":"corrected","ecosystem":"crates","id":"serde_json","summary":"Updated the latest known version to 1.0.157 and used the package-specific publisher record."}
