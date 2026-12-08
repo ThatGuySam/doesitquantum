@@ -47,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Get the first path that exists on disk of multiple paths"
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: "2026-12-08"
 confidence: "primary"
 ---
 
