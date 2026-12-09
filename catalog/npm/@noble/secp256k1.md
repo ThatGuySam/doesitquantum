@@ -2,9 +2,9 @@
 schema_version: 3
 description: This JavaScript library implements key agreement and signatures on the secp256k1 curve.
 description_source: https://registry.npmjs.org/@noble%2Fsecp256k1/latest
-latest_known_version: 3.2.0
+latest_known_version: 3.3.0
 latest_known_version_source: https://registry.npmjs.org/@noble%2Fsecp256k1/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -41,8 +41,13 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "JS implementation of secp256k1 signatures & ECDH."
+    - url: "https://github.com/paulmillr/noble-secp256k1/releases/tag/3.3.0"
+      title: "noble-secp256k1 3.3.0 release"
+      published: null
+      accessed: "2026-12-09"
+      quote: "3.3.0"
 summary: "Provides classical secp256k1 signatures and key agreement."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: primitive-api
 scope_sources:

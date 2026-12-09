@@ -1012,3 +1012,4 @@
 {"date":"2026-12-09","type":"corrected","ecosystem":"npm","id":"@noble/curves","summary":"Record 2.5.0."}
 {"date":"2026-12-09","type":"corrected","ecosystem":"npm","id":"@noble/ed25519","summary":"Record 3.3.0."}
 {"date":"2026-12-09","type":"corrected","ecosystem":"npm","id":"@noble/post-quantum","summary":"Record 0.8.0."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"npm","id":"@noble/secp256k1","summary":"Record 3.3.0."}
