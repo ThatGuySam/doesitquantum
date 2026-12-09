@@ -2,9 +2,9 @@
 schema_version: 3
 description: This AWS SDK package generates signed URLs for Amazon S3 requests.
 description_source: https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-s3-request-presigner/
-latest_known_version: 3.1185.0
+latest_known_version: 3.1187.0
 latest_known_version_source: https://registry.npmjs.org/@aws-sdk%2Fs3-request-presigner/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -66,8 +66,13 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "getSignedUrl"
+    - url: "https://registry.npmjs.org/@aws-sdk%2Fs3-request-presigner/3.1187.0"
+      title: "npm publisher record for @aws-sdk/s3-request-presigner 3.1187.0"
+      published: null
+      accessed: "2026-12-09"
+      quote: "\"version\":\"3.1187.0\""
 summary: "The configured AWS SDK signer determines the presigned request signature."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: token-signing
 scope_sources:
