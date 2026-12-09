@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "only ecdsa-sha2-nistp256 is currently supported by the npm CLI"
 summary: "npm documents classical ECDSA package signatures. The registry HTTPS key exchange remains unknown."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
 check:
