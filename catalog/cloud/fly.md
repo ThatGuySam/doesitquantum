@@ -51,7 +51,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Key type: ECDSA P-384"
 summary: "Verify the negotiated group on the specific Fly Proxy endpoint."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
 docs_url: "https://docs.fly.io/networking/tls"
