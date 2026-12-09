@@ -30,6 +30,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "Official AWS Ruby gem for AWS Key Management Service (KMS). This gem is part of the AWS SDK for Ruby."
+    - url: "https://raw.githubusercontent.com/aws/aws-sdk-ruby/version-3/gems/aws-sdk-kms/CHANGELOG.md"
+      title: "AWS SDK for Ruby KMS changelog for 1.136.0"
+      published: null
+      accessed: "2026-12-09"
+      quote: "This release adds support for ML-KEM (Module-Lattice-Based Key-Encapsulation Mechanism) keys in AWS KMS."
 signatures:
   status: "unknown"
   since_version: null
@@ -42,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Official AWS Ruby gem for AWS Key Management Service (KMS). This gem is part of the AWS SDK for Ruby."
 summary: "Check aws-sdk-core transport and remote AWS KMS operations for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -105,3 +110,5 @@ scopes:
 ---
 
 Check aws-sdk-core transport and remote AWS KMS operations for the effective algorithms.
+
+Version 1.136.0 added API support for ML-KEM keys in AWS KMS. Encapsulation and decapsulation use AWS KMS operations. The HTTPS transport has a separate key exchange.

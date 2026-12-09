@@ -1017,3 +1017,4 @@
 {"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"scaleway-edge-services","summary":"Cite readable official documentation."}
 {"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"aere-network","summary":"Cite Falcon-512 proposer seals."}
 {"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"algorand","summary":"Cite Falcon-512 account infrastructure."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"rubygems","id":"aws-sdk-kms","summary":"Document remote ML-KEM operations."}
