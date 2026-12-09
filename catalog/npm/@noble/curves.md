@@ -2,9 +2,9 @@
 schema_version: 3
 description: Audited and minimal JS implementation of elliptic curve cryptography.
 description_source: https://registry.npmjs.org/@noble%2Fcurves/latest
-latest_known_version: 2.4.0
+latest_known_version: 2.5.0
 latest_known_version_source: https://registry.npmjs.org/@noble%2Fcurves/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -41,8 +41,13 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "break elliptic curve cryptography (both ECDSA / EdDSA & ECDH)"
+    - url: "https://github.com/paulmillr/noble-curves/releases/tag/2.5.0"
+      title: "noble-curves 2.5.0 release"
+      published: null
+      accessed: "2026-12-09"
+      quote: "2.5.0"
 summary: "Uses classical elliptic curves for key agreement and signatures."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: primitive-api
 scope_sources:
