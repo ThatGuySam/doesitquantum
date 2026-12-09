@@ -1007,3 +1007,4 @@
 {"date":"2026-12-08","type":"corrected","ecosystem":"os","id":"amazon-linux","summary":"Recorded Amazon Linux 2023.12.20261204 as the latest release while retaining the October package snapshot as such."}
 {"date":"2026-12-08","type":"corrected","ecosystem":"cloud","id":"gcp","summary":"Cited Google Trust Services’ January 2027 target for a Merkle Tree Certificates test endpoint."}
 {"date":"2026-12-08","type":"corrected","ecosystem":"os","id":"windows","summary":"Recorded Windows 11 26H2 as the latest broadly available Windows client release."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"npm","id":"@aws-sdk/client-s3","summary":"Record 3.1187.0."}

@@ -2,9 +2,9 @@
 schema_version: 3
 description: AWS SDK for JavaScript S3 Client for Node.js, Browser and React Native.
 description_source: https://registry.npmjs.org/@aws-sdk%2Fclient-s3/latest
-latest_known_version: 3.1185.0
+latest_known_version: 3.1187.0
 latest_known_version_source: https://registry.npmjs.org/@aws-sdk%2Fclient-s3/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -41,8 +41,13 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "If the client is running in browsers, a different set of options is available."
+    - url: "https://registry.npmjs.org/@aws-sdk%2Fclient-s3/3.1187.0"
+      title: "npm publisher record for @aws-sdk/client-s3 3.1187.0"
+      published: null
+      accessed: "2026-12-09"
+      quote: "\"version\":\"3.1187.0\""
 summary: "Check the Node.js or browser transport and the selected AWS request signer."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
