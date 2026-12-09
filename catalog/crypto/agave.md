@@ -2,9 +2,9 @@
 schema_version: 3
 description: Agave is a Solana validator and RPC client.
 description_source: https://github.com/anza-xyz/agave
-latest_known_version: v4.4.2
+latest_known_version: v4.5.0
 latest_known_version_source: https://api.github.com/repos/anza-xyz/agave/releases/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -19,7 +19,7 @@ vendor: "Anza"
 parent: null
 uses_public_key_crypto: "yes"
 summary: "Agave verifies Ed25519 signatures on ordinary Solana transactions."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "unknown"
@@ -43,6 +43,11 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "is a 64-byte Ed25519 signature of the serialized"
+    - url: "https://github.com/anza-xyz/agave/releases/tag/v4.5.0"
+      title: "Anza Agave v4.5.0 release"
+      published: null
+      accessed: "2026-12-09"
+      quote: "Release v4.5.0"
 headline_scope: transaction-signing
 scope_sources:
   - url: https://raw.githubusercontent.com/anza-xyz/agave/master/perf/src/sigverify.rs
