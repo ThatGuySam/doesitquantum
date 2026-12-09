@@ -51,7 +51,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Key type: ECDSA P-384"
 summary: "Use the managed certificate and check the negotiated key exchange for the deployed hostname."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
 docs_url: "https://docs.netlify.com/manage/domains/secure-domains-with-https/https-ssl/"
