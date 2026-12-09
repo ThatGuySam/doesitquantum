@@ -2,9 +2,9 @@
 schema_version: 3
 description: This JavaScript library implements key encapsulation and digital signature algorithms from NIST standards.
 description_source: https://registry.npmjs.org/@noble%2Fpost-quantum/latest
-latest_known_version: 0.7.1
+latest_known_version: 0.8.0
 latest_known_version_source: https://registry.npmjs.org/@noble%2Fpost-quantum/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -51,8 +51,13 @@ signatures:
       published: "2024-08-22"
       accessed: "2026-12-03"
       quote: "Update to final FIPS 203, 204, 205 specifications."
+    - url: "https://github.com/paulmillr/noble-post-quantum/releases/tag/0.8.0"
+      title: "noble-post-quantum 0.8.0 release"
+      published: null
+      accessed: "2026-12-09"
+      quote: "Massive speed-up of ML-KEM, ML-DSA and SLH-DSA: up to 15x!"
 summary: "Select the ML-KEM, ML-DSA or SLH-DSA API for the cryptographic operation."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: primitive-api
 scope_sources:
