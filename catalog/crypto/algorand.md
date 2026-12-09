@@ -19,7 +19,7 @@ vendor: null
 parent: null
 uses_public_key_crypto: "yes"
 summary: "Algorand supports optional native Falcon-1024 accounts and uses Falcon signatures for State Proofs."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "not-applicable"
@@ -43,6 +43,11 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Algorand uses Falcon signatures in State Proofs and supports native Falcon-1024 account signatures."
+    - url: "https://github.com/algorand/go-algorand/releases/tag/v5.1.1-stable"
+      title: "Algorand v5.1.1-stable release notes"
+      published: null
+      accessed: "2026-12-09"
+      quote: "Post-quantum accounts: infrastructure for new signing schemes, including Falcon-512 and hybrid accounts."
 headline_scope: transaction-signing
 scope_sources:
   - url: https://dev.algorand.co/concepts/accounts/post-quantum/
@@ -115,3 +120,5 @@ scopes:
 # Algorand
 
 Algorand supports optional native Falcon-1024 accounts and uses Falcon signatures for State Proofs.
+
+The v5.1.1-stable release notes describe infrastructure for Falcon-512 and hybrid accounts. The tagged consensus configuration enables native Falcon-512 transaction signing under a future configuration.
