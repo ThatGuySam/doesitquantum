@@ -1,3 +1,4 @@
+import { digestEnd, digestPath } from "./digest"
 import { parseSignals } from "./signal-registry"
 import { isMap, isScalar, parseDocument, stringify } from "yaml"
 import { entryFile, entryKey, generatedEntrySections, parseEntryFields } from "../../../../scripts/entry-text"
@@ -192,6 +193,15 @@ export function applyChange(text: string | undefined, change: Change,
     return { state: "changed", text: previous + separator + added.map((row) => JSON.stringify(row) + "\n").join("") }
   }
   if (change.op === "write-file") {
+    if (digestPath(change.path) && change.key === "digest/daily" && change.method === "digest:daily") {
+      const end = digestEnd(change.content)
+      const latest = change.path.endsWith("/latest.md")
+      if (!latest && !change.path.endsWith(`/${end.slice(0, 10)}.md`)) {
+        throw new Error("Dated digest path must match the UTC window end")
+      }
+      if (text && digestEnd(text) > end) return { state: "unchanged" }
+      return text === change.content ? { state: "unchanged" } : { state: "changed", text: change.content }
+    }
     if (change.path === "signals.json" && change.key === "signals/registry" && isAgent(change.method)) {
       parseSignals(change.content)
       return text === change.content ? { state: "unchanged" } : { state: "changed", text: change.content }

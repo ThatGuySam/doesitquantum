@@ -1,5 +1,5 @@
 import { catalogKey } from "./product"
-import { calendarDate, httpsUrl, isRecord, isStatus, nonEmpty, type Status } from "./schema"
+import { calendarDate, httpsUrl, isRecord, isStatus, nonEmpty, utcTimestamp, type Status } from "./schema"
 
 const kinds = [
   "quote-missing", "source-unreachable", "vendor-table-contradicts", "handshake-contradicts",
@@ -23,6 +23,7 @@ export interface FlagRecord extends FlagDetails {
   capability: "key_exchange" | "signatures"
   state: (typeof states)[number]
   opened: string
+  opened_at?: string
   method: string
   evidence: { url: string; retrieved_at: string; sha256?: string }[]
   reason?: string
@@ -49,6 +50,7 @@ function isFlagRecord(value: unknown): value is FlagRecord {
   if (!isRecord(value) || !isFlagDetails(value) || !isFlagId(value.id) || !catalogKey(value.key) ||
     (value.capability !== "key_exchange" && value.capability !== "signatures") ||
     !(states as readonly unknown[]).includes(value.state) || !calendarDate(value.opened) || !nonEmpty(value.method) ||
+    (value.opened_at !== undefined && (!utcTimestamp(value.opened_at) || !value.opened_at.startsWith(value.opened))) ||
     !Array.isArray(value.evidence) || !value.evidence.length || !value.evidence.every((receipt) =>
       isRecord(receipt) && httpsUrl(receipt.url) && typeof receipt.retrieved_at === "string" &&
       Number.isFinite(Date.parse(receipt.retrieved_at)) &&

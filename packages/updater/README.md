@@ -6,6 +6,7 @@ Run `bun run update` from the catalog checkout. The `diq-update` executable expo
 | --- | --- |
 | `update versions [--ecosystem E]` | Proposes version changes and refreshes check dates older than 30 days. |
 | `update observe --state DIR [--initial]` | Measures early TLS group selection at reviewed endpoints. Pass a durable, private claim directory. A standard run selects the current UTC hour. A one-time initial pass starts at the first reviewed host. |
+| `update digest --since 24h [--format markdown\|text\|html]` | Renders a roundup of catalog changes, new flags and TLS observations in a UTC window. |
 | `update dependencies [--ecosystem E]` | Proposes fresh registry declarations for the stored package version and Homebrew declarations for mapped tools. |
 | `discover packages --registry E [--count N]` | Proposes up to 100 new packages by default and a snapshot of up to 300 ranks. |
 | `discover images [--image NAME] [--limit N] [--cursor OFFSET]` | Proposes Docker Official Images scoped to the Linux/amd64 `latest` manifest. Bounded layer inspection observes installed libraries when the image fits the inspection budget. |
@@ -32,6 +33,21 @@ are review signals. Only an enrolled first-party table row can emit a revoke, af
 two HTTP 200 runs at least 24 hours apart. The apply circuit breaker still governs every revoke.
 AWS rows covering a different connection leg or a version prerequisite are review-only.
 
+## Generate the daily digest
+
+Use `bun run update update digest --since 24h` for Markdown or choose
+`--format text` or `--format html` for email bodies. Pass `--end` with an ISO
+timestamp to reproduce a window. The digest includes events after the start
+and through the end. Older date-only records use their first Git publication
+time when available or midnight UTC otherwise.
+
+Pass `--proposals --out /path/to/digest.jsonl` and apply that file to publish
+`docs/digest/latest.md` and a dated Markdown copy. In a Worker, use
+`generateDigest` with the logs and UTC window, and `digestChanges` to emit the
+publication proposals. The digest places status changes first, groups new
+entries by ecosystem, and uses the catalog's importance scores to highlight
+up to five entries per ecosystem and five version bumps.
+
 ## Proposal format
 
 Each JSONL line contains one change with `op`, `key`, `path`, `method`, and `evidence`. Evidence records a source URL, its UTC retrieval timestamp, and the SHA-256 of the response when available.
@@ -40,7 +56,7 @@ Each JSONL line contains one change with `op`, `key`, `path`, `method`, and `evi
 | --- | --- |
 | `set` | `fields` contains the proposed entry fields. `expect` holds the values the change was based on. `changelog` records a correction or status change when applicable. |
 | `add-entry` | `entry` contains the full front matter. `body` can supply Markdown. `changelog` records the addition. |
-| `write-file` | `content` contains the JSON for a dated snapshot under `lists/`. |
+| `write-file` | `content` contains a dated list snapshot, the signal registry, or a generated daily digest. The method identifies the allowed output path. |
 
 Agents can submit the same format with `method` starting with `agent:`. Use a short description after the colon. `apply` flags agent changes for review. The following proposal records a verified curl release tag.
 

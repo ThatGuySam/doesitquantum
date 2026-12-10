@@ -4,8 +4,9 @@ import { dirname, join } from "node:path"
 import { duplicateProblems } from "../../../scripts/duplicates"
 import { appendFlags, flagIdentity, latestFlags, parseFlags, type FlagRecord } from "../../../scripts/flags"
 import { entryKey, loadMarkdownCatalog, parseCatalogItem, validateRelationships } from "../../../scripts/markdown"
-import { calendarDate, type Entry } from "../../../scripts/schema"
+import { calendarDate, utcTimestamp, type Entry } from "../../../scripts/schema"
 import { appendChangelog, changelogLine } from "./core/changelog"
+import { digestPath } from "./core/digest"
 import { entryIdentities } from "./core/map"
 import { applyChange, isAgent, readChange } from "./core/patch"
 import { revocation } from "./core/revoke"
@@ -27,6 +28,7 @@ type Plan = {
   identities: Set<string>
   flags: Map<string, FlagRecord>
   flagLog: FlagRecord[]
+  recordedAt?: string
 }
 
 function catalogProblems(root: string, items: Iterable<CatalogInput>) {
@@ -40,8 +42,9 @@ function message(error: unknown): string {
 
 function readTarget(root: string, path: string): string | undefined {
   const segments = path.split("/")
-  if (!["catalog", "lists", "changelog.jsonl", "flags.jsonl", "signals.json", "observations"].includes(segments[0] ?? "") ||
-    !segments.every((segment) => /^[a-z0-9@][a-z0-9@._-]*$/i.test(segment) && !segment.endsWith("."))) {
+  const allowed = digestPath(path) ||
+    ["catalog", "lists", "changelog.jsonl", "flags.jsonl", "signals.json", "observations"].includes(segments[0] ?? "")
+  if (!allowed || !segments.every((segment) => /^[a-z0-9@][a-z0-9@._-]*$/i.test(segment) && !segment.endsWith("."))) {
     throw new Error(`Invalid updater path: ${path}`)
   }
   let fullPath = root
@@ -127,9 +130,15 @@ function applyOne(root: string, date: string, plan: Plan, change: Exclude<Change
     }
     if ((change.op === "set" || change.op === "add-entry") && change.changelog) {
       const method = revoke && `auto-revoke:${revoke.rule}`
-      plan.log.push(changelogLine(date, candidate.entry, change.changelog, method))
+      const version = change.op === "set" && change.changelog.type === "corrected" &&
+        typeof change.fields.latest_known_version === "string" &&
+        Object.keys(change.fields).every((key) => /^latest_known_version(?:_source|_checked)?$/.test(key))
+      const capability = change.changelog.type === "status" ? candidate.entry[change.changelog.capability] : undefined
+      const provenance = { recorded_at: plan.recordedAt, source: change.evidence[0]?.url ?? capability?.sources[0]?.url,
+        ...(version ? { field: "latest_known_version" as const } : {}) }
+      plan.log.push(changelogLine(date, candidate.entry, change.changelog, method, provenance))
       if (additionalStatusNote) {
-        plan.log.push(changelogLine(date, candidate.entry, additionalStatusNote, method))
+        plan.log.push(changelogLine(date, candidate.entry, additionalStatusNote, method, provenance))
       }
     }
   }
@@ -154,7 +163,8 @@ function recordFlag(date: string, plan: Plan, change: FlagChange | RevokeChange,
     const id = createHash("sha256").update(flagIdentity(key, capability, flag)).digest("hex").slice(0, 16)
     const previous = plan.flags.get(id)
     if (previous && (!statuses || previous.state === "revoked")) return "unchanged"
-    record = { ...flag, id, key, capability, opened: previous?.opened ?? date, evidence,
+    record = { ...flag, id, key, capability, opened: previous?.opened ?? date,
+      opened_at: previous ? previous.opened_at : plan.recordedAt, evidence,
       method: statuses && change.op === "revoke" ? `auto-revoke:${change.rule}` : change.method,
       state: statuses ? "revoked" : "open", ...statuses }
   }
@@ -169,8 +179,12 @@ function identities(items: Iterable<{ entry: Entry }>): Set<string> {
   return result
 }
 
-export function applyJsonl(root: string, text: string, { date, dryRun }: { date: string; dryRun: boolean }) {
+export function applyJsonl(root: string, text: string, { date, dryRun, recordedAt }:
+  { date: string; dryRun: boolean; recordedAt?: string }) {
   if (!calendarDate(date)) throw new Error("Use --date YYYY-MM-DD")
+  if (recordedAt !== undefined && (!utcTimestamp(recordedAt) || !recordedAt.startsWith(date))) {
+    throw new Error("Apply timestamp must match the UTC apply date")
+  }
   const records = text.split(/\r?\n/).flatMap((raw, index) => {
     if (!raw.trim()) return []
     const line = index + 1
@@ -196,7 +210,7 @@ export function applyJsonl(root: string, text: string, { date, dryRun }: { date:
 
   function buildPlan(validateCatalog: boolean) {
     const plan: Plan = { items: new Map(catalog.map((item) => [item.path, item])), files: new Map(), log: [],
-      identities: identities(catalog), flags: latestFlags(flags), flagLog: [] }
+      identities: identities(catalog), flags: latestFlags(flags), flagLog: [], recordedAt }
     const results: ReportLine[] = records.map(({ line, change, reason }) => {
       if (!change) return { line, path: "", status: "skipped", reason }
       const report = { line, path: change.path, ...(isAgent(change.method) ? { review: true as const } : {}) }

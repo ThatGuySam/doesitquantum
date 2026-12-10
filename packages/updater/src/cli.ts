@@ -5,11 +5,12 @@ import { parseArgs } from "node:util"
 import { calendarDate } from "../../../scripts/schema"
 import { readCatalogFlags } from "../../../scripts/catalog-flags"
 import { latestFlags } from "../../../scripts/flags"
-import { catalogCoverage, discoverApps, discoverImages, discoverPackages, encodeChanges, parseSignals, parseSignalState, reviewDevTools, updateDependencies, updateSignals, updateVersions, type RunResult } from "./core"
+import { catalogCoverage, digestChanges, digestRange, discoverApps, discoverImages, discoverPackages, encodeChanges, parseSignals, parseSignalState, reviewDevTools, updateDependencies, updateSignals, updateVersions, type RunResult } from "./core"
 import { isPackageEcosystem } from "./core/map"
 import { ADDITIONAL_APP_STORES, discoverStoreApps } from "./core/commands/discover-store-apps"
 import { APP_STORES } from "./core/sources/apple"
 import { CITED_ECOSYSTEMS } from "./core/sources/cited"
+import { digestLocal } from "./digest-local"
 import { observeLocal } from "./observe-local"
 import { applyJsonl, readCatalog } from "./local"
 
@@ -23,6 +24,7 @@ Usage
   diq-update apply --generated-docs
   diq-update classify dev-tools [--out FILE] [--date YYYY-MM-DD]
   diq-update update versions [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
+  diq-update update digest --since 24h [--end ISO] [--format markdown|text|html | --proposals] [--out FILE]
   diq-update update signals [--id ID] [--limit N] [--state FILE] [--out FILE]
   diq-update update observe --state DIR [--initial] [--implementation ts-raw@VERSION] [--out FILE]
   diq-update update dependencies [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
@@ -53,6 +55,7 @@ async function main(args: string[]): Promise<number> {
       "generated-docs": { type: "boolean" },
       "dry-run": { type: "boolean" }, date: { type: "string" }, help: { type: "boolean", short: "h" },
       open: { type: "boolean" }, initial: { type: "boolean" }, state: { type: "string" }, implementation: { type: "string" },
+      since: { type: "string" }, end: { type: "string" }, format: { type: "string" }, proposals: { type: "boolean" },
       id: { type: "string" }, ecosystem: { type: "string" }, registry: { type: "string" }, store: { type: "string" }, country: { type: "string" },
       image: { type: "string" }, count: { type: "string" }, limit: { type: "string" }, cursor: { type: "string" }, out: { type: "string" },
     },
@@ -72,6 +75,7 @@ async function main(args: string[]): Promise<number> {
     flags: ["open", "out"],
     apply: ["date", "dry-run"],
     "classify dev-tools": ["date", "out"],
+    "update digest": ["since", "end", "format", "proposals", "out"],
     "update signals": ["id", "limit", "state", "out"],
     "update observe": ["state", "initial", "implementation", "out"],
     "update versions": ["date", "dry-run", "ecosystem", "cursor", "limit", "out"],
@@ -98,6 +102,20 @@ async function main(args: string[]): Promise<number> {
     return 0
   }
 
+  if (route === "update digest") {
+    const format = values.format ?? "markdown"
+    if (format !== "markdown" && format !== "text" && format !== "html") throw new Error("Use --format markdown|text|html")
+    if (values.proposals && values.format) throw new Error("Choose --proposals or --format")
+    if (values.end !== undefined && !/^\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d{1,3})?)?(?:Z|[+-]\d\d:\d\d)$/.test(values.end)) {
+      throw new Error("Use --end with an ISO timestamp that includes a UTC offset")
+    }
+    const { start, end } = digestRange(values.since ?? "24h", values.end === undefined ? Date.now() : Date.parse(values.end))
+    const digest = digestLocal(root, start, end)
+    const output = values.proposals ? encodeChanges(digestChanges(digest.markdown)) : digest[format]
+    if (values.out) await Bun.write(values.out, output)
+    else process.stdout.write(output)
+    return 0
+  }
   if (route === "update signals") {
     const registry = parseSignals(await Bun.file(join(root, "signals.json")).text())
     const stateFile = values.state ? Bun.file(values.state) : undefined
@@ -122,11 +140,13 @@ async function main(args: string[]): Promise<number> {
     if (!values.state || !/^ts-raw@[a-z0-9.-]+$/.test(implementation)) throw new Error(HELP)
     return writeResult(await observeLocal(root, values.state, values.initial ?? false, implementation), values.out)
   }
-  const date = values.date ?? new Date().toISOString().slice(0, 10)
+  const now = new Date().toISOString()
+  const date = values.date ?? now.slice(0, 10)
   if (!calendarDate(date)) throw new Error("Use --date YYYY-MM-DD")
   if (command === "apply" && file) {
     const text = await Bun.file(file).text()
-    console.log(JSON.stringify(applyJsonl(root, text, { date, dryRun: values["dry-run"] ?? false }), null, 2))
+    console.log(JSON.stringify(applyJsonl(root, text, { date, dryRun: values["dry-run"] ?? false,
+      recordedAt: now.startsWith(date) ? now : undefined }), null, 2))
     return 0
   }
   const { cursor, out } = values

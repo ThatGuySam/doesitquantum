@@ -1,4 +1,4 @@
-import { isRecord, isStatus } from "./schema"
+import { httpsUrl, isRecord, isStatus, utcTimestamp } from "./schema"
 
 const types = new Set(["added", "status", "corrected", "removed"])
 
@@ -16,7 +16,7 @@ export function parseChangelog(text: string) {
         throw new Error(`${path}: expected JSON`)
       }
       if (!isRecord(value)) throw new Error(`${path}: expected a change object`)
-      const { date, type, id, ecosystem, summary, capability, from, to } = value
+      const { date, type, id, ecosystem, summary, capability, from, to, recorded_at, source, field } = value
       if (
         typeof date !== "string" ||
         !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
@@ -25,7 +25,10 @@ export function parseChangelog(text: string) {
         typeof id !== "string" ||
         typeof ecosystem !== "string" ||
         typeof summary !== "string" ||
-        !summary.trim()
+        !summary.trim() ||
+        (recorded_at !== undefined && (!utcTimestamp(recorded_at) || !recorded_at.startsWith(date))) ||
+        (source !== undefined && !httpsUrl(source)) ||
+        (field !== undefined && field !== "latest_known_version")
       ) {
         throw new Error(`${path}: expected date, type, ecosystem, id and summary`)
       }
@@ -44,6 +47,7 @@ export function parseChangelog(text: string) {
           `${path}: a status line needs an entry, capability and different from/to statuses`,
         )
       }
-      return { date, type, id, ecosystem, summary, capability, from, to }
+      return { date, type, id, ecosystem, summary, capability, from, to, recorded_at,
+        source: typeof source === "string" ? source : undefined, field }
     })
 }

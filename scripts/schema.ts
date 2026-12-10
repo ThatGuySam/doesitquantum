@@ -241,6 +241,12 @@ export function httpsUrl(value: unknown): boolean {
   return !url.username && !url.password
 }
 
+export function utcTimestamp(value: unknown): value is string {
+  if (typeof value !== "string") return false
+  const time = Date.parse(value)
+  return Number.isFinite(time) && new Date(time).toISOString() === value
+}
+
 export function calendarDate(value: unknown): value is string {
   return typeof value === "string" && DATE_PATTERN.test(value) &&
     Number.isFinite(Date.parse(value)) && new Date(value).toISOString().startsWith(value)
