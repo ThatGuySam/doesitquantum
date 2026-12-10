@@ -186,10 +186,10 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [joserfc](catalog/pypi/joserfc.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [uv](catalog/pypi/uv.md) | ❓ | ❓ | ❓ | The package manager downloads packages and Python builds fr… |
 | [paramiko](catalog/pypi/paramiko.md) | ✅ | ✅ | ❌ | Check the recorded algorithm, minimum version and provider … |
+| [crypto/tls](catalog/go/crypto/tls.md) | ✅ | ✅ | 🔶 | Check CurvePreferences, GODEBUG and the Go version embedded… |
 | [Alpine Linux](catalog/os/alpine.md) | ✅ | ✅ | 🔶 | The x86&#95;64 main repository pairs OpenSSL 3.5.10-r0 with Ope… |
 | [net-http](catalog/rubygems/net-http.md) | ❓ | ❓ | ❓ | Check Ruby OpenSSL for the effective algorithms. |
 | [ubuntu &#40;Docker image&#41;](catalog/docker-images/ubuntu.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [crypto/tls](catalog/go/crypto/tls.md) | ✅ | ✅ | 🔶 | Check CurvePreferences, GODEBUG and the Go version embedded… |
 | [Schannel](catalog/tool/schannel.md) | 🔶 | 🔶 | 🔶 | Check Windows servicing level and the supported-groups poli… |
 | [nodeenv](catalog/pypi/nodeenv.md) | ❓ | ❓ | ❓ | Downloads Node.js distributions from nodejs.org over HTTPS … |
 | [pymupdf](catalog/pypi/pymupdf.md) | ❓ | ❓ | ❓ | A PyMuPDF source build downloads the MuPDF source archive w… |
@@ -219,17 +219,19 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [PHP OpenSSL streams](catalog/runtime/php.md) | ✅ | ✅ | 🔶 | Check the OpenSSL library reported by the PHP installation … |
 | [ed25519-dalek](catalog/crates/ed25519-dalek.md) | ❌ | ➖ | ❌ | Check Ed25519 where this dependency is used. |
 | [x25519-dalek](catalog/crates/x25519-dalek.md) | ❌ | ❌ | ➖ | Check X25519 where this dependency is used. |
+| [Minipass fetch transport](catalog/npm/minipass-fetch.md) | ❓ | ❓ | ❓ | Minipass fetch uses Node.js HTTP and HTTPS client APIs. |
 | [github.com/coreos/etcd](catalog/go/github.com/coreos/etcd.md) | ❓ | ❓ | ❓ | The legacy etcd module includes the server and its TLS tran… |
 | [github.com/btcsuite/btcd/btcec/v2](catalog/go/github.com/btcsuite/btcd/btcec/v2.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [ml-dsa](catalog/crates/ml-dsa.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [github.com/cloudflare/circl](catalog/go/github.com/cloudflare/circl.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
+| [Go standard HTTP transport](catalog/go/net/http.md) | ❓ | ❓ | ❓ | The Go standard library HTTP transport uses crypto/tls for … |
+| [npm make-fetch-happen](catalog/npm/make-fetch-happen.md) | ❓ | ❓ | ❓ | The make-fetch-happen library uses Minipass fetch for remot… |
 | [ecdsa](catalog/pypi/ecdsa.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [github.com/ethereum/go-ethereum](catalog/go/github.com/ethereum/go-ethereum.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [openssl](catalog/crates/openssl.md) | ✅ | ✅ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [x-wing](catalog/crates/x-wing.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
 | [node &#40;Docker image&#41;](catalog/docker-images/node.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [github.com/nats-io/nats.go](catalog/go/github.com/nats-io/nats.go.md) | ❓ | ❓ | ❓ | NATS client; TLS via crypto/tls and NKey/JWT Ed25519 auth s… |
-| [Minipass fetch transport](catalog/npm/minipass-fetch.md) | ❓ | ❓ | ❓ | Minipass fetch uses Node.js HTTP and HTTPS client APIs. |
 | [Node XML Crypto](catalog/npm/xml-crypto.md) | ❌ | ➖ | ❌ | XML Crypto implements XML digital signatures for Node.js. |
 | [json-jwt](catalog/rubygems/json-jwt.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [WireGuard](catalog/vpn/wireguard.md) | ❌ | ❌ | ➖ | A securely provisioned 256-bit PSK supplements the stock Cu… |
@@ -336,13 +338,11 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [JWX](catalog/go/github.com/lestrrat-go/jwx.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [github.com/ProtonMail/go-crypto](catalog/go/github.com/ProtonMail/go-crypto.md) | 🔶 | 🔶 | 🔶 | Version 1.5.0 adds opt-in OpenPGP ML-KEM, ML-DSA and SLH-DS… |
 | [github.com/refraction-networking/utls](catalog/go/github.com/refraction-networking/utls.md) | 🔶 | 🔶 | ❓ | Check the recorded algorithm, minimum version and provider … |
-| [Go standard HTTP transport](catalog/go/net/http.md) | ❓ | ❓ | ❓ | The Go standard library HTTP transport uses crypto/tls for … |
 | [@hpke/core](catalog/npm/%40hpke/core.md) | 🔶 | 🔶 | ➖ | Use a compatible HPKE extension to select a post-quantum KE… |
 | [@noble/curves](catalog/npm/%40noble/curves.md) | ❌ | ❌ | ❌ | Uses classical elliptic curves for key agreement and signat… |
 | [@peculiar/x509](catalog/npm/%40peculiar/x509.md) | 🔶 | ➖ | 🔶 | Version 2.1.0 adds ML-DSA and SLH-DSA certificate handlers … |
 | [Smithy Node HTTP handler](catalog/npm/%40smithy/node-http-handler.md) | ❓ | ❓ | ❓ | The Smithy Node HTTP handler uses the Node HTTPS request AP… |
 | [jws](catalog/npm/jws.md) | ❌ | ➖ | ❌ | Check JOSE JWS algorithm selection via jwa where this depen… |
-| [npm make-fetch-happen](catalog/npm/make-fetch-happen.md) | ❓ | ❓ | ❓ | The make-fetch-happen library uses Minipass fetch for remot… |
 | [tweetnacl](catalog/npm/tweetnacl.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [fido2](catalog/pypi/fido2.md) | ❌ | ❌ | ✅ | Check the recorded algorithm, minimum version and provider … |
 | [python-jose](catalog/pypi/python-jose.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
@@ -643,17 +643,17 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 - [Cryptocurrency](docs/catalog/crypto.md) · 90
 - [Desktop apps](docs/catalog/desktop-apps.md) · 98
 - [Docker Official Images](docs/catalog/docker-images.md) · 189
-- [Go](docs/catalog/go.md) · 290
+- [Go](docs/catalog/go.md) · 291
 - [iPhone and iPad apps](docs/catalog/ios-apps.md) · 105
 - [Messaging](docs/catalog/messaging.md) · 7
-- [npm](docs/catalog/npm.md) · 245
+- [npm](docs/catalog/npm.md) · 246
 - [Operating systems](docs/catalog/os.md) · 16
 - [Python &#40;PyPI&#41;](docs/catalog/pypi.md) · 236
 - [RubyGems](docs/catalog/rubygems.md) · 243
 - [Runtimes](docs/catalog/runtime.md) · 11
 - [Rust &#40;crates.io&#41;](docs/catalog/crates.md) · 241
 - [Servers](docs/catalog/server.md) · 16
-- [Tools and libraries](docs/catalog/tool.md) · 57
+- [Tools and libraries](docs/catalog/tool.md) · 58
 - [VPNs](docs/catalog/vpn.md) · 12
 - [Websites](docs/catalog/web.md) · 1
 

@@ -41,6 +41,83 @@ signatures:
 summary: During a build, MiniPortile downloads configured source archives when they are missing locally.
 last_verified: 2026-12-10
 confidence: "primary"
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/flavorjones/mini_portile/v2.8.9/lib/mini_portile2/mini_portile.rb
+    title: MiniPortile 2.8.9 source downloads
+    published: null
+    accessed: 2026-12-10
+    quote: Net::HTTP
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: During a build, MiniPortile downloads configured source archives when they are missing locally.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Recipes supply the source URLs. Depending on the URL and proxy, the download can use HTTP, HTTPS or FTP.
+        source_refs: []
+      - role: client
+        capability: signatures
+        status: unknown
+        note: Public-key authentication for this path has not been assessed.
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: HTTPS source archive downloads
+    operation: tls
+    plane: data
+    applies_when: A native build uses MiniPortile to fetch an HTTPS source archive.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: rubygems/net-http
+        version_constraint: MiniPortile 2.8.9 native build
+        applies_when: A native build uses MiniPortile to fetch an HTTPS source archive.
+        feature: HTTPS source archive downloads
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: rubygems/net-http
+        version_constraint: MiniPortile 2.8.9 native build
+        applies_when: A native build uses MiniPortile to fetch an HTTPS source archive.
+        feature: HTTPS source archive downloads
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 During a build, MiniPortile downloads configured source archives when they are missing locally.
