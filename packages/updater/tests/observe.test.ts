@@ -1,12 +1,12 @@
 import { expect, test } from "bun:test"
-import { applyChange, encodeChanges, observeTargets, observeTls, readChange, type CatalogInput } from "../src/core"
+import { applyChange, encodeChanges, observeTargets, observeTls, readChange, workerTlsConnect, type CatalogInput } from "../src/core"
 import { newObservations, readObservations } from "../src/core/observations"
-import { readTlsFlight, type TlsConnect } from "../../cli/src/tls-hello"
+import { exchangeHello, readTlsFlight, type TlsConnect } from "../../cli/src/tls-hello"
 import rules from "../src/core/evidence-rules.json"
 import type { Entry } from "../../../scripts/schema"
 
 const retryRandom = "cf21ad74e59a6111be1d8c021e65b891c2a211167abb8c5e079e09e2c8a8339c"
-const bytes = (hex: string) => Uint8Array.fromHex(hex)
+const bytes = (hex: string) => Uint8Array.from(hex.match(/../g) ?? [], (byte) => Number.parseInt(byte, 16))
 const hrr = (group: string) => bytes(`1603030038020000340303${retryRandom}00130100000c002b0002030400330002${group}`)
 const mixed = hrr("001d")
 const classical = hrr("0017")
@@ -97,4 +97,41 @@ test("paces three profiles, spreads providers, honors opt-outs and emits only ob
   expect(rules.handshake.may_revoke).toBe(false)
   expect(rules.handshake.may_support_green).toBe(false)
   if (rules.handshake.may_revoke) expect(rules.handshake.min_vantages).toBeGreaterThanOrEqual(2)
+})
+
+test("runs the Stripe preference fixture through the Worker socket contract", async () => {
+  const seen: number[] = []
+  let closed = false
+  const connect = workerTlsConnect((address, options) => {
+    expect(address).toEqual({ hostname: host, port: 443 })
+    expect(options.secureTransport).toBe("off")
+    return {
+      readable: new ReadableStream({
+        start(controller) { controller.enqueue(mixed); controller.close() },
+      }),
+      writable: new WritableStream({ write(chunk) { seen.push(chunk[0]!) } }),
+      opened: Promise.resolve({ remoteAddress: "192.0.2.1" }),
+      closed: Promise.resolve(),
+      close: async () => { closed = true },
+    }
+  })
+  expect(await exchangeHello(connect, host, 443, "preference")).toEqual({
+    answer: { kind: "hrr", group: 0x001d, version: "1.3" }, sent: true, remoteAddress: "192.0.2.1",
+  })
+  expect(seen).toEqual([0x16, 0x15])
+  expect(closed).toBe(true)
+})
+
+test("aborts a pending Worker socket and never writes a ClientHello", async () => {
+  let closed = false
+  const connect = workerTlsConnect(() => ({
+    opened: new Promise(() => {}),
+    closed: Promise.resolve(),
+    readable: new ReadableStream(),
+    writable: new WritableStream({ write() { throw new Error("unexpected write") } }),
+    close: async () => { closed = true },
+  }))
+  const result = await exchangeHello(connect, host, 443, "preference", 25)
+  expect(result).toMatchObject({ answer: { kind: "timeout" }, sent: false })
+  expect(closed).toBe(true)
 })

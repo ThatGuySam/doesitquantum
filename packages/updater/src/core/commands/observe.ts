@@ -57,6 +57,7 @@ export function observeTargets(catalog: readonly CatalogInput[], config: Observe
 export interface ObserveDeps {
   connect: TlsConnect
   now: () => number
+  scheduledAt?: number
   wait: (ms: number) => Promise<void>
   claimHost: (host: string, date: string) => Promise<boolean>
 }
@@ -64,7 +65,7 @@ export interface ObserveDeps {
 export async function observeTls(input: { catalog: CatalogInput[]; config: ObserveConfig; previous: TlsObservation[];
   implementation: string; vantage: string; initial?: boolean }, deps: ObserveDeps): Promise<RunResult> {
   const result: RunResult = { changes: [], skipped: [], errors: [], cursor: null, sources_succeeded: 0 }
-  const hour = new Date(deps.now()).getUTCHours()
+  const hour = new Date(deps.scheduledAt ?? deps.now()).getUTCHours()
   const targets = observeTargets(input.catalog, input.config).filter((target) => input.initial || target.hour === hour)
   const providerLast = new Map<string, number>()
   while (targets.length) {

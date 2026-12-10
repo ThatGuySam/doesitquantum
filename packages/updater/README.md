@@ -72,3 +72,18 @@ revocation.
 [Probe scope and opt-out](../../docs/probe.md) explains the recorded wire profiles. Run the observer hourly and keep one shared claim directory per vantage so each host gets a single sequence per UTC day. An initialization pass also claims each host before connecting. Retry is limited to connection failures before a ClientHello was sent.
 
 An early TLS flight can flag a scoped result for review. The observer stops before authentication and never changes a catalog status. It records public logs through the `append-observations` apply operation. Cloudflare restricts raw TCP to Cloudflare addresses, so affected targets need a different vantage.
+
+### Run from a Worker Workflow
+
+A Workflow can import `updateSignals`, `observeTls`, `observeConfig`, and `workerTlsConnect`
+from the updater. Pass `workerTlsConnect(connect)` with `connect` from `cloudflare:sockets`
+inside the scheduled handler. Give the hourly TLS step the trigger's timestamp as
+`scheduledAt` so queue delays use the intended UTC slot. Use a durable, atomic claim
+keyed by hostname and UTC date across retries and runners, and keep signal state in
+durable storage. Apply the emitted changes through the normal validation gates.
+
+Cloudflare blocks TCP sockets to Cloudflare IP ranges. Assign those endpoints to the
+Bun runner in the same schedule and record their actual vantage. For a first-deploy
+smoke check, restrict the reviewed config to `api.stripe.com` and use its daily
+claim. The fixture covers the socket contract and early TLS reply.
+[Cloudflare TCP sockets](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/#considerations)
