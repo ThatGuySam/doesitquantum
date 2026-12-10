@@ -18,6 +18,12 @@ export interface TlsObservation {
   run_date?: string
   failure_stage?: "resolve" | "connect" | "hello"
   failure_code?: "worker-blocked" | "dns-failed"
+  /**
+   * Absent for the early-flight probe, which stops at the first server flight. A future runner that
+   * completes and authenticates the handshake records `completed_authenticated`. Only those rows can
+   * support an automatic catalog status change. Nothing produces them yet.
+   */
+  kind?: "completed_authenticated"
 }
 
 export const DAY_MS = 86_400_000
@@ -59,6 +65,8 @@ export function isObservation(value: unknown): value is TlsObservation {
     (value.failure_code !== undefined && !(
       (value.failure_code === "worker-blocked" && value.failure_stage === "connect" && value.outcome === "refused") ||
       (value.failure_code === "dns-failed" && value.failure_stage === "resolve"))) ||
+    (value.kind !== undefined && (value.kind !== "completed_authenticated" || value.tls_version !== "1.3" ||
+      typeof value.outcome !== "string" || !value.outcome.startsWith("server-hello:"))) ||
     typeof value.implementation !== "string" || !/^[a-z0-9-]+@[a-z0-9.-]+$/.test(value.implementation) ||
     typeof value.vantage !== "string" || !/^[a-z0-9-]+(?::[a-z0-9-]+)?$/i.test(value.vantage)) return false
   const profile = PROFILE_ORDER.find((profile) => profile === value.probe)!

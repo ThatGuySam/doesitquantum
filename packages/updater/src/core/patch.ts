@@ -7,12 +7,22 @@ import { catalogKey } from "../../../../scripts/product"
 import { calendarDate, entryProblems, greenEvidenceProblems, httpsUrl, isEntry, isRecord, isStatus, nonEmpty, type Entry } from "../../../../scripts/schema"
 import { isObservation, newObservations, observationPath, readObservations } from "./observations"
 import { renderNewEntry } from "./template"
+import { SERIES_METHOD, SERIES_TRANSITIONS } from "./tls-promotion"
+import { parseTlsState, TLS_STATE_PATH } from "./tls-state"
 import { REVOKE_RULES, type Change, type ChangelogNote, type Evidence, type RevokeRule, type SetChange } from "./types"
 
 const AUTOMATED_FIELDS = new Set([
   "latest_known_version", "latest_known_version_source", "latest_known_version_checked",
   "dependencies", "description", "description_source",
 ])
+
+const SERIES_FIELDS = new Set(["key_exchange", "status_changed"])
+
+// Only a completed, authenticated observation series may make these key-exchange changes without an agent.
+function seriesTransition(method: string, note: ChangelogNote & { type: "status" }) {
+  return method === SERIES_METHOD && note.capability === "key_exchange" &&
+    SERIES_TRANSITIONS.some(([from, to]) => from === note.from && to === note.to)
+}
 
 export function isAgent(method: string): boolean {
   return /^agent:\s*\S/.test(method)
@@ -143,7 +153,8 @@ function patchEntry(text: string, change: SetChange, allowPendingSetup: boolean,
   if (change.body !== undefined && !isAgent(change.method)) throw new Error("Markdown body edits require an agent method")
   for (const key of Object.keys(change.fields)) {
     if (["__proto__", "prototype", "constructor", "<<"].includes(key) ||
-      (!isAgent(change.method) && !AUTOMATED_FIELDS.has(key))) throw new Error(`Field is not editable by ${change.method}: ${key}`)
+      (!isAgent(change.method) && !AUTOMATED_FIELDS.has(key) &&
+        !(change.method === SERIES_METHOD && SERIES_FIELDS.has(key)))) throw new Error(`Field is not editable by ${change.method}: ${key}`)
   }
   const front = /^---(?:\r\n|\n)([\s\S]*?)^---[ \t]*(?:\r\n|\n)/m.exec(text)
   if (!front || front.index !== 0 || front[1] === undefined) throw new Error("Expected YAML front matter")
@@ -180,7 +191,8 @@ function patchEntry(text: string, change: SetChange, allowPendingSetup: boolean,
       throw new Error(`A ${capability} status change needs a matching changelog note`)
     }
   }
-  if (note?.type === "status" && (!isAgent(change.method) || before[note.capability].status !== note.from ||
+  if (note?.type === "status" && (!(isAgent(change.method) || seriesTransition(change.method, note)) ||
+    before[note.capability].status !== note.from ||
     entry[note.capability].status !== note.to)) throw new Error("Status changelog note must match an agent edit")
   return { state: "changed", text: next, entry }
 }
@@ -218,6 +230,10 @@ export function applyChange(text: string | undefined, change: Change,
         throw new Error("Dated digest path must match the UTC window end")
       }
       if (text && digestEnd(text) > end) return { state: "unchanged" }
+      return text === change.content ? { state: "unchanged" } : { state: "changed", text: change.content }
+    }
+    if (change.path === TLS_STATE_PATH && change.key === "tls/state" && change.method === "observe:import") {
+      parseTlsState(change.content)
       return text === change.content ? { state: "unchanged" } : { state: "changed", text: change.content }
     }
     if (change.path === "signals.json" && change.key === "signals/registry" && isAgent(change.method)) {

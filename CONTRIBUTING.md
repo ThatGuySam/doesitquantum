@@ -178,6 +178,37 @@ catalog capability requires evidence for its assessed scope. Observation-led
 claims about TLS key exchange or authentication require completed,
 authenticated measurements.
 
+### Automatic changes from the daily series
+
+The observer Worker probes each reviewed host once a day in its own UTC hour,
+or once a week after confirmation, and never two hosts of one provider in the
+same hour. A scheduled GitHub Actions workflow imports its rows with
+`update observe --import`, applies them through `update apply`, validates the
+catalog and commits to `main`. The import updates `observations/tls-state.json`,
+which records each endpoint's cadence, runner and confirmation dates. Hosts that
+refuse the Worker's connections move to the native `local-runner`.
+
+What runs without a person:
+
+- Confirmation, weekly cadence and the return to daily checks.
+- Review flags when an endpoint is confirmed, when a confirmed endpoint first
+  selects a classical group, when the confirmation is withdrawn on a second
+  classical day, and when the bounded classical finding appears.
+- The export field that lets the site show "confirmed by daily handshake since
+  <date>" for that endpoint.
+
+What does not: the early-flight probe stops at the server's first reply, before
+authentication, so it never raises or lowers a catalog status by itself. A
+status change from an observation series requires rows of kind
+`completed_authenticated`, which no runner produces yet. When one exists, the
+same seven-of-ten-day rule on those rows alone may change `key_exchange` for a
+`cloud-service` entry whose only `check` is that host and that has no structured
+`scopes`: `unknown` or `needs-info` to `pq-default` or `not-pq`, and back to
+`needs-info` for a status that series set. It never touches `signatures`,
+passes the usual green evidence checks, writes a status changelog line with the
+observation log as its source, and is capped at five per run. The rest become
+flags. The importer refuses `completed_authenticated` rows from the Worker.
+
 ## Algorithm entries
 
 Use the `standard` ecosystem and `kind: algorithm` for cryptographic algorithms and protocol-specific combinations. Keep a specification's publication status in the capability note. A post-quantum design can have a standard in development. Use the exact description of the algorithm's post-quantum status in `summary`, and cite the first-party specification or transition guidance in the assessed capability.

@@ -121,3 +121,58 @@ export function evaluateTlsHistory(history: readonly TlsObservation[], today: st
     vantages,
   }
 }
+
+/** Published endpoint state, written by `update observe --import` and read by the Worker. */
+export interface TlsStateFile {
+  version: 1
+  source: string | null
+  cursor: number
+  updated: string | null
+  hosts: Record<string, EndpointObservation>
+}
+
+export const TLS_STATE_PATH = "observations/tls-state.json"
+export const emptyTlsState = (): TlsStateFile => ({ version: 1, source: null, cursor: 0, updated: null, hosts: {} })
+
+const DATE = /^\d{4}-\d\d-\d\d$/
+const nullableDate = (value: unknown) => value === null || (typeof value === "string" && DATE.test(value))
+const keys = (value: object, expected: string) => Object.keys(value).sort().join() === expected
+
+function isEndpointObservation(value: unknown): value is EndpointObservation {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false
+  const row = value as Record<string, unknown>
+  return keys(row, "cadence,cadence_restored,classical_since,confirmed_since,last_checked,preference,runner,vantages") &&
+    (row.cadence === "daily" || row.cadence === "weekly") &&
+    (row.runner === "worker" || row.runner === "local-runner") &&
+    typeof row.last_checked === "string" && DATE.test(row.last_checked) &&
+    ["unconfirmed", "hybrid-confirmed", "classical-observed", "needs-info"].includes(String(row.preference)) &&
+    nullableDate(row.confirmed_since) && nullableDate(row.classical_since) && nullableDate(row.cadence_restored) &&
+    Array.isArray(row.vantages) && row.vantages.length <= 64 &&
+    row.vantages.every((vantage) => typeof vantage === "string" && (vantage === "tiki" || isWorkerVantage(vantage)))
+}
+
+export function parseTlsState(text: string): TlsStateFile {
+  const value: unknown = JSON.parse(text)
+  if (typeof value !== "object" || value === null || Array.isArray(value)) throw new Error("Invalid TLS state")
+  const state = value as Record<string, unknown>
+  const hosts = state.hosts
+  if (!keys(state, "cursor,hosts,source,updated,version") || state.version !== 1 ||
+    !(state.source === null || (typeof state.source === "string" && /^https:\/\/[a-z0-9.-]+\/v1\/observations$/.test(state.source))) ||
+    typeof state.cursor !== "number" || !Number.isSafeInteger(state.cursor) || state.cursor < 0 ||
+    !nullableDate(state.updated) || typeof hosts !== "object" || hosts === null || Array.isArray(hosts) ||
+    Object.keys(hosts).length > 1000 ||
+    !Object.entries(hosts).every(([host, row]) => /^[a-z0-9.-]{1,253}$/.test(host) && isEndpointObservation(row))) {
+    throw new Error("Invalid TLS state")
+  }
+  return value as TlsStateFile
+}
+
+export function encodeTlsState(state: TlsStateFile): string {
+  const hosts = Object.fromEntries(Object.keys(state.hosts).sort().map((host) => [host, state.hosts[host]]))
+  return `${JSON.stringify({ ...state, hosts }, null, 2)}\n`
+}
+
+/** The Worker skips hosts that only answer the native runner. */
+export function workerOwnsHost(state: TlsStateFile, host: string) {
+  return state.hosts[host]?.runner !== "local-runner"
+}

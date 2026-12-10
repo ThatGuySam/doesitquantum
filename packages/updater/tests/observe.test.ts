@@ -125,20 +125,20 @@ test("runs the Stripe preference fixture through the Worker socket contract", as
   const seen: number[] = []
   let closed = false
   const connect = workerTlsConnect((address, options) => {
-    expect(address).toEqual({ hostname: host, port: 443 })
+    expect(address).toEqual({ hostname: "8.8.8.8", port: 443 })
     expect(options.secureTransport).toBe("off")
     return {
       readable: new ReadableStream({
         start(controller) { controller.enqueue(mixed); controller.close() },
       }),
       writable: new WritableStream({ write(chunk) { seen.push(chunk[0]!) } }),
-      opened: Promise.resolve({ remoteAddress: "192.0.2.1" }),
+      opened: Promise.resolve({ remoteAddress: "8.8.8.8" }),
       closed: Promise.resolve(),
       close: async () => { closed = true },
     }
-  })
+  }, async () => "8.8.8.8", new Set([host]))
   expect(await exchangeHello(connect, host, 443, "preference")).toEqual({
-    answer: { kind: "hrr", group: 0x001d, version: "1.3" }, sent: true, remoteAddress: "192.0.2.1",
+    answer: { kind: "hrr", group: 0x001d, version: "1.3" }, sent: true, remoteAddress: "8.8.8.8",
   })
   expect(seen).toEqual([0x16, 0x15])
   expect(closed).toBe(true)
@@ -152,7 +152,7 @@ test("aborts a pending Worker socket and never writes a ClientHello", async () =
     readable: new ReadableStream(),
     writable: new WritableStream({ write() { throw new Error("unexpected write") } }),
     close: async () => { closed = true },
-  }))
+  }), async () => "8.8.8.8", new Set([host]))
   const result = await exchangeHello(connect, host, 443, "preference", 25)
   expect(result).toMatchObject({ answer: { kind: "timeout" }, sent: false })
   expect(closed).toBe(true)

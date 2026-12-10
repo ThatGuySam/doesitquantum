@@ -1,5 +1,5 @@
 import type { TlsConnect } from "../../../cli/src/tls-hello"
-import { probeHostname } from "./observations"
+import { isPublicProbeAddress, vetProbeTarget } from "./probe-address"
 
 interface WorkerSocket {
   readable: ReadableStream<Uint8Array>
@@ -9,15 +9,18 @@ interface WorkerSocket {
   close: () => Promise<void>
 }
 
-type Connect = (address: { hostname: string; port: number }, options: { secureTransport: "off" }) => WorkerSocket
+export type WorkerConnect = (address: { hostname: string; port: number }, options: { secureTransport: "off" }) => WorkerSocket
+export type ResolveAddress = (host: string, signal: AbortSignal) => Promise<string>
 
-export function workerTlsConnect(connect: Connect): TlsConnect {
+// Resolve and vet before connecting, then connect to the vetted address so a second lookup cannot change it.
+export function workerTlsConnect(connect: WorkerConnect, resolve: ResolveAddress, reviewed: ReadonlySet<string>): TlsConnect {
   return async (hostname, port, signal) => {
     signal.throwIfAborted()
-    if (!probeHostname(hostname) || !Number.isInteger(port) || port < 1 || port > 65535) {
-      throw new Error("Worker probe requires a reviewed DNS hostname and TCP port")
-    }
-    const socket = connect({ hostname, port }, { secureTransport: "off" })
+    vetProbeTarget(hostname, port, reviewed)
+    const address = await resolve(hostname, signal)
+    signal.throwIfAborted()
+    if (!isPublicProbeAddress(address)) throw new Error("TLS observation needs a public address")
+    const socket = connect({ hostname: address, port }, { secureTransport: "off" })
     void socket.closed.catch(() => {})
     const close = () => { void socket.close().catch(() => {}) }
     let abort: () => void = close
@@ -30,8 +33,8 @@ export function workerTlsConnect(connect: Connect): TlsConnect {
       if (signal.aborted) abort()
     })
     try {
-      const { remoteAddress } = await Promise.race([socket.opened, cancelled])
-      return { readable: socket.readable, writable: socket.writable, remoteAddress: remoteAddress ?? null, close }
+      await Promise.race([socket.opened, cancelled])
+      return { readable: socket.readable, writable: socket.writable, remoteAddress: address, close }
     } catch (error) {
       if (!signal.aborted) close()
       throw error

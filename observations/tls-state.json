@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "source": null,
+  "cursor": 0,
+  "updated": "2026-12-10",
+  "hosts": {
+    "api.cloudflare.com": {
+      "cadence": "daily",
+      "runner": "worker",
+      "last_checked": "2026-12-10",
+      "preference": "unconfirmed",
+      "confirmed_since": null,
+      "classical_since": null,
+      "cadence_restored": null,
+      "vantages": []
+    },
+    "api.github.com": {
+      "cadence": "daily",
+      "runner": "worker",
+      "last_checked": "2026-12-10",
+      "preference": "unconfirmed",
+      "confirmed_since": null,
+      "classical_since": null,
+      "cadence_restored": null,
+      "vantages": []
+    },
+    "api.linear.app": {
+      "cadence": "daily",
+      "runner": "worker",
+      "last_checked": "2026-12-10",
+      "preference": "unconfirmed",
+      "confirmed_since": null,
+      "classical_since": null,
+      "cadence_restored": null,
+      "vantages": []
+    },
+    "api.stripe.com": {
+      "cadence": "daily",
+      "runner": "worker",
+      "last_checked": "2026-12-10",
+      "preference": "unconfirmed",
+      "confirmed_since": null,
+      "classical_since": null,
+      "cadence_restored": null,
+      "vantages": []
+    },
+    "art-aesthetic-computer.sfo3.cdn.digitaloceanspaces.com": {
+      "cadence": "daily",
+      "runner": "worker",
+      "last_checked": "2026-12-10",
+      "preference": "unconfirmed",
+      "confirmed_since": null,
+      "classical_since": null,
+      "cadence_restored": null,
+      "vantages": []
+    },
+    "checkout.stripe.com": {
+      "cadence": "daily",
+      "runner": "worker",
+      "last_checked": "2026-12-10",
+      "preference": "unconfirmed",
+      "confirmed_since": null,
+      "classical_since": null,
+      "cadence_restored": null,
+      "vantages": []
+    },
+    "files.pythonhosted.org": {
+      "cadence": "daily",
+      "runner": "worker",
+      "last_checked": "2026-12-10",
+      "preference": "unconfirmed",
+      "confirmed_since": null,
+      "classical_since": null,
+      "cadence_restored": null,
+      "vantages": []
+    },
+    "firstdeploy-demo.onrender.com": {
+      "cadence": "daily",
+      "runner": "worker",
+      "last_checked": "2026-12-10",
+      "preference": "unconfirmed",
+      "confirmed_since": null,
+      "classical_since": null,
+      "cadence_restored": null,
+      "vantages": []
+    },
+    "github.com": {
+      "cadence": "daily",
+      "runner": "worker",
+      "last_checked": "2026-12-10",
+      "preference": "unconfirmed",
+      "confirmed_since": null,
+      "classical_since": null,
+      "cadence_restored": null,
+      "vantages": []
+    },
+    "index.crates.io": {
+      "cadence": "daily",
+      "runner": "worker",
+      "last_checked": "2026-12-10",
+      "preference": "unconfirmed",
+      "confirmed_since": null,
+      "classical_since": null,
+      "cadence_restored": null,
+      "vantages": []
+    },
+    "js.stripe.com": {
+      "cadence": "daily",
+      "runner": "worker",
+      "last_checked": "2026-12-10",
+      "preference": "unconfirmed",
+      "confirmed_since": null,
+      "classical_since": null,
+      "cadence_restored": null,
+      "vantages": []
+    },
+    "kms.us-east-1.amazonaws.com": {
+      "cadence": "daily",
+      "runner": "worker",
+      "last_checked": "2026-12-10",
+      "preference": "unconfirmed",
+      "confirmed_since": null,
+      "classical_since": null,
+      "cadence_restored": null,
+      "vantages": []
+    },
+    "management.azure.com": {
+      "cadence": "daily",
+      "runner": "worker",
+      "last_checked": "2026-12-10",
+      "preference": "unconfirmed",
+      "confirmed_since": null,
+      "classical_since": null,
+      "cadence_restored": null,
+      "vantages": []
+    },
+    "mars-ticket-to-pr-console-6ms2v.ondigitalocean.app": {
+      "cadence": "daily",
+      "runner": "worker",
+      "last_checked": "2026-12-10",
+      "preference": "unconfirmed",
+      "confirmed_since": null,
+      "classical_since": null,
+      "cadence_restored": null,
+      "vantages": []
+    },
+    "proxy.golang.org": {
+      "cadence": "daily",
+      "runner": "worker",
+      "last_checked": "2026-12-10",
+      "preference": "unconfirmed",
+      "confirmed_since": null,
+      "classical_since": null,
+      "cadence_restored": null,
+      "vantages": []
+    },
+    "pypi.org": {
+      "cadence": "daily",
+      "runner": "worker",
+      "last_checked": "2026-12-10",
+      "preference": "unconfirmed",
+      "confirmed_since": null,
+      "classical_since": null,
+      "cadence_restored": null,
+      "vantages": []
+    },
+    "registry-1.docker.io": {
+      "cadence": "daily",
+      "runner": "worker",
+      "last_checked": "2026-12-10",
+      "preference": "unconfirmed",
+      "confirmed_since": null,
+      "classical_since": null,
+      "cadence_restored": null,
+      "vantages": []
+    },
+    "registry.npmjs.org": {
+      "cadence": "daily",
+      "runner": "worker",
+      "last_checked": "2026-12-10",
+      "preference": "unconfirmed",
+      "confirmed_since": null,
+      "classical_since": null,
+      "cadence_restored": null,
+      "vantages": []
+    },
+    "rubygems.org": {
+      "cadence": "daily",
+      "runner": "worker",
+      "last_checked": "2026-12-10",
+      "preference": "unconfirmed",
+      "confirmed_since": null,
+      "classical_since": null,
+      "cadence_restored": null,
+      "vantages": []
+    },
+    "s3tables.us-east-2.amazonaws.com": {
+      "cadence": "daily",
+      "runner": "worker",
+      "last_checked": "2026-12-10",
+      "preference": "unconfirmed",
+      "confirmed_since": null,
+      "classical_since": null,
+      "cadence_restored": null,
+      "vantages": []
+    },
+    "storage.googleapis.com": {
+      "cadence": "daily",
+      "runner": "worker",
+      "last_checked": "2026-12-10",
+      "preference": "unconfirmed",
+      "confirmed_since": null,
+      "classical_since": null,
+      "cadence_restored": null,
+      "vantages": []
+    }
+  }
+}

@@ -6,6 +6,7 @@ Run `bun run update` from the catalog checkout. The `diq-update` executable expo
 | --- | --- |
 | `update versions [--ecosystem E]` | Proposes version changes and refreshes check dates older than 30 days. |
 | `update observe --state DIR [--initial]` | Measures early TLS group selection at reviewed endpoints. Pass a durable, private claim directory. A standard run selects the current UTC hour. A one-time initial pass starts at the first reviewed host. |
+| `update observe --import URL` | Reads new rows from the observer Worker's `/v1/observations` endpoint since the stored cursor and proposes the log appends, flags and `observations/tls-state.json`. Any row outside the reviewed contract fails the run. |
 | `update digest --since 24h [--format markdown\|text\|html]` | Renders a roundup of catalog changes, new flags and TLS observations in a UTC window. |
 | `update dependencies [--ecosystem E]` | Proposes fresh registry declarations for the stored package version and Homebrew declarations for mapped tools. |
 | `discover packages --registry E [--count N]` | Proposes up to 100 new packages by default and a snapshot of up to 300 ranks. |
@@ -92,11 +93,30 @@ Apply `append-observations` to keep each dated receipt, including repeated outco
 
 The early TLS probe stops before authentication. The export reports the resulting `tls_observations` alongside the catalog assessment. Capability changes require evidence for the assessed scope, including completed, authenticated measurements for observation-led TLS claims. Explicit Worker connection blocks or repeated Worker-only connection failures with a tiki response are recorded as `local-runner` in the observation state.
 
+### Import from the observer Worker
+
+`update observe --import https://OBSERVER/v1/observations` pages through rows
+newer than the cursor in `observations/tls-state.json` (restarting at zero if
+the origin changes). Each page must contain exactly `observations`, `cursor`
+and `more`, at most 200 rows and 1 MB. Each row must pass the observation
+schema, name a reviewed host on port 443, come from a `cf-worker:XXX` vantage
+with a pinned 40-character updater revision, carry no catalog entries and no
+`completed_authenticated` kind, and have a timestamp within the last 45 days
+and no more than five minutes ahead. One bad row fails the whole run. Rows for
+opted-out hosts are skipped. Appends are idempotent. `src/import-run.ts`
+imports and applies in one step for the scheduled workflow and exits non-zero
+when any proposal does not apply.
+
+Automatic status changes need `completed_authenticated` rows, which nothing
+produces yet. Early-flight rows only drive cadence, flags and the export. See
+CONTRIBUTING.md for the full rule.
+
 ### Run from a Worker Workflow
 
-A Workflow can import `updateSignals`, `observeTls`, `observeConfig`, and `workerTlsConnect`
-from the updater. Pass `workerTlsConnect(connect)` with `connect` from `cloudflare:sockets`
-inside the scheduled handler. Give the hourly TLS step the trigger's timestamp as
+A Workflow can import `updateSignals`, `observeTls`, `parseObserveConfig`, `dohResolver` and
+`workerTlsConnect` from the updater. Pass `workerTlsConnect(connect, dohResolver(fetch), reviewedHosts)`
+with `connect` from `cloudflare:sockets` inside the scheduled handler. It refuses unreviewed names,
+ports other than 443 and any host with a non-public DNS answer, then dials the vetted address. Give the hourly TLS step the trigger's timestamp as
 `scheduledAt` so queue delays use the intended UTC slot. Use a durable, atomic claim
 keyed by hostname and UTC date across retries and runners, and keep signal state in
 durable storage. Apply the emitted changes through the normal validation gates.

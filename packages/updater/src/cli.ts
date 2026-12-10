@@ -11,7 +11,7 @@ import { ADDITIONAL_APP_STORES, discoverStoreApps } from "./core/commands/discov
 import { APP_STORES } from "./core/sources/apple"
 import { CITED_ECOSYSTEMS } from "./core/sources/cited"
 import { digestLocal } from "./digest-local"
-import { observeLocal } from "./observe-local"
+import { importLocal, observeLocal } from "./observe-local"
 import { applyJsonl, readCatalog } from "./local"
 
 const root = join(import.meta.dir, "../../..")
@@ -27,6 +27,7 @@ Usage
   diq-update update digest --since 24h [--end ISO] [--format markdown|text|html | --proposals] [--out FILE]
   diq-update update signals [--id ID] [--limit N] [--state FILE] [--out FILE]
   diq-update update observe --state DIR [--initial] [--implementation ts-raw@VERSION] [--out FILE]
+  diq-update update observe --import https://OBSERVER/v1/observations [--date YYYY-MM-DD] [--out FILE]
   diq-update update dependencies [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
   diq-update discover packages --registry E [--count N] [--limit N] [--cursor RANK] [--out FILE] [--date YYYY-MM-DD]
   diq-update discover images [--image NAME] [--limit N] [--cursor OFFSET] [--out FILE] [--date YYYY-MM-DD]
@@ -54,7 +55,7 @@ async function main(args: string[]): Promise<number> {
     options: {
       "generated-docs": { type: "boolean" },
       "dry-run": { type: "boolean" }, date: { type: "string" }, help: { type: "boolean", short: "h" },
-      open: { type: "boolean" }, initial: { type: "boolean" }, state: { type: "string" }, implementation: { type: "string" },
+      open: { type: "boolean" }, initial: { type: "boolean" }, import: { type: "string" }, state: { type: "string" }, implementation: { type: "string" },
       since: { type: "string" }, end: { type: "string" }, format: { type: "string" }, proposals: { type: "boolean" },
       id: { type: "string" }, ecosystem: { type: "string" }, registry: { type: "string" }, store: { type: "string" }, country: { type: "string" },
       image: { type: "string" }, count: { type: "string" }, limit: { type: "string" }, cursor: { type: "string" }, out: { type: "string" },
@@ -77,7 +78,7 @@ async function main(args: string[]): Promise<number> {
     "classify dev-tools": ["date", "out"],
     "update digest": ["since", "end", "format", "proposals", "out"],
     "update signals": ["id", "limit", "state", "out"],
-    "update observe": ["state", "initial", "implementation", "out"],
+    "update observe": ["state", "initial", "implementation", "import", "date", "out"],
     "update versions": ["date", "dry-run", "ecosystem", "cursor", "limit", "out"],
     "update dependencies": ["date", "dry-run", "ecosystem", "cursor", "limit", "out"],
     "discover packages": ["date", "dry-run", "registry", "count", "cursor", "limit", "out"],
@@ -135,7 +136,14 @@ async function main(args: string[]): Promise<number> {
     }
     return exit
   }
+  if (route === "update observe" && values.import !== undefined) {
+    if (values.state || values.initial || values.implementation) throw new Error(HELP)
+    const date = values.date ?? new Date().toISOString().slice(0, 10)
+    if (!calendarDate(date)) throw new Error("Use --date YYYY-MM-DD")
+    return writeResult(await importLocal(root, values.import, date), values.out)
+  }
   if (route === "update observe") {
+    if (values.date) throw new Error(HELP)
     const implementation = values.implementation ?? "ts-raw@1"
     if (!values.state || !/^ts-raw@[a-z0-9.-]+$/.test(implementation)) throw new Error(HELP)
     return writeResult(await observeLocal(root, values.state, values.initial ?? false, implementation), values.out)
