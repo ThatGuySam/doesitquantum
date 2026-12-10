@@ -568,9 +568,9 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [google.golang.org/genproto](catalog/go/google.golang.org/genproto.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [actionview](catalog/rubygems/actionview.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [crypto-common](catalog/crates/crypto-common.md) | ➖ | ➖ | ➖ | The crate defines shared traits and types for cryptographic… |
+| [net-protocol](catalog/rubygems/net-protocol.md) | ❓ | ❓ | ❓ | The package supplies shared socket I/O and TLS helpers to n… |
 | [jmespath](catalog/rubygems/jmespath.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [thor](catalog/rubygems/thor.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [net-protocol](catalog/rubygems/net-protocol.md) | ❓ | ❓ | ❓ | The package supplies shared socket I/O and TLS helpers to n… |
 | [github.com/gorilla/websocket](catalog/go/github.com/gorilla/websocket.md) | ❓ | ❓ | ❓ | Check Go net/http and crypto/tls for WSS for the effective … |
 | [bytes](catalog/crates/bytes.md) | ➖ | ➖ | ➖ | The crate provides byte buffers and interfaces for manipula… |
 | [sha2](catalog/crates/sha2.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |

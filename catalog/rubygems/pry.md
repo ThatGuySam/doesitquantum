@@ -7,9 +7,9 @@ latest_known_version_source: https://rubygems.org/api/v1/gems/pry.json
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The gem provides an interactive console for inspecting local Ruby code.
 aliases: []
 registry: rubygems/pry
 dependencies:
@@ -36,29 +36,39 @@ vendor: "pry"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://rubygems.org/api/v1/gems/pry.json"
-      title: "RubyGems publisher metadata for pry"
+    - url: https://rubygems.org/api/v1/gems/pry.json
+      title: RubyGems publisher metadata for pry
       published: null
-      accessed: "2026-12-03"
-      quote: "Pry is a runtime developer console and IRB alternative with powerful introspection capabilities. Pry aims to be more than an IRB replacement."
+      accessed: 2026-12-03
+      quote: Pry is a runtime developer console and IRB alternative with powerful introspection capabilities. Pry aims to be more than an IRB replacement.
+    - url: https://rubygems.org/api/v2/rubygems/pry/versions/0.16.1.json
+      title: RubyGems publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: Pry is a runtime developer console and IRB alternative with powerful
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://rubygems.org/api/v1/gems/pry.json"
-      title: "RubyGems publisher metadata for pry"
+    - url: https://rubygems.org/api/v1/gems/pry.json
+      title: RubyGems publisher metadata for pry
       published: null
-      accessed: "2026-12-03"
-      quote: "Pry is a runtime developer console and IRB alternative with powerful introspection capabilities. Pry aims to be more than an IRB replacement."
+      accessed: 2026-12-03
+      quote: Pry is a runtime developer console and IRB alternative with powerful introspection capabilities. Pry aims to be more than an IRB replacement.
+    - url: https://rubygems.org/api/v2/rubygems/pry/versions/0.16.1.json
+      title: RubyGems publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: Pry is a runtime developer console and IRB alternative with powerful
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 

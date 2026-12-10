@@ -7,9 +7,9 @@ latest_known_version_source: https://rubygems.org/api/v1/gems/rubocop-ast.json
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The gem provides Ruby syntax tree nodes and pattern matching.
 aliases: []
 registry: rubygems/rubocop-ast
 dependencies:
@@ -41,29 +41,39 @@ vendor: "rubocop"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://rubygems.org/api/v1/gems/rubocop-ast.json"
-      title: "RubyGems publisher metadata for rubocop-ast"
+    - url: https://rubygems.org/api/v1/gems/rubocop-ast.json
+      title: RubyGems publisher metadata for rubocop-ast
       published: null
-      accessed: "2026-12-03"
-      quote: "RuboCop's Node and NodePattern classes."
+      accessed: 2026-12-03
+      quote: RuboCop's Node and NodePattern classes.
+    - url: https://rubygems.org/api/v2/rubygems/rubocop-ast/versions/1.54.0.json
+      title: RubyGems publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: RuboCop's Node and NodePattern classes.
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://rubygems.org/api/v1/gems/rubocop-ast.json"
-      title: "RubyGems publisher metadata for rubocop-ast"
+    - url: https://rubygems.org/api/v1/gems/rubocop-ast.json
+      title: RubyGems publisher metadata for rubocop-ast
       published: null
-      accessed: "2026-12-03"
-      quote: "RuboCop's Node and NodePattern classes."
+      accessed: 2026-12-03
+      quote: RuboCop's Node and NodePattern classes.
+    - url: https://rubygems.org/api/v2/rubygems/rubocop-ast/versions/1.54.0.json
+      title: RubyGems publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: RuboCop's Node and NodePattern classes.
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 

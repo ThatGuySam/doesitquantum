@@ -7,9 +7,9 @@ latest_known_version_source: https://rubygems.org/api/v1/gems/rubocop.json
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The gem analyzes and formats Ruby source files.
 aliases: []
 registry: rubygems/rubocop
 dependencies:
@@ -71,29 +71,39 @@ vendor: "rubocop"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://rubygems.org/api/v1/gems/rubocop.json"
-      title: "RubyGems publisher metadata for rubocop"
+    - url: https://rubygems.org/api/v1/gems/rubocop.json
+      title: RubyGems publisher metadata for rubocop
       published: null
-      accessed: "2026-12-03"
-      quote: "RuboCop is a Ruby code style checking and code formatting tool. It aims to enforce the community-driven Ruby Style Guide."
+      accessed: 2026-12-03
+      quote: RuboCop is a Ruby code style checking and code formatting tool. It aims to enforce the community-driven Ruby Style Guide.
+    - url: https://rubygems.org/api/v2/rubygems/rubocop/versions/1.93.0.json
+      title: RubyGems publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: RuboCop is a Ruby code style checking and code formatting tool.
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://rubygems.org/api/v1/gems/rubocop.json"
-      title: "RubyGems publisher metadata for rubocop"
+    - url: https://rubygems.org/api/v1/gems/rubocop.json
+      title: RubyGems publisher metadata for rubocop
       published: null
-      accessed: "2026-12-03"
-      quote: "RuboCop is a Ruby code style checking and code formatting tool. It aims to enforce the community-driven Ruby Style Guide."
+      accessed: 2026-12-03
+      quote: RuboCop is a Ruby code style checking and code formatting tool. It aims to enforce the community-driven Ruby Style Guide.
+    - url: https://rubygems.org/api/v2/rubygems/rubocop/versions/1.93.0.json
+      title: RubyGems publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: RuboCop is a Ruby code style checking and code formatting tool.
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 

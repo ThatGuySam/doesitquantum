@@ -7,9 +7,9 @@ latest_known_version_source: https://rubygems.org/api/v1/gems/mime-types.json
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The gem maps MIME media types using a bundled registry.
 aliases: []
 registry: rubygems/mime-types
 dependencies:
@@ -31,29 +31,39 @@ vendor: "mime-types"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://rubygems.org/api/v1/gems/mime-types.json"
-      title: "RubyGems publisher metadata for mime-types"
+    - url: https://rubygems.org/api/v1/gems/mime-types.json
+      title: RubyGems publisher metadata for mime-types
       published: null
-      accessed: "2026-12-03"
-      quote: "The mime-types library provides a library and registry for information about MIME content type definitions. It can be used to determine defined"
+      accessed: 2026-12-03
+      quote: The mime-types library provides a library and registry for information about MIME content type definitions. It can be used to determine defined
+    - url: https://rubygems.org/api/v2/rubygems/mime-types/versions/3.7.1.json
+      title: RubyGems publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: The mime-types library provides a library and registry for information about
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://rubygems.org/api/v1/gems/mime-types.json"
-      title: "RubyGems publisher metadata for mime-types"
+    - url: https://rubygems.org/api/v1/gems/mime-types.json
+      title: RubyGems publisher metadata for mime-types
       published: null
-      accessed: "2026-12-03"
-      quote: "The mime-types library provides a library and registry for information about MIME content type definitions. It can be used to determine defined"
+      accessed: 2026-12-03
+      quote: The mime-types library provides a library and registry for information about MIME content type definitions. It can be used to determine defined
+    - url: https://rubygems.org/api/v2/rubygems/mime-types/versions/3.7.1.json
+      title: RubyGems publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: The mime-types library provides a library and registry for information about
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 

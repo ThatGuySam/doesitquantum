@@ -41,6 +41,12 @@ dependencies:
     usage: runtime
     source: https://rubygems.org/api/v2/rubygems/mini_magick/versions/5.4.1.json
     basis: declared
+  - target: rubygems/net-http
+    constraint: MiniMagick 5.4.1 Image.open with an HTTPS URL through Ruby OpenURI and Net::HTTP
+    basis: inferred
+    phase: runtime
+    usage: possible
+    source: https://raw.githubusercontent.com/minimagick/minimagick/v5.4.1/lib/mini_magick/image.rb
 ---
 
 MiniMagick::Image.open accepts URLs and downloads them through Ruby's open-uri.

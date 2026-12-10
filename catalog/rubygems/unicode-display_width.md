@@ -7,9 +7,9 @@ latest_known_version_source: https://rubygems.org/api/v1/gems/unicode-display_wi
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The gem calculates the display width of Unicode strings.
 aliases: []
 registry: rubygems/unicode-display_width
 dependencies:
@@ -26,29 +26,39 @@ vendor: "janlelis"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://rubygems.org/api/v1/gems/unicode-display_width.json"
-      title: "RubyGems publisher metadata for unicode-display_width"
+    - url: https://rubygems.org/api/v1/gems/unicode-display_width.json
+      title: RubyGems publisher metadata for unicode-display_width
       published: null
-      accessed: "2026-12-03"
+      accessed: 2026-12-03
+      quote: "[Unicode 18.0.0] Determines the monospace display width of a string using EastAsianWidth.txt, Unicode general category, Emoji specification, and other data."
+    - url: https://rubygems.org/api/v2/rubygems/unicode-display_width/versions/3.3.0.json
+      title: RubyGems publisher metadata
+      published: null
+      accessed: 2026-12-10
       quote: "[Unicode 18.0.0] Determines the monospace display width of a string using EastAsianWidth.txt, Unicode general category, Emoji specification, and other data."
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://rubygems.org/api/v1/gems/unicode-display_width.json"
-      title: "RubyGems publisher metadata for unicode-display_width"
+    - url: https://rubygems.org/api/v1/gems/unicode-display_width.json
+      title: RubyGems publisher metadata for unicode-display_width
       published: null
-      accessed: "2026-12-03"
+      accessed: 2026-12-03
+      quote: "[Unicode 18.0.0] Determines the monospace display width of a string using EastAsianWidth.txt, Unicode general category, Emoji specification, and other data."
+    - url: https://rubygems.org/api/v2/rubygems/unicode-display_width/versions/3.3.0.json
+      title: RubyGems publisher metadata
+      published: null
+      accessed: 2026-12-10
       quote: "[Unicode 18.0.0] Determines the monospace display width of a string using EastAsianWidth.txt, Unicode general category, Emoji specification, and other data."
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 
