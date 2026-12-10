@@ -1,5 +1,6 @@
 import { assessEntry } from "../packages/cli/src/verdict"
 import { compareVersions } from "../packages/cli/src/version"
+import { dependencySummary } from "./dependencies"
 import type { Entry } from "./schema"
 
 export type AsOf =
@@ -38,6 +39,11 @@ export function as_of(entry: Entry): AsOf {
     : { version: null, basis: "unknown" }
 }
 
-export function publicEntry(entry: Entry) {
-  return { ...entry, as_of: as_of(entry), overall_status: assessEntry(entry).overallStatus }
+export function publicEntry(entry: Entry, byKey: ReadonlyMap<string, Entry>) {
+  return {
+    ...entry,
+    as_of: as_of(entry),
+    overall_status: assessEntry(entry).overallStatus,
+    dependency_summary: dependencySummary(entry, byKey),
+  }
 }

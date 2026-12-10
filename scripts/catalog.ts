@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { publicEntry } from "./as-of"
+import { dependencyIndex } from "./dependencies"
 import { duplicateMatches, duplicateProblems } from "./duplicates"
 import { checkChangelog } from "./changelog"
 import { mergeProducts } from "./merge"
@@ -27,7 +28,8 @@ try {
   } else if (merge) {
     console.log(JSON.stringify(mergeProducts(root, items, args[1] ?? "", args[0] === "--apply"), null, 2))
   } else if (command === "convert") {
-    console.log(JSON.stringify(items.map(({ entry }) => publicEntry(entry)), null, 2))
+    const byKey = dependencyIndex(items.map(({ entry }) => entry))
+    console.log(JSON.stringify(items.map(({ entry }) => publicEntry(entry, byKey)), null, 2))
   } else {
     const older = items.filter(({ entry }) => entry.schema_version !== 3)
     if (older.length) throw new Error(older.map(({ path }) => `${path}: use schema_version 3`).join("\n"))

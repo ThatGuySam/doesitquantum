@@ -1,6 +1,6 @@
 import { assessCapability } from "../packages/cli/src/evidence"
 import type { DependencyAssessment, DirectDependency } from "./product"
-import { statusAtVersion } from "../packages/cli/src/verdict"
+import { assessEntry, statusAtVersion } from "../packages/cli/src/verdict"
 import type { Entry, Status } from "./schema"
 
 const rank: Record<Status, number> = {
@@ -8,6 +8,55 @@ const rank: Record<Status, number> = {
 }
 
 type WaitingOn = DependencyAssessment["waiting_on"][number]
+
+function hasObservedBasis(edge: DirectDependency): boolean {
+  return edge.basis === undefined || edge.basis === "declared" || edge.basis === "bundled-observed"
+}
+
+function dependencyRoutes(entries: Entry[]): Map<string, Entry> {
+  const byKey = new Map<string, Entry>()
+  for (const entry of entries) {
+    byKey.set(`${entry.ecosystem}/${entry.id}`, entry)
+    for (const key of entry.aliases ?? []) byKey.set(key, entry)
+    for (const version of entry.versions ?? []) {
+      if (version.registry) byKey.set(version.registry, entry)
+    }
+  }
+  return byKey
+}
+
+function registryCoordinates(entries: Entry[]): Map<string, Entry> {
+  const byCoordinate = new Map<string, Entry>()
+  for (const entry of entries) {
+    if (entry.registry) byCoordinate.set(entry.registry, entry)
+  }
+  return byCoordinate
+}
+
+export function dependencyIndex(entries: Entry[]): Map<string, Entry> {
+  return new Map([...dependencyRoutes(entries), ...registryCoordinates(entries)])
+}
+
+export function dependencySummary(entry: Entry, byKey: ReadonlyMap<string, Entry>): {
+  state: "found" | "none-found" | "not-checked"
+  text: string
+} {
+  const dependencies = entry.dependencies?.filter(hasObservedBasis)
+  if (!dependencies || (!dependencies.length && entry.dependencies?.length)) {
+    return { state: "not-checked", text: "Dependencies have not been checked yet." }
+  }
+  const names = new Set<string>()
+  for (const edge of dependencies) {
+    const target = byKey.get(edge.target)
+    if (target && target.applicability?.value !== "not-applicable" && assessEntry(target).overallStatus === "not-pq") {
+      names.add(target.name)
+    }
+  }
+  if (names.size) {
+    return { state: "found", text: `Quantum-vulnerable dependencies: ${[...names].sort().join(", ")}.` }
+  }
+  return { state: "none-found", text: "No quantum-vulnerable dependencies have been found yet." }
+}
 
 function ownStatus(entry: Entry): Status {
   const exchange = assessCapability(entry, entry.key_exchange).status
@@ -37,7 +86,7 @@ function registryFinding(edge: DirectDependency, target: Entry | undefined): Wai
   const historicCoordinate = target?.versions?.some((item) =>
     item.registry === edge.target && item.registry !== target?.registry)
   const installed = archive?.version ?? (historicCoordinate ? null : target?.latest_known_version)
-  const bound = edge.usage === "runtime" && version &&
+  const bound = hasObservedBasis(edge) && edge.usage === "runtime" && version &&
     installed && version === installed.replace(/^v/, "") ? installed : null
   let status: Status = "needs-info"
   if (bound && target) {
@@ -61,10 +110,8 @@ function registryFinding(edge: DirectDependency, target: Entry | undefined): Wai
 }
 
 export function applyDependencyAssessments(entries: Entry[]) {
-  const byKey = new Map<string, Entry>(entries.flatMap((entry) =>
-    [`${entry.ecosystem}/${entry.id}`, ...(entry.aliases ?? []), ...(entry.versions ?? []).flatMap(({ registry }) =>
-      registry ? [registry] : [])].map((key) => [key, entry] as const)))
-  const byCoordinate = new Map(entries.flatMap((entry) => entry.registry ? [[entry.registry, entry]] : []))
+  const byKey = dependencyRoutes(entries)
+  const byCoordinate = registryCoordinates(entries)
   const inherited = entries.filter((entry) =>
     entry.applicability?.value === "applicable" && entry.applicability.reason_code !== "direct" &&
     entry.key_exchange.status === "not-applicable" && entry.signatures.status === "not-applicable")

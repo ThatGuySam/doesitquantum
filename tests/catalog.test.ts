@@ -1,11 +1,12 @@
 import { describe, expect, test } from "bun:test"
 import { assessCells, assessAdditionalScopes, type Scope } from "../scripts/assessment"
-import { as_of } from "../scripts/as-of"
-import { applyDependencyAssessments } from "../scripts/dependencies"
+import { as_of, publicEntry } from "../scripts/as-of"
+import { applyDependencyAssessments, dependencyIndex, dependencySummary } from "../scripts/dependencies"
 import { duplicateMatches } from "../scripts/duplicates"
 import { checkStatusChanges } from "../scripts/changelog"
 import { entryFile, loadMarkdownCatalog, parseEntry, validateRelationships } from "../scripts/markdown"
 import { generateCatalogDocs, generateReadme } from "../scripts/readme"
+import { checkRegistryMetadata, type DirectDependency } from "../scripts/product"
 import type { Entry } from "../scripts/schema"
 
 const entry: Entry = {
@@ -38,6 +39,39 @@ const entry: Entry = {
 function document(value: Entry = entry, extra: Record<string, unknown> = {}): string {
   return `---\n${JSON.stringify({ schema_version: value.scopes ? 2 : 1, ...value, ...extra })}\n---\n\n${value.summary}\n`
 }
+
+test("exports the three dependency summary states", () => {
+  const target: Entry = {
+    ...entry, id: "legacy", name: "Legacy TLS", registry: "npm/legacy-tls",
+    key_exchange: { ...entry.key_exchange, status: "not-pq", since_version: null },
+  }
+  const byKey = dependencyIndex([target])
+  const edge: DirectDependency = {
+    target: "npm/legacy-tls", constraint: "*", source: "https://example.com/metadata", usage: "runtime",
+  }
+  const none = { state: "none-found", text: "No quantum-vulnerable dependencies have been found yet." }
+  const unchecked = { state: "not-checked", text: "Dependencies have not been checked yet." }
+  expect(dependencySummary(entry, byKey)).toEqual(unchecked)
+  expect(dependencySummary({ ...entry, dependencies: [] }, byKey)).toEqual(none)
+  expect(dependencySummary({ ...entry, dependencies: [{ ...edge, target: "npm/unlisted" }] }, byKey)).toEqual(none)
+  for (const basis of ["inferred", "fingerprint-matched"] as const) {
+    expect(dependencySummary({ ...entry, dependencies: [{ ...edge, basis, usage: "possible" }] }, byKey))
+      .toEqual(unchecked)
+  }
+  expect(publicEntry({ ...entry, dependencies: [edge, edge] }, byKey).dependency_summary).toEqual({
+    state: "found", text: "Quantum-vulnerable dependencies: Legacy TLS.",
+  })
+})
+
+test("validates dependency basis metadata while keeping the legacy default", () => {
+  const edge = { target: "npm/test", constraint: "*", usage: "possible", source: "https://example.com/metadata" }
+  const problems: string[] = []
+  checkRegistryMetadata({ dependencies: [edge, { ...edge, basis: "bundled-observed" }] }, problems)
+  expect(problems).toEqual([])
+  checkRegistryMetadata({ dependencies: [{ ...edge, basis: "unsupported" }] }, problems)
+  expect(problems).toHaveLength(1)
+  expect(problems[0]).toContain("basis")
+})
 
 describe("Markdown catalog", () => {
   test("converts every structured field, including the precise source quote", () => {

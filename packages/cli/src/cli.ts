@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process"
 import { isIP } from "node:net"
 import { resolve } from "node:path"
 import { as_of, publicEntry } from "../../../scripts/as-of"
+import { dependencyIndex, dependencySummary } from "../../../scripts/dependencies"
 import { loadEntries } from "./data"
 import { runObserve } from "./observe"
 import { probeSsh } from "./probe-ssh"
@@ -51,7 +52,7 @@ function splitHost(target: string, fallbackPort: number): { host: string; port: 
   return { host, port }
 }
 
-function describe(entry: Entry): string {
+function describe(entry: Entry, byKey: ReadonlyMap<string, Entry>): string {
   const algorithmEntry = entry.kind === "algorithm"
   const { status, fullyPostQuantum, keyExchange, signatures } = assessEntry(entry, algorithmEntry ? "the standards body" : undefined)
   const basis = entry.dependency_assessment ? "dependencies" :
@@ -62,6 +63,7 @@ function describe(entry: Entry): string {
   if (entry.schema_version === 3 && !algorithmEntry) lines.push(`  As of ${as_of(entry).version ?? "unknown"}`)
   if (!algorithmEntry) lines.push(`  ${entry.summary}`)
   if (entry.applicability?.value === "not-applicable") lines.push(`  ${entry.applicability.reason}`)
+  lines.push(`  ${dependencySummary(entry, byKey).text}`)
   if (entry.dependency_assessment) {
     lines.push(`  Dependencies: ${entry.dependency_assessment.note}`)
     for (const item of entry.dependency_assessment.waiting_on) lines.push(`    - ${item.target} ${item.constraint} (${item.status}) · ${item.url}`)
@@ -263,7 +265,10 @@ async function main(argv: string[]): Promise<number> {
       Number(a.applicability?.value === "not-applicable") - Number(b.applicability?.value === "not-applicable") ||
       (b.status_changed ?? "").localeCompare(a.status_changed ?? "") ||
       a.name.localeCompare(b.name))
-    if (json) console.log(JSON.stringify(wanted.map(publicEntry), null, 2))
+    if (json) {
+      const byKey = dependencyIndex(entries)
+      console.log(JSON.stringify(wanted.map((entry) => publicEntry(entry, byKey)), null, 2))
+    }
     else
       for (const entry of wanted)
         console.log(entry.kind === "algorithm"
@@ -278,7 +283,8 @@ async function main(argv: string[]): Promise<number> {
   if (entry === undefined) {
     throw new Error(`No entry "${target}". Unlisted means unknown.`)
   }
-  console.log(json ? JSON.stringify(publicEntry(entry), null, 2) : describe(entry))
+  const byKey = dependencyIndex(entries)
+  console.log(json ? JSON.stringify(publicEntry(entry, byKey), null, 2) : describe(entry, byKey))
   return 0
 }
 

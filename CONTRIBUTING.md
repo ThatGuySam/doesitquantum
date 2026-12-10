@@ -120,6 +120,17 @@ dependency, unlisted package, or unknown runtime use gives `needs-info` when
 it could affect the result. Keep the dependency and its source available for
 review. Stats omit inapplicable results.
 
+Use `basis` on a dependency edge to record where it came from. Omitted
+`basis` means `declared`, as does registry or formula metadata. Use
+`bundled-observed` for components seen in a shipped bundle,
+`fingerprint-matched` for a version, symbol or hash match, and `inferred`
+for a platform default or documentation without direct observation. Set
+`usage: possible` on fingerprint-matched and inferred edges.
+
+The converter and `doesitquantum show` compute a dependency summary from
+the catalog. A declared empty list counts as checked. An omitted list or a
+list containing only inferred or fingerprint-matched edges remains unchecked.
+
 For a green capability, `since_version` is the earliest product release
 where the status is documented for that scope. Put rollout dates, feature
 names, and separate backport thresholds in the capability note. The exported
@@ -128,7 +139,7 @@ names, and separate backport thresholds in the capability note. The exported
 capabilities are green, it uses the first release where both are documented
 as green. Other answers use `latest-known`. A missing or incomparable
 version uses `{version: null, basis: "unknown"}`. The converter adds
-`as_of`, `overall_status`, and applicable `dependency_assessment` data to
+`as_of`, `overall_status`, `dependency_summary`, and applicable `dependency_assessment` data to
 its existing JSON array.
 
 The initial `status_changed` backfill walked each entry's committed history

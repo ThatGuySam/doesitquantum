@@ -13,11 +13,14 @@ export type Applicability =
   | ({ value: "applicable" } & Reason<typeof APPLICABLE_REASONS>)
   | ({ value: "not-applicable" } & Reason<typeof INAPPLICABLE_REASONS>)
 
+const DEPENDENCY_BASES = ["declared", "bundled-observed", "fingerprint-matched", "inferred"] as const
+
 export interface DirectDependency {
   target: string
   constraint: string
   usage: "runtime" | "possible"
   source: string
+  basis?: typeof DEPENDENCY_BASES[number]
 }
 
 export interface VersionNote {
@@ -122,5 +125,12 @@ export function checkRegistryMetadata(value: Record<string, unknown>, problems: 
     isRecord(dep) && catalogKey(dep.target) && nonEmpty(dep.constraint) &&
     (dep.usage === "runtime" || dep.usage === "possible") && httpsUrl(dep.source)))) {
     problems.push(`${prefix}dependencies: expected catalog targets, constraints, usage and registry sources`)
+  }
+  if (Array.isArray(dependencies)) {
+    dependencies.forEach((dep: unknown, index) => {
+      if (isRecord(dep) && dep.basis !== undefined && !DEPENDENCY_BASES.some((basis) => basis === dep.basis)) {
+        problems.push(`${prefix}dependencies[${index}].basis: expected ${DEPENDENCY_BASES.join(", ")}`)
+      }
+    })
   }
 }
