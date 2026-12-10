@@ -18,7 +18,7 @@ distributions:
     id: "436672029"
     url: https://apps.apple.com/us/app/aliexpress-shopping-app/id436672029
 id: com.alibaba.ialiexpress
-name: AliExpress - Shopping App
+name: AliExpress for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Alibaba.com Singapore E-Commerce Private Limited

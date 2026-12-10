@@ -18,7 +18,7 @@ distributions:
     id: "897446215"
     url: https://apps.apple.com/us/app/canva-ai-video-photo-editor/id897446215
 id: com.canva.canvaeditor
-name: "Canva: AI Video & Photo Editor"
+name: Canva for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Canva Pty Ltd

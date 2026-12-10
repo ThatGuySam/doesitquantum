@@ -18,7 +18,7 @@ distributions:
     id: com.twitter.android
     url: https://play.google.com/store/apps/details?id=com.twitter.android&hl=en_US&gl=US
 id: com.twitter.android
-name: X
+name: X for Android
 kind: app
 ecosystem: android-apps
 vendor: X Corp.

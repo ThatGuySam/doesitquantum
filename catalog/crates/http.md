@@ -24,7 +24,7 @@ dependencies:
     source: https://index.crates.io/ht/tp/http
     basis: declared
 id: "http"
-name: "http"
+name: http (Rust crate)
 kind: "package"
 ecosystem: "crates"
 vendor: "hyperium"

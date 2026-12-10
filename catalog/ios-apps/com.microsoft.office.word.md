@@ -18,7 +18,7 @@ distributions:
     id: "586447913"
     url: https://apps.apple.com/us/app/microsoft-word/id586447913
 id: com.microsoft.office.word
-name: Microsoft Word
+name: Microsoft Word for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Microsoft Corporation

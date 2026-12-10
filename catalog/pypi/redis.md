@@ -13,7 +13,7 @@ applicability:
 aliases: []
 registry: pypi/redis
 id: "redis"
-name: "redis"
+name: redis (Python package)
 kind: "package"
 ecosystem: "pypi"
 vendor: "redis"

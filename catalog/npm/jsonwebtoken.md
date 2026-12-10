@@ -64,7 +64,7 @@ dependencies:
     source: https://registry.npmjs.org/jsonwebtoken/9.0.3
     basis: declared
 id: "jsonwebtoken"
-name: "jsonwebtoken"
+name: jsonwebtoken (npm)
 kind: "package"
 ecosystem: "npm"
 vendor: "auth0"

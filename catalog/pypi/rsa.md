@@ -13,7 +13,7 @@ applicability:
 aliases: []
 registry: pypi/rsa
 id: "rsa"
-name: "rsa"
+name: rsa (Python package)
 kind: "package"
 ecosystem: "pypi"
 vendor: "sybrenstuvel"

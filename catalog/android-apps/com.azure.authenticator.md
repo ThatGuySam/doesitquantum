@@ -18,7 +18,7 @@ distributions:
     id: com.azure.authenticator
     url: https://play.google.com/store/apps/details?id=com.azure.authenticator&hl=en_US&gl=US
 id: com.azure.authenticator
-name: Microsoft Authenticator
+name: Microsoft Authenticator for Android
 kind: app
 ecosystem: android-apps
 vendor: Microsoft Corporation

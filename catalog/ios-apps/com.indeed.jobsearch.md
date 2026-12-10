@@ -18,7 +18,7 @@ distributions:
     id: "309735670"
     url: https://apps.apple.com/us/app/indeed-job-search/id309735670
 id: com.indeed.jobsearch
-name: Indeed Job Search
+name: Indeed for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Indeed Inc.

@@ -18,7 +18,7 @@ distributions:
     id: org.telegram.messenger
     url: https://play.google.com/store/apps/details?id=org.telegram.messenger&hl=en_US&gl=US
 id: org.telegram.messenger
-name: Telegram
+name: Telegram for Android
 kind: app
 ecosystem: android-apps
 vendor: Telegram FZ-LLC

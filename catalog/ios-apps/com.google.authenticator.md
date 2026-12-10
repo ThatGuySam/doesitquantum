@@ -18,7 +18,7 @@ distributions:
     id: "388497605"
     url: https://apps.apple.com/us/app/google-authenticator/id388497605
 id: com.google.authenticator
-name: Google Authenticator
+name: Google Authenticator for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Google LLC

@@ -18,7 +18,7 @@ distributions:
     id: "462054704"
     url: https://apps.apple.com/us/app/microsoft-word/id462054704?platform=mac
 id: microsoft-word
-name: Microsoft Word
+name: Microsoft Word for desktop
 kind: app
 ecosystem: desktop-apps
 vendor: Microsoft Corporation

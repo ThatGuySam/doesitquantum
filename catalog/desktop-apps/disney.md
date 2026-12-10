@@ -18,7 +18,7 @@ distributions:
     id: 9NXQXXLFST89
     url: https://apps.microsoft.com/detail/9NXQXXLFST89?hl=en-US&gl=US
 id: disney
-name: Disney+
+name: Disney+ for desktop
 kind: app
 ecosystem: desktop-apps
 vendor: Disney

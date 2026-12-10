@@ -13,7 +13,7 @@ applicability:
 aliases: []
 registry: rubygems/httpx
 id: "httpx"
-name: "httpx"
+name: httpx (Ruby gem)
 kind: "package"
 ecosystem: "rubygems"
 vendor: "Tiago Cardoso"

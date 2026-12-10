@@ -18,7 +18,7 @@ distributions:
     id: "407558537"
     url: https://apps.apple.com/us/app/capital-one-mobile/id407558537
 id: com.capitalone.enterprisemobilebanking
-name: Capital One Mobile
+name: Capital One Mobile for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Capital One Services, LLC

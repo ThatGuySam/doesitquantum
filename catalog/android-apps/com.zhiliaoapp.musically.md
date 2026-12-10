@@ -18,7 +18,7 @@ distributions:
     id: com.zhiliaoapp.musically
     url: https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically&hl=en_US&gl=US
 id: com.zhiliaoapp.musically
-name: TikTok - Videos, Shop & LIVE
+name: TikTok for Android
 kind: app
 ecosystem: android-apps
 vendor: TikTok Pte. Ltd.

@@ -22,7 +22,7 @@ distributions:
     id: "6767364919"
     url: https://apps.apple.com/us/app/trump-accounts-official-app/id6767364919?platform=mac
 id: gov.trumpaccounts.release.goldeneagle
-name: "Trump Accounts: Official App"
+name: Trump Accounts for iOS
 kind: app
 ecosystem: ios-apps
 vendor: U.S. Department of the Treasury

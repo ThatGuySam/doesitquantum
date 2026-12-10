@@ -18,7 +18,7 @@ distributions:
     id: com.health100.launchers
     url: https://play.google.com/store/apps/details?id=com.health100.launchers&hl=en_US&gl=US
 id: com.health100.launchers
-name: Health100
+name: Health100 for Android
 kind: app
 ecosystem: android-apps
 vendor: Health100

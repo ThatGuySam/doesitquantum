@@ -18,7 +18,7 @@ distributions:
     id: "6760536822"
     url: https://apps.apple.com/us/app/health100/id6760536822
 id: com.health100.h100.app
-name: Health100
+name: Health100 for iOS
 kind: app
 ecosystem: ios-apps
 vendor: HEALTH 100, L.L.C

@@ -18,7 +18,7 @@ distributions:
     id: com.ebay.mobile
     url: https://play.google.com/store/apps/details?id=com.ebay.mobile&hl=en_US&gl=US
 id: com.ebay.mobile
-name: eBay online shopping & selling
+name: eBay for Android
 kind: app
 ecosystem: android-apps
 vendor: eBay Mobile

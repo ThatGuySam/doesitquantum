@@ -18,7 +18,7 @@ distributions:
     id: com.amazon.mShop.android.shopping
     url: https://play.google.com/store/apps/details?id=com.amazon.mShop.android.shopping&hl=en_US&gl=US
 id: com.amazon.mshop.android.shopping
-name: Amazon Shopping
+name: Amazon Shopping for Android
 kind: app
 ecosystem: android-apps
 vendor: Amazon Mobile LLC

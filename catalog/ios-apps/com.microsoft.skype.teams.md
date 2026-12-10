@@ -18,7 +18,7 @@ distributions:
     id: "1113153706"
     url: https://apps.apple.com/us/app/microsoft-teams/id1113153706
 id: com.microsoft.skype.teams
-name: Microsoft Teams
+name: Microsoft Teams for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Microsoft Corporation

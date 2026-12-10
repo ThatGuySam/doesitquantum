@@ -18,7 +18,7 @@ distributions:
     id: com.walmart.android
     url: https://play.google.com/store/apps/details?id=com.walmart.android&hl=en_US&gl=US
 id: com.walmart.android
-name: "Walmart: Shopping & Savings"
+name: Walmart for Android
 kind: app
 ecosystem: android-apps
 vendor: Walmart

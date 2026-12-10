@@ -18,7 +18,7 @@ distributions:
     id: com.openai.chatgpt
     url: https://play.google.com/store/apps/details?id=com.openai.chatgpt&hl=en_US&gl=US
 id: com.openai.chatgpt
-name: ChatGPT
+name: ChatGPT for Android
 kind: app
 ecosystem: android-apps
 vendor: OpenAI

@@ -18,7 +18,7 @@ distributions:
     id: com.dd.doordash
     url: https://play.google.com/store/apps/details?id=com.dd.doordash&hl=en_US&gl=US
 id: com.dd.doordash
-name: "DoorDash: Food, Grocery, More"
+name: DoorDash for Android
 kind: app
 ecosystem: android-apps
 vendor: DoorDash

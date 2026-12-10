@@ -18,7 +18,7 @@ distributions:
     id: "384830320"
     url: https://apps.apple.com/us/app/life360-family-safety-gps/id384830320
 id: com.life360.safetymap
-name: "Life360: Family Safety & GPS"
+name: Life360 for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Life360

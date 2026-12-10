@@ -18,7 +18,7 @@ distributions:
     id: com.tmobile.tuesdays
     url: https://play.google.com/store/apps/details?id=com.tmobile.tuesdays&hl=en_US&gl=US
 id: com.tmobile.tuesdays
-name: T-Life
+name: T-Life for Android
 kind: app
 ecosystem: android-apps
 vendor: T-Mobile USA

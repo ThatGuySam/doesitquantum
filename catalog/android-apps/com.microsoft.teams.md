@@ -18,7 +18,7 @@ distributions:
     id: com.microsoft.teams
     url: https://play.google.com/store/apps/details?id=com.microsoft.teams&hl=en_US&gl=US
 id: com.microsoft.teams
-name: Microsoft Teams
+name: Microsoft Teams for Android
 kind: app
 ecosystem: android-apps
 vendor: Microsoft Corporation

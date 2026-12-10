@@ -18,7 +18,7 @@ distributions:
     id: "6446901002"
     url: https://apps.apple.com/us/app/threads/id6446901002
 id: com.burbn.barcelona
-name: Threads
+name: Threads for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Instagram, Inc.

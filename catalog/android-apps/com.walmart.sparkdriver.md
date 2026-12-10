@@ -18,7 +18,7 @@ distributions:
     id: com.walmart.sparkdriver
     url: https://play.google.com/store/apps/details?id=com.walmart.sparkdriver&hl=en_US&gl=US
 id: com.walmart.sparkdriver
-name: Spark Driver
+name: Spark Driver for Android
 kind: app
 ecosystem: android-apps
 vendor: Walmart

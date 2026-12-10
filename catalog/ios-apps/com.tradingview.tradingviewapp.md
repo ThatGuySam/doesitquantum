@@ -18,7 +18,7 @@ distributions:
     id: "1205990992"
     url: https://apps.apple.com/us/app/tradingview-track-all-markets/id1205990992?uo=4
 id: com.tradingview.tradingviewapp
-name: TradingView
+name: TradingView for iOS
 kind: app
 priority: high
 ecosystem: ios-apps

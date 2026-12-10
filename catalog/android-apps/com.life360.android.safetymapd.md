@@ -18,7 +18,7 @@ distributions:
     id: com.life360.android.safetymapd
     url: https://play.google.com/store/apps/details?id=com.life360.android.safetymapd&hl=en_US&gl=US
 id: com.life360.android.safetymapd
-name: "Life360: Family Safety & GPS"
+name: Life360 for Android
 kind: app
 ecosystem: android-apps
 vendor: Life360

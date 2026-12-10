@@ -26,7 +26,7 @@ distributions:
     id: 1password-linux
     url: https://1password.com/downloads/linux/
 id: 1password
-name: 1Password
+name: 1Password for desktop
 kind: app
 priority: high
 ecosystem: desktop-apps

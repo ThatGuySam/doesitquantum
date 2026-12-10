@@ -18,7 +18,7 @@ distributions:
     id: com.onepassword.android
     url: https://play.google.com/store/apps/details?id=com.onepassword.android
 id: com.onepassword.android
-name: 1Password
+name: 1Password for Android
 kind: app
 priority: high
 ecosystem: android-apps

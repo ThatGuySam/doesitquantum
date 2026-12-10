@@ -18,7 +18,7 @@ distributions:
     id: 9P6R413Q490K
     url: https://apps.microsoft.com/detail/9P6R413Q490K?hl=en-US&gl=US
 id: paramount
-name: Paramount+
+name: Paramount+ for desktop
 kind: app
 ecosystem: desktop-apps
 vendor: CBS Interactive Inc.

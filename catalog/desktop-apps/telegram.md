@@ -18,7 +18,7 @@ distributions:
     id: "747648890"
     url: https://apps.apple.com/us/app/telegram/id747648890?platform=mac
 id: telegram
-name: Telegram
+name: Telegram for desktop
 kind: app
 ecosystem: desktop-apps
 vendor: TELEGRAM MESSENGER LLP

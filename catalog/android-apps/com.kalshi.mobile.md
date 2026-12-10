@@ -18,7 +18,7 @@ distributions:
     id: com.kalshi.mobile
     url: https://play.google.com/store/apps/details?id=com.kalshi.mobile&hl=en_US&gl=US
 id: com.kalshi.mobile
-name: "Kalshi: Trade Sports & Events"
+name: Kalshi for Android
 kind: app
 ecosystem: android-apps
 vendor: KalshiEX LLC

@@ -18,7 +18,7 @@ distributions:
     id: "283646709"
     url: https://apps.apple.com/us/app/paypal-pay-send-save/id283646709
 id: com.yourcompany.ppclient
-name: PayPal - Pay, Send, Save
+name: PayPal for iOS
 kind: app
 ecosystem: ios-apps
 vendor: PayPal, Inc.

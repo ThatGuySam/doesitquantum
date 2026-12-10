@@ -22,7 +22,7 @@ distributions:
     id: chatgpt-macos
     url: https://chatgpt.com/download/
 id: chatgpt
-name: ChatGPT
+name: ChatGPT for desktop
 kind: app
 ecosystem: desktop-apps
 vendor: OpenAI

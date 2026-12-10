@@ -18,7 +18,7 @@ distributions:
     id: com.onefinance.one
     url: https://play.google.com/store/apps/details?id=com.onefinance.one&hl=en_US&gl=US
 id: com.onefinance.one
-name: OnePay – Mobile Banking
+name: OnePay for Android
 kind: app
 ecosystem: android-apps
 vendor: ONE Finance, Inc.

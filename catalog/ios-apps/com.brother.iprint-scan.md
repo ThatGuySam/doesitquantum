@@ -18,7 +18,7 @@ distributions:
     id: "382775642"
     url: https://apps.apple.com/us/app/brother-iprint-scan/id382775642?uo=4
 id: com.brother.iprint-scan
-name: Brother iPrint&Scan
+name: Brother iPrint&Scan for iOS
 kind: app
 priority: high
 ecosystem: ios-apps

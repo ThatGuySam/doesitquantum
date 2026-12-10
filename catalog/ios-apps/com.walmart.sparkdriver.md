@@ -18,7 +18,7 @@ distributions:
     id: "1483998235"
     url: https://apps.apple.com/us/app/spark-driver/id1483998235
 id: com.walmart.sparkdriver
-name: Spark Driver
+name: Spark Driver for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Walmart

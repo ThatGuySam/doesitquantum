@@ -18,7 +18,7 @@ distributions:
     id: 9PFHDSF91B9R
     url: https://apps.microsoft.com/detail/9PFHDSF91B9R?hl=en-US&gl=US
 id: pinterest
-name: Pinterest
+name: Pinterest for desktop
 kind: app
 ecosystem: desktop-apps
 vendor: Pinterest Inc.

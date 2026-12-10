@@ -14,7 +14,7 @@ aliases: []
 registry: rubygems/ecdsa
 dependencies: []
 id: "ecdsa"
-name: "ecdsa"
+name: ecdsa (Ruby gem)
 kind: "package"
 ecosystem: "rubygems"
 vendor: "DavidEGrayson"

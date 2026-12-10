@@ -59,6 +59,23 @@ test("keeps an independent change when a proposed entry introduces a duplicate",
   expect(result.files).not.toContain("catalog/pypi/other-axios.md")
 }))
 
+test("applies a rename that makes a duplicate exception obsolete", () => withCatalog((root) => {
+  const other = "catalog/pypi/axios.md"
+  mkdirSync(join(root, "catalog/pypi"))
+  writeFileSync(join(root, other), legacy.replace(/^ecosystem:.*$/m, "ecosystem: pypi")
+    .replace(/^registry:.*$/m, "registry: pypi/axios"))
+  writeFileSync(join(root, "scripts/duplicate-allowlist.json"), JSON.stringify({
+    "npm/axios pypi/axios": "Independent registry packages.",
+  }))
+
+  const change = { op: "set", key: "npm/axios", path, method: "agent:qualify display name", evidence,
+    fields: { name: "Axios (npm)" } }
+  const result = applyJsonl(root, JSON.stringify(change), { date, dryRun: false })
+
+  expect(result.results[0]).toMatchObject({ status: "applied" })
+  expect(parseEntryFields(readFileSync(join(root, path), "utf8")).entry.name).toBe("Axios (npm)")
+}))
+
 test("matches missing expect fields against null and preserves unrelated YAML bytes", () => withCatalog((root) => {
   const original = legacy.replace(/^summary:.*$/m, "summary: >-\n  This paragraph has deliberately\n  wrapped lines.")
   writeFileSync(join(root, path), original)

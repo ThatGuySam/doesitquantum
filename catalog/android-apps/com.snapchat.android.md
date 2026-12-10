@@ -18,7 +18,7 @@ distributions:
     id: com.snapchat.android
     url: https://play.google.com/store/apps/details?id=com.snapchat.android&hl=en_US&gl=US
 id: com.snapchat.android
-name: Snapchat
+name: Snapchat for Android
 kind: app
 ecosystem: android-apps
 vendor: Snap Inc

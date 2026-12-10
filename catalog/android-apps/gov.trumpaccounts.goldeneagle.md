@@ -18,7 +18,7 @@ distributions:
     id: gov.trumpaccounts.goldeneagle
     url: https://play.google.com/store/apps/details?id=gov.trumpaccounts.goldeneagle&hl=en_US&gl=US
 id: gov.trumpaccounts.goldeneagle
-name: "Trump Accounts: Official App"
+name: Trump Accounts for Android
 kind: app
 ecosystem: android-apps
 vendor: Department of the Treasury

@@ -18,7 +18,7 @@ distributions:
     id: com.discord
     url: https://play.google.com/store/apps/details?id=com.discord&hl=en_US&gl=US
 id: com.discord
-name: Discord - Talk, Play, Hang Out
+name: Discord for Android
 kind: app
 ecosystem: android-apps
 vendor: Discord Inc.

@@ -13,7 +13,7 @@ applicability:
 aliases: []
 registry: pypi/httpx
 id: "httpx"
-name: "httpx"
+name: httpx (Python package)
 kind: "package"
 ecosystem: "pypi"
 vendor: "encode"

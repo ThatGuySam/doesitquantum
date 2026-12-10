@@ -12,7 +12,7 @@ applicability:
   reason: The product has documented network or public-key operations.
 aliases: []
 id: "age"
-name: "age"
+name: age CLI
 kind: "app"
 ecosystem: "tool"
 vendor: "age Project"

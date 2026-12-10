@@ -18,7 +18,7 @@ distributions:
     id: "530168168"
     url: https://apps.apple.com/us/app/paramount/id530168168
 id: com.cbsvideo.app
-name: Paramount+
+name: Paramount+ for iOS
 kind: app
 ecosystem: ios-apps
 vendor: CBS Mobile

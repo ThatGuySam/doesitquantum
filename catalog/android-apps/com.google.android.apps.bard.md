@@ -18,7 +18,7 @@ distributions:
     id: com.google.android.apps.bard
     url: https://play.google.com/store/apps/details?id=com.google.android.apps.bard&hl=en_US&gl=US
 id: com.google.android.apps.bard
-name: Google Gemini
+name: Google Gemini for Android
 kind: app
 ecosystem: android-apps
 vendor: Google LLC

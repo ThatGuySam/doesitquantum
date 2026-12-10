@@ -18,7 +18,7 @@ distributions:
     id: "1451754591"
     url: https://apps.apple.com/us/app/doordash-dasher/id1451754591
 id: com.doordash.dasher
-name: DoorDash - Dasher
+name: DoorDash Dasher for iOS
 kind: app
 ecosystem: ios-apps
 vendor: DoorDash, Inc.

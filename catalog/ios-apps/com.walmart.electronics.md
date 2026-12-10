@@ -18,7 +18,7 @@ distributions:
     id: "338137227"
     url: https://apps.apple.com/us/app/walmart-shopping-savings/id338137227
 id: com.walmart.electronics
-name: "Walmart: Shopping & Savings"
+name: Walmart for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Walmart

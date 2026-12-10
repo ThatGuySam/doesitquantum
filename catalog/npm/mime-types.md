@@ -19,7 +19,7 @@ dependencies:
     source: https://registry.npmjs.org/mime-types/3.0.2
     basis: declared
 id: "mime-types"
-name: "mime-types"
+name: mime-types (npm)
 kind: "package"
 ecosystem: "npm"
 vendor: "jshttp"

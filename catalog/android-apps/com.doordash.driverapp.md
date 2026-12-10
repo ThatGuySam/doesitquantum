@@ -18,7 +18,7 @@ distributions:
     id: com.doordash.driverapp
     url: https://play.google.com/store/apps/details?id=com.doordash.driverapp&hl=en_US&gl=US
 id: com.doordash.driverapp
-name: DoorDash - Dasher
+name: DoorDash Dasher for Android
 kind: app
 ecosystem: android-apps
 vendor: DoorDash

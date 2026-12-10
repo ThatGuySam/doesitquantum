@@ -18,7 +18,7 @@ distributions:
     id: com.mcdonalds.app
     url: https://play.google.com/store/apps/details?id=com.mcdonalds.app&hl=en_US&gl=US
 id: com.mcdonalds.app
-name: McDonald's
+name: McDonald's for Android
 kind: app
 ecosystem: android-apps
 vendor: McDonalds USA, LLC

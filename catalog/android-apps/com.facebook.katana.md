@@ -18,7 +18,7 @@ distributions:
     id: com.facebook.katana
     url: https://play.google.com/store/apps/details?id=com.facebook.katana&hl=en_US&gl=US
 id: com.facebook.katana
-name: Facebook
+name: Facebook for Android
 kind: app
 ecosystem: android-apps
 vendor: Meta Platforms, Inc.

@@ -18,7 +18,7 @@ distributions:
     id: "324684580"
     url: https://apps.apple.com/us/app/spotify-music-and-podcasts/id324684580
 id: com.spotify.client
-name: "Spotify: Music and Podcasts"
+name: Spotify for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Spotify

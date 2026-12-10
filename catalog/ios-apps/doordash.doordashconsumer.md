@@ -18,7 +18,7 @@ distributions:
     id: "719972451"
     url: https://apps.apple.com/us/app/doordash-food-grocery-more/id719972451
 id: doordash.doordashconsumer
-name: "DoorDash: Food, Grocery, More"
+name: DoorDash for iOS
 kind: app
 ecosystem: ios-apps
 vendor: DoorDash, Inc.

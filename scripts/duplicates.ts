@@ -102,7 +102,7 @@ export function duplicateMatches(items: CatalogItem[]): Match[] {
   return [...matches.values()].toSorted((a, b) => a.keys.join(" ").localeCompare(b.keys.join(" ")))
 }
 
-export function duplicateProblems(root: string, items: CatalogItem[]) {
+export function duplicateProblems(root: string, items: CatalogItem[], { checkStaleExceptions = true } = {}) {
   const allowlist: unknown = JSON.parse(readFileSync(join(root, "scripts/duplicate-allowlist.json"), "utf8"))
   if (!isRecord(allowlist) || Object.values(allowlist).some((reason) =>
     typeof reason !== "string" || !reason.trim())) {
@@ -113,7 +113,7 @@ export function duplicateProblems(root: string, items: CatalogItem[]) {
   return [
     ...matches.flatMap(({ keys, rules }) => Object.hasOwn(allowlist, keys.join(" ")) ? [] :
       [`${keys.join(" and ")}: possible duplicate (${rules.join(", ")})`]),
-    ...Object.keys(allowlist).filter((pair) => !pairs.has(pair))
-      .map((pair) => `${pair}: stale duplicate exception`),
+    ...(checkStaleExceptions ? Object.keys(allowlist).filter((pair) => !pairs.has(pair))
+      .map((pair) => `${pair}: stale duplicate exception`) : []),
   ]
 }

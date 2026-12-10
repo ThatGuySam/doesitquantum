@@ -18,7 +18,7 @@ distributions:
     id: "1668000334"
     url: https://apps.apple.com/us/app/perplexity-ai-agent-search/id1668000334?uo=4
 id: ai.perplexity.app
-name: Perplexity
+name: Perplexity for iOS
 kind: app
 priority: high
 ecosystem: ios-apps

@@ -44,7 +44,7 @@ dependencies:
     source: https://pypi.org/pypi/idna/3.21/json
     basis: declared
 id: "idna"
-name: "idna"
+name: idna (Python package)
 kind: "package"
 ecosystem: "pypi"
 vendor: "kjd"

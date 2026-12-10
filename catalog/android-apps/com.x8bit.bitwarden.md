@@ -18,7 +18,7 @@ distributions:
     id: com.x8bit.bitwarden
     url: https://play.google.com/store/apps/details?id=com.x8bit.bitwarden
 id: com.x8bit.bitwarden
-name: Bitwarden
+name: Bitwarden for Android
 kind: app
 priority: high
 ecosystem: android-apps

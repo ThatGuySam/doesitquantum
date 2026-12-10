@@ -18,7 +18,7 @@ distributions:
     id: us.zoom.videomeetings
     url: https://play.google.com/store/apps/details?id=us.zoom.videomeetings&hl=en_US&gl=US
 id: us.zoom.videomeetings
-name: Zoom Workplace
+name: Zoom Workplace for Android
 kind: app
 ecosystem: android-apps
 vendor: zoom.com

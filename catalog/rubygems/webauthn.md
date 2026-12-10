@@ -49,7 +49,7 @@ dependencies:
     source: https://rubygems.org/api/v2/rubygems/webauthn/versions/3.5.2.json
     basis: declared
 id: "webauthn"
-name: "webauthn"
+name: webauthn (Ruby gem)
 kind: "package"
 ecosystem: "rubygems"
 vendor: "cedarcode"

@@ -24,7 +24,7 @@ dependencies:
     source: https://index.crates.io/se/mv/semver
     basis: declared
 id: "semver"
-name: "semver"
+name: semver (Rust crate)
 kind: "package"
 ecosystem: "crates"
 vendor: "dtolnay"

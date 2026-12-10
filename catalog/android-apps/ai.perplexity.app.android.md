@@ -18,7 +18,7 @@ distributions:
     id: ai.perplexity.app.android
     url: https://play.google.com/store/apps/details?id=ai.perplexity.app.android
 id: ai.perplexity.app.android
-name: Perplexity
+name: Perplexity for Android
 kind: app
 priority: high
 ecosystem: android-apps

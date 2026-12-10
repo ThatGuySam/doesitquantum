@@ -18,7 +18,7 @@ distributions:
     id: "282614216"
     url: https://apps.apple.com/us/app/ebay-online-shopping-selling/id282614216
 id: com.ebay.iphone
-name: eBay online shopping & selling
+name: eBay for iOS
 kind: app
 ecosystem: ios-apps
 vendor: eBay Inc.

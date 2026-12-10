@@ -18,7 +18,7 @@ distributions:
     id: "6448311069"
     url: https://apps.apple.com/us/app/chatgpt/id6448311069
 id: com.openai.chat
-name: ChatGPT
+name: ChatGPT for iOS
 kind: app
 ecosystem: ios-apps
 vendor: OpenAI OpCo, LLC

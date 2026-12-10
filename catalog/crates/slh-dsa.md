@@ -74,7 +74,7 @@ dependencies:
     source: https://index.crates.io/sl/h-/slh-dsa
     basis: declared
 id: "slh-dsa"
-name: "slh-dsa"
+name: slh-dsa (Rust crate)
 kind: "package"
 ecosystem: "crates"
 vendor: "RustCrypto"

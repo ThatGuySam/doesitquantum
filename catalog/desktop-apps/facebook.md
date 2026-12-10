@@ -18,7 +18,7 @@ distributions:
     id: 9WZDNCRFJ2WL
     url: https://apps.microsoft.com/detail/9WZDNCRFJ2WL?hl=en-US&gl=US
 id: facebook
-name: Facebook
+name: Facebook for desktop
 kind: app
 ecosystem: desktop-apps
 vendor: Meta

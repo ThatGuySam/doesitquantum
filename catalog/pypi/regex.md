@@ -14,7 +14,7 @@ aliases: []
 registry: pypi/regex
 dependencies: []
 id: "regex"
-name: "regex"
+name: regex (Python package)
 kind: "package"
 ecosystem: "pypi"
 vendor: "Project maintainers"

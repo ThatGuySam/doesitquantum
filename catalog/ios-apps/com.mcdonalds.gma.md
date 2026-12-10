@@ -18,7 +18,7 @@ distributions:
     id: "922103212"
     url: https://apps.apple.com/us/app/mcdonalds/id922103212
 id: com.mcdonalds.gma
-name: McDonald's
+name: McDonald's for iOS
 kind: app
 ecosystem: ios-apps
 vendor: McDonalds USA LLC

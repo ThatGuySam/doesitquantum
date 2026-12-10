@@ -18,7 +18,7 @@ distributions:
     id: com.indeed.android.jobsearch
     url: https://play.google.com/store/apps/details?id=com.indeed.android.jobsearch&hl=en_US&gl=US
 id: com.indeed.android.jobsearch
-name: Indeed Job Search
+name: Indeed for Android
 kind: app
 ecosystem: android-apps
 vendor: Indeed Jobs

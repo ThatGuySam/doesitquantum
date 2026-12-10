@@ -18,7 +18,7 @@ distributions:
     id: "333903271"
     url: https://apps.apple.com/us/app/x/id333903271
 id: com.atebits.tweetie2
-name: X
+name: X for iOS
 kind: app
 ecosystem: ios-apps
 vendor: X Corp.

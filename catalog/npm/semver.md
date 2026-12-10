@@ -14,7 +14,7 @@ aliases: []
 registry: npm/semver
 dependencies: []
 id: "semver"
-name: "semver"
+name: semver (npm)
 kind: "package"
 ecosystem: "npm"
 vendor: "npm"

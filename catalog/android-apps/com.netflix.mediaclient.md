@@ -18,7 +18,7 @@ distributions:
     id: com.netflix.mediaclient
     url: https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=en_US&gl=US
 id: com.netflix.mediaclient
-name: Netflix
+name: Netflix for Android
 kind: app
 ecosystem: android-apps
 vendor: Netflix, Inc.

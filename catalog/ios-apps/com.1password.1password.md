@@ -18,7 +18,7 @@ distributions:
     id: "1511601750"
     url: https://apps.apple.com/us/app/1password-password-manager/id1511601750?uo=4
 id: com.1password.1password
-name: 1Password
+name: 1Password for iOS
 kind: app
 priority: high
 ecosystem: ios-apps

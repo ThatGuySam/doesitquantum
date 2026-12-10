@@ -13,7 +13,7 @@ applicability:
 aliases: []
 registry: crates/ml-kem
 id: "ml-kem"
-name: "ml-kem"
+name: ml-kem (Rust crate)
 kind: "package"
 ecosystem: "crates"
 vendor: "RustCrypto"

@@ -78,26 +78,26 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Name | Status | Key exchange | Signatures | Reason |
 | --- | --- | --- | --- | --- |
-| [Muse from Meta](catalog/android-apps/com.facebook.aura.md) | 🟠 | 🟠 | ❓ | Meta reports internal post-quantum deployment. |
-| [ChatGPT](catalog/desktop-apps/chatgpt.md) | 🟠 | 🟠 | ❓ | OpenAI and Anthropic announced an accelerated systems migra… |
+| [Muse from Meta for Android](catalog/android-apps/com.facebook.aura.md) | 🟠 | 🟠 | ❓ | Meta reports internal post-quantum deployment. |
+| [ChatGPT for desktop](catalog/desktop-apps/chatgpt.md) | 🟠 | 🟠 | ❓ | OpenAI and Anthropic announced an accelerated systems migra… |
 | [Claude](catalog/desktop-apps/claude.md) | 🟠 | 🟠 | ❓ | Claude’s desktop app is available on Windows and macOS, wit… |
-| [Muse from Meta](catalog/ios-apps/com.facebook.hatch.md) | 🟠 | 🟠 | ❓ | Meta reports internal post-quantum deployment. |
-| [ChatGPT](catalog/android-apps/com.openai.chatgpt.md) | 🟠 | 🟠 | ❓ | OpenAI and Anthropic announced an accelerated systems migra… |
+| [Muse from Meta for iOS](catalog/ios-apps/com.facebook.hatch.md) | 🟠 | 🟠 | ❓ | Meta reports internal post-quantum deployment. |
+| [ChatGPT for Android](catalog/android-apps/com.openai.chatgpt.md) | 🟠 | 🟠 | ❓ | OpenAI and Anthropic announced an accelerated systems migra… |
 | [WhatsApp &#40;Windows&#41;](catalog/desktop-apps/whatsapp-inc-whatsapp.md) | ❌ | ❌ | ❌ | WhatsApp’s October 2026 specification uses Curve25519 for c… |
-| [ChatGPT](catalog/ios-apps/com.openai.chat.md) | 🟠 | 🟠 | ❓ | OpenAI and Anthropic announced an accelerated systems migra… |
-| [T-Life](catalog/android-apps/com.tmobile.tuesdays.md) | 🟠 | 🟠 | ❓ | T-Mobile’s cybersecurity report describes preparation for p… |
-| [Trump Accounts: Official App](catalog/android-apps/gov.trumpaccounts.goldeneagle.md) | 🟠 | 🟠 | ❓ | First-party sources checked 2026-12-10. |
+| [ChatGPT for iOS](catalog/ios-apps/com.openai.chat.md) | 🟠 | 🟠 | ❓ | OpenAI and Anthropic announced an accelerated systems migra… |
+| [T-Life for Android](catalog/android-apps/com.tmobile.tuesdays.md) | 🟠 | 🟠 | ❓ | T-Mobile’s cybersecurity report describes preparation for p… |
+| [Trump Accounts for Android](catalog/android-apps/gov.trumpaccounts.goldeneagle.md) | 🟠 | 🟠 | ❓ | First-party sources checked 2026-12-10. |
 | [Telegram Messenger](catalog/ios-apps/ph.telegra.telegraph.md) | ❌ | ❌ | ❓ | Telegram documents classical Diffie–Hellman for MTProto cli… |
 | [WhatsApp &#40;Android&#41;](catalog/android-apps/com.whatsapp.md) | ❌ | ❌ | ❌ | WhatsApp’s October 2026 specification uses Curve25519 for c… |
-| [Trump Accounts: Official App](catalog/ios-apps/gov.trumpaccounts.release.goldeneagle.md) | ❓ | 🟠 | ❓ | First-party sources checked 2026-12-10. |
+| [Trump Accounts for iOS](catalog/ios-apps/gov.trumpaccounts.release.goldeneagle.md) | ❓ | 🟠 | ❓ | First-party sources checked 2026-12-10. |
 | [مبادرة وطن](catalog/android-apps/iq.gov.ur.mubadarat.md) | 🟠 | 🟠 | ❓ | First-party sources checked 2026-12-10. |
 | [Windows Scan](catalog/desktop-apps/windows-scan.md) | ❓ | ❓ | ❓ | First-party sources checked 2026-12-10. |
-| [Claude by Anthropic](catalog/ios-apps/com.anthropic.claude.md) | 🟠 | 🟠 | ❓ | Anthropic and OpenAI announced an accelerated systems migra… |
+| [Claude for iOS](catalog/ios-apps/com.anthropic.claude.md) | 🟠 | 🟠 | ❓ | Anthropic and OpenAI announced an accelerated systems migra… |
 | [Apple Devices](catalog/desktop-apps/apple-devices.md) | ❓ | ❓ | ❓ | First-party sources checked 2026-12-10. |
-| [Shop: Track, Pay, Discover](catalog/ios-apps/com.jadedlabs.arrive.md) | 🟠 | 🟠 | ❓ | First-party sources checked 2026-12-10. |
+| [Shop for iOS](catalog/ios-apps/com.jadedlabs.arrive.md) | 🟠 | 🟠 | ❓ | First-party sources checked 2026-12-10. |
 | [HP](catalog/desktop-apps/hp.md) | ❓ | ❓ | ❓ | First-party sources checked 2026-12-10. |
-| [Google Gemini](catalog/ios-apps/com.google.gemini.md) | 🟠 | 🟠 | ❓ | First-party sources checked 2026-12-10. |
-| [Health100](catalog/ios-apps/com.health100.h100.app.md) | 🟠 | 🟠 | ❓ | First-party sources checked 2026-12-10. |
+| [Google Gemini for iOS](catalog/ios-apps/com.google.gemini.md) | 🟠 | 🟠 | ❓ | First-party sources checked 2026-12-10. |
+| [Health100 for iOS](catalog/ios-apps/com.health100.h100.app.md) | 🟠 | 🟠 | ❓ | First-party sources checked 2026-12-10. |
 
 <!-- END GENERATED: apps -->
 
@@ -162,7 +162,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Debian](catalog/os/debian.md) | ✅ | ✅ | 🔶 | The release package index pairs OpenSSL 3.5.10-1&#126;deb13u1 wi… |
 | [vite](catalog/npm/vite.md) | ❓ | ❓ | ❓ | Vite runs HTTP and WebSocket servers for development and ca… |
 | [github.com/go-openapi/swag](catalog/go/github.com/go-openapi/swag.md) | ❓ | ❓ | ❓ | The module includes a loader that retrieves OpenAPI documen… |
-| [rsa](catalog/pypi/rsa.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
+| [rsa &#40;Python package&#41;](catalog/pypi/rsa.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [github.com/armon/go-metrics](catalog/go/github.com/armon/go-metrics.md) | ❓ | ❓ | ❓ | The package can send metrics to network sinks such as Stats… |
 | [google-cloud-core](catalog/pypi/google-cloud-core.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
 | [jose](catalog/npm/jose.md) | ❌ | ❌ | 🔶 | Check the recorded algorithm, minimum version and provider … |
@@ -180,7 +180,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [debian &#40;Docker image&#41;](catalog/docker-images/debian.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [pymysql](catalog/pypi/pymysql.md) | ❌ | ❌ | ❓ | Review the package’s key exchange and signature paths where… |
 | [joserfc](catalog/pypi/joserfc.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
-| [openssl](catalog/rubygems/openssl.md) | ✅ | ✅ | 🔶 | Check the recorded algorithm, minimum version and provider … |
+| [openssl &#40;Ruby gem&#41;](catalog/rubygems/openssl.md) | ✅ | ✅ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [Java &#40;OpenJDK / SunJSSE&#41;](catalog/runtime/java.md) | ✅ | ✅ | 🔶 | Check the JSSE provider, named groups and JDK update line. |
 | [uv](catalog/pypi/uv.md) | ❓ | ❓ | ❓ | The package manager downloads packages and Python builds fr… |
 | [paramiko](catalog/pypi/paramiko.md) | ✅ | ✅ | ❌ | Check the recorded algorithm, minimum version and provider … |
@@ -208,9 +208,9 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [eclipse-temurin &#40;Docker image&#41;](catalog/docker-images/eclipse-temurin.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [pycryptodome](catalog/pypi/pycryptodome.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [github.com/valyala/fasthttp](catalog/go/github.com/valyala/fasthttp.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
-| [ml-kem](catalog/crates/ml-kem.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
+| [ml-kem &#40;Rust crate&#41;](catalog/crates/ml-kem.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
 | [p521](catalog/crates/p521.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [rsa](catalog/crates/rsa.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
+| [rsa &#40;Rust crate&#41;](catalog/crates/rsa.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [alpine &#40;Docker image&#41;](catalog/docker-images/alpine.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [php &#40;Docker image&#41;](catalog/docker-images/php.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [.NET](catalog/runtime/dotnet.md) | 🟠 | 🟠 | 🔶 | Check both the OS TLS provider and the PQ API’s IsSupported… |
@@ -221,16 +221,16 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Minipass fetch transport](catalog/npm/minipass-fetch.md) | ❓ | ❓ | ❓ | Minipass fetch uses Node.js HTTP and HTTPS client APIs. |
 | [github.com/coreos/etcd](catalog/go/github.com/coreos/etcd.md) | ❓ | ❓ | ❓ | The legacy etcd module includes the server and its TLS tran… |
 | [github.com/btcsuite/btcd/btcec/v2](catalog/go/github.com/btcsuite/btcd/btcec/v2.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [ml-dsa](catalog/crates/ml-dsa.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
+| [ml-dsa &#40;Rust crate&#41;](catalog/crates/ml-dsa.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [github.com/cloudflare/circl](catalog/go/github.com/cloudflare/circl.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [Go standard HTTP transport](catalog/go/net/http.md) | ❓ | ❓ | ❓ | The Go standard library HTTP transport uses crypto/tls for … |
 | [AWS Common Runtime for Node.js](catalog/npm/aws-crt.md) | ❌ | ➖ | ❌ | The AWS Common Runtime Node bindings expose native ECDSA P-… |
 | [npm make-fetch-happen](catalog/npm/make-fetch-happen.md) | ❓ | ❓ | ❓ | The make-fetch-happen library uses Minipass fetch for remot… |
-| [ecdsa](catalog/pypi/ecdsa.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
+| [ecdsa &#40;Python package&#41;](catalog/pypi/ecdsa.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [Windows SMB 3.1.1 encryption](catalog/tool/windows-smb.md) | 🟠 | ➖ | ➖ | Windows SMB 3.1.1 supports AES-GCM encryption for network s… |
 | [github.com/ethereum/go-ethereum](catalog/go/github.com/ethereum/go-ethereum.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [Chromium browser networking](catalog/tool/chromium.md) | ❓ | ❓ | ❓ | The Chromium network stack uses BoringSSL to handle TLS. |
-| [openssl](catalog/crates/openssl.md) | ✅ | ✅ | 🔶 | Check the recorded algorithm, minimum version and provider … |
+| [openssl &#40;Rust crate&#41;](catalog/crates/openssl.md) | ✅ | ✅ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [x-wing](catalog/crates/x-wing.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
 | [node &#40;Docker image&#41;](catalog/docker-images/node.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [Node XML Crypto](catalog/npm/xml-crypto.md) | ❌ | ➖ | ❌ | XML Crypto implements XML digital signatures for Node.js. |
@@ -246,7 +246,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [github.com/go-git/go-git/v5](catalog/go/github.com/go-git/go-git/v5.md) | ❓ | ❓ | ❓ | The package clones and pushes repositories over HTTPS, SSH … |
 | [gunicorn](catalog/pypi/gunicorn.md) | ❓ | ❓ | ❓ | Gunicorn listens for HTTP requests and supports TLS through… |
 | [hpke](catalog/crates/hpke.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
-| [slh-dsa](catalog/crates/slh-dsa.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
+| [slh-dsa &#40;Rust crate&#41;](catalog/crates/slh-dsa.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [ssh-key](catalog/crates/ssh-key.md) | 🔶 | ➖ | 🔶 | Version 0.7.0 supports opt-in composite ML-DSA signatures f… |
 | [amazonlinux &#40;Docker image&#41;](catalog/docker-images/amazonlinux.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [AWS App Runner Corretto 11 both &#40;Docker image&#41;](catalog/docker-images/aws-app-runner-corretto11.md) | ❓ | ❓ | ❓ | AWS App Runner Corretto 11 both. AWS supplies the managed i… |
@@ -350,7 +350,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [tweetnacl](catalog/npm/tweetnacl.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [fido2](catalog/pypi/fido2.md) | ❌ | ❌ | ✅ | Check the recorded algorithm, minimum version and provider … |
 | [python-jose](catalog/pypi/python-jose.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [ed25519](catalog/rubygems/ed25519.md) | ❌ | ➖ | ❌ | Check Ed25519 where this dependency is used. |
+| [ed25519 &#40;Ruby gem&#41;](catalog/rubygems/ed25519.md) | ❌ | ➖ | ❌ | Check Ed25519 where this dependency is used. |
 | [EventMachine HTTP request client](catalog/rubygems/em-http-request.md) | ❓ | ❓ | ❓ | The em-http-request gem uses EventMachine to start TLS for … |
 | [gpgme](catalog/rubygems/gpgme.md) | ❓ | ❓ | ❓ | Review the package’s key exchange and signature paths where… |
 | [Ruby IO Endpoint](catalog/rubygems/io-endpoint.md) | ❓ | ❓ | ❓ | The io-endpoint Ruby gem uses Ruby OpenSSL for its SSL endp… |
@@ -386,16 +386,14 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Scaleway Edge Services HTTPS](catalog/cloud/scaleway-edge-services.md) | 🟠 | 🟠 | 🟠 | Scaleway documents managed and imported certificates. Hybri… |
 | [Stripe public API TLS](catalog/cloud/stripe.md) | ❓ | ❓ | ❓ | A December 5 sample used classical X25519. Stripe expects t… |
 | [Vercel CDN](catalog/cloud/vercel.md) | ✅ | ✅ | ❌ | Use a current browser for the Vercel edge and verify any up… |
-| [age](catalog/crates/age.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
+| [age &#40;Rust crate&#41;](catalog/crates/age.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
 | [fips203](catalog/crates/fips203.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
 | [fips204](catalog/crates/fips204.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
-| [jsonwebtoken](catalog/crates/jsonwebtoken.md) | ❌ | ➖ | ❌ | Check JWT signing and verification where this dependency is… |
+| [jsonwebtoken &#40;Rust crate&#41;](catalog/crates/jsonwebtoken.md) | ❌ | ➖ | ❌ | Check JWT signing and verification where this dependency is… |
 | [k256](catalog/crates/k256.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [oqs](catalog/crates/oqs.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [pqcrypto-mldsa](catalog/crates/pqcrypto-mldsa.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [pqcrypto-mlkem](catalog/crates/pqcrypto-mlkem.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
-| [russh](catalog/crates/russh.md) | ✅ | ✅ | ❌ | Check the recorded algorithm, minimum version and provider … |
-| [rust-crypto](catalog/crates/rust-crypto.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 
 <!-- END GENERATED: infrastructure -->
 
@@ -422,7 +420,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [github.com/stretchr/testify](catalog/go/github.com/stretchr/testify.md) | ➖ | ➖ | ➖ | The package supplies test assertions and mocks. |
 | [golang.org/x/net](catalog/go/golang.org/x/net.md) | ❓ | ❓ | ❓ | Check Go crypto/tls in HTTP/2 and other network packages fo… |
 | [mini&#95;portile2](catalog/rubygems/mini_portile2.md) | ❓ | ❓ | ❓ | During a build, MiniPortile downloads configured source arc… |
-| [idna](catalog/pypi/idna.md) | ➖ | ➖ | ➖ | The package converts internationalized domain names as text. |
+| [idna &#40;Python package&#41;](catalog/pypi/idna.md) | ➖ | ➖ | ➖ | The package converts internationalized domain names as text. |
 | [quote](catalog/crates/quote.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [proc-macro2](catalog/crates/proc-macro2.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [github.com/google/go-cmp](catalog/go/github.com/google/go-cmp.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
@@ -512,7 +510,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [github.com/klauspost/compress](catalog/go/github.com/klauspost/compress.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [uvloop](catalog/pypi/uvloop.md) | ❓ | ❓ | ❓ | The event loop implements TCP and UDP transports using libu… |
 | [psycopg2-binary](catalog/pypi/psycopg2-binary.md) | ❓ | ❓ | ❓ | PostgreSQL adapter whose bundled libpq connects to servers;… |
-| [base64](catalog/rubygems/base64.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [base64 &#40;Ruby gem&#41;](catalog/rubygems/base64.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [github.com/json-iterator/go](catalog/go/github.com/json-iterator/go.md) | ➖ | ➖ | ➖ | The package encodes and decodes caller-supplied JSON. |
 | [pillow](catalog/pypi/pillow.md) | ➖ | ➖ | ➖ | The package decodes and transforms images from files and ca… |
 | [lxml](catalog/pypi/lxml.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
@@ -542,8 +540,8 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [github.com/spf13/cobra](catalog/go/github.com/spf13/cobra.md) | ➖ | ➖ | ➖ | The package parses arguments and defines command trees for … |
 | [yarl](catalog/pypi/yarl.md) | ➖ | ➖ | ➖ | The package parses and manipulates URL values. |
 | [annotated-types](catalog/pypi/annotated-types.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [base64](catalog/crates/base64.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [httpx](catalog/pypi/httpx.md) | ❓ | ❓ | ❓ | Check httpcore and Python ssl for the effective algorithms. |
+| [base64 &#40;Rust crate&#41;](catalog/crates/base64.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [httpx &#40;Python package&#41;](catalog/pypi/httpx.md) | ❓ | ❓ | ❓ | Check httpcore and Python ssl for the effective algorithms. |
 | [aws-eventstream](catalog/rubygems/aws-eventstream.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [wheel](catalog/pypi/wheel.md) | ➖ | ➖ | ➖ | Build-time command line tool for manipulating wheel archive… |
 | [logger](catalog/rubygems/logger.md) | ➖ | ➖ | ➖ | The documented scope is local or type-only and supplies no … |
@@ -567,7 +565,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [actionview](catalog/rubygems/actionview.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [crypto-common](catalog/crates/crypto-common.md) | ➖ | ➖ | ➖ | The crate defines shared traits and types for cryptographic… |
 | [net-protocol](catalog/rubygems/net-protocol.md) | ❓ | ❓ | ❓ | The package supplies shared socket I/O and TLS helpers to n… |
-| [jmespath](catalog/rubygems/jmespath.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [jmespath &#40;Ruby gem&#41;](catalog/rubygems/jmespath.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [thor](catalog/rubygems/thor.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [github.com/gorilla/websocket](catalog/go/github.com/gorilla/websocket.md) | ❓ | ❓ | ❓ | Check Go net/http and crypto/tls for WSS for the effective … |
 | [bytes](catalog/crates/bytes.md) | ➖ | ➖ | ➖ | The crate provides byte buffers and interfaces for manipula… |
@@ -598,7 +596,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [strip-ansi](catalog/npm/strip-ansi.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [tslib](catalog/npm/tslib.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [string-width](catalog/npm/string-width.md) | ➖ | ➖ | ➖ | The package calculates the terminal display width of a stri… |
-| [semver](catalog/npm/semver.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [semver &#40;npm&#41;](catalog/npm/semver.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [@babel/types](catalog/npm/%40babel/types.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [undici-types](catalog/npm/undici-types.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [safe-buffer](catalog/npm/safe-buffer.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |

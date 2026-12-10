@@ -18,7 +18,7 @@ distributions:
     id: "546505307"
     url: https://apps.apple.com/us/app/zoom-workplace/id546505307
 id: us.zoom.videomeetings
-name: Zoom Workplace
+name: Zoom Workplace for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Zoom Communications, Inc.

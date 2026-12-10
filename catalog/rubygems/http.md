@@ -13,7 +13,7 @@ applicability:
 aliases: []
 registry: rubygems/http
 id: "http"
-name: "http"
+name: http (Ruby gem)
 kind: "package"
 ecosystem: "rubygems"
 vendor: "httprb"

@@ -18,7 +18,7 @@ distributions:
     id: com.squareup.cash
     url: https://play.google.com/store/apps/details?id=com.squareup.cash&hl=en_US&gl=US
 id: com.squareup.cash
-name: Cash App
+name: Cash App for Android
 kind: app
 ecosystem: android-apps
 vendor: Block, Inc.

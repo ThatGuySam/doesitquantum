@@ -18,7 +18,7 @@ distributions:
     id: "1064216828"
     url: https://apps.apple.com/us/app/reddit/id1064216828
 id: com.reddit.reddit
-name: Reddit
+name: Reddit for iOS
 kind: app
 ecosystem: ios-apps
 vendor: REDDIT, INC.

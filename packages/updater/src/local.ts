@@ -35,7 +35,9 @@ type Plan = {
 
 function catalogProblems(root: string, items: Iterable<CatalogInput>) {
   const entries = [...items]
-  return entries.length ? [...validateRelationships(entries), ...duplicateProblems(root, entries)] : ["Catalog must contain an entry"]
+  return entries.length
+    ? [...validateRelationships(entries), ...duplicateProblems(root, entries, { checkStaleExceptions: false })]
+    : ["Catalog must contain an entry"]
 }
 
 function removedDependency(items: Iterable<CatalogInput>, removed: Iterable<Entry>): string | undefined {

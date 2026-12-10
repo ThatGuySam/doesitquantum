@@ -29,7 +29,7 @@ dependencies:
     source: https://index.crates.io/id/na/idna
     basis: declared
 id: "idna"
-name: "idna"
+name: idna (Rust crate)
 kind: "package"
 ecosystem: "crates"
 vendor: "servo"

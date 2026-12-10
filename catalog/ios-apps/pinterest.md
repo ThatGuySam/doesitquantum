@@ -18,7 +18,7 @@ distributions:
     id: "429047995"
     url: https://apps.apple.com/us/app/pinterest/id429047995
 id: pinterest
-name: Pinterest
+name: Pinterest for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Pinterest, Inc.

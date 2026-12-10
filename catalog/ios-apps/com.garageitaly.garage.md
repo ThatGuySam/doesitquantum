@@ -18,7 +18,7 @@ distributions:
     id: "518684914"
     url: https://apps.apple.com/us/app/depop-buy-sell-clothes/id518684914
 id: com.garageitaly.garage
-name: Depop - Buy & Sell Clothes
+name: Depop for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Depop Limited

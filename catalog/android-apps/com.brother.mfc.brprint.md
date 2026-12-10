@@ -18,7 +18,7 @@ distributions:
     id: com.brother.mfc.brprint
     url: https://play.google.com/store/apps/details?id=com.brother.mfc.brprint
 id: com.brother.mfc.brprint
-name: Brother iPrint&Scan
+name: Brother iPrint&Scan for Android
 kind: app
 priority: high
 ecosystem: android-apps

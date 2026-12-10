@@ -18,7 +18,7 @@ distributions:
     id: com.paypal.android.p2pmobile
     url: https://play.google.com/store/apps/details?id=com.paypal.android.p2pmobile&hl=en_US&gl=US
 id: com.paypal.android.p2pmobile
-name: PayPal - Pay, Send, Save
+name: PayPal for Android
 kind: app
 ecosystem: android-apps
 vendor: PayPal Mobile

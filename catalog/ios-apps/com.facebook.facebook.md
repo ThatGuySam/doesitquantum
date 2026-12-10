@@ -18,7 +18,7 @@ distributions:
     id: "284882215"
     url: https://apps.apple.com/us/app/facebook/id284882215
 id: com.facebook.facebook
-name: Facebook
+name: Facebook for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Meta Platforms, Inc.

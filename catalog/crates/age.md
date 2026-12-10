@@ -13,7 +13,7 @@ applicability:
 aliases: []
 registry: crates/age
 id: "age"
-name: "age"
+name: age (Rust crate)
 kind: "package"
 ecosystem: "crates"
 vendor: "str4d"

@@ -18,7 +18,7 @@ distributions:
     id: "951937596"
     url: https://apps.apple.com/us/app/microsoft-outlook/id951937596
 id: com.microsoft.office.outlook
-name: Microsoft Outlook
+name: Microsoft Outlook for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Microsoft Corporation

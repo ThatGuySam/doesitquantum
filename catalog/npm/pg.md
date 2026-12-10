@@ -13,7 +13,7 @@ applicability:
 aliases: []
 registry: npm/pg
 id: "pg"
-name: "pg"
+name: pg (npm)
 kind: "package"
 ecosystem: "npm"
 vendor: "brianc"

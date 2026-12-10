@@ -26,7 +26,7 @@ distributions:
     id: tradingview
     url: https://snapcraft.io/tradingview
 id: tradingview
-name: TradingView
+name: TradingView for desktop
 kind: app
 ecosystem: desktop-apps
 vendor: TradingView, Inc.

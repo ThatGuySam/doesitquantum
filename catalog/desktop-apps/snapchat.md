@@ -18,7 +18,7 @@ distributions:
     id: 9PF9RTKMMQ69
     url: https://apps.microsoft.com/detail/9PF9RTKMMQ69?hl=en-US&gl=US
 id: snapchat
-name: Snapchat
+name: Snapchat for desktop
 kind: app
 ecosystem: desktop-apps
 vendor: Snap Inc.

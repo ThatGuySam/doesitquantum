@@ -18,7 +18,7 @@ distributions:
     id: "351727428"
     url: https://apps.apple.com/us/app/venmo/id351727428
 id: net.kortina.labs.venmo
-name: Venmo
+name: Venmo for iOS
 kind: app
 ecosystem: ios-apps
 vendor: The Delancey Corporation, LLC

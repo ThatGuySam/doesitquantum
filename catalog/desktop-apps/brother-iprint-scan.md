@@ -22,7 +22,7 @@ distributions:
     id: brother-iprint-scan
     url: https://support.brother.com/g/b/productsearch.aspx?c=us&lang=en&content=dl
 id: brother-iprint-scan
-name: Brother iPrint&Scan
+name: Brother iPrint&Scan for desktop
 kind: app
 ecosystem: desktop-apps
 vendor: Brother Industries, LTD.

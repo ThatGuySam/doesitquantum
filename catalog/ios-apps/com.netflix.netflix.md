@@ -18,7 +18,7 @@ distributions:
     id: "363590051"
     url: https://apps.apple.com/us/app/netflix/id363590051?uo=4
 id: com.netflix.netflix
-name: Netflix
+name: Netflix for iOS
 kind: app
 priority: low
 ecosystem: ios-apps

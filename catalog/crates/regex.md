@@ -34,7 +34,7 @@ dependencies:
     source: https://index.crates.io/re/ge/regex
     basis: declared
 id: "regex"
-name: "regex"
+name: regex (Rust crate)
 kind: "package"
 ecosystem: "crates"
 vendor: "rust-lang"

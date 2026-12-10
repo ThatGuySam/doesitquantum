@@ -18,7 +18,7 @@ distributions:
     id: "1632713844"
     url: https://apps.apple.com/us/app/kalshi-trade-sports-events/id1632713844
 id: com.kalshi.mobile
-name: "Kalshi: Trade Sports & Events"
+name: Kalshi for iOS
 kind: app
 ecosystem: ios-apps
 vendor: KALSHI INC.

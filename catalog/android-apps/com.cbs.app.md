@@ -18,7 +18,7 @@ distributions:
     id: com.cbs.app
     url: https://play.google.com/store/apps/details?id=com.cbs.app&hl=en_US&gl=US
 id: com.cbs.app
-name: Paramount+
+name: Paramount+ for Android
 kind: app
 ecosystem: android-apps
 vendor: CBS Interactive, Inc.

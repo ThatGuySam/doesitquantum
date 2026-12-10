@@ -24,7 +24,7 @@ dependencies:
     source: https://rubygems.org/api/v2/rubygems/mime-types/versions/3.7.1.json
     basis: declared
 id: "mime-types"
-name: "mime-types"
+name: mime-types (Ruby gem)
 kind: "package"
 ecosystem: "rubygems"
 vendor: "mime-types"

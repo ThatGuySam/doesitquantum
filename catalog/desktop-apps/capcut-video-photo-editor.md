@@ -18,7 +18,7 @@ distributions:
     id: "1500855883"
     url: https://apps.apple.com/us/app/capcut-video-photo-editor/id1500855883?platform=mac
 id: capcut-video-photo-editor
-name: "CapCut: Video & Photo Editor"
+name: CapCut for desktop
 kind: app
 ecosystem: desktop-apps
 vendor: BYTEDANCE PTE. LTD.

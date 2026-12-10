@@ -13,7 +13,7 @@ applicability:
 aliases: []
 registry: crates/ssh2
 id: "ssh2"
-name: "ssh2"
+name: ssh2 (Rust crate)
 kind: "package"
 ecosystem: "crates"
 vendor: "rust-lang"

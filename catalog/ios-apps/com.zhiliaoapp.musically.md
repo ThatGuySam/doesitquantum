@@ -18,7 +18,7 @@ distributions:
     id: "835599320"
     url: https://apps.apple.com/us/app/tiktok-videos-shop-live/id835599320
 id: com.zhiliaoapp.musically
-name: TikTok - Videos, Shop & LIVE
+name: TikTok for iOS
 kind: app
 ecosystem: ios-apps
 vendor: TIKTOK PTE. LTD.

@@ -18,7 +18,7 @@ distributions:
     id: "6760173601"
     url: https://apps.apple.com/us/app/muse-from-meta/id6760173601
 id: com.facebook.hatch
-name: Muse from Meta
+name: Muse from Meta for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Meta Platforms, Inc.

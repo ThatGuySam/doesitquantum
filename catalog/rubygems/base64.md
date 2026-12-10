@@ -14,7 +14,7 @@ aliases: []
 registry: rubygems/base64
 dependencies: []
 id: "base64"
-name: "base64"
+name: base64 (Ruby gem)
 kind: "package"
 ecosystem: "rubygems"
 vendor: "ruby"

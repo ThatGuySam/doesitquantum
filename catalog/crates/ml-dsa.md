@@ -59,7 +59,7 @@ dependencies:
     source: https://index.crates.io/ml/-d/ml-dsa
     basis: declared
 id: "ml-dsa"
-name: "ml-dsa"
+name: ml-dsa (Rust crate)
 kind: "package"
 ecosystem: "crates"
 vendor: "RustCrypto"

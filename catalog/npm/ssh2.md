@@ -13,7 +13,7 @@ applicability:
 aliases: []
 registry: npm/ssh2
 id: "ssh2"
-name: "ssh2"
+name: ssh2 (npm)
 kind: "package"
 ecosystem: "npm"
 vendor: "mscdex"

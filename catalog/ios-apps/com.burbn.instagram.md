@@ -18,7 +18,7 @@ distributions:
     id: "389801252"
     url: https://apps.apple.com/us/app/instagram/id389801252
 id: com.burbn.instagram
-name: Instagram
+name: Instagram for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Instagram, Inc.

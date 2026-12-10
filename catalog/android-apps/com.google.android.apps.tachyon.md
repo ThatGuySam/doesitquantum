@@ -18,7 +18,7 @@ distributions:
     id: com.google.android.apps.tachyon
     url: https://play.google.com/store/apps/details?id=com.google.android.apps.tachyon
 id: com.google.android.apps.tachyon
-name: Google Meet
+name: Google Meet for Android
 kind: app
 priority: high
 ecosystem: android-apps

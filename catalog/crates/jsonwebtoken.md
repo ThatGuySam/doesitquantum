@@ -94,7 +94,7 @@ dependencies:
     source: https://index.crates.io/js/on/jsonwebtoken
     basis: declared
 id: "jsonwebtoken"
-name: "jsonwebtoken"
+name: jsonwebtoken (Rust crate)
 kind: "package"
 ecosystem: "crates"
 vendor: "Keats"

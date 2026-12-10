@@ -14,7 +14,7 @@ aliases: []
 registry: crates/base64
 dependencies: []
 id: "base64"
-name: "base64"
+name: base64 (Rust crate)
 kind: "package"
 ecosystem: "crates"
 vendor: "marshallpierce"

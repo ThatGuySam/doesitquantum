@@ -18,7 +18,7 @@ distributions:
     id: "6473753684"
     url: https://apps.apple.com/us/app/claude-by-anthropic/id6473753684
 id: com.anthropic.claude
-name: Claude by Anthropic
+name: Claude for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Anthropic PBC

@@ -13,7 +13,7 @@ applicability:
 aliases: []
 registry: npm/openpgp
 id: "openpgp"
-name: "openpgp"
+name: OpenPGP.js
 kind: "package"
 ecosystem: "npm"
 vendor: "openpgpjs"

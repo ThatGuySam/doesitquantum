@@ -18,7 +18,7 @@ distributions:
     id: "985746746"
     url: https://apps.apple.com/us/app/discord-talk-play-hang-out/id985746746
 id: com.hammerandchisel.discord
-name: Discord - Talk, Play, Hang Out
+name: Discord for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Discord Inc.

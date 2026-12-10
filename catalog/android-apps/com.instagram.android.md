@@ -18,7 +18,7 @@ distributions:
     id: com.instagram.android
     url: https://play.google.com/store/apps/details?id=com.instagram.android&hl=en_US&gl=US
 id: com.instagram.android
-name: Instagram
+name: Instagram for Android
 kind: app
 ecosystem: android-apps
 vendor: Instagram

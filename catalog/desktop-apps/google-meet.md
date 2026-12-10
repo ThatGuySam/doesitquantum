@@ -26,7 +26,7 @@ distributions:
     id: meet.google.com-linux
     url: https://meet.google.com/
 id: google-meet
-name: Google Meet
+name: Google Meet for desktop
 kind: app
 priority: high
 ecosystem: desktop-apps

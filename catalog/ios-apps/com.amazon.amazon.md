@@ -18,7 +18,7 @@ distributions:
     id: "297606951"
     url: https://apps.apple.com/us/app/amazon-shopping/id297606951
 id: com.amazon.amazon
-name: Amazon Shopping
+name: Amazon Shopping for iOS
 kind: app
 ecosystem: ios-apps
 vendor: AMZN Mobile LLC

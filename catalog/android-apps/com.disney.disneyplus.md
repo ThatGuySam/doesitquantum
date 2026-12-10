@@ -18,7 +18,7 @@ distributions:
     id: com.disney.disneyplus
     url: https://play.google.com/store/apps/details?id=com.disney.disneyplus&hl=en_US&gl=US
 id: com.disney.disneyplus
-name: Disney+
+name: Disney+ for Android
 kind: app
 ecosystem: android-apps
 vendor: Disney

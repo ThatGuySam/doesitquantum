@@ -13,7 +13,7 @@ applicability:
 aliases: []
 registry: npm/mysql2
 id: "mysql2"
-name: "mysql2"
+name: mysql2 (npm)
 kind: "package"
 ecosystem: "npm"
 vendor: "sidorares"

@@ -18,7 +18,7 @@ distributions:
     id: com.tradingview.tradingviewapp
     url: https://play.google.com/store/apps/details?id=com.tradingview.tradingviewapp
 id: com.tradingview.tradingviewapp
-name: TradingView
+name: TradingView for Android
 kind: app
 priority: high
 ecosystem: android-apps

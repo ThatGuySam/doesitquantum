@@ -14,7 +14,7 @@ aliases: []
 registry: pypi/jmespath
 dependencies: []
 id: "jmespath"
-name: "jmespath"
+name: jmespath (Python package)
 kind: "package"
 ecosystem: "pypi"
 vendor: "jmespath"

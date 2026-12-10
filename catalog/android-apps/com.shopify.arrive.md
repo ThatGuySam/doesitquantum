@@ -18,7 +18,7 @@ distributions:
     id: com.shopify.arrive
     url: https://play.google.com/store/apps/details?id=com.shopify.arrive&hl=en_US&gl=US
 id: com.shopify.arrive
-name: "Shop: Track, Pay, Discover"
+name: Shop for Android
 kind: app
 ecosystem: android-apps
 vendor: Shopify Inc.

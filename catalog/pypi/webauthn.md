@@ -39,7 +39,7 @@ dependencies:
     source: https://pypi.org/pypi/webauthn/3.0.1/json
     basis: declared
 id: "webauthn"
-name: "webauthn"
+name: webauthn (Python package)
 kind: "package"
 ecosystem: "pypi"
 vendor: "duo-labs"

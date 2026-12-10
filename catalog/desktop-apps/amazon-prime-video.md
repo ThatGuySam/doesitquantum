@@ -18,7 +18,7 @@ distributions:
     id: "545519333"
     url: https://apps.apple.com/us/app/amazon-prime-video/id545519333?platform=mac
 id: amazon-prime-video
-name: Amazon Prime Video
+name: Amazon Prime Video for desktop
 kind: app
 ecosystem: desktop-apps
 vendor: AMZN Mobile LLC

@@ -18,7 +18,7 @@ distributions:
     id: com.venmo
     url: https://play.google.com/store/apps/details?id=com.venmo&hl=en_US&gl=US
 id: com.venmo
-name: Venmo
+name: Venmo for Android
 kind: app
 ecosystem: android-apps
 vendor: PayPal Mobile

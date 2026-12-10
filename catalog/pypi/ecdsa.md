@@ -13,7 +13,7 @@ applicability:
 aliases: []
 registry: pypi/ecdsa
 id: "ecdsa"
-name: "ecdsa"
+name: ecdsa (Python package)
 kind: "package"
 ecosystem: "pypi"
 vendor: "tlsfuzzer"

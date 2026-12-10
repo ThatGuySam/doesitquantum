@@ -18,7 +18,7 @@ distributions:
     id: "983156458"
     url: https://apps.apple.com/us/app/microsoft-authenticator/id983156458
 id: com.microsoft.azureauthenticator
-name: Microsoft Authenticator
+name: Microsoft Authenticator for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Microsoft Corporation

@@ -18,7 +18,7 @@ distributions:
     id: com.konylabs.capitalone
     url: https://play.google.com/store/apps/details?id=com.konylabs.capitalone&hl=en_US&gl=US
 id: com.konylabs.capitalone
-name: Capital One Mobile
+name: Capital One Mobile for Android
 kind: app
 ecosystem: android-apps
 vendor: Capital One Services, LLC

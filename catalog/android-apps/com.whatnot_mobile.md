@@ -18,7 +18,7 @@ distributions:
     id: com.whatnot_mobile
     url: https://play.google.com/store/apps/details?id=com.whatnot_mobile&hl=en_US&gl=US
 id: com.whatnot_mobile
-name: "Whatnot: Shop, Sell, Connect"
+name: Whatnot for Android
 kind: app
 ecosystem: android-apps
 vendor: Whatnot Inc.

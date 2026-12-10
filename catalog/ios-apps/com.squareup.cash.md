@@ -18,7 +18,7 @@ distributions:
     id: "711923939"
     url: https://apps.apple.com/us/app/cash-app/id711923939
 id: com.squareup.cash
-name: Cash App
+name: Cash App for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Block, Inc.

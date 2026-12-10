@@ -18,7 +18,7 @@ distributions:
     id: com.pinterest
     url: https://play.google.com/store/apps/details?id=com.pinterest&hl=en_US&gl=US
 id: com.pinterest
-name: Pinterest
+name: Pinterest for Android
 kind: app
 ecosystem: android-apps
 vendor: Pinterest

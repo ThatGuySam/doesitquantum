@@ -18,7 +18,7 @@ distributions:
     id: "1494523953"
     url: https://apps.apple.com/us/app/onepay-mobile-banking/id1494523953
 id: com.onefinance.one
-name: OnePay – Mobile Banking
+name: OnePay for iOS
 kind: app
 ecosystem: ios-apps
 vendor: One Finance, Inc.

@@ -18,7 +18,7 @@ distributions:
     id: "985367838"
     url: https://apps.apple.com/us/app/microsoft-outlook/id985367838?platform=mac
 id: microsoft-outlook
-name: Microsoft Outlook
+name: Microsoft Outlook for desktop
 kind: app
 ecosystem: desktop-apps
 vendor: Microsoft Corporation

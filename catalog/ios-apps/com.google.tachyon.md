@@ -18,7 +18,7 @@ distributions:
     id: "1096918571"
     url: https://apps.apple.com/us/app/google-meet/id1096918571?uo=4
 id: com.google.tachyon
-name: Google Meet
+name: Google Meet for iOS
 kind: app
 priority: high
 ecosystem: ios-apps

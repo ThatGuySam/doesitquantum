@@ -27,7 +27,7 @@ distributions:
     id: bitwarden-linux
     url: https://bitwarden.com/download/
 id: bitwarden
-name: Bitwarden
+name: Bitwarden for desktop
 kind: app
 priority: high
 ecosystem: desktop-apps

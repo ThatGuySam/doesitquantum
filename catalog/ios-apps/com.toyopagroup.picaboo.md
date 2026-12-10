@@ -18,7 +18,7 @@ distributions:
     id: "447188370"
     url: https://apps.apple.com/us/app/snapchat/id447188370
 id: com.toyopagroup.picaboo
-name: Snapchat
+name: Snapchat for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Snap, Inc.

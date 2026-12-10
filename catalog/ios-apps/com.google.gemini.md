@@ -18,7 +18,7 @@ distributions:
     id: "6477489729"
     url: https://apps.apple.com/us/app/google-gemini/id6477489729
 id: com.google.gemini
-name: Google Gemini
+name: Google Gemini for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Google LLC

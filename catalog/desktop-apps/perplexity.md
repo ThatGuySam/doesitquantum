@@ -26,7 +26,7 @@ distributions:
     id: perplexity
     url: https://www.perplexity.ai/en-GB/hub/products/portable-computer
 id: perplexity
-name: Perplexity
+name: Perplexity for desktop
 kind: app
 ecosystem: desktop-apps
 vendor: Perplexity AI

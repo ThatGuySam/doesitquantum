@@ -18,7 +18,7 @@ distributions:
     id: com.reddit.frontpage
     url: https://play.google.com/store/apps/details?id=com.reddit.frontpage&hl=en_US&gl=US
 id: com.reddit.frontpage
-name: Reddit
+name: Reddit for Android
 kind: app
 ecosystem: android-apps
 vendor: reddit Inc.

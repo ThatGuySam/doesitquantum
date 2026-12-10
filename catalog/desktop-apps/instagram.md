@@ -18,7 +18,7 @@ distributions:
     id: 9NBLGGH5L9XT
     url: https://apps.microsoft.com/detail/9NBLGGH5L9XT?hl=en-US&gl=US
 id: instagram
-name: Instagram
+name: Instagram for desktop
 kind: app
 ecosystem: desktop-apps
 vendor: Instagram

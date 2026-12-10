@@ -13,7 +13,7 @@ applicability:
 aliases: []
 registry: rubygems/redis
 id: "redis"
-name: "redis"
+name: redis (Ruby gem)
 kind: "package"
 ecosystem: "rubygems"
 vendor: "redis"

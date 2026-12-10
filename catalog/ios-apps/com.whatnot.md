@@ -18,7 +18,7 @@ distributions:
     id: "1488269261"
     url: https://apps.apple.com/us/app/whatnot-shop-sell-connect/id1488269261
 id: com.whatnot
-name: "Whatnot: Shop, Sell, Connect"
+name: Whatnot for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Whatnot Inc.

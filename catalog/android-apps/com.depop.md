@@ -18,7 +18,7 @@ distributions:
     id: com.depop
     url: https://play.google.com/store/apps/details?id=com.depop&hl=en_US&gl=US
 id: com.depop
-name: Depop - Buy & Sell Clothes
+name: Depop for Android
 kind: app
 ecosystem: android-apps
 vendor: Depop

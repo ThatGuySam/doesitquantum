@@ -18,7 +18,7 @@ distributions:
     id: "1137397744"
     url: https://apps.apple.com/us/app/bitwarden-password-manager/id1137397744?uo=4
 id: com.8bit.bitwarden
-name: Bitwarden
+name: Bitwarden for iOS
 kind: app
 priority: high
 ecosystem: ios-apps

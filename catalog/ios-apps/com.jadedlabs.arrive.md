@@ -18,7 +18,7 @@ distributions:
     id: "1223471316"
     url: https://apps.apple.com/us/app/shop-track-pay-discover/id1223471316
 id: com.jadedlabs.arrive
-name: "Shop: Track, Pay, Discover"
+name: Shop for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Shopify Inc.

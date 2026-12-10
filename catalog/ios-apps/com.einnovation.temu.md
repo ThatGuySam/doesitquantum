@@ -18,7 +18,7 @@ distributions:
     id: "1641486558"
     url: https://apps.apple.com/us/app/temu-shop-like-a-billionaire/id1641486558
 id: com.einnovation.temu
-name: "Temu: Shop Like a Billionaire"
+name: Temu for iOS
 kind: app
 ecosystem: ios-apps
 vendor: Whaleco Inc.

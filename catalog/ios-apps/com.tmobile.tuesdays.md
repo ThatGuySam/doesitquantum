@@ -18,7 +18,7 @@ distributions:
     id: "1111876388"
     url: https://apps.apple.com/us/app/t-life/id1111876388
 id: com.tmobile.tuesdays
-name: T-Life
+name: T-Life for iOS
 kind: app
 ecosystem: ios-apps
 vendor: T-Mobile USA, Inc.

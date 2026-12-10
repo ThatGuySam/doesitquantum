@@ -18,7 +18,7 @@ distributions:
     id: com.einnovation.temu
     url: https://play.google.com/store/apps/details?id=com.einnovation.temu&hl=en_US&gl=US
 id: com.einnovation.temu
-name: "Temu: Shop Like a Billionaire"
+name: Temu for Android
 kind: app
 ecosystem: android-apps
 vendor: Temu

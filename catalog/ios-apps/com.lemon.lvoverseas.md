@@ -18,7 +18,7 @@ distributions:
     id: "1500855883"
     url: https://apps.apple.com/us/app/capcut-video-photo-editor/id1500855883
 id: com.lemon.lvoverseas
-name: "CapCut: Video & Photo Editor"
+name: CapCut for iOS
 kind: app
 ecosystem: ios-apps
 vendor: BYTEDANCE PTE. LTD.

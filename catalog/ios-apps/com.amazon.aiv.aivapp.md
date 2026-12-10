@@ -18,7 +18,7 @@ distributions:
     id: "545519333"
     url: https://apps.apple.com/us/app/amazon-prime-video/id545519333
 id: com.amazon.aiv.aivapp
-name: Amazon Prime Video
+name: Amazon Prime Video for iOS
 kind: app
 ecosystem: ios-apps
 vendor: AMZN Mobile LLC

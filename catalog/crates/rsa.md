@@ -13,7 +13,7 @@ applicability:
 aliases: []
 registry: crates/rsa
 id: "rsa"
-name: "rsa"
+name: rsa (Rust crate)
 kind: "package"
 ecosystem: "crates"
 vendor: "RustCrypto"

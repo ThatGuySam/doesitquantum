@@ -18,7 +18,7 @@ distributions:
     id: 9WZDNCRFJ3TJ
     url: https://apps.microsoft.com/detail/9WZDNCRFJ3TJ?hl=en-US&gl=US
 id: netflix
-name: Netflix
+name: Netflix for desktop
 kind: app
 ecosystem: desktop-apps
 vendor: Netflix, Inc.

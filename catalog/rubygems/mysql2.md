@@ -13,7 +13,7 @@ applicability:
 aliases: []
 registry: rubygems/mysql2
 id: "mysql2"
-name: "mysql2"
+name: mysql2 (Ruby gem)
 kind: "package"
 ecosystem: "rubygems"
 vendor: "brianmario"

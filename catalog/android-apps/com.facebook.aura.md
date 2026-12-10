@@ -18,7 +18,7 @@ distributions:
     id: com.facebook.aura
     url: https://play.google.com/store/apps/details?id=com.facebook.aura&hl=en_US&gl=US
 id: com.facebook.aura
-name: Muse from Meta
+name: Muse from Meta for Android
 kind: app
 ecosystem: android-apps
 vendor: Meta Platforms, Inc.

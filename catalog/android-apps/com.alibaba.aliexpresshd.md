@@ -18,7 +18,7 @@ distributions:
     id: com.alibaba.aliexpresshd
     url: https://play.google.com/store/apps/details?id=com.alibaba.aliexpresshd&hl=en_US&gl=US
 id: com.alibaba.aliexpresshd
-name: AliExpress - Shopping App
+name: AliExpress for Android
 kind: app
 ecosystem: android-apps
 vendor: Alibaba Mobile

@@ -14,7 +14,7 @@ aliases: []
 registry: rubygems/jmespath
 dependencies: []
 id: "jmespath"
-name: "jmespath"
+name: jmespath (Ruby gem)
 kind: "package"
 ecosystem: "rubygems"
 vendor: "trevorrowe"

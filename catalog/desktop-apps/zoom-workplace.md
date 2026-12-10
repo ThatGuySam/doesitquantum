@@ -26,7 +26,7 @@ distributions:
     id: zoom-workplace-linux
     url: https://zoom.us/download
 id: zoom-workplace
-name: Zoom Workplace
+name: Zoom Workplace for desktop
 kind: app
 priority: high
 ecosystem: desktop-apps

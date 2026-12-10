@@ -13,7 +13,7 @@ applicability:
 aliases: []
 registry: crates/openssl
 id: "openssl"
-name: "openssl"
+name: openssl (Rust crate)
 kind: "package"
 ecosystem: "crates"
 vendor: "rust-openssl"

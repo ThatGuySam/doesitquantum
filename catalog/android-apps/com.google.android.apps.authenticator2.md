@@ -18,7 +18,7 @@ distributions:
     id: com.google.android.apps.authenticator2
     url: https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&hl=en_US&gl=US
 id: com.google.android.apps.authenticator2
-name: Google Authenticator
+name: Google Authenticator for Android
 kind: app
 ecosystem: android-apps
 vendor: Google LLC

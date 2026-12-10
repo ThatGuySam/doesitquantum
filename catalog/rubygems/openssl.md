@@ -13,7 +13,7 @@ applicability:
 aliases: []
 registry: rubygems/openssl
 id: "openssl"
-name: "openssl"
+name: openssl (Ruby gem)
 kind: "package"
 ecosystem: "rubygems"
 vendor: "ruby"

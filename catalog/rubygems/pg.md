@@ -13,7 +13,7 @@ applicability:
 aliases: []
 registry: rubygems/pg
 id: "pg"
-name: "pg"
+name: pg (Ruby gem)
 kind: "package"
 ecosystem: "rubygems"
 vendor: "ged"
