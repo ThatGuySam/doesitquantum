@@ -1,0 +1,1824 @@
+{
+  "feed_url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=1",
+  "retrieved_at": "2026-12-10T02:05:51.783Z",
+  "sha256": "599f2aeaddd53d64af754997858f3c2eafc4d0f0ab9cbb74e67c21c6e4d632f0",
+  "sources": [
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=1",
+      "retrieved_at": "2026-12-10T02:05:49.090Z",
+      "sha256": "f8dba9e26a49d6c86baecbaf4f36844bb843d8a5a77726825d87d22d8594e472"
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=2",
+      "retrieved_at": "2026-12-10T02:05:50.062Z",
+      "sha256": "2b9ba82e1a6292261208a1dfc4238f350959d3ff3bd1bbbe631a5c23467ed0ee"
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=3",
+      "retrieved_at": "2026-12-10T02:05:51.783Z",
+      "sha256": "32a07749970dd6bcb4d8ad8763b8a078577f36029bfc65b446b4f4728a0d362a"
+    }
+  ],
+  "items": [
+    {
+      "rank": 1,
+      "name": "golang.org/x/sys",
+      "metric": "dependent_packages",
+      "value": 179073
+    },
+    {
+      "rank": 2,
+      "name": "github.com/stretchr/testify",
+      "metric": "dependent_packages",
+      "value": 146490
+    },
+    {
+      "rank": 3,
+      "name": "golang.org/x/crypto",
+      "metric": "dependent_packages",
+      "value": 125672
+    },
+    {
+      "rank": 4,
+      "name": "github.com/golang/protobuf",
+      "metric": "dependent_packages",
+      "value": 123672
+    },
+    {
+      "rank": 5,
+      "name": "github.com/davecgh/go-spew",
+      "metric": "dependent_packages",
+      "value": 118813
+    },
+    {
+      "rank": 6,
+      "name": "golang.org/x/text",
+      "metric": "dependent_packages",
+      "value": 113820
+    },
+    {
+      "rank": 7,
+      "name": "golang.org/x/net",
+      "metric": "dependent_packages",
+      "value": 112044
+    },
+    {
+      "rank": 8,
+      "name": "github.com/pkg/errors",
+      "metric": "dependent_packages",
+      "value": 98949
+    },
+    {
+      "rank": 9,
+      "name": "gopkg.in/yaml.v3",
+      "metric": "dependent_packages",
+      "value": 91103
+    },
+    {
+      "rank": 10,
+      "name": "gopkg.in/yaml.v2",
+      "metric": "dependent_packages",
+      "value": 89653
+    },
+    {
+      "rank": 11,
+      "name": "google.golang.org/protobuf",
+      "metric": "dependent_packages",
+      "value": 86079
+    },
+    {
+      "rank": 12,
+      "name": "github.com/google/go-cmp",
+      "metric": "dependent_packages",
+      "value": 71578
+    },
+    {
+      "rank": 13,
+      "name": "github.com/pmezard/go-difflib",
+      "metric": "dependent_packages",
+      "value": 69104
+    },
+    {
+      "rank": 14,
+      "name": "github.com/sirupsen/logrus",
+      "metric": "dependent_packages",
+      "value": 62999
+    },
+    {
+      "rank": 15,
+      "name": "github.com/fsnotify/fsnotify",
+      "metric": "dependent_packages",
+      "value": 60404
+    },
+    {
+      "rank": 16,
+      "name": "github.com/gogo/protobuf",
+      "metric": "dependent_packages",
+      "value": 59168
+    },
+    {
+      "rank": 17,
+      "name": "github.com/spf13/pflag",
+      "metric": "dependent_packages",
+      "value": 57644
+    },
+    {
+      "rank": 18,
+      "name": "google.golang.org/grpc",
+      "metric": "dependent_packages",
+      "value": 56663
+    },
+    {
+      "rank": 19,
+      "name": "golang.org/x/tools",
+      "metric": "dependent_packages",
+      "value": 55832
+    },
+    {
+      "rank": 20,
+      "name": "github.com/google/uuid",
+      "metric": "dependent_packages",
+      "value": 55031
+    },
+    {
+      "rank": 21,
+      "name": "github.com/mattn/go-colorable",
+      "metric": "dependent_packages",
+      "value": 50869
+    },
+    {
+      "rank": 22,
+      "name": "github.com/spf13/cobra",
+      "metric": "dependent_packages",
+      "value": 50282
+    },
+    {
+      "rank": 23,
+      "name": "github.com/mattn/go-isatty",
+      "metric": "dependent_packages",
+      "value": 49465
+    },
+    {
+      "rank": 24,
+      "name": "golang.org/x/sync",
+      "metric": "dependent_packages",
+      "value": 48746
+    },
+    {
+      "rank": 25,
+      "name": "github.com/json-iterator/go",
+      "metric": "dependent_packages",
+      "value": 48676
+    },
+    {
+      "rank": 26,
+      "name": "github.com/cespare/xxhash/v2",
+      "metric": "dependent_packages",
+      "value": 47719
+    },
+    {
+      "rank": 27,
+      "name": "google.golang.org/genproto",
+      "metric": "dependent_packages",
+      "value": 47144
+    },
+    {
+      "rank": 28,
+      "name": "github.com/modern-go/reflect2",
+      "metric": "dependent_packages",
+      "value": 46474
+    },
+    {
+      "rank": 29,
+      "name": "google.golang.org/appengine",
+      "metric": "dependent_packages",
+      "value": 44102
+    },
+    {
+      "rank": 30,
+      "name": "github.com/modern-go/concurrent",
+      "metric": "dependent_packages",
+      "value": 43683
+    },
+    {
+      "rank": 31,
+      "name": "go.uber.org/atomic",
+      "metric": "dependent_packages",
+      "value": 43007
+    },
+    {
+      "rank": 32,
+      "name": "github.com/golang/snappy",
+      "metric": "dependent_packages",
+      "value": 41684
+    },
+    {
+      "rank": 33,
+      "name": "github.com/golang/groupcache",
+      "metric": "dependent_packages",
+      "value": 41252
+    },
+    {
+      "rank": 34,
+      "name": "github.com/fatih/color",
+      "metric": "dependent_packages",
+      "value": 39081
+    },
+    {
+      "rank": 35,
+      "name": "github.com/prometheus/common",
+      "metric": "dependent_packages",
+      "value": 38694
+    },
+    {
+      "rank": 36,
+      "name": "gopkg.in/check.v1",
+      "metric": "dependent_packages",
+      "value": 38591
+    },
+    {
+      "rank": 37,
+      "name": "golang.org/x/time",
+      "metric": "dependent_packages",
+      "value": 38441
+    },
+    {
+      "rank": 38,
+      "name": "github.com/beorn7/perks",
+      "metric": "dependent_packages",
+      "value": 37625
+    },
+    {
+      "rank": 39,
+      "name": "github.com/gorilla/websocket",
+      "metric": "dependent_packages",
+      "value": 37531
+    },
+    {
+      "rank": 40,
+      "name": "github.com/spf13/viper",
+      "metric": "dependent_packages",
+      "value": 37067
+    },
+    {
+      "rank": 41,
+      "name": "github.com/go-logr/logr",
+      "metric": "dependent_packages",
+      "value": 36835
+    },
+    {
+      "rank": 42,
+      "name": "github.com/prometheus/client_golang",
+      "metric": "dependent_packages",
+      "value": 36473
+    },
+    {
+      "rank": 43,
+      "name": "golang.org/x/oauth2",
+      "metric": "dependent_packages",
+      "value": 36322
+    },
+    {
+      "rank": 44,
+      "name": "go.uber.org/zap",
+      "metric": "dependent_packages",
+      "value": 35840
+    },
+    {
+      "rank": 45,
+      "name": "github.com/prometheus/procfs",
+      "metric": "dependent_packages",
+      "value": 34604
+    },
+    {
+      "rank": 46,
+      "name": "github.com/klauspost/compress",
+      "metric": "dependent_packages",
+      "value": 34277
+    },
+    {
+      "rank": 47,
+      "name": "github.com/mitchellh/mapstructure",
+      "metric": "dependent_packages",
+      "value": 32864
+    },
+    {
+      "rank": 48,
+      "name": "gopkg.in/ini.v1",
+      "metric": "dependent_packages",
+      "value": 32703
+    },
+    {
+      "rank": 49,
+      "name": "github.com/spf13/cast",
+      "metric": "dependent_packages",
+      "value": 31940
+    },
+    {
+      "rank": 50,
+      "name": "github.com/onsi/gomega",
+      "metric": "dependent_packages",
+      "value": 31033
+    },
+    {
+      "rank": 51,
+      "name": "github.com/prometheus/client_model",
+      "metric": "dependent_packages",
+      "value": 30641
+    },
+    {
+      "rank": 52,
+      "name": "github.com/hashicorp/hcl",
+      "metric": "dependent_packages",
+      "value": 30349
+    },
+    {
+      "rank": 53,
+      "name": "github.com/aws/aws-sdk-go",
+      "metric": "dependent_packages",
+      "value": 30272
+    },
+    {
+      "rank": 54,
+      "name": "golang.org/x/term",
+      "metric": "dependent_packages",
+      "value": 30257
+    },
+    {
+      "rank": 55,
+      "name": "github.com/gin-gonic/gin",
+      "metric": "dependent_packages",
+      "value": 30041
+    },
+    {
+      "rank": 56,
+      "name": "github.com/spf13/afero",
+      "metric": "dependent_packages",
+      "value": 29914
+    },
+    {
+      "rank": 57,
+      "name": "github.com/google/gofuzz",
+      "metric": "dependent_packages",
+      "value": 29757
+    },
+    {
+      "rank": 58,
+      "name": "github.com/imdario/mergo",
+      "metric": "dependent_packages",
+      "value": 29734
+    },
+    {
+      "rank": 59,
+      "name": "golang.org/x/xerrors",
+      "metric": "dependent_packages",
+      "value": 29580
+    },
+    {
+      "rank": 60,
+      "name": "github.com/mitchellh/go-homedir",
+      "metric": "dependent_packages",
+      "value": 29179
+    },
+    {
+      "rank": 61,
+      "name": "github.com/matttproud/golang_protobuf_extensions",
+      "metric": "dependent_packages",
+      "value": 29067
+    },
+    {
+      "rank": 62,
+      "name": "github.com/kr/pretty",
+      "metric": "dependent_packages",
+      "value": 28868
+    },
+    {
+      "rank": 63,
+      "name": "go.uber.org/multierr",
+      "metric": "dependent_packages",
+      "value": 28728
+    },
+    {
+      "rank": 64,
+      "name": "cloud.google.com/go",
+      "metric": "dependent_packages",
+      "value": 28537
+    },
+    {
+      "rank": 65,
+      "name": "github.com/onsi/ginkgo",
+      "metric": "dependent_packages",
+      "value": 28326
+    },
+    {
+      "rank": 66,
+      "name": "golang.org/x/exp",
+      "metric": "dependent_packages",
+      "value": 28047
+    },
+    {
+      "rank": 67,
+      "name": "github.com/BurntSushi/toml",
+      "metric": "dependent_packages",
+      "value": 27921
+    },
+    {
+      "rank": 68,
+      "name": "github.com/lib/pq",
+      "metric": "dependent_packages",
+      "value": 27676
+    },
+    {
+      "rank": 69,
+      "name": "github.com/magiconair/properties",
+      "metric": "dependent_packages",
+      "value": 27556
+    },
+    {
+      "rank": 70,
+      "name": "github.com/gorilla/mux",
+      "metric": "dependent_packages",
+      "value": 27498
+    },
+    {
+      "rank": 71,
+      "name": "github.com/go-sql-driver/mysql",
+      "metric": "dependent_packages",
+      "value": 27375
+    },
+    {
+      "rank": 72,
+      "name": "github.com/golang/mock",
+      "metric": "dependent_packages",
+      "value": 27218
+    },
+    {
+      "rank": 73,
+      "name": "github.com/pelletier/go-toml",
+      "metric": "dependent_packages",
+      "value": 26833
+    },
+    {
+      "rank": 74,
+      "name": "k8s.io/client-go",
+      "metric": "dependent_packages",
+      "value": 26126
+    },
+    {
+      "rank": 75,
+      "name": "github.com/hashicorp/golang-lru",
+      "metric": "dependent_packages",
+      "value": 25900
+    },
+    {
+      "rank": 76,
+      "name": "k8s.io/api",
+      "metric": "dependent_packages",
+      "value": 25785
+    },
+    {
+      "rank": 77,
+      "name": "go.opencensus.io",
+      "metric": "dependent_packages",
+      "value": 24929
+    },
+    {
+      "rank": 78,
+      "name": "k8s.io/apimachinery",
+      "metric": "dependent_packages",
+      "value": 24875
+    },
+    {
+      "rank": 79,
+      "name": "github.com/leodido/go-urn",
+      "metric": "dependent_packages",
+      "value": 24848
+    },
+    {
+      "rank": 80,
+      "name": "github.com/mailru/easyjson",
+      "metric": "dependent_packages",
+      "value": 24727
+    },
+    {
+      "rank": 81,
+      "name": "github.com/spf13/jwalterweatherman",
+      "metric": "dependent_packages",
+      "value": 24609
+    },
+    {
+      "rank": 82,
+      "name": "github.com/inconshreveable/mousetrap",
+      "metric": "dependent_packages",
+      "value": 24194
+    },
+    {
+      "rank": 83,
+      "name": "sigs.k8s.io/yaml",
+      "metric": "dependent_packages",
+      "value": 23828
+    },
+    {
+      "rank": 84,
+      "name": "github.com/go-playground/universal-translator",
+      "metric": "dependent_packages",
+      "value": 23362
+    },
+    {
+      "rank": 85,
+      "name": "github.com/gin-contrib/sse",
+      "metric": "dependent_packages",
+      "value": 22995
+    },
+    {
+      "rank": 86,
+      "name": "github.com/go-playground/locales",
+      "metric": "dependent_packages",
+      "value": 22381
+    },
+    {
+      "rank": 87,
+      "name": "golang.org/x/mod",
+      "metric": "dependent_packages",
+      "value": 21959
+    },
+    {
+      "rank": 88,
+      "name": "github.com/pelletier/go-toml/v2",
+      "metric": "dependent_packages",
+      "value": 21931
+    },
+    {
+      "rank": 89,
+      "name": "github.com/dustin/go-humanize",
+      "metric": "dependent_packages",
+      "value": 21865
+    },
+    {
+      "rank": 90,
+      "name": "github.com/subosito/gotenv",
+      "metric": "dependent_packages",
+      "value": 21273
+    },
+    {
+      "rank": 91,
+      "name": "github.com/go-playground/validator/v10",
+      "metric": "dependent_packages",
+      "value": 21065
+    },
+    {
+      "rank": 92,
+      "name": "k8s.io/utils",
+      "metric": "dependent_packages",
+      "value": 20971
+    },
+    {
+      "rank": 93,
+      "name": "github.com/mattn/go-runewidth",
+      "metric": "dependent_packages",
+      "value": 20966
+    },
+    {
+      "rank": 94,
+      "name": "github.com/dgrijalva/jwt-go",
+      "metric": "dependent_packages",
+      "value": 20379
+    },
+    {
+      "rank": 95,
+      "name": "github.com/stretchr/objx",
+      "metric": "dependent_packages",
+      "value": 20211
+    },
+    {
+      "rank": 96,
+      "name": "github.com/golang/glog",
+      "metric": "dependent_packages",
+      "value": 20146
+    },
+    {
+      "rank": 97,
+      "name": "github.com/hashicorp/go-multierror",
+      "metric": "dependent_packages",
+      "value": 20099
+    },
+    {
+      "rank": 98,
+      "name": "github.com/go-openapi/jsonpointer",
+      "metric": "dependent_packages",
+      "value": 20098
+    },
+    {
+      "rank": 99,
+      "name": "github.com/google/btree",
+      "metric": "dependent_packages",
+      "value": 19921
+    },
+    {
+      "rank": 100,
+      "name": "github.com/docker/go-units",
+      "metric": "dependent_packages",
+      "value": 19637
+    },
+    {
+      "rank": 101,
+      "name": "github.com/go-openapi/jsonreference",
+      "metric": "dependent_packages",
+      "value": 19507
+    },
+    {
+      "rank": 102,
+      "name": "github.com/Microsoft/go-winio",
+      "metric": "dependent_packages",
+      "value": 19424
+    },
+    {
+      "rank": 103,
+      "name": "github.com/ugorji/go/codec",
+      "metric": "dependent_packages",
+      "value": 19089
+    },
+    {
+      "rank": 104,
+      "name": "github.com/goccy/go-json",
+      "metric": "dependent_packages",
+      "value": 18737
+    },
+    {
+      "rank": 105,
+      "name": "google.golang.org/api",
+      "metric": "dependent_packages",
+      "value": 18552
+    },
+    {
+      "rank": 106,
+      "name": "github.com/googleapis/gax-go/v2",
+      "metric": "dependent_packages",
+      "value": 18418
+    },
+    {
+      "rank": 107,
+      "name": "github.com/ghodss/yaml",
+      "metric": "dependent_packages",
+      "value": 18273
+    },
+    {
+      "rank": 108,
+      "name": "github.com/cpuguy83/go-md2man/v2",
+      "metric": "dependent_packages",
+      "value": 18093
+    },
+    {
+      "rank": 109,
+      "name": "github.com/go-logr/stdr",
+      "metric": "dependent_packages",
+      "value": 17970
+    },
+    {
+      "rank": 110,
+      "name": "github.com/opentracing/opentracing-go",
+      "metric": "dependent_packages",
+      "value": 17794
+    },
+    {
+      "rank": 111,
+      "name": "github.com/josharian/intern",
+      "metric": "dependent_packages",
+      "value": 17743
+    },
+    {
+      "rank": 112,
+      "name": "github.com/hashicorp/errwrap",
+      "metric": "dependent_packages",
+      "value": 17561
+    },
+    {
+      "rank": 113,
+      "name": "github.com/docker/go-connections",
+      "metric": "dependent_packages",
+      "value": 17498
+    },
+    {
+      "rank": 114,
+      "name": "github.com/docker/docker",
+      "metric": "dependent_packages",
+      "value": 16935
+    },
+    {
+      "rank": 115,
+      "name": "github.com/evanphx/json-patch",
+      "metric": "dependent_packages",
+      "value": 16752
+    },
+    {
+      "rank": 116,
+      "name": "github.com/cenkalti/backoff/v4",
+      "metric": "dependent_packages",
+      "value": 16728
+    },
+    {
+      "rank": 117,
+      "name": "github.com/google/go-querystring",
+      "metric": "dependent_packages",
+      "value": 16504
+    },
+    {
+      "rank": 118,
+      "name": "gopkg.in/inf.v0",
+      "metric": "dependent_packages",
+      "value": 16411
+    },
+    {
+      "rank": 119,
+      "name": "github.com/kr/text",
+      "metric": "dependent_packages",
+      "value": 16400
+    },
+    {
+      "rank": 120,
+      "name": "github.com/google/pprof",
+      "metric": "dependent_packages",
+      "value": 16389
+    },
+    {
+      "rank": 121,
+      "name": "github.com/grpc-ecosystem/grpc-gateway",
+      "metric": "dependent_packages",
+      "value": 16226
+    },
+    {
+      "rank": 122,
+      "name": "go.etcd.io/bbolt",
+      "metric": "dependent_packages",
+      "value": 16002
+    },
+    {
+      "rank": 123,
+      "name": "github.com/miekg/dns",
+      "metric": "dependent_packages",
+      "value": 15818
+    },
+    {
+      "rank": 124,
+      "name": "github.com/golang-jwt/jwt/v4",
+      "metric": "dependent_packages",
+      "value": 15582
+    },
+    {
+      "rank": 125,
+      "name": "github.com/olekukonko/tablewriter",
+      "metric": "dependent_packages",
+      "value": 15527
+    },
+    {
+      "rank": 126,
+      "name": "github.com/grpc-ecosystem/go-grpc-middleware",
+      "metric": "dependent_packages",
+      "value": 15493
+    },
+    {
+      "rank": 127,
+      "name": "github.com/go-openapi/swag",
+      "metric": "dependent_packages",
+      "value": 15264
+    },
+    {
+      "rank": 128,
+      "name": "go.opentelemetry.io/otel",
+      "metric": "dependent_packages",
+      "value": 15241
+    },
+    {
+      "rank": 129,
+      "name": "github.com/go-kit/kit",
+      "metric": "dependent_packages",
+      "value": 15176
+    },
+    {
+      "rank": 130,
+      "name": "go.mongodb.org/mongo-driver",
+      "metric": "dependent_packages",
+      "value": 14973
+    },
+    {
+      "rank": 131,
+      "name": "github.com/jmespath/go-jmespath",
+      "metric": "dependent_packages",
+      "value": 14911
+    },
+    {
+      "rank": 132,
+      "name": "github.com/armon/go-metrics",
+      "metric": "dependent_packages",
+      "value": 14884
+    },
+    {
+      "rank": 133,
+      "name": "github.com/hashicorp/go-version",
+      "metric": "dependent_packages",
+      "value": 14806
+    },
+    {
+      "rank": 134,
+      "name": "github.com/go-ole/go-ole",
+      "metric": "dependent_packages",
+      "value": 14741
+    },
+    {
+      "rank": 135,
+      "name": "github.com/asaskevich/govalidator",
+      "metric": "dependent_packages",
+      "value": 14620
+    },
+    {
+      "rank": 136,
+      "name": "k8s.io/kube-openapi",
+      "metric": "dependent_packages",
+      "value": 14617
+    },
+    {
+      "rank": 137,
+      "name": "github.com/mattn/go-sqlite3",
+      "metric": "dependent_packages",
+      "value": 14553
+    },
+    {
+      "rank": 138,
+      "name": "golang.org/x/lint",
+      "metric": "dependent_packages",
+      "value": 14367
+    },
+    {
+      "rank": 139,
+      "name": "cloud.google.com/go/compute",
+      "metric": "dependent_packages",
+      "value": 14312
+    },
+    {
+      "rank": 140,
+      "name": "github.com/coreos/go-semver",
+      "metric": "dependent_packages",
+      "value": 14258
+    },
+    {
+      "rank": 141,
+      "name": "github.com/jinzhu/inflection",
+      "metric": "dependent_packages",
+      "value": 14161
+    },
+    {
+      "rank": 142,
+      "name": "go.opentelemetry.io/otel/trace",
+      "metric": "dependent_packages",
+      "value": 14155
+    },
+    {
+      "rank": 143,
+      "name": "github.com/rs/zerolog",
+      "metric": "dependent_packages",
+      "value": 14089
+    },
+    {
+      "rank": 144,
+      "name": "golang.org/x/image",
+      "metric": "dependent_packages",
+      "value": 14045
+    },
+    {
+      "rank": 145,
+      "name": "gorm.io/gorm",
+      "metric": "dependent_packages",
+      "value": 14025
+    },
+    {
+      "rank": 146,
+      "name": "github.com/felixge/httpsnoop",
+      "metric": "dependent_packages",
+      "value": 13993
+    },
+    {
+      "rank": 147,
+      "name": "github.com/russross/blackfriday/v2",
+      "metric": "dependent_packages",
+      "value": 13893
+    },
+    {
+      "rank": 148,
+      "name": "github.com/hashicorp/go-hclog",
+      "metric": "dependent_packages",
+      "value": 13827
+    },
+    {
+      "rank": 149,
+      "name": "github.com/rivo/uniseg",
+      "metric": "dependent_packages",
+      "value": 13772
+    },
+    {
+      "rank": 150,
+      "name": "github.com/andybalholm/brotli",
+      "metric": "dependent_packages",
+      "value": 13701
+    },
+    {
+      "rank": 151,
+      "name": "github.com/go-logfmt/logfmt",
+      "metric": "dependent_packages",
+      "value": 13618
+    },
+    {
+      "rank": 152,
+      "name": "github.com/emirpasic/gods",
+      "metric": "dependent_packages",
+      "value": 13575
+    },
+    {
+      "rank": 153,
+      "name": "github.com/docker/distribution",
+      "metric": "dependent_packages",
+      "value": 13573
+    },
+    {
+      "rank": 154,
+      "name": "github.com/go-openapi/spec",
+      "metric": "dependent_packages",
+      "value": 13252
+    },
+    {
+      "rank": 155,
+      "name": "github.com/rogpeppe/go-internal",
+      "metric": "dependent_packages",
+      "value": 13118
+    },
+    {
+      "rank": 156,
+      "name": "github.com/hashicorp/go-immutable-radix",
+      "metric": "dependent_packages",
+      "value": 13014
+    },
+    {
+      "rank": 157,
+      "name": "github.com/PuerkitoBio/purell",
+      "metric": "dependent_packages",
+      "value": 12996
+    },
+    {
+      "rank": 158,
+      "name": "github.com/Azure/go-autorest",
+      "metric": "dependent_packages",
+      "value": 12604
+    },
+    {
+      "rank": 159,
+      "name": "github.com/hashicorp/go-cleanhttp",
+      "metric": "dependent_packages",
+      "value": 12592
+    },
+    {
+      "rank": 160,
+      "name": "github.com/munnerz/goautoneg",
+      "metric": "dependent_packages",
+      "value": 12492
+    },
+    {
+      "rank": 161,
+      "name": "github.com/go-stack/stack",
+      "metric": "dependent_packages",
+      "value": 12393
+    },
+    {
+      "rank": 162,
+      "name": "github.com/joho/godotenv",
+      "metric": "dependent_packages",
+      "value": 12387
+    },
+    {
+      "rank": 163,
+      "name": "github.com/valyala/bytebufferpool",
+      "metric": "dependent_packages",
+      "value": 12250
+    },
+    {
+      "rank": 164,
+      "name": "github.com/konsorten/go-windows-terminal-sequences",
+      "metric": "dependent_packages",
+      "value": 12212
+    },
+    {
+      "rank": 165,
+      "name": "github.com/jinzhu/now",
+      "metric": "dependent_packages",
+      "value": 12195
+    },
+    {
+      "rank": 166,
+      "name": "github.com/shirou/gopsutil",
+      "metric": "dependent_packages",
+      "value": 12182
+    },
+    {
+      "rank": 167,
+      "name": "github.com/mitchellh/copystructure",
+      "metric": "dependent_packages",
+      "value": 12107
+    },
+    {
+      "rank": 168,
+      "name": "github.com/googleapis/gnostic",
+      "metric": "dependent_packages",
+      "value": 12051
+    },
+    {
+      "rank": 169,
+      "name": "k8s.io/klog/v2",
+      "metric": "dependent_packages",
+      "value": 12049
+    },
+    {
+      "rank": 170,
+      "name": "github.com/gabriel-vasile/mimetype",
+      "metric": "dependent_packages",
+      "value": 11932
+    },
+    {
+      "rank": 171,
+      "name": "github.com/emicklei/go-restful/v3",
+      "metric": "dependent_packages",
+      "value": 11806
+    },
+    {
+      "rank": 172,
+      "name": "github.com/btcsuite/btcd",
+      "metric": "dependent_packages",
+      "value": 11705
+    },
+    {
+      "rank": 173,
+      "name": "github.com/dgryski/go-rendezvous",
+      "metric": "dependent_packages",
+      "value": 11608
+    },
+    {
+      "rank": 174,
+      "name": "sigs.k8s.io/json",
+      "metric": "dependent_packages",
+      "value": 11575
+    },
+    {
+      "rank": 175,
+      "name": "github.com/gorilla/handlers",
+      "metric": "dependent_packages",
+      "value": 11537
+    },
+    {
+      "rank": 176,
+      "name": "github.com/DataDog/zstd",
+      "metric": "dependent_packages",
+      "value": 11524
+    },
+    {
+      "rank": 177,
+      "name": "github.com/gofrs/uuid",
+      "metric": "dependent_packages",
+      "value": 11479
+    },
+    {
+      "rank": 178,
+      "name": "github.com/klauspost/cpuid/v2",
+      "metric": "dependent_packages",
+      "value": 11282
+    },
+    {
+      "rank": 179,
+      "name": "honnef.co/go/tools",
+      "metric": "dependent_packages",
+      "value": 11247
+    },
+    {
+      "rank": 180,
+      "name": "github.com/rs/cors",
+      "metric": "dependent_packages",
+      "value": 11242
+    },
+    {
+      "rank": 181,
+      "name": "github.com/opencontainers/image-spec",
+      "metric": "dependent_packages",
+      "value": 11231
+    },
+    {
+      "rank": 182,
+      "name": "github.com/satori/go.uuid",
+      "metric": "dependent_packages",
+      "value": 11155
+    },
+    {
+      "rank": 183,
+      "name": "github.com/smartystreets/goconvey",
+      "metric": "dependent_packages",
+      "value": 11132
+    },
+    {
+      "rank": 184,
+      "name": "cloud.google.com/go/compute/metadata",
+      "metric": "dependent_packages",
+      "value": 11122
+    },
+    {
+      "rank": 185,
+      "name": "github.com/Azure/go-ansiterm",
+      "metric": "dependent_packages",
+      "value": 11063
+    },
+    {
+      "rank": 186,
+      "name": "github.com/StackExchange/wmi",
+      "metric": "dependent_packages",
+      "value": 11038
+    },
+    {
+      "rank": 187,
+      "name": "github.com/google/gnostic",
+      "metric": "dependent_packages",
+      "value": 11014
+    },
+    {
+      "rank": 188,
+      "name": "github.com/emicklei/go-restful",
+      "metric": "dependent_packages",
+      "value": 10936
+    },
+    {
+      "rank": 189,
+      "name": "github.com/syndtr/goleveldb",
+      "metric": "dependent_packages",
+      "value": 10874
+    },
+    {
+      "rank": 190,
+      "name": "github.com/cenkalti/backoff",
+      "metric": "dependent_packages",
+      "value": 10815
+    },
+    {
+      "rank": 191,
+      "name": "github.com/mitchellh/reflectwalk",
+      "metric": "dependent_packages",
+      "value": 10791
+    },
+    {
+      "rank": 192,
+      "name": "github.com/sergi/go-diff",
+      "metric": "dependent_packages",
+      "value": 10737
+    },
+    {
+      "rank": 193,
+      "name": "github.com/shopspring/decimal",
+      "metric": "dependent_packages",
+      "value": 10733
+    },
+    {
+      "rank": 194,
+      "name": "github.com/go-errors/errors",
+      "metric": "dependent_packages",
+      "value": 10603
+    },
+    {
+      "rank": 195,
+      "name": "github.com/gomodule/redigo",
+      "metric": "dependent_packages",
+      "value": 10598
+    },
+    {
+      "rank": 196,
+      "name": "github.com/urfave/cli/v2",
+      "metric": "dependent_packages",
+      "value": 10563
+    },
+    {
+      "rank": 197,
+      "name": "github.com/googleapis/enterprise-certificate-proxy",
+      "metric": "dependent_packages",
+      "value": 10523
+    },
+    {
+      "rank": 198,
+      "name": "github.com/coreos/go-systemd",
+      "metric": "dependent_packages",
+      "value": 10413
+    },
+    {
+      "rank": 199,
+      "name": "github.com/hashicorp/go-retryablehttp",
+      "metric": "dependent_packages",
+      "value": 10318
+    },
+    {
+      "rank": 200,
+      "name": "github.com/golang-jwt/jwt",
+      "metric": "dependent_packages",
+      "value": 10254
+    },
+    {
+      "rank": 201,
+      "name": "github.com/grpc-ecosystem/go-grpc-prometheus",
+      "metric": "dependent_packages",
+      "value": 10109
+    },
+    {
+      "rank": 202,
+      "name": "github.com/decred/dcrd/dcrec/secp256k1/v4",
+      "metric": "dependent_packages",
+      "value": 10108
+    },
+    {
+      "rank": 203,
+      "name": "github.com/Azure/azure-sdk-for-go",
+      "metric": "dependent_packages",
+      "value": 10104
+    },
+    {
+      "rank": 204,
+      "name": "github.com/gopherjs/gopherjs",
+      "metric": "dependent_packages",
+      "value": 10100
+    },
+    {
+      "rank": 205,
+      "name": "cloud.google.com/go/storage",
+      "metric": "dependent_packages",
+      "value": 10001
+    },
+    {
+      "rank": 206,
+      "name": "github.com/xanzy/ssh-agent",
+      "metric": "dependent_packages",
+      "value": 9963
+    },
+    {
+      "rank": 207,
+      "name": "github.com/dgraph-io/ristretto",
+      "metric": "dependent_packages",
+      "value": 9957
+    },
+    {
+      "rank": 208,
+      "name": "github.com/kevinburke/ssh_config",
+      "metric": "dependent_packages",
+      "value": 9956
+    },
+    {
+      "rank": 209,
+      "name": "gopkg.in/natefinch/lumberjack.v2",
+      "metric": "dependent_packages",
+      "value": 9948
+    },
+    {
+      "rank": 210,
+      "name": "github.com/opencontainers/go-digest",
+      "metric": "dependent_packages",
+      "value": 9946
+    },
+    {
+      "rank": 211,
+      "name": "github.com/bytedance/sonic",
+      "metric": "dependent_packages",
+      "value": 9934
+    },
+    {
+      "rank": 212,
+      "name": "github.com/containerd/continuity",
+      "metric": "dependent_packages",
+      "value": 9926
+    },
+    {
+      "rank": 213,
+      "name": "github.com/aws/aws-sdk-go-v2",
+      "metric": "dependent_packages",
+      "value": 9859
+    },
+    {
+      "rank": 214,
+      "name": "github.com/Azure/go-autorest/autorest/adal",
+      "metric": "dependent_packages",
+      "value": 9791
+    },
+    {
+      "rank": 215,
+      "name": "github.com/cespare/xxhash",
+      "metric": "dependent_packages",
+      "value": 9752
+    },
+    {
+      "rank": 216,
+      "name": "github.com/chenzhuoyu/base64x",
+      "metric": "dependent_packages",
+      "value": 9747
+    },
+    {
+      "rank": 217,
+      "name": "sigs.k8s.io/structured-merge-diff/v4",
+      "metric": "dependent_packages",
+      "value": 9676
+    },
+    {
+      "rank": 218,
+      "name": "github.com/go-redis/redis/v8",
+      "metric": "dependent_packages",
+      "value": 9625
+    },
+    {
+      "rank": 219,
+      "name": "github.com/jonboulle/clockwork",
+      "metric": "dependent_packages",
+      "value": 9577
+    },
+    {
+      "rank": 220,
+      "name": "github.com/kylelemons/godebug",
+      "metric": "dependent_packages",
+      "value": 9515
+    },
+    {
+      "rank": 221,
+      "name": "github.com/smartystreets/assertions",
+      "metric": "dependent_packages",
+      "value": 9437
+    },
+    {
+      "rank": 222,
+      "name": "github.com/pborman/uuid",
+      "metric": "dependent_packages",
+      "value": 9413
+    },
+    {
+      "rank": 223,
+      "name": "github.com/jackc/pgservicefile",
+      "metric": "dependent_packages",
+      "value": 9308
+    },
+    {
+      "rank": 224,
+      "name": "github.com/PuerkitoBio/urlesc",
+      "metric": "dependent_packages",
+      "value": 9293
+    },
+    {
+      "rank": 225,
+      "name": "github.com/armon/go-radix",
+      "metric": "dependent_packages",
+      "value": 9277
+    },
+    {
+      "rank": 226,
+      "name": "github.com/Azure/go-autorest/autorest",
+      "metric": "dependent_packages",
+      "value": 9270
+    },
+    {
+      "rank": 227,
+      "name": "github.com/jackc/pgpassfile",
+      "metric": "dependent_packages",
+      "value": 9238
+    },
+    {
+      "rank": 228,
+      "name": "github.com/hashicorp/go-plugin",
+      "metric": "dependent_packages",
+      "value": 9234
+    },
+    {
+      "rank": 229,
+      "name": "github.com/coreos/etcd",
+      "metric": "dependent_packages",
+      "value": 9174
+    },
+    {
+      "rank": 230,
+      "name": "go.opentelemetry.io/otel/sdk",
+      "metric": "dependent_packages",
+      "value": 9169
+    },
+    {
+      "rank": 231,
+      "name": "github.com/containerd/containerd",
+      "metric": "dependent_packages",
+      "value": 9153
+    },
+    {
+      "rank": 232,
+      "name": "github.com/coreos/go-systemd/v22",
+      "metric": "dependent_packages",
+      "value": 9151
+    },
+    {
+      "rank": 233,
+      "name": "sigs.k8s.io/controller-runtime",
+      "metric": "dependent_packages",
+      "value": 8965
+    },
+    {
+      "rank": 234,
+      "name": "github.com/spaolacci/murmur3",
+      "metric": "dependent_packages",
+      "value": 8888
+    },
+    {
+      "rank": 235,
+      "name": "k8s.io/apiextensions-apiserver",
+      "metric": "dependent_packages",
+      "value": 8823
+    },
+    {
+      "rank": 236,
+      "name": "github.com/tidwall/gjson",
+      "metric": "dependent_packages",
+      "value": 8750
+    },
+    {
+      "rank": 237,
+      "name": "github.com/rcrowley/go-metrics",
+      "metric": "dependent_packages",
+      "value": 8717
+    },
+    {
+      "rank": 238,
+      "name": "github.com/aws/smithy-go",
+      "metric": "dependent_packages",
+      "value": 8706
+    },
+    {
+      "rank": 239,
+      "name": "github.com/blang/semver",
+      "metric": "dependent_packages",
+      "value": 8706
+    },
+    {
+      "rank": 240,
+      "name": "github.com/ethereum/go-ethereum",
+      "metric": "dependent_packages",
+      "value": 8670
+    },
+    {
+      "rank": 241,
+      "name": "github.com/go-kit/log",
+      "metric": "dependent_packages",
+      "value": 8646
+    },
+    {
+      "rank": 242,
+      "name": "github.com/denisenkom/go-mssqldb",
+      "metric": "dependent_packages",
+      "value": 8643
+    },
+    {
+      "rank": 243,
+      "name": "gopkg.in/square/go-jose.v2",
+      "metric": "dependent_packages",
+      "value": 8608
+    },
+    {
+      "rank": 244,
+      "name": "github.com/valyala/fasthttp",
+      "metric": "dependent_packages",
+      "value": 8579
+    },
+    {
+      "rank": 245,
+      "name": "cloud.google.com/go/iam",
+      "metric": "dependent_packages",
+      "value": 8564
+    },
+    {
+      "rank": 246,
+      "name": "github.com/hashicorp/go-rootcerts",
+      "metric": "dependent_packages",
+      "value": 8535
+    },
+    {
+      "rank": 247,
+      "name": "github.com/urfave/cli",
+      "metric": "dependent_packages",
+      "value": 8466
+    },
+    {
+      "rank": 248,
+      "name": "github.com/hashicorp/go-uuid",
+      "metric": "dependent_packages",
+      "value": 8412
+    },
+    {
+      "rank": 249,
+      "name": "github.com/gobwas/glob",
+      "metric": "dependent_packages",
+      "value": 8304
+    },
+    {
+      "rank": 250,
+      "name": "github.com/jmoiron/sqlx",
+      "metric": "dependent_packages",
+      "value": 8298
+    },
+    {
+      "rank": 251,
+      "name": "gopkg.in/tomb.v1",
+      "metric": "dependent_packages",
+      "value": 8277
+    },
+    {
+      "rank": 252,
+      "name": "github.com/mitchellh/go-testing-interface",
+      "metric": "dependent_packages",
+      "value": 8263
+    },
+    {
+      "rank": 253,
+      "name": "go.opentelemetry.io/otel/metric",
+      "metric": "dependent_packages",
+      "value": 8263
+    },
+    {
+      "rank": 254,
+      "name": "github.com/Shopify/sarama",
+      "metric": "dependent_packages",
+      "value": 8245
+    },
+    {
+      "rank": 255,
+      "name": "github.com/aws/aws-sdk-go-v2/credentials",
+      "metric": "dependent_packages",
+      "value": 8220
+    },
+    {
+      "rank": 256,
+      "name": "github.com/ugorji/go",
+      "metric": "dependent_packages",
+      "value": 8182
+    },
+    {
+      "rank": 257,
+      "name": "github.com/aws/aws-sdk-go-v2/config",
+      "metric": "dependent_packages",
+      "value": 8172
+    },
+    {
+      "rank": 258,
+      "name": "github.com/go-git/go-git/v5",
+      "metric": "dependent_packages",
+      "value": 8164
+    },
+    {
+      "rank": 259,
+      "name": "github.com/mitchellh/go-wordwrap",
+      "metric": "dependent_packages",
+      "value": 8144
+    },
+    {
+      "rank": 260,
+      "name": "github.com/tidwall/pretty",
+      "metric": "dependent_packages",
+      "value": 8085
+    },
+    {
+      "rank": 261,
+      "name": "github.com/huandu/xstrings",
+      "metric": "dependent_packages",
+      "value": 8023
+    },
+    {
+      "rank": 262,
+      "name": "github.com/jackc/pgx/v4",
+      "metric": "dependent_packages",
+      "value": 8017
+    },
+    {
+      "rank": 263,
+      "name": "github.com/gogo/googleapis",
+      "metric": "dependent_packages",
+      "value": 8011
+    },
+    {
+      "rank": 264,
+      "name": "github.com/russross/blackfriday",
+      "metric": "dependent_packages",
+      "value": 7968
+    },
+    {
+      "rank": 265,
+      "name": "github.com/coreos/pkg",
+      "metric": "dependent_packages",
+      "value": 7944
+    },
+    {
+      "rank": 266,
+      "name": "google.golang.org/genproto/googleapis/rpc",
+      "metric": "dependent_packages",
+      "value": 7896
+    },
+    {
+      "rank": 267,
+      "name": "github.com/hashicorp/consul/api",
+      "metric": "dependent_packages",
+      "value": 7828
+    },
+    {
+      "rank": 268,
+      "name": "github.com/patrickmn/go-cache",
+      "metric": "dependent_packages",
+      "value": 7784
+    },
+    {
+      "rank": 269,
+      "name": "github.com/bmizerany/assert",
+      "metric": "dependent_packages",
+      "value": 7750
+    },
+    {
+      "rank": 270,
+      "name": "github.com/pierrec/lz4",
+      "metric": "dependent_packages",
+      "value": 7697
+    },
+    {
+      "rank": 271,
+      "name": "k8s.io/klog",
+      "metric": "dependent_packages",
+      "value": 7643
+    },
+    {
+      "rank": 272,
+      "name": "github.com/soheilhy/cmux",
+      "metric": "dependent_packages",
+      "value": 7637
+    },
+    {
+      "rank": 273,
+      "name": "github.com/moby/term",
+      "metric": "dependent_packages",
+      "value": 7604
+    },
+    {
+      "rank": 274,
+      "name": "k8s.io/component-base",
+      "metric": "dependent_packages",
+      "value": 7603
+    },
+    {
+      "rank": 275,
+      "name": "github.com/bgentry/speakeasy",
+      "metric": "dependent_packages",
+      "value": 7593
+    },
+    {
+      "rank": 276,
+      "name": "github.com/google/shlex",
+      "metric": "dependent_packages",
+      "value": 7579
+    },
+    {
+      "rank": 277,
+      "name": "github.com/tklauser/go-sysconf",
+      "metric": "dependent_packages",
+      "value": 7566
+    },
+    {
+      "rank": 278,
+      "name": "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
+      "metric": "dependent_packages",
+      "value": 7553
+    },
+    {
+      "rank": 279,
+      "name": "github.com/bitly/go-simplejson",
+      "metric": "dependent_packages",
+      "value": 7548
+    },
+    {
+      "rank": 280,
+      "name": "github.com/nxadm/tail",
+      "metric": "dependent_packages",
+      "value": 7464
+    },
+    {
+      "rank": 281,
+      "name": "github.com/streadway/amqp",
+      "metric": "dependent_packages",
+      "value": 7453
+    },
+    {
+      "rank": 282,
+      "name": "golang.org/x/mobile",
+      "metric": "dependent_packages",
+      "value": 7437
+    },
+    {
+      "rank": 283,
+      "name": "github.com/opencontainers/runc",
+      "metric": "dependent_packages",
+      "value": 7425
+    },
+    {
+      "rank": 284,
+      "name": "gonum.org/v1/gonum",
+      "metric": "dependent_packages",
+      "value": 7386
+    },
+    {
+      "rank": 285,
+      "name": "github.com/envoyproxy/go-control-plane",
+      "metric": "dependent_packages",
+      "value": 7382
+    },
+    {
+      "rank": 286,
+      "name": "gopkg.in/go-playground/assert.v1",
+      "metric": "dependent_packages",
+      "value": 7380
+    },
+    {
+      "rank": 287,
+      "name": "github.com/btcsuite/btcd/btcec/v2",
+      "metric": "dependent_packages",
+      "value": 7378
+    },
+    {
+      "rank": 288,
+      "name": "github.com/aws/aws-sdk-go-v2/internal/configsources",
+      "metric": "dependent_packages",
+      "value": 7308
+    },
+    {
+      "rank": 289,
+      "name": "github.com/dlclark/regexp2",
+      "metric": "dependent_packages",
+      "value": 7295
+    },
+    {
+      "rank": 290,
+      "name": "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
+      "metric": "dependent_packages",
+      "value": 7283
+    },
+    {
+      "rank": 291,
+      "name": "github.com/tklauser/numcpus",
+      "metric": "dependent_packages",
+      "value": 7242
+    },
+    {
+      "rank": 292,
+      "name": "github.com/niemeyer/pretty",
+      "metric": "dependent_packages",
+      "value": 7227
+    },
+    {
+      "rank": 293,
+      "name": "github.com/go-git/go-billy/v5",
+      "metric": "dependent_packages",
+      "value": 7221
+    },
+    {
+      "rank": 294,
+      "name": "github.com/hashicorp/serf",
+      "metric": "dependent_packages",
+      "value": 7207
+    },
+    {
+      "rank": 295,
+      "name": "github.com/dgryski/go-farm",
+      "metric": "dependent_packages",
+      "value": 7204
+    },
+    {
+      "rank": 296,
+      "name": "github.com/hashicorp/go-sockaddr",
+      "metric": "dependent_packages",
+      "value": 7201
+    },
+    {
+      "rank": 297,
+      "name": "github.com/tmc/grpc-websocket-proxy",
+      "metric": "dependent_packages",
+      "value": 7199
+    },
+    {
+      "rank": 298,
+      "name": "github.com/coreos/bbolt",
+      "metric": "dependent_packages",
+      "value": 7187
+    },
+    {
+      "rank": 299,
+      "name": "github.com/dimchansky/utfbom",
+      "metric": "dependent_packages",
+      "value": 7183
+    },
+    {
+      "rank": 300,
+      "name": "github.com/Azure/go-autorest/autorest/date",
+      "metric": "dependent_packages",
+      "value": 7100
+    }
+  ]
+}

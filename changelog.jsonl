@@ -2292,3 +2292,165 @@
 {"date":"2026-12-09","type":"added","ecosystem":"rubygems","id":"webmock","summary":"Add from the RubyGems downloads ranking."}
 {"date":"2026-12-09","type":"added","ecosystem":"rubygems","id":"webrick","summary":"Add from the RubyGems downloads ranking."}
 {"date":"2026-12-09","type":"added","ecosystem":"rubygems","id":"xpath","summary":"Add from the RubyGems downloads ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"cloud.google.com/go","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"cloud.google.com/go/compute","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"cloud.google.com/go/compute/metadata","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/99designs/gqlgen","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/Azure/azure-sdk-for-go/sdk/azcore","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/Azure/azure-sdk-for-go/sdk/azidentity","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/Azure/go-autorest","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/DATA-DOG/go-sqlmock","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/DataDog/zstd","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/Masterminds/semver/v3","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/Microsoft/go-winio","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/PuerkitoBio/purell","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/StackExchange/wmi","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/andybalholm/brotli","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/armon/go-metrics","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/aws/aws-lambda-go","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/aws/aws-sdk-go-v2/credentials","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/aws/smithy-go","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/beorn7/perks","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/bitly/go-simplejson","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/blang/semver","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/btcsuite/btcd","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/bwmarrin/discordgo","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/cenkalti/backoff/v4","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/cespare/xxhash/v2","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/charmbracelet/bubbles","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/coreos/etcd","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/coreos/go-semver","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/cosmos/cosmos-sdk","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/cpuguy83/go-md2man/v2","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/docker/distribution","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/docker/go-connections","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/docker/go-units","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/emicklei/go-restful/v3","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/emirpasic/gods","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/evanphx/json-patch","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/felixge/httpsnoop","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/gabriel-vasile/mimetype","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/gin-contrib/cors","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/gin-contrib/sse","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/go-chi/cors","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/go-git/go-git/v5","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/go-kit/kit","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/go-logfmt/logfmt","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/go-logr/stdr","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/go-ole/go-ole","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/go-openapi/jsonpointer","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/go-openapi/jsonreference","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/go-openapi/spec","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/go-openapi/strfmt","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/go-openapi/swag","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/go-playground/locales","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/go-playground/universal-translator","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/go-resty/resty/v2","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/go-stack/stack","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/goccy/go-json","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/gofrs/uuid","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/golang-migrate/migrate/v4","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/golang/glog","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/golang/snappy","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/gomodule/redigo","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/google/btree","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/google/gnostic","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/google/go-querystring","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/google/gofuzz","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/googleapis/gax-go/v2","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/googleapis/gnostic","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/grpc-ecosystem/go-grpc-middleware","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/grpc-ecosystem/grpc-gateway","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/hashicorp/errwrap","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/hashicorp/go-cleanhttp","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/hashicorp/go-hclog","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/hashicorp/go-immutable-radix","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/hashicorp/go-multierror","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/hashicorp/go-retryablehttp","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/hashicorp/go-version","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/hashicorp/golang-lru","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/hashicorp/hcl","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/iancoleman/strcase","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/imdario/mergo","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/inconshreveable/mousetrap","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/jessevdk/go-flags","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/jinzhu/inflection","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/jinzhu/now","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/jmespath/go-jmespath","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/josharian/intern","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/julienschmidt/httprouter","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/kelseyhightower/envconfig","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/klauspost/cpuid/v2","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/konsorten/go-windows-terminal-sequences","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/kr/pretty","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/kr/text","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/leodido/go-urn","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/magiconair/properties","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/mailru/easyjson","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/mattn/go-colorable","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/mattn/go-runewidth","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/matttproud/golang_protobuf_extensions","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/minio/minio-go/v7","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/mitchellh/copystructure","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/mitchellh/hashstructure","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/modern-go/reflect2","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/nats-io/nats.go","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/opencontainers/image-spec","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/opentracing/opentracing-go","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/patrickmn/go-cache","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/pelletier/go-toml","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/pmezard/go-difflib","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/prometheus/procfs","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/rivo/uniseg","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/robfig/cron/v3","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/rogpeppe/go-internal","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/rs/xid","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/russross/blackfriday/v2","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/samber/lo","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/satori/go.uuid","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/shirou/gopsutil","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/shopspring/decimal","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/smartystreets/goconvey","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/spf13/afero","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/spf13/jwalterweatherman","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/streadway/amqp","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/stretchr/objx","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/subosito/gotenv","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/swaggo/files","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/swaggo/gin-swagger","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/syndtr/goleveldb","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/tendermint/tendermint","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/testcontainers/testcontainers-go","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/ugorji/go/codec","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/valyala/bytebufferpool","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/valyala/fasthttp","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/vektah/gqlparser/v2","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"github.com/vishvananda/netlink","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"go.etcd.io/bbolt","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"go.etcd.io/etcd/client/v3","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"go.opencensus.io","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"go.opentelemetry.io/collector/component","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"go.opentelemetry.io/collector/pdata","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"go.opentelemetry.io/otel/metric","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"go.opentelemetry.io/otel/sdk/metric","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"go.uber.org/atomic","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"go.uber.org/automaxprocs","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"go.uber.org/mock","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"go.uber.org/multierr","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"golang.org/x/mod","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"google.golang.org/appengine","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"google.golang.org/genproto/googleapis/api","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"gopkg.in/go-playground/validator.v9","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"gopkg.in/inf.v0","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"gopkg.in/ini.v1","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"gorm.io/driver/sqlite","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"honnef.co/go/tools","summary":"Add from the Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"k8s.io/apiextensions-apiserver","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"k8s.io/apiserver","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"k8s.io/cli-runtime","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"k8s.io/code-generator","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"k8s.io/component-base","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"added","ecosystem":"go","id":"k8s.io/kube-openapi","summary":"Add from the Shape of Go dependents ranking."}
