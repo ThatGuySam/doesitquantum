@@ -160,6 +160,24 @@ in this migration uses the change date. Keep that date when updating a
 citation or version alone. Freshness tooling should advance it when the
 overall answer changes.
 
+## TLS endpoint observations
+
+The updater keeps each day's early TLS replies in `observations/tls/<host>.jsonl`.
+It confirms hybrid group preference after qualifying replies on seven distinct
+UTC days in a ten-day window from the Worker. Tiki samples can corroborate or
+contradict the result. A completed early reply with a classical group in the
+mixed offer opens a review flag after confirmation. Two distinct classical
+dates withdraw the confirmation and restore daily checks. Seven days of a
+classical mixed response and hybrid-only refusal with a classical control at
+the same address support a bounded `classical-observed` endpoint finding.
+
+The JSON export includes `tls_observations` for the named endpoint, with the
+start of the confirming series, its vantage points, and a link to the log.
+These early replies describe group selection at that endpoint. A change to a
+catalog capability requires evidence for its assessed scope. Observation-led
+claims about TLS key exchange or authentication require completed,
+authenticated measurements.
+
 ## Algorithm entries
 
 Use the `standard` ecosystem and `kind: algorithm` for cryptographic algorithms and protocol-specific combinations. Keep a specification's publication status in the capability note. A post-quantum design can have a standard in development. Use the exact description of the algorithm's post-quantum status in `summary`, and cite the first-party specification or transition guidance in the assessed capability.

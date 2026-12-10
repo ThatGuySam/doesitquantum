@@ -88,7 +88,9 @@ revocation.
 
 [Probe scope and opt-out](../../docs/probe.md) explains the recorded wire profiles. Run the observer hourly and keep one shared claim directory per vantage so each host gets a single sequence per UTC day. An initialization pass also claims each host before connecting. Retry is limited to connection failures before a ClientHello was sent.
 
-An early TLS flight can flag a scoped result for review. The observer stops before authentication and never changes a catalog status. It records public logs through the `append-observations` apply operation. Cloudflare restricts raw TCP to Cloudflare addresses, so affected targets need a different vantage.
+Apply `append-observations` to keep each dated receipt, including repeated outcomes on different days. Seven qualifying Worker UTC days in the past ten confirm hybrid preference and switch the endpoint to weekly checks. Tiki samples can corroborate the finding, and classical mixed-offer replies count against it. The first classical date after confirmation can open a review flag. The second withdraws the finding and restores daily checks. A classical result also has a bounded finding when seven dates include a hybrid-only refusal and a successful classical control at the same address.
+
+The early TLS probe stops before authentication. The export reports the resulting `tls_observations` alongside the catalog assessment. Capability changes require evidence for the assessed scope, including completed, authenticated measurements for observation-led TLS claims. Explicit Worker connection blocks or repeated Worker-only connection failures with a tiki response are recorded as `local-runner` in the observation state.
 
 ### Run from a Worker Workflow
 

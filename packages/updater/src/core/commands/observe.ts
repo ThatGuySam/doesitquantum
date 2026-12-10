@@ -1,6 +1,7 @@
 import { TLS_GROUPS, TLS_PROFILES, exchangeHello, isHybridGroup, type TlsConnect } from "../../../../cli/src/tls-hello"
 import type { CatalogInput, RunResult } from "../types"
-import { DAY_MS, PROFILE_ORDER, newObservations, observationPath, probeHostname, type TlsObservation } from "../observations"
+import { DAY_MS, PROFILE_ORDER, isOptedOut, newObservations, observationPath, probeHostname, type TlsObservation } from "../observations"
+import { cadenceDue, evaluateTlsHistory } from "../tls-state"
 import rules from "../evidence-rules.json"
 
 const PROVIDER_GAP_MS = 60_000
@@ -28,18 +29,16 @@ function hourOffset(value: string) {
 
 export function observeTargets(catalog: readonly CatalogInput[], config: ObserveConfig): Target[] {
   const targets = new Map<string, Target>()
-  const optOut = config.opt_out.map((host) => host.toLowerCase())
-  const optedOut = (host: string) => optOut.some((domain) => host === domain || host.endsWith(`.${domain}`))
   for (const { host, port = 443, provider } of config.targets) {
     if (!probeHostname(host) || !Number.isInteger(port) || port < 1 || port > 65535 || !/^[a-z0-9][a-z0-9.-]*$/.test(provider)) {
       throw new Error("Invalid reviewed TLS target")
     }
-    if (!optedOut(host)) targets.set(host, { host, port, provider, entries: [], hour: 0 })
+    if (!isOptedOut(host, config.opt_out)) targets.set(host, { host, port, provider, entries: [], hour: 0 })
   }
   for (const item of catalog) {
     for (const endpoint of item.entry.check ?? []) {
       const host = endpoint.host.toLowerCase()
-      if (endpoint.kind !== "tls" || !probeHostname(host) || optedOut(host)) continue
+      if (endpoint.kind !== "tls" || !probeHostname(host) || isOptedOut(host, config.opt_out)) continue
       const provider = host.split(".").slice(-2).join(".")
       const target = targets.get(host) ?? { host, port: endpoint.port, provider, entries: [], hour: 0 }
       if (target.port === endpoint.port && !target.entries.includes(item)) target.entries.push(item)
@@ -47,6 +46,7 @@ export function observeTargets(catalog: readonly CatalogInput[], config: Observe
     }
   }
   for (const [provider, group] of Map.groupBy(targets.values(), ({ provider }) => provider)) {
+    if (group.length > 24) throw new Error(`More than 24 TLS targets for provider ${provider}`)
     const sorted = group.toSorted((a, b) => a.host.localeCompare(b.host))
     for (const [index, target] of sorted.entries()) {
       target.hour = (hourOffset(provider) + Math.floor(24 * index / sorted.length)) % 24
@@ -68,6 +68,7 @@ export async function observeTls(input: { catalog: CatalogInput[]; config: Obser
   const result: RunResult = { changes: [], skipped: [], errors: [], cursor: null, sources_succeeded: 0 }
   const hour = new Date(deps.scheduledAt ?? deps.now()).getUTCHours()
   const targets = observeTargets(input.catalog, input.config).filter((target) => input.initial || target.hour === hour)
+  const history = Map.groupBy(input.previous, ({ host }) => host)
   const providerLast = new Map<string, number>()
   while (targets.length) {
     const ready = targets.findIndex(({ provider }) => !providerLast.has(provider) ||
@@ -81,6 +82,12 @@ export async function observeTls(input: { catalog: CatalogInput[]; config: Obser
     if (!target) break
     const { host, port, entries } = target
     const date = new Date(deps.now()).toISOString().slice(0, 10)
+    const previous = (history.get(host) ?? []).filter((row) => row.port === port)
+    const state = evaluateTlsHistory(previous, date)
+    if (!cadenceDue(state, date)) {
+      result.skipped.push({ key: host, reason: "weekly TLS observation is not due" })
+      continue
+    }
     if (!await deps.claimHost(host, date)) {
       result.skipped.push({ key: host, reason: "host already claimed for this UTC day" })
       continue
@@ -101,13 +108,16 @@ export async function observeTls(input: { catalog: CatalogInput[]; config: Obser
       samples.push({ host, port, ip: flight.remoteAddress, sni: host, probe: profile,
         offered_groups: TLS_PROFILES[profile].map((group) => TLS_GROUPS[group]!), outcome,
         tls_version: selected ? answer.version : null, observed_at: new Date(deps.now()).toISOString(),
-        implementation: input.implementation, vantage: input.vantage, entries: entries.map(({ key }) => key).sort() })
+        implementation: input.implementation, vantage: input.vantage, entries: entries.map(({ key }) => key).sort(),
+        run_date: date,
+        ...(!selected && answer.kind !== "alert" ? { failure_stage: flight.sent ? "hello" : "connect" } : {}),
+      })
       if (selected || answer.kind === "alert") result.sources_succeeded++
     }
     providerLast.set(target.provider, deps.now())
     const url = `https://${host}${port === 443 ? "" : `:${port}`}/`
     const path = observationPath(host)
-    const newRows = newObservations(input.previous, samples)
+    const newRows = newObservations(previous, samples)
     if (newRows.length) result.changes.push({
       op: "append-observations", key: `tls/${host}`, path, method: METHOD,
       evidence: newRows.map(({ observed_at }) => ({ url, retrieved_at: observed_at })), observations: newRows,
@@ -120,15 +130,16 @@ export async function observeTls(input: { catalog: CatalogInput[]; config: Obser
       const fallback = supports === "X25519" || supports === "P-256"
       const controlPassed = classical?.outcome.startsWith("hrr:") || classical?.outcome.startsWith("server-hello:X25519") ||
         classical?.outcome.startsWith("server-hello:P-256")
-      const repeatedAlert = pq?.outcome === "alert:handshake_failure" && controlPassed && input.previous.some((row) =>
-        row.host === host && row.port === port && row.vantage === input.vantage && row.probe === "pq-only" &&
+      const repeatedAlert = pq?.outcome === "alert:handshake_failure" && controlPassed && previous.some((row) =>
+        row.vantage === input.vantage && row.probe === "pq-only" &&
         row.outcome === pq.outcome && Date.parse(pq.observed_at) - Date.parse(row.observed_at) >= DAY_MS &&
-        input.previous.some((control) => control.host === host && control.port === port && control.vantage === row.vantage &&
+        previous.some((control) => control.vantage === row.vantage &&
           control.probe === "classical-only" && /^(?:hrr|server-hello):(X25519|P-256)$/.test(control.outcome) &&
           Math.abs(Date.parse(control.observed_at) - Date.parse(row.observed_at)) <= 15_000))
       for (const item of entries) {
         const status = item.entry.key_exchange.status
-        const contradicts = status === "pq-default" && (fallback || repeatedAlert)
+        const contradicts = (status === "pq-default" && (fallback || repeatedAlert)) ||
+          (fallback && mixed?.tls_version === "1.3" && state?.preference === "hybrid-confirmed")
         const upgrade = status !== "pq-default" && status !== "not-applicable" && hybrid
         if ((!contradicts && !upgrade) || !mixed || !pq) continue
         const finding = fallback || hybrid ? mixed : pq

@@ -3,6 +3,7 @@ import { dirname, join } from "node:path"
 import { parseSignals, signalKey } from "../packages/updater/src/core/signal-registry"
 import { publicEntry } from "./as-of"
 import { readCatalogFlags } from "./catalog-flags"
+import { entryEndpointObservations, readEndpointObservations } from "./catalog-observations"
 import { dependencyIndex } from "./dependencies"
 import { duplicateMatches, duplicateProblems } from "./duplicates"
 import { checkChangelog } from "./changelog"
@@ -44,7 +45,11 @@ try {
     console.log(JSON.stringify(mergeProducts(root, items, args[1] ?? "", args[0] === "--apply"), null, 2))
   } else if (command === "convert") {
     const byKey = dependencyIndex(items.map(({ entry }) => entry))
-    console.log(JSON.stringify(items.map(({ entry }) => publicEntry(entry, byKey, flags)), null, 2))
+    const observations = readEndpointObservations(root, new Date().toISOString().slice(0, 10))
+    console.log(JSON.stringify(items.map(({ entry }) => {
+      const tls = entryEndpointObservations(entry, observations)
+      return { ...publicEntry(entry, byKey, flags), ...(tls.length ? { tls_observations: tls } : {}) }
+    }), null, 2))
   } else {
     const older = items.filter(({ entry }) => entry.schema_version !== 3)
     if (older.length) throw new Error(older.map(({ path }) => `${path}: use schema_version 3`).join("\n"))
