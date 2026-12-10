@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: The metadata client sends HTTP requests to the Compute Engine metadata service.
-last_verified: 2026-12-09
+last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://github.com/googleapis/google-cloud-go
 dependencies:
