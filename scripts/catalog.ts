@@ -1,9 +1,11 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { publicEntry } from "./as-of"
+import { readCatalogFlags } from "./catalog-flags"
 import { dependencyIndex } from "./dependencies"
 import { duplicateMatches, duplicateProblems } from "./duplicates"
 import { checkChangelog } from "./changelog"
+import { openFlags } from "./flags"
 import { mergeProducts } from "./merge"
 import { loadMarkdownCatalog } from "./markdown"
 import { generateCatalogDocs, GENERATED_CATALOG_PAGE } from "./readme"
@@ -24,13 +26,14 @@ try {
   })
   for (const warning of warnings) console.warn(`Warning: ${warning}`)
   if (problems.length) throw new Error(problems.join("\n"))
+  const flags = openFlags(readCatalogFlags(root))
   if (command === "duplicates:audit") {
     console.log(JSON.stringify(duplicateMatches(items), null, 2))
   } else if (merge) {
     console.log(JSON.stringify(mergeProducts(root, items, args[1] ?? "", args[0] === "--apply"), null, 2))
   } else if (command === "convert") {
     const byKey = dependencyIndex(items.map(({ entry }) => entry))
-    console.log(JSON.stringify(items.map(({ entry }) => publicEntry(entry, byKey)), null, 2))
+    console.log(JSON.stringify(items.map(({ entry }) => publicEntry(entry, byKey, flags)), null, 2))
   } else {
     const older = items.filter(({ entry }) => entry.schema_version !== 3)
     if (older.length) throw new Error(older.map(({ path }) => `${path}: use schema_version 3`).join("\n"))
@@ -39,7 +42,7 @@ try {
     checkChangelog(root, items, process.env.CATALOG_BASE_SHA)
     if (command !== "validate") {
       const readme = readFileSync(join(root, "README.md"), "utf8")
-      const expected = generateCatalogDocs(readme, items)
+      const expected = generateCatalogDocs(readme, items, flags)
       const directory = "docs/catalog"
       const outdated: string[] = []
       for (const [path, content] of expected) {

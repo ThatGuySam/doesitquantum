@@ -77,6 +77,12 @@ export function openFlags(records: Iterable<FlagRecord>): ReadonlyMap<string, Fl
   return Map.groupBy([...latestFlags(records).values()].filter(({ state }) => state === "open"), ({ key }) => key)
 }
 
+export type OpenFlagIndex = ReturnType<typeof openFlags>
+
+export function flagMark(flags: readonly FlagRecord[] | undefined): string {
+  return flags?.some(({ severity }) => severity !== "info") ? " ⚑" : ""
+}
+
 export function appendFlags(text: string, records: FlagRecord[]): string {
   if (!records.length) return text
   const sorted = records.toSorted((a, b) =>

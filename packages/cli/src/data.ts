@@ -1,5 +1,7 @@
 import { existsSync } from "node:fs"
 import { join } from "node:path"
+import { readCatalogFlags } from "../../../scripts/catalog-flags"
+import { openFlags } from "../../../scripts/flags"
 
 const ROOT = join(import.meta.dir, "../../..")
 
@@ -11,5 +13,5 @@ export async function loadEntries() {
   }
   const { loadMarkdownCatalog } = await import("../../../scripts/markdown")
   const { items, problems, warnings } = loadMarkdownCatalog(ROOT)
-  return { entries: items.map(({ entry }) => entry), problems, warnings }
+  return { entries: items.map(({ entry }) => entry), problems, warnings, flags: openFlags(readCatalogFlags(ROOT)) }
 }

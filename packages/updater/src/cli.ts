@@ -2,6 +2,8 @@
 import { join } from "node:path"
 import { parseArgs } from "node:util"
 import { calendarDate } from "../../../scripts/schema"
+import { readCatalogFlags } from "../../../scripts/catalog-flags"
+import { latestFlags } from "../../../scripts/flags"
 import { catalogCoverage, discoverApps, discoverPackages, encodeChanges, updateDependencies, updateVersions, type RunResult } from "./core"
 import { isPackageEcosystem } from "./core/map"
 import { APP_STORES } from "./core/sources/apple"
@@ -13,6 +15,7 @@ const HELP = `Does It Quantum catalog updater
 
 Usage
   diq-update coverage [--out FILE]
+  diq-update flags [--open] [--out FILE]
   diq-update apply <changes.jsonl> [--dry-run] [--date YYYY-MM-DD]
   diq-update update versions [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
   diq-update update dependencies [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
@@ -40,6 +43,7 @@ async function main(args: string[]): Promise<number> {
     args, allowPositionals: true,
     options: {
       "dry-run": { type: "boolean" }, date: { type: "string" }, help: { type: "boolean", short: "h" },
+      open: { type: "boolean" },
       ecosystem: { type: "string" }, registry: { type: "string" }, store: { type: "string" }, country: { type: "string" },
       count: { type: "string" }, limit: { type: "string" }, cursor: { type: "string" }, out: { type: "string" },
     },
@@ -51,6 +55,7 @@ async function main(args: string[]): Promise<number> {
   }
   const selection: Record<string, string[]> = {
     coverage: ["out"],
+    flags: ["open", "out"],
     apply: ["date", "dry-run"],
     "update versions": ["date", "dry-run", "ecosystem", "cursor", "limit", "out"],
     "update dependencies": ["date", "dry-run", "ecosystem", "cursor", "limit", "out"],
@@ -59,10 +64,17 @@ async function main(args: string[]): Promise<number> {
   }
   const route = command === "apply" ? "apply" : positionals.join(" ")
   const accepted = selection[route]
-  if (!accepted || positionals.length !== (route === "coverage" ? 1 : 2) ||
+  if (!accepted || positionals.length !== (route === "coverage" || route === "flags" ? 1 : 2) ||
     Object.keys(values).some((key) => !accepted.includes(key))) throw new Error(HELP)
   if (route === "coverage") {
     const result = `${JSON.stringify(catalogCoverage(readCatalog(root)), null, 2)}\n`
+    if (values.out) await Bun.write(values.out, result)
+    else process.stdout.write(result)
+    return 0
+  }
+  if (route === "flags") {
+    const records = [...latestFlags(readCatalogFlags(root)).values()].filter(({ state }) => !values.open || state === "open")
+    const result = `${JSON.stringify(records, null, 2)}\n`
     if (values.out) await Bun.write(values.out, result)
     else process.stdout.write(result)
     return 0

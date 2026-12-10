@@ -4,6 +4,8 @@ import { as_of, publicEntry } from "../scripts/as-of"
 import { applyDependencyAssessments, dependencyIndex, dependencySummary } from "../scripts/dependencies"
 import { duplicateMatches } from "../scripts/duplicates"
 import { checkStatusChanges } from "../scripts/changelog"
+import { describe as describeEntry } from "../packages/cli/src/cli"
+import { openFlags, type FlagRecord } from "../scripts/flags"
 import { entryFile, loadMarkdownCatalog, parseEntry, validateRelationships } from "../scripts/markdown"
 import { generateCatalogDocs, generateReadme } from "../scripts/readme"
 import { checkRegistryMetadata, type DirectDependency } from "../scripts/product"
@@ -56,6 +58,31 @@ test("requires quoted evidence and verified confidence for pq-default", () => {
   const sources = entry.key_exchange.sources.map(({ quote: _quote, ...source }) => source)
   expect(() => parseEntry(document(entry, { key_exchange: { ...entry.key_exchange, sources } })))
     .toThrow("pq-default needs a quoted source")
+})
+
+test("shows open review flags consistently in the export, catalog page, and CLI", () => {
+  const record: FlagRecord = {
+    id: "0123456789abcdef", key: "npm/test", capability: "key_exchange", kind: "vendor-table-contradicts",
+    opened: "2026-12-09", state: "open", severity: "review", signal: "vendor", entry_status: "pq-default",
+    observed: "Opt in", summary: "The vendor documents required setup.", method: "signals:vendor",
+    evidence: [{ url: "https://example.com/readiness", retrieved_at: "2026-12-09T20:10:00Z" }],
+  }
+  const items = [{ path: entryFile(entry), entry }]
+  const readme = "<!-- BEGIN GENERATED CATALOG -->\n<!-- END GENERATED CATALOG -->"
+  const index = dependencyIndex([entry])
+  const flags = openFlags([record])
+  expect(publicEntry(entry, index, flags).open_flags).toEqual([{
+    id: record.id, kind: record.kind, severity: record.severity, opened: record.opened, summary: record.summary,
+  }])
+  expect(generateCatalogDocs(readme, items, flags).get("docs/catalog/npm.md")).toContain(
+    "**[Test Product](https://doesitquantum.com/npm/test/)** ⚑",
+  )
+  expect(describeEntry(entry, index, flags)).toContain(
+    "⚑ review · vendor-table-contradicts · 2026-12-09 — The vendor documents required setup.",
+  )
+  expect(publicEntry(entry, index, openFlags([record, { ...record, state: "resolved" }])).open_flags).toEqual([])
+  expect(generateCatalogDocs(readme, items, openFlags([{ ...record, severity: "info" }]))
+    .get("docs/catalog/npm.md")).not.toContain("⚑")
 })
 
 test("exports the three dependency summary states", () => {

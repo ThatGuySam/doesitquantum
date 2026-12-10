@@ -4,6 +4,8 @@ import { isIP } from "node:net"
 import { resolve } from "node:path"
 import { as_of, publicEntry } from "../../../scripts/as-of"
 import { dependencyIndex, dependencySummary } from "../../../scripts/dependencies"
+import { entryKey } from "../../../scripts/entry-text"
+import type { OpenFlagIndex } from "../../../scripts/flags"
 import { loadEntries } from "./data"
 import { runObserve } from "./observe"
 import { probeSsh } from "./probe-ssh"
@@ -52,7 +54,7 @@ function splitHost(target: string, fallbackPort: number): { host: string; port: 
   return { host, port }
 }
 
-function describe(entry: Entry, byKey: ReadonlyMap<string, Entry>): string {
+export function describe(entry: Entry, byKey: ReadonlyMap<string, Entry>, flags?: OpenFlagIndex): string {
   const algorithmEntry = entry.kind === "algorithm"
   const { status, fullyPostQuantum, keyExchange, signatures } = assessEntry(entry, algorithmEntry ? "the standards body" : undefined)
   const basis = entry.dependency_assessment ? "dependencies" :
@@ -64,6 +66,9 @@ function describe(entry: Entry, byKey: ReadonlyMap<string, Entry>): string {
   if (!algorithmEntry) lines.push(`  ${entry.summary}`)
   if (entry.applicability?.value === "not-applicable") lines.push(`  ${entry.applicability.reason}`)
   lines.push(`  ${dependencySummary(entry, byKey).text}`)
+  for (const { kind, severity, opened, summary } of flags?.get(entryKey(entry)) ?? []) {
+    lines.push(`  ⚑ ${severity} · ${kind} · ${opened} — ${summary}`)
+  }
   if (entry.dependency_assessment) {
     lines.push(`  Dependencies: ${entry.dependency_assessment.note}`)
     for (const item of entry.dependency_assessment.waiting_on) lines.push(`    - ${item.target} ${item.constraint} (${item.status}) · ${item.url}`)
@@ -248,7 +253,7 @@ async function main(argv: string[]): Promise<number> {
   }
   if (command === "host" && target !== undefined) return runHost(target, json)
   if (command === "ssh" && target !== undefined) return runSsh(target, json)
-  const { entries, problems, warnings } = await loadEntries()
+  const { entries, problems, warnings, flags: catalogFlags } = await loadEntries()
   if (command === "validate") {
     for (const warning of warnings) console.error(`Warning: ${warning}`)
     for (const problem of problems) console.error(problem)
@@ -267,7 +272,7 @@ async function main(argv: string[]): Promise<number> {
       a.name.localeCompare(b.name))
     if (json) {
       const byKey = dependencyIndex(entries)
-      console.log(JSON.stringify(wanted.map((entry) => publicEntry(entry, byKey)), null, 2))
+      console.log(JSON.stringify(wanted.map((entry) => publicEntry(entry, byKey, catalogFlags)), null, 2))
     }
     else
       for (const entry of wanted)
@@ -284,13 +289,15 @@ async function main(argv: string[]): Promise<number> {
     throw new Error(`No entry "${target}". Unlisted means unknown.`)
   }
   const byKey = dependencyIndex(entries)
-  console.log(json ? JSON.stringify(publicEntry(entry, byKey), null, 2) : describe(entry, byKey))
+  console.log(json ? JSON.stringify(publicEntry(entry, byKey, catalogFlags), null, 2) : describe(entry, byKey, catalogFlags))
   return 0
 }
 
-try {
-  process.exitCode = await main(process.argv.slice(2))
-} catch (error) {
-  console.error(error instanceof Error ? error.message : String(error))
-  process.exitCode = 2
+if (import.meta.main) {
+  try {
+    process.exitCode = await main(process.argv.slice(2))
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : String(error))
+    process.exitCode = 2
+  }
 }
