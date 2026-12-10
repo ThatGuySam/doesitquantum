@@ -16,7 +16,7 @@ verification date.
 
 <!-- BEGIN GENERATED CATALOG -->
 
-**701 counted entries across 15 ecosystems.** 246 listed but not counted.
+**704 counted entries across 15 ecosystems.** 343 listed but not counted.
 
 The first icon marks the headline answer. The answer follows key exchange, signatures for signing-only products, or runtime dependencies for products that inherit their status. Cloud provider headlines count applicable products that are post-quantum by default. 📋 See products for signature status.
 
@@ -30,7 +30,7 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 | 🔶 Available with setup | 87 | 62 | 105 |
 | ❌ Not post-quantum | 99 | 68 | 143 |
 | 🟠 Needs more info | 198 | 17 | 3 |
-| ❓ Unknown | 174 | 173 | 206 |
+| ❓ Unknown | 177 | 176 | 209 |
 | 🟡 Partly | 6 | — | — |
 
 - [Algorithms and standards](docs/catalog/standard.md) · 21
@@ -38,7 +38,7 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 - [Cryptocurrency](docs/catalog/crypto.md) · 34
 - [Go](docs/catalog/go.md) · 127
 - [Messaging](docs/catalog/messaging.md) · 7
-- [npm](docs/catalog/npm.md) · 141
+- [npm](docs/catalog/npm.md) · 241
 - [Operating systems](docs/catalog/os.md) · 16
 - [Python &#40;PyPI&#41;](docs/catalog/pypi.md) · 133
 - [RubyGems](docs/catalog/rubygems.md) · 141
