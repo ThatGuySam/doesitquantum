@@ -19,6 +19,19 @@ Update and discovery commands write proposal JSONL to stdout and a run report to
 
 `counts.automated` and `counts.agent` sum to `counts.entries`. Command counts overlap when an entry supports multiple commands. `discover apps` can record an existing track ID in a chart snapshot. Package discovery selects new entries. Entries listed as `agent` need manual research for updates. Capability and applicability reviews also need an agent or a human.
 
+## Monitor vendor signals
+
+`diq-update update signals --state /path/to/signals-state.json --out changes.jsonl` polls due entries from
+[`signals.json`](../../signals.json). Use `--id ID` to select a signal or `--limit N` to bound a run.
+Keep the state file outside Git and pass the same path on subsequent runs. Runs without a state file
+start from an empty state. Check and apply the emitted JSONL separately.
+
+RSS, Atom, and GitHub release notes produce reviewable flags for post-quantum mentions dated after
+the entry was last verified. Draft availability and changes in a protocol flag or feature bitmap
+are review signals. Only an enrolled first-party table row can emit a revoke, after matching on
+two HTTP 200 runs at least 24 hours apart. The apply circuit breaker still governs every revoke.
+AWS rows covering a different connection leg or a version prerequisite are review-only.
+
 ## Proposal format
 
 Each JSONL line contains one change with `op`, `key`, `path`, `method`, and `evidence`. Evidence records a source URL, its UTC retrieval timestamp, and the SHA-256 of the response when available.

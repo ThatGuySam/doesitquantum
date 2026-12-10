@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
+import { parseSignals, signalKey } from "../packages/updater/src/core/signal-registry"
 import { publicEntry } from "./as-of"
 import { readCatalogFlags } from "./catalog-flags"
 import { dependencyIndex } from "./dependencies"
@@ -27,6 +28,15 @@ try {
   })
   for (const warning of warnings) console.warn(`Warning: ${warning}`)
   if (problems.length) throw new Error(problems.join("\n"))
+  const signalPath = join(root, "signals.json")
+  if (existsSync(signalPath)) {
+    const keys = new Set(items.map(({ entry }) => `${entry.ecosystem}/${entry.id}`))
+    for (const signal of parseSignals(readFileSync(signalPath, "utf8"))) {
+      for (const target of signal.entries) {
+        if (!keys.has(signalKey(target))) throw new Error(`signals.json: ${signal.id} refers to missing ${signalKey(target)}`)
+      }
+    }
+  }
   const flags = openFlags(readCatalogFlags(root))
   if (command === "duplicates:audit") {
     console.log(JSON.stringify(duplicateMatches(items), null, 2))

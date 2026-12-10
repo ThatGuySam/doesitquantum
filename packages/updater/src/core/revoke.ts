@@ -27,7 +27,7 @@ function tableDecision(change: RevokeChange, signals: unknown): Decision {
     !isRecord(signal) || signal.authority !== "first-party" ||
     signal.kind !== "html" || !isRecord(signal.extract) || signal.extract.type !== "table-row" ||
     signal.capability !== capability || !Array.isArray(signal.entries) ||
-    !signal.entries.some((target) => target === key || (isRecord(target) && target.key === key)) ||
+    !signal.entries.some((target) => target === key || (isRecord(target) && target.key === key && target.review_only !== true)) ||
     !isRecord(signal.status_map) || !Object.hasOwn(signal.status_map, flag.observed)) {
     throw new Error("Revocation needs a registered first-party table for this capability")
   }

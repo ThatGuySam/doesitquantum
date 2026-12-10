@@ -1,3 +1,4 @@
+import { parseSignals } from "./signal-registry"
 import { isMap, isScalar, parseDocument, stringify } from "yaml"
 import { entryFile, entryKey, generatedEntrySections, parseEntryFields } from "../../../../scripts/entry-text"
 import { isFlagDetails, isFlagId } from "../../../../scripts/flags"
@@ -191,6 +192,10 @@ export function applyChange(text: string | undefined, change: Change,
     return { state: "changed", text: previous + separator + added.map((row) => JSON.stringify(row) + "\n").join("") }
   }
   if (change.op === "write-file") {
+    if (change.path === "signals.json" && change.key === "signals/registry" && isAgent(change.method)) {
+      parseSignals(change.content)
+      return text === change.content ? { state: "unchanged" } : { state: "changed", text: change.content }
+    }
     if (!/^lists\/(?:[a-z0-9][a-z0-9-]*\/)+\d{4}-\d{2}-\d{2}\.json$/.test(change.path)) {
       throw new Error("Snapshot path must be a dated JSON file under lists/")
     }

@@ -19,6 +19,7 @@ const appleHost = (host: string) => host === "itunes.apple.com" || host === "rss
 
 type HostState = { tail: Promise<unknown>; nextAt: number; failures: number }
 type ResponseInfo = { status: number; contentType: string }
+type RequestOptions = { json?: Record<string, unknown>; observeStatus?: boolean }
 type BodyReader<T> = (body: string, response: ResponseInfo) => T
 type ByteReader<T> = (body: Uint8Array<ArrayBuffer>, response: ResponseInfo) => T
 
@@ -76,40 +77,44 @@ export class HttpClient {
   }
 
   get<T>(input: string, read: BodyReader<T>, accept = "application/json", headers?: Record<string, string>,
-    limit = MAX_BODY_BYTES): Promise<SourceResult<T>> {
+    limit = MAX_BODY_BYTES, options: RequestOptions = {}): Promise<SourceResult<T>> {
     return this.queue(input, (bytes, response) => read(new TextDecoder("utf-8", { fatal: true }).decode(bytes), response),
-      accept, headers, limit)
+      accept, headers, limit, options)
   }
 
   bytes(input: string, headers: Record<string, string>, limit: number): Promise<SourceResult<Uint8Array<ArrayBuffer>>> {
-    return this.queue(input, (bytes) => bytes, "application/octet-stream", headers, limit)
+    return this.queue(input, (bytes) => bytes, "application/octet-stream", headers, limit, {})
   }
 
   private queue<T>(input: string, read: ByteReader<T>, accept: string, headers: Record<string, string> | undefined,
-    limit: number): Promise<SourceResult<T>> {
+    limit: number, options: RequestOptions): Promise<SourceResult<T>> {
     const url = new URL(input)
     if (url.protocol !== "https:" || url.username || url.password || url.port) {
       throw new Error("Source requests require a plain HTTPS URL")
     }
     const host = appleHost(url.hostname) ? "app-store" : url.hostname
     const state = this.hosts.get(host) ?? { tail: Promise.resolve(), nextAt: 0, failures: 0 }
-    const result = state.tail.then(() => this.request(url, state, read, accept, headers, limit))
+    const result = state.tail.then(() => this.request(url, state, read, accept, headers, limit, options))
     state.tail = result.catch(() => {})
     this.hosts.set(host, state)
     return result
   }
 
-  private async fetchBody(url: URL, accept: string, state: HostState, headers: Record<string, string> | undefined, limit: number) {
+  private async fetchBody(url: URL, accept: string, state: HostState, headers: Record<string, string> | undefined,
+    limit: number, options: RequestOptions) {
     if (this.active >= 4) await new Promise<void>((resolve) => this.waiting.push(resolve))
     else this.active++
     try {
       state.nextAt = this.now() + (GAPS[url.hostname] ?? 250)
       const response = await this.deps.fetch(url, {
-        headers: { Accept: accept, "User-Agent": USER_AGENT, ...headers },
+        headers: { Accept: accept, "User-Agent": USER_AGENT,
+          ...(options.json ? { "Content-Type": "application/json" } : {}), ...headers },
+        ...(options.json ? { method: "POST", body: JSON.stringify(options.json) } : {}),
         redirect: "error", signal: AbortSignal.timeout(TIMEOUT_MS),
       })
-      const body = response.ok ? await readBytes(response, limit) : undefined
-      if (!response.ok) await response.body?.cancel().catch(() => {})
+      const observe = options.observeStatus && (response.status === 200 || response.status === 404)
+      const body = observe ? new Uint8Array(0) : response.ok ? await readBytes(response, limit) : undefined
+      if (observe || !response.ok) await response.body?.cancel().catch(() => {})
       return { status: response.status, retryAfter: response.headers.get("Retry-After"),
         contentType: response.headers.get("Content-Type") ?? "", body }
     } finally {
@@ -121,7 +126,7 @@ export class HttpClient {
   }
 
   private async request<T>(url: URL, state: HostState, read: ByteReader<T>, accept: string,
-    headers: Record<string, string> | undefined, limit: number): Promise<SourceResult<T>> {
+    headers: Record<string, string> | undefined, limit: number, options: RequestOptions): Promise<SourceResult<T>> {
     const host = url.hostname
     const failure = (status: number | null, message: string) => ({ error: { host, url: url.href, status, message } })
     if (state.failures >= 5) return failure(null, "Host circuit open after five consecutive failures")
@@ -136,7 +141,7 @@ export class HttpClient {
       let body: Awaited<ReturnType<HttpClient["fetchBody"]>>["body"]
       let contentType = ""
       try {
-        const response = await this.fetchBody(url, accept, state, headers, limit)
+        const response = await this.fetchBody(url, accept, state, headers, limit, options)
         status = response.status
         body = response.body
         contentType = response.contentType
@@ -163,7 +168,7 @@ export class HttpClient {
         const retrieved_at = new Date(this.now()).toISOString()
         const value = read(body, { status: status ?? 200, contentType })
         state.failures = 0
-        return { value, evidence: { url: url.href, retrieved_at, sha256: await sha256(body) } }
+        return { value, evidence: { url: url.href, retrieved_at, ...(!options.observeStatus ? { sha256: await sha256(body) } : {}) } }
       } catch (error) {
         message = error instanceof Error ? error.message : String(error)
         break

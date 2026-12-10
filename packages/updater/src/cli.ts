@@ -1,10 +1,11 @@
 #!/usr/bin/env -S bun --no-install
-import { join } from "node:path"
+import { mkdir, rename, unlink } from "node:fs/promises"
+import { dirname, join } from "node:path"
 import { parseArgs } from "node:util"
 import { calendarDate } from "../../../scripts/schema"
 import { readCatalogFlags } from "../../../scripts/catalog-flags"
 import { latestFlags } from "../../../scripts/flags"
-import { catalogCoverage, discoverApps, discoverImages, discoverPackages, encodeChanges, reviewDevTools, updateDependencies, updateVersions, type RunResult } from "./core"
+import { catalogCoverage, discoverApps, discoverImages, discoverPackages, encodeChanges, parseSignals, parseSignalState, reviewDevTools, updateDependencies, updateSignals, updateVersions, type RunResult } from "./core"
 import { isPackageEcosystem } from "./core/map"
 import { ADDITIONAL_APP_STORES, discoverStoreApps } from "./core/commands/discover-store-apps"
 import { APP_STORES } from "./core/sources/apple"
@@ -22,6 +23,7 @@ Usage
   diq-update apply --generated-docs
   diq-update classify dev-tools [--out FILE] [--date YYYY-MM-DD]
   diq-update update versions [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
+  diq-update update signals [--id ID] [--limit N] [--state FILE] [--out FILE]
   diq-update update observe --state DIR [--initial] [--implementation ts-raw@VERSION] [--out FILE]
   diq-update update dependencies [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
   diq-update discover packages --registry E [--count N] [--limit N] [--cursor RANK] [--out FILE] [--date YYYY-MM-DD]
@@ -51,7 +53,7 @@ async function main(args: string[]): Promise<number> {
       "generated-docs": { type: "boolean" },
       "dry-run": { type: "boolean" }, date: { type: "string" }, help: { type: "boolean", short: "h" },
       open: { type: "boolean" }, initial: { type: "boolean" }, state: { type: "string" }, implementation: { type: "string" },
-      ecosystem: { type: "string" }, registry: { type: "string" }, store: { type: "string" }, country: { type: "string" },
+      id: { type: "string" }, ecosystem: { type: "string" }, registry: { type: "string" }, store: { type: "string" }, country: { type: "string" },
       image: { type: "string" }, count: { type: "string" }, limit: { type: "string" }, cursor: { type: "string" }, out: { type: "string" },
     },
   })
@@ -70,6 +72,7 @@ async function main(args: string[]): Promise<number> {
     flags: ["open", "out"],
     apply: ["date", "dry-run"],
     "classify dev-tools": ["date", "out"],
+    "update signals": ["id", "limit", "state", "out"],
     "update observe": ["state", "initial", "implementation", "out"],
     "update versions": ["date", "dry-run", "ecosystem", "cursor", "limit", "out"],
     "update dependencies": ["date", "dry-run", "ecosystem", "cursor", "limit", "out"],
@@ -95,6 +98,25 @@ async function main(args: string[]): Promise<number> {
     return 0
   }
 
+  if (route === "update signals") {
+    const registry = parseSignals(await Bun.file(join(root, "signals.json")).text())
+    const stateFile = values.state ? Bun.file(values.state) : undefined
+    const state = stateFile && await stateFile.exists() ? parseSignalState(await stateFile.text()) : {}
+    const { state: nextState, ...result } = await updateSignals({ catalog: readCatalog(root), registry, state,
+      id: values.id, limit: positiveNumber(values.limit, "limit") }, { fetch })
+    const exit = await writeResult(result, values.out)
+    if (values.state) {
+      await mkdir(dirname(values.state), { recursive: true })
+      const temporary = `${values.state}.${crypto.randomUUID()}.tmp`
+      try {
+        await Bun.write(temporary, `${JSON.stringify(nextState, null, 2)}\n`)
+        await rename(temporary, values.state)
+      } finally {
+        await unlink(temporary).catch(() => {})
+      }
+    }
+    return exit
+  }
   if (route === "update observe") {
     const implementation = values.implementation ?? "ts-raw@1"
     if (!values.state || !/^ts-raw@[a-z0-9.-]+$/.test(implementation)) throw new Error(HELP)
