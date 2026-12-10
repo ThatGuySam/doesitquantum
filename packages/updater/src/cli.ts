@@ -9,6 +9,7 @@ import { isPackageEcosystem } from "./core/map"
 import { ADDITIONAL_APP_STORES, discoverStoreApps } from "./core/commands/discover-store-apps"
 import { APP_STORES } from "./core/sources/apple"
 import { CITED_ECOSYSTEMS } from "./core/sources/cited"
+import { observeLocal } from "./observe-local"
 import { applyJsonl, readCatalog } from "./local"
 
 const root = join(import.meta.dir, "../../..")
@@ -21,6 +22,7 @@ Usage
   diq-update apply --generated-docs
   diq-update classify dev-tools [--out FILE] [--date YYYY-MM-DD]
   diq-update update versions [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
+  diq-update update observe --state DIR [--initial] [--implementation ts-raw@VERSION] [--out FILE]
   diq-update update dependencies [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
   diq-update discover packages --registry E [--count N] [--limit N] [--cursor RANK] [--out FILE] [--date YYYY-MM-DD]
   diq-update discover images [--image NAME] [--limit N] [--cursor OFFSET] [--out FILE] [--date YYYY-MM-DD]
@@ -48,7 +50,7 @@ async function main(args: string[]): Promise<number> {
     options: {
       "generated-docs": { type: "boolean" },
       "dry-run": { type: "boolean" }, date: { type: "string" }, help: { type: "boolean", short: "h" },
-      open: { type: "boolean" },
+      open: { type: "boolean" }, initial: { type: "boolean" }, state: { type: "string" }, implementation: { type: "string" },
       ecosystem: { type: "string" }, registry: { type: "string" }, store: { type: "string" }, country: { type: "string" },
       image: { type: "string" }, count: { type: "string" }, limit: { type: "string" }, cursor: { type: "string" }, out: { type: "string" },
     },
@@ -68,6 +70,7 @@ async function main(args: string[]): Promise<number> {
     flags: ["open", "out"],
     apply: ["date", "dry-run"],
     "classify dev-tools": ["date", "out"],
+    "update observe": ["state", "initial", "implementation", "out"],
     "update versions": ["date", "dry-run", "ecosystem", "cursor", "limit", "out"],
     "update dependencies": ["date", "dry-run", "ecosystem", "cursor", "limit", "out"],
     "discover packages": ["date", "dry-run", "registry", "count", "cursor", "limit", "out"],
@@ -92,6 +95,11 @@ async function main(args: string[]): Promise<number> {
     return 0
   }
 
+  if (route === "update observe") {
+    const implementation = values.implementation ?? "ts-raw@1"
+    if (!values.state || !/^ts-raw@[a-z0-9.-]+$/.test(implementation)) throw new Error(HELP)
+    return writeResult(await observeLocal(root, values.state, values.initial ?? false, implementation), values.out)
+  }
   const date = values.date ?? new Date().toISOString().slice(0, 10)
   if (!calendarDate(date)) throw new Error("Use --date YYYY-MM-DD")
   if (command === "apply" && file) {

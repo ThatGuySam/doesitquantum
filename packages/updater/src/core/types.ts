@@ -1,3 +1,4 @@
+import type { TlsObservation } from "./observations"
 import type { CatalogItem } from "../../../../scripts/entry-text"
 import type { FlagDetails, FlagRecord } from "../../../../scripts/flags"
 import type { Entry, Status } from "../../../../scripts/schema"
@@ -63,7 +64,12 @@ export interface RevokeChange extends ChangeBase {
   flag: FlagDetails
 }
 
-export type Change = SetChange | AddEntryChange | WriteFileChange | FlagChange | RevokeChange
+export interface AppendObservationsChange extends ChangeBase {
+  op: "append-observations"
+  observations: TlsObservation[]
+}
+
+export type Change = AppendObservationsChange | SetChange | AddEntryChange | WriteFileChange | FlagChange | RevokeChange
 
 export interface SourceError {
   host: string

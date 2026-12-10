@@ -98,6 +98,7 @@ function devToolRevocation(change: RevokeChange, entry: Entry, date: string, app
 
 export function revocation(change: RevokeChange, entry: Entry, date: string, signals: unknown,
   applicable: ReadonlySet<string> = new Set()): SetChange | null {
+  if (change.method.startsWith("observe:")) throw new Error("TLS observations cannot revoke a catalog status")
   if (change.rule === "dev-tool-network") return devToolRevocation(change, entry, date, applicable)
   const { key, path, flag, capability, rule, evidence } = change
   const before = entry[capability]

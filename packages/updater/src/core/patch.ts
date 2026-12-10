@@ -3,6 +3,7 @@ import { entryFile, entryKey, generatedEntrySections, parseEntryFields } from ".
 import { isFlagDetails, isFlagId } from "../../../../scripts/flags"
 import { catalogKey } from "../../../../scripts/product"
 import { calendarDate, entryProblems, greenEvidenceProblems, httpsUrl, isEntry, isRecord, isStatus, nonEmpty, type Entry } from "../../../../scripts/schema"
+import { isObservation, newObservations, observationPath, readObservations } from "./observations"
 import { renderNewEntry } from "./template"
 import { REVOKE_RULES, type Change, type ChangelogNote, type Evidence, type RevokeRule, type SetChange } from "./types"
 
@@ -55,6 +56,10 @@ export function readChange(line: string): Change {
     if (!isRecord(value.entry) || value.entry.schema_version !== 3) throw new Error("Expected schema_version 3 for a new entry")
     if (!isEntry(value.entry)) throw new Error(entryProblems(value.entry).join("\n"))
     return { ...base, op: "add-entry", entry: value.entry, body: value.body, changelog: { ...changelog, type: "added" } }
+  }
+  if (value.op === "append-observations" && method === "observe:tls" && changelog === null &&
+    Array.isArray(value.observations) && value.observations.length > 0 && value.observations.every(isObservation)) {
+    return { ...base, op: "append-observations", observations: value.observations }
   }
   if (value.op === "write-file" && changelog === null && typeof value.content === "string") {
     return { ...base, op: "write-file", content: value.content }
@@ -173,6 +178,18 @@ function patchEntry(text: string, change: SetChange, allowPendingSetup: boolean,
 export function applyChange(text: string | undefined, change: Change,
   { allowPendingSetup = false, additionalStatusNote }: { allowPendingSetup?: boolean; additionalStatusNote?: ChangelogNote } = {}): PatchResult {
   if (change.op === "flag" || change.op === "revoke") throw new Error("Flag and revoke operations require the catalog batch planner")
+  if (change.op === "append-observations") {
+    const host = change.observations[0]?.host
+    if (!host || change.method !== "observe:tls" || change.path !== observationPath(host) ||
+      change.key !== `tls/${host}` || !change.observations.every((row) => isObservation(row) && row.host === host)) {
+      throw new Error("TLS observations must append to their own host log")
+    }
+    const previous = text ?? ""
+    const added = newObservations(readObservations(previous, host), change.observations)
+    if (!added.length) return { state: "unchanged" }
+    const separator = previous && !previous.endsWith("\n") ? "\n" : ""
+    return { state: "changed", text: previous + separator + added.map((row) => JSON.stringify(row) + "\n").join("") }
+  }
   if (change.op === "write-file") {
     if (!/^lists\/(?:[a-z0-9][a-z0-9-]*\/)+\d{4}-\d{2}-\d{2}\.json$/.test(change.path)) {
       throw new Error("Snapshot path must be a dated JSON file under lists/")

@@ -1,0 +1,10 @@
+{
+  "handshake": {
+    "may_flag": true,
+    "may_revoke": false,
+    "may_support_green": false,
+    "min_runs": 2,
+    "min_vantages": 1,
+    "probe_kinds_required": ["preference"]
+  }
+}

@@ -40,7 +40,7 @@ function message(error: unknown): string {
 
 function readTarget(root: string, path: string): string | undefined {
   const segments = path.split("/")
-  if (!["catalog", "lists", "changelog.jsonl", "flags.jsonl", "signals.json"].includes(segments[0] ?? "") ||
+  if (!["catalog", "lists", "changelog.jsonl", "flags.jsonl", "signals.json", "observations"].includes(segments[0] ?? "") ||
     !segments.every((segment) => /^[a-z0-9@][a-z0-9@._-]*$/i.test(segment) && !segment.endsWith("."))) {
     throw new Error(`Invalid updater path: ${path}`)
   }
@@ -125,7 +125,7 @@ function applyOne(root: string, date: string, plan: Plan, change: Exclude<Change
     } else if (previous && (change.op === "set" && isAgent(change.method))) {
       plan.identities = identities(plan.items.values())
     }
-    if (change.op !== "write-file" && change.changelog) {
+    if ((change.op === "set" || change.op === "add-entry") && change.changelog) {
       const method = revoke && `auto-revoke:${revoke.rule}`
       plan.log.push(changelogLine(date, candidate.entry, change.changelog, method))
       if (additionalStatusNote) {

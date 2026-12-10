@@ -5,6 +5,7 @@ Run `bun run update` from the catalog checkout. The `diq-update` executable expo
 | Command after `bun run update` | Result |
 | --- | --- |
 | `update versions [--ecosystem E]` | Proposes version changes and refreshes check dates older than 30 days. |
+| `update observe --state DIR [--initial]` | Measures early TLS group selection at reviewed endpoints. Pass a durable, private claim directory. A standard run selects the current UTC hour. A one-time initial pass starts at the first reviewed host. |
 | `update dependencies [--ecosystem E]` | Proposes fresh registry declarations for the stored package version and Homebrew declarations for mapped tools. |
 | `discover packages --registry E [--count N]` | Proposes up to 100 new packages by default and a snapshot of up to 300 ranks. |
 | `discover images [--image NAME] [--limit N] [--cursor OFFSET]` | Proposes Docker Official Images scoped to the Linux/amd64 `latest` manifest. Bounded layer inspection observes installed libraries when the image fits the inspection budget. |
@@ -51,3 +52,10 @@ when a registered first-party table repeats the same contradictory value, the
 entry declares required setup, or all first-party supporting quotes are absent
 on two checks seven days apart. The changelog and flag log record each applied
 revocation.
+
+
+## TLS observation evidence
+
+[Probe scope and opt-out](../../docs/probe.md) explains the recorded wire profiles. Run the observer hourly and keep one shared claim directory per vantage so each host gets a single sequence per UTC day. An initialization pass also claims each host before connecting. Retry is limited to connection failures before a ClientHello was sent.
+
+An early TLS flight can flag a scoped result for review. The observer stops before authentication and never changes a catalog status. It records public logs through the `append-observations` apply operation. Cloudflare restricts raw TCP to Cloudflare addresses, so affected targets need a different vantage.

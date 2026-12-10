@@ -1,0 +1,17 @@
+{
+  "targets": [
+    { "host": "api.stripe.com", "provider": "stripe" },
+    { "host": "checkout.stripe.com", "provider": "stripe" },
+    { "host": "js.stripe.com", "provider": "stripe" },
+    { "host": "registry.npmjs.org", "provider": "npm" },
+    { "host": "pypi.org", "provider": "pypi" },
+    { "host": "files.pythonhosted.org", "provider": "pypi" },
+    { "host": "index.crates.io", "provider": "crates" },
+    { "host": "rubygems.org", "provider": "rubygems" },
+    { "host": "proxy.golang.org", "provider": "go" },
+    { "host": "registry-1.docker.io", "provider": "docker" },
+    { "host": "github.com", "provider": "github" },
+    { "host": "api.github.com", "provider": "github" }
+  ],
+  "opt_out": []
+}
