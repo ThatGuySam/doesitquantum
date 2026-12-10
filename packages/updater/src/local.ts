@@ -1,15 +1,18 @@
+import { createHash } from "node:crypto"
 import { lstatSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { duplicateProblems } from "../../../scripts/duplicates"
+import { appendFlags, flagIdentity, latestFlags, parseFlags, type FlagRecord } from "../../../scripts/flags"
 import { entryKey, loadMarkdownCatalog, parseCatalogItem, validateRelationships } from "../../../scripts/markdown"
 import { calendarDate, type Entry } from "../../../scripts/schema"
 import { appendChangelog, changelogLine } from "./core/changelog"
 import { entryIdentities } from "./core/map"
 import { applyChange, isAgent, readChange } from "./core/patch"
-import type { CatalogInput, Change } from "./core/types"
+import { revocation } from "./core/revoke"
+import type { CatalogInput, Change, FlagChange, RevokeChange } from "./core/types"
 
-export function readCatalog(root: string): CatalogInput[] {
-  const { items, problems } = loadMarkdownCatalog(root)
+export function readCatalog(root: string, allowPendingSetupFor?: ReadonlySet<string>): CatalogInput[] {
+  const { items, problems } = loadMarkdownCatalog(root, { allowPendingSetupFor })
   const errors = [...problems, ...duplicateProblems(root, items)]
   if (errors.length) throw new Error(errors.join("\n"))
   return items.map((item) => ({ ...item, key: entryKey(item.entry), text: readFileSync(join(root, item.path), "utf8") }))
@@ -22,6 +25,8 @@ type Plan = {
   files: Map<string, Staged>
   log: ReturnType<typeof changelogLine>[]
   identities: Set<string>
+  flags: Map<string, FlagRecord>
+  flagLog: FlagRecord[]
 }
 
 function catalogProblems(root: string, items: Iterable<CatalogInput>) {
@@ -35,7 +40,7 @@ function message(error: unknown): string {
 
 function readTarget(root: string, path: string): string | undefined {
   const segments = path.split("/")
-  if (!["catalog", "lists", "changelog.jsonl"].includes(segments[0] ?? "") ||
+  if (!["catalog", "lists", "changelog.jsonl", "flags.jsonl", "signals.json"].includes(segments[0] ?? "") ||
     !segments.every((segment) => /^[a-z0-9@][a-z0-9@._-]*$/i.test(segment) && !segment.endsWith("."))) {
     throw new Error(`Invalid updater path: ${path}`)
   }
@@ -87,7 +92,8 @@ function commitFiles(root: string, files: Map<string, Staged>) {
   }
 }
 
-function applyOne(root: string, date: string, plan: Plan, change: Change, validateCatalog: boolean): string | null {
+function applyOne(root: string, date: string, plan: Plan, change: Exclude<Change, FlagChange | RevokeChange>,
+  validateCatalog: boolean, revoke?: RevokeChange): string | null {
   const { path } = change
   const staged = plan.files.get(path)
   const before = staged ? staged.before : readTarget(root, path)
@@ -96,7 +102,7 @@ function applyOne(root: string, date: string, plan: Plan, change: Change, valida
   if (change.op === "add-entry" && entryIdentities(change.entry).some((identity) => plan.identities.has(identity))) {
     return "exists"
   }
-  const result = applyChange(staged?.text ?? before, change)
+  const result = applyChange(staged?.text ?? before, change, { allowPendingSetup: revoke?.rule === "requires-declared" })
   if (result.state !== "changed") return result.state
   if (result.entry) {
     const parsed = parseCatalogItem(path, result.text)
@@ -116,10 +122,37 @@ function applyOne(root: string, date: string, plan: Plan, change: Change, valida
     } else if (previous && (change.op === "set" && isAgent(change.method))) {
       plan.identities = identities(plan.items.values())
     }
-    if (change.op !== "write-file" && change.changelog) plan.log.push(changelogLine(date, candidate.entry, change.changelog))
+    if (change.op !== "write-file" && change.changelog) {
+      plan.log.push(changelogLine(date, candidate.entry, change.changelog, revoke && `auto-revoke:${revoke.rule}`))
+    }
   }
   if (before === result.text) plan.files.delete(path)
   else plan.files.set(path, { before, text: result.text })
+  return null
+}
+
+function recordFlag(date: string, plan: Plan, change: FlagChange | RevokeChange,
+  statuses?: Pick<FlagRecord, "from" | "to">): string | null {
+  const { key, path, capability, evidence } = change
+  const item = plan.items.get(path)
+  if (!item || item.key !== key) throw new Error("Flag key and path must identify a catalog entry")
+  let record: FlagRecord
+  if ("id" in change) {
+    const previous = plan.flags.get(change.id)
+    if (!previous || previous.key !== key || previous.capability !== capability) throw new Error("Flag does not exist for this capability")
+    if (previous.state !== "open") return "unchanged"
+    record = { ...previous, state: change.state, evidence, method: change.method, reason: change.reason }
+  } else {
+    const { flag } = change
+    const id = createHash("sha256").update(flagIdentity(key, capability, flag)).digest("hex").slice(0, 16)
+    const previous = plan.flags.get(id)
+    if (previous && (!statuses || previous.state === "revoked")) return "unchanged"
+    record = { ...flag, id, key, capability, opened: previous?.opened ?? date, evidence,
+      method: statuses && change.op === "revoke" ? `auto-revoke:${change.rule}` : change.method,
+      state: statuses ? "revoked" : "open", ...statuses }
+  }
+  plan.flags.set(record.id, record)
+  plan.flagLog.push(record)
   return null
 }
 
@@ -131,7 +164,6 @@ function identities(items: Iterable<{ entry: Entry }>): Set<string> {
 
 export function applyJsonl(root: string, text: string, { date, dryRun }: { date: string; dryRun: boolean }) {
   if (!calendarDate(date)) throw new Error("Use --date YYYY-MM-DD")
-  const catalog = readCatalog(root)
   const records = text.split(/\r?\n/).flatMap((raw, index) => {
     if (!raw.trim()) return []
     const line = index + 1
@@ -141,14 +173,42 @@ export function applyJsonl(root: string, text: string, { date, dryRun }: { date:
       return [{ line, reason: message(error) }]
     }
   })
+  const pending = new Set(records.flatMap(({ change }) =>
+    change?.op === "revoke" && change.rule === "requires-declared" ? [change.path] : []))
+  const catalog = readCatalog(root, pending)
+  const flagPath = "flags.jsonl"
+  const oldFlags = readTarget(root, flagPath)
+  const flags = parseFlags(oldFlags ?? "")
+  const candidates = records.flatMap(({ change }) => change?.op === "revoke" ? [change] : [])
+  const registry = candidates.some(({ rule }) => rule === "first-party-table") ? readTarget(root, "signals.json") : undefined
+  const signals: unknown = registry === undefined ? [] : JSON.parse(registry)
+  const bySignal = Map.groupBy(candidates, ({ flag }) => flag.signal)
+  const holdRevokes = candidates.length > 5 || [...bySignal.values()].some((group) => group.length > 2)
 
   function buildPlan(validateCatalog: boolean) {
-    const plan: Plan = { items: new Map(catalog.map((item) => [item.path, item])), files: new Map(), log: [], identities: identities(catalog) }
+    const plan: Plan = { items: new Map(catalog.map((item) => [item.path, item])), files: new Map(), log: [],
+      identities: identities(catalog), flags: latestFlags(flags), flagLog: [] }
     const results: ReportLine[] = records.map(({ line, change, reason }) => {
       if (!change) return { line, path: "", status: "skipped", reason }
       const report = { line, path: change.path, ...(isAgent(change.method) ? { review: true as const } : {}) }
       try {
-        const skipped = applyOne(root, date, plan, change, validateCatalog)
+        let skipped: string | null
+        if (change.op === "flag") {
+          skipped = recordFlag(date, plan, change)
+        } else if (change.op === "revoke") {
+          const item = plan.items.get(change.path)
+          if (!item || item.key !== change.key) throw new Error("Revoke key and path must identify a catalog entry")
+          const patch = revocation(change, item.entry, date, signals)
+          if (!patch || patch.changelog?.type !== "status") skipped = "unchanged"
+          else if (holdRevokes) {
+            skipped = recordFlag(date, plan, { ...change, flag: { ...change.flag, severity: "revoke-candidate" } })
+          } else {
+            skipped = applyOne(root, date, plan, patch, validateCatalog, change)
+            if (skipped === null) recordFlag(date, plan, change, { from: patch.changelog.from, to: patch.changelog.to })
+          }
+        } else {
+          skipped = applyOne(root, date, plan, change, validateCatalog)
+        }
         return skipped === null ? { ...report, status: "applied" } : { ...report, status: "skipped", reason: skipped }
       } catch (error) {
         return { ...report, status: "skipped", reason: message(error) }
@@ -167,6 +227,8 @@ export function applyJsonl(root: string, text: string, { date, dryRun }: { date:
     const next = appendChangelog(before ?? "", plan.log)
     if (next !== before) plan.files.set(changelog, { before, text: next })
   }
+  const nextFlags = appendFlags(oldFlags ?? "", plan.flagLog)
+  if (nextFlags !== (oldFlags ?? "")) plan.files.set(flagPath, { before: oldFlags, text: nextFlags })
   if (!dryRun) commitFiles(root, plan.files)
   return { dry_run: dryRun, files: [...plan.files.keys()].sort(), results }
 }

@@ -1,0 +1,86 @@
+import { catalogKey } from "./product"
+import { calendarDate, httpsUrl, isRecord, isStatus, nonEmpty, type Status } from "./schema"
+
+const kinds = [
+  "quote-missing", "source-unreachable", "vendor-table-contradicts", "handshake-contradicts",
+  "release-mentions-pq", "setup-required", "classification-changed", "upgrade-candidate",
+] as const
+const severities = ["info", "review", "revoke-candidate"] as const
+const states = ["open", "resolved", "dismissed", "revoked"] as const
+
+export interface FlagDetails {
+  kind: (typeof kinds)[number]
+  severity: (typeof severities)[number]
+  signal: string
+  observed: string
+  entry_status: Status
+  summary: string
+}
+
+export interface FlagRecord extends FlagDetails {
+  id: string
+  key: string
+  capability: "key_exchange" | "signatures"
+  state: (typeof states)[number]
+  opened: string
+  method: string
+  evidence: { url: string; retrieved_at: string; sha256?: string }[]
+  reason?: string
+  from?: Status
+  to?: Status
+}
+
+export function isFlagDetails(value: unknown): value is FlagDetails {
+  return isRecord(value) && (kinds as readonly unknown[]).includes(value.kind) &&
+    (severities as readonly unknown[]).includes(value.severity) &&
+    typeof value.signal === "string" && /^[a-z0-9][a-z0-9._-]*$/.test(value.signal) &&
+    nonEmpty(value.observed) && nonEmpty(value.summary) && isStatus(value.entry_status)
+}
+
+export function flagIdentity(key: string, capability: FlagRecord["capability"], flag: FlagDetails): string {
+  return [key, capability, flag.kind, flag.signal, flag.observed].join("|")
+}
+
+export function isFlagId(value: unknown): value is string {
+  return typeof value === "string" && /^[a-f0-9]{16}$/.test(value)
+}
+
+function isFlagRecord(value: unknown): value is FlagRecord {
+  if (!isRecord(value) || !isFlagDetails(value) || !isFlagId(value.id) || !catalogKey(value.key) ||
+    (value.capability !== "key_exchange" && value.capability !== "signatures") ||
+    !(states as readonly unknown[]).includes(value.state) || !calendarDate(value.opened) || !nonEmpty(value.method) ||
+    !Array.isArray(value.evidence) || !value.evidence.length || !value.evidence.every((receipt) =>
+      isRecord(receipt) && httpsUrl(receipt.url) && typeof receipt.retrieved_at === "string" &&
+      Number.isFinite(Date.parse(receipt.retrieved_at)) &&
+      (receipt.sha256 === undefined || (typeof receipt.sha256 === "string" && /^[a-f0-9]{64}$/.test(receipt.sha256))))) return false
+  if (value.state === "revoked") return isStatus(value.from) && isStatus(value.to) && value.from !== value.to
+  if (value.state === "resolved" || value.state === "dismissed") {
+    return nonEmpty(value.reason) && !/[\r\n]/.test(value.reason) && /^agent:\s*\S/.test(value.method)
+  }
+  return true
+}
+
+export function parseFlags(text: string): FlagRecord[] {
+  return text.split(/\r?\n/).flatMap((line, index) => {
+    if (!line.trim()) return []
+    const value: unknown = JSON.parse(line)
+    if (!isFlagRecord(value)) throw new Error(`flags.jsonl:${index + 1}: invalid flag record`)
+    return [value]
+  })
+}
+
+export function latestFlags(records: Iterable<FlagRecord>): Map<string, FlagRecord> {
+  return new Map(Array.from(records, (record) => [record.id, record]))
+}
+
+export function openFlags(records: Iterable<FlagRecord>): ReadonlyMap<string, FlagRecord[]> {
+  return Map.groupBy([...latestFlags(records).values()].filter(({ state }) => state === "open"), ({ key }) => key)
+}
+
+export function appendFlags(text: string, records: FlagRecord[]): string {
+  if (!records.length) return text
+  const sorted = records.toSorted((a, b) =>
+    (a.opened < b.opened ? -1 : a.opened > b.opened ? 1 : 0) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+  const prefix = text && !text.endsWith("\n") ? `${text}\n` : text
+  return prefix + sorted.map((record) => `${JSON.stringify(record)}\n`).join("")
+}

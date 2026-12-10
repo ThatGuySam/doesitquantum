@@ -2,12 +2,12 @@ import { parseChangelog } from "../../../../scripts/changes"
 import type { Entry } from "../../../../scripts/schema"
 import { compareText, type ChangelogNote } from "./types"
 
-type ChangelogLine = ChangelogNote & { date: string; ecosystem: string; id: string }
+type ChangelogLine = ChangelogNote & { date: string; ecosystem: string; id: string; method?: string }
 
-export function changelogLine(date: string, entry: Entry, note: ChangelogNote): ChangelogLine {
+export function changelogLine(date: string, entry: Entry, note: ChangelogNote, method?: string): ChangelogLine {
   const { ecosystem, id } = entry
   const { type, summary } = note
-  if (type === "status") return { date, type, ecosystem, id, summary, capability: note.capability, from: note.from, to: note.to }
+  if (type === "status") return { date, type, ecosystem, id, summary, capability: note.capability, from: note.from, to: note.to, method }
   return { date, type, ecosystem, id, summary }
 }
 

@@ -67,8 +67,8 @@ function checkQuotes(entry: Entry, strictQuotes: boolean, warnings: string[], pr
 /** Validates one document, including its evidence requirements.
  * @public
  */
-export function parseEntry(text: string, { strictQuotes = false, reportGreenEvidence = false } = {}) {
-  const { entry, warnings } = parseEntryFields(text)
+export function parseEntry(text: string, { strictQuotes = false, reportGreenEvidence = false, allowPendingSetup = false } = {}) {
+  const { entry, warnings } = parseEntryFields(text, { allowPendingSetup })
   const problems: string[] = []
   checkQuotes(entry, strictQuotes, warnings, problems)
   const green = greenEvidenceProblems(entry)
@@ -166,7 +166,8 @@ export function validateRelationships(items: CatalogItem[]): string[] {
   return [...problems, ...requirementProblems(items.map(({ entry }) => entry))]
 }
 
-export function loadMarkdownCatalog(dir: string, options = {}) {
+export function loadMarkdownCatalog(dir: string, { allowPendingSetupFor, ...options }:
+  NonNullable<Parameters<typeof parseEntry>[1]> & { allowPendingSetupFor?: ReadonlySet<string> } = {}) {
   const items: CatalogItem[] = []
   const problems: string[] = []
   const warnings: string[] = []
@@ -176,7 +177,7 @@ export function loadMarkdownCatalog(dir: string, options = {}) {
   for (const path of files) {
     try {
       const text = readEntryText(join(dir, path))
-      const result = parseCatalogItem(path, text, options)
+      const result = parseCatalogItem(path, text, { ...options, allowPendingSetup: allowPendingSetupFor?.has(path) })
       problems.push(...result.problems.map((problem) => `${path}: ${problem}`))
       items.push({ path, entry: result.entry })
       warnings.push(...result.warnings.map((warning) => `${path}: ${warning}`))

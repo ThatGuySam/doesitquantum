@@ -36,3 +36,17 @@ Agents can submit the same format with `method` starting with `agent:`. Use a sh
 Use `--dry-run` to check the proposal before applying it. The report identifies stale expectations, existing entries, duplicate candidates, validation failures, and agent edits. Repeating a proposal reports matching entries as `unchanged` and avoids duplicate changelog lines. A successful application that adds entries or changes generated rows needs `bun run readme:apply` before `bun run verify`.
 
 Usage errors exit with status `2`. Update and discovery commands exit with status `3` if every requested source fails. Read the report for partial failures and shortfalls.
+
+An agent `set` change can include a Markdown `body` string alongside its
+`fields` object. Changing `statements` also updates the rendered Official
+statements section. The body value contains the entry's prose and headings.
+The updater supplies generated statement and credit sections.
+
+A `flag` change names a catalog entry, capability, signal, severity and
+observation. Applying it records the observation in `flags.jsonl`. An agent
+can append a `resolved` or `dismissed` state using the same entry and capability,
+the flag `id`, and a one-line `reason`. A `revoke` can lower a green capability
+when a registered first-party table repeats the same contradictory value, the
+entry declares required setup, or all first-party supporting quotes are absent
+on two checks seven days apart. The changelog and flag log record each applied
+revocation.

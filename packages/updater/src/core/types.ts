@@ -1,4 +1,5 @@
 import type { CatalogItem } from "../../../../scripts/entry-text"
+import type { FlagDetails, FlagRecord } from "../../../../scripts/flags"
 import type { Entry, Status } from "../../../../scripts/schema"
 
 export interface CatalogInput extends CatalogItem {
@@ -10,6 +11,10 @@ export interface Evidence {
   url: string
   retrieved_at: string
   sha256?: string
+  http_status?: number
+  value?: string
+  matches?: number
+  quote_missing?: { quote: string; html: true; markdown: true }
 }
 
 export type ChangelogNote =
@@ -43,7 +48,22 @@ export interface WriteFileChange extends ChangeBase {
   content: string
 }
 
-export type Change = SetChange | AddEntryChange | WriteFileChange
+export type FlagChange = (ChangeBase & { op: "flag"; capability: FlagRecord["capability"] }) & (
+  { flag: FlagDetails; state?: "open" } |
+  { id: string; state: "resolved" | "dismissed"; reason: string }
+)
+
+export const REVOKE_RULES = ["first-party-table", "requires-declared", "evidence-gone"] as const
+export type RevokeRule = (typeof REVOKE_RULES)[number]
+
+export interface RevokeChange extends ChangeBase {
+  op: "revoke"
+  capability: FlagRecord["capability"]
+  rule: RevokeRule
+  flag: FlagDetails
+}
+
+export type Change = SetChange | AddEntryChange | WriteFileChange | FlagChange | RevokeChange
 
 export interface SourceError {
   host: string

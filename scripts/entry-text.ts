@@ -72,7 +72,7 @@ function select(value: unknown, keys: string[], label: string, warnings: string[
 /** Reads old fields for status comparisons without rechecking current quote policy.
  * @public
  */
-export function parseEntryFields(text: string) {
+export function parseEntryFields(text: string, { allowPendingSetup = false } = {}) {
   const warnings: string[] = []
   const frontMatter = /^---\r?\n([\s\S]*?)^---[ \t]*\r?\n/m.exec(text)
   if (!frontMatter || frontMatter.index !== 0) throw new Error("expected YAML front matter")
@@ -117,7 +117,8 @@ export function parseEntryFields(text: string) {
       select(statement, STATEMENT_KEYS, `statements[${index}].`, warnings),
     )
   }
-  if (!isEntry(canonical)) throw new Error(entryProblems(canonical).join("\n"))
+  const options = { allowPendingSetup }
+  if (!isEntry(canonical, options)) throw new Error(entryProblems(canonical, options).join("\n"))
   return { entry: canonical, warnings }
 }
 

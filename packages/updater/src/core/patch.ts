@@ -1,9 +1,10 @@
 import { isMap, isScalar, parseDocument, stringify } from "yaml"
 import { entryFile, entryKey, generatedEntrySections, parseEntryFields } from "../../../../scripts/entry-text"
+import { isFlagDetails, isFlagId } from "../../../../scripts/flags"
 import { catalogKey } from "../../../../scripts/product"
 import { calendarDate, entryProblems, greenEvidenceProblems, httpsUrl, isEntry, isRecord, isStatus, nonEmpty, type Entry } from "../../../../scripts/schema"
 import { renderNewEntry } from "./template"
-import { type Change, type ChangelogNote, type Evidence, type SetChange } from "./types"
+import { REVOKE_RULES, type Change, type ChangelogNote, type Evidence, type RevokeRule, type SetChange } from "./types"
 
 const AUTOMATED_FIELDS = new Set([
   "latest_known_version", "latest_known_version_source", "latest_known_version_checked",
@@ -58,6 +59,21 @@ export function readChange(line: string): Change {
   if (value.op === "write-file" && changelog === null && typeof value.content === "string") {
     return { ...base, op: "write-file", content: value.content }
   }
+  const { capability, flag, state, id, reason, rule } = value
+  if (changelog === null && (capability === "key_exchange" || capability === "signatures")) {
+    if (value.op === "flag") {
+      if ((state === undefined || state === "open") && isFlagDetails(flag)) {
+        return { ...base, op: "flag", capability, flag }
+      }
+      if ((state === "resolved" || state === "dismissed") && isFlagId(id) && isAgent(method) &&
+        nonEmpty(reason) && !/[\r\n]/.test(reason)) {
+        return { ...base, op: "flag", capability, state, id, reason }
+      }
+    }
+    if (value.op === "revoke" && isFlagDetails(flag) && (REVOKE_RULES as readonly unknown[]).includes(rule)) {
+      return { ...base, op: "revoke", capability, rule: rule as RevokeRule, flag }
+    }
+  }
   throw new Error(`Invalid ${String(value.op)} change`)
 }
 
@@ -75,9 +91,9 @@ type PatchResult =
   | { state: "unchanged" | "stale" | "exists" }
   | { state: "changed"; text: string; entry?: Entry }
 
-function validateEntry(text: string, change: Change): Entry {
+function validateEntry(text: string, change: Change, { allowPendingSetup = false } = {}): Entry {
   if (new TextEncoder().encode(text).byteLength > 256 * 1024) throw new Error("Entry exceeds 256 KiB")
-  const { entry } = parseEntryFields(text)
+  const { entry } = parseEntryFields(text, { allowPendingSetup })
   if (entry.schema_version !== 3 || entryKey(entry) !== change.key || entryFile(entry) !== change.path) {
     throw new Error("Change key and path must match a schema_version 3 entry")
   }
@@ -107,8 +123,8 @@ function patchYaml(yaml: string, document: ReturnType<typeof parseDocument>, fie
   return yaml
 }
 
-function patchEntry(text: string, change: SetChange): PatchResult {
-  const before = validateEntry(text, change)
+function patchEntry(text: string, change: SetChange, allowPendingSetup: boolean): PatchResult {
+  const before = validateEntry(text, change, { allowPendingSetup })
   if (change.body !== undefined && !isAgent(change.method)) throw new Error("Markdown body edits require an agent method")
   for (const key of Object.keys(change.fields)) {
     if (["__proto__", "prototype", "constructor", "<<"].includes(key) ||
@@ -153,7 +169,8 @@ function patchEntry(text: string, change: SetChange): PatchResult {
   return { state: "changed", text: next, entry }
 }
 
-export function applyChange(text: string | undefined, change: Change): PatchResult {
+export function applyChange(text: string | undefined, change: Change, { allowPendingSetup = false } = {}): PatchResult {
+  if (change.op === "flag" || change.op === "revoke") throw new Error("Flag and revoke operations require the catalog batch planner")
   if (change.op === "write-file") {
     if (!/^lists\/(?:[a-z0-9][a-z0-9-]*\/)+\d{4}-\d{2}-\d{2}\.json$/.test(change.path)) {
       throw new Error("Snapshot path must be a dated JSON file under lists/")
@@ -170,5 +187,5 @@ export function applyChange(text: string | undefined, change: Change): PatchResu
     return { state: "changed", text: rendered, entry }
   }
   if (text === undefined) throw new Error("Entry does not exist")
-  return patchEntry(text, change)
+  return patchEntry(text, change, allowPendingSetup)
 }

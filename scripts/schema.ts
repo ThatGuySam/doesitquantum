@@ -151,7 +151,7 @@ export function claimsEvidence(status: unknown): boolean {
   return status !== "unknown" && status !== "not-applicable"
 }
 
-function checkCapability(label: string, value: unknown, problems: string[]): void {
+function checkCapability(label: string, value: unknown, problems: string[], allowPendingSetup = false): void {
   if (!isRecord(value)) {
     problems.push(`${label}: must be an object`)
     return
@@ -164,7 +164,7 @@ function checkCapability(label: string, value: unknown, problems: string[]): voi
   if (requires !== undefined && (!Array.isArray(requires) || !requires.every(isSetupRequirement) ||
     new Set(requires).size !== requires.length)) {
     problems.push(`${label}.requires: expected unique values from ${SETUP_REQUIREMENTS.join(", ")}`)
-  } else if (status === "pq-default" && Array.isArray(requires) && requires.length > 0) {
+  } else if (!allowPendingSetup && status === "pq-default" && Array.isArray(requires) && requires.length > 0) {
     problems.push(`${label}.requires: setup requirements need pq-opt-in`)
   }
   for (const key of ["since_version", "algorithm"]) {
@@ -445,7 +445,7 @@ function checkGuidance(value: Record<string, unknown>, problems: string[]): void
 }
 
 /** Returns a list of problems; an empty list means the value is a valid entry. */
-export function entryProblems(value: unknown): string[] {
+export function entryProblems(value: unknown, { allowPendingSetup = false } = {}): string[] {
   const problems: string[] = []
   if (!isRecord(value)) return ["entry must be an object"]
   const id = value.id
@@ -468,8 +468,8 @@ export function entryProblems(value: unknown): string[] {
   if (uses !== "yes" && uses !== "no" && uses !== "indirect") {
     problems.push("uses_public_key_crypto: must be yes, no or indirect")
   }
-  checkCapability("key_exchange", value.key_exchange, problems)
-  checkCapability("signatures", value.signatures, problems)
+  checkCapability("key_exchange", value.key_exchange, problems, allowPendingSetup)
+  checkCapability("signatures", value.signatures, problems, allowPendingSetup)
   const verified = value.last_verified
   if (typeof verified !== "string" || !DATE_PATTERN.test(verified)) {
     problems.push("last_verified: must be YYYY-MM-DD")
@@ -511,6 +511,6 @@ export function entryProblems(value: unknown): string[] {
   return problems
 }
 
-export function isEntry(value: unknown): value is Entry {
-  return entryProblems(value).length === 0
+export function isEntry(value: unknown, options?: Parameters<typeof entryProblems>[1]): value is Entry {
+  return entryProblems(value, options).length === 0
 }
