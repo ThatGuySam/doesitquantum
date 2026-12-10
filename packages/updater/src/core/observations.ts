@@ -46,8 +46,18 @@ export function isOptedOut(host: string, domains: readonly string[]) {
   })
 }
 
+const OBSERVATION_KEYS = ["host", "port", "ip", "sni", "probe", "offered_groups", "outcome", "tls_version", "observed_at",
+  "implementation", "vantage", "entries", "run_date", "failure_stage", "failure_code", "kind"] as const
+const MAX_ENTRIES = 32
+
 export function isObservation(value: unknown): value is TlsObservation {
-  if (!isRecord(value) || !probeHostname(value.host) || value.sni !== value.host ||
+  if (!isRecord(value) || Object.keys(value).some((key) => !(OBSERVATION_KEYS as readonly string[]).includes(key)) ||
+    !probeHostname(value.host) || value.sni !== value.host ||
+    (typeof value.outcome === "string" && value.outcome.length > 64) ||
+    (typeof value.ip === "string" && value.ip.length > 45) ||
+    (typeof value.implementation === "string" && value.implementation.length > 64) ||
+    (typeof value.vantage === "string" && value.vantage.length > 32) ||
+    (Array.isArray(value.entries) && value.entries.length > MAX_ENTRIES) ||
     typeof value.port !== "number" || !Number.isInteger(value.port) || value.port < 1 || value.port > 65535 ||
     !(value.ip === null || (typeof value.ip === "string" && /^[a-f0-9:.]+$/i.test(value.ip))) ||
     !PROFILE_ORDER.some((profile) => profile === value.probe) ||
@@ -96,4 +106,16 @@ export function newObservations(previous: readonly TlsObservation[], samples: re
     seen.add(key)
     return true
   })
+}
+
+/** Rebuilds a validated row from the known fields only, so nothing else from the input survives. */
+export function copyObservation(row: TlsObservation): TlsObservation {
+  const copy: TlsObservation = { host: row.host, port: row.port, ip: row.ip, sni: row.sni, probe: row.probe,
+    offered_groups: [...row.offered_groups], outcome: row.outcome, tls_version: row.tls_version, observed_at: row.observed_at,
+    implementation: row.implementation, vantage: row.vantage, entries: [...row.entries] }
+  if (row.run_date !== undefined) copy.run_date = row.run_date
+  if (row.failure_stage !== undefined) copy.failure_stage = row.failure_stage
+  if (row.failure_code !== undefined) copy.failure_code = row.failure_code
+  if (row.kind !== undefined) copy.kind = row.kind
+  return copy
 }

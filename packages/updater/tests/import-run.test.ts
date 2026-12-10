@@ -8,7 +8,7 @@ import { parseTlsState } from "../src/core/tls-state"
 
 const repo = join(import.meta.dir, "../../..")
 const host = "storage.googleapis.com"
-const source = "https://observer.example.workers.dev/v1/observations"
+const source = "https://does-it-quantum-tls-observer.example.workers.dev/v1/observations"
 const fixture = readObservations(readFileSync(join(import.meta.dir, "fixtures/tls/storage.googleapis.com.jsonl"), "utf8"))
 const realFetch = globalThis.fetch
 let root = ""
@@ -32,7 +32,7 @@ function checkout() {
 }
 
 function serve(body: unknown) {
-  globalThis.fetch = (async () => Response.json(body)) as unknown as typeof fetch
+  globalThis.fetch = (async () => Response.json({ generation: "0123456789abcdef0123456789abcdef", ...(body as object) })) as unknown as typeof fetch
 }
 
 test("imports, applies and records the cursor, then repeats as a no-op", async () => {

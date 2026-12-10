@@ -7,7 +7,7 @@ import { catalogKey } from "../../../../scripts/product"
 import { calendarDate, entryProblems, greenEvidenceProblems, httpsUrl, isEntry, isRecord, isStatus, nonEmpty, type Entry } from "../../../../scripts/schema"
 import { isObservation, newObservations, observationPath, readObservations } from "./observations"
 import { renderNewEntry } from "./template"
-import { SERIES_METHOD, SERIES_TRANSITIONS } from "./tls-promotion"
+import { SERIES_METHOD, SERIES_TRANSITIONS, endpointScoped, logUrl } from "./tls-promotion"
 import { parseTlsState, TLS_STATE_PATH } from "./tls-state"
 import { REVOKE_RULES, type Change, type ChangelogNote, type Evidence, type RevokeRule, type SetChange } from "./types"
 
@@ -22,6 +22,31 @@ const SERIES_FIELDS = new Set(["key_exchange", "status_changed"])
 function seriesTransition(method: string, note: ChangelogNote & { type: "status" }) {
   return method === SERIES_METHOD && note.capability === "key_exchange" &&
     SERIES_TRANSITIONS.some(([from, to]) => from === note.from && to === note.to)
+}
+
+/**
+ * An observation series may change only the endpoint entry's key-exchange status, with a matching note,
+ * the observation log as its single evidence URL, and at most one appended source.
+ */
+function checkSeriesEdit(before: Entry, after: Entry, change: SetChange) {
+  const note = change.changelog
+  const host = before.check?.[0]?.host.toLowerCase()
+  const fail = (reason: string) => new Error(`Observation series edit refused: ${reason}`)
+  if (change.body !== undefined) throw fail("no body edits")
+  if (note?.type !== "status" || !seriesTransition(change.method, note) || note.from === note.to) throw fail("needs an allowed status note")
+  if (!host || !endpointScoped(before, host)) throw fail("entry is not scoped to one endpoint")
+  const url = logUrl(host)
+  if (change.evidence.length !== 1 || change.evidence[0]!.url !== url) throw fail("evidence must be the observation log")
+  const [old, next] = [before.key_exchange, after.key_exchange]
+  if (old.status !== note.from || next.status !== note.to) throw fail("status does not match the note")
+  const { status: _a, algorithm: oldAlgorithm, note: _b, sources: oldSources, ...oldRest } = old
+  const { status: _c, algorithm: newAlgorithm, note: _d, sources: newSources, ...newRest } = next
+  if (!sameValue(oldRest, newRest)) throw fail("only status, algorithm, note and one source may change")
+  if (newAlgorithm !== oldAlgorithm && next.status !== "pq-default") throw fail("algorithm changes only with pq-default")
+  const appended = newSources.length - oldSources.length
+  if (appended < 0 || appended > 1 || !sameValue(newSources.slice(0, oldSources.length), oldSources) ||
+    (appended === 1 && newSources.at(-1)!.url !== url)) throw fail("sources may only gain the observation log")
+  if (!sameValue(before.signatures, after.signatures)) throw fail("signatures are never changed")
 }
 
 export function isAgent(method: string): boolean {
@@ -191,6 +216,7 @@ function patchEntry(text: string, change: SetChange, allowPendingSetup: boolean,
       throw new Error(`A ${capability} status change needs a matching changelog note`)
     }
   }
+  if (change.method === SERIES_METHOD) checkSeriesEdit(before, entry, change)
   if (note?.type === "status" && (!(isAgent(change.method) || seriesTransition(change.method, note)) ||
     before[note.capability].status !== note.from ||
     entry[note.capability].status !== note.to)) throw new Error("Status changelog note must match an agent edit")

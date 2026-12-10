@@ -1,12 +1,14 @@
 import { expect, test } from "bun:test"
 import { parseEntryFields } from "../../../scripts/entry-text"
+import { capFlags, IMPORT_LIMITS } from "../src/core/commands/observe-import"
 import { applyChange, importObservations, observeTls, parseTlsState, readChange, type CatalogInput, type Change } from "../src/core"
 import { readObservations, type TlsObservation } from "../src/core/observations"
 import { capStatusChanges, logUrl, seriesStatusChanges } from "../src/core/tls-promotion"
 import { emptyTlsState, evaluateTlsHistory, encodeTlsState, workerOwnsHost } from "../src/core/tls-state"
 import type { TlsConnect } from "../../cli/src/tls-hello"
 
-const source = "https://observer.example.workers.dev/v1/observations"
+const source = "https://does-it-quantum-tls-observer.example.workers.dev/v1/observations"
+const generation = "0123456789abcdef0123456789abcdef"
 const host = "storage.googleapis.com"
 const revision = "a".repeat(40)
 const positive = readObservations(await Bun.file(new URL("./fixtures/tls/storage.googleapis.com.jsonl", import.meta.url)).text())
@@ -36,7 +38,8 @@ function pagedFetch(pages: unknown[], seen: string[] = []) {
     seen.push(String(input))
     const since = Number(new URL(String(input)).searchParams.get("since"))
     const page = pages.find((value) => (value as { since: number }).since === since) as { body: unknown } | undefined
-    return page ? Response.json(page.body) : Response.json({ observations: [], cursor: since, more: false })
+    const body = page?.body ?? { observations: [], cursor: since, more: false }
+    return Response.json(typeof body === "object" && body !== null && !("generation" in body) ? { ...body, generation } : body)
   }
 }
 
@@ -77,7 +80,7 @@ test("imports paged Worker rows, links entries, and writes state idempotently", 
 test("restarts from zero when the observer origin changes and skips opted-out hosts", async () => {
   const seen: string[] = []
   const optedOut = workerRun(10).map((row) => ({ ...row, host: "opted.example.com", sni: "opted.example.com" }))
-  const result = await importObservations({ catalog: [], config, state: { ...emptyTlsState(), source: "https://old.example.dev/v1/observations", cursor: 99 },
+  const result = await importObservations({ catalog: [], config, state: { ...emptyTlsState(), source: "https://does-it-quantum-tls-observer.old.workers.dev/v1/observations", cursor: 99 },
     history: new Map(), source, date: day(10) },
   { fetch: pagedFetch([{ since: 0, body: { observations: optedOut, cursor: 3, more: false } }], seen), now: () => now })
   expect(seen).toEqual([`${source}?since=0`])
@@ -94,7 +97,6 @@ test("fails closed on malformed or hostile observer input", async () => {
     ["claimed entries", { ...good[0], entries: ["cloud/linear-api"] }],
     ["authenticated claim", { ...good[2], outcome: "server-hello:X25519MLKEM768", kind: "completed_authenticated" }],
     ["future", { ...good[0], observed_at: "2026-12-11T00:00:00.000Z" }],
-    ["ancient", { ...good[0], observed_at: "2026-09-01T00:00:00.000Z" }],
     ["other port", { ...good[0], port: 8443 }],
     ["private address field", { ...good[0], ip: "not an ip" }],
     ["unknown outcome", { ...good[0], outcome: "<script>" }],
@@ -119,9 +121,12 @@ test("fails closed on malformed or hostile observer input", async () => {
   await expect(run([], {}, async () => new Response("x".repeat(1_000_001)))).rejects.toThrow("size limit")
   await expect(run([], {}, async () => new Response("not json"))).rejects.toThrow()
   await expect(run([], {}, async () => new Response("", { status: 500 }))).rejects.toThrow("HTTP 500")
-  for (const bad of ["http://observer.example/v1/observations", "https://observer.example/v1/observations?since=1",
-    "https://user@observer.example/v1/observations", "https://10.0.0.1:8080/v1/observations"]) {
-    await expect(run([], { source: bad })).rejects.toThrow("HTTPS observer origin")
+  for (const bad of ["http://does-it-quantum-tls-observer.example.workers.dev/v1/observations",
+    `${source}?since=1`, "https://user@does-it-quantum-tls-observer.example.workers.dev/v1/observations",
+    "https://10.0.0.1/v1/observations", "https://10.0.0.1:8080/v1/observations", "https://localhost/v1/observations",
+    "https://[::1]/v1/observations", "https://attacker.workers.dev/v1/observations", "https://observer.example.com/v1/observations",
+    "https://doesitquantum.com.evil.example/v1/observations"]) {
+    await expect(run([], { source: bad })).rejects.toThrow("workers.dev or doesitquantum.com origin")
   }
 })
 
@@ -133,9 +138,8 @@ test("seven Worker days confirm, flag once, and never change a status from early
   expect(flags).toHaveLength(1)
   expect(flags[0]).toMatchObject({ key: "cloud/linear-api", flag: { kind: "upgrade-candidate", observed: `hybrid-confirmed:${day(1)}` } })
   expect(result.changes.some((change) => change.op === "set")).toBe(false)
-  const later = await run(workerRun(11).map((row) => ({ ...row, observed_at: row.observed_at.replace(day(11), day(10)).replace("T03", "T09") })),
-    { history: new Map([[host, [...history, ...workerRun(10)]]]) })
-  expect(later.changes.filter((change) => change.op === "flag")).toEqual([])
+  const again = await run(workerRun(10), { history: new Map([[host, [...history, ...workerRun(10)]]]) })
+  expect(again.changes.filter((change) => change.op === "flag")).toEqual([])
 })
 
 test("a classical day after confirmation flags, and a second withdraws confirmation without a status change", async () => {
@@ -242,4 +246,93 @@ test("the Worker hooks record each host, narrow the slot and classify blocked co
     claimHost: async () => true, classifyFailure: () => "dns-failed" })
   const append = dns.changes.find((change) => change.op === "append-observations")
   expect(append?.op === "append-observations" && append.observations.every(({ failure_stage }) => failure_stage === "resolve")).toBe(true)
+})
+
+test("rebuilds rows from known fields and refuses unknown keys and oversized values", async () => {
+  const [row] = workerRun(10)
+  await expect(run([{ ...row, junk: "x".repeat(100_000) }])).rejects.toThrow("observation schema")
+  await expect(run([{ ...row, outcome: `alert:${"a".repeat(80)}` }])).rejects.toThrow("observation schema")
+  await expect(run([{ ...row, ip: "1".repeat(46) }])).rejects.toThrow("observation schema")
+  const result = await run(workerRun(10))
+  const append = result.changes.find((change) => change.op === "append-observations")
+  if (append?.op !== "append-observations") throw new Error("missing append")
+  const allowed = ["host", "port", "ip", "sni", "probe", "offered_groups", "outcome", "tls_version", "observed_at",
+    "implementation", "vantage", "entries", "run_date", "failure_stage", "failure_code", "kind"]
+  expect(append.observations.every((value) => Object.keys(value).every((key) => allowed.includes(key)))).toBe(true)
+})
+
+test("caps rows per run and per host per day, and requires one short daily sequence", async () => {
+  const many = Array.from({ length: IMPORT_LIMITS.rowsPerRun + 1 }, () => workerRun(10)[0])
+  const pages = Array.from({ length: Math.ceil(many.length / 200) }, (_, index) => ({ since: index * 200, body: {
+    observations: many.slice(index * 200, index * 200 + 200), cursor: Math.min(many.length, index * 200 + 200),
+    more: index * 200 + 200 < many.length } }))
+  await expect(run([], {}, pagedFetch(pages))).rejects.toThrow("more rows than one import accepts")
+  const repeated = [0, 1, 2].flatMap((minute) => workerRun(10).map((row) => ({ ...row,
+    observed_at: row.observed_at.replace(/T03:4\d/, `T03:5${minute}`) })))
+  await expect(run(repeated)).rejects.toThrow("Too many Worker rows")
+  const spread = [...workerRun(10), ...workerRun(10).map((row) => ({ ...row, observed_at: row.observed_at.replace("T03", "T09") }))]
+  await expect(run(spread)).rejects.toThrow("one daily sequence")
+})
+
+test("accepts a sequence that crosses midnight under its slot date and refuses rows outside the claimed day", async () => {
+  const crossing = workerRun(10).map((row, index) => ({ ...row, run_date: day(9), observed_at: `${day(10)}T00:0${index}:30.000Z` }))
+  const result = await run(crossing)
+  expect(result.changes.some(({ op }) => op === "append-observations")).toBe(true)
+  await expect(run(workerRun(10).map((row) => ({ ...row, run_date: day(9), observed_at: `${day(10)}T05:00:00.000Z` }))))
+    .rejects.toThrow("claimed UTC day")
+})
+
+test("skips rows older than the import window while the cursor advances", async () => {
+  const old = workerRun(10).map((row) => ({ ...row, observed_at: row.observed_at.replace(day(10), "2026-10-01") }))
+  const result = await run(old)
+  expect(result.skipped).toHaveLength(3)
+  expect(result.state.cursor).toBe(3)
+  expect(result.changes.map(({ op }) => op)).toEqual(["write-file"])
+})
+
+test("fails loudly when the observer ledger is recreated or the cursor jumps", async () => {
+  const state = { ...emptyTlsState(), source, generation, cursor: 40 }
+  const other = "fedcba9876543210fedcba9876543210"
+  await expect(run([], { state }, pagedFetch([{ since: 40, body: { observations: [], cursor: 40, more: false, generation: other } }])))
+    .rejects.toThrow("generation changed")
+  await expect(run([], {}, pagedFetch([{ since: 0, body: { observations: workerRun(10), cursor: 900_000, more: false } }])))
+    .rejects.toThrow("cursor jumped")
+  await expect(run([], {}, async () => Response.json({ observations: [], cursor: 0, more: false }))).rejects.toThrow("Invalid observation page")
+  const first = await run(workerRun(10))
+  expect(first.state.generation).toBe(generation)
+})
+
+test("summarizes flags beyond the per-run cap in one flag", () => {
+  const flag = (index: number): Change => ({ op: "flag", key: `cloud/item-${String(index).padStart(2, "0")}`, path: "catalog/cloud/x.md",
+    method: "observe:tls", capability: "key_exchange", evidence: [{ url: logUrl(host), retrieved_at: `${day(10)}T00:00:00.000Z` }],
+    flag: { kind: "upgrade-candidate", severity: "review", signal: "tls-x-443", observed: `n-${index}`, entry_status: "unknown", summary: "s" } })
+  const capped = capFlags(Array.from({ length: 30 }, (_, index) => flag(index)), day(10))
+  expect(capped).toHaveLength(IMPORT_LIMITS.flagsPerRun)
+  expect(capped.at(-1)).toMatchObject({ key: "cloud/item-19", flag: { observed: `flag-cap:${day(10)}` } })
+  expect(capFlags([flag(1)], day(10))).toHaveLength(1)
+})
+
+test("the series apply allowance refuses edits outside the narrow key-exchange change", () => {
+  const early = [1, 2, 3, 5, 7, 8, 10].flatMap((number) => workerRun(number))
+  const item = catalogEntry()
+  const [change] = seriesStatusChanges({ host, date: day(10), history: authenticated(early), entries: [item], before: undefined, after: undefined })
+  if (change?.op !== "set" || change.changelog?.type !== "status") throw new Error("missing proposal")
+  const keyExchange = change.fields.key_exchange as Record<string, unknown> & { sources: unknown[] }
+  const variants: [string, object][] = [
+    ["no note", { changelog: null }],
+    ["wrong transition", { changelog: { ...change.changelog, to: "pq-opt-in" } }],
+    ["other evidence", { evidence: [{ url: "https://example.com/", retrieved_at: change.evidence[0]!.retrieved_at }] }],
+    ["two evidence", { evidence: [...change.evidence, ...change.evidence] }],
+    ["since_version", { fields: { ...change.fields, key_exchange: { ...keyExchange, since_version: "1.0" } } }],
+    ["two sources", { fields: { ...change.fields, key_exchange: { ...keyExchange, sources: [...keyExchange.sources, keyExchange.sources.at(-1)] } } }],
+    ["foreign source", { fields: { ...change.fields, key_exchange: { ...keyExchange,
+      sources: [...keyExchange.sources.slice(0, -1), { ...(keyExchange.sources.at(-1) as object), url: "https://example.com/" }] } } }],
+    ["dropped source", { fields: { ...change.fields, key_exchange: { ...keyExchange, sources: keyExchange.sources.slice(1) } } }],
+    ["body", { body: "x" }],
+  ]
+  for (const [name, patch] of variants) {
+    expect([name, (() => { try { applyChange(item.text, readChange(JSON.stringify({ ...change, ...patch }))); return "applied" }
+      catch { return "refused" } })()]).toEqual([name, "refused"])
+  }
+  expect(applyChange(item.text, readChange(JSON.stringify(change)))).toMatchObject({ state: "changed" })
 })

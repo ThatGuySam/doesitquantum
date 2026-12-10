@@ -97,15 +97,23 @@ The early TLS probe stops before authentication. The export reports the resultin
 
 `update observe --import https://OBSERVER/v1/observations` pages through rows
 newer than the cursor in `observations/tls-state.json` (restarting at zero if
-the origin changes). Each page must contain exactly `observations`, `cursor`
-and `more`, at most 200 rows and 1 MB. Each row must pass the observation
-schema, name a reviewed host on port 443, come from a `cf-worker:XXX` vantage
-with a pinned 40-character updater revision, carry no catalog entries and no
-`completed_authenticated` kind, and have a timestamp within the last 45 days
-and no more than five minutes ahead. One bad row fails the whole run. Rows for
-opted-out hosts are skipped. Appends are idempotent. `src/import-run.ts`
-imports and applies in one step for the scheduled workflow and exits non-zero
-when any proposal does not apply.
+the origin changes). The origin must be the observer's
+`does-it-quantum-tls-observer.<subdomain>.workers.dev` hostname or a
+`doesitquantum.com` host. Each page must contain exactly `observations`,
+`cursor`, `generation` and `more`, at most 200 rows and 1 MB. A changed
+`generation` (a recreated ledger) or a cursor jump larger than the rows plus
+100 fails the run; reset `cursor` to 0 and `generation` to null in the state
+file by commit to start over. Each row is rebuilt from the known fields, and
+unknown keys or oversized values fail the run. It must name a reviewed host on
+port 443, come from a `cf-worker:XXX` vantage with a pinned 40-character
+updater revision, carry no catalog entries and no `completed_authenticated`
+kind, be no more than five minutes ahead, and fall inside its claimed UTC day
+(up to two hours past midnight). One host has at most six Worker rows per day,
+within ten minutes. A run accepts at most 2,000 rows and opens at most 20 flags;
+the excess flags are summarized in one. Rows older than 45 days are skipped
+while the cursor advances. Rows for opted-out hosts are skipped. Appends are
+idempotent. `src/import-run.ts` imports and applies in one step for the
+scheduled workflow and exits non-zero when any proposal does not apply.
 
 Automatic status changes need `completed_authenticated` rows, which nothing
 produces yet. Early-flight rows only drive cadence, flags and the export. See

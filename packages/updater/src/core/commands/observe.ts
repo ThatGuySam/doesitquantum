@@ -116,7 +116,8 @@ export async function observeTls(input: { catalog: CatalogInput[]; config: Obser
     const [target] = targets.splice(ready, 1)
     if (!target) break
     const { host, port, entries } = target
-    const date = new Date(deps.now()).toISOString().slice(0, 10)
+    // A run that crosses midnight keeps its slot's date for the claim and every row.
+    const date = new Date(deps.scheduledAt ?? deps.now()).toISOString().slice(0, 10)
     const previous = (history.get(host) ?? []).filter((row) => row.port === port)
     const state = evaluateTlsHistory(previous, date)
     if (!cadenceDue(state, date)) {

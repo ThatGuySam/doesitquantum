@@ -126,13 +126,20 @@ export function evaluateTlsHistory(history: readonly TlsObservation[], today: st
 export interface TlsStateFile {
   version: 1
   source: string | null
+  /** The observer database's generation id; a different value means the ledger was recreated. */
+  generation: string | null
   cursor: number
   updated: string | null
   hosts: Record<string, EndpointObservation>
 }
 
 export const TLS_STATE_PATH = "observations/tls-state.json"
-export const emptyTlsState = (): TlsStateFile => ({ version: 1, source: null, cursor: 0, updated: null, hosts: {} })
+export const emptyTlsState = (): TlsStateFile => ({ version: 1, source: null, generation: null, cursor: 0, updated: null, hosts: {} })
+
+/** The observer's own workers.dev hostname or the project's domain. No IP literals or localhost. */
+export const OBSERVER_SOURCE =
+  /^https:\/\/(?:does-it-quantum-tls-observer\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.workers\.dev|(?:[a-z0-9-]{1,63}\.)?doesitquantum\.com)\/v1\/observations$/
+export const GENERATION = /^[a-f0-9]{32}$/
 
 const DATE = /^\d{4}-\d\d-\d\d$/
 const nullableDate = (value: unknown) => value === null || (typeof value === "string" && DATE.test(value))
@@ -156,8 +163,9 @@ export function parseTlsState(text: string): TlsStateFile {
   if (typeof value !== "object" || value === null || Array.isArray(value)) throw new Error("Invalid TLS state")
   const state = value as Record<string, unknown>
   const hosts = state.hosts
-  if (!keys(state, "cursor,hosts,source,updated,version") || state.version !== 1 ||
-    !(state.source === null || (typeof state.source === "string" && /^https:\/\/[a-z0-9.-]+\/v1\/observations$/.test(state.source))) ||
+  if (!keys(state, "cursor,generation,hosts,source,updated,version") || state.version !== 1 ||
+    !(state.source === null || (typeof state.source === "string" && OBSERVER_SOURCE.test(state.source))) ||
+    !(state.generation === null || (typeof state.generation === "string" && GENERATION.test(state.generation))) ||
     typeof state.cursor !== "number" || !Number.isSafeInteger(state.cursor) || state.cursor < 0 ||
     !nullableDate(state.updated) || typeof hosts !== "object" || hosts === null || Array.isArray(hosts) ||
     Object.keys(hosts).length > 1000 ||
