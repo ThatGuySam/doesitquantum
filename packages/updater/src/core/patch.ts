@@ -1,7 +1,7 @@
 import { isMap, isScalar, parseDocument, stringify } from "yaml"
 import { entryFile, entryKey, generatedEntrySections, parseEntryFields } from "../../../../scripts/entry-text"
 import { catalogKey } from "../../../../scripts/product"
-import { calendarDate, entryProblems, httpsUrl, isEntry, isRecord, isStatus, nonEmpty, type Entry } from "../../../../scripts/schema"
+import { calendarDate, entryProblems, greenEvidenceProblems, httpsUrl, isEntry, isRecord, isStatus, nonEmpty, type Entry } from "../../../../scripts/schema"
 import { renderNewEntry } from "./template"
 import { type Change, type ChangelogNote, type Evidence, type SetChange } from "./types"
 
@@ -126,6 +126,8 @@ function patchEntry(text: string, change: SetChange): PatchResult {
   const previousBody = text.slice(front[0].length)
   let next = prefix + previousBody
   const entry = validateEntry(next, change)
+  const green = greenEvidenceProblems(entry)
+  if (green.length) throw new Error(green.join("\n"))
   const oldSections = generatedEntrySections(before)
   const newSections = generatedEntrySections(entry)
   if (change.body !== undefined || oldSections !== newSections) {
@@ -162,7 +164,10 @@ export function applyChange(text: string | undefined, change: Change): PatchResu
   if (change.op === "add-entry") {
     if (text !== undefined) return { state: "exists" }
     const rendered = renderNewEntry(change.entry, change.body)
-    return { state: "changed", text: rendered, entry: validateEntry(rendered, change) }
+    const entry = validateEntry(rendered, change)
+    const green = greenEvidenceProblems(entry)
+    if (green.length) throw new Error(green.join("\n"))
+    return { state: "changed", text: rendered, entry }
   }
   if (text === undefined) throw new Error("Entry does not exist")
   return patchEntry(text, change)

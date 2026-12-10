@@ -5,7 +5,7 @@ import { applyDependencyAssessments } from "./dependencies"
 import { requirementProblems } from "./assessment"
 import { CAPABILITIES, type CatalogItem, entryFile, entryKey, parseEntryFields, renderListCredits, renderStatements } from "./entry-text"
 import { legacyQuoteClaims } from "./quote-baseline"
-import { claimsEvidence, type Entry, isRecord } from "./schema"
+import { claimsEvidence, greenEvidenceProblems, type Entry, isRecord } from "./schema"
 
 export { type CatalogItem, entryFile, entryKey, parseEntryFields, renderEntry, renderListCredit, renderListCredits, renderStatements } from "./entry-text"
 
@@ -67,10 +67,19 @@ function checkQuotes(entry: Entry, strictQuotes: boolean, warnings: string[], pr
 /** Validates one document, including its evidence requirements.
  * @public
  */
-export function parseEntry(text: string, { strictQuotes = false } = {}) {
+export function parseEntry(text: string, { strictQuotes = false, reportGreenEvidence = false } = {}) {
   const { entry, warnings } = parseEntryFields(text)
   const problems: string[] = []
   checkQuotes(entry, strictQuotes, warnings, problems)
+  const green = greenEvidenceProblems(entry)
+  if (reportGreenEvidence) warnings.push(...green)
+  else problems.push(...green)
+  for (const field of CAPABILITIES) {
+    const capability = entry[field]
+    if (capability.status === "pq-opt-in" && !capability.requires?.length) {
+      warnings.push(`${field}.requires: describe the setup needed to use this capability`)
+    }
+  }
   if (problems.length > 0) throw new Error(problems.join("\n"))
   return { entry, warnings }
 }

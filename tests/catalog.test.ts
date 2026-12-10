@@ -40,6 +40,24 @@ function document(value: Entry = entry, extra: Record<string, unknown> = {}): st
   return `---\n${JSON.stringify({ schema_version: value.scopes ? 2 : 1, ...value, ...extra })}\n---\n\n${value.summary}\n`
 }
 
+test("requires setup status whenever a capability declares a setup requirement", () => {
+  const key_exchange = { ...entry.key_exchange, requires: ["flag"] as const }
+  expect(() => parseEntry(document(entry, { key_exchange }))).toThrow("setup requirements need pq-opt-in")
+  const setup = parseEntry(document(entry, { key_exchange: { ...key_exchange, status: "pq-opt-in" } }))
+  expect(setup.entry.key_exchange.requires).toEqual(["flag"])
+  expect(parseEntry(document(entry, { key_exchange: { ...entry.key_exchange, status: "pq-opt-in" } }))
+    .warnings).toContain("key_exchange.requires: describe the setup needed to use this capability")
+})
+
+test("requires quoted evidence and verified confidence for pq-default", () => {
+  expect(() => parseEntry(document(entry, { confidence: "unverified" }))).toThrow("pq-default needs verified confidence")
+  expect(parseEntry(document(entry, { confidence: "unverified" }), { reportGreenEvidence: true }).warnings)
+    .toContain("key_exchange: pq-default needs verified confidence")
+  const sources = entry.key_exchange.sources.map(({ quote: _quote, ...source }) => source)
+  expect(() => parseEntry(document(entry, { key_exchange: { ...entry.key_exchange, sources } })))
+    .toThrow("pq-default needs a quoted source")
+})
+
 test("exports the three dependency summary states", () => {
   const target: Entry = {
     ...entry, id: "legacy", name: "Legacy TLS", registry: "npm/legacy-tls",

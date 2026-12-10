@@ -18,6 +18,15 @@ export function isStatus(value: unknown): value is Status {
 }
 export type Status = keyof typeof STATUS_LABELS
 
+export const SETUP_REQUIREMENTS = [
+  "flag", "setting", "preview", "private-pki", "admin-policy", "api-call", "client-upgrade-config",
+] as const
+export type SetupRequirement = (typeof SETUP_REQUIREMENTS)[number]
+
+export function isSetupRequirement(value: unknown): value is SetupRequirement {
+  return (SETUP_REQUIREMENTS as readonly unknown[]).includes(value)
+}
+
 const CONFIDENCES = ["primary", "observed", "secondary", "unverified"] as const
 type Confidence = (typeof CONFIDENCES)[number]
 
@@ -60,6 +69,7 @@ export interface Capability {
   algorithm: string | null
   note: string
   sources: Source[]
+  requires?: SetupRequirement[]
 }
 
 interface EndpointCheck {
@@ -150,6 +160,13 @@ function checkCapability(label: string, value: unknown, problems: string[]): voi
   if (!isStatus(status)) {
     problems.push(`${label}.status: must be one of ${Object.keys(STATUS_LABELS).join(", ")}`)
   }
+  const requires = value.requires
+  if (requires !== undefined && (!Array.isArray(requires) || !requires.every(isSetupRequirement) ||
+    new Set(requires).size !== requires.length)) {
+    problems.push(`${label}.requires: expected unique values from ${SETUP_REQUIREMENTS.join(", ")}`)
+  } else if (status === "pq-default" && Array.isArray(requires) && requires.length > 0) {
+    problems.push(`${label}.requires: setup requirements need pq-opt-in`)
+  }
   for (const key of ["since_version", "algorithm"]) {
     const field = value[key]
     if (field !== null && typeof field !== "string") {
@@ -194,6 +211,17 @@ function checkCapability(label: string, value: unknown, problems: string[]): voi
     if (quote !== undefined && typeof quote !== "string") {
       problems.push(`${at}.quote: must be a string when present`)
     }
+  })
+}
+
+export function greenEvidenceProblems(entry: Pick<Entry, "key_exchange" | "signatures" | "confidence">): string[] {
+  return (["key_exchange", "signatures"] as const).flatMap((field) => {
+    const capability = entry[field]
+    if (capability.status !== "pq-default") return []
+    const problems = []
+    if (entry.confidence === "unverified") problems.push(`${field}: pq-default needs verified confidence`)
+    if (!capability.sources.some(({ quote }) => nonEmpty(quote))) problems.push(`${field}: pq-default needs a quoted source`)
+    return problems
   })
 }
 

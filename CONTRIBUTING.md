@@ -55,7 +55,7 @@ that resemble booleans or numbers. Use `null` for unknown nullable values.
 | `kind` | `software`, `package`, `os`, `cloud-service`, `runtime`, `server`, `protocol`, `app`, or `algorithm`. |
 | `vendor`, `parent` | Vendor name and provider entry ID, each nullable. A parent in the same ecosystem takes priority, otherwise its ID must resolve uniquely. |
 | `uses_public_key_crypto` | `yes`, `no`, or `indirect`. |
-| `key_exchange`, `signatures` | Each has `status`, nullable `since_version` and `algorithm`, a string `note`, and a `sources` list. Each source has an HTTPS `url`, `title`, nullable `published`, `accessed` in YYYY-MM-DD, and an exact `quote` for claimed statuses. |
+| `key_exchange`, `signatures` | Each has `status`, nullable `since_version` and `algorithm`, a string `note`, and a `sources` list. Each source has an HTTPS `url`, `title`, nullable `published`, `accessed` in YYYY-MM-DD, and an exact `quote` for claimed statuses. Use `requires` to record any required setup. |
 | `description`, `description_source` | One plain sentence about what the product is, up to 120 characters, and a first-party HTTPS source. Use nulls for an unknown description. |
 | `summary`, `last_verified` | Status summary and the YYYY-MM-DD date of the last entry-wide evidence review. |
 | `latest_known_version`, `latest_known_version_source`, `latest_known_version_checked` | Latest version identified in publisher or registry metadata, with its HTTPS source and YYYY-MM-DD lookup date. An unversioned or unverified product uses null for the version. A completed lookup can still keep a source and date. |
@@ -66,7 +66,7 @@ that resemble booleans or numbers. Use `null` for unknown nullable values.
 | `versions` | Optional release notes, each with `version`, nullable `released` date, HTTPS `source`, assessed capabilities and their citations, and the old `summary`. Former scoped evidence, vendor statements, registry coordinates and dependencies can stay with the release. |
 | `dependencies` | Optional direct registry metadata. Each edge has a `target` registry coordinate, `constraint`, `usage` of `runtime` or `possible`, and its HTTPS `source`. |
 | `registry`, `upstream_url` | Optional registry identity and official product URL for duplicate checks. |
-| `confidence` | `primary`, `observed`, `secondary`, or `unverified`. |
+| `confidence` | `primary`, `observed`, `secondary`, or `unverified`. A `pq-default` capability requires verified confidence and quoted evidence. |
 | `list_credits` | Optional object keyed by a stable external list ID. Each value carries the named publisher credit, original and optional record URL, license and terms, supplied notice, dated snapshot URL and SHA-256, and the scoped source record with its observation and access dates, method, selected fields and normalization. |
 | Optional product guidance | `responsibility`, `responsibility_note`, `applies_to`, `effective`, `how_to_check`, `console_url`, `docs_url`, `docs_title`, and `check`. Follow the [schema](scripts/schema.ts) and a comparable product entry. |
 

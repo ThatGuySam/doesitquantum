@@ -15,11 +15,12 @@ try {
   const merge = command === "duplicates:fix"
   if (!["validate", "convert", "duplicates:audit", "duplicates:fix", "readme:apply", "readme:check"].includes(command ?? "") ||
     (merge ? args.length !== 2 || !["--dry-run", "--apply"].includes(args[0] ?? "") :
-      args.some((arg) => arg !== "--strict-quotes"))) {
-    throw new Error("Usage: bun scripts/catalog.ts validate|convert|duplicates:audit|readme:apply|readme:check [--strict-quotes]\n       bun scripts/catalog.ts duplicates:fix --dry-run|--apply PLAN.json")
+      args.some((arg) => arg !== "--strict-quotes" && !(command === "validate" && arg === "--report-green-evidence")))) {
+    throw new Error("Usage: bun scripts/catalog.ts validate|convert|duplicates:audit|readme:apply|readme:check [--strict-quotes]\n       bun scripts/catalog.ts validate --report-green-evidence\n       bun scripts/catalog.ts duplicates:fix --dry-run|--apply PLAN.json")
   }
   const { items, problems, warnings } = loadMarkdownCatalog(root, {
     strictQuotes: args.includes("--strict-quotes"),
+    reportGreenEvidence: args.includes("--report-green-evidence"),
   })
   for (const warning of warnings) console.warn(`Warning: ${warning}`)
   if (problems.length) throw new Error(problems.join("\n"))
