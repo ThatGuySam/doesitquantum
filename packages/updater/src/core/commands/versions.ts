@@ -1,0 +1,66 @@
+import { calendarDate } from "../../../../../scripts/schema"
+import { HttpClient } from "../http"
+import { isPackageEcosystem, packageCoordinate, type PackageEcosystem } from "../map"
+import { registryLatest } from "../sources/registries"
+import { compareText, type CatalogInput, type ChangelogNote, type Evidence, type RunDeps, type RunInput, type RunResult, type SetChange } from "../types"
+import { compareVersions } from "../version"
+
+const THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000
+const METHODS: Record<PackageEcosystem, string> = {
+  npm: "npm-registry-latest", crates: "crates-sparse-index", pypi: "pypi-project-json",
+  rubygems: "rubygems-gem-json", go: "go-proxy-latest",
+}
+
+export function versionChange(item: CatalogInput, version: string, date: string, method: string, evidence: Evidence): SetChange | string {
+  const { entry, key, path } = item
+  const current = entry.latest_known_version ?? null
+  const checked = entry.latest_known_version_checked ?? null
+  const order = current === null ? 1 : compareVersions(version, current)
+  if (order === null) return "incomparable version"
+  if (order < 0) return "downgrade"
+  const expect = { latest_known_version: current, latest_known_version_checked: checked,
+    latest_known_version_source: entry.latest_known_version_source ?? null }
+  if (order === 0) {
+    if (checked && Date.parse(date) - Date.parse(checked) <= THIRTY_DAYS) return "same version"
+    return { op: "set", key, path, expect, fields: { latest_known_version_checked: date }, method, evidence: [evidence] }
+  }
+  const changelog: ChangelogNote = { type: "corrected", summary: `Record ${version.startsWith("v") ? version : `v${version}`}.` }
+  return {
+    op: "set", key, path, expect,
+    fields: { latest_known_version: version, latest_known_version_source: evidence.url, latest_known_version_checked: date },
+    method, evidence: [evidence], changelog,
+  }
+}
+
+export async function updateVersions(input: RunInput<{ ecosystem?: string }>, deps: RunDeps): Promise<RunResult> {
+  if (!calendarDate(input.date)) throw new Error("Expected a run date in YYYY-MM-DD format")
+  const client = new HttpClient(deps)
+  const ecosystem = input.options?.ecosystem
+  const entries = input.catalog.filter(({ entry, key }) => isPackageEcosystem(entry.ecosystem) &&
+    (!ecosystem || entry.ecosystem === ecosystem) && (input.cursor === undefined || key > input.cursor))
+    .toSorted((a, b) => compareText(a.key, b.key))
+  const batch = entries.slice(0, input.limit ?? entries.length)
+  const results = await Promise.all(batch.map(async (item) => {
+    const coordinate = packageCoordinate(item.entry)
+    if (!coordinate) return { skipped: { key: item.key, reason: "registry coordinate does not match the ecosystem" } }
+    const { name, ecosystem } = coordinate
+    try {
+      const observation = await registryLatest[ecosystem](client, name)
+      if ("error" in observation) return { error: observation.error }
+      const { value, evidence } = observation
+      const result = value.skipped ?? versionChange(item, value.version, input.date, METHODS[ecosystem], evidence)
+      return typeof result === "string"
+        ? { success: true, skipped: { key: item.key, reason: result } }
+        : { success: true, change: result }
+    } catch (error) {
+      return { skipped: { key: item.key, reason: error instanceof Error ? error.message : String(error) } }
+    }
+  }))
+  return {
+    changes: results.flatMap(({ change }) => change ? [change] : []).sort((a, b) => compareText(a.path, b.path)),
+    skipped: results.flatMap(({ skipped }) => skipped ? [skipped] : []),
+    errors: results.flatMap(({ error }) => error ? [error] : []),
+    cursor: batch.length < entries.length ? batch.at(-1)?.key ?? null : null,
+    sources_succeeded: results.filter(({ success }) => success).length,
+  }
+}

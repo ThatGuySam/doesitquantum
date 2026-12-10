@@ -2,18 +2,33 @@
 import { join } from "node:path"
 import { parseArgs } from "node:util"
 import { calendarDate } from "../../../scripts/schema"
-import { applyJsonl } from "./local"
+import { encodeChanges, updateVersions, type RunResult } from "./core"
+import { isPackageEcosystem } from "./core/map"
+import { applyJsonl, readCatalog } from "./local"
 
 const root = join(import.meta.dir, "../../..")
 const HELP = `Does It Quantum catalog updater
 
 Usage
-  diq-update apply <changes.jsonl> [--dry-run] [--date YYYY-MM-DD]`
+  diq-update apply <changes.jsonl> [--dry-run] [--date YYYY-MM-DD]
+  diq-update update versions [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]`
+
+async function writeResult(result: RunResult, out?: string): Promise<number> {
+  const { changes, ...report } = result
+  const jsonl = encodeChanges(changes)
+  if (out) await Bun.write(out, jsonl)
+  else process.stdout.write(jsonl)
+  console.error(JSON.stringify({ changes: changes.length, ...report }))
+  return report.errors.length > 0 && report.sources_succeeded === 0 ? 3 : 0
+}
 
 async function main(args: string[]): Promise<number> {
   const { values, positionals } = parseArgs({
     args, allowPositionals: true,
-    options: { "dry-run": { type: "boolean" }, date: { type: "string" }, help: { type: "boolean", short: "h" } },
+    options: {
+      "dry-run": { type: "boolean" }, date: { type: "string" }, help: { type: "boolean", short: "h" },
+      ecosystem: { type: "string" }, limit: { type: "string" }, cursor: { type: "string" }, out: { type: "string" },
+    },
   })
   const [command, file] = positionals
   if (values.help || positionals.length === 0) {
@@ -22,10 +37,21 @@ async function main(args: string[]): Promise<number> {
   }
   const date = values.date ?? new Date().toISOString().slice(0, 10)
   if (!calendarDate(date)) throw new Error("Use --date YYYY-MM-DD")
-  if (command !== "apply" || !file || positionals.length !== 2) throw new Error(HELP)
-  const text = await Bun.file(file).text()
-  console.log(JSON.stringify(applyJsonl(root, text, { date, dryRun: values["dry-run"] ?? false }), null, 2))
-  return 0
+  if (positionals.length !== 2) throw new Error(HELP)
+  if (command === "apply" && file) {
+    if (Object.keys(values).some((key) => !["dry-run", "date"].includes(key))) throw new Error(HELP)
+    const text = await Bun.file(file).text()
+    console.log(JSON.stringify(applyJsonl(root, text, { date, dryRun: values["dry-run"] ?? false }), null, 2))
+    return 0
+  }
+  if (command === "update" && file === "versions") {
+    const { ecosystem, cursor, out } = values
+    if (ecosystem !== undefined && !isPackageEcosystem(ecosystem)) throw new Error("Use --ecosystem npm|crates|pypi|rubygems|go")
+    const limit = values.limit === undefined ? undefined : Number(values.limit)
+    if (limit !== undefined && (!Number.isSafeInteger(limit) || limit < 1)) throw new Error("Use --limit with a positive integer")
+    return writeResult(await updateVersions({ catalog: readCatalog(root), date, limit, cursor, options: { ecosystem } }, { fetch }), out)
+  }
+  throw new Error(HELP)
 }
 
 try {

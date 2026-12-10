@@ -1,0 +1,72 @@
+{
+  "npm": {
+    "name": "axios",
+    "url": "https://registry.npmjs.org/axios/latest",
+    "retrieved_at": "2026-12-10T01:52:04.099Z",
+    "original_sha256": "7c3df223afac045f986be84b4fc81ba363d5d01282f3e81bfae9d2bd4d55704a",
+    "body": "{\"name\":\"axios\",\"keywords\":[\"xhr\",\"http\",\"ajax\",\"promise\",\"node\",\"browser\",\"fetch\",\"rest\",\"api\",\"client\"],\"repository\":{\"url\":\"git+https://github.com/axios/axios.git\",\"type\":\"git\"},\"description\":\"Promise based HTTP client for the browser and node.js\",\"dependencies\":{\"form-data\":\"^4.0.6\",\"follow-redirects\":\"^1.16.2\",\"https-proxy-agent\":\"^5.0.1\"},\"version\":\"1.22.0\"}"
+  },
+  "crates": {
+    "name": "itoa",
+    "url": "https://index.crates.io/it/oa/itoa",
+    "retrieved_at": "2026-12-10T01:52:04.125Z",
+    "original_sha256": "0997bac1899829d1597b4e7843de9ddf54d2a1c1059e99e78b1aa94350550cef",
+    "body": "{\"name\":\"itoa\",\"vers\":\"1.0.15\",\"yanked\":false,\"deps\":[{\"name\":\"no-panic\",\"req\":\"^0.1\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":null,\"kind\":\"normal\"}]}\n{\"name\":\"itoa\",\"vers\":\"1.0.16\",\"yanked\":false,\"deps\":[{\"name\":\"criterion\",\"req\":\"^0.8\",\"features\":[],\"optional\":false,\"default_features\":false,\"target\":\"cfg(not(miri))\",\"kind\":\"dev\"},{\"name\":\"no-panic\",\"req\":\"^0.1\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":null,\"kind\":\"normal\"}]}\n{\"name\":\"itoa\",\"vers\":\"1.0.17\",\"yanked\":false,\"deps\":[{\"name\":\"criterion\",\"req\":\"^0.8\",\"features\":[],\"optional\":false,\"default_features\":false,\"target\":\"cfg(not(miri))\",\"kind\":\"dev\"},{\"name\":\"no-panic\",\"req\":\"^0.1\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":null,\"kind\":\"normal\"}]}\n{\"name\":\"itoa\",\"vers\":\"1.0.18\",\"yanked\":false,\"deps\":[{\"name\":\"criterion\",\"req\":\"^0.8\",\"features\":[],\"optional\":false,\"default_features\":false,\"target\":\"cfg(not(miri))\",\"kind\":\"dev\"},{\"name\":\"no-panic\",\"req\":\"^0.1\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":null,\"kind\":\"normal\"}]}\n{\"name\":\"itoa\",\"vers\":\"1.0.19\",\"yanked\":false,\"deps\":[{\"name\":\"criterion\",\"req\":\"^0.8\",\"features\":[],\"optional\":false,\"default_features\":false,\"target\":\"cfg(not(miri))\",\"kind\":\"dev\"},{\"name\":\"no-panic\",\"req\":\"^0.1\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":null,\"kind\":\"normal\"}]}"
+  },
+  "pypi": {
+    "name": "httpx",
+    "url": "https://pypi.org/pypi/httpx/json",
+    "retrieved_at": "2026-12-10T01:52:04.009Z",
+    "original_sha256": "117dfe205e97c505896660609c1248a87b41d0ef681274324bf99d5f1ec1b8e4",
+    "body": "{\"info\":{\"keywords\":null,\"name\":\"httpx\",\"project_urls\":{\"Changelog\":\"https://github.com/encode/httpx/blob/master/CHANGELOG.md\",\"Documentation\":\"https://www.python-httpx.org\",\"Homepage\":\"https://github.com/encode/httpx\",\"Source\":\"https://github.com/encode/httpx\"},\"requires_dist\":[\"anyio\",\"certifi\",\"httpcore==1.*\",\"idna\",\"brotli; platform_python_implementation == \\\"CPython\\\" and extra == \\\"brotli\\\"\",\"brotlicffi; platform_python_implementation != \\\"CPython\\\" and extra == \\\"brotli\\\"\",\"click==8.*; extra == \\\"cli\\\"\",\"pygments==2.*; extra == \\\"cli\\\"\",\"rich<15,>=10; extra == \\\"cli\\\"\",\"h2<5,>=3; extra == \\\"http2\\\"\",\"socksio==1.*; extra == \\\"socks\\\"\",\"zstandard>=0.18.0; extra == \\\"zstd\\\"\"],\"summary\":\"The next generation HTTP client.\",\"version\":\"0.29.0\"},\"urls\":[{\"yanked\":false},{\"yanked\":false}]}"
+  },
+  "rubygems": {
+    "name": "rack",
+    "url": "https://rubygems.org/api/v1/gems/rack.json",
+    "retrieved_at": "2026-12-10T01:52:04.284Z",
+    "original_sha256": "ab83f9982ffd690361871974fe6f106be4326b63e1c9bedf558eff4332195e7f",
+    "body": "{\"name\":\"rack\",\"version\":\"3.2.9\",\"info\":\"Rack provides a minimal, modular and adaptable interface for developing\\nweb applications in Ruby. By wrapping HTTP requests and responses in\\nthe simplest way possible, it unifies and distills the API for web\\nservers, web frameworks, and software in between (the so-called\\nmiddleware) into a single method call.\\n\",\"homepage_uri\":\"https://github.com/rack/rack\",\"source_code_uri\":\"https://github.com/rack/rack\",\"dependencies\":{\"development\":[{\"name\":\"bundler\",\"requirements\":\">= 0\"},{\"name\":\"minitest\",\"requirements\":\"~> 5.0\"},{\"name\":\"minitest-global_expectations\",\"requirements\":\">= 0\"},{\"name\":\"rake\",\"requirements\":\">= 0\"}],\"runtime\":[]}}"
+  },
+  "go": {
+    "name": "github.com/ProtonMail/go-crypto",
+    "url": "https://proxy.golang.org/github.com/!proton!mail/go-crypto/@latest",
+    "retrieved_at": "2026-12-10T01:52:04.341Z",
+    "original_sha256": "e1c3981bdadaa6b9c1b2dda3afe37b2018d496edb56d98889430b2b11b45ee78",
+    "body": "{\"Version\":\"v1.5.2\",\"Time\":\"2026-09-25T16:16:17Z\",\"Origin\":{\"VCS\":\"git\",\"URL\":\"https://github.com/ProtonMail/go-crypto\",\"Hash\":\"7537b30ff8aaf643512ce8bb78f5f92c44ffa6b4\",\"Ref\":\"refs/tags/v1.5.2\"}}"
+  },
+  "npm-preview": {
+    "name": "react",
+    "url": "https://registry.npmjs.org/react/canary",
+    "retrieved_at": "2026-12-10T01:52:04.286Z",
+    "original_sha256": "b6e4ef249c3e3b81d559b7bca29348909a3115be14b3b36979ed85b3c1492170",
+    "body": "{\"name\":\"react\",\"keywords\":[\"react\"],\"repository\":{\"url\":\"git+https://github.com/react/react.git\",\"type\":\"git\",\"directory\":\"packages/react\"},\"description\":\"React is a JavaScript library for building user interfaces.\",\"version\":\"19.3.0-canary-ec57b8ff-20261207\"}"
+  },
+  "crates-preview": {
+    "name": "tokio",
+    "url": "https://index.crates.io/to/ki/tokio",
+    "retrieved_at": "2026-12-10T01:52:31.785Z",
+    "original_sha256": "7d835ff2a881f2a69e7bfb3971acb4c93fe8455035912ea528e2e381af3e193c",
+    "body": "{\"name\":\"tokio\",\"vers\":\"0.2.0-alpha.6\",\"yanked\":false}"
+  },
+  "pypi-preview": {
+    "name": "httpx",
+    "url": "https://pypi.org/pypi/httpx/1.0.dev3/json",
+    "retrieved_at": "2026-12-10T01:52:31.708Z",
+    "original_sha256": "0ac154e45caa753a0d2d4d6456ba6c9ad1fb8f17896c3dabf3fb996425051eb0",
+    "body": "{\"info\":{\"name\":\"httpx\",\"version\":\"1.0.dev3\"},\"urls\":[{\"yanked\":false},{\"yanked\":false}]}"
+  },
+  "rubygems-preview": {
+    "name": "rails",
+    "url": "https://rubygems.org/api/v2/rubygems/rails/versions/8.0.0.rc1.json",
+    "retrieved_at": "2026-12-10T01:52:31.912Z",
+    "original_sha256": "d68de65db0f414e694d6fdc606bee8ca7f8f208f7d1988b9fc142a1b1a95f253",
+    "body": "{\"name\":\"rails\",\"version\":\"8.0.0.rc1\"}"
+  },
+  "go-preview": {
+    "name": "golang.org/x/exp",
+    "url": "https://proxy.golang.org/golang.org/x/exp/@latest",
+    "retrieved_at": "2026-12-10T01:52:31.831Z",
+    "original_sha256": "9a4375abe9b5a5129f8d23647fbc4f8769b9ed695c80e7de489d91596ca19fba",
+    "body": "{\"Version\":\"v0.0.0-20261206190424-7640f1e0f9bf\",\"Time\":\"2026-12-06T19:04:24Z\",\"Origin\":{\"VCS\":\"git\",\"URL\":\"https://go.googlesource.com/exp\",\"Hash\":\"7640f1e0f9bfb5400d6448047c492fda17cdb0d8\"}}"
+  }
+}
