@@ -15,20 +15,24 @@ registry: go/sigs.k8s.io/yaml
 dependencies:
   - target: go/github.com/google/go-cmp
     constraint: v0.5.9
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/sigs.k8s.io/yaml/@v/v1.6.0.mod
+    basis: declared
   - target: go/go.yaml.in/yaml/v2
     constraint: v2.4.2
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/sigs.k8s.io/yaml/@v/v1.6.0.mod
+    basis: declared
   - target: go/go.yaml.in/yaml/v3
     constraint: v3.0.3
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/sigs.k8s.io/yaml/@v/v1.6.0.mod
+    basis: declared
   - target: go/sigs.k8s.io/randfill
     constraint: v1.0.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/sigs.k8s.io/yaml/@v/v1.6.0.mod
+    basis: declared
 id: "sigs.k8s.io/yaml"
 name: "sigs.k8s.io/yaml"
 kind: "package"

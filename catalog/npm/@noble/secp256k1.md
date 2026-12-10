@@ -98,6 +98,7 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies: []
 ---
 
 Provides classical secp256k1 signatures and key agreement.

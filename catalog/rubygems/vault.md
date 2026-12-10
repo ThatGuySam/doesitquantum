@@ -81,6 +81,22 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: rubygems/aws-sigv4
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/vault/versions/0.20.1.json
+    basis: declared
+  - target: rubygems/base64
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/vault/versions/0.20.1.json
+    basis: declared
+  - target: rubygems/net-http-persistent
+    constraint: ~> 4.0, >= 4.0.2
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/vault/versions/0.20.1.json
+    basis: declared
 ---
 
 Check Net::HTTP TLS and explicitly selected Vault operations for the effective algorithms.

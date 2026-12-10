@@ -16,7 +16,8 @@ dependencies:
   - target: crates/rustls-pki-types
     constraint: ^1.8
     usage: runtime
-    source: https://crates.io/api/v1/crates/webpki-roots/1.0.12/dependencies
+    source: https://index.crates.io/we/bp/webpki-roots
+    basis: declared
 id: "webpki-roots"
 name: "webpki-roots"
 kind: "package"

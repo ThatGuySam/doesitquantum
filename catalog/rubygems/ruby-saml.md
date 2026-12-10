@@ -84,6 +84,17 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: rubygems/nokogiri
+    constraint: ">= 1.13.10"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/ruby-saml/versions/1.18.1.json
+    basis: declared
+  - target: rubygems/rexml
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/ruby-saml/versions/1.18.1.json
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

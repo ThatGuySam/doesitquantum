@@ -16,15 +16,18 @@ dependencies:
   - target: crates/owning_ref
     constraint: ^0.4.1
     usage: possible
-    source: https://crates.io/api/v1/crates/lock_api/0.5.0/dependencies
+    source: https://index.crates.io/lo/ck/lock_api
+    basis: declared
   - target: crates/scopeguard
     constraint: ^1.2.0
     usage: runtime
-    source: https://crates.io/api/v1/crates/lock_api/0.5.0/dependencies
+    source: https://index.crates.io/lo/ck/lock_api
+    basis: declared
   - target: crates/serde
     constraint: ^1.0.229
     usage: possible
-    source: https://crates.io/api/v1/crates/lock_api/0.5.0/dependencies
+    source: https://index.crates.io/lo/ck/lock_api
+    basis: declared
 id: "lock_api"
 name: "lock_api"
 kind: "package"

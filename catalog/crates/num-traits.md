@@ -16,7 +16,8 @@ dependencies:
   - target: crates/libm
     constraint: ^0.2.0
     usage: possible
-    source: https://crates.io/api/v1/crates/num-traits/0.2.19/dependencies
+    source: https://index.crates.io/nu/m-/num-traits
+    basis: declared
 id: "num-traits"
 name: "num-traits"
 kind: "package"

@@ -16,15 +16,18 @@ dependencies:
   - target: rubygems/rspec-core
     constraint: ~> 3.13.0
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rspec.json
+    source: https://rubygems.org/api/v2/rubygems/rspec/versions/3.13.2.json
+    basis: declared
   - target: rubygems/rspec-expectations
     constraint: ~> 3.13.0
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rspec.json
+    source: https://rubygems.org/api/v2/rubygems/rspec/versions/3.13.2.json
+    basis: declared
   - target: rubygems/rspec-mocks
     constraint: ~> 3.13.0
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rspec.json
+    source: https://rubygems.org/api/v2/rubygems/rspec/versions/3.13.2.json
+    basis: declared
 id: "rspec"
 name: "rspec"
 kind: "package"

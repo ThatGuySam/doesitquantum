@@ -88,6 +88,7 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies: []
 ---
 
 Check asyncio and Python ssl for the effective algorithms.

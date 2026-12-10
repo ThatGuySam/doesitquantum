@@ -81,6 +81,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: go/github.com/jmespath/go-jmespath
+    constraint: v0.4.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go/@v/v1.55.8.mod
+    basis: declared
 ---
 
 Check Go net/http and crypto/tls for the effective algorithms.

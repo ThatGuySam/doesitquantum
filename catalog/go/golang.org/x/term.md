@@ -14,9 +14,10 @@ aliases: []
 registry: go/golang.org/x/term
 dependencies:
   - target: go/golang.org/x/sys
-    constraint: v0.50.0
-    usage: possible
-    source: https://proxy.golang.org/golang.org/x/term/@v/v0.48.0.mod
+    constraint: v0.51.0
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/term/@v/v0.49.0.mod
+    basis: declared
 id: "golang.org/x/term"
 name: "golang.org/x/term"
 kind: "package"

@@ -81,6 +81,32 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: rubygems/actionpack
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/activestorage/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/activejob
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/activestorage/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/activerecord
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/activestorage/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/activesupport
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/activestorage/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/marcel
+    constraint: ~> 1.0
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/activestorage/versions/8.1.4.1.json
+    basis: declared
 ---
 
 Check configured cloud storage client for the effective algorithms.

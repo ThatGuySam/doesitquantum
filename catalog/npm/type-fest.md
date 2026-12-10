@@ -16,7 +16,8 @@ dependencies:
   - target: npm/tagged-tag
     constraint: ^1.0.0
     usage: runtime
-    source: https://registry.npmjs.org/type-fest/latest
+    source: https://registry.npmjs.org/type-fest/6.0.3
+    basis: declared
 id: "type-fest"
 name: "type-fest"
 kind: "package"

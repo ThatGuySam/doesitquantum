@@ -106,6 +106,22 @@ scopes:
         evaluation:
           status: unresolved
           note: The documented build relies on OpenSSL for the listed ML-KEM primitives.
+dependencies:
+  - target: homebrew/boost
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/i2pd.json
+    basis: declared
+  - target: homebrew/miniupnpc
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/i2pd.json
+    basis: declared
+  - target: tool/openssl
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/i2pd.json
+    basis: declared
 ---
 
 i2pd enables hybrid end-to-end encryption between compatible I2P destinations in builds linked with OpenSSL 3.5.0 or later.

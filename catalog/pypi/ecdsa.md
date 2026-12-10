@@ -93,6 +93,22 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: pypi/gmpy
+    constraint: ; extra == "gmpy"
+    usage: possible
+    source: https://pypi.org/pypi/ecdsa/0.19.2/json
+    basis: declared
+  - target: pypi/gmpy2
+    constraint: ; extra == "gmpy2"
+    usage: possible
+    source: https://pypi.org/pypi/ecdsa/0.19.2/json
+    basis: declared
+  - target: pypi/six
+    constraint: ">=1.9.0"
+    usage: runtime
+    source: https://pypi.org/pypi/ecdsa/0.19.2/json
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

@@ -16,7 +16,8 @@ dependencies:
   - target: npm/get-east-asian-width
     constraint: ^1.3.1
     usage: runtime
-    source: https://registry.npmjs.org/is-fullwidth-code-point/latest
+    source: https://registry.npmjs.org/is-fullwidth-code-point/5.1.0
+    basis: declared
 id: "is-fullwidth-code-point"
 name: "is-fullwidth-code-point"
 kind: "package"

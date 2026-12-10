@@ -102,6 +102,17 @@ scopes:
         evaluation:
           status: unresolved
           note: The v1.6.3 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: go/github.com/jackc/pgx/v5
+    constraint: v5.10.0
+    usage: runtime
+    source: https://proxy.golang.org/gorm.io/driver/postgres/@v/v1.6.3.mod
+    basis: declared
+  - target: go/gorm.io/gorm
+    constraint: v1.31.2
+    usage: runtime
+    source: https://proxy.golang.org/gorm.io/driver/postgres/@v/v1.6.3.mod
+    basis: declared
 ---
 
 Check pgx through database/sql for the effective algorithms.

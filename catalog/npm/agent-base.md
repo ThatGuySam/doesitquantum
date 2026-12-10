@@ -81,6 +81,7 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies: []
 ---
 
 Check Node.js tls for secure endpoints for the effective algorithms.

@@ -81,6 +81,57 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: npm/@aws-sdk/credential-providers
+    constraint: ^3.806.0
+    usage: possible
+    source: https://registry.npmjs.org/mongodb/7.10.0
+    basis: declared
+  - target: npm/@mongodb-js/saslprep
+    constraint: ^1.5.0
+    usage: runtime
+    source: https://registry.npmjs.org/mongodb/7.10.0
+    basis: declared
+  - target: npm/@mongodb-js/zstd
+    constraint: ^7.0.0
+    usage: possible
+    source: https://registry.npmjs.org/mongodb/7.10.0
+    basis: declared
+  - target: npm/bson
+    constraint: ^7.3.4
+    usage: runtime
+    source: https://registry.npmjs.org/mongodb/7.10.0
+    basis: declared
+  - target: npm/gcp-metadata
+    constraint: ^7.0.1
+    usage: possible
+    source: https://registry.npmjs.org/mongodb/7.10.0
+    basis: declared
+  - target: npm/kerberos
+    constraint: ^7.0.0
+    usage: possible
+    source: https://registry.npmjs.org/mongodb/7.10.0
+    basis: declared
+  - target: npm/mongodb-client-encryption
+    constraint: ^7.2.0
+    usage: possible
+    source: https://registry.npmjs.org/mongodb/7.10.0
+    basis: declared
+  - target: npm/mongodb-connection-string-url
+    constraint: ^7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/mongodb/7.10.0
+    basis: declared
+  - target: npm/snappy
+    constraint: ^7.3.2
+    usage: possible
+    source: https://registry.npmjs.org/mongodb/7.10.0
+    basis: declared
+  - target: npm/socks
+    constraint: ^2.8.6
+    usage: possible
+    source: https://registry.npmjs.org/mongodb/7.10.0
+    basis: declared
 ---
 
 Check Node.js tls or a separately configured client-side encryption backend for the effective algorithms.

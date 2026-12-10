@@ -14,9 +14,10 @@ aliases: []
 registry: pypi/cffi
 dependencies:
   - target: pypi/pycparser
-    constraint: "*"
-    usage: possible
-    source: https://pypi.org/pypi/cffi/json
+    constraint: ; implementation_name != "PyPy"
+    usage: runtime
+    source: https://pypi.org/pypi/cffi/2.1.1/json
+    basis: declared
 id: "cffi"
 name: "cffi"
 kind: "package"

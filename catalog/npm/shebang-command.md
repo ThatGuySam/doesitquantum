@@ -16,7 +16,8 @@ dependencies:
   - target: npm/shebang-regex
     constraint: ^3.0.0
     usage: runtime
-    source: https://registry.npmjs.org/shebang-command/latest
+    source: https://registry.npmjs.org/shebang-command/2.0.0
+    basis: declared
 id: "shebang-command"
 name: "shebang-command"
 kind: "package"

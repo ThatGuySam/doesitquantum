@@ -14,61 +14,95 @@ aliases: []
 registry: pypi/importlib-metadata
 dependencies:
   - target: pypi/furo
-    constraint: "*"
+    constraint: ; extra == "doc"
     usage: possible
-    source: https://pypi.org/pypi/importlib-metadata/json
+    source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
+    basis: declared
   - target: pypi/ipython
-    constraint: "*"
+    constraint: ; extra == "perf"
     usage: possible
-    source: https://pypi.org/pypi/importlib-metadata/json
+    source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
+    basis: declared
   - target: pypi/jaraco-packaging
-    constraint: ">=9.3"
+    constraint: '>=9.3; extra == "doc"'
     usage: possible
-    source: https://pypi.org/pypi/importlib-metadata/json
+    source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
+    basis: declared
   - target: pypi/jaraco-tidelift
-    constraint: ">=1.4"
+    constraint: '>=1.4; extra == "doc"'
     usage: possible
-    source: https://pypi.org/pypi/importlib-metadata/json
+    source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
+    basis: declared
   - target: pypi/lazy-importer
-    constraint: ">=0.1"
+    constraint: '>=0.1; python_version < "3.15"'
+    usage: runtime
+    source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
+    basis: declared
+  - target: pypi/packaging
+    constraint: ; extra == "test"
     usage: possible
-    source: https://pypi.org/pypi/importlib-metadata/json
+    source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
+    basis: declared
+  - target: pypi/pyfakefs
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
+    basis: declared
+  - target: pypi/pytest
+    constraint: '!=8.1.*,>=6; extra == "test"'
+    usage: possible
+    source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
+    basis: declared
   - target: pypi/pytest-checkdocs
-    constraint: ">=2.14"
+    constraint: '>=2.14; extra == "check"'
     usage: possible
-    source: https://pypi.org/pypi/importlib-metadata/json
+    source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
+    basis: declared
   - target: pypi/pytest-cov
-    constraint: "*"
+    constraint: ; extra == "cover"
     usage: possible
-    source: https://pypi.org/pypi/importlib-metadata/json
+    source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
+    basis: declared
   - target: pypi/pytest-enabler
-    constraint: ">=3.4"
+    constraint: '>=3.4; extra == "enabler"'
     usage: possible
-    source: https://pypi.org/pypi/importlib-metadata/json
+    source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
+    basis: declared
   - target: pypi/pytest-mypy
-    constraint: ">=1.0.1"
+    constraint: '>=1.0.1; platform_python_implementation != "PyPy" and extra == "type"'
     usage: possible
-    source: https://pypi.org/pypi/importlib-metadata/json
+    source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
+    basis: declared
+  - target: pypi/pytest-perf
+    constraint: '>=0.17; extra == "test"'
+    usage: possible
+    source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
+    basis: declared
   - target: pypi/pytest-ruff
-    constraint: ">=0.2.1"
+    constraint: '>=0.2.1; sys_platform != "cygwin" and extra == "check"'
     usage: possible
-    source: https://pypi.org/pypi/importlib-metadata/json
+    source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
+    basis: declared
   - target: pypi/rst-linker
-    constraint: ">=1.9"
+    constraint: '>=1.9; extra == "doc"'
     usage: possible
-    source: https://pypi.org/pypi/importlib-metadata/json
+    source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
+    basis: declared
   - target: pypi/sphinx
-    constraint: ">=3.5"
+    constraint: '>=3.5; extra == "doc"'
     usage: possible
-    source: https://pypi.org/pypi/importlib-metadata/json
+    source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
+    basis: declared
   - target: pypi/sphinx-lint
-    constraint: "*"
+    constraint: ; extra == "doc"
     usage: possible
-    source: https://pypi.org/pypi/importlib-metadata/json
+    source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
+    basis: declared
   - target: pypi/zipp
     constraint: ">=3.20"
     usage: runtime
-    source: https://pypi.org/pypi/importlib-metadata/json
+    source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
+    basis: declared
 id: "importlib-metadata"
 name: "importlib-metadata"
 kind: "package"

@@ -93,6 +93,22 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: go/github.com/bwesterb/go-ristretto
+    constraint: v1.2.4
+    usage: runtime
+    source: https://proxy.golang.org/github.com/cloudflare/circl/@v/v1.6.5.mod
+    basis: declared
+  - target: go/golang.org/x/crypto
+    constraint: v0.54.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/cloudflare/circl/@v/v1.6.5.mod
+    basis: declared
+  - target: go/golang.org/x/sys
+    constraint: v0.47.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/cloudflare/circl/@v/v1.6.5.mod
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

@@ -143,6 +143,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: homebrew/ca-certificates
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/openssl@4.json
+    basis: declared
 ---
 
 Check the active providers and group list when an application links to OpenSSL.

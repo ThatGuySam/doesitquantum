@@ -16,15 +16,18 @@ dependencies:
   - target: npm/nanoid
     constraint: ^3.3.20
     usage: runtime
-    source: https://registry.npmjs.org/postcss/latest
+    source: https://registry.npmjs.org/postcss/8.5.34
+    basis: declared
   - target: npm/picocolors
     constraint: ^1.1.1
     usage: runtime
-    source: https://registry.npmjs.org/postcss/latest
+    source: https://registry.npmjs.org/postcss/8.5.34
+    basis: declared
   - target: npm/source-map-js
     constraint: ^1.2.4
     usage: runtime
-    source: https://registry.npmjs.org/postcss/latest
+    source: https://registry.npmjs.org/postcss/8.5.34
+    basis: declared
 id: "postcss"
 name: "postcss"
 kind: "package"

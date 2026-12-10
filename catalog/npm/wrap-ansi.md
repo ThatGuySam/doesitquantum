@@ -16,11 +16,13 @@ dependencies:
   - target: npm/ansi-styles
     constraint: ^6.2.3
     usage: runtime
-    source: https://registry.npmjs.org/wrap-ansi/latest
+    source: https://registry.npmjs.org/wrap-ansi/10.0.2
+    basis: declared
   - target: npm/string-width
     constraint: ^8.2.0
     usage: runtime
-    source: https://registry.npmjs.org/wrap-ansi/latest
+    source: https://registry.npmjs.org/wrap-ansi/10.0.2
+    basis: declared
 id: "wrap-ansi"
 name: "wrap-ansi"
 kind: "package"

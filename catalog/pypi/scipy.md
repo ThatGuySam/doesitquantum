@@ -13,66 +13,206 @@ applicability:
 aliases: []
 registry: pypi/scipy
 dependencies:
+  - target: pypi/array-api-strict
+    constraint: '>=2.3.1; extra == "test"'
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/asv
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/click
+    constraint: <8.3.0; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/cython
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/cython-lint
+    constraint: '>=0.12.2; extra == "dev"'
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/gmpy2
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/hypothesis
+    constraint: '>=6.30; extra == "test"'
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
   - target: pypi/intersphinx-registry
-    constraint: "*"
+    constraint: ; extra == "doc"
     usage: possible
-    source: https://pypi.org/pypi/scipy/json
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
   - target: pypi/jupyterlite-pyodide-kernel
-    constraint: "*"
+    constraint: ; extra == "doc"
     usage: possible
-    source: https://pypi.org/pypi/scipy/json
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
   - target: pypi/jupyterlite-sphinx
-    constraint: ">=0.19.1"
+    constraint: '>=0.19.1; extra == "doc"'
     usage: possible
-    source: https://pypi.org/pypi/scipy/json
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
   - target: pypi/jupytext
-    constraint: "*"
+    constraint: ; extra == "doc"
     usage: possible
-    source: https://pypi.org/pypi/scipy/json
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
   - target: pypi/linkify-it-py
-    constraint: "*"
+    constraint: ; extra == "doc"
     usage: possible
-    source: https://pypi.org/pypi/scipy/json
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
   - target: pypi/matplotlib
-    constraint: ">=3.5"
+    constraint: '>=3.5; extra == "doc"'
     usage: possible
-    source: https://pypi.org/pypi/scipy/json
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/meson
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/mpmath
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/mypy
+    constraint: ==1.19.1; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
   - target: pypi/myst-nb
-    constraint: ">=1.2.0"
+    constraint: '>=1.2.0; extra == "doc"'
     usage: possible
-    source: https://pypi.org/pypi/scipy/json
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/ninja
+    constraint: ; sys_platform != "emscripten" and extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
   - target: pypi/numpy
     constraint: <2.8,>=2.0.0
     usage: runtime
-    source: https://pypi.org/pypi/scipy/json
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
   - target: pypi/numpydoc
-    constraint: "*"
+    constraint: ; extra == "doc"
     usage: possible
-    source: https://pypi.org/pypi/scipy/json
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
   - target: pypi/pooch
-    constraint: "*"
+    constraint: ; extra == "doc"
     usage: possible
-    source: https://pypi.org/pypi/scipy/json
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/pooch
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/pycodestyle
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
   - target: pypi/pydata-sphinx-theme
-    constraint: ">=0.15.2"
+    constraint: '>=0.15.2; extra == "doc"'
     usage: possible
-    source: https://pypi.org/pypi/scipy/json
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/pyrefly
+    constraint: ==0.63.0; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/pytest
+    constraint: '>=8.0.0; extra == "test"'
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/pytest-cov
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/pytest-timeout
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/pytest-xdist
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/ruff
+    constraint: '>=0.12.0; extra == "dev"'
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/scikit-umfpack
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/scipy-doctest
+    constraint: '>=2.0.0; extra == "test"'
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
   - target: pypi/sphinx
-    constraint: <8.2.0,>=5.0.0
+    constraint: <8.2.0,>=5.0.0; extra == "doc"
     usage: possible
-    source: https://pypi.org/pypi/scipy/json
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
   - target: pypi/sphinx-copybutton
-    constraint: "*"
+    constraint: ; extra == "doc"
     usage: possible
-    source: https://pypi.org/pypi/scipy/json
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
   - target: pypi/sphinx-design
-    constraint: ">=0.4.0"
+    constraint: '>=0.4.0; extra == "doc"'
     usage: possible
-    source: https://pypi.org/pypi/scipy/json
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/spin
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
   - target: pypi/tabulate
-    constraint: "*"
+    constraint: ; extra == "doc"
     usage: possible
-    source: https://pypi.org/pypi/scipy/json
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/threadpoolctl
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/types-psutil
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
+  - target: pypi/typing-extensions
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/scipy/1.18.1/json
+    basis: declared
 id: "scipy"
 name: "scipy"
 kind: "package"

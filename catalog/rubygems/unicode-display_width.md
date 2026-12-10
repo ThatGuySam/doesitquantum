@@ -16,7 +16,8 @@ dependencies:
   - target: rubygems/unicode-emoji
     constraint: ~> 4.3
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/unicode-display_width.json
+    source: https://rubygems.org/api/v2/rubygems/unicode-display_width/versions/3.3.0.json
+    basis: declared
 id: "unicode-display_width"
 name: "unicode-display_width"
 kind: "package"

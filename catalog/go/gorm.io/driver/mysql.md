@@ -102,6 +102,17 @@ scopes:
         evaluation:
           status: unresolved
           note: The v1.6.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: go/github.com/go-sql-driver/mysql
+    constraint: v1.8.1
+    usage: runtime
+    source: https://proxy.golang.org/gorm.io/driver/mysql/@v/v1.6.0.mod
+    basis: declared
+  - target: go/gorm.io/gorm
+    constraint: v1.30.0
+    usage: runtime
+    source: https://proxy.golang.org/gorm.io/driver/mysql/@v/v1.6.0.mod
+    basis: declared
 ---
 
 Check go-sql-driver/mysql for the effective algorithms.

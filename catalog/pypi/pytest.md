@@ -13,34 +13,106 @@ applicability:
 aliases: []
 registry: pypi/pytest
 dependencies:
+  - target: pypi/argcomplete
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/pytest/9.2.0/json
+    basis: declared
+  - target: pypi/asynctest
+    constraint: ; python_version < "3.11" and extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/pytest/9.2.0/json
+    basis: declared
+  - target: pypi/attrs
+    constraint: '>=23.1; extra == "dev"'
+    usage: possible
+    source: https://pypi.org/pypi/pytest/9.2.0/json
+    basis: declared
   - target: pypi/colorama
-    constraint: ">=0.4"
+    constraint: '>=0.4; sys_platform == "win32"'
+    usage: runtime
+    source: https://pypi.org/pypi/pytest/9.2.0/json
+    basis: declared
+  - target: pypi/coverage
+    constraint: '>=7.5; extra == "dev"'
     usage: possible
-    source: https://pypi.org/pypi/pytest/json
+    source: https://pypi.org/pypi/pytest/9.2.0/json
+    basis: declared
   - target: pypi/exceptiongroup
-    constraint: ">=1"
+    constraint: '>=1; python_version < "3.11"'
+    usage: runtime
+    source: https://pypi.org/pypi/pytest/9.2.0/json
+    basis: declared
+  - target: pypi/hypothesis
+    constraint: '>=6.75; extra == "dev"'
     usage: possible
-    source: https://pypi.org/pypi/pytest/json
+    source: https://pypi.org/pypi/pytest/9.2.0/json
+    basis: declared
   - target: pypi/iniconfig
     constraint: ">=2"
     usage: runtime
-    source: https://pypi.org/pypi/pytest/json
+    source: https://pypi.org/pypi/pytest/9.2.0/json
+    basis: declared
+  - target: pypi/mock
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/pytest/9.2.0/json
+    basis: declared
+  - target: pypi/numpy
+    constraint: '>=1.26; extra == "dev"'
+    usage: possible
+    source: https://pypi.org/pypi/pytest/9.2.0/json
+    basis: declared
   - target: pypi/packaging
     constraint: ">=24"
     usage: runtime
-    source: https://pypi.org/pypi/pytest/json
+    source: https://pypi.org/pypi/pytest/9.2.0/json
+    basis: declared
+  - target: pypi/pexpect
+    constraint: '>=4.9; extra == "dev"'
+    usage: possible
+    source: https://pypi.org/pypi/pytest/9.2.0/json
+    basis: declared
   - target: pypi/pluggy
     constraint: <2,>=1.6
     usage: runtime
-    source: https://pypi.org/pypi/pytest/json
+    source: https://pypi.org/pypi/pytest/9.2.0/json
+    basis: declared
   - target: pypi/pygments
     constraint: ">=2.15"
     usage: runtime
-    source: https://pypi.org/pypi/pytest/json
-  - target: pypi/tomli
-    constraint: ">=2"
+    source: https://pypi.org/pypi/pytest/9.2.0/json
+    basis: declared
+  - target: pypi/pytest-xdist
+    constraint: '>=3.5; extra == "dev"'
     usage: possible
-    source: https://pypi.org/pypi/pytest/json
+    source: https://pypi.org/pypi/pytest/9.2.0/json
+    basis: declared
+  - target: pypi/pyyaml
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/pytest/9.2.0/json
+    basis: declared
+  - target: pypi/requests
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/pytest/9.2.0/json
+    basis: declared
+  - target: pypi/setuptools
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/pytest/9.2.0/json
+    basis: declared
+  - target: pypi/tomli
+    constraint: '>=2; python_version < "3.11"'
+    usage: runtime
+    source: https://pypi.org/pypi/pytest/9.2.0/json
+    basis: declared
+  - target: pypi/xmlschema
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/pytest/9.2.0/json
+    basis: declared
 id: "pytest"
 name: "pytest"
 kind: "package"

@@ -16,11 +16,13 @@ dependencies:
   - target: crates/log
     constraint: ^0.4.17
     usage: possible
-    source: https://crates.io/api/v1/crates/aho-corasick/1.1.5/dependencies
+    source: https://index.crates.io/ah/o-/aho-corasick
+    basis: declared
   - target: crates/memchr
     constraint: ^2.4.0
     usage: possible
-    source: https://crates.io/api/v1/crates/aho-corasick/1.1.5/dependencies
+    source: https://index.crates.io/ah/o-/aho-corasick
+    basis: declared
 id: "aho-corasick"
 name: "aho-corasick"
 kind: "package"

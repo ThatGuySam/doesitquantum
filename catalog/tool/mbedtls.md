@@ -88,6 +88,7 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies: []
 ---
 
 Distinguish firmware verification from TLS certificate authentication.

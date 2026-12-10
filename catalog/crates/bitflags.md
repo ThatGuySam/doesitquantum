@@ -16,15 +16,18 @@ dependencies:
   - target: crates/arbitrary
     constraint: ^1.0
     usage: possible
-    source: https://crates.io/api/v1/crates/bitflags/2.13.2/dependencies
+    source: https://index.crates.io/bi/tf/bitflags
+    basis: declared
   - target: crates/bytemuck
     constraint: ^1.12
     usage: possible
-    source: https://crates.io/api/v1/crates/bitflags/2.13.2/dependencies
+    source: https://index.crates.io/bi/tf/bitflags
+    basis: declared
   - target: crates/serde_core
     constraint: ^1.0.228
     usage: possible
-    source: https://crates.io/api/v1/crates/bitflags/2.13.2/dependencies
+    source: https://index.crates.io/bi/tf/bitflags
+    basis: declared
 id: "bitflags"
 name: "bitflags"
 kind: "package"

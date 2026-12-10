@@ -102,6 +102,12 @@ scopes:
         evaluation:
           status: unresolved
           note: The 3.5.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: rubygems/net-http
+    constraint: ~> 0.5
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/faraday-net_http/versions/3.5.0.json
+    basis: declared
 ---
 
 Check net-http and Ruby OpenSSL for the effective algorithms.

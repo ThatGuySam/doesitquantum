@@ -15,36 +15,44 @@ registry: go/github.com/charmbracelet/bubbletea
 dependencies:
   - target: go/github.com/charmbracelet/lipgloss
     constraint: v1.1.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/charmbracelet/bubbletea/@v/v1.3.11.mod
+    basis: declared
   - target: go/github.com/charmbracelet/x/ansi
     constraint: v0.10.1
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/charmbracelet/bubbletea/@v/v1.3.11.mod
+    basis: declared
   - target: go/github.com/charmbracelet/x/term
     constraint: v0.2.1
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/charmbracelet/bubbletea/@v/v1.3.11.mod
+    basis: declared
   - target: go/github.com/erikgeiser/coninput
     constraint: v0.0.0-20211004153227-1c3628e74d0f
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/charmbracelet/bubbletea/@v/v1.3.11.mod
+    basis: declared
   - target: go/github.com/mattn/go-localereader
     constraint: v0.0.1
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/charmbracelet/bubbletea/@v/v1.3.11.mod
+    basis: declared
   - target: go/github.com/muesli/ansi
     constraint: v0.0.0-20230316100256-276c6243b2f6
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/charmbracelet/bubbletea/@v/v1.3.11.mod
+    basis: declared
   - target: go/github.com/muesli/cancelreader
     constraint: v0.2.2
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/charmbracelet/bubbletea/@v/v1.3.11.mod
+    basis: declared
   - target: go/golang.org/x/sys
     constraint: v0.36.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/charmbracelet/bubbletea/@v/v1.3.11.mod
+    basis: declared
 id: "github.com/charmbracelet/bubbletea"
 name: "github.com/charmbracelet/bubbletea"
 kind: "package"
@@ -62,7 +70,7 @@ key_exchange:
       title: "charmbracelet/bubbletea repository description"
       published: null
       accessed: "2026-12-03"
-      quote: "A powerful little TUI framework \U0001F3D7"
+      quote: "A powerful little TUI framework 🏗"
 signatures:
   status: "not-applicable"
   since_version: null
@@ -73,7 +81,7 @@ signatures:
       title: "charmbracelet/bubbletea repository description"
       published: null
       accessed: "2026-12-03"
-      quote: "A powerful little TUI framework \U0001F3D7"
+      quote: "A powerful little TUI framework 🏗"
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-03"
 confidence: "primary"

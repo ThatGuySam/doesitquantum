@@ -102,6 +102,17 @@ scopes:
         evaluation:
           status: unresolved
           note: The 0.19.3 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: pypi/botocore
+    constraint: <2.0a.0,>=1.37.4
+    usage: runtime
+    source: https://pypi.org/pypi/s3transfer/0.19.3/json
+    basis: declared
+  - target: pypi/botocore
+    constraint: '[crt]<2.0a.0,>=1.37.4; extra == "crt"'
+    usage: possible
+    source: https://pypi.org/pypi/s3transfer/0.19.3/json
+    basis: declared
 ---
 
 Check botocore or AWS CRT for the effective algorithms.

@@ -16,7 +16,8 @@ dependencies:
   - target: npm/balanced-match
     constraint: ^4.0.2
     usage: runtime
-    source: https://registry.npmjs.org/brace-expansion/latest
+    source: https://registry.npmjs.org/brace-expansion/5.1.4
+    basis: declared
 id: "brace-expansion"
 name: "brace-expansion"
 kind: "package"

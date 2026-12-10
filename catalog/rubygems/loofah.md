@@ -16,11 +16,13 @@ dependencies:
   - target: rubygems/crass
     constraint: ~> 1.0.2
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/loofah.json
+    source: https://rubygems.org/api/v2/rubygems/loofah/versions/2.25.3.json
+    basis: declared
   - target: rubygems/nokogiri
     constraint: ">= 1.19.5"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/loofah.json
+    source: https://rubygems.org/api/v2/rubygems/loofah/versions/2.25.3.json
+    basis: declared
 id: "loofah"
 name: "loofah"
 kind: "package"

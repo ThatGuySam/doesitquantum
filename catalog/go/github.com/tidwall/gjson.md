@@ -15,12 +15,14 @@ registry: go/github.com/tidwall/gjson
 dependencies:
   - target: go/github.com/tidwall/match
     constraint: v1.2.0
-    usage: possible
-    source: https://proxy.golang.org/github.com/tidwall/gjson/@v/v1.21.2.mod
+    usage: runtime
+    source: https://proxy.golang.org/github.com/tidwall/gjson/@v/v1.21.3.mod
+    basis: declared
   - target: go/github.com/tidwall/pretty
     constraint: v1.3.1
-    usage: possible
-    source: https://proxy.golang.org/github.com/tidwall/gjson/@v/v1.21.2.mod
+    usage: runtime
+    source: https://proxy.golang.org/github.com/tidwall/gjson/@v/v1.21.3.mod
+    basis: declared
 id: "github.com/tidwall/gjson"
 name: "github.com/tidwall/gjson"
 kind: "package"

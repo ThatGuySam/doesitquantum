@@ -12,7 +12,12 @@ applicability:
   reason: The documented operation does not open network connections or use public keys.
 aliases: []
 registry: rubygems/multi_json
-dependencies: []
+dependencies:
+  - target: rubygems/concurrent-ruby
+    constraint: ~> 1.2
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/multi_json/versions/1.21.2.json
+    basis: declared
 id: "multi_json"
 name: "multi_json"
 kind: "package"

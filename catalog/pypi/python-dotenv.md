@@ -14,9 +14,10 @@ aliases: []
 registry: pypi/python-dotenv
 dependencies:
   - target: pypi/click
-    constraint: ">=5.0"
+    constraint: '>=5.0; extra == "cli"'
     usage: possible
-    source: https://pypi.org/pypi/python-dotenv/json
+    source: https://pypi.org/pypi/python-dotenv/1.2.4/json
+    basis: declared
 id: "python-dotenv"
 name: "python-dotenv"
 kind: "package"

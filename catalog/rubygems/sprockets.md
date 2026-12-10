@@ -16,15 +16,18 @@ dependencies:
   - target: rubygems/concurrent-ruby
     constraint: ~> 1.1
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/sprockets.json
+    source: https://rubygems.org/api/v2/rubygems/sprockets/versions/4.4.1.json
+    basis: declared
   - target: rubygems/logger
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/sprockets.json
+    source: https://rubygems.org/api/v2/rubygems/sprockets/versions/4.4.1.json
+    basis: declared
   - target: rubygems/rack
     constraint: ">= 2.2.4, < 4"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/sprockets.json
+    source: https://rubygems.org/api/v2/rubygems/sprockets/versions/4.4.1.json
+    basis: declared
 id: "sprockets"
 name: "sprockets"
 kind: "package"

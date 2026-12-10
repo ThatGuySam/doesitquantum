@@ -16,7 +16,8 @@ dependencies:
   - target: rubygems/domain_name
     constraint: ~> 0.5
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/http-cookie.json
+    source: https://rubygems.org/api/v2/rubygems/http-cookie/versions/1.1.6.json
+    basis: declared
 id: "http-cookie"
 name: "http-cookie"
 kind: "package"

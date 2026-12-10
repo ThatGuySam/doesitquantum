@@ -16,15 +16,18 @@ dependencies:
   - target: crates/cfg-if
     constraint: ^1
     usage: runtime
-    source: https://crates.io/api/v1/crates/sha2/0.11.3/dependencies
+    source: https://index.crates.io/sh/a2/sha2
+    basis: declared
   - target: crates/cpufeatures
     constraint: ^0.3
     usage: possible
-    source: https://crates.io/api/v1/crates/sha2/0.11.3/dependencies
+    source: https://index.crates.io/sh/a2/sha2
+    basis: declared
   - target: crates/digest
     constraint: ^0.11
     usage: runtime
-    source: https://crates.io/api/v1/crates/sha2/0.11.3/dependencies
+    source: https://index.crates.io/sh/a2/sha2
+    basis: declared
 id: "sha2"
 name: "sha2"
 kind: "package"

@@ -15,12 +15,14 @@ registry: go/github.com/stretchr/testify
 dependencies:
   - target: go/github.com/stretchr/objx
     constraint: v0.5.3
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/stretchr/testify/@v/v1.12.1.mod
+    basis: declared
   - target: go/go.yaml.in/yaml/v3
     constraint: v3.0.5
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/stretchr/testify/@v/v1.12.1.mod
+    basis: declared
 id: "github.com/stretchr/testify"
 name: "github.com/stretchr/testify"
 kind: "package"

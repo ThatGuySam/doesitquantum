@@ -15,40 +15,49 @@ registry: go/go.opentelemetry.io/otel
 dependencies:
   - target: go/github.com/cespare/xxhash/v2
     constraint: v2.3.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/go.opentelemetry.io/otel/@v/v1.48.0.mod
+    basis: declared
   - target: go/github.com/go-logr/logr
     constraint: v1.4.4
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/go.opentelemetry.io/otel/@v/v1.48.0.mod
+    basis: declared
   - target: go/github.com/go-logr/stdr
     constraint: v1.2.2
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/go.opentelemetry.io/otel/@v/v1.48.0.mod
+    basis: declared
   - target: go/github.com/google/go-cmp
     constraint: v0.7.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/go.opentelemetry.io/otel/@v/v1.48.0.mod
+    basis: declared
   - target: go/github.com/stretchr/testify
     constraint: v1.12.1
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/go.opentelemetry.io/otel/@v/v1.48.0.mod
+    basis: declared
   - target: go/go.opentelemetry.io/auto/sdk
     constraint: v1.2.2
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/go.opentelemetry.io/otel/@v/v1.48.0.mod
+    basis: declared
   - target: go/go.opentelemetry.io/otel/log
     constraint: v1.48.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/go.opentelemetry.io/otel/@v/v1.48.0.mod
+    basis: declared
   - target: go/go.opentelemetry.io/otel/metric
     constraint: v1.48.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/go.opentelemetry.io/otel/@v/v1.48.0.mod
+    basis: declared
   - target: go/go.opentelemetry.io/otel/trace
     constraint: v1.48.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/go.opentelemetry.io/otel/@v/v1.48.0.mod
+    basis: declared
 id: "go.opentelemetry.io/otel"
 name: "go.opentelemetry.io/otel"
 kind: "package"

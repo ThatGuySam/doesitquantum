@@ -16,7 +16,8 @@ dependencies:
   - target: rubygems/bigdecimal
     constraint: ">= 3.1, < 5"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/multi_xml.json
+    source: https://rubygems.org/api/v2/rubygems/multi_xml/versions/0.9.1.json
+    basis: declared
 id: "multi_xml"
 name: "multi_xml"
 kind: "package"

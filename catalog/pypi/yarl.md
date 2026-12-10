@@ -16,15 +16,18 @@ dependencies:
   - target: pypi/idna
     constraint: ">=2.0"
     usage: runtime
-    source: https://pypi.org/pypi/yarl/json
+    source: https://pypi.org/pypi/yarl/1.25.1/json
+    basis: declared
   - target: pypi/multidict
     constraint: ">=4.0"
     usage: runtime
-    source: https://pypi.org/pypi/yarl/json
+    source: https://pypi.org/pypi/yarl/1.25.1/json
+    basis: declared
   - target: pypi/propcache
     constraint: ">=0.2.1"
     usage: runtime
-    source: https://pypi.org/pypi/yarl/json
+    source: https://pypi.org/pypi/yarl/1.25.1/json
+    basis: declared
 id: "yarl"
 name: "yarl"
 kind: "package"

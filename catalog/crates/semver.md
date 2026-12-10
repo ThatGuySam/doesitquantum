@@ -16,11 +16,13 @@ dependencies:
   - target: crates/serde
     constraint: ^1.0.220
     usage: possible
-    source: https://crates.io/api/v1/crates/semver/1.0.28/dependencies
+    source: https://index.crates.io/se/mv/semver
+    basis: declared
   - target: crates/serde_core
     constraint: ^1.0.220
     usage: possible
-    source: https://crates.io/api/v1/crates/semver/1.0.28/dependencies
+    source: https://index.crates.io/se/mv/semver
+    basis: declared
 id: "semver"
 name: "semver"
 kind: "package"

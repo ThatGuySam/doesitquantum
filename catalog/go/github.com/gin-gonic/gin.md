@@ -81,6 +81,82 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: go/github.com/bytedance/sonic
+    constraint: v1.15.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/gin-gonic/gin/@v/v1.12.0.mod
+    basis: declared
+  - target: go/github.com/gin-contrib/sse
+    constraint: v1.1.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/gin-gonic/gin/@v/v1.12.0.mod
+    basis: declared
+  - target: go/github.com/go-playground/validator/v10
+    constraint: v10.30.1
+    usage: runtime
+    source: https://proxy.golang.org/github.com/gin-gonic/gin/@v/v1.12.0.mod
+    basis: declared
+  - target: go/github.com/goccy/go-json
+    constraint: v0.10.5
+    usage: runtime
+    source: https://proxy.golang.org/github.com/gin-gonic/gin/@v/v1.12.0.mod
+    basis: declared
+  - target: go/github.com/goccy/go-yaml
+    constraint: v1.19.2
+    usage: runtime
+    source: https://proxy.golang.org/github.com/gin-gonic/gin/@v/v1.12.0.mod
+    basis: declared
+  - target: go/github.com/json-iterator/go
+    constraint: v1.1.12
+    usage: runtime
+    source: https://proxy.golang.org/github.com/gin-gonic/gin/@v/v1.12.0.mod
+    basis: declared
+  - target: go/github.com/mattn/go-isatty
+    constraint: v0.0.20
+    usage: runtime
+    source: https://proxy.golang.org/github.com/gin-gonic/gin/@v/v1.12.0.mod
+    basis: declared
+  - target: go/github.com/modern-go/reflect2
+    constraint: v1.0.2
+    usage: runtime
+    source: https://proxy.golang.org/github.com/gin-gonic/gin/@v/v1.12.0.mod
+    basis: declared
+  - target: go/github.com/pelletier/go-toml/v2
+    constraint: v2.2.4
+    usage: runtime
+    source: https://proxy.golang.org/github.com/gin-gonic/gin/@v/v1.12.0.mod
+    basis: declared
+  - target: go/github.com/quic-go/quic-go
+    constraint: v0.59.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/gin-gonic/gin/@v/v1.12.0.mod
+    basis: declared
+  - target: go/github.com/stretchr/testify
+    constraint: v1.11.1
+    usage: runtime
+    source: https://proxy.golang.org/github.com/gin-gonic/gin/@v/v1.12.0.mod
+    basis: declared
+  - target: go/github.com/ugorji/go/codec
+    constraint: v1.3.1
+    usage: runtime
+    source: https://proxy.golang.org/github.com/gin-gonic/gin/@v/v1.12.0.mod
+    basis: declared
+  - target: go/go.mongodb.org/mongo-driver/v2
+    constraint: v2.5.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/gin-gonic/gin/@v/v1.12.0.mod
+    basis: declared
+  - target: go/golang.org/x/net
+    constraint: v0.51.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/gin-gonic/gin/@v/v1.12.0.mod
+    basis: declared
+  - target: go/google.golang.org/protobuf
+    constraint: v1.36.10
+    usage: runtime
+    source: https://proxy.golang.org/github.com/gin-gonic/gin/@v/v1.12.0.mod
+    basis: declared
 ---
 
 Check Go net/http and crypto/tls when serving TLS for the effective algorithms.

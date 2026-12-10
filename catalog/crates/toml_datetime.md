@@ -16,7 +16,8 @@ dependencies:
   - target: crates/serde_core
     constraint: ^1.0.228
     usage: possible
-    source: https://crates.io/api/v1/crates/toml_datetime/1.1.3+spec-1.1.0/dependencies
+    source: https://index.crates.io/to/ml/toml_datetime
+    basis: declared
 id: "toml_datetime"
 name: "toml_datetime"
 kind: "package"

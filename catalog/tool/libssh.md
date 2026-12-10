@@ -93,8 +93,7 @@ scopes:
       - role: client
         capability: signatures
         status: not-pq
-        note: The 0.12.0 protocol algorithm tables use classical SSH host and public-key authentication signatures. This includes security-key variants
-          of the classical schemes.
+        note: The 0.12.0 protocol algorithm tables use classical SSH host and public-key authentication signatures. This includes security-key variants of the classical schemes.
         basis: primary
         since_version: null
         algorithm: Ed25519, ECDSA, RSA
@@ -112,8 +111,7 @@ scopes:
       - role: server
         capability: signatures
         status: not-pq
-        note: The 0.12.0 protocol algorithm tables use classical SSH host and public-key authentication signatures. This includes security-key variants
-          of the classical schemes.
+        note: The 0.12.0 protocol algorithm tables use classical SSH host and public-key authentication signatures. This includes security-key variants of the classical schemes.
         basis: primary
         since_version: null
         algorithm: Ed25519, ECDSA, RSA
@@ -123,6 +121,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: tool/openssl
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/libssh.json
+    basis: declared
 ---
 
 libssh 0.12.0 prefers hybrid post-quantum key exchange when an SSH client and server offer a compatible algorithm.

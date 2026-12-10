@@ -16,15 +16,18 @@ dependencies:
   - target: crates/critical-section
     constraint: ^1.1.3
     usage: possible
-    source: https://crates.io/api/v1/crates/once_cell/1.21.4/dependencies
+    source: https://index.crates.io/on/ce/once_cell
+    basis: declared
   - target: crates/parking_lot_core
     constraint: ^0.9.10
     usage: possible
-    source: https://crates.io/api/v1/crates/once_cell/1.21.4/dependencies
+    source: https://index.crates.io/on/ce/once_cell
+    basis: declared
   - target: crates/portable-atomic
     constraint: ^1.8
     usage: possible
-    source: https://crates.io/api/v1/crates/once_cell/1.21.4/dependencies
+    source: https://index.crates.io/on/ce/once_cell
+    basis: declared
 id: "once_cell"
 name: "once_cell"
 kind: "package"

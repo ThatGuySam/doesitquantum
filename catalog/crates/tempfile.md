@@ -16,23 +16,28 @@ dependencies:
   - target: crates/fastrand
     constraint: ^2.1.1
     usage: runtime
-    source: https://crates.io/api/v1/crates/tempfile/3.27.0/dependencies
+    source: https://index.crates.io/te/mp/tempfile
+    basis: declared
   - target: crates/getrandom
     constraint: ">=0.3.0, <0.5"
     usage: possible
-    source: https://crates.io/api/v1/crates/tempfile/3.27.0/dependencies
+    source: https://index.crates.io/te/mp/tempfile
+    basis: declared
   - target: crates/once_cell
     constraint: ^1.19.0
     usage: runtime
-    source: https://crates.io/api/v1/crates/tempfile/3.27.0/dependencies
+    source: https://index.crates.io/te/mp/tempfile
+    basis: declared
   - target: crates/rustix
     constraint: ^1.1.4
     usage: possible
-    source: https://crates.io/api/v1/crates/tempfile/3.27.0/dependencies
+    source: https://index.crates.io/te/mp/tempfile
+    basis: declared
   - target: crates/windows-sys
     constraint: ">=0.52, <0.62"
     usage: possible
-    source: https://crates.io/api/v1/crates/tempfile/3.27.0/dependencies
+    source: https://index.crates.io/te/mp/tempfile
+    basis: declared
 id: "tempfile"
 name: "tempfile"
 kind: "package"

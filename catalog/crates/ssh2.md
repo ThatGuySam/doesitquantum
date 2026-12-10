@@ -102,6 +102,27 @@ scopes:
         evaluation:
           status: unresolved
           note: The 0.9.7 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: crates/bitflags
+    constraint: ^2
+    usage: runtime
+    source: https://index.crates.io/ss/h2/ssh2
+    basis: declared
+  - target: crates/libc
+    constraint: ^0.2
+    usage: runtime
+    source: https://index.crates.io/ss/h2/ssh2
+    basis: declared
+  - target: crates/libssh2-sys
+    constraint: ^0.3.4
+    usage: runtime
+    source: https://index.crates.io/ss/h2/ssh2
+    basis: declared
+  - target: crates/parking_lot
+    constraint: ^0.12
+    usage: runtime
+    source: https://index.crates.io/ss/h2/ssh2
+    basis: declared
 ---
 
 Check libssh2 and its crypto backend for the effective algorithms.

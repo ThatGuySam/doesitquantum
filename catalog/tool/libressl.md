@@ -103,6 +103,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: homebrew/ca-certificates
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/libressl.json
+    basis: declared
 ---
 
 Check whether the application uses libtls or configures libssl directly.

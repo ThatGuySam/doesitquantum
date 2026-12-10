@@ -102,6 +102,72 @@ scopes:
         evaluation:
           status: unresolved
           note: Check the OpenSSL version loaded by the Python interpreter and the effective SSLContext.
+dependencies:
+  - target: pypi/aiodns
+    constraint: '>=3.3.0; (sys_platform != "android" and sys_platform != "ios") and extra == "speedups"'
+    usage: possible
+    source: https://pypi.org/pypi/aiohttp/3.14.5/json
+    basis: declared
+  - target: pypi/aiohappyeyeballs
+    constraint: ">=2.5.0"
+    usage: runtime
+    source: https://pypi.org/pypi/aiohttp/3.14.5/json
+    basis: declared
+  - target: pypi/aiosignal
+    constraint: ">=1.4.0"
+    usage: runtime
+    source: https://pypi.org/pypi/aiohttp/3.14.5/json
+    basis: declared
+  - target: pypi/async-timeout
+    constraint: <6.0,>=4.0; python_version < "3.11"
+    usage: runtime
+    source: https://pypi.org/pypi/aiohttp/3.14.5/json
+    basis: declared
+  - target: pypi/attrs
+    constraint: ">=17.3.0"
+    usage: runtime
+    source: https://pypi.org/pypi/aiohttp/3.14.5/json
+    basis: declared
+  - target: pypi/backports-zstd
+    constraint: ; (platform_python_implementation == "CPython" and python_version < "3.14" and sys_platform != "android" and sys_platform != "ios") and extra == "speedups"
+    usage: possible
+    source: https://pypi.org/pypi/aiohttp/3.14.5/json
+    basis: declared
+  - target: pypi/brotli
+    constraint: '>=1.2; (platform_python_implementation == "CPython" and sys_platform != "android" and sys_platform != "ios") and extra == "speedups"'
+    usage: possible
+    source: https://pypi.org/pypi/aiohttp/3.14.5/json
+    basis: declared
+  - target: pypi/brotlicffi
+    constraint: '>=1.2; platform_python_implementation != "CPython" and extra == "speedups"'
+    usage: possible
+    source: https://pypi.org/pypi/aiohttp/3.14.5/json
+    basis: declared
+  - target: pypi/frozenlist
+    constraint: ">=1.1.1"
+    usage: runtime
+    source: https://pypi.org/pypi/aiohttp/3.14.5/json
+    basis: declared
+  - target: pypi/multidict
+    constraint: <8.0,>=4.5
+    usage: runtime
+    source: https://pypi.org/pypi/aiohttp/3.14.5/json
+    basis: declared
+  - target: pypi/propcache
+    constraint: ">=0.2.0"
+    usage: runtime
+    source: https://pypi.org/pypi/aiohttp/3.14.5/json
+    basis: declared
+  - target: pypi/typing-extensions
+    constraint: '>=4.4; python_version < "3.13"'
+    usage: runtime
+    source: https://pypi.org/pypi/aiohttp/3.14.5/json
+    basis: declared
+  - target: pypi/yarl
+    constraint: <2.0,>=1.25.1
+    usage: runtime
+    source: https://pypi.org/pypi/aiohttp/3.14.5/json
+    basis: declared
 ---
 
 Check asyncio and Python ssl for the effective algorithms.

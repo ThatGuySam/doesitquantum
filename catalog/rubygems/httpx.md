@@ -81,6 +81,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: rubygems/http-2
+    constraint: ">= 1.3.1"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/httpx/versions/1.9.3.json
+    basis: declared
 ---
 
 Check Ruby OpenSSL for the effective algorithms.

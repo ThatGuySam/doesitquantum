@@ -129,6 +129,17 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: go/github.com/cloudflare/circl
+    constraint: v1.6.3
+    usage: runtime
+    source: https://proxy.golang.org/github.com/!proton!mail/go-crypto/@v/v1.5.2.mod
+    basis: declared
+  - target: go/golang.org/x/crypto
+    constraint: v0.41.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/!proton!mail/go-crypto/@v/v1.5.2.mod
+    basis: declared
 ---
 
 Version 1.5.0 adds opt-in OpenPGP ML-KEM, ML-DSA and SLH-DSA.

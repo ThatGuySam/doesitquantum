@@ -16,15 +16,18 @@ dependencies:
   - target: rubygems/base64
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/jwt-eddsa.json
+    source: https://rubygems.org/api/v2/rubygems/jwt-eddsa/versions/2.0.0.json
+    basis: declared
   - target: rubygems/ed25519
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/jwt-eddsa.json
+    source: https://rubygems.org/api/v2/rubygems/jwt-eddsa/versions/2.0.0.json
+    basis: declared
   - target: rubygems/jwt
     constraint: ">= 2.9.0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/jwt-eddsa.json
+    source: https://rubygems.org/api/v2/rubygems/jwt-eddsa/versions/2.0.0.json
+    basis: declared
 id: "jwt-eddsa"
 name: "jwt-eddsa"
 kind: "package"

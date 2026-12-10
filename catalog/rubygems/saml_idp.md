@@ -16,27 +16,33 @@ dependencies:
   - target: rubygems/activesupport
     constraint: ">= 5.2"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/saml_idp.json
+    source: https://rubygems.org/api/v2/rubygems/saml_idp/versions/1.0.0.json
+    basis: declared
   - target: rubygems/builder
     constraint: ">= 3.0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/saml_idp.json
+    source: https://rubygems.org/api/v2/rubygems/saml_idp/versions/1.0.0.json
+    basis: declared
   - target: rubygems/nokogiri
     constraint: ">= 1.6.2"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/saml_idp.json
+    source: https://rubygems.org/api/v2/rubygems/saml_idp/versions/1.0.0.json
+    basis: declared
   - target: rubygems/ostruct
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/saml_idp.json
+    source: https://rubygems.org/api/v2/rubygems/saml_idp/versions/1.0.0.json
+    basis: declared
   - target: rubygems/rexml
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/saml_idp.json
+    source: https://rubygems.org/api/v2/rubygems/saml_idp/versions/1.0.0.json
+    basis: declared
   - target: rubygems/xmlenc
     constraint: ">= 0.7.1"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/saml_idp.json
+    source: https://rubygems.org/api/v2/rubygems/saml_idp/versions/1.0.0.json
+    basis: declared
 id: "saml_idp"
 name: "saml_idp"
 kind: "package"

@@ -88,6 +88,32 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: rubygems/actionpack
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/actioncable/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/activesupport
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/actioncable/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/nio4r
+    constraint: ~> 2.0
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/actioncable/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/websocket-driver
+    constraint: ">= 0.6.1"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/actioncable/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/zeitwerk
+    constraint: ~> 2.6
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/actioncable/versions/8.1.4.1.json
+    basis: declared
 ---
 
 Check configured WebSocket server and client adapters for the effective algorithms.

@@ -17,8 +17,9 @@ registry: go/gopkg.in/yaml.v3
 dependencies:
   - target: go/gopkg.in/check.v1
     constraint: v0.0.0-20161208181325-20d25e280405
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/gopkg.in/yaml.v3/@v/v3.0.1.mod
+    basis: declared
 id: gopkg.in/yaml
 name: Go YAML
 kind: package

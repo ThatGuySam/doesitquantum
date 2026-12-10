@@ -16,39 +16,48 @@ dependencies:
   - target: rubygems/actionview
     constraint: = 8.1.4.1
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/actionpack.json
+    source: https://rubygems.org/api/v2/rubygems/actionpack/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/activesupport
     constraint: = 8.1.4.1
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/actionpack.json
+    source: https://rubygems.org/api/v2/rubygems/actionpack/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/nokogiri
     constraint: ">= 1.8.5"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/actionpack.json
+    source: https://rubygems.org/api/v2/rubygems/actionpack/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/rack
     constraint: ">= 2.2.4"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/actionpack.json
+    source: https://rubygems.org/api/v2/rubygems/actionpack/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/rack-session
     constraint: ">= 1.0.1"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/actionpack.json
+    source: https://rubygems.org/api/v2/rubygems/actionpack/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/rack-test
     constraint: ">= 0.6.3"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/actionpack.json
+    source: https://rubygems.org/api/v2/rubygems/actionpack/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/rails-dom-testing
     constraint: ~> 2.2
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/actionpack.json
+    source: https://rubygems.org/api/v2/rubygems/actionpack/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/rails-html-sanitizer
     constraint: ~> 1.6
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/actionpack.json
+    source: https://rubygems.org/api/v2/rubygems/actionpack/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/useragent
     constraint: ~> 0.16
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/actionpack.json
+    source: https://rubygems.org/api/v2/rubygems/actionpack/versions/8.1.4.1.json
+    basis: declared
 id: "actionpack"
 name: "actionpack"
 kind: "package"

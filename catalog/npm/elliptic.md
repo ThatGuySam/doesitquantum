@@ -93,6 +93,42 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: npm/bn.js
+    constraint: ^4.11.9
+    usage: runtime
+    source: https://registry.npmjs.org/elliptic/6.6.1
+    basis: declared
+  - target: npm/brorand
+    constraint: ^1.1.0
+    usage: runtime
+    source: https://registry.npmjs.org/elliptic/6.6.1
+    basis: declared
+  - target: npm/hash.js
+    constraint: ^1.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/elliptic/6.6.1
+    basis: declared
+  - target: npm/hmac-drbg
+    constraint: ^1.0.1
+    usage: runtime
+    source: https://registry.npmjs.org/elliptic/6.6.1
+    basis: declared
+  - target: npm/inherits
+    constraint: ^2.0.4
+    usage: runtime
+    source: https://registry.npmjs.org/elliptic/6.6.1
+    basis: declared
+  - target: npm/minimalistic-assert
+    constraint: ^1.0.1
+    usage: runtime
+    source: https://registry.npmjs.org/elliptic/6.6.1
+    basis: declared
+  - target: npm/minimalistic-crypto-utils
+    constraint: ^1.0.1
+    usage: runtime
+    source: https://registry.npmjs.org/elliptic/6.6.1
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

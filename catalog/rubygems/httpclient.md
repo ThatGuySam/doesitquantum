@@ -81,6 +81,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: rubygems/mutex_m
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/httpclient/versions/2.11.0.json
+    basis: declared
 ---
 
 Check Ruby OpenSSL for the effective algorithms.

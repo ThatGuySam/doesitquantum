@@ -130,6 +130,142 @@ scopes:
         evaluation:
           status: unresolved
           note: The 0.14.9 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: crates/async-trait
+    constraint: ^0.1.13
+    usage: possible
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/axum
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/base64
+    constraint: ^0.22
+    usage: runtime
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/bytes
+    constraint: ^1.0
+    usage: runtime
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/flate2
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/h2
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/http
+    constraint: ^1.1.0
+    usage: runtime
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/http-body
+    constraint: ^1
+    usage: runtime
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/http-body-util
+    constraint: ^0.1
+    usage: runtime
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/hyper
+    constraint: ^1.10
+    usage: possible
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/hyper-timeout
+    constraint: ^0.5
+    usage: possible
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/hyper-util
+    constraint: ^0.1.11
+    usage: possible
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/percent-encoding
+    constraint: ^2.1
+    usage: runtime
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/pin-project
+    constraint: ^1.0.11
+    usage: runtime
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/rustls-native-certs
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/socket2
+    constraint: ^0.6
+    usage: possible
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/sync_wrapper
+    constraint: ^1.0.2
+    usage: runtime
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/tokio
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/tokio-rustls
+    constraint: ^0.26.1
+    usage: possible
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/tokio-stream
+    constraint: ^0.1.16
+    usage: runtime
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/tokio-util
+    constraint: ^0.7
+    usage: runtime
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/tower
+    constraint: ^0.5
+    usage: possible
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/tower-layer
+    constraint: ^0.3
+    usage: runtime
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/tower-service
+    constraint: ^0.3
+    usage: runtime
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/tracing
+    constraint: ^0.1
+    usage: runtime
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/webpki-roots
+    constraint: ^1.0.10
+    usage: possible
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
+  - target: crates/zstd
+    constraint: ^0.14.3
+    usage: possible
+    source: https://index.crates.io/to/ni/tonic
+    basis: declared
 ---
 
 Check rustls when TLS features are enabled for the effective algorithms.

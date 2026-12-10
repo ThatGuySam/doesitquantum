@@ -16,7 +16,8 @@ dependencies:
   - target: rubygems/activesupport
     constraint: = 8.1.4.1
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/activemodel.json
+    source: https://rubygems.org/api/v2/rubygems/activemodel/versions/8.1.4.1.json
+    basis: declared
 id: "activemodel"
 name: "activemodel"
 kind: "package"

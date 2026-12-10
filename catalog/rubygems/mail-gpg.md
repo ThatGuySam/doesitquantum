@@ -50,15 +50,13 @@ scope_sources:
     title: RubyGems publisher metadata for mail-gpg
     published: null
     accessed: '2026-12-03'
-    quote: GPG/MIME encryption plugin for the Ruby Mail Library This tiny gem adds GPG capabilities to Mail::Message and ActionMailer::Base. Because privacy
-      matters.
+    quote: GPG/MIME encryption plugin for the Ruby Mail Library This tiny gem adds GPG capabilities to Mail::Message and ActionMailer::Base. Because privacy matters.
     id: key-exchange-1
   - url: https://rubygems.org/api/v1/gems/mail-gpg.json
     title: RubyGems publisher metadata for mail-gpg
     published: null
     accessed: '2026-12-03'
-    quote: GPG/MIME encryption plugin for the Ruby Mail Library This tiny gem adds GPG capabilities to Mail::Message and ActionMailer::Base. Because privacy
-      matters.
+    quote: GPG/MIME encryption plugin for the Ruby Mail Library This tiny gem adds GPG capabilities to Mail::Message and ActionMailer::Base. Because privacy matters.
     id: signatures-1
   - id: registry-1
     url: https://rubygems.org/api/v2/rubygems/mail-gpg/versions/0.4.6.json
@@ -119,6 +117,17 @@ scopes:
         evaluation:
           status: unresolved
           note: The 0.4.6 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: rubygems/gpgme
+    constraint: ~> 2.0, >= 2.0.2
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/mail-gpg/versions/0.4.6.json
+    basis: declared
+  - target: rubygems/mail
+    constraint: ~> 2.5, >= 2.5.3
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/mail-gpg/versions/0.4.6.json
+    basis: declared
 ---
 
 Check GPGME and installed GnuPG for the effective algorithms.

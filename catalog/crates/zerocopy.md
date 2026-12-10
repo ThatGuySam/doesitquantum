@@ -16,7 +16,8 @@ dependencies:
   - target: crates/zerocopy-derive
     constraint: =0.8.66
     usage: possible
-    source: https://crates.io/api/v1/crates/zerocopy/0.8.66/dependencies
+    source: https://index.crates.io/ze/ro/zerocopy
+    basis: declared
 id: "zerocopy"
 name: "zerocopy"
 kind: "package"

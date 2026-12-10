@@ -177,6 +177,47 @@ scopes:
         evaluation:
           status: unresolved
           note: The 3.5.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: pypi/cryptography
+    constraint: '>=3.4.0; extra == "cryptography"'
+    usage: possible
+    source: https://pypi.org/pypi/python-jose/3.5.0/json
+    basis: declared
+  - target: pypi/ecdsa
+    constraint: "!=0.15"
+    usage: runtime
+    source: https://pypi.org/pypi/python-jose/3.5.0/json
+    basis: declared
+  - target: pypi/pyasn1
+    constraint: ">=0.5.0"
+    usage: runtime
+    source: https://pypi.org/pypi/python-jose/3.5.0/json
+    basis: declared
+  - target: pypi/pycrypto
+    constraint: <2.7.0,>=2.6.0; extra == "pycrypto"
+    usage: possible
+    source: https://pypi.org/pypi/python-jose/3.5.0/json
+    basis: declared
+  - target: pypi/pycryptodome
+    constraint: <4.0.0,>=3.3.1; extra == "pycryptodome"
+    usage: possible
+    source: https://pypi.org/pypi/python-jose/3.5.0/json
+    basis: declared
+  - target: pypi/pytest
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/python-jose/3.5.0/json
+    basis: declared
+  - target: pypi/pytest-cov
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/python-jose/3.5.0/json
+    basis: declared
+  - target: pypi/rsa
+    constraint: "!=4.1.1,!=4.4,<5.0,>=4.0"
+    usage: runtime
+    source: https://pypi.org/pypi/python-jose/3.5.0/json
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

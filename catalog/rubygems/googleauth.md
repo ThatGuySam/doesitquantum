@@ -84,6 +84,42 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: rubygems/faraday
+    constraint: ">= 1.0, < 3.a"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/googleauth/versions/1.17.10.json
+    basis: declared
+  - target: rubygems/google-cloud-env
+    constraint: ~> 2.2
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/googleauth/versions/1.17.10.json
+    basis: declared
+  - target: rubygems/google-logging-utils
+    constraint: ~> 0.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/googleauth/versions/1.17.10.json
+    basis: declared
+  - target: rubygems/jwt
+    constraint: ">= 1.4, < 4.0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/googleauth/versions/1.17.10.json
+    basis: declared
+  - target: rubygems/os
+    constraint: ">= 0.9, < 2.0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/googleauth/versions/1.17.10.json
+    basis: declared
+  - target: rubygems/pstore
+    constraint: ~> 0.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/googleauth/versions/1.17.10.json
+    basis: declared
+  - target: rubygems/signet
+    constraint: ">= 0.16, < 2.a"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/googleauth/versions/1.17.10.json
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

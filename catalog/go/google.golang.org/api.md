@@ -81,6 +81,102 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: go/cloud.google.com/go/auth
+    constraint: v0.24.1-0.20261001053825-dbc26066f70a
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod
+    basis: declared
+  - target: go/cloud.google.com/go/auth/oauth2adapt
+    constraint: v0.3.1
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod
+    basis: declared
+  - target: go/cloud.google.com/go/compute/metadata
+    constraint: v0.10.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod
+    basis: declared
+  - target: go/github.com/google/go-cmp
+    constraint: v0.7.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod
+    basis: declared
+  - target: go/github.com/google/s2a-go
+    constraint: v0.1.11
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod
+    basis: declared
+  - target: go/github.com/google/uuid
+    constraint: v1.6.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod
+    basis: declared
+  - target: go/github.com/googleapis/enterprise-certificate-proxy
+    constraint: v0.3.25
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod
+    basis: declared
+  - target: go/github.com/googleapis/gax-go/v2
+    constraint: v2.27.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod
+    basis: declared
+  - target: go/go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc
+    constraint: v0.67.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod
+    basis: declared
+  - target: go/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp
+    constraint: v0.69.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod
+    basis: declared
+  - target: go/golang.org/x/mod
+    constraint: v0.43.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod
+    basis: declared
+  - target: go/golang.org/x/net
+    constraint: v0.63.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod
+    basis: declared
+  - target: go/golang.org/x/oauth2
+    constraint: v0.38.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod
+    basis: declared
+  - target: go/golang.org/x/sync
+    constraint: v0.25.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod
+    basis: declared
+  - target: go/golang.org/x/time
+    constraint: v0.16.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod
+    basis: declared
+  - target: go/google.golang.org/genproto/googleapis/bytestream
+    constraint: v0.0.0-20261118221215-c8830f628b3f
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod
+    basis: declared
+  - target: go/google.golang.org/genproto/googleapis/rpc
+    constraint: v0.0.0-20261118221215-c8830f628b3f
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod
+    basis: declared
+  - target: go/google.golang.org/grpc
+    constraint: v1.85.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod
+    basis: declared
+  - target: go/google.golang.org/protobuf
+    constraint: v1.36.12
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/api/@v/v0.317.0.mod
+    basis: declared
 ---
 
 Check Go net/http or gRPC TLS for the effective algorithms.

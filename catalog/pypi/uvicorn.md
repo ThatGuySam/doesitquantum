@@ -110,6 +110,47 @@ scopes:
         evaluation:
           status: unresolved
           note: The named provider is Python ssl. Verify the linked OpenSSL version and the chosen SSLContext.
+dependencies:
+  - target: pypi/click
+    constraint: ">=7.0"
+    usage: runtime
+    source: https://pypi.org/pypi/uvicorn/0.56.0/json
+    basis: declared
+  - target: pypi/h11
+    constraint: ">=0.8"
+    usage: runtime
+    source: https://pypi.org/pypi/uvicorn/0.56.0/json
+    basis: declared
+  - target: pypi/httptools
+    constraint: '>=0.8.0; extra == "standard"'
+    usage: possible
+    source: https://pypi.org/pypi/uvicorn/0.56.0/json
+    basis: declared
+  - target: pypi/python-dotenv
+    constraint: '>=0.13; extra == "standard"'
+    usage: possible
+    source: https://pypi.org/pypi/uvicorn/0.56.0/json
+    basis: declared
+  - target: pypi/pyyaml
+    constraint: '>=5.1; extra == "standard"'
+    usage: possible
+    source: https://pypi.org/pypi/uvicorn/0.56.0/json
+    basis: declared
+  - target: pypi/uvloop
+    constraint: '>=0.15.1; (sys_platform != "win32" and (sys_platform != "cygwin" and platform_python_implementation != "PyPy")) and extra == "standard"'
+    usage: possible
+    source: https://pypi.org/pypi/uvicorn/0.56.0/json
+    basis: declared
+  - target: pypi/watchfiles
+    constraint: '>=0.20; extra == "standard"'
+    usage: possible
+    source: https://pypi.org/pypi/uvicorn/0.56.0/json
+    basis: declared
+  - target: pypi/websockets
+    constraint: '>=13.0; extra == "standard"'
+    usage: possible
+    source: https://pypi.org/pypi/uvicorn/0.56.0/json
+    basis: declared
 ---
 
 Check Python ssl and linked OpenSSL for the effective algorithms.

@@ -16,11 +16,13 @@ dependencies:
   - target: npm/@smithy/signature-v4a
     constraint: ^3.6.2
     usage: runtime
-    source: https://registry.npmjs.org/@aws-sdk%2Fsignature-v4a/latest
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4a/3.1138.0
+    basis: declared
   - target: npm/tslib
     constraint: ^2.6.2
     usage: runtime
-    source: https://registry.npmjs.org/@aws-sdk%2Fsignature-v4a/latest
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4a/3.1138.0
+    basis: declared
 id: "@aws-sdk/signature-v4a"
 name: "@aws-sdk/signature-v4a"
 kind: "package"

@@ -14,17 +14,20 @@ aliases: []
 registry: pypi/rich
 dependencies:
   - target: pypi/ipywidgets
-    constraint: <9,>=7.5.1
+    constraint: <9,>=7.5.1; extra == "jupyter"
     usage: possible
-    source: https://pypi.org/pypi/rich/json
+    source: https://pypi.org/pypi/rich/15.0.0/json
+    basis: declared
   - target: pypi/markdown-it-py
     constraint: ">=2.2.0"
     usage: runtime
-    source: https://pypi.org/pypi/rich/json
+    source: https://pypi.org/pypi/rich/15.0.0/json
+    basis: declared
   - target: pypi/pygments
     constraint: <3.0.0,>=2.13.0
     usage: runtime
-    source: https://pypi.org/pypi/rich/json
+    source: https://pypi.org/pypi/rich/15.0.0/json
+    basis: declared
 id: "rich"
 name: "rich"
 kind: "package"

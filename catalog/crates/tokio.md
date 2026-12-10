@@ -16,55 +16,68 @@ dependencies:
   - target: crates/backtrace
     constraint: ^0.3.58
     usage: possible
-    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
   - target: crates/bytes
     constraint: ^1.2.1
     usage: possible
-    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
   - target: crates/io-uring
     constraint: ^0.7.11
     usage: possible
-    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
   - target: crates/libc
     constraint: ^0.2.168
     usage: possible
-    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
   - target: crates/mio
     constraint: ^1.2.0
     usage: possible
-    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
   - target: crates/parking_lot
     constraint: ^0.12.0
     usage: possible
-    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
   - target: crates/pin-project-lite
     constraint: ^0.2.11
     usage: runtime
-    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
   - target: crates/signal-hook-registry
     constraint: ^1.1.1
     usage: possible
-    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
   - target: crates/slab
     constraint: ^0.4.9
     usage: possible
-    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
   - target: crates/socket2
     constraint: ^0.6.3
     usage: possible
-    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
   - target: crates/tokio-macros
     constraint: ~2.7.0
     usage: possible
-    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
   - target: crates/tracing
     constraint: ^0.1.29
     usage: possible
-    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
   - target: crates/windows-sys
     constraint: ^0.61
     usage: possible
-    source: https://crates.io/api/v1/crates/tokio/1.54.1/dependencies
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
 id: "tokio"
 name: "tokio"
 kind: "package"

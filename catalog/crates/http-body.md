@@ -16,11 +16,13 @@ dependencies:
   - target: crates/bytes
     constraint: ^1
     usage: runtime
-    source: https://crates.io/api/v1/crates/http-body/1.1.0/dependencies
+    source: https://index.crates.io/ht/tp/http-body
+    basis: declared
   - target: crates/http
     constraint: ^1
     usage: runtime
-    source: https://crates.io/api/v1/crates/http-body/1.1.0/dependencies
+    source: https://index.crates.io/ht/tp/http-body
+    basis: declared
 id: "http-body"
 name: "http-body"
 kind: "package"

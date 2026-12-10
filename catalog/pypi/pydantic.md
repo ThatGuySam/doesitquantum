@@ -16,27 +16,33 @@ dependencies:
   - target: pypi/annotated-types
     constraint: ">=0.6.0"
     usage: runtime
-    source: https://pypi.org/pypi/pydantic/json
+    source: https://pypi.org/pypi/pydantic/2.14.4/json
+    basis: declared
   - target: pypi/email-validator
-    constraint: ">=2.0.0"
+    constraint: '>=2.0.0; extra == "email"'
     usage: possible
-    source: https://pypi.org/pypi/pydantic/json
+    source: https://pypi.org/pypi/pydantic/2.14.4/json
+    basis: declared
   - target: pypi/pydantic-core
     constraint: ==2.50.5
     usage: runtime
-    source: https://pypi.org/pypi/pydantic/json
+    source: https://pypi.org/pypi/pydantic/2.14.4/json
+    basis: declared
   - target: pypi/typing-extensions
     constraint: ">=4.16.0"
     usage: runtime
-    source: https://pypi.org/pypi/pydantic/json
+    source: https://pypi.org/pypi/pydantic/2.14.4/json
+    basis: declared
   - target: pypi/typing-inspection
     constraint: ">=0.4.4"
     usage: runtime
-    source: https://pypi.org/pypi/pydantic/json
+    source: https://pypi.org/pypi/pydantic/2.14.4/json
+    basis: declared
   - target: pypi/tzdata
-    constraint: "*"
+    constraint: ; platform_system == "Windows" and extra == "timezone"
     usage: possible
-    source: https://pypi.org/pypi/pydantic/json
+    source: https://pypi.org/pypi/pydantic/2.14.4/json
+    basis: declared
 id: "pydantic"
 name: "pydantic"
 kind: "package"

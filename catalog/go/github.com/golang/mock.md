@@ -15,12 +15,14 @@ registry: go/github.com/golang/mock
 dependencies:
   - target: go/golang.org/x/mod
     constraint: v0.4.2
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/golang/mock/@v/v1.6.0.mod
+    basis: declared
   - target: go/golang.org/x/tools
     constraint: v0.1.1
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/golang/mock/@v/v1.6.0.mod
+    basis: declared
 id: "github.com/golang/mock"
 name: "github.com/golang/mock"
 kind: "package"

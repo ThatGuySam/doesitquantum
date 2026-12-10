@@ -12,7 +12,17 @@ applicability:
   reason: The documented operation does not open network connections or use public keys.
 aliases: []
 registry: pypi/wrapt
-dependencies: []
+dependencies:
+  - target: pypi/pytest
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/wrapt/2.5.2/json
+    basis: declared
+  - target: pypi/setuptools
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/wrapt/2.5.2/json
+    basis: declared
 id: "wrapt"
 name: "wrapt"
 kind: "package"

@@ -81,6 +81,7 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies: []
 ---
 
 Check RubyGems and Ruby OpenSSL for network access for the effective algorithms.

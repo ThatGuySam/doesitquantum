@@ -81,6 +81,7 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies: []
 ---
 
 Check vendored requests and Python ssl for the effective algorithms.

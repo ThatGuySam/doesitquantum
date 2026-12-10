@@ -14,9 +14,10 @@ aliases: []
 registry: pypi/pygments
 dependencies:
   - target: pypi/colorama
-    constraint: ">=0.4.6"
+    constraint: '>=0.4.6; extra == "windows-terminal"'
     usage: possible
-    source: https://pypi.org/pypi/pygments/json
+    source: https://pypi.org/pypi/pygments/2.21.0/json
+    basis: declared
 id: "pygments"
 name: "pygments"
 kind: "package"

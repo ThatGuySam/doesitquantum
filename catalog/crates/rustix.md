@@ -16,31 +16,38 @@ dependencies:
   - target: crates/bitflags
     constraint: ^2.9.2
     usage: runtime
-    source: https://crates.io/api/v1/crates/rustix/1.1.6/dependencies
+    source: https://index.crates.io/ru/st/rustix
+    basis: declared
   - target: crates/errno
     constraint: ^0.3.10
     usage: possible
-    source: https://crates.io/api/v1/crates/rustix/1.1.6/dependencies
+    source: https://index.crates.io/ru/st/rustix
+    basis: declared
   - target: crates/libc
     constraint: ^0.2.182
     usage: possible
-    source: https://crates.io/api/v1/crates/rustix/1.1.6/dependencies
+    source: https://index.crates.io/ru/st/rustix
+    basis: declared
   - target: crates/linux-raw-sys
     constraint: ^0.12
     usage: possible
-    source: https://crates.io/api/v1/crates/rustix/1.1.6/dependencies
+    source: https://index.crates.io/ru/st/rustix
+    basis: declared
   - target: crates/rustc-std-workspace-alloc
     constraint: ^1.0.1
     usage: possible
-    source: https://crates.io/api/v1/crates/rustix/1.1.6/dependencies
+    source: https://index.crates.io/ru/st/rustix
+    basis: declared
   - target: crates/rustc-std-workspace-core
     constraint: ^1.0.1
     usage: possible
-    source: https://crates.io/api/v1/crates/rustix/1.1.6/dependencies
+    source: https://index.crates.io/ru/st/rustix
+    basis: declared
   - target: crates/windows-sys
     constraint: ">=0.52, <0.62"
     usage: possible
-    source: https://crates.io/api/v1/crates/rustix/1.1.6/dependencies
+    source: https://index.crates.io/ru/st/rustix
+    basis: declared
 id: "rustix"
 name: "rustix"
 kind: "package"

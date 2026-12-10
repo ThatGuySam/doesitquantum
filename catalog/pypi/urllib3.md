@@ -102,6 +102,32 @@ scopes:
         evaluation:
           status: unresolved
           note: Check the OpenSSL version loaded by the Python interpreter and the effective SSLContext.
+dependencies:
+  - target: pypi/backports-zstd
+    constraint: '>=1.0.0; python_version < "3.14" and extra == "zstd"'
+    usage: possible
+    source: https://pypi.org/pypi/urllib3/2.8.0/json
+    basis: declared
+  - target: pypi/brotli
+    constraint: '>=1.2.0; platform_python_implementation == "CPython" and extra == "brotli"'
+    usage: possible
+    source: https://pypi.org/pypi/urllib3/2.8.0/json
+    basis: declared
+  - target: pypi/brotlicffi
+    constraint: '>=1.2.0.0; platform_python_implementation != "CPython" and extra == "brotli"'
+    usage: possible
+    source: https://pypi.org/pypi/urllib3/2.8.0/json
+    basis: declared
+  - target: pypi/h2
+    constraint: <5,>=4; extra == "h2"
+    usage: possible
+    source: https://pypi.org/pypi/urllib3/2.8.0/json
+    basis: declared
+  - target: pypi/pysocks
+    constraint: '!=1.5.7,<2.0,>=1.5.6; extra == "socks"'
+    usage: possible
+    source: https://pypi.org/pypi/urllib3/2.8.0/json
+    basis: declared
 ---
 
 Check Python ssl and linked OpenSSL for the effective algorithms.

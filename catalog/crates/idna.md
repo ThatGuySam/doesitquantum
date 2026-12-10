@@ -16,15 +16,18 @@ dependencies:
   - target: crates/idna_adapter
     constraint: ^1
     usage: runtime
-    source: https://crates.io/api/v1/crates/idna/1.1.0/dependencies
+    source: https://index.crates.io/id/na/idna
+    basis: declared
   - target: crates/smallvec
     constraint: ^1.13.1
     usage: runtime
-    source: https://crates.io/api/v1/crates/idna/1.1.0/dependencies
+    source: https://index.crates.io/id/na/idna
+    basis: declared
   - target: crates/utf8_iter
     constraint: ^1.0.4
     usage: runtime
-    source: https://crates.io/api/v1/crates/idna/1.1.0/dependencies
+    source: https://index.crates.io/id/na/idna
+    basis: declared
 id: "idna"
 name: "idna"
 kind: "package"

@@ -15,20 +15,24 @@ registry: go/golang.org/x/exp
 dependencies:
   - target: go/github.com/google/go-cmp
     constraint: v0.6.0
-    usage: possible
-    source: https://proxy.golang.org/golang.org/x/exp/@v/v0.0.0-20261204195416-b0c589a68986.mod
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/exp/@v/v0.0.0-20261206190424-7640f1e0f9bf.mod
+    basis: declared
   - target: go/golang.org/x/mod
     constraint: v0.43.0
-    usage: possible
-    source: https://proxy.golang.org/golang.org/x/exp/@v/v0.0.0-20261204195416-b0c589a68986.mod
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/exp/@v/v0.0.0-20261206190424-7640f1e0f9bf.mod
+    basis: declared
   - target: go/golang.org/x/tools
     constraint: v0.53.1-0.20261126161324-9b1bd87ef490
-    usage: possible
-    source: https://proxy.golang.org/golang.org/x/exp/@v/v0.0.0-20261204195416-b0c589a68986.mod
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/exp/@v/v0.0.0-20261206190424-7640f1e0f9bf.mod
+    basis: declared
   - target: go/golang.org/x/tools/go/packages/packagestest
     constraint: v0.1.1-deprecated
-    usage: possible
-    source: https://proxy.golang.org/golang.org/x/exp/@v/v0.0.0-20261204195416-b0c589a68986.mod
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/exp/@v/v0.0.0-20261206190424-7640f1e0f9bf.mod
+    basis: declared
 id: "golang.org/x/exp"
 name: "golang.org/x/exp"
 kind: "package"

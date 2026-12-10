@@ -16,7 +16,8 @@ dependencies:
   - target: npm/color-name
     constraint: ^2.0.0
     usage: runtime
-    source: https://registry.npmjs.org/color-convert/latest
+    source: https://registry.npmjs.org/color-convert/3.1.3
+    basis: declared
 id: "color-convert"
 name: "color-convert"
 kind: "package"

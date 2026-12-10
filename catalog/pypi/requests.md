@@ -102,6 +102,37 @@ scopes:
         evaluation:
           status: unresolved
           note: The 2.34.2 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: pypi/certifi
+    constraint: ">=2023.5.7"
+    usage: runtime
+    source: https://pypi.org/pypi/requests/2.34.2/json
+    basis: declared
+  - target: pypi/chardet
+    constraint: <8,>=3.0.2; extra == "use-chardet-on-py3"
+    usage: possible
+    source: https://pypi.org/pypi/requests/2.34.2/json
+    basis: declared
+  - target: pypi/charset-normalizer
+    constraint: <4,>=2
+    usage: runtime
+    source: https://pypi.org/pypi/requests/2.34.2/json
+    basis: declared
+  - target: pypi/idna
+    constraint: <4,>=2.5
+    usage: runtime
+    source: https://pypi.org/pypi/requests/2.34.2/json
+    basis: declared
+  - target: pypi/pysocks
+    constraint: '!=1.5.7,>=1.5.6; extra == "socks"'
+    usage: possible
+    source: https://pypi.org/pypi/requests/2.34.2/json
+    basis: declared
+  - target: pypi/urllib3
+    constraint: <3,>=1.26
+    usage: runtime
+    source: https://pypi.org/pypi/requests/2.34.2/json
+    basis: declared
 ---
 
 Check urllib3 and Python ssl for the effective algorithms.

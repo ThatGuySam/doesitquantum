@@ -16,23 +16,28 @@ dependencies:
   - target: rubygems/activesupport
     constraint: = 8.1.4.1
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/actionview.json
+    source: https://rubygems.org/api/v2/rubygems/actionview/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/builder
     constraint: ~> 3.1
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/actionview.json
+    source: https://rubygems.org/api/v2/rubygems/actionview/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/erubi
     constraint: ~> 1.11
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/actionview.json
+    source: https://rubygems.org/api/v2/rubygems/actionview/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/rails-dom-testing
     constraint: ~> 2.2
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/actionview.json
+    source: https://rubygems.org/api/v2/rubygems/actionview/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/rails-html-sanitizer
     constraint: ~> 1.6, >= 1.7.2
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/actionview.json
+    source: https://rubygems.org/api/v2/rubygems/actionview/versions/8.1.4.1.json
+    basis: declared
 id: "actionview"
 name: "actionview"
 kind: "package"

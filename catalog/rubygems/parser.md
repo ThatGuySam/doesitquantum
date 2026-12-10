@@ -16,11 +16,13 @@ dependencies:
   - target: rubygems/ast
     constraint: ~> 2.4.1
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/parser.json
+    source: https://rubygems.org/api/v2/rubygems/parser/versions/3.3.14.0.json
+    basis: declared
   - target: rubygems/racc
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/parser.json
+    source: https://rubygems.org/api/v2/rubygems/parser/versions/3.3.14.0.json
+    basis: declared
 id: "parser"
 name: "parser"
 kind: "package"

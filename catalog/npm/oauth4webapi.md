@@ -107,6 +107,7 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies: []
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

@@ -87,8 +87,7 @@ scopes:
       - role: client
         capability: key_exchange
         status: pq-opt-in
-        note: Use TLS channel credentials. The reviewed grpcio 1.86.0 source defaults to bundled BoringSSL, which prefers the hybrid. System OpenSSL builds
-          and explicit group overrides can differ.
+        note: Use TLS channel credentials. The reviewed grpcio 1.86.0 source defaults to bundled BoringSSL, which prefers the hybrid. System OpenSSL builds and explicit group overrides can differ.
         basis: primary
         since_version: null
         algorithm: X25519MLKEM768
@@ -98,8 +97,7 @@ scopes:
       - role: server
         capability: key_exchange
         status: pq-opt-in
-        note: Use TLS channel credentials. The reviewed grpcio 1.86.0 source defaults to bundled BoringSSL, which prefers the hybrid. System OpenSSL builds
-          and explicit group overrides can differ.
+        note: Use TLS channel credentials. The reviewed grpcio 1.86.0 source defaults to bundled BoringSSL, which prefers the hybrid. System OpenSSL builds and explicit group overrides can differ.
         basis: primary
         since_version: null
         algorithm: X25519MLKEM768
@@ -125,6 +123,17 @@ scopes:
         evaluation:
           status: unresolved
           note: The documented source selects bundled BoringSSL by default and lists its hybrid group.
+dependencies:
+  - target: pypi/grpcio-tools
+    constraint: '>=1.86.0; extra == "protobuf"'
+    usage: possible
+    source: https://pypi.org/pypi/grpcio/1.86.0/json
+    basis: declared
+  - target: pypi/typing-extensions
+    constraint: ~=4.12
+    usage: runtime
+    source: https://pypi.org/pypi/grpcio/1.86.0/json
+    basis: declared
 ---
 
 Check gRPC C-core TLS provider for the effective algorithms.

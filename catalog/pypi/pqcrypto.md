@@ -93,6 +93,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: pypi/pytest
+    constraint: '>=7; extra == "testing"'
+    usage: possible
+    source: https://pypi.org/pypi/pqcrypto/1.0.0/json
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

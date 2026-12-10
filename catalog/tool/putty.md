@@ -141,6 +141,32 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: homebrew/cairo
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/putty.json
+    basis: declared
+  - target: homebrew/gdk-pixbuf
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/putty.json
+    basis: declared
+  - target: homebrew/glib
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/putty.json
+    basis: declared
+  - target: homebrew/gtk+3
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/putty.json
+    basis: declared
+  - target: homebrew/pango
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/putty.json
+    basis: declared
 ---
 
 Check the saved session’s SSH key-exchange order.

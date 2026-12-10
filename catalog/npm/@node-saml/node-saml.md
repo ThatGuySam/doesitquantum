@@ -93,6 +93,57 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: npm/@types/qs
+    constraint: ^6.15.1
+    usage: runtime
+    source: https://registry.npmjs.org/%40node-saml%2Fnode-saml/5.2.0
+    basis: declared
+  - target: npm/@types/xml-encryption
+    constraint: ^1.2.4
+    usage: runtime
+    source: https://registry.npmjs.org/%40node-saml%2Fnode-saml/5.2.0
+    basis: declared
+  - target: npm/@types/xml2js
+    constraint: ^0.4.14
+    usage: runtime
+    source: https://registry.npmjs.org/%40node-saml%2Fnode-saml/5.2.0
+    basis: declared
+  - target: npm/@xmldom/is-dom-node
+    constraint: ^1.0.1
+    usage: runtime
+    source: https://registry.npmjs.org/%40node-saml%2Fnode-saml/5.2.0
+    basis: declared
+  - target: npm/@xmldom/xmldom
+    constraint: ^0.8.15
+    usage: runtime
+    source: https://registry.npmjs.org/%40node-saml%2Fnode-saml/5.2.0
+    basis: declared
+  - target: npm/xml-crypto
+    constraint: ^6.4.0
+    usage: runtime
+    source: https://registry.npmjs.org/%40node-saml%2Fnode-saml/5.2.0
+    basis: declared
+  - target: npm/xml-encryption
+    constraint: ^3.1.0
+    usage: runtime
+    source: https://registry.npmjs.org/%40node-saml%2Fnode-saml/5.2.0
+    basis: declared
+  - target: npm/xml2js
+    constraint: ^0.6.2
+    usage: runtime
+    source: https://registry.npmjs.org/%40node-saml%2Fnode-saml/5.2.0
+    basis: declared
+  - target: npm/xmlbuilder
+    constraint: ^15.1.1
+    usage: runtime
+    source: https://registry.npmjs.org/%40node-saml%2Fnode-saml/5.2.0
+    basis: declared
+  - target: npm/xpath
+    constraint: ^0.0.35
+    usage: runtime
+    source: https://registry.npmjs.org/%40node-saml%2Fnode-saml/5.2.0
+    basis: declared
 ---
 
 The reviewed SAML implementation uses classical XML encryption and signature algorithms.

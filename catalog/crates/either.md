@@ -16,7 +16,8 @@ dependencies:
   - target: crates/serde
     constraint: ^1.0.95
     usage: possible
-    source: https://crates.io/api/v1/crates/either/1.19.0/dependencies
+    source: https://index.crates.io/ei/th/either
+    basis: declared
 id: "either"
 name: "either"
 kind: "package"

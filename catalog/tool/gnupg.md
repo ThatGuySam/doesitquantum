@@ -126,6 +126,57 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: homebrew/gettext
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/gnupg.json
+    basis: declared
+  - target: homebrew/libassuan
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/gnupg.json
+    basis: declared
+  - target: homebrew/libgcrypt
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/gnupg.json
+    basis: declared
+  - target: homebrew/libgpg-error
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/gnupg.json
+    basis: declared
+  - target: homebrew/libksba
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/gnupg.json
+    basis: declared
+  - target: homebrew/libusb
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/gnupg.json
+    basis: declared
+  - target: homebrew/npth
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/gnupg.json
+    basis: declared
+  - target: homebrew/pinentry
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/gnupg.json
+    basis: declared
+  - target: homebrew/readline
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/gnupg.json
+    basis: declared
+  - target: tool/gnutls
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/gnupg.json
+    basis: declared
 ---
 
 Check the actual recipient subkey and OpenPGP profile.

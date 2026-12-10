@@ -14,29 +14,35 @@ aliases: []
 registry: pypi/idna
 dependencies:
   - target: pypi/coverage
-    constraint: ">=7.10.0"
+    constraint: '>=7.10.0; extra == "all"'
     usage: possible
-    source: https://pypi.org/pypi/idna/json
+    source: https://pypi.org/pypi/idna/3.21/json
+    basis: declared
   - target: pypi/hypothesis
-    constraint: ">=6.141.1"
+    constraint: '>=6.141.1; extra == "all"'
     usage: possible
-    source: https://pypi.org/pypi/idna/json
+    source: https://pypi.org/pypi/idna/3.21/json
+    basis: declared
   - target: pypi/mypy
-    constraint: ">=1.11.2"
+    constraint: '>=1.11.2; extra == "all"'
     usage: possible
-    source: https://pypi.org/pypi/idna/json
+    source: https://pypi.org/pypi/idna/3.21/json
+    basis: declared
   - target: pypi/pytest
-    constraint: ">=8.3.2"
+    constraint: '>=8.3.2; extra == "all"'
     usage: possible
-    source: https://pypi.org/pypi/idna/json
+    source: https://pypi.org/pypi/idna/3.21/json
+    basis: declared
   - target: pypi/ruff
-    constraint: ">=0.16.0"
+    constraint: '>=0.16.0; extra == "all"'
     usage: possible
-    source: https://pypi.org/pypi/idna/json
+    source: https://pypi.org/pypi/idna/3.21/json
+    basis: declared
   - target: pypi/ty
-    constraint: ">=0.0.37"
+    constraint: '>=0.0.37; extra == "all"'
     usage: possible
-    source: https://pypi.org/pypi/idna/json
+    source: https://pypi.org/pypi/idna/3.21/json
+    basis: declared
 id: "idna"
 name: "idna"
 kind: "package"

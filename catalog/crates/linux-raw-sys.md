@@ -16,7 +16,8 @@ dependencies:
   - target: crates/rustc-std-workspace-core
     constraint: ^1.0.0
     usage: possible
-    source: https://crates.io/api/v1/crates/linux-raw-sys/0.12.1/dependencies
+    source: https://index.crates.io/li/nu/linux-raw-sys
+    basis: declared
 id: "linux-raw-sys"
 name: "linux-raw-sys"
 kind: "package"

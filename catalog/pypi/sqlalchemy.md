@@ -14,109 +14,170 @@ aliases: []
 registry: pypi/sqlalchemy
 dependencies:
   - target: pypi/aiomysql
-    constraint: "*"
+    constraint: ; extra == "aiomysql"
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/aioodbc
-    constraint: "*"
+    constraint: ; extra == "aioodbc"
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/aiosqlite
-    constraint: "*"
+    constraint: ; extra == "aiosqlite"
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/asyncmy
-    constraint: ">=0.2.12"
+    constraint: '>=0.2.12; extra == "asyncmy"'
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/asyncpg
-    constraint: "*"
+    constraint: ; extra == "postgresql-asyncpg"
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/cx-oracle
-    constraint: ">=8"
+    constraint: '>=8; extra == "oracle-cxoracle"'
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/cymysql
-    constraint: "*"
+    constraint: ; extra == "cymysql"
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/greenlet
-    constraint: ">=1"
+    constraint: '>=1; extra == "asyncio"'
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/mariadb
-    constraint: "!=1.1.10,!=1.1.2,!=1.1.5,>=1.0.1"
+    constraint: '!=1.1.10,!=1.1.2,!=1.1.5,>=1.0.1; extra == "mariadb-connector"'
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/mssql-python
-    constraint: ">=1.9.0"
+    constraint: '>=1.9.0; extra == "mssql-python"'
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/mypy
-    constraint: ">=2.4"
+    constraint: '>=2.4; extra == "mypy"'
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/mysql-connector-python
-    constraint: "*"
+    constraint: ; extra == "mysql-connector"
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/mysqlclient
-    constraint: ">=1.4.0"
+    constraint: '>=1.4.0; extra == "mysql"'
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/oracledb
-    constraint: ">=2.0.1"
+    constraint: '>=2.0.1; extra == "oracle"'
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
+  - target: pypi/oracledb
+    constraint: '>=2.0.1; extra == "oracle-oracledb"'
+    usage: possible
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/pg8000
-    constraint: ">=1.29.3"
+    constraint: '>=1.29.3; extra == "postgresql-pg8000"'
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/psycopg
-    constraint: "!=3.1.15,>=3.0.7"
+    constraint: '!=3.1.15,>=3.0.7; extra == "postgresql"'
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/psycopg
-    constraint: "[binary]!=3.1.15,>=3.0.7"
+    constraint: '!=3.1.15,>=3.0.7; extra == "postgresql-psycopg"'
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
+  - target: pypi/psycopg
+    constraint: '[binary]!=3.1.15,>=3.0.7; extra == "postgresql-psycopgbinary"'
+    usage: possible
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/psycopg2-binary
-    constraint: "*"
+    constraint: ; extra == "postgresql-psycopg2binary"
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/psycopg2cffi
-    constraint: "*"
+    constraint: ; extra == "postgresql-psycopg2cffi"
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/pymssql
-    constraint: "*"
+    constraint: ; extra == "mssql-pymssql"
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/pymysql
-    constraint: "*"
+    constraint: ; extra == "pymysql"
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/pyodbc
-    constraint: "*"
+    constraint: ; extra == "mssql"
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
+  - target: pypi/pyodbc
+    constraint: ; extra == "mssql-pyodbc"
+    usage: possible
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/sqlalchemy
-    constraint: "[asyncio]"
+    constraint: '[asyncio]; extra == "aiomysql"'
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
+  - target: pypi/sqlalchemy
+    constraint: '[asyncio]; extra == "aioodbc"'
+    usage: possible
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
+  - target: pypi/sqlalchemy
+    constraint: '[asyncio]; extra == "aiosqlite"'
+    usage: possible
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
+  - target: pypi/sqlalchemy
+    constraint: '[asyncio]; extra == "asyncmy"'
+    usage: possible
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
+  - target: pypi/sqlalchemy
+    constraint: '[asyncio]; extra == "postgresql-asyncpg"'
+    usage: possible
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/sqlcipher3-binary
-    constraint: "*"
+    constraint: ; extra == "sqlcipher"
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/types-greenlet
-    constraint: ">=2"
+    constraint: '>=2; extra == "mypy"'
     usage: possible
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
   - target: pypi/typing-extensions
     constraint: ">=4.6.0"
     usage: runtime
-    source: https://pypi.org/pypi/sqlalchemy/json
+    source: https://pypi.org/pypi/sqlalchemy/2.1.10/json
+    basis: declared
 id: "sqlalchemy"
 name: "sqlalchemy"
 kind: "package"

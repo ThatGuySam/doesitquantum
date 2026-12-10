@@ -148,6 +148,17 @@ scopes:
         evaluation:
           status: unresolved
           note: The 1.6.3 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: pypi/cryptography
+    constraint: ">=39.0.0"
+    usage: runtime
+    source: https://pypi.org/pypi/jwcrypto/1.6.3/json
+    basis: declared
+  - target: pypi/typing-extensions
+    constraint: ">=4.5.0"
+    usage: runtime
+    source: https://pypi.org/pypi/jwcrypto/1.6.3/json
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

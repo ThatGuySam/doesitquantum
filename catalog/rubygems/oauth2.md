@@ -29,7 +29,7 @@ key_exchange:
       title: "RubyGems publisher metadata for oauth2"
       published: null
       accessed: "2026-12-03"
-      quote: "\U0001F510 A Ruby wrapper for the OAuth 2.0 Authorization Framework, including the OAuth 2.1 draft spec, and OpenID Connect (OIDC)"
+      quote: "🔐 A Ruby wrapper for the OAuth 2.0 Authorization Framework, including the OAuth 2.1 draft spec, and OpenID Connect (OIDC)"
 signatures:
   status: "unknown"
   since_version: null
@@ -40,7 +40,7 @@ signatures:
       title: "RubyGems publisher metadata for oauth2"
       published: null
       accessed: "2026-12-03"
-      quote: "\U0001F510 A Ruby wrapper for the OAuth 2.0 Authorization Framework, including the OAuth 2.1 draft spec, and OpenID Connect (OIDC)"
+      quote: "🔐 A Ruby wrapper for the OAuth 2.0 Authorization Framework, including the OAuth 2.1 draft spec, and OpenID Connect (OIDC)"
 summary: "Check Faraday and its selected adapter for the effective algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
@@ -102,6 +102,52 @@ scopes:
         evaluation:
           status: unresolved
           note: The 2.1.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: rubygems/anonymous_loader
+    constraint: ~> 0.1, >= 0.1.5
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/oauth2/versions/2.1.0.json
+    basis: declared
+  - target: rubygems/auth-sanitizer
+    constraint: ~> 0.2, >= 0.2.5
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/oauth2/versions/2.1.0.json
+    basis: declared
+  - target: rubygems/faraday
+    constraint: ">= 0.17.3, < 4.0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/oauth2/versions/2.1.0.json
+    basis: declared
+  - target: rubygems/jwt
+    constraint: ">= 1.0, < 4.0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/oauth2/versions/2.1.0.json
+    basis: declared
+  - target: rubygems/logger
+    constraint: ~> 1.2
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/oauth2/versions/2.1.0.json
+    basis: declared
+  - target: rubygems/multi_xml
+    constraint: ~> 0.5
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/oauth2/versions/2.1.0.json
+    basis: declared
+  - target: rubygems/rack
+    constraint: ">= 1.2, < 4"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/oauth2/versions/2.1.0.json
+    basis: declared
+  - target: rubygems/snaky_hash
+    constraint: ~> 2.0, >= 2.0.9
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/oauth2/versions/2.1.0.json
+    basis: declared
+  - target: rubygems/version_gem
+    constraint: ~> 1.1, >= 1.1.17
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/oauth2/versions/2.1.0.json
+    basis: declared
 ---
 
 Check Faraday and its selected adapter for the effective algorithms.

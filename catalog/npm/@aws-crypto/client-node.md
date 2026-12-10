@@ -106,6 +106,57 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: npm/@aws-crypto/branch-keystore-node
+    constraint: ^5.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/%40aws-crypto%2Fclient-node/5.0.2
+    basis: declared
+  - target: npm/@aws-crypto/caching-materials-manager-node
+    constraint: ^5.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/%40aws-crypto%2Fclient-node/5.0.2
+    basis: declared
+  - target: npm/@aws-crypto/decrypt-node
+    constraint: ^5.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/%40aws-crypto%2Fclient-node/5.0.2
+    basis: declared
+  - target: npm/@aws-crypto/encrypt-node
+    constraint: ^5.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/%40aws-crypto%2Fclient-node/5.0.2
+    basis: declared
+  - target: npm/@aws-crypto/kms-keyring
+    constraint: ^5.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/%40aws-crypto%2Fclient-node/5.0.2
+    basis: declared
+  - target: npm/@aws-crypto/kms-keyring-node
+    constraint: ^5.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/%40aws-crypto%2Fclient-node/5.0.2
+    basis: declared
+  - target: npm/@aws-crypto/material-management-node
+    constraint: ^5.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/%40aws-crypto%2Fclient-node/5.0.2
+    basis: declared
+  - target: npm/@aws-crypto/raw-aes-keyring-node
+    constraint: ^5.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/%40aws-crypto%2Fclient-node/5.0.2
+    basis: declared
+  - target: npm/@aws-crypto/raw-rsa-keyring-node
+    constraint: ^5.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/%40aws-crypto%2Fclient-node/5.0.2
+    basis: declared
+  - target: npm/tslib
+    constraint: ^2.2.0
+    usage: runtime
+    source: https://registry.npmjs.org/%40aws-crypto%2Fclient-node/5.0.2
+    basis: declared
 ---
 
 The built-in signed message suites use ECDSA. Check the configured keyring separately.

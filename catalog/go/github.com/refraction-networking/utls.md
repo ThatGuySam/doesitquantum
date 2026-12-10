@@ -84,6 +84,32 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: go/github.com/andybalholm/brotli
+    constraint: v1.0.6
+    usage: runtime
+    source: https://proxy.golang.org/github.com/refraction-networking/utls/@v/v1.8.2.mod
+    basis: declared
+  - target: go/github.com/klauspost/compress
+    constraint: v1.17.4
+    usage: runtime
+    source: https://proxy.golang.org/github.com/refraction-networking/utls/@v/v1.8.2.mod
+    basis: declared
+  - target: go/golang.org/x/crypto
+    constraint: v0.36.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/refraction-networking/utls/@v/v1.8.2.mod
+    basis: declared
+  - target: go/golang.org/x/net
+    constraint: v0.38.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/refraction-networking/utls/@v/v1.8.2.mod
+    basis: declared
+  - target: go/golang.org/x/sys
+    constraint: v0.31.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/refraction-networking/utls/@v/v1.8.2.mod
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

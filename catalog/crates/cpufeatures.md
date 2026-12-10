@@ -16,7 +16,8 @@ dependencies:
   - target: crates/libc
     constraint: ^0.2.155
     usage: possible
-    source: https://crates.io/api/v1/crates/cpufeatures/0.3.1/dependencies
+    source: https://index.crates.io/cp/uf/cpufeatures
+    basis: declared
 id: "cpufeatures"
 name: "cpufeatures"
 kind: "package"

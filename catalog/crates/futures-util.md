@@ -16,63 +16,78 @@ dependencies:
   - target: crates/futures
     constraint: ^0.1.25
     usage: possible
-    source: https://crates.io/api/v1/crates/futures-util/0.3.34/dependencies
+    source: https://index.crates.io/fu/tu/futures-util
+    basis: declared
   - target: crates/futures-channel
     constraint: ^0.3.34
     usage: possible
-    source: https://crates.io/api/v1/crates/futures-util/0.3.34/dependencies
+    source: https://index.crates.io/fu/tu/futures-util
+    basis: declared
   - target: crates/futures-core
     constraint: ^0.3.34
     usage: runtime
-    source: https://crates.io/api/v1/crates/futures-util/0.3.34/dependencies
+    source: https://index.crates.io/fu/tu/futures-util
+    basis: declared
   - target: crates/futures-io
     constraint: ^0.3.34
     usage: possible
-    source: https://crates.io/api/v1/crates/futures-util/0.3.34/dependencies
+    source: https://index.crates.io/fu/tu/futures-util
+    basis: declared
   - target: crates/futures-macro
     constraint: =0.3.34
     usage: possible
-    source: https://crates.io/api/v1/crates/futures-util/0.3.34/dependencies
+    source: https://index.crates.io/fu/tu/futures-util
+    basis: declared
   - target: crates/futures-sink
     constraint: ^0.3.34
     usage: possible
-    source: https://crates.io/api/v1/crates/futures-util/0.3.34/dependencies
+    source: https://index.crates.io/fu/tu/futures-util
+    basis: declared
   - target: crates/futures-task
     constraint: ^0.3.34
     usage: runtime
-    source: https://crates.io/api/v1/crates/futures-util/0.3.34/dependencies
+    source: https://index.crates.io/fu/tu/futures-util
+    basis: declared
   - target: crates/libc
     constraint: ^0.2.26
     usage: possible
-    source: https://crates.io/api/v1/crates/futures-util/0.3.34/dependencies
+    source: https://index.crates.io/fu/tu/futures-util
+    basis: declared
   - target: crates/memchr
     constraint: ^2.2
     usage: possible
-    source: https://crates.io/api/v1/crates/futures-util/0.3.34/dependencies
+    source: https://index.crates.io/fu/tu/futures-util
+    basis: declared
   - target: crates/pin-project-lite
     constraint: ^0.2.6
     usage: runtime
-    source: https://crates.io/api/v1/crates/futures-util/0.3.34/dependencies
+    source: https://index.crates.io/fu/tu/futures-util
+    basis: declared
   - target: crates/portable-atomic
     constraint: ^1.13.1
     usage: possible
-    source: https://crates.io/api/v1/crates/futures-util/0.3.34/dependencies
+    source: https://index.crates.io/fu/tu/futures-util
+    basis: declared
   - target: crates/portable-atomic-util
     constraint: ^0.2.7
     usage: possible
-    source: https://crates.io/api/v1/crates/futures-util/0.3.34/dependencies
+    source: https://index.crates.io/fu/tu/futures-util
+    basis: declared
   - target: crates/slab
     constraint: ^0.4.7
     usage: possible
-    source: https://crates.io/api/v1/crates/futures-util/0.3.34/dependencies
+    source: https://index.crates.io/fu/tu/futures-util
+    basis: declared
   - target: crates/spin
     constraint: ^0.12.0
     usage: possible
-    source: https://crates.io/api/v1/crates/futures-util/0.3.34/dependencies
+    source: https://index.crates.io/fu/tu/futures-util
+    basis: declared
   - target: crates/tokio-io
     constraint: ^0.1.9
     usage: possible
-    source: https://crates.io/api/v1/crates/futures-util/0.3.34/dependencies
+    source: https://index.crates.io/fu/tu/futures-util
+    basis: declared
 id: "futures-util"
 name: "futures-util"
 kind: "package"

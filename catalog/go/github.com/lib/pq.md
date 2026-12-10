@@ -81,6 +81,7 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies: []
 ---
 
 Check Go crypto/tls for the effective algorithms.

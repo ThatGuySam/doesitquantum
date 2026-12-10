@@ -95,6 +95,7 @@ scopes:
         evaluation:
           status: unresolved
           note: The Ruby binding uses libcurl, which can be built with different TLS providers.
+dependencies: []
 ---
 
 Check libcurl and its configured TLS backend for the effective algorithms.

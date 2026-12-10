@@ -109,6 +109,17 @@ scopes:
         evaluation:
           status: unresolved
           note: The 0.26.6 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: crates/rustls
+    constraint: ^0.23.27
+    usage: runtime
+    source: https://index.crates.io/to/ki/tokio-rustls
+    basis: declared
+  - target: crates/tokio
+    constraint: ^1.0
+    usage: runtime
+    source: https://index.crates.io/to/ki/tokio-rustls
+    basis: declared
 ---
 
 Check rustls and its selected crypto provider for the effective algorithms.

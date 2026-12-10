@@ -93,6 +93,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: tool/openssl
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/liboqs.json
+    basis: declared
 ---
 
 Choose the algorithm and check the integration that puts it on the wire.

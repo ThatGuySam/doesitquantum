@@ -16,7 +16,8 @@ dependencies:
   - target: npm/ms
     constraint: ^2.1.3
     usage: runtime
-    source: https://registry.npmjs.org/debug/latest
+    source: https://registry.npmjs.org/debug/4.4.3
+    basis: declared
 id: "debug"
 name: "debug"
 kind: "package"

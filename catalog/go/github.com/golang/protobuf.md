@@ -15,12 +15,14 @@ registry: go/github.com/golang/protobuf
 dependencies:
   - target: go/github.com/google/go-cmp
     constraint: v0.5.5
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.4.mod
+    basis: declared
   - target: go/google.golang.org/protobuf
     constraint: v1.33.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.4.mod
+    basis: declared
 id: "github.com/golang/protobuf"
 name: "github.com/golang/protobuf"
 kind: "package"

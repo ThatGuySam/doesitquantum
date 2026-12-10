@@ -121,6 +121,52 @@ scopes:
         evaluation:
           status: unresolved
           note: Check the actual native signature provider loaded by the wrapper.
+dependencies:
+  - target: pypi/isort
+    constraint: ==5.13.2; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/liboqs-python/0.16.0.2/json
+    basis: declared
+  - target: pypi/mypy
+    constraint: ==1.14.1; extra == "lint"
+    usage: possible
+    source: https://pypi.org/pypi/liboqs-python/0.16.0.2/json
+    basis: declared
+  - target: pypi/nose2
+    constraint: ==0.15.1; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/liboqs-python/0.16.0.2/json
+    basis: declared
+  - target: pypi/pre-commit
+    constraint: ==4.1.0; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/liboqs-python/0.16.0.2/json
+    basis: declared
+  - target: pypi/pyasn1
+    constraint: ==0.6.4; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/liboqs-python/0.16.0.2/json
+    basis: declared
+  - target: pypi/pyasn1-alt-modules
+    constraint: ==0.4.6; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/liboqs-python/0.16.0.2/json
+    basis: declared
+  - target: pypi/ruff
+    constraint: ==0.9.4; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/liboqs-python/0.16.0.2/json
+    basis: declared
+  - target: pypi/tomli
+    constraint: '>=2; python_version < "3.11"'
+    usage: runtime
+    source: https://pypi.org/pypi/liboqs-python/0.16.0.2/json
+    basis: declared
+  - target: pypi/types-pytz
+    constraint: ==2024.2.0.20241221; extra == "lint"
+    usage: possible
+    source: https://pypi.org/pypi/liboqs-python/0.16.0.2/json
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

@@ -16,15 +16,18 @@ dependencies:
   - target: rubygems/actionpack
     constraint: ">= 6.1"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/sprockets-rails.json
+    source: https://rubygems.org/api/v2/rubygems/sprockets-rails/versions/3.5.2.json
+    basis: declared
   - target: rubygems/activesupport
     constraint: ">= 6.1"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/sprockets-rails.json
+    source: https://rubygems.org/api/v2/rubygems/sprockets-rails/versions/3.5.2.json
+    basis: declared
   - target: rubygems/sprockets
     constraint: ">= 3.0.0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/sprockets-rails.json
+    source: https://rubygems.org/api/v2/rubygems/sprockets-rails/versions/3.5.2.json
+    basis: declared
 id: "sprockets-rails"
 name: "sprockets-rails"
 kind: "package"

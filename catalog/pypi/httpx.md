@@ -102,6 +102,67 @@ scopes:
         evaluation:
           status: unresolved
           note: The 0.29.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: pypi/anyio
+    constraint: "*"
+    usage: runtime
+    source: https://pypi.org/pypi/httpx/0.29.0/json
+    basis: declared
+  - target: pypi/brotli
+    constraint: ; platform_python_implementation == "CPython" and extra == "brotli"
+    usage: possible
+    source: https://pypi.org/pypi/httpx/0.29.0/json
+    basis: declared
+  - target: pypi/brotlicffi
+    constraint: ; platform_python_implementation != "CPython" and extra == "brotli"
+    usage: possible
+    source: https://pypi.org/pypi/httpx/0.29.0/json
+    basis: declared
+  - target: pypi/certifi
+    constraint: "*"
+    usage: runtime
+    source: https://pypi.org/pypi/httpx/0.29.0/json
+    basis: declared
+  - target: pypi/click
+    constraint: ==8.*; extra == "cli"
+    usage: possible
+    source: https://pypi.org/pypi/httpx/0.29.0/json
+    basis: declared
+  - target: pypi/h2
+    constraint: <5,>=3; extra == "http2"
+    usage: possible
+    source: https://pypi.org/pypi/httpx/0.29.0/json
+    basis: declared
+  - target: pypi/httpcore
+    constraint: ==1.*
+    usage: runtime
+    source: https://pypi.org/pypi/httpx/0.29.0/json
+    basis: declared
+  - target: pypi/idna
+    constraint: "*"
+    usage: runtime
+    source: https://pypi.org/pypi/httpx/0.29.0/json
+    basis: declared
+  - target: pypi/pygments
+    constraint: ==2.*; extra == "cli"
+    usage: possible
+    source: https://pypi.org/pypi/httpx/0.29.0/json
+    basis: declared
+  - target: pypi/rich
+    constraint: <15,>=10; extra == "cli"
+    usage: possible
+    source: https://pypi.org/pypi/httpx/0.29.0/json
+    basis: declared
+  - target: pypi/socksio
+    constraint: ==1.*; extra == "socks"
+    usage: possible
+    source: https://pypi.org/pypi/httpx/0.29.0/json
+    basis: declared
+  - target: pypi/zstandard
+    constraint: '>=0.18.0; extra == "zstd"'
+    usage: possible
+    source: https://pypi.org/pypi/httpx/0.29.0/json
+    basis: declared
 ---
 
 Check httpcore and Python ssl for the effective algorithms.

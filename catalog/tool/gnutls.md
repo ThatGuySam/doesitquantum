@@ -215,6 +215,47 @@ scopes:
         evaluation:
           status: unresolved
           note: Check that the earlier release was compiled with liboqs.
+dependencies:
+  - target: homebrew/ca-certificates
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/gnutls.json
+    basis: declared
+  - target: homebrew/gettext
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/gnutls.json
+    basis: declared
+  - target: homebrew/gmp
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/gnutls.json
+    basis: declared
+  - target: homebrew/libidn2
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/gnutls.json
+    basis: declared
+  - target: homebrew/libtasn1
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/gnutls.json
+    basis: declared
+  - target: homebrew/libunistring
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/gnutls.json
+    basis: declared
+  - target: homebrew/nettle
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/gnutls.json
+    basis: declared
+  - target: homebrew/p11-kit
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/gnutls.json
+    basis: declared
 ---
 
 Check the distribution build and effective priority string.

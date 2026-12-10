@@ -16,7 +16,8 @@ dependencies:
   - target: crates/rustc-std-workspace-core
     constraint: ^1.0.0
     usage: possible
-    source: https://crates.io/api/v1/crates/cfg-if/1.0.5/dependencies
+    source: https://index.crates.io/cf/g-/cfg-if
+    basis: declared
 id: "cfg-if"
 name: "cfg-if"
 kind: "package"

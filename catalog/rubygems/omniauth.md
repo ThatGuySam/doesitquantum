@@ -16,19 +16,23 @@ dependencies:
   - target: rubygems/hashie
     constraint: ">= 3.5.2"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/omniauth.json
+    source: https://rubygems.org/api/v2/rubygems/omniauth/versions/2.4.2.json
+    basis: declared
   - target: rubygems/logger
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/omniauth.json
+    source: https://rubygems.org/api/v2/rubygems/omniauth/versions/2.4.2.json
+    basis: declared
   - target: rubygems/rack
     constraint: ">= 2.2.8"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/omniauth.json
+    source: https://rubygems.org/api/v2/rubygems/omniauth/versions/2.4.2.json
+    basis: declared
   - target: rubygems/rack-protection
     constraint: ">= 2.2.0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/omniauth.json
+    source: https://rubygems.org/api/v2/rubygems/omniauth/versions/2.4.2.json
+    basis: declared
 id: "omniauth"
 name: "omniauth"
 kind: "package"

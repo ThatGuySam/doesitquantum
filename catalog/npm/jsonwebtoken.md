@@ -16,43 +16,53 @@ dependencies:
   - target: npm/jws
     constraint: ^4.0.1
     usage: runtime
-    source: https://registry.npmjs.org/jsonwebtoken/latest
+    source: https://registry.npmjs.org/jsonwebtoken/9.0.3
+    basis: declared
   - target: npm/lodash.includes
     constraint: ^4.3.0
     usage: runtime
-    source: https://registry.npmjs.org/jsonwebtoken/latest
+    source: https://registry.npmjs.org/jsonwebtoken/9.0.3
+    basis: declared
   - target: npm/lodash.isboolean
     constraint: ^3.0.3
     usage: runtime
-    source: https://registry.npmjs.org/jsonwebtoken/latest
+    source: https://registry.npmjs.org/jsonwebtoken/9.0.3
+    basis: declared
   - target: npm/lodash.isinteger
     constraint: ^4.0.4
     usage: runtime
-    source: https://registry.npmjs.org/jsonwebtoken/latest
+    source: https://registry.npmjs.org/jsonwebtoken/9.0.3
+    basis: declared
   - target: npm/lodash.isnumber
     constraint: ^3.0.3
     usage: runtime
-    source: https://registry.npmjs.org/jsonwebtoken/latest
+    source: https://registry.npmjs.org/jsonwebtoken/9.0.3
+    basis: declared
   - target: npm/lodash.isplainobject
     constraint: ^4.0.6
     usage: runtime
-    source: https://registry.npmjs.org/jsonwebtoken/latest
+    source: https://registry.npmjs.org/jsonwebtoken/9.0.3
+    basis: declared
   - target: npm/lodash.isstring
     constraint: ^4.0.1
     usage: runtime
-    source: https://registry.npmjs.org/jsonwebtoken/latest
+    source: https://registry.npmjs.org/jsonwebtoken/9.0.3
+    basis: declared
   - target: npm/lodash.once
     constraint: ^4.0.0
     usage: runtime
-    source: https://registry.npmjs.org/jsonwebtoken/latest
+    source: https://registry.npmjs.org/jsonwebtoken/9.0.3
+    basis: declared
   - target: npm/ms
     constraint: ^2.1.1
     usage: runtime
-    source: https://registry.npmjs.org/jsonwebtoken/latest
+    source: https://registry.npmjs.org/jsonwebtoken/9.0.3
+    basis: declared
   - target: npm/semver
     constraint: ^7.5.4
     usage: runtime
-    source: https://registry.npmjs.org/jsonwebtoken/latest
+    source: https://registry.npmjs.org/jsonwebtoken/9.0.3
+    basis: declared
 id: "jsonwebtoken"
 name: "jsonwebtoken"
 kind: "package"

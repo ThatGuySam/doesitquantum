@@ -15,12 +15,14 @@ registry: go/github.com/sirupsen/logrus
 dependencies:
   - target: go/github.com/stretchr/testify
     constraint: v1.12.1
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/sirupsen/logrus/@v/v1.10.2.mod
+    basis: declared
   - target: go/golang.org/x/sys
     constraint: v0.13.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/sirupsen/logrus/@v/v1.10.2.mod
+    basis: declared
 id: "github.com/sirupsen/logrus"
 name: "github.com/sirupsen/logrus"
 kind: "package"

@@ -95,6 +95,17 @@ scopes:
         evaluation:
           status: unresolved
           note: Check the linked library and groups selected by this build.
+dependencies:
+  - target: rubygems/net-protocol
+    constraint: ">= 0.3.0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/net-http/versions/0.10.0.json
+    basis: declared
+  - target: rubygems/uri
+    constraint: ">= 0.11.1"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/net-http/versions/0.10.0.json
+    basis: declared
 ---
 
 Check Ruby OpenSSL for the effective algorithms.

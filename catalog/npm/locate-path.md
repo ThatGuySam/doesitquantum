@@ -16,7 +16,8 @@ dependencies:
   - target: npm/p-locate
     constraint: ^6.0.0
     usage: runtime
-    source: https://registry.npmjs.org/locate-path/latest
+    source: https://registry.npmjs.org/locate-path/8.0.0
+    basis: declared
 id: "locate-path"
 name: "locate-path"
 kind: "package"

@@ -16,51 +16,63 @@ dependencies:
   - target: rubygems/base64
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/activesupport.json
+    source: https://rubygems.org/api/v2/rubygems/activesupport/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/bigdecimal
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/activesupport.json
+    source: https://rubygems.org/api/v2/rubygems/activesupport/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/concurrent-ruby
     constraint: ~> 1.0, >= 1.3.1
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/activesupport.json
+    source: https://rubygems.org/api/v2/rubygems/activesupport/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/connection_pool
     constraint: ">= 2.2.5"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/activesupport.json
+    source: https://rubygems.org/api/v2/rubygems/activesupport/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/drb
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/activesupport.json
+    source: https://rubygems.org/api/v2/rubygems/activesupport/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/i18n
     constraint: ">= 1.6, < 2"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/activesupport.json
+    source: https://rubygems.org/api/v2/rubygems/activesupport/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/json
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/activesupport.json
+    source: https://rubygems.org/api/v2/rubygems/activesupport/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/logger
     constraint: ">= 1.4.2"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/activesupport.json
+    source: https://rubygems.org/api/v2/rubygems/activesupport/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/minitest
     constraint: ">= 5.1"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/activesupport.json
+    source: https://rubygems.org/api/v2/rubygems/activesupport/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/securerandom
     constraint: ">= 0.3"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/activesupport.json
+    source: https://rubygems.org/api/v2/rubygems/activesupport/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/tzinfo
     constraint: ~> 2.0, >= 2.0.5
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/activesupport.json
+    source: https://rubygems.org/api/v2/rubygems/activesupport/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/uri
     constraint: ">= 0.13.1"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/activesupport.json
+    source: https://rubygems.org/api/v2/rubygems/activesupport/versions/8.1.4.1.json
+    basis: declared
 id: "activesupport"
 name: "activesupport"
 kind: "package"

@@ -16,19 +16,23 @@ dependencies:
   - target: crates/find-msvc-tools
     constraint: ^0.1.17
     usage: runtime
-    source: https://crates.io/api/v1/crates/cc/1.13.0/dependencies
+    source: https://index.crates.io/2/cc
+    basis: declared
   - target: crates/jobserver
     constraint: ^0.1.32
     usage: possible
-    source: https://crates.io/api/v1/crates/cc/1.13.0/dependencies
+    source: https://index.crates.io/2/cc
+    basis: declared
   - target: crates/libc
     constraint: ^0.2.168
     usage: possible
-    source: https://crates.io/api/v1/crates/cc/1.13.0/dependencies
+    source: https://index.crates.io/2/cc
+    basis: declared
   - target: crates/shlex
     constraint: ^2.0.1
     usage: runtime
-    source: https://crates.io/api/v1/crates/cc/1.13.0/dependencies
+    source: https://index.crates.io/2/cc
+    basis: declared
 id: "cc"
 name: "cc"
 kind: "package"

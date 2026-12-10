@@ -16,11 +16,13 @@ dependencies:
   - target: npm/@jridgewell/resolve-uri
     constraint: ^3.1.0
     usage: runtime
-    source: https://registry.npmjs.org/@jridgewell%2Ftrace-mapping/latest
+    source: https://registry.npmjs.org/%40jridgewell%2Ftrace-mapping/0.3.31
+    basis: declared
   - target: npm/@jridgewell/sourcemap-codec
     constraint: ^1.4.14
     usage: runtime
-    source: https://registry.npmjs.org/@jridgewell%2Ftrace-mapping/latest
+    source: https://registry.npmjs.org/%40jridgewell%2Ftrace-mapping/0.3.31
+    basis: declared
 id: "@jridgewell/trace-mapping"
 name: "@jridgewell/trace-mapping"
 kind: "package"

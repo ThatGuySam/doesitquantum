@@ -16,11 +16,13 @@ dependencies:
   - target: npm/@babel/helper-validator-identifier
     constraint: ^8.1.5
     usage: runtime
-    source: https://registry.npmjs.org/@babel%2Fcode-frame/latest
+    source: https://registry.npmjs.org/%40babel%2Fcode-frame/8.1.5
+    basis: declared
   - target: npm/js-tokens
     constraint: ^10.0.0
     usage: runtime
-    source: https://registry.npmjs.org/@babel%2Fcode-frame/latest
+    source: https://registry.npmjs.org/%40babel%2Fcode-frame/8.1.5
+    basis: declared
 id: "@babel/code-frame"
 name: "@babel/code-frame"
 kind: "package"

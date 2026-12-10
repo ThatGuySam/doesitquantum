@@ -16,7 +16,8 @@ dependencies:
   - target: pypi/typing-extensions
     constraint: ">=4.15.0"
     usage: runtime
-    source: https://pypi.org/pypi/typing-inspection/json
+    source: https://pypi.org/pypi/typing-inspection/0.4.5/json
+    basis: declared
 id: "typing-inspection"
 name: "typing-inspection"
 kind: "package"

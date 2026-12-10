@@ -123,6 +123,27 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: crates/aws-lc-fips-sys
+    constraint: ^0.14.2
+    usage: possible
+    source: https://index.crates.io/aw/s-/aws-lc-rs
+    basis: declared
+  - target: crates/aws-lc-sys
+    constraint: ^0.47.0
+    usage: possible
+    source: https://index.crates.io/aw/s-/aws-lc-rs
+    basis: declared
+  - target: crates/untrusted
+    constraint: ^0.7.1
+    usage: possible
+    source: https://index.crates.io/aw/s-/aws-lc-rs
+    basis: declared
+  - target: crates/zeroize
+    constraint: ^1.8.1
+    usage: runtime
+    source: https://index.crates.io/aw/s-/aws-lc-rs
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

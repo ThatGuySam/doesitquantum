@@ -16,51 +16,63 @@ dependencies:
   - target: crates/const-oid
     constraint: ^0.10
     usage: runtime
-    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
   - target: crates/digest
     constraint: ^0.11
     usage: runtime
-    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
   - target: crates/hmac
     constraint: ^0.13
     usage: runtime
-    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
   - target: crates/hybrid-array
     constraint: ^0.4
     usage: runtime
-    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
   - target: crates/pkcs8
     constraint: ^0.11
     usage: runtime
-    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
   - target: crates/rand_core
     constraint: ^0.10
     usage: runtime
-    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
   - target: crates/sha2
     constraint: ^0.11
     usage: runtime
-    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
   - target: crates/shake
     constraint: ^0.1
     usage: runtime
-    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
   - target: crates/signature
     constraint: ^3
     usage: runtime
-    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
   - target: crates/typenum
     constraint: ^1.20
     usage: runtime
-    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
   - target: crates/zerocopy
     constraint: ^0.8
     usage: runtime
-    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
   - target: crates/zeroize
     constraint: ^1.8.1
     usage: possible
-    source: https://crates.io/api/v1/crates/slh-dsa/0.2.0/dependencies
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
 id: "slh-dsa"
 name: "slh-dsa"
 kind: "package"

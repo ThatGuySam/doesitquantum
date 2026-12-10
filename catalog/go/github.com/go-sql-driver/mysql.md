@@ -84,6 +84,17 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: go/filippo.io/edwards25519
+    constraint: v1.2.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/go-sql-driver/mysql/@v/v1.11.0.mod
+    basis: declared
+  - target: go/github.com/klauspost/compress
+    constraint: v1.19.2
+    usage: runtime
+    source: https://proxy.golang.org/github.com/go-sql-driver/mysql/@v/v1.11.0.mod
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

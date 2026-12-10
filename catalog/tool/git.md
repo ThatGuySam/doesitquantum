@@ -85,6 +85,17 @@ scopes:
         evaluation:
           status: unresolved
           note: Git’s SSL backend setting applies to the libcurl transport. Verify what libcurl loads.
+dependencies:
+  - target: homebrew/gettext
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/git.json
+    basis: declared
+  - target: homebrew/pcre2
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/git.json
+    basis: declared
 ---
 
 Distinguish HTTPS from SSH remotes and commit signatures.

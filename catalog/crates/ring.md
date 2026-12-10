@@ -106,6 +106,37 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: crates/cfg-if
+    constraint: ^1.0.0
+    usage: runtime
+    source: https://index.crates.io/ri/ng/ring
+    basis: declared
+  - target: crates/getrandom
+    constraint: ^0.2.10
+    usage: runtime
+    source: https://index.crates.io/ri/ng/ring
+    basis: declared
+  - target: crates/libc
+    constraint: ^0.2.148
+    usage: possible
+    source: https://index.crates.io/ri/ng/ring
+    basis: declared
+  - target: crates/libc
+    constraint: ^0.2.155
+    usage: possible
+    source: https://index.crates.io/ri/ng/ring
+    basis: declared
+  - target: crates/untrusted
+    constraint: ^0.9
+    usage: runtime
+    source: https://index.crates.io/ri/ng/ring
+    basis: declared
+  - target: crates/windows-sys
+    constraint: ^0.52
+    usage: possible
+    source: https://index.crates.io/ri/ng/ring
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

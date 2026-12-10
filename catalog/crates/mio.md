@@ -16,19 +16,23 @@ dependencies:
   - target: crates/libc
     constraint: ^0.2.190
     usage: possible
-    source: https://crates.io/api/v1/crates/mio/1.2.5/dependencies
+    source: https://index.crates.io/3/m/mio
+    basis: declared
   - target: crates/log
     constraint: ^0.4.8
     usage: possible
-    source: https://crates.io/api/v1/crates/mio/1.2.5/dependencies
+    source: https://index.crates.io/3/m/mio
+    basis: declared
   - target: crates/wasi
     constraint: ^0.11.0
     usage: possible
-    source: https://crates.io/api/v1/crates/mio/1.2.5/dependencies
+    source: https://index.crates.io/3/m/mio
+    basis: declared
   - target: crates/windows-sys
     constraint: ^0.61
     usage: possible
-    source: https://crates.io/api/v1/crates/mio/1.2.5/dependencies
+    source: https://index.crates.io/3/m/mio
+    basis: declared
 id: "mio"
 name: "mio"
 kind: "package"

@@ -131,6 +131,17 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: pypi/pycryptodome-test-vectors
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/pycryptodome/4.7.0/json
+    basis: declared
+  - target: pypi/pytest
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/pycryptodome/4.7.0/json
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

@@ -88,6 +88,7 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies: []
 ---
 
 Check Go crypto/tls for daemon and registry transport for the effective algorithms.

@@ -93,6 +93,22 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: rubygems/mini_portile2
+    constraint: ~> 2.8
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rbsecp256k1/versions/6.0.2.json
+    basis: declared
+  - target: rubygems/pkg-config
+    constraint: ~> 1.5
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rbsecp256k1/versions/6.0.2.json
+    basis: declared
+  - target: rubygems/rubyzip
+    constraint: ~> 3.4
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rbsecp256k1/versions/6.0.2.json
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

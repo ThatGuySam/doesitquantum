@@ -81,6 +81,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: rubygems/bigdecimal
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/mysql2/versions/0.5.7.json
+    basis: declared
 ---
 
 Check libmysqlclient or MariaDB client and its TLS provider for the effective algorithms.

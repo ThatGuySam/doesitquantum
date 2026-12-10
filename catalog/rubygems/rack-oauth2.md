@@ -133,6 +133,37 @@ scopes:
         evaluation:
           status: unresolved
           note: The 2.3.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: rubygems/activesupport
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rack-oauth2/versions/2.3.0.json
+    basis: declared
+  - target: rubygems/attr_required
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rack-oauth2/versions/2.3.0.json
+    basis: declared
+  - target: rubygems/faraday
+    constraint: ~> 2.0
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rack-oauth2/versions/2.3.0.json
+    basis: declared
+  - target: rubygems/faraday-follow_redirects
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rack-oauth2/versions/2.3.0.json
+    basis: declared
+  - target: rubygems/json-jwt
+    constraint: ">= 1.11.0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rack-oauth2/versions/2.3.0.json
+    basis: declared
+  - target: rubygems/rack
+    constraint: ">= 2.1.0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rack-oauth2/versions/2.3.0.json
+    basis: declared
 ---
 
 Check configured HTTPS transport for the effective algorithms.

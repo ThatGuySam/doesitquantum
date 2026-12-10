@@ -16,7 +16,8 @@ dependencies:
   - target: crates/getrandom
     constraint: ^0.4
     usage: possible
-    source: https://crates.io/api/v1/crates/fastrand/2.5.0/dependencies
+    source: https://index.crates.io/fa/st/fastrand
+    basis: declared
 id: "fastrand"
 name: "fastrand"
 kind: "package"

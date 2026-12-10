@@ -16,19 +16,23 @@ dependencies:
   - target: npm/fast-deep-equal
     constraint: ^3.1.3
     usage: runtime
-    source: https://registry.npmjs.org/ajv/latest
+    source: https://registry.npmjs.org/ajv/8.20.0
+    basis: declared
   - target: npm/fast-uri
     constraint: ^3.0.1
     usage: runtime
-    source: https://registry.npmjs.org/ajv/latest
+    source: https://registry.npmjs.org/ajv/8.20.0
+    basis: declared
   - target: npm/json-schema-traverse
     constraint: ^1.0.0
     usage: runtime
-    source: https://registry.npmjs.org/ajv/latest
+    source: https://registry.npmjs.org/ajv/8.20.0
+    basis: declared
   - target: npm/require-from-string
     constraint: ^2.0.2
     usage: runtime
-    source: https://registry.npmjs.org/ajv/latest
+    source: https://registry.npmjs.org/ajv/8.20.0
+    basis: declared
 id: "ajv"
 name: "ajv"
 kind: "package"

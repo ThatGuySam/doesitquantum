@@ -84,6 +84,187 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: pypi/aiohttp
+    constraint: <4.0.0,>=3.8.0; python_version < "3.14" and extra == "aiohttp"
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/aiohttp
+    constraint: <4.0.0,>=3.8.0; python_version < "3.14" and extra == "testing"
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/aiohttp
+    constraint: <4.0.0,>=3.9.0; python_version >= "3.14" and extra == "aiohttp"
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/aiohttp
+    constraint: <4.0.0,>=3.9.0; python_version >= "3.14" and extra == "testing"
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/aioresponses
+    constraint: ; extra == "testing"
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/cryptography
+    constraint: '>=38.0.3; python_version < "3.14"'
+    usage: runtime
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/cryptography
+    constraint: '>=38.0.3; python_version < "3.14" and extra == "cryptography"'
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/cryptography
+    constraint: '>=38.0.3; python_version < "3.14" and extra == "enterprise-cert"'
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/cryptography
+    constraint: '>=38.0.3; python_version < "3.14" and extra == "pyopenssl"'
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/cryptography
+    constraint: '>=41.0.5; python_version >= "3.14"'
+    usage: runtime
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/cryptography
+    constraint: '>=41.0.5; python_version >= "3.14" and extra == "cryptography"'
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/cryptography
+    constraint: '>=41.0.5; python_version >= "3.14" and extra == "enterprise-cert"'
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/cryptography
+    constraint: '>=41.0.5; python_version >= "3.14" and extra == "pyopenssl"'
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/flask
+    constraint: ; extra == "testing"
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/freezegun
+    constraint: ; extra == "testing"
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/grpcio
+    constraint: <2.0.0,>=1.59.0; python_version < "3.14" and extra == "grpc"
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/grpcio
+    constraint: <2.0.0,>=1.59.0; python_version < "3.14" and extra == "testing"
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/grpcio
+    constraint: <2.0.0,>=1.75.1; python_version >= "3.14" and extra == "grpc"
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/grpcio
+    constraint: <2.0.0,>=1.75.1; python_version >= "3.14" and extra == "testing"
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/packaging
+    constraint: '>=20.0; extra == "testing"'
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/packaging
+    constraint: '>=20.0; extra == "urllib3"'
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/pyasn1-modules
+    constraint: ">=0.2.1"
+    usage: runtime
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/pyjwt
+    constraint: '>=2.0; extra == "pyjwt"'
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/pyjwt
+    constraint: '>=2.0; extra == "testing"'
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/pytest
+    constraint: ; extra == "testing"
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/pytest-asyncio
+    constraint: ; extra == "testing"
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/pytest-cov
+    constraint: ; extra == "testing"
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/pytest-localserver
+    constraint: ; extra == "testing"
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/pyu2f
+    constraint: '>=0.1.5; extra == "reauth"'
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/pyu2f
+    constraint: '>=0.1.5; extra == "testing"'
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/requests
+    constraint: <3.0.0,>=2.30.0; extra == "aiohttp"
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/requests
+    constraint: <3.0.0,>=2.30.0; extra == "requests"
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/requests
+    constraint: <3.0.0,>=2.30.0; extra == "testing"
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/responses
+    constraint: ; extra == "testing"
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/urllib3
+    constraint: <3.0.0,>=1.26.15; extra == "testing"
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
+  - target: pypi/urllib3
+    constraint: <3.0.0,>=1.26.15; extra == "urllib3"
+    usage: possible
+    source: https://pypi.org/pypi/google-auth/2.63.4/json
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

@@ -106,6 +106,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: npm/libsodium
+    constraint: ^0.8.0
+    usage: runtime
+    source: https://registry.npmjs.org/libsodium-wrappers/0.8.4
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

@@ -16,7 +16,8 @@ dependencies:
   - target: crates/rustc-std-workspace-core
     constraint: ^1.0.1
     usage: possible
-    source: https://crates.io/api/v1/crates/libc/0.2.191/dependencies
+    source: https://index.crates.io/li/bc/libc
+    basis: declared
 id: "libc"
 name: "libc"
 kind: "package"

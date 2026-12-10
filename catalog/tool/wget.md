@@ -85,6 +85,32 @@ scopes:
         evaluation:
           status: unresolved
           note: Verify the linked library and policy.
+dependencies:
+  - target: homebrew/gettext
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/wget.json
+    basis: declared
+  - target: homebrew/libidn2
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/wget.json
+    basis: declared
+  - target: homebrew/libpsl
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/wget.json
+    basis: declared
+  - target: homebrew/libunistring
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/wget.json
+    basis: declared
+  - target: tool/openssl
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/wget.json
+    basis: declared
 ---
 
 Read wget --version and check the linked TLS library.

@@ -16,15 +16,18 @@ dependencies:
   - target: crates/proc-macro2
     constraint: ^1.0.91
     usage: runtime
-    source: https://crates.io/api/v1/crates/syn/3.0.10/dependencies
+    source: https://index.crates.io/3/s/syn
+    basis: declared
   - target: crates/quote
     constraint: ^1.0.35
     usage: possible
-    source: https://crates.io/api/v1/crates/syn/3.0.10/dependencies
+    source: https://index.crates.io/3/s/syn
+    basis: declared
   - target: crates/unicode-ident
     constraint: ^1
     usage: runtime
-    source: https://crates.io/api/v1/crates/syn/3.0.10/dependencies
+    source: https://index.crates.io/3/s/syn
+    basis: declared
 id: "syn"
 name: "syn"
 kind: "package"

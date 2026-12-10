@@ -136,6 +136,22 @@ scopes:
         evaluation:
           status: unresolved
           note: The SSH subpackage supplies the operation. Other x/crypto packages have separate scopes.
+dependencies:
+  - target: go/golang.org/x/net
+    constraint: v0.64.0
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/crypto/@v/v0.61.0.mod
+    basis: declared
+  - target: go/golang.org/x/sys
+    constraint: v0.51.0
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/crypto/@v/v0.61.0.mod
+    basis: declared
+  - target: go/golang.org/x/term
+    constraint: v0.49.0
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/crypto/@v/v0.61.0.mod
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

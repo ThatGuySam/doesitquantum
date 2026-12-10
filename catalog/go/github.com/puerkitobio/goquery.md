@@ -15,12 +15,14 @@ registry: go/github.com/puerkitobio/goquery
 dependencies:
   - target: go/github.com/andybalholm/cascadia
     constraint: v1.3.5
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/puerkitobio/goquery/@v/v1.14.0.mod
+    basis: declared
   - target: go/golang.org/x/net
     constraint: v0.62.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/puerkitobio/goquery/@v/v1.14.0.mod
+    basis: declared
 id: "github.com/puerkitobio/goquery"
 name: "github.com/puerkitobio/goquery"
 kind: "package"

@@ -16,15 +16,18 @@ dependencies:
   - target: npm/graceful-fs
     constraint: ^4.2.0
     usage: runtime
-    source: https://registry.npmjs.org/fs-extra/latest
+    source: https://registry.npmjs.org/fs-extra/11.4.1
+    basis: declared
   - target: npm/jsonfile
     constraint: ^6.0.1
     usage: runtime
-    source: https://registry.npmjs.org/fs-extra/latest
+    source: https://registry.npmjs.org/fs-extra/11.4.1
+    basis: declared
   - target: npm/universalify
     constraint: ^2.0.0
     usage: runtime
-    source: https://registry.npmjs.org/fs-extra/latest
+    source: https://registry.npmjs.org/fs-extra/11.4.1
+    basis: declared
 id: "fs-extra"
 name: "fs-extra"
 kind: "package"

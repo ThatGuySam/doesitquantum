@@ -93,6 +93,32 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: crates/libc
+    constraint: ^0.2.0
+    usage: runtime
+    source: https://index.crates.io/pq/cr/pqcrypto-mlkem
+    basis: declared
+  - target: crates/pqcrypto-internals
+    constraint: ^0.2.6
+    usage: runtime
+    source: https://index.crates.io/pq/cr/pqcrypto-mlkem
+    basis: declared
+  - target: crates/pqcrypto-traits
+    constraint: ^0.3.5
+    usage: runtime
+    source: https://index.crates.io/pq/cr/pqcrypto-mlkem
+    basis: declared
+  - target: crates/serde
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/pq/cr/pqcrypto-mlkem
+    basis: declared
+  - target: crates/serde-big-array
+    constraint: ^0.5.1
+    usage: possible
+    source: https://index.crates.io/pq/cr/pqcrypto-mlkem
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

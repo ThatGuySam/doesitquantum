@@ -16,11 +16,13 @@ dependencies:
   - target: crates/log
     constraint: ^0.4.20
     usage: possible
-    source: https://crates.io/api/v1/crates/memchr/2.8.3/dependencies
+    source: https://index.crates.io/me/mc/memchr
+    basis: declared
   - target: crates/rustc-std-workspace-core
     constraint: ^1.0.0
     usage: possible
-    source: https://crates.io/api/v1/crates/memchr/2.8.3/dependencies
+    source: https://index.crates.io/me/mc/memchr
+    basis: declared
 id: "memchr"
 name: "memchr"
 kind: "package"

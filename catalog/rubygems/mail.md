@@ -81,6 +81,32 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: rubygems/logger
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/mail/versions/2.9.1.json
+    basis: declared
+  - target: rubygems/mini_mime
+    constraint: ">= 0.1.1"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/mail/versions/2.9.1.json
+    basis: declared
+  - target: rubygems/net-imap
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/mail/versions/2.9.1.json
+    basis: declared
+  - target: rubygems/net-pop
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/mail/versions/2.9.1.json
+    basis: declared
+  - target: rubygems/net-smtp
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/mail/versions/2.9.1.json
+    basis: declared
 ---
 
 Check Net::SMTP, Net::IMAP or Net::POP using Ruby OpenSSL for the effective algorithms.

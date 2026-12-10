@@ -16,7 +16,8 @@ dependencies:
   - target: crates/loom
     constraint: ^0.7.1
     usage: possible
-    source: https://crates.io/api/v1/crates/crossbeam-utils/0.8.23/dependencies
+    source: https://index.crates.io/cr/os/crossbeam-utils
+    basis: declared
 id: "crossbeam-utils"
 name: "crossbeam-utils"
 kind: "package"

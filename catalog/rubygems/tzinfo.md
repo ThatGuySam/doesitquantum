@@ -16,7 +16,8 @@ dependencies:
   - target: rubygems/concurrent-ruby
     constraint: ~> 1.0
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/tzinfo.json
+    source: https://rubygems.org/api/v2/rubygems/tzinfo/versions/2.0.6.json
+    basis: declared
 id: "tzinfo"
 name: "tzinfo"
 kind: "package"

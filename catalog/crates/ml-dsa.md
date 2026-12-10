@@ -16,39 +16,48 @@ dependencies:
   - target: crates/const-oid
     constraint: ^0.10
     usage: possible
-    source: https://crates.io/api/v1/crates/ml-dsa/0.1.2/dependencies
+    source: https://index.crates.io/ml/-d/ml-dsa
+    basis: declared
   - target: crates/crypto-common
     constraint: ^0.2
     usage: runtime
-    source: https://crates.io/api/v1/crates/ml-dsa/0.1.2/dependencies
+    source: https://index.crates.io/ml/-d/ml-dsa
+    basis: declared
   - target: crates/ctutils
     constraint: ^0.4.7
     usage: runtime
-    source: https://crates.io/api/v1/crates/ml-dsa/0.1.2/dependencies
+    source: https://index.crates.io/ml/-d/ml-dsa
+    basis: declared
   - target: crates/hybrid-array
     constraint: ^0.4
     usage: runtime
-    source: https://crates.io/api/v1/crates/ml-dsa/0.1.2/dependencies
+    source: https://index.crates.io/ml/-d/ml-dsa
+    basis: declared
   - target: crates/module-lattice
-    constraint: ^0.2.4
+    constraint: ^0.2.6
     usage: runtime
-    source: https://crates.io/api/v1/crates/ml-dsa/0.1.2/dependencies
+    source: https://index.crates.io/ml/-d/ml-dsa
+    basis: declared
   - target: crates/pkcs8
     constraint: ^0.11
     usage: possible
-    source: https://crates.io/api/v1/crates/ml-dsa/0.1.2/dependencies
+    source: https://index.crates.io/ml/-d/ml-dsa
+    basis: declared
   - target: crates/shake
     constraint: ^0.1
     usage: runtime
-    source: https://crates.io/api/v1/crates/ml-dsa/0.1.2/dependencies
+    source: https://index.crates.io/ml/-d/ml-dsa
+    basis: declared
   - target: crates/signature
     constraint: ^3
     usage: runtime
-    source: https://crates.io/api/v1/crates/ml-dsa/0.1.2/dependencies
+    source: https://index.crates.io/ml/-d/ml-dsa
+    basis: declared
   - target: crates/zeroize
     constraint: ^1.8.1
     usage: possible
-    source: https://crates.io/api/v1/crates/ml-dsa/0.1.2/dependencies
+    source: https://index.crates.io/ml/-d/ml-dsa
+    basis: declared
 id: "ml-dsa"
 name: "ml-dsa"
 kind: "package"

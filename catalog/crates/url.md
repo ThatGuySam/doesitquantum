@@ -16,23 +16,28 @@ dependencies:
   - target: crates/form_urlencoded
     constraint: ^1.2.3
     usage: runtime
-    source: https://crates.io/api/v1/crates/url/2.5.9/dependencies
+    source: https://index.crates.io/3/u/url
+    basis: declared
   - target: crates/idna
     constraint: ^1.1.0
     usage: runtime
-    source: https://crates.io/api/v1/crates/url/2.5.9/dependencies
+    source: https://index.crates.io/3/u/url
+    basis: declared
   - target: crates/percent-encoding
     constraint: ^2.3.2
     usage: runtime
-    source: https://crates.io/api/v1/crates/url/2.5.9/dependencies
+    source: https://index.crates.io/3/u/url
+    basis: declared
   - target: crates/serde
     constraint: ^1.0
     usage: possible
-    source: https://crates.io/api/v1/crates/url/2.5.9/dependencies
+    source: https://index.crates.io/3/u/url
+    basis: declared
   - target: crates/serde_derive
     constraint: ^1.0
     usage: possible
-    source: https://crates.io/api/v1/crates/url/2.5.9/dependencies
+    source: https://index.crates.io/3/u/url
+    basis: declared
 id: "url"
 name: "url"
 kind: "package"

@@ -255,6 +255,7 @@ versions:
       value: applicable
       reason_code: direct
       reason: The product has documented network or public-key operations.
+dependencies: []
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

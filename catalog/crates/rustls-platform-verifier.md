@@ -16,67 +16,83 @@ dependencies:
   - target: crates/android_logger
     constraint: ^0.15
     usage: possible
-    source: https://crates.io/api/v1/crates/rustls-platform-verifier/0.7.1/dependencies
+    source: https://index.crates.io/ru/st/rustls-platform-verifier
+    basis: declared
   - target: crates/base64
     constraint: ^0.22
     usage: possible
-    source: https://crates.io/api/v1/crates/rustls-platform-verifier/0.7.1/dependencies
+    source: https://index.crates.io/ru/st/rustls-platform-verifier
+    basis: declared
   - target: crates/core-foundation
     constraint: ^0.10
     usage: possible
-    source: https://crates.io/api/v1/crates/rustls-platform-verifier/0.7.1/dependencies
+    source: https://index.crates.io/ru/st/rustls-platform-verifier
+    basis: declared
   - target: crates/core-foundation-sys
     constraint: ^0.8
     usage: possible
-    source: https://crates.io/api/v1/crates/rustls-platform-verifier/0.7.1/dependencies
+    source: https://index.crates.io/ru/st/rustls-platform-verifier
+    basis: declared
   - target: crates/jni
     constraint: ^0.22
     usage: possible
-    source: https://crates.io/api/v1/crates/rustls-platform-verifier/0.7.1/dependencies
+    source: https://index.crates.io/ru/st/rustls-platform-verifier
+    basis: declared
   - target: crates/jni
     constraint: ^0.22.4
     usage: possible
-    source: https://crates.io/api/v1/crates/rustls-platform-verifier/0.7.1/dependencies
+    source: https://index.crates.io/ru/st/rustls-platform-verifier
+    basis: declared
   - target: crates/log
     constraint: ^0.4
     usage: runtime
-    source: https://crates.io/api/v1/crates/rustls-platform-verifier/0.7.1/dependencies
+    source: https://index.crates.io/ru/st/rustls-platform-verifier
+    basis: declared
   - target: crates/once_cell
     constraint: ^1.9
     usage: possible
-    source: https://crates.io/api/v1/crates/rustls-platform-verifier/0.7.1/dependencies
+    source: https://index.crates.io/ru/st/rustls-platform-verifier
+    basis: declared
   - target: crates/rustls
     constraint: ^0.23.27
     usage: runtime
-    source: https://crates.io/api/v1/crates/rustls-platform-verifier/0.7.1/dependencies
+    source: https://index.crates.io/ru/st/rustls-platform-verifier
+    basis: declared
   - target: crates/rustls-native-certs
     constraint: ^0.8
     usage: possible
-    source: https://crates.io/api/v1/crates/rustls-platform-verifier/0.7.1/dependencies
+    source: https://index.crates.io/ru/st/rustls-platform-verifier
+    basis: declared
   - target: crates/rustls-platform-verifier-android
     constraint: ^0.2.0
     usage: possible
-    source: https://crates.io/api/v1/crates/rustls-platform-verifier/0.7.1/dependencies
+    source: https://index.crates.io/ru/st/rustls-platform-verifier
+    basis: declared
   - target: crates/rustls-webpki
     constraint: ^0.103
     usage: possible
-    source: https://crates.io/api/v1/crates/rustls-platform-verifier/0.7.1/dependencies
+    source: https://index.crates.io/ru/st/rustls-platform-verifier
+    basis: declared
   - target: crates/security-framework
     constraint: ^3.5.0
     usage: possible
-    source: https://crates.io/api/v1/crates/rustls-platform-verifier/0.7.1/dependencies
+    source: https://index.crates.io/ru/st/rustls-platform-verifier
+    basis: declared
   - target: crates/security-framework-sys
     constraint: ^2.15
     usage: possible
-    source: https://crates.io/api/v1/crates/rustls-platform-verifier/0.7.1/dependencies
+    source: https://index.crates.io/ru/st/rustls-platform-verifier
+    basis: declared
   - target: crates/webpki-root-certs
     constraint: ^1
     usage: possible
-    source: https://crates.io/api/v1/crates/rustls-platform-verifier/0.7.1/dependencies
+    source: https://index.crates.io/ru/st/rustls-platform-verifier
+    basis: declared
   - target: crates/windows-sys
     constraint: ">=0.52.0, <0.62.0"
     usage: possible
-    source: https://crates.io/api/v1/crates/rustls-platform-verifier/0.7.1/dependencies
+    source: https://index.crates.io/ru/st/rustls-platform-verifier
+    basis: declared
 id: "rustls-platform-verifier"
 name: "rustls-platform-verifier"
 kind: "package"

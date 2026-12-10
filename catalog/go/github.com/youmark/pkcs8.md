@@ -15,8 +15,9 @@ registry: go/github.com/youmark/pkcs8
 dependencies:
   - target: go/golang.org/x/crypto
     constraint: v0.22.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/youmark/pkcs8/@v/v0.0.0-20240726163527-a2c0da244d78.mod
+    basis: declared
 id: "github.com/youmark/pkcs8"
 name: "github.com/youmark/pkcs8"
 kind: "package"

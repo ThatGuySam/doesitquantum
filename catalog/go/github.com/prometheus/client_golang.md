@@ -102,6 +102,67 @@ scopes:
         evaluation:
           status: unresolved
           note: The v1.25.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: go/github.com/beorn7/perks
+    constraint: v1.0.1
+    usage: runtime
+    source: https://proxy.golang.org/github.com/prometheus/client_golang/@v/v1.25.0.mod
+    basis: declared
+  - target: go/github.com/cespare/xxhash/v2
+    constraint: v2.3.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/prometheus/client_golang/@v/v1.25.0.mod
+    basis: declared
+  - target: go/github.com/google/go-cmp
+    constraint: v0.7.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/prometheus/client_golang/@v/v1.25.0.mod
+    basis: declared
+  - target: go/github.com/json-iterator/go
+    constraint: v1.1.12
+    usage: runtime
+    source: https://proxy.golang.org/github.com/prometheus/client_golang/@v/v1.25.0.mod
+    basis: declared
+  - target: go/github.com/klauspost/compress
+    constraint: v1.20.1
+    usage: runtime
+    source: https://proxy.golang.org/github.com/prometheus/client_golang/@v/v1.25.0.mod
+    basis: declared
+  - target: go/github.com/kylelemons/godebug
+    constraint: v1.1.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/prometheus/client_golang/@v/v1.25.0.mod
+    basis: declared
+  - target: go/github.com/prometheus/client_model
+    constraint: v0.6.3
+    usage: runtime
+    source: https://proxy.golang.org/github.com/prometheus/client_golang/@v/v1.25.0.mod
+    basis: declared
+  - target: go/github.com/prometheus/common
+    constraint: v0.72.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/prometheus/client_golang/@v/v1.25.0.mod
+    basis: declared
+  - target: go/github.com/prometheus/procfs
+    constraint: v0.22.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/prometheus/client_golang/@v/v1.25.0.mod
+    basis: declared
+  - target: go/go.uber.org/goleak
+    constraint: v1.3.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/prometheus/client_golang/@v/v1.25.0.mod
+    basis: declared
+  - target: go/golang.org/x/sys
+    constraint: v0.48.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/prometheus/client_golang/@v/v1.25.0.mod
+    basis: declared
+  - target: go/google.golang.org/protobuf
+    constraint: v1.36.12
+    usage: runtime
+    source: https://proxy.golang.org/github.com/prometheus/client_golang/@v/v1.25.0.mod
+    basis: declared
 ---
 
 Check Go net/http and crypto/tls for HTTP clients for the effective algorithms.

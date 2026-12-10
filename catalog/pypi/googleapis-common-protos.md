@@ -14,13 +14,15 @@ aliases: []
 registry: pypi/googleapis-common-protos
 dependencies:
   - target: pypi/grpcio
-    constraint: <2.0.0,>=1.59.0
+    constraint: <2.0.0,>=1.59.0; extra == "grpc"
     usage: possible
-    source: https://pypi.org/pypi/googleapis-common-protos/json
+    source: https://pypi.org/pypi/googleapis-common-protos/1.76.0/json
+    basis: declared
   - target: pypi/protobuf
     constraint: <8.0.0,>=6.33.5
     usage: runtime
-    source: https://pypi.org/pypi/googleapis-common-protos/json
+    source: https://pypi.org/pypi/googleapis-common-protos/1.76.0/json
+    basis: declared
 id: "googleapis-common-protos"
 name: "googleapis-common-protos"
 kind: "package"

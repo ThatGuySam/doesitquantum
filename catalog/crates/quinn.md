@@ -143,6 +143,82 @@ scopes:
         evaluation:
           status: unresolved
           note: The 0.11.12 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: crates/async-io
+    constraint: ^2
+    usage: possible
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+  - target: crates/async-std
+    constraint: ^1.11
+    usage: possible
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+  - target: crates/bytes
+    constraint: ^1
+    usage: runtime
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+  - target: crates/futures-io
+    constraint: ^0.3.19
+    usage: possible
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+  - target: crates/pin-project-lite
+    constraint: ^0.2
+    usage: runtime
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+  - target: crates/quinn-proto
+    constraint: ^0.11.18
+    usage: runtime
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+  - target: crates/quinn-udp
+    constraint: ^0.5
+    usage: runtime
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+  - target: crates/rustc-hash
+    constraint: ^2
+    usage: runtime
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+  - target: crates/rustls
+    constraint: ^0.23.5
+    usage: possible
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+  - target: crates/smol
+    constraint: ^2
+    usage: possible
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+  - target: crates/socket2
+    constraint: ">=0.5, <0.7"
+    usage: possible
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+  - target: crates/thiserror
+    constraint: ^2.0.3
+    usage: runtime
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+  - target: crates/tokio
+    constraint: ^1.28.1
+    usage: runtime
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+  - target: crates/tracing
+    constraint: ^0.1.10
+    usage: runtime
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+  - target: crates/web-time
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
 ---
 
 Check rustls or a configured QUIC TLS backend for the effective algorithms.

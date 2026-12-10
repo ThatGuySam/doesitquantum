@@ -16,43 +16,53 @@ dependencies:
   - target: crates/anstream
     constraint: ^1.0.0
     usage: possible
-    source: https://crates.io/api/v1/crates/toml/1.2.3+spec-1.1.0/dependencies
+    source: https://index.crates.io/to/ml/toml
+    basis: declared
   - target: crates/anstyle
     constraint: ^1.0.14
     usage: possible
-    source: https://crates.io/api/v1/crates/toml/1.2.3+spec-1.1.0/dependencies
+    source: https://index.crates.io/to/ml/toml
+    basis: declared
   - target: crates/foldhash
     constraint: ^0.2.0
     usage: possible
-    source: https://crates.io/api/v1/crates/toml/1.2.3+spec-1.1.0/dependencies
+    source: https://index.crates.io/to/ml/toml
+    basis: declared
   - target: crates/indexmap
     constraint: ^2.13.0
     usage: possible
-    source: https://crates.io/api/v1/crates/toml/1.2.3+spec-1.1.0/dependencies
+    source: https://index.crates.io/to/ml/toml
+    basis: declared
   - target: crates/serde_core
     constraint: ^1.0.228
     usage: possible
-    source: https://crates.io/api/v1/crates/toml/1.2.3+spec-1.1.0/dependencies
+    source: https://index.crates.io/to/ml/toml
+    basis: declared
   - target: crates/serde_spanned
     constraint: ^1.1.3
     usage: runtime
-    source: https://crates.io/api/v1/crates/toml/1.2.3+spec-1.1.0/dependencies
+    source: https://index.crates.io/to/ml/toml
+    basis: declared
   - target: crates/toml_datetime
     constraint: ^1.1.3
     usage: runtime
-    source: https://crates.io/api/v1/crates/toml/1.2.3+spec-1.1.0/dependencies
+    source: https://index.crates.io/to/ml/toml
+    basis: declared
   - target: crates/toml_parser
     constraint: ^1.1.7
     usage: possible
-    source: https://crates.io/api/v1/crates/toml/1.2.3+spec-1.1.0/dependencies
+    source: https://index.crates.io/to/ml/toml
+    basis: declared
   - target: crates/toml_writer
     constraint: ^1.2.0
     usage: possible
-    source: https://crates.io/api/v1/crates/toml/1.2.3+spec-1.1.0/dependencies
+    source: https://index.crates.io/to/ml/toml
+    basis: declared
   - target: crates/winnow
     constraint: ^1.0.0
     usage: possible
-    source: https://crates.io/api/v1/crates/toml/1.2.3+spec-1.1.0/dependencies
+    source: https://index.crates.io/to/ml/toml
+    basis: declared
 id: "toml"
 name: "toml"
 kind: "package"

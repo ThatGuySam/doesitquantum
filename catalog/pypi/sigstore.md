@@ -75,6 +75,72 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: pypi/cryptography
+    constraint: ">=47"
+    usage: runtime
+    source: https://pypi.org/pypi/sigstore/4.6.0/json
+    basis: declared
+  - target: pypi/id
+    constraint: ">=1.1.0"
+    usage: runtime
+    source: https://pypi.org/pypi/sigstore/4.6.0/json
+    basis: declared
+  - target: pypi/platformdirs
+    constraint: ~=4.2
+    usage: runtime
+    source: https://pypi.org/pypi/sigstore/4.6.0/json
+    basis: declared
+  - target: pypi/pydantic
+    constraint: <3,>=2
+    usage: runtime
+    source: https://pypi.org/pypi/sigstore/4.6.0/json
+    basis: declared
+  - target: pypi/pyjwt
+    constraint: ">=2.1"
+    usage: runtime
+    source: https://pypi.org/pypi/sigstore/4.6.0/json
+    basis: declared
+  - target: pypi/rfc3161-client
+    constraint: <1.1.0,>=1.0.3
+    usage: runtime
+    source: https://pypi.org/pypi/sigstore/4.6.0/json
+    basis: declared
+  - target: pypi/rfc8785
+    constraint: ~=0.1.2
+    usage: runtime
+    source: https://pypi.org/pypi/sigstore/4.6.0/json
+    basis: declared
+  - target: pypi/rich
+    constraint: <16,>=13
+    usage: runtime
+    source: https://pypi.org/pypi/sigstore/4.6.0/json
+    basis: declared
+  - target: pypi/securesystemslib
+    constraint: "[crypto]"
+    usage: runtime
+    source: https://pypi.org/pypi/sigstore/4.6.0/json
+    basis: declared
+  - target: pypi/sigstore-models
+    constraint: ==0.0.6
+    usage: runtime
+    source: https://pypi.org/pypi/sigstore/4.6.0/json
+    basis: declared
+  - target: pypi/sigstore-rekor-types
+    constraint: ==0.0.18
+    usage: runtime
+    source: https://pypi.org/pypi/sigstore/4.6.0/json
+    basis: declared
+  - target: pypi/tuf
+    constraint: <8,>=6
+    usage: runtime
+    source: https://pypi.org/pypi/sigstore/4.6.0/json
+    basis: declared
+  - target: pypi/urllib3
+    constraint: <3,>=2
+    usage: runtime
+    source: https://pypi.org/pypi/sigstore/4.6.0/json
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

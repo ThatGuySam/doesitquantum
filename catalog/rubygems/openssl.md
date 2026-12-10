@@ -194,6 +194,12 @@ scopes:
         evaluation:
           status: unresolved
           note: Use the installed library and gem versions to verify availability.
+dependencies:
+  - target: rubygems/jruby-openssl
+    constraint: ~> 0.14
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/openssl/versions/4.0.2.json
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

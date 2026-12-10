@@ -16,11 +16,13 @@ dependencies:
   - target: npm/@isaacs/nonrecursive-glob-match
     constraint: ^1.1.0
     usage: runtime
-    source: https://registry.npmjs.org/minimatch/latest
+    source: https://registry.npmjs.org/minimatch/11.0.12
+    basis: declared
   - target: npm/brace-expansion
     constraint: ^5.0.12
     usage: runtime
-    source: https://registry.npmjs.org/minimatch/latest
+    source: https://registry.npmjs.org/minimatch/11.0.12
+    basis: declared
 id: "minimatch"
 name: "minimatch"
 kind: "package"

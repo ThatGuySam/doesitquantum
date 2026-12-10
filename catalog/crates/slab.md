@@ -16,7 +16,8 @@ dependencies:
   - target: crates/serde
     constraint: ^1.0.95
     usage: possible
-    source: https://crates.io/api/v1/crates/slab/0.4.12/dependencies
+    source: https://index.crates.io/sl/ab/slab
+    basis: declared
 id: "slab"
 name: "slab"
 kind: "package"

@@ -81,6 +81,17 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: rubygems/http-cookie
+    constraint: ~> 1.0
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/http/versions/6.0.5.json
+    basis: declared
+  - target: rubygems/llhttp-ffi
+    constraint: ~> 0.5.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/http/versions/6.0.5.json
+    basis: declared
 ---
 
 Check Ruby OpenSSL for the effective algorithms.

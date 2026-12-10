@@ -16,15 +16,18 @@ dependencies:
   - target: crates/proc-macro2
     constraint: ^1.0.74
     usage: runtime
-    source: https://crates.io/api/v1/crates/serde_derive/1.0.229/dependencies
+    source: https://index.crates.io/se/rd/serde_derive
+    basis: declared
   - target: crates/quote
     constraint: ^1.0.35
     usage: runtime
-    source: https://crates.io/api/v1/crates/serde_derive/1.0.229/dependencies
+    source: https://index.crates.io/se/rd/serde_derive
+    basis: declared
   - target: crates/syn
     constraint: ^3
     usage: runtime
-    source: https://crates.io/api/v1/crates/serde_derive/1.0.229/dependencies
+    source: https://index.crates.io/se/rd/serde_derive
+    basis: declared
 id: "serde_derive"
 name: "serde_derive"
 kind: "package"

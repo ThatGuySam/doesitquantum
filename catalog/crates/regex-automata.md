@@ -16,19 +16,23 @@ dependencies:
   - target: crates/aho-corasick
     constraint: ^1.0.0
     usage: possible
-    source: https://crates.io/api/v1/crates/regex-automata/0.4.19/dependencies
+    source: https://index.crates.io/re/ge/regex-automata
+    basis: declared
   - target: crates/log
     constraint: ^0.4.14
     usage: possible
-    source: https://crates.io/api/v1/crates/regex-automata/0.4.19/dependencies
+    source: https://index.crates.io/re/ge/regex-automata
+    basis: declared
   - target: crates/memchr
     constraint: ^2.6.0
     usage: possible
-    source: https://crates.io/api/v1/crates/regex-automata/0.4.19/dependencies
+    source: https://index.crates.io/re/ge/regex-automata
+    basis: declared
   - target: crates/regex-syntax
     constraint: ^0.8.12
     usage: possible
-    source: https://crates.io/api/v1/crates/regex-automata/0.4.19/dependencies
+    source: https://index.crates.io/re/ge/regex-automata
+    basis: declared
 id: "regex-automata"
 name: "regex-automata"
 kind: "package"

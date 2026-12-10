@@ -16,27 +16,33 @@ dependencies:
   - target: pypi/packaging
     constraint: ">=24.2"
     usage: runtime
-    source: https://pypi.org/pypi/hatchling/json
+    source: https://pypi.org/pypi/hatchling/1.33.0/json
+    basis: declared
   - target: pypi/pathspec
     constraint: ">=0.10.1"
     usage: runtime
-    source: https://pypi.org/pypi/hatchling/json
+    source: https://pypi.org/pypi/hatchling/1.33.0/json
+    basis: declared
   - target: pypi/pluggy
     constraint: ">=1.0.0"
     usage: runtime
-    source: https://pypi.org/pypi/hatchling/json
+    source: https://pypi.org/pypi/hatchling/1.33.0/json
+    basis: declared
   - target: pypi/tomli
-    constraint: ">=1.2.2"
-    usage: possible
-    source: https://pypi.org/pypi/hatchling/json
+    constraint: '>=1.2.2; python_version < "3.11"'
+    usage: runtime
+    source: https://pypi.org/pypi/hatchling/1.33.0/json
+    basis: declared
   - target: pypi/tomlkit
     constraint: ">=0.11.1"
     usage: runtime
-    source: https://pypi.org/pypi/hatchling/json
+    source: https://pypi.org/pypi/hatchling/1.33.0/json
+    basis: declared
   - target: pypi/trove-classifiers
     constraint: "*"
     usage: runtime
-    source: https://pypi.org/pypi/hatchling/json
+    source: https://pypi.org/pypi/hatchling/1.33.0/json
+    basis: declared
 id: "hatchling"
 name: "hatchling"
 kind: "package"

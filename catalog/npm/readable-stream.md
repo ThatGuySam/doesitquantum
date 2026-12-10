@@ -16,23 +16,28 @@ dependencies:
   - target: npm/abort-controller
     constraint: ^3.0.0
     usage: runtime
-    source: https://registry.npmjs.org/readable-stream/latest
+    source: https://registry.npmjs.org/readable-stream/4.8.0
+    basis: declared
   - target: npm/buffer
     constraint: ^6.0.3
     usage: runtime
-    source: https://registry.npmjs.org/readable-stream/latest
+    source: https://registry.npmjs.org/readable-stream/4.8.0
+    basis: declared
   - target: npm/events
     constraint: ^3.3.0
     usage: runtime
-    source: https://registry.npmjs.org/readable-stream/latest
+    source: https://registry.npmjs.org/readable-stream/4.8.0
+    basis: declared
   - target: npm/process
     constraint: ^0.11.10
     usage: runtime
-    source: https://registry.npmjs.org/readable-stream/latest
+    source: https://registry.npmjs.org/readable-stream/4.8.0
+    basis: declared
   - target: npm/string_decoder
     constraint: ^1.3.0
     usage: runtime
-    source: https://registry.npmjs.org/readable-stream/latest
+    source: https://registry.npmjs.org/readable-stream/4.8.0
+    basis: declared
 id: "readable-stream"
 name: "readable-stream"
 kind: "package"

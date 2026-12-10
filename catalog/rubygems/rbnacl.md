@@ -107,6 +107,12 @@ scopes:
         evaluation:
           status: unresolved
           note: Check the native version and the specific primitive that the binding calls.
+dependencies:
+  - target: rubygems/ffi
+    constraint: ~> 1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rbnacl/versions/7.1.2.json
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

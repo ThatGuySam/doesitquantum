@@ -16,7 +16,8 @@ dependencies:
   - target: rubygems/base64
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/jwt.json
+    source: https://rubygems.org/api/v2/rubygems/jwt/versions/3.4.0.json
+    basis: declared
 id: "jwt"
 name: "jwt"
 kind: "package"

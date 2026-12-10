@@ -141,6 +141,22 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: homebrew/ldns
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/openssh.json
+    basis: declared
+  - target: homebrew/libfido2
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/openssh.json
+    basis: declared
+  - target: tool/openssl
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/openssh.json
+    basis: declared
 ---
 
 Check both the selected host key algorithm and the SSH key exchange.

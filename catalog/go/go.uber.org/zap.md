@@ -15,20 +15,24 @@ registry: go/go.uber.org/zap
 dependencies:
   - target: go/github.com/stretchr/testify
     constraint: v1.8.1
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/go.uber.org/zap/@v/v1.28.0.mod
+    basis: declared
   - target: go/go.uber.org/goleak
     constraint: v1.3.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/go.uber.org/zap/@v/v1.28.0.mod
+    basis: declared
   - target: go/go.uber.org/multierr
     constraint: v1.10.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/go.uber.org/zap/@v/v1.28.0.mod
+    basis: declared
   - target: go/go.yaml.in/yaml/v3
     constraint: v3.0.4
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/go.uber.org/zap/@v/v1.28.0.mod
+    basis: declared
 id: "go.uber.org/zap"
 name: "go.uber.org/zap"
 kind: "package"

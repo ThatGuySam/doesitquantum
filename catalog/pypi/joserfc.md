@@ -105,6 +105,17 @@ scopes:
         evaluation:
           status: unresolved
           note: The 1.8.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: pypi/cryptography
+    constraint: ">=45.0.1"
+    usage: runtime
+    source: https://pypi.org/pypi/joserfc/1.8.0/json
+    basis: declared
+  - target: pypi/pycryptodome
+    constraint: ; extra == "drafts"
+    usage: possible
+    source: https://pypi.org/pypi/joserfc/1.8.0/json
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

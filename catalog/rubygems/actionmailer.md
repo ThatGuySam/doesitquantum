@@ -102,6 +102,37 @@ scopes:
         evaluation:
           status: unresolved
           note: The 8.1.4.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: rubygems/actionpack
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/actionmailer/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/actionview
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/actionmailer/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/activejob
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/actionmailer/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/activesupport
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/actionmailer/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/mail
+    constraint: ">= 2.8.0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/actionmailer/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/rails-dom-testing
+    constraint: ~> 2.2
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/actionmailer/versions/8.1.4.1.json
+    basis: declared
 ---
 
 Check Mail and Net::SMTP using Ruby OpenSSL for the effective algorithms.

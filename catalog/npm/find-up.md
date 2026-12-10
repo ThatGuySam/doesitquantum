@@ -16,11 +16,13 @@ dependencies:
   - target: npm/locate-path
     constraint: ^8.0.0
     usage: runtime
-    source: https://registry.npmjs.org/find-up/latest
+    source: https://registry.npmjs.org/find-up/8.0.0
+    basis: declared
   - target: npm/unicorn-magic
     constraint: ^0.3.0
     usage: runtime
-    source: https://registry.npmjs.org/find-up/latest
+    source: https://registry.npmjs.org/find-up/8.0.0
+    basis: declared
 id: "find-up"
 name: "find-up"
 kind: "package"

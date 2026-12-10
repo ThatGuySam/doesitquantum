@@ -16,7 +16,8 @@ dependencies:
   - target: crates/no-panic
     constraint: ^0.1
     usage: possible
-    source: https://crates.io/api/v1/crates/ryu/1.0.23/dependencies
+    source: https://index.crates.io/3/r/ryu
+    basis: declared
 id: "ryu"
 name: "ryu"
 kind: "package"

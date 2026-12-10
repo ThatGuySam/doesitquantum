@@ -16,71 +16,88 @@ dependencies:
   - target: crates/atomic-waker
     constraint: ^1.1.2
     usage: possible
-    source: https://crates.io/api/v1/crates/hyper/1.13.0/dependencies
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
   - target: crates/bytes
     constraint: ^1.2
     usage: runtime
-    source: https://crates.io/api/v1/crates/hyper/1.13.0/dependencies
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
   - target: crates/futures-channel
     constraint: ^0.3
     usage: possible
-    source: https://crates.io/api/v1/crates/hyper/1.13.0/dependencies
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
   - target: crates/futures-core
     constraint: ^0.3.31
     usage: possible
-    source: https://crates.io/api/v1/crates/hyper/1.13.0/dependencies
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
   - target: crates/futures-util
     constraint: ^0.3
     usage: possible
-    source: https://crates.io/api/v1/crates/hyper/1.13.0/dependencies
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
   - target: crates/h2
-    constraint: ^0.4.14
+    constraint: ^0.4.16
     usage: possible
-    source: https://crates.io/api/v1/crates/hyper/1.13.0/dependencies
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
   - target: crates/http
     constraint: ^1
     usage: runtime
-    source: https://crates.io/api/v1/crates/hyper/1.13.0/dependencies
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
   - target: crates/http-body
     constraint: ^1
     usage: runtime
-    source: https://crates.io/api/v1/crates/hyper/1.13.0/dependencies
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
   - target: crates/http-body-util
     constraint: ^0.1
     usage: possible
-    source: https://crates.io/api/v1/crates/hyper/1.13.0/dependencies
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
   - target: crates/httparse
     constraint: ^1.9
     usage: possible
-    source: https://crates.io/api/v1/crates/hyper/1.13.0/dependencies
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
   - target: crates/httpdate
     constraint: ^1.0
     usage: possible
-    source: https://crates.io/api/v1/crates/hyper/1.13.0/dependencies
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
   - target: crates/itoa
     constraint: ^1
     usage: possible
-    source: https://crates.io/api/v1/crates/hyper/1.13.0/dependencies
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
   - target: crates/pin-project-lite
     constraint: ^0.2.4
     usage: possible
-    source: https://crates.io/api/v1/crates/hyper/1.13.0/dependencies
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
   - target: crates/smallvec
     constraint: ^1.12
     usage: possible
-    source: https://crates.io/api/v1/crates/hyper/1.13.0/dependencies
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
   - target: crates/tokio
     constraint: ^1
     usage: runtime
-    source: https://crates.io/api/v1/crates/hyper/1.13.0/dependencies
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
   - target: crates/tracing
     constraint: ^0.1
     usage: possible
-    source: https://crates.io/api/v1/crates/hyper/1.13.0/dependencies
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
   - target: crates/want
     constraint: ^0.3.2
     usage: possible
-    source: https://crates.io/api/v1/crates/hyper/1.13.0/dependencies
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
 id: "hyper"
 name: "hyper"
 kind: "package"

@@ -114,6 +114,52 @@ scopes:
         evaluation:
           status: unresolved
           note: The 1.18.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: npm/asn1
+    constraint: ~0.2.3
+    usage: runtime
+    source: https://registry.npmjs.org/sshpk/1.18.0
+    basis: declared
+  - target: npm/assert-plus
+    constraint: ^1.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/sshpk/1.18.0
+    basis: declared
+  - target: npm/bcrypt-pbkdf
+    constraint: ^1.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/sshpk/1.18.0
+    basis: declared
+  - target: npm/dashdash
+    constraint: ^1.12.0
+    usage: runtime
+    source: https://registry.npmjs.org/sshpk/1.18.0
+    basis: declared
+  - target: npm/ecc-jsbn
+    constraint: ~0.1.1
+    usage: runtime
+    source: https://registry.npmjs.org/sshpk/1.18.0
+    basis: declared
+  - target: npm/getpass
+    constraint: ^0.1.1
+    usage: runtime
+    source: https://registry.npmjs.org/sshpk/1.18.0
+    basis: declared
+  - target: npm/jsbn
+    constraint: ~0.1.0
+    usage: runtime
+    source: https://registry.npmjs.org/sshpk/1.18.0
+    basis: declared
+  - target: npm/safer-buffer
+    constraint: ^2.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/sshpk/1.18.0
+    basis: declared
+  - target: npm/tweetnacl
+    constraint: ~0.14.0
+    usage: runtime
+    source: https://registry.npmjs.org/sshpk/1.18.0
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

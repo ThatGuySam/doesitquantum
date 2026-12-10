@@ -93,6 +93,27 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: crates/libc
+    constraint: ^0.2
+    usage: runtime
+    source: https://index.crates.io/ru/st/rust-crypto
+    basis: declared
+  - target: crates/rand
+    constraint: ^0.3
+    usage: runtime
+    source: https://index.crates.io/ru/st/rust-crypto
+    basis: declared
+  - target: crates/rustc-serialize
+    constraint: ^0.3
+    usage: runtime
+    source: https://index.crates.io/ru/st/rust-crypto
+    basis: declared
+  - target: crates/time
+    constraint: ^0.1
+    usage: runtime
+    source: https://index.crates.io/ru/st/rust-crypto
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

@@ -102,6 +102,42 @@ scopes:
         evaluation:
           status: unresolved
           note: The 3.19.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: pypi/google-api-core
+    constraint: "[grpc]<3.0.0,>=2.28.0"
+    usage: runtime
+    source: https://pypi.org/pypi/google-cloud-kms/3.19.0/json
+    basis: declared
+  - target: pypi/google-auth
+    constraint: "!=2.24.0,!=2.25.0,<3.0.0,>=2.14.1"
+    usage: runtime
+    source: https://pypi.org/pypi/google-cloud-kms/3.19.0/json
+    basis: declared
+  - target: pypi/grpc-google-iam-v1
+    constraint: <1.0.0,>=0.14.2
+    usage: runtime
+    source: https://pypi.org/pypi/google-cloud-kms/3.19.0/json
+    basis: declared
+  - target: pypi/grpcio
+    constraint: <2.0.0,>=1.59.0
+    usage: runtime
+    source: https://pypi.org/pypi/google-cloud-kms/3.19.0/json
+    basis: declared
+  - target: pypi/grpcio
+    constraint: <2.0.0,>=1.75.1; python_version >= "3.14"
+    usage: runtime
+    source: https://pypi.org/pypi/google-cloud-kms/3.19.0/json
+    basis: declared
+  - target: pypi/proto-plus
+    constraint: <2.0.0,>=1.26.1
+    usage: runtime
+    source: https://pypi.org/pypi/google-cloud-kms/3.19.0/json
+    basis: declared
+  - target: pypi/protobuf
+    constraint: <8.0.0,>=6.33.5
+    usage: runtime
+    source: https://pypi.org/pypi/google-cloud-kms/3.19.0/json
+    basis: declared
 ---
 
 Check gRPC or HTTP transport and Google Cloud KMS operations for the effective algorithms.

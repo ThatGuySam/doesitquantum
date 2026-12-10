@@ -102,6 +102,22 @@ scopes:
         evaluation:
           status: unresolved
           note: The 2.0.36 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: rubygems/base64
+    constraint: ~> 0.2
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/acme-client/versions/2.0.36.json
+    basis: declared
+  - target: rubygems/faraday
+    constraint: ">= 1.0, < 3.0.0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/acme-client/versions/2.0.36.json
+    basis: declared
+  - target: rubygems/faraday-retry
+    constraint: ">= 1.0, < 3.0.0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/acme-client/versions/2.0.36.json
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

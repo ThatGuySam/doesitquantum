@@ -15,20 +15,24 @@ registry: go/github.com/awnumar/memguard
 dependencies:
   - target: go/github.com/awnumar/memcall
     constraint: v0.4.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/awnumar/memguard/@v/v0.23.0.mod
+    basis: declared
   - target: go/golang.org/x/crypto
     constraint: v0.41.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/awnumar/memguard/@v/v0.23.0.mod
+    basis: declared
   - target: go/golang.org/x/sys
     constraint: v0.35.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/awnumar/memguard/@v/v0.23.0.mod
+    basis: declared
   - target: go/lukechampine.com/frand
     constraint: v1.5.1
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/awnumar/memguard/@v/v0.23.0.mod
+    basis: declared
 id: "github.com/awnumar/memguard"
 name: "github.com/awnumar/memguard"
 kind: "package"

@@ -16,11 +16,13 @@ dependencies:
   - target: rubygems/loofah
     constraint: ~> 2.25, >= 2.25.3
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rails-html-sanitizer.json
+    source: https://rubygems.org/api/v2/rubygems/rails-html-sanitizer/versions/1.7.2.json
+    basis: declared
   - target: rubygems/nokogiri
     constraint: ">= 1.15.7, != 1.16.0, != 1.16.0.rc1, != 1.16.1, != 1.16.2, != 1.16.3, != 1.16.4, != 1.16.5, != 1.16.6, != 1.16.7"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rails-html-sanitizer.json
+    source: https://rubygems.org/api/v2/rubygems/rails-html-sanitizer/versions/1.7.2.json
+    basis: declared
 id: "rails-html-sanitizer"
 name: "rails-html-sanitizer"
 kind: "package"

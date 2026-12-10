@@ -16,55 +16,68 @@ dependencies:
   - target: crates/deranged
     constraint: ^0.5.8
     usage: runtime
-    source: https://crates.io/api/v1/crates/time/0.3.55/dependencies
+    source: https://index.crates.io/ti/me/time
+    basis: declared
   - target: crates/js-sys
     constraint: ^0.3.58
     usage: possible
-    source: https://crates.io/api/v1/crates/time/0.3.55/dependencies
+    source: https://index.crates.io/ti/me/time
+    basis: declared
   - target: crates/libc
     constraint: ^0.2.98
     usage: possible
-    source: https://crates.io/api/v1/crates/time/0.3.55/dependencies
-  - target: crates/num_threads
-    constraint: ^0.1.2
-    usage: possible
-    source: https://crates.io/api/v1/crates/time/0.3.55/dependencies
+    source: https://index.crates.io/ti/me/time
+    basis: declared
   - target: crates/num-conv
     constraint: ^0.2.2
     usage: runtime
-    source: https://crates.io/api/v1/crates/time/0.3.55/dependencies
+    source: https://index.crates.io/ti/me/time
+    basis: declared
+  - target: crates/num_threads
+    constraint: ^0.1.2
+    usage: possible
+    source: https://index.crates.io/ti/me/time
+    basis: declared
   - target: crates/powerfmt
     constraint: ^0.2.0
     usage: runtime
-    source: https://crates.io/api/v1/crates/time/0.3.55/dependencies
+    source: https://index.crates.io/ti/me/time
+    basis: declared
   - target: crates/quickcheck
     constraint: ^1.0.3
     usage: possible
-    source: https://crates.io/api/v1/crates/time/0.3.55/dependencies
+    source: https://index.crates.io/ti/me/time
+    basis: declared
   - target: crates/rand
     constraint: ^0.10.1
     usage: possible
-    source: https://crates.io/api/v1/crates/time/0.3.55/dependencies
+    source: https://index.crates.io/ti/me/time
+    basis: declared
   - target: crates/rand
     constraint: ^0.8.6
     usage: possible
-    source: https://crates.io/api/v1/crates/time/0.3.55/dependencies
+    source: https://index.crates.io/ti/me/time
+    basis: declared
   - target: crates/rand
     constraint: ^0.9.4
     usage: possible
-    source: https://crates.io/api/v1/crates/time/0.3.55/dependencies
+    source: https://index.crates.io/ti/me/time
+    basis: declared
   - target: crates/serde_core
     constraint: ^1.0.220
     usage: possible
-    source: https://crates.io/api/v1/crates/time/0.3.55/dependencies
+    source: https://index.crates.io/ti/me/time
+    basis: declared
   - target: crates/time-core
     constraint: =0.1.9
     usage: runtime
-    source: https://crates.io/api/v1/crates/time/0.3.55/dependencies
+    source: https://index.crates.io/ti/me/time
+    basis: declared
   - target: crates/time-macros
     constraint: =0.2.32
     usage: possible
-    source: https://crates.io/api/v1/crates/time/0.3.55/dependencies
+    source: https://index.crates.io/ti/me/time
+    basis: declared
 id: "time"
 name: "time"
 kind: "package"

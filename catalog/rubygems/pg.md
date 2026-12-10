@@ -81,6 +81,7 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies: []
 ---
 
 Check libpq and its TLS provider for the effective algorithms.

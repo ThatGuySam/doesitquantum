@@ -16,15 +16,18 @@ dependencies:
   - target: crates/getrandom
     constraint: ^0.4
     usage: possible
-    source: https://crates.io/api/v1/crates/crypto-common/0.2.2/dependencies
+    source: https://index.crates.io/cr/yp/crypto-common
+    basis: declared
   - target: crates/hybrid-array
     constraint: ^0.4.7
     usage: runtime
-    source: https://crates.io/api/v1/crates/crypto-common/0.2.2/dependencies
+    source: https://index.crates.io/cr/yp/crypto-common
+    basis: declared
   - target: crates/rand_core
     constraint: ^0.10
     usage: possible
-    source: https://crates.io/api/v1/crates/crypto-common/0.2.2/dependencies
+    source: https://index.crates.io/cr/yp/crypto-common
+    basis: declared
 id: "crypto-common"
 name: "crypto-common"
 kind: "package"

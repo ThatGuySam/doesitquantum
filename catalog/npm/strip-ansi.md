@@ -16,7 +16,8 @@ dependencies:
   - target: npm/ansi-regex
     constraint: ^6.2.2
     usage: runtime
-    source: https://registry.npmjs.org/strip-ansi/latest
+    source: https://registry.npmjs.org/strip-ansi/7.2.0
+    basis: declared
 id: "strip-ansi"
 name: "strip-ansi"
 kind: "package"

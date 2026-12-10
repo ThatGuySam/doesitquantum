@@ -16,7 +16,8 @@ dependencies:
   - target: rubygems/nokogiri
     constraint: ">= 1.6.8, < 2.0.0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/xmldsig.json
+    source: https://rubygems.org/api/v2/rubygems/xmldsig/versions/0.7.0.json
+    basis: declared
 id: "xmldsig"
 name: "xmldsig"
 kind: "package"

@@ -16,11 +16,13 @@ dependencies:
   - target: crates/libc
     constraint: ^0.2.172
     usage: possible
-    source: https://crates.io/api/v1/crates/socket2/0.6.5/dependencies
+    source: https://index.crates.io/so/ck/socket2
+    basis: declared
   - target: crates/windows-sys
     constraint: ">=0.60, <0.62"
     usage: possible
-    source: https://crates.io/api/v1/crates/socket2/0.6.5/dependencies
+    source: https://index.crates.io/so/ck/socket2
+    basis: declared
 id: "socket2"
 name: "socket2"
 kind: "package"

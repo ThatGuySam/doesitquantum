@@ -16,7 +16,8 @@ dependencies:
   - target: npm/function-bind
     constraint: ^1.1.2
     usage: runtime
-    source: https://registry.npmjs.org/hasown/latest
+    source: https://registry.npmjs.org/hasown/2.0.4
+    basis: declared
 id: "hasown"
 name: "hasown"
 kind: "package"

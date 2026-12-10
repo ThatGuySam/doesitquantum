@@ -16,7 +16,8 @@ dependencies:
   - target: rubygems/activesupport
     constraint: ">= 6.1"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/globalid.json
+    source: https://rubygems.org/api/v2/rubygems/globalid/versions/1.5.0.json
+    basis: declared
 id: "globalid"
 name: "globalid"
 kind: "package"

@@ -15,8 +15,9 @@ registry: go/github.com/mattn/go-isatty
 dependencies:
   - target: go/golang.org/x/sys
     constraint: v0.28.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/mattn/go-isatty/@v/v0.0.24.mod
+    basis: declared
 id: "github.com/mattn/go-isatty"
 name: "github.com/mattn/go-isatty"
 kind: "package"

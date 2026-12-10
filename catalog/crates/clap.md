@@ -16,11 +16,13 @@ dependencies:
   - target: crates/clap_builder
     constraint: =4.6.10
     usage: runtime
-    source: https://crates.io/api/v1/crates/clap/4.6.10/dependencies
+    source: https://index.crates.io/cl/ap/clap
+    basis: declared
   - target: crates/clap_derive
     constraint: =4.6.9
     usage: possible
-    source: https://crates.io/api/v1/crates/clap/4.6.10/dependencies
+    source: https://index.crates.io/cl/ap/clap
+    basis: declared
 id: "clap"
 name: "clap"
 kind: "package"

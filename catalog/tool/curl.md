@@ -186,6 +186,47 @@ scopes:
         evaluation:
           status: unresolved
           note: curl lists this backend as experimental. Determine the linked Rustls provider before applying an algorithm rating.
+dependencies:
+  - target: homebrew/brotli
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/curl.json
+    basis: declared
+  - target: homebrew/libnghttp2
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/curl.json
+    basis: declared
+  - target: homebrew/libnghttp3
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/curl.json
+    basis: declared
+  - target: homebrew/libngtcp2
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/curl.json
+    basis: declared
+  - target: homebrew/libpsl
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/curl.json
+    basis: declared
+  - target: homebrew/libssh2
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/curl.json
+    basis: declared
+  - target: homebrew/zstd
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/curl.json
+    basis: declared
+  - target: tool/openssl
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/curl.json
+    basis: declared
 ---
 
 Read curl -V to identify the TLS backend before assigning a default.

@@ -16,11 +16,13 @@ dependencies:
   - target: rubygems/diff-lcs
     constraint: ">= 1.2.0, < 2.0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rspec-mocks.json
+    source: https://rubygems.org/api/v2/rubygems/rspec-mocks/versions/3.13.9.json
+    basis: declared
   - target: rubygems/rspec-support
     constraint: ~> 3.13.0
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rspec-mocks.json
+    source: https://rubygems.org/api/v2/rubygems/rspec-mocks/versions/3.13.9.json
+    basis: declared
 id: "rspec-mocks"
 name: "rspec-mocks"
 kind: "package"

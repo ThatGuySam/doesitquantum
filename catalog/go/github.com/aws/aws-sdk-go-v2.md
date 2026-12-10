@@ -102,6 +102,12 @@ scopes:
         evaluation:
           status: unresolved
           note: The compiled Go toolchain and supplied tls.Config determine the supported groups.
+dependencies:
+  - target: go/github.com/aws/smithy-go
+    constraint: v1.29.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/@v/v1.49.1.mod
+    basis: declared
 ---
 
 Check Go net/http and crypto/tls for the effective algorithms.

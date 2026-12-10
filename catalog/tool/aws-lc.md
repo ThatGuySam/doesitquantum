@@ -146,6 +146,7 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies: []
 ---
 
 Check the consuming TLS stack for an explicit group list.

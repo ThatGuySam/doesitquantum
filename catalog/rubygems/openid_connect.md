@@ -96,6 +96,62 @@ scopes:
         evaluation:
           status: unresolved
           note: The 2.5.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: rubygems/activemodel
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/openid_connect/versions/2.5.0.json
+    basis: declared
+  - target: rubygems/attr_required
+    constraint: ">= 1.0.0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/openid_connect/versions/2.5.0.json
+    basis: declared
+  - target: rubygems/faraday
+    constraint: ~> 2.0
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/openid_connect/versions/2.5.0.json
+    basis: declared
+  - target: rubygems/faraday-follow_redirects
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/openid_connect/versions/2.5.0.json
+    basis: declared
+  - target: rubygems/json-jwt
+    constraint: ">= 1.16"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/openid_connect/versions/2.5.0.json
+    basis: declared
+  - target: rubygems/mail
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/openid_connect/versions/2.5.0.json
+    basis: declared
+  - target: rubygems/rack-oauth2
+    constraint: ~> 2.2
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/openid_connect/versions/2.5.0.json
+    basis: declared
+  - target: rubygems/swd
+    constraint: ~> 2.0
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/openid_connect/versions/2.5.0.json
+    basis: declared
+  - target: rubygems/tzinfo
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/openid_connect/versions/2.5.0.json
+    basis: declared
+  - target: rubygems/validate_url
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/openid_connect/versions/2.5.0.json
+    basis: declared
+  - target: rubygems/webfinger
+    constraint: ~> 2.0
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/openid_connect/versions/2.5.0.json
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

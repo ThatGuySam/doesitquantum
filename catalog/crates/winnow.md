@@ -16,23 +16,28 @@ dependencies:
   - target: crates/anstream
     constraint: ^0.6.15
     usage: possible
-    source: https://crates.io/api/v1/crates/winnow/1.0.5/dependencies
+    source: https://index.crates.io/wi/nn/winnow
+    basis: declared
   - target: crates/anstyle
     constraint: ^1.0.8
     usage: possible
-    source: https://crates.io/api/v1/crates/winnow/1.0.5/dependencies
+    source: https://index.crates.io/wi/nn/winnow
+    basis: declared
   - target: crates/is_terminal_polyfill
     constraint: ^1.48.1
     usage: possible
-    source: https://crates.io/api/v1/crates/winnow/1.0.5/dependencies
+    source: https://index.crates.io/wi/nn/winnow
+    basis: declared
   - target: crates/memchr
     constraint: ^2.7
     usage: possible
-    source: https://crates.io/api/v1/crates/winnow/1.0.5/dependencies
+    source: https://index.crates.io/wi/nn/winnow
+    basis: declared
   - target: crates/terminal_size
     constraint: ^0.4.3
     usage: possible
-    source: https://crates.io/api/v1/crates/winnow/1.0.5/dependencies
+    source: https://index.crates.io/wi/nn/winnow
+    basis: declared
 id: "winnow"
 name: "winnow"
 kind: "package"

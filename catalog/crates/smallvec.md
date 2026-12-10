@@ -16,23 +16,28 @@ dependencies:
   - target: crates/arbitrary
     constraint: ^1
     usage: possible
-    source: https://crates.io/api/v1/crates/smallvec/1.16.6/dependencies
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
   - target: crates/bincode
     constraint: ^2
     usage: possible
-    source: https://crates.io/api/v1/crates/smallvec/1.16.6/dependencies
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
   - target: crates/malloc_size_of
     constraint: ^0.1
     usage: possible
-    source: https://crates.io/api/v1/crates/smallvec/1.16.6/dependencies
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
   - target: crates/serde
     constraint: ^1
     usage: possible
-    source: https://crates.io/api/v1/crates/smallvec/1.16.6/dependencies
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
   - target: crates/unty
     constraint: ^0.0.4
     usage: possible
-    source: https://crates.io/api/v1/crates/smallvec/1.16.6/dependencies
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
 id: "smallvec"
 name: "smallvec"
 kind: "package"

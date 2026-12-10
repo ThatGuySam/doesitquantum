@@ -15,8 +15,9 @@ registry: go/github.com/spf13/cast
 dependencies:
   - target: go/github.com/frankban/quicktest
     constraint: v1.14.6
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/spf13/cast/@v/v1.10.0.mod
+    basis: declared
 id: "github.com/spf13/cast"
 name: "github.com/spf13/cast"
 kind: "package"

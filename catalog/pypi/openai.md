@@ -102,6 +102,92 @@ scopes:
         evaluation:
           status: unresolved
           note: The 3.63.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: pypi/aiohttp
+    constraint: '>=3.14.4; extra == "aiohttp"'
+    usage: possible
+    source: https://pypi.org/pypi/openai/3.66.0/json
+    basis: declared
+  - target: pypi/anyio
+    constraint: <5,>=4.10.0
+    usage: runtime
+    source: https://pypi.org/pypi/openai/3.66.0/json
+    basis: declared
+  - target: pypi/botocore
+    constraint: <2,>=1.40.0; extra == "bedrock"
+    usage: possible
+    source: https://pypi.org/pypi/openai/3.66.0/json
+    basis: declared
+  - target: pypi/google-auth
+    constraint: '[requests]<3,>=2.36; extra == "vertex"'
+    usage: possible
+    source: https://pypi.org/pypi/openai/3.66.0/json
+    basis: declared
+  - target: pypi/httpx2
+    constraint: <3,>=2.12.0
+    usage: runtime
+    source: https://pypi.org/pypi/openai/3.66.0/json
+    basis: declared
+  - target: pypi/jiter
+    constraint: <1,>=0.16.0
+    usage: runtime
+    source: https://pypi.org/pypi/openai/3.66.0/json
+    basis: declared
+  - target: pypi/multidict
+    constraint: '>=6.9.1; extra == "aiohttp"'
+    usage: possible
+    source: https://pypi.org/pypi/openai/3.66.0/json
+    basis: declared
+  - target: pypi/numpy
+    constraint: '>=1; extra == "datalib"'
+    usage: possible
+    source: https://pypi.org/pypi/openai/3.66.0/json
+    basis: declared
+  - target: pypi/numpy
+    constraint: '>=2.0.2; extra == "voice-helpers"'
+    usage: possible
+    source: https://pypi.org/pypi/openai/3.66.0/json
+    basis: declared
+  - target: pypi/pandas
+    constraint: '>=1.2.3; extra == "datalib"'
+    usage: possible
+    source: https://pypi.org/pypi/openai/3.66.0/json
+    basis: declared
+  - target: pypi/pydantic
+    constraint: "!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,<3,>=1.10.13"
+    usage: runtime
+    source: https://pypi.org/pypi/openai/3.66.0/json
+    basis: declared
+  - target: pypi/sniffio
+    constraint: "*"
+    usage: runtime
+    source: https://pypi.org/pypi/openai/3.66.0/json
+    basis: declared
+  - target: pypi/sounddevice
+    constraint: '>=0.5.1; extra == "voice-helpers"'
+    usage: possible
+    source: https://pypi.org/pypi/openai/3.66.0/json
+    basis: declared
+  - target: pypi/typing-extensions
+    constraint: <5,>=4.14
+    usage: runtime
+    source: https://pypi.org/pypi/openai/3.66.0/json
+    basis: declared
+  - target: pypi/urllib3
+    constraint: <3,>=2.7.0; extra == "bedrock"
+    usage: possible
+    source: https://pypi.org/pypi/openai/3.66.0/json
+    basis: declared
+  - target: pypi/websockets
+    constraint: <18,>=13; extra == "realtime"
+    usage: possible
+    source: https://pypi.org/pypi/openai/3.66.0/json
+    basis: declared
+  - target: pypi/yarl
+    constraint: '>=1.25.1; extra == "aiohttp"'
+    usage: possible
+    source: https://pypi.org/pypi/openai/3.66.0/json
+    basis: declared
 ---
 
 Check httpx and Python ssl for the effective algorithms.

@@ -105,6 +105,17 @@ scopes:
         evaluation:
           status: unresolved
           note: The 2.2.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: pypi/cryptography
+    constraint: <54,>=40
+    usage: runtime
+    source: https://pypi.org/pypi/fido2/2.3.0/json
+    basis: declared
+  - target: pypi/pyscard
+    constraint: <3,>=1.9; extra == "pcsc"
+    usage: possible
+    source: https://pypi.org/pypi/fido2/2.3.0/json
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

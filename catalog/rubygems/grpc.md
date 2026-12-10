@@ -88,6 +88,17 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: rubygems/google-protobuf
+    constraint: ">= 3.25, < 5.0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/grpc/versions/1.86.0.json
+    basis: declared
+  - target: rubygems/googleapis-common-protos-types
+    constraint: ~> 1.0
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/grpc/versions/1.86.0.json
+    basis: declared
 ---
 
 Check gRPC C-core TLS provider for the effective algorithms.

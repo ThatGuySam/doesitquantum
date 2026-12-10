@@ -16,91 +16,228 @@ dependencies:
   - target: pypi/annotated-doc
     constraint: ">=0.0.2"
     usage: runtime
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
   - target: pypi/anyio
     constraint: ">=4.1.0"
     usage: runtime
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
   - target: pypi/email-validator
-    constraint: ">=2.0.0"
+    constraint: '>=2.0.0; extra == "all"'
     usage: possible
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/email-validator
+    constraint: '>=2.0.0; extra == "standard"'
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/email-validator
+    constraint: '>=2.0.0; extra == "standard-no-fastapi-cloud-cli"'
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
   - target: pypi/fastapi-cli
-    constraint: "[standard-no-fastapi-cloud-cli]>=0.0.32"
+    constraint: '[standard-no-fastapi-cloud-cli]>=0.0.32; extra == "standard-no-fastapi-cloud-cli"'
     usage: possible
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
   - target: pypi/fastapi-cli
-    constraint: "[standard]>=0.0.32"
+    constraint: '[standard]>=0.0.32; extra == "all"'
     usage: possible
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/fastapi-cli
+    constraint: '[standard]>=0.0.32; extra == "standard"'
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
   - target: pypi/fastar
-    constraint: ">=0.9.0"
+    constraint: '>=0.9.0; extra == "standard"'
     usage: possible
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
   - target: pypi/httpx
-    constraint: <1.0.0,>=0.23.0
+    constraint: <1.0.0,>=0.23.0; extra == "all"
     usage: possible
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/httpx
+    constraint: <1.0.0,>=0.23.0; extra == "standard"
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/httpx
+    constraint: <1.0.0,>=0.23.0; extra == "standard-no-fastapi-cloud-cli"
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
   - target: pypi/httpx2
-    constraint: ">=2.0.0"
+    constraint: '>=2.0.0; extra == "all"'
     usage: possible
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/httpx2
+    constraint: '>=2.0.0; extra == "standard"'
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/httpx2
+    constraint: '>=2.0.0; extra == "standard-no-fastapi-cloud-cli"'
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
   - target: pypi/itsdangerous
-    constraint: ">=1.1.0"
+    constraint: '>=1.1.0; extra == "all"'
     usage: possible
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
   - target: pypi/jinja2
-    constraint: ">=3.1.5"
+    constraint: '>=3.1.5; extra == "all"'
     usage: possible
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/jinja2
+    constraint: '>=3.1.5; extra == "standard"'
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/jinja2
+    constraint: '>=3.1.5; extra == "standard-no-fastapi-cloud-cli"'
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
   - target: pypi/opentelemetry-api
     constraint: ">=1.44.0"
     usage: runtime
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
   - target: pypi/opentelemetry-exporter-otlp-proto-http
-    constraint: ">=1.44.0"
+    constraint: '>=1.44.0; extra == "all"'
     usage: possible
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/opentelemetry-exporter-otlp-proto-http
+    constraint: '>=1.44.0; extra == "opentelemetry"'
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/opentelemetry-exporter-otlp-proto-http
+    constraint: '>=1.44.0; extra == "standard"'
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/opentelemetry-exporter-otlp-proto-http
+    constraint: '>=1.44.0; extra == "standard-no-fastapi-cloud-cli"'
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
   - target: pypi/opentelemetry-sdk
-    constraint: ">=1.44.0"
+    constraint: '>=1.44.0; extra == "all"'
     usage: possible
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/opentelemetry-sdk
+    constraint: '>=1.44.0; extra == "opentelemetry"'
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/opentelemetry-sdk
+    constraint: '>=1.44.0; extra == "standard"'
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/opentelemetry-sdk
+    constraint: '>=1.44.0; extra == "standard-no-fastapi-cloud-cli"'
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
   - target: pypi/pydantic
     constraint: ">=2.9.0"
     usage: runtime
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
   - target: pypi/pydantic-extra-types
-    constraint: ">=2.0.0"
+    constraint: '>=2.0.0; extra == "all"'
     usage: possible
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/pydantic-extra-types
+    constraint: '>=2.0.0; extra == "standard"'
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/pydantic-extra-types
+    constraint: '>=2.0.0; extra == "standard-no-fastapi-cloud-cli"'
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
   - target: pypi/pydantic-settings
-    constraint: ">=2.0.0"
+    constraint: '>=2.0.0; extra == "all"'
     usage: possible
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/pydantic-settings
+    constraint: '>=2.0.0; extra == "standard"'
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/pydantic-settings
+    constraint: '>=2.0.0; extra == "standard-no-fastapi-cloud-cli"'
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
   - target: pypi/python-multipart
-    constraint: ">=0.0.18"
+    constraint: '>=0.0.18; extra == "all"'
     usage: possible
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/python-multipart
+    constraint: '>=0.0.18; extra == "standard"'
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/python-multipart
+    constraint: '>=0.0.18; extra == "standard-no-fastapi-cloud-cli"'
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
   - target: pypi/pyyaml
-    constraint: ">=5.3.1"
+    constraint: '>=5.3.1; extra == "all"'
     usage: possible
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
   - target: pypi/starlette
     constraint: ">=1.6.0"
     usage: runtime
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
   - target: pypi/typing-extensions
     constraint: ">=4.8.0"
     usage: runtime
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
   - target: pypi/typing-inspection
     constraint: ">=0.4.2"
     usage: runtime
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
   - target: pypi/uvicorn
-    constraint: "[standard]>=0.12.0"
+    constraint: '[standard]>=0.12.0; extra == "all"'
     usage: possible
-    source: https://pypi.org/pypi/fastapi/json
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/uvicorn
+    constraint: '[standard]>=0.12.0; extra == "standard"'
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
+  - target: pypi/uvicorn
+    constraint: '[standard]>=0.12.0; extra == "standard-no-fastapi-cloud-cli"'
+    usage: possible
+    source: https://pypi.org/pypi/fastapi/0.166.0/json
+    basis: declared
 id: "fastapi"
 name: "fastapi"
 kind: "package"

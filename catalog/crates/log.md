@@ -16,19 +16,23 @@ dependencies:
   - target: crates/serde_core
     constraint: ^1.0
     usage: possible
-    source: https://crates.io/api/v1/crates/log/0.4.35/dependencies
+    source: https://index.crates.io/3/l/log
+    basis: declared
   - target: crates/sval
     constraint: ^2.16
     usage: possible
-    source: https://crates.io/api/v1/crates/log/0.4.35/dependencies
+    source: https://index.crates.io/3/l/log
+    basis: declared
   - target: crates/sval_ref
     constraint: ^2.16
     usage: possible
-    source: https://crates.io/api/v1/crates/log/0.4.35/dependencies
+    source: https://index.crates.io/3/l/log
+    basis: declared
   - target: crates/value-bag
     constraint: ^1.12
     usage: possible
-    source: https://crates.io/api/v1/crates/log/0.4.35/dependencies
+    source: https://index.crates.io/3/l/log
+    basis: declared
 id: "log"
 name: "log"
 kind: "package"

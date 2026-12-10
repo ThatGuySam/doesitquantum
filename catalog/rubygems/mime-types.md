@@ -16,11 +16,13 @@ dependencies:
   - target: rubygems/logger
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/mime-types.json
+    source: https://rubygems.org/api/v2/rubygems/mime-types/versions/3.7.1.json
+    basis: declared
   - target: rubygems/mime-types-data
     constraint: ~> 3.2025, >= 3.2025.0507
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/mime-types.json
+    source: https://rubygems.org/api/v2/rubygems/mime-types/versions/3.7.1.json
+    basis: declared
 id: "mime-types"
 name: "mime-types"
 kind: "package"

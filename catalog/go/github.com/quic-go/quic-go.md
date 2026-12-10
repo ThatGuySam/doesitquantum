@@ -109,6 +109,47 @@ scopes:
         evaluation:
           status: unresolved
           note: The compiled Go toolchain and supplied tls.Config determine the supported groups.
+dependencies:
+  - target: go/github.com/quic-go/go-ossfuzz-seeds
+    constraint: v0.1.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/quic-go/quic-go/@v/v0.66.0.mod
+    basis: declared
+  - target: go/github.com/quic-go/qpack
+    constraint: v0.6.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/quic-go/quic-go/@v/v0.66.0.mod
+    basis: declared
+  - target: go/github.com/stretchr/testify
+    constraint: v1.12.1
+    usage: runtime
+    source: https://proxy.golang.org/github.com/quic-go/quic-go/@v/v0.66.0.mod
+    basis: declared
+  - target: go/go.uber.org/mock
+    constraint: v0.5.2
+    usage: runtime
+    source: https://proxy.golang.org/github.com/quic-go/quic-go/@v/v0.66.0.mod
+    basis: declared
+  - target: go/golang.org/x/crypto
+    constraint: v0.54.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/quic-go/quic-go/@v/v0.66.0.mod
+    basis: declared
+  - target: go/golang.org/x/net
+    constraint: v0.56.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/quic-go/quic-go/@v/v0.66.0.mod
+    basis: declared
+  - target: go/golang.org/x/sync
+    constraint: v0.22.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/quic-go/quic-go/@v/v0.66.0.mod
+    basis: declared
+  - target: go/golang.org/x/sys
+    constraint: v0.47.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/quic-go/quic-go/@v/v0.66.0.mod
+    basis: declared
 ---
 
 Check Go crypto/tls for QUIC for the effective algorithms.

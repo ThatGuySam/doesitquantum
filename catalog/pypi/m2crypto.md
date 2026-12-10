@@ -88,6 +88,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: pypi/packaging
+    constraint: "*"
+    usage: runtime
+    source: https://pypi.org/pypi/m2crypto/0.51.0/json
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

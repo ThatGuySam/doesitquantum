@@ -16,23 +16,28 @@ dependencies:
   - target: pypi/cbor2
     constraint: ">=6.1.2"
     usage: runtime
-    source: https://pypi.org/pypi/webauthn/json
+    source: https://pypi.org/pypi/webauthn/3.0.1/json
+    basis: declared
   - target: pypi/cryptography
     constraint: ">=49.0.0"
     usage: runtime
-    source: https://pypi.org/pypi/webauthn/json
+    source: https://pypi.org/pypi/webauthn/3.0.1/json
+    basis: declared
   - target: pypi/pyasn1
     constraint: ">=0.6.2"
     usage: runtime
-    source: https://pypi.org/pypi/webauthn/json
+    source: https://pypi.org/pypi/webauthn/3.0.1/json
+    basis: declared
   - target: pypi/pyasn1-modules
     constraint: ">=0.4.2"
     usage: runtime
-    source: https://pypi.org/pypi/webauthn/json
+    source: https://pypi.org/pypi/webauthn/3.0.1/json
+    basis: declared
   - target: pypi/pyopenssl
     constraint: ">=26.3.0"
     usage: runtime
-    source: https://pypi.org/pypi/webauthn/json
+    source: https://pypi.org/pypi/webauthn/3.0.1/json
+    basis: declared
 id: "webauthn"
 name: "webauthn"
 kind: "package"
@@ -124,8 +129,7 @@ scopes:
       - role: server
         capability: signatures
         status: pq-opt-in
-        note: Register and verify using configured ML-DSA algorithms, a compatible backend and a supporting authenticator. The release supports credential
-          verification, with classical defaults for registration.
+        note: Register and verify using configured ML-DSA algorithms, a compatible backend and a supporting authenticator. The release supports credential verification, with classical defaults for registration.
         basis: primary
         since_version: 3.0.0
         algorithm: ML-DSA-44, ML-DSA-65, ML-DSA-87

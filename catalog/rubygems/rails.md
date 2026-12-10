@@ -50,15 +50,13 @@ scope_sources:
     title: RubyGems publisher metadata for rails
     published: null
     accessed: '2026-12-03'
-    quote: Ruby on Rails is a full-stack web framework optimized for programmer happiness and sustainable productivity. It encourages beautiful code by
-      favoring convention
+    quote: Ruby on Rails is a full-stack web framework optimized for programmer happiness and sustainable productivity. It encourages beautiful code by favoring convention
     id: key-exchange-1
   - url: https://rubygems.org/api/v1/gems/rails.json
     title: RubyGems publisher metadata for rails
     published: null
     accessed: '2026-12-03'
-    quote: Ruby on Rails is a full-stack web framework optimized for programmer happiness and sustainable productivity. It encourages beautiful code by
-      favoring convention
+    quote: Ruby on Rails is a full-stack web framework optimized for programmer happiness and sustainable productivity. It encourages beautiful code by favoring convention
     id: signatures-1
 scopes:
   - id: tls
@@ -83,6 +81,72 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: rubygems/actioncable
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rails/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/actionmailbox
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rails/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/actionmailer
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rails/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/actionpack
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rails/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/actiontext
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rails/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/actionview
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rails/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/activejob
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rails/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/activemodel
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rails/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/activerecord
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rails/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/activestorage
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rails/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/activesupport
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rails/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/bundler
+    constraint: ">= 1.15.0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rails/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/railties
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/rails/versions/8.1.4.1.json
+    basis: declared
 ---
 
 Check configured Rails components and their transports for the effective algorithms.

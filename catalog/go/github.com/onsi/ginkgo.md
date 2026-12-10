@@ -14,46 +14,56 @@ aliases:
   - go/github.com/onsi/ginkgo/v2
 registry: go/github.com/onsi/ginkgo/v2
 dependencies:
+  - target: go/github.com/Masterminds/semver/v3
+    constraint: v3.5.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.36.0.mod
+    basis: declared
   - target: go/github.com/gkampitakis/go-snaps
-    constraint: v0.5.15
-    usage: possible
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.35.0.mod
+    constraint: v0.5.26
+    usage: runtime
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.36.0.mod
+    basis: declared
   - target: go/github.com/go-logr/logr
-    constraint: v1.4.3
-    usage: possible
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.35.0.mod
+    constraint: v1.4.4
+    usage: runtime
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.36.0.mod
+    basis: declared
   - target: go/github.com/go-task/slim-sprig/v3
     constraint: v3.0.0
-    usage: possible
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.35.0.mod
+    usage: runtime
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.36.0.mod
+    basis: declared
   - target: go/github.com/google/pprof
-    constraint: v0.0.0-20260402051712-545e8a4df936
-    usage: possible
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.35.0.mod
+    constraint: v0.0.0-20261207092506-5fc685c84086
+    usage: runtime
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.36.0.mod
+    basis: declared
   - target: go/github.com/joshdk/go-junit
     constraint: v1.0.0
-    usage: possible
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.35.0.mod
-  - target: go/github.com/Masterminds/semver/v3
-    constraint: v3.4.0
-    usage: possible
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.35.0.mod
+    usage: runtime
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.36.0.mod
+    basis: declared
   - target: go/github.com/mfridman/tparse
-    constraint: v0.18.0
-    usage: possible
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.35.0.mod
+    constraint: v0.20.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.36.0.mod
+    basis: declared
   - target: go/github.com/onsi/gomega
-    constraint: v1.40.0
-    usage: possible
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.35.0.mod
+    constraint: v1.44.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.36.0.mod
+    basis: declared
   - target: go/golang.org/x/sys
-    constraint: v0.43.0
-    usage: possible
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.35.0.mod
+    constraint: v0.50.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.36.0.mod
+    basis: declared
   - target: go/golang.org/x/tools
-    constraint: v0.44.0
-    usage: possible
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.35.0.mod
+    constraint: v0.53.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.36.0.mod
+    basis: declared
 id: github.com/onsi/ginkgo
 name: Ginkgo
 kind: package

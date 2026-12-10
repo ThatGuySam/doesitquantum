@@ -14,17 +14,20 @@ aliases: []
 registry: pypi/pathspec
 dependencies:
   - target: pypi/google-re2
-    constraint: ">=1.1"
+    constraint: '>=1.1; extra == "re2"'
     usage: possible
-    source: https://pypi.org/pypi/pathspec/json
+    source: https://pypi.org/pypi/pathspec/1.1.1/json
+    basis: declared
   - target: pypi/hyperscan
-    constraint: ">=0.7"
+    constraint: '>=0.7; extra == "hyperscan"'
     usage: possible
-    source: https://pypi.org/pypi/pathspec/json
+    source: https://pypi.org/pypi/pathspec/1.1.1/json
+    basis: declared
   - target: pypi/typing-extensions
-    constraint: ">=4"
+    constraint: '>=4; extra == "optional"'
     usage: possible
-    source: https://pypi.org/pypi/pathspec/json
+    source: https://pypi.org/pypi/pathspec/1.1.1/json
+    basis: declared
 id: "pathspec"
 name: "pathspec"
 kind: "package"

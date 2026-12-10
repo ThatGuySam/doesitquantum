@@ -81,6 +81,22 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: npm/data-uri-to-buffer
+    constraint: ^4.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/node-fetch/3.3.2
+    basis: declared
+  - target: npm/fetch-blob
+    constraint: ^3.1.4
+    usage: runtime
+    source: https://registry.npmjs.org/node-fetch/3.3.2
+    basis: declared
+  - target: npm/formdata-polyfill
+    constraint: ^4.0.10
+    usage: runtime
+    source: https://registry.npmjs.org/node-fetch/3.3.2
+    basis: declared
 ---
 
 Check Node.js HTTPS agent for the effective algorithms.

@@ -104,6 +104,37 @@ scopes:
         evaluation:
           status: unresolved
           note: The named provider is Python ssl. Verify the linked OpenSSL version and the chosen SSLContext.
+dependencies:
+  - target: pypi/anyio
+    constraint: <5.0,>=4.0; extra == "asyncio"
+    usage: possible
+    source: https://pypi.org/pypi/httpcore/1.0.9/json
+    basis: declared
+  - target: pypi/certifi
+    constraint: "*"
+    usage: runtime
+    source: https://pypi.org/pypi/httpcore/1.0.9/json
+    basis: declared
+  - target: pypi/h11
+    constraint: ">=0.16"
+    usage: runtime
+    source: https://pypi.org/pypi/httpcore/1.0.9/json
+    basis: declared
+  - target: pypi/h2
+    constraint: <5,>=3; extra == "http2"
+    usage: possible
+    source: https://pypi.org/pypi/httpcore/1.0.9/json
+    basis: declared
+  - target: pypi/socksio
+    constraint: ==1.*; extra == "socks"
+    usage: possible
+    source: https://pypi.org/pypi/httpcore/1.0.9/json
+    basis: declared
+  - target: pypi/trio
+    constraint: <1.0,>=0.22.0; extra == "trio"
+    usage: possible
+    source: https://pypi.org/pypi/httpcore/1.0.9/json
+    basis: declared
 ---
 
 Check Python ssl for the effective algorithms.

@@ -16,19 +16,23 @@ dependencies:
   - target: rubygems/ast
     constraint: ~> 2.4
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rubocop-ast.json
+    source: https://rubygems.org/api/v2/rubygems/rubocop-ast/versions/1.54.0.json
+    basis: declared
   - target: rubygems/parser
     constraint: ">= 3.3.7.2"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rubocop-ast.json
+    source: https://rubygems.org/api/v2/rubygems/rubocop-ast/versions/1.54.0.json
+    basis: declared
   - target: rubygems/prism
     constraint: ">= 1.7"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rubocop-ast.json
+    source: https://rubygems.org/api/v2/rubygems/rubocop-ast/versions/1.54.0.json
+    basis: declared
   - target: rubygems/racc
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rubocop-ast.json
+    source: https://rubygems.org/api/v2/rubygems/rubocop-ast/versions/1.54.0.json
+    basis: declared
 id: "rubocop-ast"
 name: "rubocop-ast"
 kind: "package"

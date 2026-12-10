@@ -161,6 +161,107 @@ scopes:
         evaluation:
           status: unresolved
           note: The 0.15.2 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: crates/aead
+    constraint: ^0.6.1
+    usage: runtime
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+  - target: crates/aes-gcm
+    constraint: ^0.11.0
+    usage: possible
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+  - target: crates/chacha20poly1305
+    constraint: ^0.11.0
+    usage: possible
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+  - target: crates/curve25519-dalek
+    constraint: ^5
+    usage: possible
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+  - target: crates/getrandom
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+  - target: crates/hkdf
+    constraint: ^0.13
+    usage: possible
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+  - target: crates/hybrid-array
+    constraint: ^0.4.13
+    usage: runtime
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+  - target: crates/ml-kem
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+  - target: crates/p256
+    constraint: ^0.14.0
+    usage: possible
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+  - target: crates/p384
+    constraint: ^0.14.0
+    usage: possible
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+  - target: crates/p521
+    constraint: ^0.14.0
+    usage: possible
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+  - target: crates/rand_core
+    constraint: ^0.10.1
+    usage: runtime
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+  - target: crates/sha2
+    constraint: ^0.11
+    usage: possible
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+  - target: crates/sha3
+    constraint: ^0.12
+    usage: possible
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+  - target: crates/shake
+    constraint: ^0.1.0
+    usage: possible
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+  - target: crates/subtle
+    constraint: ^2.6
+    usage: runtime
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+  - target: crates/turboshake
+    constraint: ^0.7
+    usage: possible
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+  - target: crates/x-wing
+    constraint: ^0.1.1
+    usage: possible
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+  - target: crates/x25519-dalek
+    constraint: ^3.0.0
+    usage: possible
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+  - target: crates/zeroize
+    constraint: ^1
+    usage: runtime
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

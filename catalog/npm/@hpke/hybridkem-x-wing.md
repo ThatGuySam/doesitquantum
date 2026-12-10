@@ -93,6 +93,17 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: npm/@hpke/common
+    constraint: ^1.13.0
+    usage: runtime
+    source: https://registry.npmjs.org/%40hpke%2Fhybridkem-x-wing/0.7.1
+    basis: declared
+  - target: npm/mlkem
+    constraint: ^2.7.0
+    usage: runtime
+    source: https://registry.npmjs.org/%40hpke%2Fhybridkem-x-wing/0.7.1
+    basis: declared
 ---
 
 Install and select the X-Wing KEM explicitly.

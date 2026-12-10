@@ -16,11 +16,13 @@ dependencies:
   - target: rubygems/mini_portile2
     constraint: ~> 2.8.2
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/nokogiri.json
+    source: https://rubygems.org/api/v2/rubygems/nokogiri/versions/1.19.7.json
+    basis: declared
   - target: rubygems/racc
     constraint: ~> 1.4
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/nokogiri.json
+    source: https://rubygems.org/api/v2/rubygems/nokogiri/versions/1.19.7.json
+    basis: declared
 id: "nokogiri"
 name: "nokogiri"
 kind: "package"

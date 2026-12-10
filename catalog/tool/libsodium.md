@@ -50,8 +50,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "This uses the Ed25519ph signature system"
-summary: "Changing the libsodium version alone does not change the crypto_kx
-  wire protocol."
+summary: "Changing the libsodium version alone does not change the crypto_kx wire protocol."
 last_verified: "2026-12-07"
 confidence: "primary"
 headline_scope: primitive-api
@@ -85,8 +84,7 @@ scopes:
     label: libsodium X-Wing KEM and signature APIs
     operation: primitive-api
     plane: data
-    applies_when: The separately chosen X-Wing KEM and Ed25519 signature APIs. The
-      crypto_kx API retains its own exchange.
+    applies_when: The separately chosen X-Wing KEM and Ed25519 signature APIs. The crypto_kx API retains its own exchange.
     roles:
       - local
     role_coverage: complete
@@ -120,6 +118,7 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies: []
 ---
 
 Changing the libsodium version alone does not change the crypto_kx wire protocol.

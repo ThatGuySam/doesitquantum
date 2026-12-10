@@ -102,6 +102,122 @@ scopes:
         evaluation:
           status: unresolved
           note: The 4.20.2 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: pypi/backports-zstd
+    constraint: '>=1.0.0; python_version < "3.14" and extra == "zstd"'
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/certifi
+    constraint: '>=2023.7.22; (os_name == "nt" or sys_platform == "darwin") and extra == "encryption"'
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/certifi
+    constraint: '>=2023.7.22; (os_name == "nt" or sys_platform == "darwin") and extra == "ocsp"'
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/cryptography
+    constraint: '>=47.0.0; extra == "ocsp"'
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/dnspython
+    constraint: <3.0.0,>=2.7.0
+    usage: runtime
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/furo
+    constraint: ==2025.12.19; extra == "docs"
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/importlib-metadata
+    constraint: '>=7.0; python_version < "3.13" and extra == "test"'
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/pykerberos
+    constraint: '>=1.2.4; os_name != "nt" and extra == "gssapi"'
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/pymongo-auth-aws
+    constraint: <2.0.0,>=1.3.0; extra == "aws"
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/pymongo-auth-aws
+    constraint: <2.0.0,>=1.3.0; extra == "encryption"
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/pymongocrypt
+    constraint: <2.0.0,>=1.21.0; extra == "encryption"
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/pyopenssl
+    constraint: '>=26.2.0; extra == "ocsp"'
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/pytest
+    constraint: '>=8.2; extra == "test"'
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/pytest-asyncio
+    constraint: '>=0.24.0; extra == "test"'
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/python-snappy
+    constraint: '>=0.7.3; extra == "snappy"'
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/readthedocs-sphinx-search
+    constraint: ~=0.3; extra == "docs"
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/requests
+    constraint: <3.0,>=2.23.0; extra == "ocsp"
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/service-identity
+    constraint: '>=24.2.0; extra == "ocsp"'
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/sphinx
+    constraint: <9,>=5.3; extra == "docs"
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/sphinx-autobuild
+    constraint: '>=2024.10.3; extra == "docs"'
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/sphinx-rtd-theme
+    constraint: <4,>=3.1.0; extra == "docs"
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/sphinxcontrib-shellcheck
+    constraint: <2,>=1.1.2; extra == "docs"
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
+  - target: pypi/winkerberos
+    constraint: '>=0.12.2; os_name == "nt" and extra == "gssapi"'
+    usage: possible
+    source: https://pypi.org/pypi/pymongo/4.20.2/json
+    basis: declared
 ---
 
 Check Python ssl or PyOpenSSL for the effective algorithms.

@@ -16,7 +16,8 @@ dependencies:
   - target: crates/windows-link
     constraint: ^0.101.0
     usage: runtime
-    source: https://crates.io/api/v1/crates/windows-sys/0.101.0/dependencies
+    source: https://index.crates.io/wi/nd/windows-sys
+    basis: declared
 id: "windows-sys"
 name: "windows-sys"
 kind: "package"

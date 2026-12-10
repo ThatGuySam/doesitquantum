@@ -170,6 +170,37 @@ scopes:
         evaluation:
           status: unresolved
           note: The binding supplies the signing interface. The loaded library determines support.
+dependencies:
+  - target: crates/bitflags
+    constraint: ^2.2.1
+    usage: runtime
+    source: https://index.crates.io/op/en/openssl
+    basis: declared
+  - target: crates/cfg-if
+    constraint: ^1.0
+    usage: runtime
+    source: https://index.crates.io/op/en/openssl
+    basis: declared
+  - target: crates/foreign-types
+    constraint: ^0.3.1
+    usage: runtime
+    source: https://index.crates.io/op/en/openssl
+    basis: declared
+  - target: crates/libc
+    constraint: ^0.2
+    usage: runtime
+    source: https://index.crates.io/op/en/openssl
+    basis: declared
+  - target: crates/openssl-macros
+    constraint: ^0.1.1
+    usage: runtime
+    source: https://index.crates.io/op/en/openssl
+    basis: declared
+  - target: crates/openssl-sys
+    constraint: ^0.9.118
+    usage: runtime
+    source: https://index.crates.io/op/en/openssl
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

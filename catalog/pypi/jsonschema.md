@@ -16,63 +16,108 @@ dependencies:
   - target: pypi/attrs
     constraint: ">=22.2.0"
     usage: runtime
-    source: https://pypi.org/pypi/jsonschema/json
+    source: https://pypi.org/pypi/jsonschema/4.26.0/json
+    basis: declared
   - target: pypi/fqdn
-    constraint: "*"
+    constraint: ; extra == "format"
     usage: possible
-    source: https://pypi.org/pypi/jsonschema/json
+    source: https://pypi.org/pypi/jsonschema/4.26.0/json
+    basis: declared
+  - target: pypi/fqdn
+    constraint: ; extra == "format-nongpl"
+    usage: possible
+    source: https://pypi.org/pypi/jsonschema/4.26.0/json
+    basis: declared
   - target: pypi/idna
-    constraint: "*"
+    constraint: ; extra == "format"
     usage: possible
-    source: https://pypi.org/pypi/jsonschema/json
+    source: https://pypi.org/pypi/jsonschema/4.26.0/json
+    basis: declared
+  - target: pypi/idna
+    constraint: ; extra == "format-nongpl"
+    usage: possible
+    source: https://pypi.org/pypi/jsonschema/4.26.0/json
+    basis: declared
   - target: pypi/isoduration
-    constraint: "*"
+    constraint: ; extra == "format"
     usage: possible
-    source: https://pypi.org/pypi/jsonschema/json
+    source: https://pypi.org/pypi/jsonschema/4.26.0/json
+    basis: declared
+  - target: pypi/isoduration
+    constraint: ; extra == "format-nongpl"
+    usage: possible
+    source: https://pypi.org/pypi/jsonschema/4.26.0/json
+    basis: declared
   - target: pypi/jsonpointer
-    constraint: ">1.13"
+    constraint: '>1.13; extra == "format"'
     usage: possible
-    source: https://pypi.org/pypi/jsonschema/json
+    source: https://pypi.org/pypi/jsonschema/4.26.0/json
+    basis: declared
+  - target: pypi/jsonpointer
+    constraint: '>1.13; extra == "format-nongpl"'
+    usage: possible
+    source: https://pypi.org/pypi/jsonschema/4.26.0/json
+    basis: declared
   - target: pypi/jsonschema-specifications
     constraint: ">=2023.03.6"
     usage: runtime
-    source: https://pypi.org/pypi/jsonschema/json
+    source: https://pypi.org/pypi/jsonschema/4.26.0/json
+    basis: declared
   - target: pypi/referencing
     constraint: ">=0.28.4"
     usage: runtime
-    source: https://pypi.org/pypi/jsonschema/json
+    source: https://pypi.org/pypi/jsonschema/4.26.0/json
+    basis: declared
   - target: pypi/rfc3339-validator
-    constraint: "*"
+    constraint: ; extra == "format"
     usage: possible
-    source: https://pypi.org/pypi/jsonschema/json
+    source: https://pypi.org/pypi/jsonschema/4.26.0/json
+    basis: declared
+  - target: pypi/rfc3339-validator
+    constraint: ; extra == "format-nongpl"
+    usage: possible
+    source: https://pypi.org/pypi/jsonschema/4.26.0/json
+    basis: declared
   - target: pypi/rfc3986-validator
-    constraint: ">0.1.0"
+    constraint: '>0.1.0; extra == "format-nongpl"'
     usage: possible
-    source: https://pypi.org/pypi/jsonschema/json
+    source: https://pypi.org/pypi/jsonschema/4.26.0/json
+    basis: declared
   - target: pypi/rfc3987
-    constraint: "*"
+    constraint: ; extra == "format"
     usage: possible
-    source: https://pypi.org/pypi/jsonschema/json
+    source: https://pypi.org/pypi/jsonschema/4.26.0/json
+    basis: declared
   - target: pypi/rfc3987-syntax
-    constraint: ">=1.1.0"
+    constraint: '>=1.1.0; extra == "format-nongpl"'
     usage: possible
-    source: https://pypi.org/pypi/jsonschema/json
+    source: https://pypi.org/pypi/jsonschema/4.26.0/json
+    basis: declared
   - target: pypi/rpds-py
     constraint: ">=0.25.0"
     usage: runtime
-    source: https://pypi.org/pypi/jsonschema/json
+    source: https://pypi.org/pypi/jsonschema/4.26.0/json
+    basis: declared
   - target: pypi/uri-template
-    constraint: "*"
+    constraint: ; extra == "format"
     usage: possible
-    source: https://pypi.org/pypi/jsonschema/json
+    source: https://pypi.org/pypi/jsonschema/4.26.0/json
+    basis: declared
+  - target: pypi/uri-template
+    constraint: ; extra == "format-nongpl"
+    usage: possible
+    source: https://pypi.org/pypi/jsonschema/4.26.0/json
+    basis: declared
   - target: pypi/webcolors
-    constraint: ">=1.11"
+    constraint: '>=1.11; extra == "format"'
     usage: possible
-    source: https://pypi.org/pypi/jsonschema/json
+    source: https://pypi.org/pypi/jsonschema/4.26.0/json
+    basis: declared
   - target: pypi/webcolors
-    constraint: ">=24.6.0"
+    constraint: '>=24.6.0; extra == "format-nongpl"'
     usage: possible
-    source: https://pypi.org/pypi/jsonschema/json
+    source: https://pypi.org/pypi/jsonschema/4.26.0/json
+    basis: declared
 id: "jsonschema"
 name: "jsonschema"
 kind: "package"

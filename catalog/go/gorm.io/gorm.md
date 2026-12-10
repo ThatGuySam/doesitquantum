@@ -81,6 +81,22 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: go/github.com/jinzhu/inflection
+    constraint: v1.0.0
+    usage: runtime
+    source: https://proxy.golang.org/gorm.io/gorm/@v/v1.31.2.mod
+    basis: declared
+  - target: go/github.com/jinzhu/now
+    constraint: v1.1.5
+    usage: runtime
+    source: https://proxy.golang.org/gorm.io/gorm/@v/v1.31.2.mod
+    basis: declared
+  - target: go/golang.org/x/text
+    constraint: v0.20.0
+    usage: runtime
+    source: https://proxy.golang.org/gorm.io/gorm/@v/v1.31.2.mod
+    basis: declared
 ---
 
 Check selected database driver for the effective algorithms.

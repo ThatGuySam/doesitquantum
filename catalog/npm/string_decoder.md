@@ -16,7 +16,8 @@ dependencies:
   - target: npm/safe-buffer
     constraint: ~5.2.0
     usage: runtime
-    source: https://registry.npmjs.org/string_decoder/latest
+    source: https://registry.npmjs.org/string_decoder/1.4.0
+    basis: declared
 id: "string_decoder"
 name: "string_decoder"
 kind: "package"

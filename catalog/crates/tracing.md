@@ -16,19 +16,23 @@ dependencies:
   - target: crates/log
     constraint: ^0.4.17
     usage: possible
-    source: https://crates.io/api/v1/crates/tracing/0.1.44/dependencies
+    source: https://index.crates.io/tr/ac/tracing
+    basis: declared
   - target: crates/pin-project-lite
     constraint: ^0.2.9
     usage: runtime
-    source: https://crates.io/api/v1/crates/tracing/0.1.44/dependencies
+    source: https://index.crates.io/tr/ac/tracing
+    basis: declared
   - target: crates/tracing-attributes
     constraint: ^0.1.31
     usage: possible
-    source: https://crates.io/api/v1/crates/tracing/0.1.44/dependencies
+    source: https://index.crates.io/tr/ac/tracing
+    basis: declared
   - target: crates/tracing-core
     constraint: ^0.1.36
     usage: runtime
-    source: https://crates.io/api/v1/crates/tracing/0.1.44/dependencies
+    source: https://index.crates.io/tr/ac/tracing
+    basis: declared
 id: "tracing"
 name: "tracing"
 kind: "package"

@@ -15,8 +15,9 @@ registry: go/github.com/fsnotify/fsnotify
 dependencies:
   - target: go/golang.org/x/sys
     constraint: v0.13.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/fsnotify/fsnotify/@v/v1.10.1.mod
+    basis: declared
 id: "github.com/fsnotify/fsnotify"
 name: "github.com/fsnotify/fsnotify"
 kind: "package"

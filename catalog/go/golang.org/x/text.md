@@ -14,9 +14,10 @@ aliases: []
 registry: go/golang.org/x/text
 dependencies:
   - target: go/golang.org/x/tools
-    constraint: v0.52.0
-    usage: possible
-    source: https://proxy.golang.org/golang.org/x/text/@v/v0.44.0.mod
+    constraint: v0.53.0
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/text/@v/v0.45.0.mod
+    basis: declared
 id: "golang.org/x/text"
 name: "golang.org/x/text"
 kind: "package"

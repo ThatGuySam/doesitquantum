@@ -16,7 +16,8 @@ dependencies:
   - target: crates/no-panic
     constraint: ^0.1
     usage: possible
-    source: https://crates.io/api/v1/crates/itoa/1.0.19/dependencies
+    source: https://index.crates.io/it/oa/itoa
+    basis: declared
 id: "itoa"
 name: "itoa"
 kind: "package"

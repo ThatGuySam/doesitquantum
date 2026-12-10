@@ -16,39 +16,48 @@ dependencies:
   - target: crates/anstream
     constraint: ^1.0.0
     usage: possible
-    source: https://crates.io/api/v1/crates/toml_edit/0.25.21+spec-1.1.0/dependencies
+    source: https://index.crates.io/to/ml/toml_edit
+    basis: declared
   - target: crates/anstyle
     constraint: ^1.0.14
     usage: possible
-    source: https://crates.io/api/v1/crates/toml_edit/0.25.21+spec-1.1.0/dependencies
+    source: https://index.crates.io/to/ml/toml_edit
+    basis: declared
   - target: crates/indexmap
     constraint: ^2.13.0
     usage: runtime
-    source: https://crates.io/api/v1/crates/toml_edit/0.25.21+spec-1.1.0/dependencies
+    source: https://index.crates.io/to/ml/toml_edit
+    basis: declared
   - target: crates/serde_core
     constraint: ^1.0.228
     usage: possible
-    source: https://crates.io/api/v1/crates/toml_edit/0.25.21+spec-1.1.0/dependencies
+    source: https://index.crates.io/to/ml/toml_edit
+    basis: declared
   - target: crates/serde_spanned
     constraint: ^1.1.3
     usage: possible
-    source: https://crates.io/api/v1/crates/toml_edit/0.25.21+spec-1.1.0/dependencies
+    source: https://index.crates.io/to/ml/toml_edit
+    basis: declared
   - target: crates/toml_datetime
     constraint: ^1.1.3
     usage: runtime
-    source: https://crates.io/api/v1/crates/toml_edit/0.25.21+spec-1.1.0/dependencies
+    source: https://index.crates.io/to/ml/toml_edit
+    basis: declared
   - target: crates/toml_parser
     constraint: ^1.1.7
     usage: possible
-    source: https://crates.io/api/v1/crates/toml_edit/0.25.21+spec-1.1.0/dependencies
+    source: https://index.crates.io/to/ml/toml_edit
+    basis: declared
   - target: crates/toml_writer
     constraint: ^1.2.0
     usage: possible
-    source: https://crates.io/api/v1/crates/toml_edit/0.25.21+spec-1.1.0/dependencies
+    source: https://index.crates.io/to/ml/toml_edit
+    basis: declared
   - target: crates/winnow
     constraint: ^1.0.0
     usage: possible
-    source: https://crates.io/api/v1/crates/toml_edit/0.25.21+spec-1.1.0/dependencies
+    source: https://index.crates.io/to/ml/toml_edit
+    basis: declared
 id: "toml_edit"
 name: "toml_edit"
 kind: "package"

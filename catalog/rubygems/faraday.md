@@ -102,6 +102,22 @@ scopes:
         evaluation:
           status: unresolved
           note: The 2.15.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: rubygems/faraday-net_http
+    constraint: ">= 2.0, < 3.6"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/faraday/versions/2.16.0.json
+    basis: declared
+  - target: rubygems/json
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/faraday/versions/2.16.0.json
+    basis: declared
+  - target: rubygems/logger
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/faraday/versions/2.16.0.json
+    basis: declared
 ---
 
 Check configured Faraday adapter, usually net-http for the effective algorithms.

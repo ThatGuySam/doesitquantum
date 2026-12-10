@@ -16,107 +16,133 @@ dependencies:
   - target: npm/@esbuild/aix-ppc64
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/android-arm
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/android-arm64
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/android-x64
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/darwin-arm64
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/darwin-x64
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/freebsd-arm64
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/freebsd-x64
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/linux-arm
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/linux-arm64
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/linux-ia32
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/linux-loong64
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/linux-mips64el
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/linux-ppc64
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/linux-riscv64
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/linux-s390x
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/linux-x64
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/netbsd-arm64
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/netbsd-x64
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/openbsd-arm64
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/openbsd-x64
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/openharmony-arm64
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/sunos-x64
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/win32-arm64
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/win32-ia32
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
   - target: npm/@esbuild/win32-x64
     constraint: 0.28.2
     usage: possible
-    source: https://registry.npmjs.org/esbuild/latest
+    source: https://registry.npmjs.org/esbuild/0.28.2
+    basis: declared
 id: "esbuild"
 name: "esbuild"
 kind: "package"

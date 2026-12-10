@@ -81,6 +81,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: pypi/pysocks
+    constraint: ; extra == "proxy"
+    usage: possible
+    source: https://pypi.org/pypi/paho-mqtt/2.2.0/json
+    basis: declared
 ---
 
 Check Python ssl for the effective algorithms.

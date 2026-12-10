@@ -50,15 +50,13 @@ scope_sources:
     title: RubyGems publisher metadata for net-ldap
     published: null
     accessed: '2026-12-03'
-    quote: Net::LDAP for Ruby (also called net-ldap) implements client access for the Lightweight Directory Access Protocol (LDAP), an IETF standard protocol
-      for accessing
+    quote: Net::LDAP for Ruby (also called net-ldap) implements client access for the Lightweight Directory Access Protocol (LDAP), an IETF standard protocol for accessing
     id: key-exchange-1
   - url: https://rubygems.org/api/v1/gems/net-ldap.json
     title: RubyGems publisher metadata for net-ldap
     published: null
     accessed: '2026-12-03'
-    quote: Net::LDAP for Ruby (also called net-ldap) implements client access for the Lightweight Directory Access Protocol (LDAP), an IETF standard protocol
-      for accessing
+    quote: Net::LDAP for Ruby (also called net-ldap) implements client access for the Lightweight Directory Access Protocol (LDAP), an IETF standard protocol for accessing
     id: signatures-1
 scopes:
   - id: tls
@@ -83,6 +81,17 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: rubygems/base64
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/net-ldap/versions/0.21.0.json
+    basis: declared
+  - target: rubygems/ostruct
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/net-ldap/versions/0.21.0.json
+    basis: declared
 ---
 
 Check Ruby OpenSSL when LDAP TLS is enabled for the effective algorithms.

@@ -15,20 +15,24 @@ registry: go/github.com/rs/zerolog
 dependencies:
   - target: go/github.com/coreos/go-systemd/v22
     constraint: v22.7.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/rs/zerolog/@v/v1.35.1.mod
+    basis: declared
   - target: go/github.com/mattn/go-colorable
     constraint: v0.1.14
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/rs/zerolog/@v/v1.35.1.mod
+    basis: declared
   - target: go/github.com/pkg/errors
     constraint: v0.9.1
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/rs/zerolog/@v/v1.35.1.mod
+    basis: declared
   - target: go/github.com/rs/xid
     constraint: v1.6.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/rs/zerolog/@v/v1.35.1.mod
+    basis: declared
 id: "github.com/rs/zerolog"
 name: "github.com/rs/zerolog"
 kind: "package"

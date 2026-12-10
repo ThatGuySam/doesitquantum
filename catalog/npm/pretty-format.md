@@ -13,22 +13,26 @@ applicability:
 aliases: []
 registry: npm/pretty-format
 dependencies:
-  - target: npm/@jest/react-is-18
-    constraint: npm:react-is@^18.3.1
-    usage: runtime
-    source: https://registry.npmjs.org/pretty-format/latest
-  - target: npm/@jest/react-is-19
-    constraint: npm:react-is@^19.2.5
-    usage: runtime
-    source: https://registry.npmjs.org/pretty-format/latest
   - target: npm/@jest/schemas
     constraint: 30.5.0
     usage: runtime
-    source: https://registry.npmjs.org/pretty-format/latest
+    source: https://registry.npmjs.org/pretty-format/30.5.1
+    basis: declared
   - target: npm/ansi-styles
     constraint: ^5.2.0
     usage: runtime
-    source: https://registry.npmjs.org/pretty-format/latest
+    source: https://registry.npmjs.org/pretty-format/30.5.1
+    basis: declared
+  - target: npm/react-is
+    constraint: npm:react-is@^18.3.1
+    usage: runtime
+    source: https://registry.npmjs.org/pretty-format/30.5.1
+    basis: declared
+  - target: npm/react-is
+    constraint: npm:react-is@^19.2.5
+    usage: runtime
+    source: https://registry.npmjs.org/pretty-format/30.5.1
+    basis: declared
 id: "pretty-format"
 name: "pretty-format"
 kind: "package"

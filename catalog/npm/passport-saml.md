@@ -75,6 +75,42 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: npm/@xmldom/xmldom
+    constraint: ^0.7.6
+    usage: runtime
+    source: https://registry.npmjs.org/passport-saml/3.2.4
+    basis: declared
+  - target: npm/debug
+    constraint: ^4.3.2
+    usage: runtime
+    source: https://registry.npmjs.org/passport-saml/3.2.4
+    basis: declared
+  - target: npm/passport-strategy
+    constraint: ^1.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/passport-saml/3.2.4
+    basis: declared
+  - target: npm/xml-crypto
+    constraint: ^2.1.3
+    usage: runtime
+    source: https://registry.npmjs.org/passport-saml/3.2.4
+    basis: declared
+  - target: npm/xml-encryption
+    constraint: ^2.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/passport-saml/3.2.4
+    basis: declared
+  - target: npm/xml2js
+    constraint: ^0.4.23
+    usage: runtime
+    source: https://registry.npmjs.org/passport-saml/3.2.4
+    basis: declared
+  - target: npm/xmlbuilder
+    constraint: ^15.1.1
+    usage: runtime
+    source: https://registry.npmjs.org/passport-saml/3.2.4
+    basis: declared
 ---
 
 Check @node-saml/node-saml or the bundled SAML implementation depending on version for the effective algorithms.

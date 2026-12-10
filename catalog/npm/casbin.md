@@ -16,23 +16,28 @@ dependencies:
   - target: npm/@casbin/expression-eval
     constraint: ^5.3.0
     usage: runtime
-    source: https://registry.npmjs.org/casbin/latest
+    source: https://registry.npmjs.org/casbin/5.51.1
+    basis: declared
   - target: npm/await-lock
     constraint: ^2.0.1
     usage: runtime
-    source: https://registry.npmjs.org/casbin/latest
+    source: https://registry.npmjs.org/casbin/5.51.1
+    basis: declared
   - target: npm/buffer
     constraint: ^6.0.3
     usage: runtime
-    source: https://registry.npmjs.org/casbin/latest
+    source: https://registry.npmjs.org/casbin/5.51.1
+    basis: declared
   - target: npm/csv-parse
     constraint: ^5.5.6
     usage: runtime
-    source: https://registry.npmjs.org/casbin/latest
+    source: https://registry.npmjs.org/casbin/5.51.1
+    basis: declared
   - target: npm/minimatch
     constraint: ^10.2.1
     usage: runtime
-    source: https://registry.npmjs.org/casbin/latest
+    source: https://registry.npmjs.org/casbin/5.51.1
+    basis: declared
 id: "casbin"
 name: "casbin"
 kind: "package"

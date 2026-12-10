@@ -93,6 +93,27 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: crates/rand_core
+    constraint: ^0.6.4
+    usage: runtime
+    source: https://index.crates.io/fi/ps/fips203
+    basis: declared
+  - target: crates/sha3
+    constraint: ^0.10.9
+    usage: runtime
+    source: https://index.crates.io/fi/ps/fips203
+    basis: declared
+  - target: crates/subtle
+    constraint: ^2.5.0
+    usage: runtime
+    source: https://index.crates.io/fi/ps/fips203
+    basis: declared
+  - target: crates/zeroize
+    constraint: ^1.6.0
+    usage: runtime
+    source: https://index.crates.io/fi/ps/fips203
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

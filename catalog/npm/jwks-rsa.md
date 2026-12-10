@@ -81,6 +81,37 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: npm/@types/jsonwebtoken
+    constraint: ^9.0.4
+    usage: runtime
+    source: https://registry.npmjs.org/jwks-rsa/4.1.0
+    basis: declared
+  - target: npm/debug
+    constraint: ^4.3.4
+    usage: runtime
+    source: https://registry.npmjs.org/jwks-rsa/4.1.0
+    basis: declared
+  - target: npm/jose
+    constraint: ^6.1.3
+    usage: runtime
+    source: https://registry.npmjs.org/jwks-rsa/4.1.0
+    basis: declared
+  - target: npm/limiter
+    constraint: ^1.1.5
+    usage: runtime
+    source: https://registry.npmjs.org/jwks-rsa/4.1.0
+    basis: declared
+  - target: npm/lru-cache
+    constraint: ^11.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/jwks-rsa/4.1.0
+    basis: declared
+  - target: npm/lru-memoizer
+    constraint: ^3.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/jwks-rsa/4.1.0
+    basis: declared
 ---
 
 Check Node.js HTTPS agent for the effective algorithms.

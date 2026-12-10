@@ -50,15 +50,13 @@ scope_sources:
     title: RubyGems publisher metadata for mongo
     published: null
     accessed: '2026-12-03'
-    quote: A pure-Ruby driver for connecting to, querying, and manipulating MongoDB databases. Officially developed and supported by MongoDB, with love
-      for the Ruby
+    quote: A pure-Ruby driver for connecting to, querying, and manipulating MongoDB databases. Officially developed and supported by MongoDB, with love for the Ruby
     id: key-exchange-1
   - url: https://rubygems.org/api/v1/gems/mongo.json
     title: RubyGems publisher metadata for mongo
     published: null
     accessed: '2026-12-03'
-    quote: A pure-Ruby driver for connecting to, querying, and manipulating MongoDB databases. Officially developed and supported by MongoDB, with love
-      for the Ruby
+    quote: A pure-Ruby driver for connecting to, querying, and manipulating MongoDB databases. Officially developed and supported by MongoDB, with love for the Ruby
     id: signatures-1
 scopes:
   - id: tls
@@ -83,6 +81,17 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: rubygems/base64
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/mongo/versions/2.26.2.json
+    basis: declared
+  - target: rubygems/bson
+    constraint: ">= 4.14.1, < 6.0.0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/mongo/versions/2.26.2.json
+    basis: declared
 ---
 
 Check Ruby OpenSSL or configured client-side encryption backend for the effective algorithms.

@@ -16,31 +16,38 @@ dependencies:
   - target: rubygems/android_key_attestation
     constraint: ~> 0.3.0
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/webauthn.json
+    source: https://rubygems.org/api/v2/rubygems/webauthn/versions/3.5.2.json
+    basis: declared
   - target: rubygems/bindata
     constraint: ~> 2.4
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/webauthn.json
+    source: https://rubygems.org/api/v2/rubygems/webauthn/versions/3.5.2.json
+    basis: declared
   - target: rubygems/cbor
     constraint: ~> 0.6.2.2
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/webauthn.json
+    source: https://rubygems.org/api/v2/rubygems/webauthn/versions/3.5.2.json
+    basis: declared
   - target: rubygems/cose
     constraint: ~> 1.4
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/webauthn.json
+    source: https://rubygems.org/api/v2/rubygems/webauthn/versions/3.5.2.json
+    basis: declared
   - target: rubygems/openssl
     constraint: ">= 2.2"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/webauthn.json
+    source: https://rubygems.org/api/v2/rubygems/webauthn/versions/3.5.2.json
+    basis: declared
   - target: rubygems/safety_net_attestation
     constraint: ~> 0.5.0
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/webauthn.json
+    source: https://rubygems.org/api/v2/rubygems/webauthn/versions/3.5.2.json
+    basis: declared
   - target: rubygems/tpm-key_attestation
     constraint: ~> 0.14.0
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/webauthn.json
+    source: https://rubygems.org/api/v2/rubygems/webauthn/versions/3.5.2.json
+    basis: declared
 id: "webauthn"
 name: "webauthn"
 kind: "package"

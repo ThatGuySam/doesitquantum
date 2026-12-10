@@ -16,47 +16,58 @@ dependencies:
   - target: crates/cpubits
     constraint: ^0.1
     usage: runtime
-    source: https://crates.io/api/v1/crates/crypto-bigint/0.7.11/dependencies
+    source: https://index.crates.io/cr/yp/crypto-bigint
+    basis: declared
   - target: crates/ctutils
     constraint: ^0.4.8
     usage: runtime
-    source: https://crates.io/api/v1/crates/crypto-bigint/0.7.11/dependencies
+    source: https://index.crates.io/cr/yp/crypto-bigint
+    basis: declared
   - target: crates/der
     constraint: ^0.8
     usage: possible
-    source: https://crates.io/api/v1/crates/crypto-bigint/0.7.11/dependencies
+    source: https://index.crates.io/cr/yp/crypto-bigint
+    basis: declared
   - target: crates/getrandom
     constraint: ^0.4
     usage: possible
-    source: https://crates.io/api/v1/crates/crypto-bigint/0.7.11/dependencies
+    source: https://index.crates.io/cr/yp/crypto-bigint
+    basis: declared
   - target: crates/hybrid-array
     constraint: ^0.4.12
     usage: possible
-    source: https://crates.io/api/v1/crates/crypto-bigint/0.7.11/dependencies
+    source: https://index.crates.io/cr/yp/crypto-bigint
+    basis: declared
   - target: crates/num-traits
     constraint: ^0.2.19
     usage: runtime
-    source: https://crates.io/api/v1/crates/crypto-bigint/0.7.11/dependencies
+    source: https://index.crates.io/cr/yp/crypto-bigint
+    basis: declared
   - target: crates/rand_core
     constraint: ^0.10
     usage: possible
-    source: https://crates.io/api/v1/crates/crypto-bigint/0.7.11/dependencies
+    source: https://index.crates.io/cr/yp/crypto-bigint
+    basis: declared
   - target: crates/rlp
     constraint: ^0.6
     usage: possible
-    source: https://crates.io/api/v1/crates/crypto-bigint/0.7.11/dependencies
+    source: https://index.crates.io/cr/yp/crypto-bigint
+    basis: declared
   - target: crates/serdect
     constraint: ^0.4
     usage: possible
-    source: https://crates.io/api/v1/crates/crypto-bigint/0.7.11/dependencies
+    source: https://index.crates.io/cr/yp/crypto-bigint
+    basis: declared
   - target: crates/subtle
     constraint: ^2.6
     usage: possible
-    source: https://crates.io/api/v1/crates/crypto-bigint/0.7.11/dependencies
+    source: https://index.crates.io/cr/yp/crypto-bigint
+    basis: declared
   - target: crates/zeroize
     constraint: ^1
     usage: possible
-    source: https://crates.io/api/v1/crates/crypto-bigint/0.7.11/dependencies
+    source: https://index.crates.io/cr/yp/crypto-bigint
+    basis: declared
 id: "crypto-bigint"
 name: "crypto-bigint"
 kind: "package"

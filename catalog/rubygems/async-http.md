@@ -88,6 +88,47 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: rubygems/async
+    constraint: ">= 2.35.1"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/async-http/versions/0.105.0.json
+    basis: declared
+  - target: rubygems/async-pool
+    constraint: ~> 0.12
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/async-http/versions/0.105.0.json
+    basis: declared
+  - target: rubygems/io-endpoint
+    constraint: ~> 0.18
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/async-http/versions/0.105.0.json
+    basis: declared
+  - target: rubygems/io-stream
+    constraint: ~> 0.14
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/async-http/versions/0.105.0.json
+    basis: declared
+  - target: rubygems/protocol-http
+    constraint: ~> 0.72
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/async-http/versions/0.105.0.json
+    basis: declared
+  - target: rubygems/protocol-http1
+    constraint: ~> 0.41
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/async-http/versions/0.105.0.json
+    basis: declared
+  - target: rubygems/protocol-http2
+    constraint: ~> 0.28
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/async-http/versions/0.105.0.json
+    basis: declared
+  - target: rubygems/protocol-url
+    constraint: ~> 0.2
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/async-http/versions/0.105.0.json
+    basis: declared
 ---
 
 Check async-io or io-endpoint and Ruby OpenSSL for the effective algorithms.

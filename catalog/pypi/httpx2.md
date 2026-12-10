@@ -102,6 +102,82 @@ scopes:
         evaluation:
           status: unresolved
           note: The 2.18.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: pypi/anyio
+    constraint: '>=4.10; sys_platform != "emscripten"'
+    usage: runtime
+    source: https://pypi.org/pypi/httpx2/2.18.1/json
+    basis: declared
+  - target: pypi/backports-zstd
+    constraint: '>=1.0.0; python_version <= "3.13" and extra == "zstd"'
+    usage: possible
+    source: https://pypi.org/pypi/httpx2/2.18.1/json
+    basis: declared
+  - target: pypi/brotli
+    constraint: '>=1.2.0; platform_python_implementation == "CPython" and extra == "brotli"'
+    usage: possible
+    source: https://pypi.org/pypi/httpx2/2.18.1/json
+    basis: declared
+  - target: pypi/brotlicffi
+    constraint: '>=1.2.0.2; platform_python_implementation != "CPython" and extra == "brotli"'
+    usage: possible
+    source: https://pypi.org/pypi/httpx2/2.18.1/json
+    basis: declared
+  - target: pypi/click
+    constraint: '>=8.4.2; extra == "cli"'
+    usage: possible
+    source: https://pypi.org/pypi/httpx2/2.18.1/json
+    basis: declared
+  - target: pypi/h2
+    constraint: <5,>=3; extra == "http2"
+    usage: possible
+    source: https://pypi.org/pypi/httpx2/2.18.1/json
+    basis: declared
+  - target: pypi/httpcore2
+    constraint: ==2.18.1; sys_platform != "emscripten"
+    usage: runtime
+    source: https://pypi.org/pypi/httpx2/2.18.1/json
+    basis: declared
+  - target: pypi/httpx2-jsfetch
+    constraint: ; sys_platform == "emscripten" and python_version >= "3.12"
+    usage: runtime
+    source: https://pypi.org/pypi/httpx2/2.18.1/json
+    basis: declared
+  - target: pypi/idna
+    constraint: ">=3.18"
+    usage: runtime
+    source: https://pypi.org/pypi/httpx2/2.18.1/json
+    basis: declared
+  - target: pypi/pygments
+    constraint: ==2.*; extra == "cli"
+    usage: possible
+    source: https://pypi.org/pypi/httpx2/2.18.1/json
+    basis: declared
+  - target: pypi/rich
+    constraint: <16,>=10; extra == "cli"
+    usage: possible
+    source: https://pypi.org/pypi/httpx2/2.18.1/json
+    basis: declared
+  - target: pypi/socksio
+    constraint: ==1.*; extra == "socks"
+    usage: possible
+    source: https://pypi.org/pypi/httpx2/2.18.1/json
+    basis: declared
+  - target: pypi/truststore
+    constraint: '>=0.10; sys_platform != "emscripten"'
+    usage: runtime
+    source: https://pypi.org/pypi/httpx2/2.18.1/json
+    basis: declared
+  - target: pypi/typing-extensions
+    constraint: '>=4.5.0; python_version < "3.13"'
+    usage: runtime
+    source: https://pypi.org/pypi/httpx2/2.18.1/json
+    basis: declared
+  - target: pypi/wsproto
+    constraint: '>=1.2; extra == "ws"'
+    usage: possible
+    source: https://pypi.org/pypi/httpx2/2.18.1/json
+    basis: declared
 ---
 
 Check httpcore2 and Python ssl for the effective algorithms.

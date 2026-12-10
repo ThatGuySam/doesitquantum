@@ -143,6 +143,17 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: homebrew/ca-certificates
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/botan.json
+    basis: declared
+  - target: homebrew/sqlite
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/botan.json
+    basis: declared
 ---
 
 Botan enables hybrid key exchange in its default TLS client and server policy. Applications can also use its post-quantum signature APIs.

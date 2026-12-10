@@ -81,6 +81,22 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: rubygems/csv
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/httparty/versions/0.25.1.json
+    basis: declared
+  - target: rubygems/mini_mime
+    constraint: ">= 1.0.0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/httparty/versions/0.25.1.json
+    basis: declared
+  - target: rubygems/multi_xml
+    constraint: ">= 0.5.2"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/httparty/versions/0.25.1.json
+    basis: declared
 ---
 
 Check Net::HTTP and Ruby OpenSSL for the effective algorithms.

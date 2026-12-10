@@ -16,11 +16,13 @@ dependencies:
   - target: crates/libc
     constraint: ^0.2
     usage: possible
-    source: https://crates.io/api/v1/crates/errno/0.3.15/dependencies
+    source: https://index.crates.io/er/rn/errno
+    basis: declared
   - target: crates/windows-sys
     constraint: ">=0.52, <0.62"
     usage: possible
-    source: https://crates.io/api/v1/crates/errno/0.3.15/dependencies
+    source: https://index.crates.io/er/rn/errno
+    basis: declared
 id: "errno"
 name: "errno"
 kind: "package"

@@ -16,7 +16,8 @@ dependencies:
   - target: pypi/anyio
     constraint: ">=3.0.0"
     usage: runtime
-    source: https://pypi.org/pypi/watchfiles/json
+    source: https://pypi.org/pypi/watchfiles/1.3.0/json
+    basis: declared
 id: "watchfiles"
 name: "watchfiles"
 kind: "package"

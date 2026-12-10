@@ -91,6 +91,47 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: rubygems/aws-eventstream
+    constraint: ~> 1, >= 1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/aws-sdk-core/versions/3.275.0.json
+    basis: declared
+  - target: rubygems/aws-partitions
+    constraint: ~> 1, >= 1.992.0
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/aws-sdk-core/versions/3.275.0.json
+    basis: declared
+  - target: rubygems/aws-sigv4
+    constraint: ~> 1.9
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/aws-sdk-core/versions/3.275.0.json
+    basis: declared
+  - target: rubygems/base64
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/aws-sdk-core/versions/3.275.0.json
+    basis: declared
+  - target: rubygems/bigdecimal
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/aws-sdk-core/versions/3.275.0.json
+    basis: declared
+  - target: rubygems/jmespath
+    constraint: ~> 1, >= 1.6.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/aws-sdk-core/versions/3.275.0.json
+    basis: declared
+  - target: rubygems/logger
+    constraint: ">= 0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/aws-sdk-core/versions/3.275.0.json
+    basis: declared
+  - target: rubygems/rexml
+    constraint: ~> 3.4, >= 3.4.2
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/aws-sdk-core/versions/3.275.0.json
+    basis: declared
 ---
 
 Check Net::HTTP and Ruby OpenSSL for the effective algorithms.

@@ -16,19 +16,23 @@ dependencies:
   - target: npm/es-errors
     constraint: ^1.3.0
     usage: runtime
-    source: https://registry.npmjs.org/resolve/latest
+    source: https://registry.npmjs.org/resolve/1.22.14
+    basis: declared
   - target: npm/is-core-module
     constraint: ^2.18.0
     usage: runtime
-    source: https://registry.npmjs.org/resolve/latest
+    source: https://registry.npmjs.org/resolve/1.22.14
+    basis: declared
   - target: npm/path-parse
     constraint: ^1.0.7
     usage: runtime
-    source: https://registry.npmjs.org/resolve/latest
+    source: https://registry.npmjs.org/resolve/1.22.14
+    basis: declared
   - target: npm/supports-preserve-symlinks-flag
     constraint: ^1.0.0
     usage: runtime
-    source: https://registry.npmjs.org/resolve/latest
+    source: https://registry.npmjs.org/resolve/1.22.14
+    basis: declared
 id: "resolve"
 name: "resolve"
 kind: "package"

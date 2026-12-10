@@ -102,6 +102,12 @@ scopes:
         evaluation:
           status: unresolved
           note: The 4.2.2 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: rubygems/net-ssh
+    constraint: ">= 2.6.5, < 9.0.0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/net-scp/versions/4.2.2.json
+    basis: declared
 ---
 
 Check net-ssh for the effective algorithms.

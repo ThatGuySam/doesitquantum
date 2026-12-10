@@ -93,6 +93,32 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: npm/@hpke/chacha20poly1305
+    constraint: ^1.8.0
+    usage: runtime
+    source: https://registry.npmjs.org/hpke-js/1.8.1
+    basis: declared
+  - target: npm/@hpke/common
+    constraint: ^1.13.0
+    usage: runtime
+    source: https://registry.npmjs.org/hpke-js/1.8.1
+    basis: declared
+  - target: npm/@hpke/core
+    constraint: ^1.10.1
+    usage: runtime
+    source: https://registry.npmjs.org/hpke-js/1.8.1
+    basis: declared
+  - target: npm/@hpke/dhkem-x25519
+    constraint: ^1.8.1
+    usage: runtime
+    source: https://registry.npmjs.org/hpke-js/1.8.1
+    basis: declared
+  - target: npm/@hpke/dhkem-x448
+    constraint: ^1.8.1
+    usage: runtime
+    source: https://registry.npmjs.org/hpke-js/1.8.1
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

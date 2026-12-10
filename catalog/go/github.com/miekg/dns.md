@@ -84,6 +84,22 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: go/golang.org/x/net
+    constraint: v0.63.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/miekg/dns/@v/v1.1.74.mod
+    basis: declared
+  - target: go/golang.org/x/sync
+    constraint: v0.23.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/miekg/dns/@v/v1.1.74.mod
+    basis: declared
+  - target: go/golang.org/x/sys
+    constraint: v0.50.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/miekg/dns/@v/v1.1.74.mod
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

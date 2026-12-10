@@ -15,24 +15,29 @@ registry: go/modernc.org/sqlite
 dependencies:
   - target: go/github.com/google/pprof
     constraint: v0.0.0-20261016150608-1facf8f91b50
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/modernc.org/sqlite/@v/v1.64.0.mod
+    basis: declared
   - target: go/golang.org/x/sys
     constraint: v0.49.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/modernc.org/sqlite/@v/v1.64.0.mod
+    basis: declared
   - target: go/modernc.org/fileutil
     constraint: v1.4.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/modernc.org/sqlite/@v/v1.64.0.mod
+    basis: declared
   - target: go/modernc.org/libc
     constraint: v1.80.1
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/modernc.org/sqlite/@v/v1.64.0.mod
+    basis: declared
   - target: go/modernc.org/mathutil
     constraint: v1.7.1
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/modernc.org/sqlite/@v/v1.64.0.mod
+    basis: declared
 id: "modernc.org/sqlite"
 name: "modernc.org/sqlite"
 kind: "package"

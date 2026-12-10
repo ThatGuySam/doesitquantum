@@ -14,13 +14,15 @@ aliases: []
 registry: pypi/pyjwt
 dependencies:
   - target: pypi/cryptography
-    constraint: ">=3.4.0"
+    constraint: '>=3.4.0; extra == "crypto"'
     usage: possible
-    source: https://pypi.org/pypi/pyjwt/json
+    source: https://pypi.org/pypi/pyjwt/2.15.1/json
+    basis: declared
   - target: pypi/typing-extensions
-    constraint: ">=4.0"
-    usage: possible
-    source: https://pypi.org/pypi/pyjwt/json
+    constraint: '>=4.0; python_version < "3.11"'
+    usage: runtime
+    source: https://pypi.org/pypi/pyjwt/2.15.1/json
+    basis: declared
 id: "pyjwt"
 name: "pyjwt"
 kind: "package"

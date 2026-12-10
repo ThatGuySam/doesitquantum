@@ -14,21 +14,25 @@ aliases: []
 registry: pypi/lxml
 dependencies:
   - target: pypi/beautifulsoup4
-    constraint: "*"
+    constraint: ; extra == "htmlsoup"
     usage: possible
-    source: https://pypi.org/pypi/lxml/json
+    source: https://pypi.org/pypi/lxml/6.2.1/json
+    basis: declared
   - target: pypi/cssselect
-    constraint: ">=0.7"
+    constraint: '>=0.7; extra == "cssselect"'
     usage: possible
-    source: https://pypi.org/pypi/lxml/json
+    source: https://pypi.org/pypi/lxml/6.2.1/json
+    basis: declared
   - target: pypi/html5lib
-    constraint: "*"
+    constraint: ; extra == "html5"
     usage: possible
-    source: https://pypi.org/pypi/lxml/json
+    source: https://pypi.org/pypi/lxml/6.2.1/json
+    basis: declared
   - target: pypi/lxml-html-clean
-    constraint: "*"
+    constraint: ; extra == "html-clean"
     usage: possible
-    source: https://pypi.org/pypi/lxml/json
+    source: https://pypi.org/pypi/lxml/6.2.1/json
+    basis: declared
 id: "lxml"
 name: "lxml"
 kind: "package"

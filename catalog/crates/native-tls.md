@@ -152,6 +152,52 @@ scopes:
         evaluation:
           status: unresolved
           note: The 0.2.18 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: crates/libc
+    constraint: ^0.2.170
+    usage: possible
+    source: https://index.crates.io/na/ti/native-tls
+    basis: declared
+  - target: crates/log
+    constraint: ^0.4.27
+    usage: possible
+    source: https://index.crates.io/na/ti/native-tls
+    basis: declared
+  - target: crates/openssl
+    constraint: ^0.10.75
+    usage: possible
+    source: https://index.crates.io/na/ti/native-tls
+    basis: declared
+  - target: crates/openssl-probe
+    constraint: ^0.2.1
+    usage: possible
+    source: https://index.crates.io/na/ti/native-tls
+    basis: declared
+  - target: crates/openssl-sys
+    constraint: ^0.9.111
+    usage: possible
+    source: https://index.crates.io/na/ti/native-tls
+    basis: declared
+  - target: crates/schannel
+    constraint: ^0.1.28
+    usage: possible
+    source: https://index.crates.io/na/ti/native-tls
+    basis: declared
+  - target: crates/security-framework
+    constraint: ^3.5.1
+    usage: possible
+    source: https://index.crates.io/na/ti/native-tls
+    basis: declared
+  - target: crates/security-framework-sys
+    constraint: ^2.15.0
+    usage: possible
+    source: https://index.crates.io/na/ti/native-tls
+    basis: declared
+  - target: crates/tempfile
+    constraint: ^3.1.0
+    usage: possible
+    source: https://index.crates.io/na/ti/native-tls
+    basis: declared
 ---
 
 Inspect the target platform and the loaded TLS backend.

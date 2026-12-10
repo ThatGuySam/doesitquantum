@@ -93,6 +93,87 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: crates/const-oid
+    constraint: ^0.10
+    usage: runtime
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+  - target: crates/crypto-bigint
+    constraint: ^0.7.11
+    usage: runtime
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+  - target: crates/crypto-common
+    constraint: ^0.2
+    usage: runtime
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+  - target: crates/crypto-primes
+    constraint: ^0.7
+    usage: runtime
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+  - target: crates/digest
+    constraint: ^0.11
+    usage: runtime
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+  - target: crates/hmac
+    constraint: ^0.13
+    usage: runtime
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+  - target: crates/pkcs1
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+  - target: crates/pkcs8
+    constraint: ^0.11
+    usage: possible
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+  - target: crates/rand_core
+    constraint: ^0.10
+    usage: runtime
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+  - target: crates/serde
+    constraint: ^1.0.184
+    usage: possible
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+  - target: crates/serdect
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+  - target: crates/sha1
+    constraint: ^0.11
+    usage: possible
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+  - target: crates/sha2
+    constraint: ^0.11
+    usage: runtime
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+  - target: crates/signature
+    constraint: ^3
+    usage: runtime
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+  - target: crates/spki
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+  - target: crates/zeroize
+    constraint: ^1.8
+    usage: runtime
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

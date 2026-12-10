@@ -121,6 +121,7 @@ scopes:
         evaluation:
           status: unresolved
           note: Confirm the native signature provider loaded by the Go binding.
+dependencies: []
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

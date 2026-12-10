@@ -81,6 +81,22 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: go/github.com/go-sql-driver/mysql
+    constraint: v1.8.1
+    usage: runtime
+    source: https://proxy.golang.org/github.com/jmoiron/sqlx/@v/v1.4.0.mod
+    basis: declared
+  - target: go/github.com/lib/pq
+    constraint: v1.10.9
+    usage: runtime
+    source: https://proxy.golang.org/github.com/jmoiron/sqlx/@v/v1.4.0.mod
+    basis: declared
+  - target: go/github.com/mattn/go-sqlite3
+    constraint: v1.14.22
+    usage: runtime
+    source: https://proxy.golang.org/github.com/jmoiron/sqlx/@v/v1.4.0.mod
+    basis: declared
 ---
 
 Check selected database/sql driver for the effective algorithms.

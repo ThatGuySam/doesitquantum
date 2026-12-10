@@ -15,28 +15,34 @@ registry: go/golang.org/x/tools
 dependencies:
   - target: go/github.com/google/go-cmp
     constraint: v0.6.0
-    usage: possible
-    source: https://proxy.golang.org/golang.org/x/tools/@v/v0.53.0.mod
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/tools/@v/v0.54.0.mod
+    basis: declared
   - target: go/github.com/yuin/goldmark
     constraint: v1.4.13
-    usage: possible
-    source: https://proxy.golang.org/golang.org/x/tools/@v/v0.53.0.mod
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/tools/@v/v0.54.0.mod
+    basis: declared
   - target: go/golang.org/x/mod
-    constraint: v0.43.0
-    usage: possible
-    source: https://proxy.golang.org/golang.org/x/tools/@v/v0.53.0.mod
+    constraint: v0.44.0
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/tools/@v/v0.54.0.mod
+    basis: declared
   - target: go/golang.org/x/net
-    constraint: v0.63.0
-    usage: possible
-    source: https://proxy.golang.org/golang.org/x/tools/@v/v0.53.0.mod
+    constraint: v0.65.0
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/tools/@v/v0.54.0.mod
+    basis: declared
   - target: go/golang.org/x/sync
     constraint: v0.25.0
-    usage: possible
-    source: https://proxy.golang.org/golang.org/x/tools/@v/v0.53.0.mod
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/tools/@v/v0.54.0.mod
+    basis: declared
   - target: go/golang.org/x/telemetry
-    constraint: v0.0.0-20261116191925-e77a43154acb
-    usage: possible
-    source: https://proxy.golang.org/golang.org/x/tools/@v/v0.53.0.mod
+    constraint: v0.0.0-20261209163622-71384a4e5764
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/tools/@v/v0.54.0.mod
+    basis: declared
 id: "golang.org/x/tools"
 name: "golang.org/x/tools"
 kind: "package"

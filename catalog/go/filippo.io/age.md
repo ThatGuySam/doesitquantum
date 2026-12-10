@@ -106,6 +106,47 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: go/c2sp.org/CCTV/age
+    constraint: v0.0.0-20260829155415-4448f2097b2d
+    usage: runtime
+    source: https://proxy.golang.org/filippo.io/age/@v/v1.4.0.mod
+    basis: declared
+  - target: go/filippo.io/edwards25519
+    constraint: v1.2.0
+    usage: runtime
+    source: https://proxy.golang.org/filippo.io/age/@v/v1.4.0.mod
+    basis: declared
+  - target: go/filippo.io/hpke
+    constraint: v0.4.0
+    usage: runtime
+    source: https://proxy.golang.org/filippo.io/age/@v/v1.4.0.mod
+    basis: declared
+  - target: go/filippo.io/nistec
+    constraint: v0.0.4
+    usage: runtime
+    source: https://proxy.golang.org/filippo.io/age/@v/v1.4.0.mod
+    basis: declared
+  - target: go/github.com/rogpeppe/go-internal
+    constraint: v1.16.0
+    usage: runtime
+    source: https://proxy.golang.org/filippo.io/age/@v/v1.4.0.mod
+    basis: declared
+  - target: go/golang.org/x/crypto
+    constraint: v0.55.0
+    usage: runtime
+    source: https://proxy.golang.org/filippo.io/age/@v/v1.4.0.mod
+    basis: declared
+  - target: go/golang.org/x/sys
+    constraint: v0.47.0
+    usage: runtime
+    source: https://proxy.golang.org/filippo.io/age/@v/v1.4.0.mod
+    basis: declared
+  - target: go/golang.org/x/term
+    constraint: v0.45.0
+    usage: runtime
+    source: https://proxy.golang.org/filippo.io/age/@v/v1.4.0.mod
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

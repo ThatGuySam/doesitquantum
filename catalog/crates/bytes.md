@@ -16,11 +16,13 @@ dependencies:
   - target: crates/portable-atomic
     constraint: ^1.3
     usage: possible
-    source: https://crates.io/api/v1/crates/bytes/1.12.2/dependencies
+    source: https://index.crates.io/by/te/bytes
+    basis: declared
   - target: crates/serde
     constraint: ^1.0.70
     usage: possible
-    source: https://crates.io/api/v1/crates/bytes/1.12.2/dependencies
+    source: https://index.crates.io/by/te/bytes
+    basis: declared
 id: "bytes"
 name: "bytes"
 kind: "package"

@@ -106,6 +106,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: go/github.com/cisco/go-hpke
+    constraint: v0.0.0-20210215210317-01c430f1f302
+    usage: runtime
+    source: https://proxy.golang.org/github.com/cloudflare/odoh-go/@v/v1.0.0.mod
+    basis: declared
 ---
 
 Check ODoH HPKE encryption where this dependency is used.

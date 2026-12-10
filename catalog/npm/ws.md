@@ -111,6 +111,17 @@ scopes:
         evaluation:
           status: unresolved
           note: The ws client uses the Node TLS socket on WSS. Its loaded Node build and settings determine the offer.
+dependencies:
+  - target: npm/bufferutil
+    constraint: ^4.0.1
+    usage: possible
+    source: https://registry.npmjs.org/ws/8.23.2
+    basis: declared
+  - target: npm/utf-8-validate
+    constraint: ">=5.0.2"
+    usage: possible
+    source: https://registry.npmjs.org/ws/8.23.2
+    basis: declared
 ---
 
 Check Node.js tls via HTTPS for the effective algorithms.

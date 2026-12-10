@@ -16,7 +16,8 @@ dependencies:
   - target: crates/thiserror-impl
     constraint: =2.0.21
     usage: runtime
-    source: https://crates.io/api/v1/crates/thiserror/2.0.21/dependencies
+    source: https://index.crates.io/th/is/thiserror
+    basis: declared
 id: "thiserror"
 name: "thiserror"
 kind: "package"

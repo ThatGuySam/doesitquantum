@@ -16,43 +16,53 @@ dependencies:
   - target: rubygems/base64
     constraint: ~> 0.1
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/eth.json
+    source: https://rubygems.org/api/v2/rubygems/eth/versions/0.5.18.json
+    basis: declared
   - target: rubygems/bigdecimal
     constraint: ">= 3.1, < 5.0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/eth.json
+    source: https://rubygems.org/api/v2/rubygems/eth/versions/0.5.18.json
+    basis: declared
   - target: rubygems/bls12-381
     constraint: ~> 0.3
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/eth.json
+    source: https://rubygems.org/api/v2/rubygems/eth/versions/0.5.18.json
+    basis: declared
   - target: rubygems/forwardable
     constraint: ~> 1.3
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/eth.json
+    source: https://rubygems.org/api/v2/rubygems/eth/versions/0.5.18.json
+    basis: declared
   - target: rubygems/httpx
     constraint: ~> 1.6
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/eth.json
+    source: https://rubygems.org/api/v2/rubygems/eth/versions/0.5.18.json
+    basis: declared
   - target: rubygems/keccak
     constraint: ~> 1.3
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/eth.json
+    source: https://rubygems.org/api/v2/rubygems/eth/versions/0.5.18.json
+    basis: declared
   - target: rubygems/konstructor
     constraint: ~> 1.0
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/eth.json
+    source: https://rubygems.org/api/v2/rubygems/eth/versions/0.5.18.json
+    basis: declared
   - target: rubygems/openssl
     constraint: ~> 3.3
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/eth.json
+    source: https://rubygems.org/api/v2/rubygems/eth/versions/0.5.18.json
+    basis: declared
   - target: rubygems/rbsecp256k1
     constraint: ~> 6.0
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/eth.json
+    source: https://rubygems.org/api/v2/rubygems/eth/versions/0.5.18.json
+    basis: declared
   - target: rubygems/scrypt
     constraint: ~> 3.0
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/eth.json
+    source: https://rubygems.org/api/v2/rubygems/eth/versions/0.5.18.json
+    basis: declared
 id: "eth"
 name: "eth"
 kind: "package"

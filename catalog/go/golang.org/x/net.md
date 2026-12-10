@@ -88,6 +88,27 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: go/golang.org/x/crypto
+    constraint: v0.61.0
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/net/@v/v0.65.0.mod
+    basis: declared
+  - target: go/golang.org/x/sys
+    constraint: v0.51.0
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/net/@v/v0.65.0.mod
+    basis: declared
+  - target: go/golang.org/x/term
+    constraint: v0.49.0
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/net/@v/v0.65.0.mod
+    basis: declared
+  - target: go/golang.org/x/text
+    constraint: v0.45.0
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/net/@v/v0.65.0.mod
+    basis: declared
 ---
 
 Check Go crypto/tls in HTTP/2 and other network packages for the effective algorithms.

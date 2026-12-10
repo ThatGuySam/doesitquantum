@@ -16,15 +16,18 @@ dependencies:
   - target: pypi/googleapis-common-protos
     constraint: ">=1.5.5"
     usage: runtime
-    source: https://pypi.org/pypi/grpcio-status/json
+    source: https://pypi.org/pypi/grpcio-status/1.86.0/json
+    basis: declared
   - target: pypi/grpcio
     constraint: ">=1.86.0"
     usage: runtime
-    source: https://pypi.org/pypi/grpcio-status/json
+    source: https://pypi.org/pypi/grpcio-status/1.86.0/json
+    basis: declared
   - target: pypi/protobuf
     constraint: <8.0.0,>=6.33.5
     usage: runtime
-    source: https://pypi.org/pypi/grpcio-status/json
+    source: https://pypi.org/pypi/grpcio-status/1.86.0/json
+    basis: declared
 id: "grpcio-status"
 name: "grpcio-status"
 kind: "package"

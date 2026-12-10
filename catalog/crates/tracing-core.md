@@ -16,11 +16,13 @@ dependencies:
   - target: crates/once_cell
     constraint: ^1.13.0
     usage: possible
-    source: https://crates.io/api/v1/crates/tracing-core/0.1.36/dependencies
+    source: https://index.crates.io/tr/ac/tracing-core
+    basis: declared
   - target: crates/valuable
     constraint: ^0.1.0
     usage: possible
-    source: https://crates.io/api/v1/crates/tracing-core/0.1.36/dependencies
+    source: https://index.crates.io/tr/ac/tracing-core
+    basis: declared
 id: "tracing-core"
 name: "tracing-core"
 kind: "package"

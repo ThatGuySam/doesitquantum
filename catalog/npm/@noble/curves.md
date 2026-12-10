@@ -98,6 +98,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: npm/@noble/hashes
+    constraint: 2.5.0
+    usage: runtime
+    source: https://registry.npmjs.org/%40noble%2Fcurves/2.5.0
+    basis: declared
 ---
 
 Uses classical elliptic curves for key agreement and signatures.

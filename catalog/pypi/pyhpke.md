@@ -50,8 +50,7 @@ scope_sources:
     title: PyHPKE 0.6.5 KEM registry
     published: null
     accessed: '2026-12-03'
-    quote: 'class KEMId(enum.Enum): DHKEM_P256_HKDF_SHA256 = 0x0010 DHKEM_P384_HKDF_SHA384 = 0x0011 DHKEM_P521_HKDF_SHA512 = 0x0012 DHKEM_X25519_HKDF_SHA256
-      = 0x0020 DHKEM_X448_HKDF_SHA512 = 0x0021'
+    quote: 'class KEMId(enum.Enum): DHKEM_P256_HKDF_SHA256 = 0x0010 DHKEM_P384_HKDF_SHA384 = 0x0011 DHKEM_P521_HKDF_SHA512 = 0x0012 DHKEM_X25519_HKDF_SHA256 = 0x0020 DHKEM_X448_HKDF_SHA512 = 0x0021'
     id: key-exchange-1
   - url: https://pypi.org/pypi/pyhpke/json
     title: PyPI publisher metadata for pyhpke
@@ -115,6 +114,12 @@ scopes:
         evaluation:
           status: unresolved
           note: The 0.6.5 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: pypi/cryptography
+    constraint: <52,>=42.0.1
+    usage: runtime
+    source: https://pypi.org/pypi/pyhpke/0.6.5/json
+    basis: declared
 ---
 
 Check HPKE KEMs where this dependency is used.

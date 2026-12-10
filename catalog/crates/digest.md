@@ -16,27 +16,33 @@ dependencies:
   - target: crates/blobby
     constraint: ^0.4
     usage: possible
-    source: https://crates.io/api/v1/crates/digest/0.11.3/dependencies
+    source: https://index.crates.io/di/ge/digest
+    basis: declared
   - target: crates/block-buffer
     constraint: ^0.12
     usage: possible
-    source: https://crates.io/api/v1/crates/digest/0.11.3/dependencies
+    source: https://index.crates.io/di/ge/digest
+    basis: declared
   - target: crates/const-oid
     constraint: ^0.10
     usage: possible
-    source: https://crates.io/api/v1/crates/digest/0.11.3/dependencies
+    source: https://index.crates.io/di/ge/digest
+    basis: declared
   - target: crates/crypto-common
     constraint: ^0.2
     usage: runtime
-    source: https://crates.io/api/v1/crates/digest/0.11.3/dependencies
+    source: https://index.crates.io/di/ge/digest
+    basis: declared
   - target: crates/ctutils
     constraint: ^0.4
     usage: possible
-    source: https://crates.io/api/v1/crates/digest/0.11.3/dependencies
+    source: https://index.crates.io/di/ge/digest
+    basis: declared
   - target: crates/zeroize
     constraint: ^1.7
     usage: possible
-    source: https://crates.io/api/v1/crates/digest/0.11.3/dependencies
+    source: https://index.crates.io/di/ge/digest
+    basis: declared
 id: "digest"
 name: "digest"
 kind: "package"

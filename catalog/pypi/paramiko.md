@@ -169,6 +169,27 @@ scopes:
         evaluation:
           status: unresolved
           note: The 5.1.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: pypi/bcrypt
+    constraint: ">=3.2"
+    usage: runtime
+    source: https://pypi.org/pypi/paramiko/5.1.0/json
+    basis: declared
+  - target: pypi/cryptography
+    constraint: ">=3.3"
+    usage: runtime
+    source: https://pypi.org/pypi/paramiko/5.1.0/json
+    basis: declared
+  - target: pypi/invoke
+    constraint: ">=2.0"
+    usage: runtime
+    source: https://pypi.org/pypi/paramiko/5.1.0/json
+    basis: declared
+  - target: pypi/pynacl
+    constraint: ">=1.5"
+    usage: runtime
+    source: https://pypi.org/pypi/paramiko/5.1.0/json
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

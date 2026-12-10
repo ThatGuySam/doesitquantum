@@ -16,7 +16,8 @@ dependencies:
   - target: npm/minimatch
     constraint: 10.2.6
     usage: runtime
-    source: https://registry.npmjs.org/glob-parent/latest
+    source: https://registry.npmjs.org/glob-parent/7.0.0
+    basis: declared
 id: "glob-parent"
 name: "glob-parent"
 kind: "package"

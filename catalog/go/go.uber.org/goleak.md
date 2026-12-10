@@ -15,8 +15,9 @@ registry: go/go.uber.org/goleak
 dependencies:
   - target: go/github.com/stretchr/testify
     constraint: v1.8.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/go.uber.org/goleak/@v/v1.3.0.mod
+    basis: declared
 id: "go.uber.org/goleak"
 name: "go.uber.org/goleak"
 kind: "package"

@@ -16,15 +16,18 @@ dependencies:
   - target: npm/@exodus/bytes
     constraint: ^1.16.0
     usage: runtime
-    source: https://registry.npmjs.org/whatwg-url/latest
+    source: https://registry.npmjs.org/whatwg-url/17.3.1
+    basis: declared
   - target: npm/tr46
     constraint: ^7.0.0
     usage: runtime
-    source: https://registry.npmjs.org/whatwg-url/latest
+    source: https://registry.npmjs.org/whatwg-url/17.3.1
+    basis: declared
   - target: npm/webidl-conversions
     constraint: ^8.0.1
     usage: runtime
-    source: https://registry.npmjs.org/whatwg-url/latest
+    source: https://registry.npmjs.org/whatwg-url/17.3.1
+    basis: declared
 id: "whatwg-url"
 name: "whatwg-url"
 kind: "package"

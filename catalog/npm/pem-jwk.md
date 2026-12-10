@@ -16,7 +16,8 @@ dependencies:
   - target: npm/asn1.js
     constraint: ^5.0.1
     usage: runtime
-    source: https://registry.npmjs.org/pem-jwk/latest
+    source: https://registry.npmjs.org/pem-jwk/2.0.0
+    basis: declared
 id: "pem-jwk"
 name: "pem-jwk"
 kind: "package"

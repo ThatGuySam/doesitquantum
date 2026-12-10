@@ -16,15 +16,18 @@ dependencies:
   - target: pypi/attrs
     constraint: ">=22.2.0"
     usage: runtime
-    source: https://pypi.org/pypi/referencing/json
+    source: https://pypi.org/pypi/referencing/0.37.0/json
+    basis: declared
   - target: pypi/rpds-py
     constraint: ">=0.7.0"
     usage: runtime
-    source: https://pypi.org/pypi/referencing/json
+    source: https://pypi.org/pypi/referencing/0.37.0/json
+    basis: declared
   - target: pypi/typing-extensions
-    constraint: ">=4.4.0"
-    usage: possible
-    source: https://pypi.org/pypi/referencing/json
+    constraint: '>=4.4.0; python_version < "3.13"'
+    usage: runtime
+    source: https://pypi.org/pypi/referencing/0.37.0/json
+    basis: declared
 id: "referencing"
 name: "referencing"
 kind: "package"

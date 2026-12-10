@@ -102,6 +102,27 @@ scopes:
         evaluation:
           status: unresolved
           note: The 1.44.18 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: pypi/awscrt
+    constraint: ==0.38.0; extra == "crt"
+    usage: possible
+    source: https://pypi.org/pypi/botocore/1.44.22/json
+    basis: declared
+  - target: pypi/jmespath
+    constraint: <2.0.0,>=0.7.1
+    usage: runtime
+    source: https://pypi.org/pypi/botocore/1.44.22/json
+    basis: declared
+  - target: pypi/python-dateutil
+    constraint: <3.0.0,>=2.1
+    usage: runtime
+    source: https://pypi.org/pypi/botocore/1.44.22/json
+    basis: declared
+  - target: pypi/urllib3
+    constraint: "!=2.2.0,<3,>=1.25.4"
+    usage: runtime
+    source: https://pypi.org/pypi/botocore/1.44.22/json
+    basis: declared
 ---
 
 Check urllib3 and Python ssl or a CRT-backed path for the effective algorithms.

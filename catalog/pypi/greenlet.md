@@ -12,7 +12,32 @@ applicability:
   reason: The documented operation does not open network connections or use public keys.
 aliases: []
 registry: pypi/greenlet
-dependencies: []
+dependencies:
+  - target: pypi/furo
+    constraint: ; extra == "docs"
+    usage: possible
+    source: https://pypi.org/pypi/greenlet/3.5.6/json
+    basis: declared
+  - target: pypi/objgraph
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/greenlet/3.5.6/json
+    basis: declared
+  - target: pypi/psutil
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/greenlet/3.5.6/json
+    basis: declared
+  - target: pypi/setuptools
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/greenlet/3.5.6/json
+    basis: declared
+  - target: pypi/sphinx
+    constraint: ; extra == "docs"
+    usage: possible
+    source: https://pypi.org/pypi/greenlet/3.5.6/json
+    basis: declared
 id: "greenlet"
 name: "greenlet"
 kind: "package"

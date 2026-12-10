@@ -16,11 +16,13 @@ dependencies:
   - target: rubygems/base64
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/websocket-driver.json
+    source: https://rubygems.org/api/v2/rubygems/websocket-driver/versions/0.9.2.json
+    basis: declared
   - target: rubygems/websocket-extensions
     constraint: ">= 0.2.0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/websocket-driver.json
+    source: https://rubygems.org/api/v2/rubygems/websocket-driver/versions/0.9.2.json
+    basis: declared
 id: "websocket-driver"
 name: "websocket-driver"
 kind: "package"

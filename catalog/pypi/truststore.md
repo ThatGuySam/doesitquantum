@@ -75,6 +75,7 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies: []
 ---
 
 Check system TLS integration or Python ssl context for the effective algorithms.

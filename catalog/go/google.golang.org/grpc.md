@@ -129,6 +129,117 @@ scopes:
         evaluation:
           status: unresolved
           note: The compiled Go toolchain and supplied tls.Config determine the supported groups.
+dependencies:
+  - target: go/github.com/cespare/xxhash/v2
+    constraint: v2.3.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
+  - target: go/github.com/cncf/xds/go
+    constraint: v0.0.0-20260202195803-dba9d589def2
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
+  - target: go/github.com/envoyproxy/go-control-plane
+    constraint: v0.14.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
+  - target: go/github.com/envoyproxy/go-control-plane/envoy
+    constraint: v1.39.1-0.20260819172001-e6e3fd93e4be
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
+  - target: go/github.com/golang/glog
+    constraint: v1.2.5
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
+  - target: go/github.com/golang/protobuf
+    constraint: v1.5.4
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
+  - target: go/github.com/google/go-cmp
+    constraint: v0.7.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
+  - target: go/github.com/google/uuid
+    constraint: v1.6.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
+  - target: go/github.com/spiffe/go-spiffe/v2
+    constraint: v2.8.1
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
+  - target: go/go.opentelemetry.io/contrib/detectors/gcp
+    constraint: v1.45.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
+  - target: go/go.opentelemetry.io/otel
+    constraint: v1.45.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
+  - target: go/go.opentelemetry.io/otel/metric
+    constraint: v1.45.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
+  - target: go/go.opentelemetry.io/otel/sdk
+    constraint: v1.45.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
+  - target: go/go.opentelemetry.io/otel/sdk/metric
+    constraint: v1.45.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
+  - target: go/go.opentelemetry.io/otel/trace
+    constraint: v1.45.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
+  - target: go/golang.org/x/net
+    constraint: v0.60.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
+  - target: go/golang.org/x/oauth2
+    constraint: v0.36.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
+  - target: go/golang.org/x/sync
+    constraint: v0.23.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
+  - target: go/golang.org/x/sys
+    constraint: v0.48.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
+  - target: go/gonum.org/v1/gonum
+    constraint: v0.17.0
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
+  - target: go/google.golang.org/genproto/googleapis/rpc
+    constraint: v0.0.0-20260817212433-ac3dfec99bb1
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
+  - target: go/google.golang.org/protobuf
+    constraint: v1.36.12
+    usage: runtime
+    source: https://proxy.golang.org/google.golang.org/grpc/@v/v1.85.1.mod
+    basis: declared
 ---
 
 Check Go crypto/tls or configured transport credentials for the effective algorithms.

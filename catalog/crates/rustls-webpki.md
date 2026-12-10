@@ -16,19 +16,23 @@ dependencies:
   - target: crates/aws-lc-rs
     constraint: ^1.18
     usage: possible
-    source: https://crates.io/api/v1/crates/rustls-webpki/0.103.17/dependencies
+    source: https://index.crates.io/ru/st/rustls-webpki
+    basis: declared
   - target: crates/ring
     constraint: ^0.17
     usage: possible
-    source: https://crates.io/api/v1/crates/rustls-webpki/0.103.17/dependencies
+    source: https://index.crates.io/ru/st/rustls-webpki
+    basis: declared
   - target: crates/rustls-pki-types
     constraint: ^1.12
     usage: runtime
-    source: https://crates.io/api/v1/crates/rustls-webpki/0.103.17/dependencies
+    source: https://index.crates.io/ru/st/rustls-webpki
+    basis: declared
   - target: crates/untrusted
     constraint: ^0.9
     usage: runtime
-    source: https://crates.io/api/v1/crates/rustls-webpki/0.103.17/dependencies
+    source: https://index.crates.io/ru/st/rustls-webpki
+    basis: declared
 id: "rustls-webpki"
 name: "rustls-webpki"
 kind: "package"

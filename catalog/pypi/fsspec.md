@@ -102,6 +102,522 @@ scopes:
         evaluation:
           status: unresolved
           note: The 2026.9.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: pypi/adlfs
+    constraint: ; extra == "abfs"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/adlfs
+    constraint: ; extra == "adl"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/adlfs
+    constraint: ; extra == "full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/adlfs
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/aiobotocore
+    constraint: <3.0.0,>=2.5.4; extra == "test-downstream"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/aiohttp
+    constraint: '!=4.0.0a0,!=4.0.0a1; extra == "full"'
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/aiohttp
+    constraint: '!=4.0.0a0,!=4.0.0a1; extra == "http"'
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/aiohttp
+    constraint: '!=4.0.0a0,!=4.0.0a1; extra == "test"'
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/aiohttp
+    constraint: '!=4.0.0a0,!=4.0.0a1; extra == "test-full"'
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/backports-zstd
+    constraint: ; python_version < "3.14" and extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/cloudpickle
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/dask
+    constraint: ; extra == "dask"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/dask
+    constraint: ; extra == "full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/dask
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/dask
+    constraint: '[dataframe,test]; extra == "test-downstream"'
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/distributed
+    constraint: ; extra == "dask"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/distributed
+    constraint: ; extra == "full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/distributed
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/dropbox
+    constraint: ; extra == "dropbox"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/dropbox
+    constraint: ; extra == "full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/dropbox
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/dropboxdrivefs
+    constraint: ; extra == "dropbox"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/dropboxdrivefs
+    constraint: ; extra == "full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/dropboxdrivefs
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/fastparquet
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/fusepy
+    constraint: ; extra == "full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/fusepy
+    constraint: ; extra == "fuse"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/fusepy
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/gcsfs
+    constraint: '>=2026.4.0; extra == "full"'
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/gcsfs
+    constraint: '>=2026.4.0; extra == "gcs"'
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/gcsfs
+    constraint: '>=2026.4.0; extra == "gs"'
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/gcsfs
+    constraint: '>=2026.4.0; extra == "test-full"'
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/jinja2
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/kerchunk
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/libarchive-c
+    constraint: ; extra == "full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/libarchive-c
+    constraint: ; extra == "libarchive"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/libarchive-c
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/lz4
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/moto
+    constraint: '[server]<5,>4; extra == "test-downstream"'
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/notebook
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/numpy
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/numpy
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/numpydoc
+    constraint: ; extra == "doc"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/ocifs
+    constraint: ; extra == "full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/ocifs
+    constraint: ; extra == "oci"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/ocifs
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pandas
+    constraint: <3.0.0; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/panel
+    constraint: ; extra == "full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/panel
+    constraint: ; extra == "gui"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/panel
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/paramiko
+    constraint: ; extra == "full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/paramiko
+    constraint: ; extra == "sftp"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/paramiko
+    constraint: ; extra == "ssh"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/paramiko
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pre-commit
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pyarrow
+    constraint: '>=1; extra == "arrow"'
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pyarrow
+    constraint: '>=1; extra == "full"'
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pyarrow
+    constraint: '>=1; extra == "hdfs"'
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pyarrow
+    constraint: '>=1; extra == "test-full"'
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pyftpdlib
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pygit2
+    constraint: ; extra == "full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pygit2
+    constraint: ; extra == "git"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pygit2
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pytest
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pytest
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pytest-asyncio
+    constraint: '!=0.22.0; extra == "test"'
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pytest-asyncio
+    constraint: '!=0.22.0; extra == "test-full"'
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pytest-benchmark
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pytest-benchmark
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pytest-cov
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pytest-cov
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pytest-mock
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pytest-mock
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pytest-recording
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pytest-recording
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pytest-rerunfailures
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pytest-rerunfailures
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/pytest-timeout
+    constraint: ; extra == "test-downstream"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/python-snappy
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/requests
+    constraint: ; extra == "dropbox"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/requests
+    constraint: ; extra == "full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/requests
+    constraint: ; extra == "github"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/requests
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/requests
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/ruff
+    constraint: '>=0.5; extra == "dev"'
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/s3fs
+    constraint: '>=2026.6.0; extra == "full"'
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/s3fs
+    constraint: '>=2026.6.0; extra == "s3"'
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/s3fs
+    constraint: '>=2026.6.0; extra == "test-full"'
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/smbprotocol
+    constraint: ; extra == "full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/smbprotocol
+    constraint: ; extra == "smb"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/smbprotocol
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/sphinx
+    constraint: ; extra == "doc"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/sphinx-design
+    constraint: ; extra == "doc"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/sphinx-rtd-theme
+    constraint: ; extra == "doc"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/tqdm
+    constraint: ; extra == "full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/tqdm
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/tqdm
+    constraint: ; extra == "tqdm"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/urllib3
+    constraint: ; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/xarray
+    constraint: ; extra == "test-downstream"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/yarl
+    constraint: ; extra == "doc"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/zarr
+    constraint: ; extra == "test-downstream"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/zarr
+    constraint: <3.2.0; extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
+  - target: pypi/zstandard
+    constraint: ; python_version < "3.14" and extra == "test-full"
+    usage: possible
+    source: https://pypi.org/pypi/fsspec/2026.9.0/json
+    basis: declared
 ---
 
 Check optional filesystem backends such as aiohttp or s3fs for the effective algorithms.

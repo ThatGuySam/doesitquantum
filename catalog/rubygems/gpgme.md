@@ -89,6 +89,12 @@ scopes:
         evaluation:
           status: unresolved
           note: Verify the installed provider and OpenPGP key types.
+dependencies:
+  - target: rubygems/mini_portile2
+    constraint: ~> 2.7
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/gpgme/versions/2.1.2.json
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

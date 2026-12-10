@@ -16,7 +16,8 @@ dependencies:
   - target: crates/zerocopy
     constraint: ^0.8.23
     usage: runtime
-    source: https://crates.io/api/v1/crates/ppv-lite86/0.2.21/dependencies
+    source: https://index.crates.io/pp/v-/ppv-lite86
+    basis: declared
 id: "ppv-lite86"
 name: "ppv-lite86"
 kind: "package"

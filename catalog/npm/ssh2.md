@@ -126,6 +126,27 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: npm/asn1
+    constraint: ^0.2.6
+    usage: runtime
+    source: https://registry.npmjs.org/ssh2/1.17.0
+    basis: declared
+  - target: npm/bcrypt-pbkdf
+    constraint: ^1.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/ssh2/1.17.0
+    basis: declared
+  - target: npm/cpu-features
+    constraint: ~0.0.10
+    usage: possible
+    source: https://registry.npmjs.org/ssh2/1.17.0
+    basis: declared
+  - target: npm/nan
+    constraint: ^2.23.0
+    usage: possible
+    source: https://registry.npmjs.org/ssh2/1.17.0
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

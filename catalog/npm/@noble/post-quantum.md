@@ -124,6 +124,17 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: npm/@noble/curves
+    constraint: 2.5.0
+    usage: runtime
+    source: https://registry.npmjs.org/%40noble%2Fpost-quantum/0.8.0
+    basis: declared
+  - target: npm/@noble/hashes
+    constraint: 2.5.0
+    usage: runtime
+    source: https://registry.npmjs.org/%40noble%2Fpost-quantum/0.8.0
+    basis: declared
 ---
 
 Select the ML-KEM, ML-DSA or SLH-DSA API for the cryptographic operation.

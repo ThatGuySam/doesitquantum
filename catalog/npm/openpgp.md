@@ -119,6 +119,17 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: npm/@openpgp/web-stream-tools
+    constraint: ~0.3.0
+    usage: possible
+    source: https://registry.npmjs.org/openpgp/6.3.3
+    basis: declared
+  - target: npm/eckey-utils
+    constraint: ^0.7.14
+    usage: runtime
+    source: https://registry.npmjs.org/openpgp/6.3.3
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

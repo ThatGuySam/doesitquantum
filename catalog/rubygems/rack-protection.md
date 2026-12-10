@@ -16,15 +16,18 @@ dependencies:
   - target: rubygems/base64
     constraint: ">= 0.1.0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rack-protection.json
+    source: https://rubygems.org/api/v2/rubygems/rack-protection/versions/4.2.2.json
+    basis: declared
   - target: rubygems/logger
     constraint: ">= 1.6.0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rack-protection.json
+    source: https://rubygems.org/api/v2/rubygems/rack-protection/versions/4.2.2.json
+    basis: declared
   - target: rubygems/rack
     constraint: ">= 3.0.0, < 4"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rack-protection.json
+    source: https://rubygems.org/api/v2/rubygems/rack-protection/versions/4.2.2.json
+    basis: declared
 id: "rack-protection"
 name: "rack-protection"
 kind: "package"

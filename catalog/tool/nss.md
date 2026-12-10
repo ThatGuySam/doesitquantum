@@ -169,6 +169,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: homebrew/nspr
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/nss.json
+    basis: declared
 ---
 
 Check NSS defaults separately from Firefox preferences.

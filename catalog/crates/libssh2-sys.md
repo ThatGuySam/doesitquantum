@@ -81,6 +81,22 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: crates/libc
+    constraint: ^0.2
+    usage: runtime
+    source: https://index.crates.io/li/bs/libssh2-sys
+    basis: declared
+  - target: crates/libz-sys
+    constraint: ^1.1.0
+    usage: runtime
+    source: https://index.crates.io/li/bs/libssh2-sys
+    basis: declared
+  - target: crates/openssl-sys
+    constraint: ^0.9.35
+    usage: possible
+    source: https://index.crates.io/li/bs/libssh2-sys
+    basis: declared
 ---
 
 Check libssh2 and its crypto backend for the effective algorithms.

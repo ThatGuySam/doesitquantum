@@ -16,11 +16,13 @@ dependencies:
   - target: npm/get-east-asian-width
     constraint: ^1.7.0
     usage: runtime
-    source: https://registry.npmjs.org/string-width/latest
+    source: https://registry.npmjs.org/string-width/9.0.0
+    basis: declared
   - target: npm/strip-ansi
     constraint: ^7.2.0
     usage: runtime
-    source: https://registry.npmjs.org/string-width/latest
+    source: https://registry.npmjs.org/string-width/9.0.0
+    basis: declared
 id: "string-width"
 name: "string-width"
 kind: "package"

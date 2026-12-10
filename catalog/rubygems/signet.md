@@ -102,6 +102,22 @@ scopes:
         evaluation:
           status: unresolved
           note: The 0.22.2 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: rubygems/addressable
+    constraint: ~> 2.8
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/signet/versions/0.22.4.json
+    basis: declared
+  - target: rubygems/faraday
+    constraint: ">= 0.17.5, < 3.a"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/signet/versions/0.22.4.json
+    basis: declared
+  - target: rubygems/jwt
+    constraint: ">= 2.2.2, < 4.0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/signet/versions/0.22.4.json
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

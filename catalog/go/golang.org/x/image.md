@@ -14,13 +14,15 @@ aliases: []
 registry: go/golang.org/x/image
 dependencies:
   - target: go/golang.org/x/sys
-    constraint: v0.50.0
-    usage: possible
-    source: https://proxy.golang.org/golang.org/x/image/@v/v0.48.0.mod
+    constraint: v0.51.0
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/image/@v/v0.49.0.mod
+    basis: declared
   - target: go/golang.org/x/text
-    constraint: v0.44.0
-    usage: possible
-    source: https://proxy.golang.org/golang.org/x/image/@v/v0.48.0.mod
+    constraint: v0.45.0
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/image/@v/v0.49.0.mod
+    basis: declared
 id: "golang.org/x/image"
 name: "golang.org/x/image"
 kind: "package"

@@ -93,6 +93,52 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: crates/const-oid
+    constraint: ^0.10.1
+    usage: possible
+    source: https://index.crates.io/ml/-k/ml-kem
+    basis: declared
+  - target: crates/hybrid-array
+    constraint: ^0.4.8
+    usage: runtime
+    source: https://index.crates.io/ml/-k/ml-kem
+    basis: declared
+  - target: crates/kem
+    constraint: ^0.3
+    usage: runtime
+    source: https://index.crates.io/ml/-k/ml-kem
+    basis: declared
+  - target: crates/module-lattice
+    constraint: ^0.2.6
+    usage: runtime
+    source: https://index.crates.io/ml/-k/ml-kem
+    basis: declared
+  - target: crates/pkcs8
+    constraint: ^0.11
+    usage: possible
+    source: https://index.crates.io/ml/-k/ml-kem
+    basis: declared
+  - target: crates/rand_core
+    constraint: ^0.10
+    usage: runtime
+    source: https://index.crates.io/ml/-k/ml-kem
+    basis: declared
+  - target: crates/sha3
+    constraint: ^0.12
+    usage: runtime
+    source: https://index.crates.io/ml/-k/ml-kem
+    basis: declared
+  - target: crates/shake
+    constraint: ^0.1
+    usage: runtime
+    source: https://index.crates.io/ml/-k/ml-kem
+    basis: declared
+  - target: crates/zeroize
+    constraint: ^1.8.1
+    usage: possible
+    source: https://index.crates.io/ml/-k/ml-kem
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

@@ -102,6 +102,22 @@ scopes:
         evaluation:
           status: unresolved
           note: The 1.22.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: npm/follow-redirects
+    constraint: ^1.16.2
+    usage: runtime
+    source: https://registry.npmjs.org/axios/1.22.0
+    basis: declared
+  - target: npm/form-data
+    constraint: ^4.0.6
+    usage: runtime
+    source: https://registry.npmjs.org/axios/1.22.0
+    basis: declared
+  - target: npm/https-proxy-agent
+    constraint: ^5.0.1
+    usage: runtime
+    source: https://registry.npmjs.org/axios/1.22.0
+    basis: declared
 ---
 
 Check Node.js HTTPS agents or browser TLS for the effective algorithms.

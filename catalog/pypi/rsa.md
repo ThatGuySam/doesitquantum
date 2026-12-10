@@ -93,6 +93,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: pypi/pyasn1
+    constraint: ">=0.1.3"
+    usage: runtime
+    source: https://pypi.org/pypi/rsa/4.9.1/json
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

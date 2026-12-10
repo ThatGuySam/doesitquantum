@@ -13,42 +13,51 @@ applicability:
 aliases: []
 registry: crates/windows-targets
 dependencies:
-  - target: crates/windows_aarch64_gnullvm
-    constraint: ^0.53.0
-    usage: possible
-    source: https://crates.io/api/v1/crates/windows-targets/0.53.5/dependencies
-  - target: crates/windows_aarch64_msvc
-    constraint: ^0.53.0
-    usage: possible
-    source: https://crates.io/api/v1/crates/windows-targets/0.53.5/dependencies
-  - target: crates/windows_i686_gnu
-    constraint: ^0.53.0
-    usage: possible
-    source: https://crates.io/api/v1/crates/windows-targets/0.53.5/dependencies
-  - target: crates/windows_i686_gnullvm
-    constraint: ^0.53.0
-    usage: possible
-    source: https://crates.io/api/v1/crates/windows-targets/0.53.5/dependencies
-  - target: crates/windows_i686_msvc
-    constraint: ^0.53.0
-    usage: possible
-    source: https://crates.io/api/v1/crates/windows-targets/0.53.5/dependencies
-  - target: crates/windows_x86_64_gnu
-    constraint: ^0.53.0
-    usage: possible
-    source: https://crates.io/api/v1/crates/windows-targets/0.53.5/dependencies
-  - target: crates/windows_x86_64_gnullvm
-    constraint: ^0.53.0
-    usage: possible
-    source: https://crates.io/api/v1/crates/windows-targets/0.53.5/dependencies
-  - target: crates/windows_x86_64_msvc
-    constraint: ^0.53.0
-    usage: possible
-    source: https://crates.io/api/v1/crates/windows-targets/0.53.5/dependencies
   - target: crates/windows-link
     constraint: ^0.2.1
     usage: possible
-    source: https://crates.io/api/v1/crates/windows-targets/0.53.5/dependencies
+    source: https://index.crates.io/wi/nd/windows-targets
+    basis: declared
+  - target: crates/windows_aarch64_gnullvm
+    constraint: ^0.53.0
+    usage: possible
+    source: https://index.crates.io/wi/nd/windows-targets
+    basis: declared
+  - target: crates/windows_aarch64_msvc
+    constraint: ^0.53.0
+    usage: possible
+    source: https://index.crates.io/wi/nd/windows-targets
+    basis: declared
+  - target: crates/windows_i686_gnu
+    constraint: ^0.53.0
+    usage: possible
+    source: https://index.crates.io/wi/nd/windows-targets
+    basis: declared
+  - target: crates/windows_i686_gnullvm
+    constraint: ^0.53.0
+    usage: possible
+    source: https://index.crates.io/wi/nd/windows-targets
+    basis: declared
+  - target: crates/windows_i686_msvc
+    constraint: ^0.53.0
+    usage: possible
+    source: https://index.crates.io/wi/nd/windows-targets
+    basis: declared
+  - target: crates/windows_x86_64_gnu
+    constraint: ^0.53.0
+    usage: possible
+    source: https://index.crates.io/wi/nd/windows-targets
+    basis: declared
+  - target: crates/windows_x86_64_gnullvm
+    constraint: ^0.53.0
+    usage: possible
+    source: https://index.crates.io/wi/nd/windows-targets
+    basis: declared
+  - target: crates/windows_x86_64_msvc
+    constraint: ^0.53.0
+    usage: possible
+    source: https://index.crates.io/wi/nd/windows-targets
+    basis: declared
 id: "windows-targets"
 name: "windows-targets"
 kind: "package"

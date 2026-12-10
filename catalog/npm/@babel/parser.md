@@ -14,9 +14,10 @@ aliases: []
 registry: npm/@babel/parser
 dependencies:
   - target: npm/@babel/types
-    constraint: ^8.1.5
+    constraint: ^8.1.6
     usage: runtime
-    source: https://registry.npmjs.org/@babel%2Fparser/latest
+    source: https://registry.npmjs.org/%40babel%2Fparser/8.1.6
+    basis: declared
 id: "@babel/parser"
 name: "@babel/parser"
 kind: "package"

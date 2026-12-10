@@ -16,31 +16,38 @@ dependencies:
   - target: crates/backtrace
     constraint: ^0.3.76
     usage: possible
-    source: https://crates.io/api/v1/crates/parking_lot_core/0.10.0/dependencies
+    source: https://index.crates.io/pa/rk/parking_lot_core
+    basis: declared
   - target: crates/libc
     constraint: ^0.2.189
     usage: possible
-    source: https://crates.io/api/v1/crates/parking_lot_core/0.10.0/dependencies
+    source: https://index.crates.io/pa/rk/parking_lot_core
+    basis: declared
   - target: crates/libc
     constraint: ^0.2.191
     usage: possible
-    source: https://crates.io/api/v1/crates/parking_lot_core/0.10.0/dependencies
+    source: https://index.crates.io/pa/rk/parking_lot_core
+    basis: declared
   - target: crates/petgraph
     constraint: ^0.8.3
     usage: possible
-    source: https://crates.io/api/v1/crates/parking_lot_core/0.10.0/dependencies
+    source: https://index.crates.io/pa/rk/parking_lot_core
+    basis: declared
   - target: crates/redox_syscall
     constraint: ^0.9.2
     usage: possible
-    source: https://crates.io/api/v1/crates/parking_lot_core/0.10.0/dependencies
+    source: https://index.crates.io/pa/rk/parking_lot_core
+    basis: declared
   - target: crates/smallvec
     constraint: ^1.15.2
     usage: runtime
-    source: https://crates.io/api/v1/crates/parking_lot_core/0.10.0/dependencies
+    source: https://index.crates.io/pa/rk/parking_lot_core
+    basis: declared
   - target: crates/windows-link
     constraint: ^0.2.1
     usage: possible
-    source: https://crates.io/api/v1/crates/parking_lot_core/0.10.0/dependencies
+    source: https://index.crates.io/pa/rk/parking_lot_core
+    basis: declared
 id: "parking_lot_core"
 name: "parking_lot_core"
 kind: "package"

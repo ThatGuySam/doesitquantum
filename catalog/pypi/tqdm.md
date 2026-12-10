@@ -14,25 +14,45 @@ aliases: []
 registry: pypi/tqdm
 dependencies:
   - target: pypi/colorama
-    constraint: "*"
-    usage: possible
-    source: https://pypi.org/pypi/tqdm/json
+    constraint: ; platform_system == "Windows"
+    usage: runtime
+    source: https://pypi.org/pypi/tqdm/4.70.1/json
+    basis: declared
   - target: pypi/envwrap
-    constraint: "*"
+    constraint: ; extra == "discord"
     usage: possible
-    source: https://pypi.org/pypi/tqdm/json
+    source: https://pypi.org/pypi/tqdm/4.70.1/json
+    basis: declared
+  - target: pypi/envwrap
+    constraint: ; extra == "slack"
+    usage: possible
+    source: https://pypi.org/pypi/tqdm/4.70.1/json
+    basis: declared
+  - target: pypi/envwrap
+    constraint: ; extra == "telegram"
+    usage: possible
+    source: https://pypi.org/pypi/tqdm/4.70.1/json
+    basis: declared
   - target: pypi/ipywidgets
-    constraint: ">=6"
+    constraint: '>=6; extra == "notebook"'
     usage: possible
-    source: https://pypi.org/pypi/tqdm/json
+    source: https://pypi.org/pypi/tqdm/4.70.1/json
+    basis: declared
   - target: pypi/requests
-    constraint: "*"
+    constraint: ; extra == "discord"
     usage: possible
-    source: https://pypi.org/pypi/tqdm/json
+    source: https://pypi.org/pypi/tqdm/4.70.1/json
+    basis: declared
+  - target: pypi/requests
+    constraint: ; extra == "telegram"
+    usage: possible
+    source: https://pypi.org/pypi/tqdm/4.70.1/json
+    basis: declared
   - target: pypi/slack-sdk
-    constraint: "*"
+    constraint: ; extra == "slack"
     usage: possible
-    source: https://pypi.org/pypi/tqdm/json
+    source: https://pypi.org/pypi/tqdm/4.70.1/json
+    basis: declared
 id: "tqdm"
 name: "tqdm"
 kind: "package"

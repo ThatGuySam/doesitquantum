@@ -124,6 +124,17 @@ scopes:
         evaluation:
           status: unresolved
           note: The v0.3.8 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: go/github.com/anmitsu/go-shlex
+    constraint: v0.0.0-20200514113438-38f4b401e2be
+    usage: runtime
+    source: https://proxy.golang.org/github.com/gliderlabs/ssh/@v/v0.3.8.mod
+    basis: declared
+  - target: go/golang.org/x/crypto
+    constraint: v0.31.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/gliderlabs/ssh/@v/v0.3.8.mod
+    basis: declared
 ---
 
 Check golang.org/x/crypto/ssh for the effective algorithms.

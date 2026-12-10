@@ -16,7 +16,8 @@ dependencies:
   - target: npm/yocto-queue
     constraint: ^1.2.1
     usage: runtime
-    source: https://registry.npmjs.org/p-limit/latest
+    source: https://registry.npmjs.org/p-limit/7.3.3
+    basis: declared
 id: "p-limit"
 name: "p-limit"
 kind: "package"

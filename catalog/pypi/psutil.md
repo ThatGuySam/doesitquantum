@@ -12,7 +12,197 @@ applicability:
   reason: The documented operation does not open network connections or use public keys.
 aliases: []
 registry: pypi/psutil
-dependencies: []
+dependencies:
+  - target: pypi/abi3audit
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/black
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/check-manifest
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/colorama
+    constraint: ; os_name == "nt" and extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/coverage
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/packaging
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/psleak
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/psleak
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/pylint
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/pyperf
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/pypinfo
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/pyreadline3
+    constraint: ; os_name == "nt" and extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/pytest
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/pytest
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/pytest-cov
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/pytest-instafail
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/pytest-instafail
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/pytest-xdist
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/pytest-xdist
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/pywin32
+    constraint: ; (os_name == "nt" and implementation_name != "pypy") and extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/pywin32
+    constraint: ; (os_name == "nt" and implementation_name != "pypy") and extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/requests
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/rstcheck
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/ruff
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/setuptools
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/setuptools
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/sphinx
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/sphinx-rtd-theme
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/toml-sort
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/twine
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/validate-pyproject
+    constraint: '[all]; extra == "dev"'
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/virtualenv
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/vulture
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/wheel
+    constraint: ; (os_name == "nt" and implementation_name != "pypy") and extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/wheel
+    constraint: ; (os_name == "nt" and implementation_name != "pypy") and extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/wheel
+    constraint: ; extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/wmi
+    constraint: ; (os_name == "nt" and implementation_name != "pypy") and extra == "dev"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
+  - target: pypi/wmi
+    constraint: ; (os_name == "nt" and implementation_name != "pypy") and extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/psutil/7.2.2/json
+    basis: declared
 id: "psutil"
 name: "psutil"
 kind: "package"

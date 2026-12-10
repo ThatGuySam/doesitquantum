@@ -14,13 +14,15 @@ aliases: []
 registry: pypi/pyparsing
 dependencies:
   - target: pypi/jinja2
-    constraint: "*"
+    constraint: ; extra == "diagrams"
     usage: possible
-    source: https://pypi.org/pypi/pyparsing/json
+    source: https://pypi.org/pypi/pyparsing/3.3.3/json
+    basis: declared
   - target: pypi/railroad-diagrams
-    constraint: "*"
+    constraint: ; extra == "diagrams"
     usage: possible
-    source: https://pypi.org/pypi/pyparsing/json
+    source: https://pypi.org/pypi/pyparsing/3.3.3/json
+    basis: declared
 id: "pyparsing"
 name: "pyparsing"
 kind: "package"

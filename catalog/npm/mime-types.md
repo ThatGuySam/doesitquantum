@@ -16,7 +16,8 @@ dependencies:
   - target: npm/mime-db
     constraint: ^1.54.0
     usage: runtime
-    source: https://registry.npmjs.org/mime-types/latest
+    source: https://registry.npmjs.org/mime-types/3.0.2
+    basis: declared
 id: "mime-types"
 name: "mime-types"
 kind: "package"

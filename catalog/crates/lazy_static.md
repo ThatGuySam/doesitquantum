@@ -16,7 +16,8 @@ dependencies:
   - target: crates/spin
     constraint: ^0.9.8
     usage: possible
-    source: https://crates.io/api/v1/crates/lazy_static/1.5.1/dependencies
+    source: https://index.crates.io/la/zy/lazy_static
+    basis: declared
 id: "lazy_static"
 name: "lazy_static"
 kind: "package"

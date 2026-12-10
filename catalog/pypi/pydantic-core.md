@@ -16,7 +16,8 @@ dependencies:
   - target: pypi/typing-extensions
     constraint: ">=4.16.0"
     usage: runtime
-    source: https://pypi.org/pypi/pydantic-core/json
+    source: https://pypi.org/pypi/pydantic-core/2.50.5/json
+    basis: declared
 id: "pydantic-core"
 name: "pydantic-core"
 kind: "package"

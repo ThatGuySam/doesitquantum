@@ -15,8 +15,9 @@ registry: go/github.com/prometheus/client_model
 dependencies:
   - target: go/google.golang.org/protobuf
     constraint: v1.36.12
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/prometheus/client_model/@v/v0.6.3.mod
+    basis: declared
 id: "github.com/prometheus/client_model"
 name: "github.com/prometheus/client_model"
 kind: "package"

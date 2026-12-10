@@ -75,6 +75,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: pypi/lxml
+    constraint: ">=3.8"
+    usage: runtime
+    source: https://pypi.org/pypi/xmlsec/1.3.18/json
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

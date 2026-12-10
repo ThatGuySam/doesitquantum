@@ -99,6 +99,7 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies: []
 ---
 
 Review the package’s key exchange and signature paths where it is used.

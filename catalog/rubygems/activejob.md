@@ -16,11 +16,13 @@ dependencies:
   - target: rubygems/activesupport
     constraint: = 8.1.4.1
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/activejob.json
+    source: https://rubygems.org/api/v2/rubygems/activejob/versions/8.1.4.1.json
+    basis: declared
   - target: rubygems/globalid
     constraint: ">= 0.3.6"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/activejob.json
+    source: https://rubygems.org/api/v2/rubygems/activejob/versions/8.1.4.1.json
+    basis: declared
 id: "activejob"
 name: "activejob"
 kind: "package"

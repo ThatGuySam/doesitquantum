@@ -16,7 +16,8 @@ dependencies:
   - target: crates/either
     constraint: ^1.0
     usage: runtime
-    source: https://crates.io/api/v1/crates/itertools/0.15.0/dependencies
+    source: https://index.crates.io/it/er/itertools
+    basis: declared
 id: "itertools"
 name: "itertools"
 kind: "package"

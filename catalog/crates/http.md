@@ -16,11 +16,13 @@ dependencies:
   - target: crates/bytes
     constraint: ^1
     usage: runtime
-    source: https://crates.io/api/v1/crates/http/1.6.0/dependencies
+    source: https://index.crates.io/ht/tp/http
+    basis: declared
   - target: crates/itoa
     constraint: ^1
     usage: runtime
-    source: https://crates.io/api/v1/crates/http/1.6.0/dependencies
+    source: https://index.crates.io/ht/tp/http
+    basis: declared
 id: "http"
 name: "http"
 kind: "package"

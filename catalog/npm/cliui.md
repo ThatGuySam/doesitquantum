@@ -16,15 +16,18 @@ dependencies:
   - target: npm/string-width
     constraint: ^7.2.0
     usage: runtime
-    source: https://registry.npmjs.org/cliui/latest
+    source: https://registry.npmjs.org/cliui/9.0.1
+    basis: declared
   - target: npm/strip-ansi
     constraint: ^7.1.0
     usage: runtime
-    source: https://registry.npmjs.org/cliui/latest
+    source: https://registry.npmjs.org/cliui/9.0.1
+    basis: declared
   - target: npm/wrap-ansi
     constraint: ^9.0.0
     usage: runtime
-    source: https://registry.npmjs.org/cliui/latest
+    source: https://registry.npmjs.org/cliui/9.0.1
+    basis: declared
 id: "cliui"
 name: "cliui"
 kind: "package"

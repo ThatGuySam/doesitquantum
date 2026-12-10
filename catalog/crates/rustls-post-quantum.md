@@ -199,6 +199,22 @@ scopes:
         evaluation:
           status: unresolved
           note: The 0.2.4 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: crates/aws-lc-rs
+    constraint: ^1.14
+    usage: runtime
+    source: https://index.crates.io/ru/st/rustls-post-quantum
+    basis: declared
+  - target: crates/rustls
+    constraint: ^0.23.30
+    usage: runtime
+    source: https://index.crates.io/ru/st/rustls-post-quantum
+    basis: declared
+  - target: crates/rustls-webpki
+    constraint: ^0.103.5
+    usage: runtime
+    source: https://index.crates.io/ru/st/rustls-post-quantum
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

@@ -126,6 +126,32 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: crates/errno
+    constraint: ^0.3
+    usage: runtime
+    source: https://index.crates.io/s2/n-/s2n-tls
+    basis: declared
+  - target: crates/hex
+    constraint: ^0.4
+    usage: runtime
+    source: https://index.crates.io/s2/n-/s2n-tls
+    basis: declared
+  - target: crates/libc
+    constraint: ^0.2.121
+    usage: runtime
+    source: https://index.crates.io/s2/n-/s2n-tls
+    basis: declared
+  - target: crates/pin-project-lite
+    constraint: ^0.2
+    usage: runtime
+    source: https://index.crates.io/s2/n-/s2n-tls
+    basis: declared
+  - target: crates/s2n-tls-sys
+    constraint: =0.3.49
+    usage: runtime
+    source: https://index.crates.io/s2/n-/s2n-tls
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

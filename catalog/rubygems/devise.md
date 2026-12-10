@@ -16,23 +16,28 @@ dependencies:
   - target: rubygems/bcrypt
     constraint: ~> 3.0
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/devise.json
+    source: https://rubygems.org/api/v2/rubygems/devise/versions/5.0.4.json
+    basis: declared
   - target: rubygems/orm_adapter
     constraint: ~> 0.1
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/devise.json
+    source: https://rubygems.org/api/v2/rubygems/devise/versions/5.0.4.json
+    basis: declared
   - target: rubygems/railties
     constraint: ">= 7.0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/devise.json
+    source: https://rubygems.org/api/v2/rubygems/devise/versions/5.0.4.json
+    basis: declared
   - target: rubygems/responders
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/devise.json
+    source: https://rubygems.org/api/v2/rubygems/devise/versions/5.0.4.json
+    basis: declared
   - target: rubygems/warden
     constraint: ~> 1.2.3
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/devise.json
+    source: https://rubygems.org/api/v2/rubygems/devise/versions/5.0.4.json
+    basis: declared
 id: "devise"
 name: "devise"
 kind: "package"

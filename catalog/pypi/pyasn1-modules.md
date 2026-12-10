@@ -16,7 +16,8 @@ dependencies:
   - target: pypi/pyasn1
     constraint: <0.7.0,>=0.6.1
     usage: runtime
-    source: https://pypi.org/pypi/pyasn1-modules/json
+    source: https://pypi.org/pypi/pyasn1-modules/0.4.2/json
+    basis: declared
 id: "pyasn1-modules"
 name: "pyasn1-modules"
 kind: "package"

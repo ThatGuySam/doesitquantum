@@ -16,11 +16,13 @@ dependencies:
   - target: crates/hybrid-array
     constraint: ^0.4
     usage: runtime
-    source: https://crates.io/api/v1/crates/block-buffer/0.12.1/dependencies
+    source: https://index.crates.io/bl/oc/block-buffer
+    basis: declared
   - target: crates/zeroize
     constraint: ^1.8
     usage: possible
-    source: https://crates.io/api/v1/crates/block-buffer/0.12.1/dependencies
+    source: https://index.crates.io/bl/oc/block-buffer
+    basis: declared
 id: "block-buffer"
 name: "block-buffer"
 kind: "package"

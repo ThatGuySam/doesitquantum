@@ -16,11 +16,13 @@ dependencies:
   - target: rubygems/drb
     constraint: ~> 2.0
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/minitest.json
+    source: https://rubygems.org/api/v2/rubygems/minitest/versions/6.1.0.json
+    basis: declared
   - target: rubygems/prism
     constraint: ">= 1.5, < 3"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/minitest.json
+    source: https://rubygems.org/api/v2/rubygems/minitest/versions/6.1.0.json
+    basis: declared
 id: "minitest"
 name: "minitest"
 kind: "package"

@@ -16,7 +16,8 @@ dependencies:
   - target: crates/proc-macro2
     constraint: ^1.0.80
     usage: runtime
-    source: https://crates.io/api/v1/crates/quote/1.0.47/dependencies
+    source: https://index.crates.io/qu/ot/quote
+    basis: declared
 id: "quote"
 name: "quote"
 kind: "package"

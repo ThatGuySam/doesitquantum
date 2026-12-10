@@ -221,6 +221,67 @@ scopes:
         evaluation:
           status: unresolved
           note: The 0.23.47 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: crates/aws-lc-rs
+    constraint: ^1.18
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+  - target: crates/brotli
+    constraint: ^8
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+  - target: crates/brotli-decompressor
+    constraint: ^5.0.0
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+  - target: crates/hashbrown
+    constraint: ^0.15
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+  - target: crates/log
+    constraint: ^0.4.8
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+  - target: crates/once_cell
+    constraint: ^1.16
+    usage: runtime
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+  - target: crates/ring
+    constraint: ^0.17
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+  - target: crates/rustls-pki-types
+    constraint: ^1.12
+    usage: runtime
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+  - target: crates/rustls-webpki
+    constraint: ^0.103.14
+    usage: runtime
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+  - target: crates/subtle
+    constraint: ^2.5.0
+    usage: runtime
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+  - target: crates/zeroize
+    constraint: ^1.8
+    usage: runtime
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+  - target: crates/zlib-rs
+    constraint: ^0.6
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

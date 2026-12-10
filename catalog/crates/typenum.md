@@ -16,7 +16,8 @@ dependencies:
   - target: crates/scale-info
     constraint: ^1.0
     usage: possible
-    source: https://crates.io/api/v1/crates/typenum/1.20.1/dependencies
+    source: https://index.crates.io/ty/pe/typenum
+    basis: declared
 id: "typenum"
 name: "typenum"
 kind: "package"

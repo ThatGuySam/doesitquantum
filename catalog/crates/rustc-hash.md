@@ -16,7 +16,8 @@ dependencies:
   - target: crates/rand
     constraint: ^0.9
     usage: possible
-    source: https://crates.io/api/v1/crates/rustc-hash/2.1.4/dependencies
+    source: https://index.crates.io/ru/st/rustc-hash
+    basis: declared
 id: "rustc-hash"
 name: "rustc-hash"
 kind: "package"

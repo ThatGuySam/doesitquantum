@@ -102,6 +102,62 @@ scopes:
         evaluation:
           status: unresolved
           note: The v1.82.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: go/github.com/go-chi/chi/v5
+    constraint: v5.2.2
+    usage: runtime
+    source: https://proxy.golang.org/github.com/markbates/goth/@v/v1.82.0.mod
+    basis: declared
+  - target: go/github.com/golang-jwt/jwt/v5
+    constraint: v5.2.2
+    usage: runtime
+    source: https://proxy.golang.org/github.com/markbates/goth/@v/v1.82.0.mod
+    basis: declared
+  - target: go/github.com/gorilla/mux
+    constraint: v1.6.2
+    usage: runtime
+    source: https://proxy.golang.org/github.com/markbates/goth/@v/v1.82.0.mod
+    basis: declared
+  - target: go/github.com/gorilla/pat
+    constraint: v0.0.0-20180118222023-199c85a7f6d1
+    usage: runtime
+    source: https://proxy.golang.org/github.com/markbates/goth/@v/v1.82.0.mod
+    basis: declared
+  - target: go/github.com/gorilla/sessions
+    constraint: v1.1.1
+    usage: runtime
+    source: https://proxy.golang.org/github.com/markbates/goth/@v/v1.82.0.mod
+    basis: declared
+  - target: go/github.com/jarcoal/httpmock
+    constraint: v0.0.0-20180424175123-9c70cfe4a1da
+    usage: runtime
+    source: https://proxy.golang.org/github.com/markbates/goth/@v/v1.82.0.mod
+    basis: declared
+  - target: go/github.com/lestrrat-go/jwx
+    constraint: v1.2.29
+    usage: runtime
+    source: https://proxy.golang.org/github.com/markbates/goth/@v/v1.82.0.mod
+    basis: declared
+  - target: go/github.com/markbates/going
+    constraint: v1.0.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/markbates/goth/@v/v1.82.0.mod
+    basis: declared
+  - target: go/github.com/mrjones/oauth
+    constraint: v0.0.0-20180629183705-f4e24b6d100c
+    usage: runtime
+    source: https://proxy.golang.org/github.com/markbates/goth/@v/v1.82.0.mod
+    basis: declared
+  - target: go/github.com/stretchr/testify
+    constraint: v1.9.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/markbates/goth/@v/v1.82.0.mod
+    basis: declared
+  - target: go/golang.org/x/oauth2
+    constraint: v0.27.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/markbates/goth/@v/v1.82.0.mod
+    basis: declared
 ---
 
 Check provider libraries and Go net/http for the effective algorithms.

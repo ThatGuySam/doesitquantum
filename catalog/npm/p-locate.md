@@ -16,7 +16,8 @@ dependencies:
   - target: npm/p-limit
     constraint: ^7.2.0
     usage: runtime
-    source: https://registry.npmjs.org/p-locate/latest
+    source: https://registry.npmjs.org/p-locate/7.0.0
+    basis: declared
 id: "p-locate"
 name: "p-locate"
 kind: "package"

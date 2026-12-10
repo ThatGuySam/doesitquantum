@@ -133,6 +133,12 @@ scopes:
         evaluation:
           status: unresolved
           note: The 0.8.2 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: pypi/ecdsa
+    constraint: ">=0.18.0b1"
+    usage: runtime
+    source: https://pypi.org/pypi/tlslite-ng/0.8.2/json
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

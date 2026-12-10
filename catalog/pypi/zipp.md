@@ -13,50 +13,96 @@ applicability:
 aliases: []
 registry: pypi/zipp
 dependencies:
+  - target: pypi/big-o
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/zipp/4.1.2/json
+    basis: declared
   - target: pypi/furo
-    constraint: "*"
+    constraint: ; extra == "doc"
     usage: possible
-    source: https://pypi.org/pypi/zipp/json
+    source: https://pypi.org/pypi/zipp/4.1.2/json
+    basis: declared
+  - target: pypi/jaraco-functools
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/zipp/4.1.2/json
+    basis: declared
+  - target: pypi/jaraco-itertools
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/zipp/4.1.2/json
+    basis: declared
   - target: pypi/jaraco-packaging
-    constraint: ">=9.3"
+    constraint: '>=9.3; extra == "doc"'
     usage: possible
-    source: https://pypi.org/pypi/zipp/json
+    source: https://pypi.org/pypi/zipp/4.1.2/json
+    basis: declared
+  - target: pypi/jaraco-test
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/zipp/4.1.2/json
+    basis: declared
   - target: pypi/jaraco-tidelift
-    constraint: ">=1.4"
+    constraint: '>=1.4; extra == "doc"'
     usage: possible
-    source: https://pypi.org/pypi/zipp/json
+    source: https://pypi.org/pypi/zipp/4.1.2/json
+    basis: declared
+  - target: pypi/more-itertools
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/zipp/4.1.2/json
+    basis: declared
+  - target: pypi/pytest
+    constraint: '!=8.1.*,>=6; extra == "test"'
+    usage: possible
+    source: https://pypi.org/pypi/zipp/4.1.2/json
+    basis: declared
   - target: pypi/pytest-checkdocs
-    constraint: ">=2.14"
+    constraint: '>=2.14; extra == "check"'
     usage: possible
-    source: https://pypi.org/pypi/zipp/json
+    source: https://pypi.org/pypi/zipp/4.1.2/json
+    basis: declared
   - target: pypi/pytest-cov
-    constraint: "*"
+    constraint: ; extra == "cover"
     usage: possible
-    source: https://pypi.org/pypi/zipp/json
+    source: https://pypi.org/pypi/zipp/4.1.2/json
+    basis: declared
   - target: pypi/pytest-enabler
-    constraint: ">=3.4"
+    constraint: '>=3.4; extra == "enabler"'
     usage: possible
-    source: https://pypi.org/pypi/zipp/json
+    source: https://pypi.org/pypi/zipp/4.1.2/json
+    basis: declared
+  - target: pypi/pytest-ignore-flaky
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/zipp/4.1.2/json
+    basis: declared
   - target: pypi/pytest-mypy
-    constraint: ">=1.0.1"
+    constraint: '>=1.0.1; platform_python_implementation != "PyPy" and extra == "type"'
     usage: possible
-    source: https://pypi.org/pypi/zipp/json
+    source: https://pypi.org/pypi/zipp/4.1.2/json
+    basis: declared
   - target: pypi/pytest-ruff
-    constraint: ">=0.2.1"
+    constraint: '>=0.2.1; sys_platform != "cygwin" and extra == "check"'
     usage: possible
-    source: https://pypi.org/pypi/zipp/json
+    source: https://pypi.org/pypi/zipp/4.1.2/json
+    basis: declared
   - target: pypi/rst-linker
-    constraint: ">=1.9"
+    constraint: '>=1.9; extra == "doc"'
     usage: possible
-    source: https://pypi.org/pypi/zipp/json
+    source: https://pypi.org/pypi/zipp/4.1.2/json
+    basis: declared
   - target: pypi/sphinx
-    constraint: ">=3.5"
+    constraint: '>=3.5; extra == "doc"'
     usage: possible
-    source: https://pypi.org/pypi/zipp/json
+    source: https://pypi.org/pypi/zipp/4.1.2/json
+    basis: declared
   - target: pypi/sphinx-lint
-    constraint: "*"
+    constraint: ; extra == "doc"
     usage: possible
-    source: https://pypi.org/pypi/zipp/json
+    source: https://pypi.org/pypi/zipp/4.1.2/json
+    basis: declared
 id: "zipp"
 name: "zipp"
 kind: "package"

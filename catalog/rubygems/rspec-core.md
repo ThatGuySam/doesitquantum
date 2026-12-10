@@ -16,7 +16,8 @@ dependencies:
   - target: rubygems/rspec-support
     constraint: ~> 3.13.0
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rspec-core.json
+    source: https://rubygems.org/api/v2/rubygems/rspec-core/versions/3.13.7.json
+    basis: declared
 id: "rspec-core"
 name: "rspec-core"
 kind: "package"

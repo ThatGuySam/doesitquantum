@@ -16,11 +16,13 @@ dependencies:
   - target: crates/lock_api
     constraint: ^0.5.0
     usage: runtime
-    source: https://crates.io/api/v1/crates/parking_lot/0.13.0/dependencies
+    source: https://index.crates.io/pa/rk/parking_lot
+    basis: declared
   - target: crates/parking_lot_core
     constraint: ^0.10.0
     usage: runtime
-    source: https://crates.io/api/v1/crates/parking_lot/0.13.0/dependencies
+    source: https://index.crates.io/pa/rk/parking_lot
+    basis: declared
 id: "parking_lot"
 name: "parking_lot"
 kind: "package"

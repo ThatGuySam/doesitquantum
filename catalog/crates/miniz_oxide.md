@@ -16,23 +16,28 @@ dependencies:
   - target: crates/adler2
     constraint: ^2.0
     usage: runtime
-    source: https://crates.io/api/v1/crates/miniz_oxide/0.9.1/dependencies
+    source: https://index.crates.io/mi/ni/miniz_oxide
+    basis: declared
   - target: crates/rustc-std-workspace-alloc
     constraint: ^1.0.0
     usage: possible
-    source: https://crates.io/api/v1/crates/miniz_oxide/0.9.1/dependencies
+    source: https://index.crates.io/mi/ni/miniz_oxide
+    basis: declared
   - target: crates/rustc-std-workspace-core
     constraint: ^1.0.0
     usage: possible
-    source: https://crates.io/api/v1/crates/miniz_oxide/0.9.1/dependencies
+    source: https://index.crates.io/mi/ni/miniz_oxide
+    basis: declared
   - target: crates/serde
     constraint: ^1.0
     usage: possible
-    source: https://crates.io/api/v1/crates/miniz_oxide/0.9.1/dependencies
+    source: https://index.crates.io/mi/ni/miniz_oxide
+    basis: declared
   - target: crates/simd-adler32
     constraint: ^0.3.8
     usage: possible
-    source: https://crates.io/api/v1/crates/miniz_oxide/0.9.1/dependencies
+    source: https://index.crates.io/mi/ni/miniz_oxide
+    basis: declared
 id: "miniz_oxide"
 name: "miniz_oxide"
 kind: "package"

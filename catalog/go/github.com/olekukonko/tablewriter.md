@@ -15,32 +15,39 @@ registry: go/github.com/olekukonko/tablewriter
 dependencies:
   - target: go/github.com/clipperhouse/displaywidth
     constraint: v0.10.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/olekukonko/tablewriter/@v/v1.1.5.mod
+    basis: declared
   - target: go/github.com/clipperhouse/uax29/v2
     constraint: v2.6.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/olekukonko/tablewriter/@v/v1.1.5.mod
+    basis: declared
   - target: go/github.com/fatih/color
     constraint: v1.18.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/olekukonko/tablewriter/@v/v1.1.5.mod
+    basis: declared
   - target: go/github.com/mattn/go-runewidth
     constraint: v0.0.19
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/olekukonko/tablewriter/@v/v1.1.5.mod
+    basis: declared
   - target: go/github.com/olekukonko/errors
     constraint: v1.2.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/olekukonko/tablewriter/@v/v1.1.5.mod
+    basis: declared
   - target: go/github.com/olekukonko/ll
     constraint: v0.1.6
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/olekukonko/tablewriter/@v/v1.1.5.mod
+    basis: declared
   - target: go/github.com/olekukonko/ts
     constraint: v0.0.0-20171002115256-78ecb04241c0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/olekukonko/tablewriter/@v/v1.1.5.mod
+    basis: declared
 id: "github.com/olekukonko/tablewriter"
 name: "github.com/olekukonko/tablewriter"
 kind: "package"

@@ -14,13 +14,15 @@ aliases: []
 registry: go/k8s.io/api
 dependencies:
   - target: go/k8s.io/apimachinery
-    constraint: v0.37.3
-    usage: possible
-    source: https://proxy.golang.org/k8s.io/api/@v/v0.37.3.mod
+    constraint: v0.37.4
+    usage: runtime
+    source: https://proxy.golang.org/k8s.io/api/@v/v0.37.4.mod
+    basis: declared
   - target: go/k8s.io/klog/v2
     constraint: v2.140.0
-    usage: possible
-    source: https://proxy.golang.org/k8s.io/api/@v/v0.37.3.mod
+    usage: runtime
+    source: https://proxy.golang.org/k8s.io/api/@v/v0.37.4.mod
+    basis: declared
 id: "k8s.io/api"
 name: "k8s.io/api"
 kind: "package"

@@ -151,6 +151,17 @@ scopes:
         evaluation:
           status: unresolved
           note: The named provider is Python ssl. Verify the linked OpenSSL version and the chosen SSLContext.
+dependencies:
+  - target: pypi/cryptography
+    constraint: '>=46.0.7; extra == "rsa"'
+    usage: possible
+    source: https://pypi.org/pypi/pymysql/1.2.4/json
+    basis: declared
+  - target: pypi/pynacl
+    constraint: '>=1.6.2; extra == "ed25519"'
+    usage: possible
+    source: https://pypi.org/pypi/pymysql/1.2.4/json
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

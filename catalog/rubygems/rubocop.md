@@ -16,43 +16,53 @@ dependencies:
   - target: rubygems/json
     constraint: ">= 2.3"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rubocop.json
+    source: https://rubygems.org/api/v2/rubygems/rubocop/versions/1.93.0.json
+    basis: declared
   - target: rubygems/language_server-protocol
     constraint: ~> 3.17.0.2
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rubocop.json
+    source: https://rubygems.org/api/v2/rubygems/rubocop/versions/1.93.0.json
+    basis: declared
   - target: rubygems/lint_roller
     constraint: ~> 1.1.0
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rubocop.json
+    source: https://rubygems.org/api/v2/rubygems/rubocop/versions/1.93.0.json
+    basis: declared
   - target: rubygems/parallel
     constraint: ">= 1.10"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rubocop.json
+    source: https://rubygems.org/api/v2/rubygems/rubocop/versions/1.93.0.json
+    basis: declared
   - target: rubygems/parser
     constraint: ">= 3.3.0.2"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rubocop.json
+    source: https://rubygems.org/api/v2/rubygems/rubocop/versions/1.93.0.json
+    basis: declared
   - target: rubygems/rainbow
     constraint: ">= 2.2.2, < 4.0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rubocop.json
+    source: https://rubygems.org/api/v2/rubygems/rubocop/versions/1.93.0.json
+    basis: declared
   - target: rubygems/regexp_parser
     constraint: ">= 2.11.3, < 3.0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rubocop.json
+    source: https://rubygems.org/api/v2/rubygems/rubocop/versions/1.93.0.json
+    basis: declared
   - target: rubygems/rubocop-ast
     constraint: ">= 1.54.0, < 2.0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rubocop.json
+    source: https://rubygems.org/api/v2/rubygems/rubocop/versions/1.93.0.json
+    basis: declared
   - target: rubygems/ruby-progressbar
     constraint: ~> 1.7
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rubocop.json
+    source: https://rubygems.org/api/v2/rubygems/rubocop/versions/1.93.0.json
+    basis: declared
   - target: rubygems/unicode-display_width
     constraint: ">= 2.4.0, < 4.0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rubocop.json
+    source: https://rubygems.org/api/v2/rubygems/rubocop/versions/1.93.0.json
+    basis: declared
 id: "rubocop"
 name: "rubocop"
 kind: "package"

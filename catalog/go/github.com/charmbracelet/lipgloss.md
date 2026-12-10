@@ -15,28 +15,34 @@ registry: go/github.com/charmbracelet/lipgloss
 dependencies:
   - target: go/github.com/aymanbagabas/go-udiff
     constraint: v0.2.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/charmbracelet/lipgloss/@v/v1.1.1.mod
+    basis: declared
   - target: go/github.com/charmbracelet/x/ansi
     constraint: v0.8.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/charmbracelet/lipgloss/@v/v1.1.1.mod
+    basis: declared
   - target: go/github.com/charmbracelet/x/cellbuf
     constraint: v0.0.13-0.20250311204145-2c3ea96c31dd
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/charmbracelet/lipgloss/@v/v1.1.1.mod
+    basis: declared
   - target: go/github.com/charmbracelet/x/exp/golden
     constraint: v0.0.0-20240806155701-69247e0abc2a
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/charmbracelet/lipgloss/@v/v1.1.1.mod
+    basis: declared
   - target: go/github.com/muesli/termenv
     constraint: v0.16.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/charmbracelet/lipgloss/@v/v1.1.1.mod
+    basis: declared
   - target: go/github.com/rivo/uniseg
     constraint: v0.4.7
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/charmbracelet/lipgloss/@v/v1.1.1.mod
+    basis: declared
 id: "github.com/charmbracelet/lipgloss"
 name: "github.com/charmbracelet/lipgloss"
 kind: "package"
@@ -54,7 +60,7 @@ key_exchange:
       title: "charmbracelet/lipgloss repository description"
       published: null
       accessed: "2026-12-03"
-      quote: "Style definitions for nice terminal layouts \U0001F444"
+      quote: "Style definitions for nice terminal layouts 👄"
 signatures:
   status: "not-applicable"
   since_version: null
@@ -65,7 +71,7 @@ signatures:
       title: "charmbracelet/lipgloss repository description"
       published: null
       accessed: "2026-12-03"
-      quote: "Style definitions for nice terminal layouts \U0001F444"
+      quote: "Style definitions for nice terminal layouts 👄"
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-03"
 confidence: "primary"

@@ -16,7 +16,8 @@ dependencies:
   - target: crates/arbitrary
     constraint: ^1.3.0
     usage: possible
-    source: https://crates.io/api/v1/crates/regex-syntax/0.8.12/dependencies
+    source: https://index.crates.io/re/ge/regex-syntax
+    basis: declared
 id: "regex-syntax"
 name: "regex-syntax"
 kind: "package"

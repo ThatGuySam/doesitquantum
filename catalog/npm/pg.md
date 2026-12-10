@@ -104,6 +104,42 @@ scopes:
         evaluation:
           status: unresolved
           note: This is the node-postgres JavaScript client using Node TLS. The pg-native path loads libpq separately.
+dependencies:
+  - target: npm/pg-cloudflare
+    constraint: ^1.4.1
+    usage: possible
+    source: https://registry.npmjs.org/pg/8.23.1
+    basis: declared
+  - target: npm/pg-connection-string
+    constraint: ^2.14.1
+    usage: runtime
+    source: https://registry.npmjs.org/pg/8.23.1
+    basis: declared
+  - target: npm/pg-native
+    constraint: ">=3.0.1"
+    usage: possible
+    source: https://registry.npmjs.org/pg/8.23.1
+    basis: declared
+  - target: npm/pg-pool
+    constraint: ^3.14.0
+    usage: runtime
+    source: https://registry.npmjs.org/pg/8.23.1
+    basis: declared
+  - target: npm/pg-protocol
+    constraint: ^1.16.1
+    usage: runtime
+    source: https://registry.npmjs.org/pg/8.23.1
+    basis: declared
+  - target: npm/pg-types
+    constraint: 2.2.0
+    usage: runtime
+    source: https://registry.npmjs.org/pg/8.23.1
+    basis: declared
+  - target: npm/pgpass
+    constraint: 1.0.5
+    usage: runtime
+    source: https://registry.npmjs.org/pg/8.23.1
+    basis: declared
 ---
 
 Check Node.js tls or libpq with pg-native for the effective algorithms.

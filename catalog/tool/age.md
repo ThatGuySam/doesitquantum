@@ -96,6 +96,7 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies: []
 ---
 
 Use age-inspect to check existing ciphertext and re-encrypt files for new PQ recipients.

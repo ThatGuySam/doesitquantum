@@ -16,11 +16,13 @@ dependencies:
   - target: crates/digest
     constraint: ^0.11
     usage: possible
-    source: https://crates.io/api/v1/crates/signature/3.0.0/dependencies
+    source: https://index.crates.io/si/gn/signature
+    basis: declared
   - target: crates/rand_core
     constraint: ^0.10
     usage: possible
-    source: https://crates.io/api/v1/crates/signature/3.0.0/dependencies
+    source: https://index.crates.io/si/gn/signature
+    basis: declared
 id: "signature"
 name: "signature"
 kind: "package"

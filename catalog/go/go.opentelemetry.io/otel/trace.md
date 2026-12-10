@@ -15,16 +15,19 @@ registry: go/go.opentelemetry.io/otel/trace
 dependencies:
   - target: go/github.com/google/go-cmp
     constraint: v0.7.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/go.opentelemetry.io/otel/trace/@v/v1.48.0.mod
+    basis: declared
   - target: go/github.com/stretchr/testify
     constraint: v1.12.1
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/go.opentelemetry.io/otel/trace/@v/v1.48.0.mod
+    basis: declared
   - target: go/go.opentelemetry.io/otel
     constraint: v1.48.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/go.opentelemetry.io/otel/trace/@v/v1.48.0.mod
+    basis: declared
 id: "go.opentelemetry.io/otel/trace"
 name: "go.opentelemetry.io/otel/trace"
 kind: "package"

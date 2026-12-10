@@ -84,6 +84,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: go/cloud.google.com/go/compute/metadata
+    constraint: v0.3.0
+    usage: runtime
+    source: https://proxy.golang.org/golang.org/x/oauth2/@v/v0.38.0.mod
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

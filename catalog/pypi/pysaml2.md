@@ -75,6 +75,52 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: pypi/cryptography
+    constraint: ">=46.0.5"
+    usage: runtime
+    source: https://pypi.org/pypi/pysaml2/7.5.5/json
+    basis: declared
+  - target: pypi/defusedxml
+    constraint: "*"
+    usage: runtime
+    source: https://pypi.org/pypi/pysaml2/7.5.5/json
+    basis: declared
+  - target: pypi/paste
+    constraint: ; extra == "s2repoze"
+    usage: possible
+    source: https://pypi.org/pypi/pysaml2/7.5.5/json
+    basis: declared
+  - target: pypi/pyopenssl
+    constraint: ">=26.0.0"
+    usage: runtime
+    source: https://pypi.org/pypi/pysaml2/7.5.5/json
+    basis: declared
+  - target: pypi/python-dateutil
+    constraint: "*"
+    usage: runtime
+    source: https://pypi.org/pypi/pysaml2/7.5.5/json
+    basis: declared
+  - target: pypi/repoze-who
+    constraint: ; extra == "s2repoze"
+    usage: possible
+    source: https://pypi.org/pypi/pysaml2/7.5.5/json
+    basis: declared
+  - target: pypi/requests
+    constraint: <3.0.0,>=2.0.0
+    usage: runtime
+    source: https://pypi.org/pypi/pysaml2/7.5.5/json
+    basis: declared
+  - target: pypi/xmlschema
+    constraint: <3.0.0,>=2.0.0
+    usage: runtime
+    source: https://pypi.org/pypi/pysaml2/7.5.5/json
+    basis: declared
+  - target: pypi/zope-interface
+    constraint: ; extra == "s2repoze"
+    usage: possible
+    source: https://pypi.org/pypi/pysaml2/7.5.5/json
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

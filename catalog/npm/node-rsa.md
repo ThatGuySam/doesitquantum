@@ -93,6 +93,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: npm/@noble/hashes
+    constraint: ^2.2.0
+    usage: runtime
+    source: https://registry.npmjs.org/node-rsa/2.1.0
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

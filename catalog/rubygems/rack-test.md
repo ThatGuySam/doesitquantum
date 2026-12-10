@@ -16,7 +16,8 @@ dependencies:
   - target: rubygems/rack
     constraint: ">= 1.3"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rack-test.json
+    source: https://rubygems.org/api/v2/rubygems/rack-test/versions/2.3.0.json
+    basis: declared
 id: "rack-test"
 name: "rack-test"
 kind: "package"

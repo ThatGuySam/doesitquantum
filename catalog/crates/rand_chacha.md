@@ -16,15 +16,18 @@ dependencies:
   - target: crates/ppv-lite86
     constraint: ^0.2.14
     usage: runtime
-    source: https://crates.io/api/v1/crates/rand_chacha/0.10.0/dependencies
+    source: https://index.crates.io/ra/nd/rand_chacha
+    basis: declared
   - target: crates/rand_core
     constraint: ^0.10.0
     usage: runtime
-    source: https://crates.io/api/v1/crates/rand_chacha/0.10.0/dependencies
+    source: https://index.crates.io/ra/nd/rand_chacha
+    basis: declared
   - target: crates/serde
     constraint: ^1.0
     usage: possible
-    source: https://crates.io/api/v1/crates/rand_chacha/0.10.0/dependencies
+    source: https://index.crates.io/ra/nd/rand_chacha
+    basis: declared
 id: "rand_chacha"
 name: "rand_chacha"
 kind: "package"

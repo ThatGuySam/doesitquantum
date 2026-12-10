@@ -16,15 +16,18 @@ dependencies:
   - target: rubygems/activesupport
     constraint: ">= 5.0.0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rails-dom-testing.json
+    source: https://rubygems.org/api/v2/rubygems/rails-dom-testing/versions/2.3.0.json
+    basis: declared
   - target: rubygems/minitest
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rails-dom-testing.json
+    source: https://rubygems.org/api/v2/rubygems/rails-dom-testing/versions/2.3.0.json
+    basis: declared
   - target: rubygems/nokogiri
     constraint: ">= 1.6"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/rails-dom-testing.json
+    source: https://rubygems.org/api/v2/rubygems/rails-dom-testing/versions/2.3.0.json
+    basis: declared
 id: "rails-dom-testing"
 name: "rails-dom-testing"
 kind: "package"

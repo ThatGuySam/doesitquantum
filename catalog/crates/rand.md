@@ -16,19 +16,23 @@ dependencies:
   - target: crates/chacha20
     constraint: ^0.10.0
     usage: possible
-    source: https://crates.io/api/v1/crates/rand/0.10.4/dependencies
+    source: https://index.crates.io/ra/nd/rand
+    basis: declared
   - target: crates/getrandom
     constraint: ^0.4.0
     usage: possible
-    source: https://crates.io/api/v1/crates/rand/0.10.4/dependencies
+    source: https://index.crates.io/ra/nd/rand
+    basis: declared
   - target: crates/rand_core
     constraint: ^0.10.0
     usage: runtime
-    source: https://crates.io/api/v1/crates/rand/0.10.4/dependencies
+    source: https://index.crates.io/ra/nd/rand
+    basis: declared
   - target: crates/serde
     constraint: ^1.0.103
     usage: possible
-    source: https://crates.io/api/v1/crates/rand/0.10.4/dependencies
+    source: https://index.crates.io/ra/nd/rand
+    basis: declared
 id: "rand"
 name: "rand"
 kind: "package"

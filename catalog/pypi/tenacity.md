@@ -13,14 +13,26 @@ applicability:
 aliases: []
 registry: pypi/tenacity
 dependencies:
+  - target: pypi/pytest
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/tenacity/9.2.1/json
+    basis: declared
   - target: pypi/reno
-    constraint: "*"
+    constraint: ; extra == "doc"
     usage: possible
-    source: https://pypi.org/pypi/tenacity/json
+    source: https://pypi.org/pypi/tenacity/9.2.1/json
+    basis: declared
   - target: pypi/sphinx
-    constraint: "*"
+    constraint: ; extra == "doc"
     usage: possible
-    source: https://pypi.org/pypi/tenacity/json
+    source: https://pypi.org/pypi/tenacity/9.2.1/json
+    basis: declared
+  - target: pypi/tornado
+    constraint: '>=6.0; extra == "test"'
+    usage: possible
+    source: https://pypi.org/pypi/tenacity/9.2.1/json
+    basis: declared
 id: "tenacity"
 name: "tenacity"
 kind: "package"

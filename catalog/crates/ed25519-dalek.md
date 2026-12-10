@@ -16,43 +16,53 @@ dependencies:
   - target: crates/curve25519-dalek
     constraint: ^5.0.0
     usage: runtime
-    source: https://crates.io/api/v1/crates/ed25519-dalek/3.0.0/dependencies
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
   - target: crates/ed25519
     constraint: ^3
     usage: runtime
-    source: https://crates.io/api/v1/crates/ed25519-dalek/3.0.0/dependencies
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
   - target: crates/keccak
     constraint: ^0.2
     usage: possible
-    source: https://crates.io/api/v1/crates/ed25519-dalek/3.0.0/dependencies
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
   - target: crates/rand_core
     constraint: ^0.10
     usage: possible
-    source: https://crates.io/api/v1/crates/ed25519-dalek/3.0.0/dependencies
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
   - target: crates/serde
     constraint: ^1.0
     usage: possible
-    source: https://crates.io/api/v1/crates/ed25519-dalek/3.0.0/dependencies
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
   - target: crates/sha2
     constraint: ^0.11
     usage: runtime
-    source: https://crates.io/api/v1/crates/ed25519-dalek/3.0.0/dependencies
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
   - target: crates/signature
     constraint: ^3
     usage: possible
-    source: https://crates.io/api/v1/crates/ed25519-dalek/3.0.0/dependencies
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
   - target: crates/strobe-rs
     constraint: ^0.13
     usage: possible
-    source: https://crates.io/api/v1/crates/ed25519-dalek/3.0.0/dependencies
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
   - target: crates/subtle
     constraint: ^2.3.0
     usage: runtime
-    source: https://crates.io/api/v1/crates/ed25519-dalek/3.0.0/dependencies
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
   - target: crates/zeroize
     constraint: ^1.5
     usage: possible
-    source: https://crates.io/api/v1/crates/ed25519-dalek/3.0.0/dependencies
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
 id: "ed25519-dalek"
 name: "ed25519-dalek"
 kind: "package"

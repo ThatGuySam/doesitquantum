@@ -14,13 +14,15 @@ aliases: []
 registry: pypi/jinja2
 dependencies:
   - target: pypi/babel
-    constraint: ">=2.7"
+    constraint: '>=2.7; extra == "i18n"'
     usage: possible
-    source: https://pypi.org/pypi/jinja2/json
+    source: https://pypi.org/pypi/jinja2/3.1.6/json
+    basis: declared
   - target: pypi/markupsafe
     constraint: ">=2.0"
     usage: runtime
-    source: https://pypi.org/pypi/jinja2/json
+    source: https://pypi.org/pypi/jinja2/3.1.6/json
+    basis: declared
 id: "jinja2"
 name: "jinja2"
 kind: "package"

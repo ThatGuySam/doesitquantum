@@ -16,11 +16,13 @@ dependencies:
   - target: npm/jwa
     constraint: ^2.0.1
     usage: runtime
-    source: https://registry.npmjs.org/jws/latest
+    source: https://registry.npmjs.org/jws/4.0.1
+    basis: declared
   - target: npm/safe-buffer
     constraint: ^5.0.1
     usage: runtime
-    source: https://registry.npmjs.org/jws/latest
+    source: https://registry.npmjs.org/jws/4.0.1
+    basis: declared
 id: "jws"
 name: "jws"
 kind: "package"

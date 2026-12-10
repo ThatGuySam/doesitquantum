@@ -16,7 +16,8 @@ dependencies:
   - target: crates/portable-atomic
     constraint: ^1.3
     usage: possible
-    source: https://crates.io/api/v1/crates/futures-core/0.3.34/dependencies
+    source: https://index.crates.io/fu/tu/futures-core
+    basis: declared
 id: "futures-core"
 name: "futures-core"
 kind: "package"

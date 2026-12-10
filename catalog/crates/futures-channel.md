@@ -16,11 +16,13 @@ dependencies:
   - target: crates/futures-core
     constraint: ^0.3.34
     usage: runtime
-    source: https://crates.io/api/v1/crates/futures-channel/0.3.34/dependencies
+    source: https://index.crates.io/fu/tu/futures-channel
+    basis: declared
   - target: crates/futures-sink
     constraint: ^0.3.34
     usage: possible
-    source: https://crates.io/api/v1/crates/futures-channel/0.3.34/dependencies
+    source: https://index.crates.io/fu/tu/futures-channel
+    basis: declared
 id: "futures-channel"
 name: "futures-channel"
 kind: "package"

@@ -16,11 +16,13 @@ dependencies:
   - target: pypi/frozenlist
     constraint: ">=1.1.0"
     usage: runtime
-    source: https://pypi.org/pypi/aiosignal/json
+    source: https://pypi.org/pypi/aiosignal/1.4.0/json
+    basis: declared
   - target: pypi/typing-extensions
-    constraint: ">=4.2"
-    usage: possible
-    source: https://pypi.org/pypi/aiosignal/json
+    constraint: '>=4.2; python_version < "3.13"'
+    usage: runtime
+    source: https://pypi.org/pypi/aiosignal/1.4.0/json
+    basis: declared
 id: "aiosignal"
 name: "aiosignal"
 kind: "package"

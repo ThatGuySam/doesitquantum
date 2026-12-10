@@ -104,6 +104,32 @@ scopes:
         evaluation:
           status: unresolved
           note: The configured ioredis TLS connection uses Node TLS. The installed Node build and settings determine the offer.
+dependencies:
+  - target: npm/@ioredis/commands
+    constraint: 2.4.0
+    usage: runtime
+    source: https://registry.npmjs.org/ioredis/6.1.1
+    basis: declared
+  - target: npm/debug
+    constraint: 4.4.3
+    usage: runtime
+    source: https://registry.npmjs.org/ioredis/6.1.1
+    basis: declared
+  - target: npm/denque
+    constraint: 2.1.0
+    usage: runtime
+    source: https://registry.npmjs.org/ioredis/6.1.1
+    basis: declared
+  - target: npm/redis-errors
+    constraint: 1.2.0
+    usage: runtime
+    source: https://registry.npmjs.org/ioredis/6.1.1
+    basis: declared
+  - target: npm/standard-as-callback
+    constraint: 2.1.0
+    usage: runtime
+    source: https://registry.npmjs.org/ioredis/6.1.1
+    basis: declared
 ---
 
 Check Node.js tls for the effective algorithms.

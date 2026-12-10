@@ -16,7 +16,8 @@ dependencies:
   - target: crates/unicode-ident
     constraint: ^1.0
     usage: runtime
-    source: https://crates.io/api/v1/crates/proc-macro2/1.0.107/dependencies
+    source: https://index.crates.io/pr/oc/proc-macro2
+    basis: declared
 id: "proc-macro2"
 name: "proc-macro2"
 kind: "package"

@@ -15,40 +15,49 @@ registry: go/github.com/go-webauthn/webauthn
 dependencies:
   - target: go/github.com/fxamacker/cbor/v2
     constraint: v2.9.4
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/go-webauthn/webauthn/@v/v0.18.2.mod
+    basis: declared
   - target: go/github.com/go-viper/mapstructure/v2
     constraint: v2.5.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/go-webauthn/webauthn/@v/v0.18.2.mod
+    basis: declared
   - target: go/github.com/go-webauthn/x
     constraint: v0.3.1
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/go-webauthn/webauthn/@v/v0.18.2.mod
+    basis: declared
   - target: go/github.com/golang-jwt/jwt/v5
     constraint: v5.3.1
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/go-webauthn/webauthn/@v/v0.18.2.mod
+    basis: declared
   - target: go/github.com/google/go-tpm
     constraint: v0.9.8
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/go-webauthn/webauthn/@v/v0.18.2.mod
+    basis: declared
   - target: go/github.com/google/uuid
     constraint: v1.6.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/go-webauthn/webauthn/@v/v0.18.2.mod
+    basis: declared
   - target: go/github.com/stretchr/testify
     constraint: v1.12.1
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/go-webauthn/webauthn/@v/v0.18.2.mod
+    basis: declared
   - target: go/github.com/tinylib/msgp
     constraint: v1.6.4
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/go-webauthn/webauthn/@v/v0.18.2.mod
+    basis: declared
   - target: go/go.uber.org/mock
     constraint: v0.6.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/go-webauthn/webauthn/@v/v0.18.2.mod
+    basis: declared
 id: "github.com/go-webauthn/webauthn"
 name: "github.com/go-webauthn/webauthn"
 kind: "package"

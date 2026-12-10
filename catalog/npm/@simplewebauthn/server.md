@@ -16,43 +16,53 @@ dependencies:
   - target: npm/@hexagon/base64
     constraint: ^1.1.27
     usage: runtime
-    source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
+    source: https://registry.npmjs.org/%40simplewebauthn%2Fserver/14.2.0
+    basis: declared
   - target: npm/@levischuck/tiny-cbor
     constraint: ^0.2.2
     usage: runtime
-    source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
+    source: https://registry.npmjs.org/%40simplewebauthn%2Fserver/14.2.0
+    basis: declared
   - target: npm/@peculiar/asn1-android
     constraint: ^2.6.0
     usage: runtime
-    source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
+    source: https://registry.npmjs.org/%40simplewebauthn%2Fserver/14.2.0
+    basis: declared
   - target: npm/@peculiar/asn1-ecc
     constraint: ^2.6.1
     usage: runtime
-    source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
+    source: https://registry.npmjs.org/%40simplewebauthn%2Fserver/14.2.0
+    basis: declared
   - target: npm/@peculiar/asn1-rsa
     constraint: ^2.6.1
     usage: runtime
-    source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
+    source: https://registry.npmjs.org/%40simplewebauthn%2Fserver/14.2.0
+    basis: declared
   - target: npm/@peculiar/asn1-schema
     constraint: ^2.6.0
     usage: runtime
-    source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
+    source: https://registry.npmjs.org/%40simplewebauthn%2Fserver/14.2.0
+    basis: declared
   - target: npm/@peculiar/asn1-x509
     constraint: ^2.6.1
     usage: runtime
-    source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
+    source: https://registry.npmjs.org/%40simplewebauthn%2Fserver/14.2.0
+    basis: declared
   - target: npm/@peculiar/asn1-x509-post-quantum
     constraint: ^2.9.4
     usage: runtime
-    source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
+    source: https://registry.npmjs.org/%40simplewebauthn%2Fserver/14.2.0
+    basis: declared
   - target: npm/@peculiar/x509
     constraint: ^2.1.0
     usage: runtime
-    source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
+    source: https://registry.npmjs.org/%40simplewebauthn%2Fserver/14.2.0
+    basis: declared
   - target: npm/reflect-metadata
     constraint: ^0.2.2
     usage: runtime
-    source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
+    source: https://registry.npmjs.org/%40simplewebauthn%2Fserver/14.2.0
+    basis: declared
 id: "@simplewebauthn/server"
 name: "@simplewebauthn/server"
 kind: "package"

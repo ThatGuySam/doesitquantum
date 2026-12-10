@@ -84,6 +84,37 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: go/github.com/beevik/etree
+    constraint: v1.8.1
+    usage: runtime
+    source: https://proxy.golang.org/github.com/crewjam/saml/@v/v0.6.3.mod
+    basis: declared
+  - target: go/github.com/golang-jwt/jwt/v5
+    constraint: v5.3.1
+    usage: runtime
+    source: https://proxy.golang.org/github.com/crewjam/saml/@v/v0.6.3.mod
+    basis: declared
+  - target: go/github.com/google/go-cmp
+    constraint: v0.7.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/crewjam/saml/@v/v0.6.3.mod
+    basis: declared
+  - target: go/github.com/russellhaering/goxmldsig
+    constraint: v1.6.1
+    usage: runtime
+    source: https://proxy.golang.org/github.com/crewjam/saml/@v/v0.6.3.mod
+    basis: declared
+  - target: go/golang.org/x/crypto
+    constraint: v0.55.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/crewjam/saml/@v/v0.6.3.mod
+    basis: declared
+  - target: go/gotest.tools/v3
+    constraint: v3.5.2
+    usage: runtime
+    source: https://proxy.golang.org/github.com/crewjam/saml/@v/v0.6.3.mod
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

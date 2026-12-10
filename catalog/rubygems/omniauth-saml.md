@@ -96,6 +96,17 @@ scopes:
         evaluation:
           status: unresolved
           note: The 2.2.5 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: rubygems/omniauth
+    constraint: ~> 2.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/omniauth-saml/versions/2.2.5.json
+    basis: declared
+  - target: rubygems/ruby-saml
+    constraint: ~> 1.18
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/omniauth-saml/versions/2.2.5.json
+    basis: declared
 ---
 
 Check ruby-saml for the effective algorithms.

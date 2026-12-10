@@ -14,29 +14,135 @@ aliases: []
 registry: pypi/pillow
 dependencies:
   - target: pypi/arro3-compute
-    constraint: "*"
+    constraint: ; extra == "test-arrow"
     usage: possible
-    source: https://pypi.org/pypi/pillow/json
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
   - target: pypi/arro3-core
-    constraint: "*"
+    constraint: ; extra == "test-arrow"
     usage: possible
-    source: https://pypi.org/pypi/pillow/json
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
+  - target: pypi/coverage
+    constraint: '>=7.4.2; extra == "tests"'
+    usage: possible
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
   - target: pypi/defusedxml
-    constraint: "*"
+    constraint: ; extra == "tests"
     usage: possible
-    source: https://pypi.org/pypi/pillow/json
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
+  - target: pypi/defusedxml
+    constraint: ; extra == "xmp"
+    usage: possible
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
+  - target: pypi/furo
+    constraint: ; extra == "docs"
+    usage: possible
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
+  - target: pypi/markdown2
+    constraint: ; extra == "tests"
+    usage: possible
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
   - target: pypi/nanoarrow
-    constraint: "*"
+    constraint: ; extra == "test-arrow"
     usage: possible
-    source: https://pypi.org/pypi/pillow/json
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
   - target: pypi/olefile
-    constraint: "*"
+    constraint: ; extra == "docs"
     usage: possible
-    source: https://pypi.org/pypi/pillow/json
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
+  - target: pypi/olefile
+    constraint: ; extra == "fpx"
+    usage: possible
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
+  - target: pypi/olefile
+    constraint: ; extra == "mic"
+    usage: possible
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
+  - target: pypi/olefile
+    constraint: ; extra == "tests"
+    usage: possible
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
+  - target: pypi/packaging
+    constraint: ; extra == "tests"
+    usage: possible
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
+  - target: pypi/psutil
+    constraint: ; (sys_platform == "linux" or sys_platform == "darwin") and extra == "tests"
+    usage: possible
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
   - target: pypi/pyarrow
-    constraint: "*"
+    constraint: ; extra == "test-arrow"
     usage: possible
-    source: https://pypi.org/pypi/pillow/json
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
+  - target: pypi/pytest
+    constraint: ; extra == "tests"
+    usage: possible
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
+  - target: pypi/pytest-cov
+    constraint: ; extra == "tests"
+    usage: possible
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
+  - target: pypi/pytest-timeout
+    constraint: ; extra == "tests"
+    usage: possible
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
+  - target: pypi/pytest-xdist
+    constraint: ; extra == "tests"
+    usage: possible
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
+  - target: pypi/setuptools
+    constraint: ; extra == "tests"
+    usage: possible
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
+  - target: pypi/sphinx
+    constraint: '>=8.2; extra == "docs"'
+    usage: possible
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
+  - target: pypi/sphinx-autobuild
+    constraint: ; extra == "docs"
+    usage: possible
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
+  - target: pypi/sphinx-copybutton
+    constraint: ; extra == "docs"
+    usage: possible
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
+  - target: pypi/sphinx-inline-tabs
+    constraint: ; extra == "docs"
+    usage: possible
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
+  - target: pypi/sphinxext-opengraph
+    constraint: ; extra == "docs"
+    usage: possible
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
+  - target: pypi/trove-classifiers
+    constraint: '>=2024.10.12; extra == "tests"'
+    usage: possible
+    source: https://pypi.org/pypi/pillow/13.0.0/json
+    basis: declared
 id: "pillow"
 name: "pillow"
 kind: "package"

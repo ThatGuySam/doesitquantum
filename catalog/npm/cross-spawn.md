@@ -16,11 +16,13 @@ dependencies:
   - target: npm/path-key
     constraint: ^4.0.0
     usage: runtime
-    source: https://registry.npmjs.org/cross-spawn/latest
+    source: https://registry.npmjs.org/cross-spawn/8.0.0
+    basis: declared
   - target: npm/shebang-command
     constraint: ^2.0.0
     usage: runtime
-    source: https://registry.npmjs.org/cross-spawn/latest
+    source: https://registry.npmjs.org/cross-spawn/8.0.0
+    basis: declared
 id: "cross-spawn"
 name: "cross-spawn"
 kind: "package"

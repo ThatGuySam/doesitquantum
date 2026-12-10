@@ -50,15 +50,13 @@ scope_sources:
     title: RubyGems publisher metadata for activerecord
     published: null
     accessed: '2026-12-03'
-    quote: Databases on Rails. Build a persistent domain model by mapping database tables to Ruby classes. Strong conventions for associations, validations,
-      aggregations, migrations,
+    quote: Databases on Rails. Build a persistent domain model by mapping database tables to Ruby classes. Strong conventions for associations, validations, aggregations, migrations,
     id: key-exchange-1
   - url: https://rubygems.org/api/v1/gems/activerecord.json
     title: RubyGems publisher metadata for activerecord
     published: null
     accessed: '2026-12-03'
-    quote: Databases on Rails. Build a persistent domain model by mapping database tables to Ruby classes. Strong conventions for associations, validations,
-      aggregations, migrations,
+    quote: Databases on Rails. Build a persistent domain model by mapping database tables to Ruby classes. Strong conventions for associations, validations, aggregations, migrations,
     id: signatures-1
 scopes:
   - id: tls
@@ -83,6 +81,22 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: rubygems/activemodel
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/activerecord/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/activesupport
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/activerecord/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/timeout
+    constraint: ">= 0.4.0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/activerecord/versions/8.1.4.1.json
+    basis: declared
 ---
 
 Check configured database adapter for the effective algorithms.

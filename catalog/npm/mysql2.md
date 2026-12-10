@@ -104,6 +104,42 @@ scopes:
         evaluation:
           status: unresolved
           note: The MySQL2 TLS path uses Node TLS. Its version and the connection’s SSL options determine the group.
+dependencies:
+  - target: npm/@types/node
+    constraint: ">= 8"
+    usage: possible
+    source: https://registry.npmjs.org/mysql2/3.26.5
+    basis: declared
+  - target: npm/aws-ssl-profiles
+    constraint: ^1.1.2
+    usage: runtime
+    source: https://registry.npmjs.org/mysql2/3.26.5
+    basis: declared
+  - target: npm/generate-function
+    constraint: ^2.3.1
+    usage: runtime
+    source: https://registry.npmjs.org/mysql2/3.26.5
+    basis: declared
+  - target: npm/iconv-lite
+    constraint: ^0.7.3
+    usage: runtime
+    source: https://registry.npmjs.org/mysql2/3.26.5
+    basis: declared
+  - target: npm/long
+    constraint: ^5.3.2
+    usage: runtime
+    source: https://registry.npmjs.org/mysql2/3.26.5
+    basis: declared
+  - target: npm/lru.min
+    constraint: ^1.1.5
+    usage: runtime
+    source: https://registry.npmjs.org/mysql2/3.26.5
+    basis: declared
+  - target: npm/sql-escaper
+    constraint: ^1.10.0
+    usage: runtime
+    source: https://registry.npmjs.org/mysql2/3.26.5
+    basis: declared
 ---
 
 Check Node.js tls for the effective algorithms.

@@ -88,6 +88,47 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: rubygems/actionpack
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/railties/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/activesupport
+    constraint: = 8.1.4.1
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/railties/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/irb
+    constraint: ~> 1.13
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/railties/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/rackup
+    constraint: ">= 1.0.0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/railties/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/rake
+    constraint: ">= 12.2"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/railties/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/thor
+    constraint: ~> 1.0, >= 1.2.2
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/railties/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/tsort
+    constraint: ">= 0.2"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/railties/versions/8.1.4.1.json
+    basis: declared
+  - target: rubygems/zeitwerk
+    constraint: ~> 2.6
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/railties/versions/8.1.4.1.json
+    basis: declared
 ---
 
 Check Rails HTTP or DB component and runtime configured by the app for the effective algorithms.

@@ -16,7 +16,8 @@ dependencies:
   - target: pypi/referencing
     constraint: ">=0.31.0"
     usage: runtime
-    source: https://pypi.org/pypi/jsonschema-specifications/json
+    source: https://pypi.org/pypi/jsonschema-specifications/2025.9.1/json
+    basis: declared
 id: "jsonschema-specifications"
 name: "jsonschema-specifications"
 kind: "package"

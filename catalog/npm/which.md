@@ -16,7 +16,8 @@ dependencies:
   - target: npm/isexe
     constraint: ^4.0.0
     usage: runtime
-    source: https://registry.npmjs.org/which/latest
+    source: https://registry.npmjs.org/which/7.0.0
+    basis: declared
 id: "which"
 name: "which"
 kind: "package"

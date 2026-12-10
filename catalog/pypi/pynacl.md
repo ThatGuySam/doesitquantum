@@ -93,6 +93,47 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: pypi/cffi
+    constraint: '>=1.4.1; platform_python_implementation != "PyPy" and python_version < "3.9"'
+    usage: runtime
+    source: https://pypi.org/pypi/pynacl/1.6.2/json
+    basis: declared
+  - target: pypi/cffi
+    constraint: '>=2.0.0; platform_python_implementation != "PyPy" and python_version >= "3.9"'
+    usage: runtime
+    source: https://pypi.org/pypi/pynacl/1.6.2/json
+    basis: declared
+  - target: pypi/hypothesis
+    constraint: '>=3.27.0; extra == "tests"'
+    usage: possible
+    source: https://pypi.org/pypi/pynacl/1.6.2/json
+    basis: declared
+  - target: pypi/pytest
+    constraint: '>=7.4.0; extra == "tests"'
+    usage: possible
+    source: https://pypi.org/pypi/pynacl/1.6.2/json
+    basis: declared
+  - target: pypi/pytest-cov
+    constraint: '>=2.10.1; extra == "tests"'
+    usage: possible
+    source: https://pypi.org/pypi/pynacl/1.6.2/json
+    basis: declared
+  - target: pypi/pytest-xdist
+    constraint: '>=3.5.0; extra == "tests"'
+    usage: possible
+    source: https://pypi.org/pypi/pynacl/1.6.2/json
+    basis: declared
+  - target: pypi/sphinx
+    constraint: <7; extra == "docs"
+    usage: possible
+    source: https://pypi.org/pypi/pynacl/1.6.2/json
+    basis: declared
+  - target: pypi/sphinx-rtd-theme
+    constraint: ; extra == "docs"
+    usage: possible
+    source: https://pypi.org/pypi/pynacl/1.6.2/json
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

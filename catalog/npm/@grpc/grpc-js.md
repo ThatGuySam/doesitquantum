@@ -88,6 +88,17 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: npm/@grpc/proto-loader
+    constraint: ^0.8.0
+    usage: runtime
+    source: https://registry.npmjs.org/%40grpc%2Fgrpc-js/1.14.7
+    basis: declared
+  - target: npm/@js-sdsl/ordered-map
+    constraint: ^4.4.2
+    usage: runtime
+    source: https://registry.npmjs.org/%40grpc%2Fgrpc-js/1.14.7
+    basis: declared
 ---
 
 TLS inherits its groups and authentication from the configured Node.js TLS transport.

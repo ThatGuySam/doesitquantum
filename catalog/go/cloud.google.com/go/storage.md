@@ -155,6 +155,132 @@ scopes:
         evaluation:
           status: unresolved
           note: The v1.71.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: go/cloud.google.com/go
+    constraint: v0.123.0
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/cloud.google.com/go/auth
+    constraint: v0.24.4
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/cloud.google.com/go/compute/metadata
+    constraint: v0.10.0
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/cloud.google.com/go/iam
+    constraint: v1.15.1
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/cloud.google.com/go/longrunning
+    constraint: v1.5.0
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric
+    constraint: v0.63.0
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/github.com/google/go-cmp
+    constraint: v0.7.0
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/github.com/google/uuid
+    constraint: v1.6.0
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/github.com/googleapis/gax-go/v2
+    constraint: v2.27.0
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/go.opentelemetry.io/contrib/detectors/gcp
+    constraint: v1.47.0
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp
+    constraint: v0.72.0
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/go.opentelemetry.io/otel
+    constraint: v1.47.0
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/go.opentelemetry.io/otel/exporters/stdout/stdoutmetric
+    constraint: v1.47.0
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/go.opentelemetry.io/otel/metric
+    constraint: v1.47.0
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/go.opentelemetry.io/otel/sdk
+    constraint: v1.47.0
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/go.opentelemetry.io/otel/sdk/metric
+    constraint: v1.47.0
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/go.opentelemetry.io/otel/trace
+    constraint: v1.47.0
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/golang.org/x/oauth2
+    constraint: v0.38.0
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/golang.org/x/sync
+    constraint: v0.25.0
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/google.golang.org/api
+    constraint: v0.317.0
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/google.golang.org/genproto
+    constraint: v0.0.0-20261012220534-4341edf3f941
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/google.golang.org/genproto/googleapis/api
+    constraint: v0.0.0-20261118221215-c8830f628b3f
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/google.golang.org/genproto/googleapis/rpc
+    constraint: v0.0.0-20261118221215-c8830f628b3f
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/google.golang.org/grpc
+    constraint: v1.85.0
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
+  - target: go/google.golang.org/protobuf
+    constraint: v1.36.12
+    usage: runtime
+    source: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+    basis: declared
 ---
 
 Check Go net/http or gRPC TLS for the effective algorithms.

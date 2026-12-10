@@ -16,35 +16,43 @@ dependencies:
   - target: crates/allocator-api2
     constraint: ^0.2.9
     usage: possible
-    source: https://crates.io/api/v1/crates/hashbrown/0.17.2/dependencies
+    source: https://index.crates.io/ha/sh/hashbrown
+    basis: declared
   - target: crates/equivalent
     constraint: ^1.0
     usage: possible
-    source: https://crates.io/api/v1/crates/hashbrown/0.17.2/dependencies
+    source: https://index.crates.io/ha/sh/hashbrown
+    basis: declared
   - target: crates/foldhash
     constraint: ^0.2.0
     usage: possible
-    source: https://crates.io/api/v1/crates/hashbrown/0.17.2/dependencies
+    source: https://index.crates.io/ha/sh/hashbrown
+    basis: declared
   - target: crates/rayon
     constraint: ^1.9.0
     usage: possible
-    source: https://crates.io/api/v1/crates/hashbrown/0.17.2/dependencies
+    source: https://index.crates.io/ha/sh/hashbrown
+    basis: declared
   - target: crates/rustc-std-workspace-alloc
     constraint: ^1.0.0
     usage: possible
-    source: https://crates.io/api/v1/crates/hashbrown/0.17.2/dependencies
+    source: https://index.crates.io/ha/sh/hashbrown
+    basis: declared
   - target: crates/rustc-std-workspace-core
     constraint: ^1.0.0
     usage: possible
-    source: https://crates.io/api/v1/crates/hashbrown/0.17.2/dependencies
+    source: https://index.crates.io/ha/sh/hashbrown
+    basis: declared
   - target: crates/serde
     constraint: ^1.0.220
     usage: possible
-    source: https://crates.io/api/v1/crates/hashbrown/0.17.2/dependencies
+    source: https://index.crates.io/ha/sh/hashbrown
+    basis: declared
   - target: crates/serde_core
     constraint: ^1.0.221
     usage: possible
-    source: https://crates.io/api/v1/crates/hashbrown/0.17.2/dependencies
+    source: https://index.crates.io/ha/sh/hashbrown
+    basis: declared
 id: "hashbrown"
 name: "hashbrown"
 kind: "package"

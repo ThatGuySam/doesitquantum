@@ -81,6 +81,62 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: pypi/async-timeout
+    constraint: '>=4.0.3; python_full_version < "3.11.3"'
+    usage: runtime
+    source: https://pypi.org/pypi/redis/8.2.0/json
+    basis: declared
+  - target: pypi/cryptography
+    constraint: '>=41.0.0; extra == "ocsp"'
+    usage: possible
+    source: https://pypi.org/pypi/redis/8.2.0/json
+    basis: declared
+  - target: pypi/hiredis
+    constraint: '>=3.2.0; extra == "hiredis"'
+    usage: possible
+    source: https://pypi.org/pypi/redis/8.2.0/json
+    basis: declared
+  - target: pypi/opentelemetry-api
+    constraint: '>=1.39.1; extra == "otel"'
+    usage: possible
+    source: https://pypi.org/pypi/redis/8.2.0/json
+    basis: declared
+  - target: pypi/opentelemetry-exporter-otlp-proto-http
+    constraint: '>=1.39.1; extra == "otel"'
+    usage: possible
+    source: https://pypi.org/pypi/redis/8.2.0/json
+    basis: declared
+  - target: pypi/opentelemetry-sdk
+    constraint: '>=1.39.1; extra == "otel"'
+    usage: possible
+    source: https://pypi.org/pypi/redis/8.2.0/json
+    basis: declared
+  - target: pypi/pybreaker
+    constraint: '>=1.4.0; extra == "circuit-breaker"'
+    usage: possible
+    source: https://pypi.org/pypi/redis/8.2.0/json
+    basis: declared
+  - target: pypi/pyjwt
+    constraint: '>=2.15.1; extra == "jwt"'
+    usage: possible
+    source: https://pypi.org/pypi/redis/8.2.0/json
+    basis: declared
+  - target: pypi/pyopenssl
+    constraint: '>=23.2.0; extra == "ocsp"'
+    usage: possible
+    source: https://pypi.org/pypi/redis/8.2.0/json
+    basis: declared
+  - target: pypi/requests
+    constraint: '>=2.31.0; extra == "ocsp"'
+    usage: possible
+    source: https://pypi.org/pypi/redis/8.2.0/json
+    basis: declared
+  - target: pypi/xxhash
+    constraint: ~=3.6.0; extra == "xxhash"
+    usage: possible
+    source: https://pypi.org/pypi/redis/8.2.0/json
+    basis: declared
 ---
 
 Check Python ssl for the effective algorithms.

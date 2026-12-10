@@ -15,16 +15,19 @@ registry: go/github.com/fatih/color
 dependencies:
   - target: go/github.com/mattn/go-colorable
     constraint: v0.1.14
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/fatih/color/@v/v1.19.0.mod
+    basis: declared
   - target: go/github.com/mattn/go-isatty
     constraint: v0.0.20
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/fatih/color/@v/v1.19.0.mod
+    basis: declared
   - target: go/golang.org/x/sys
     constraint: v0.42.0
-    usage: possible
+    usage: runtime
     source: https://proxy.golang.org/github.com/fatih/color/@v/v1.19.0.mod
+    basis: declared
 id: "github.com/fatih/color"
 name: "github.com/fatih/color"
 kind: "package"

@@ -102,6 +102,12 @@ scopes:
         evaluation:
           status: unresolved
           note: The 6.1.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: rubygems/redis-client
+    constraint: = 0.31.0
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/redis/versions/6.1.1.json
+    basis: declared
 ---
 
 Check redis-client and Ruby OpenSSL for the effective algorithms.

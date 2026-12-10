@@ -16,15 +16,18 @@ dependencies:
   - target: crates/rand_core
     constraint: ^0.6.4
     usage: runtime
-    source: https://crates.io/api/v1/crates/fips204/0.5.0/dependencies
+    source: https://index.crates.io/fi/ps/fips204
+    basis: declared
   - target: crates/sha3
     constraint: ^0.10.9
     usage: runtime
-    source: https://crates.io/api/v1/crates/fips204/0.5.0/dependencies
+    source: https://index.crates.io/fi/ps/fips204
+    basis: declared
   - target: crates/zeroize
     constraint: ^1.6.0
     usage: runtime
-    source: https://crates.io/api/v1/crates/fips204/0.5.0/dependencies
+    source: https://index.crates.io/fi/ps/fips204
+    basis: declared
 id: "fips204"
 name: "fips204"
 kind: "package"

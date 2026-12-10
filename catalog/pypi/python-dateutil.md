@@ -16,7 +16,8 @@ dependencies:
   - target: pypi/tzdata
     constraint: "*"
     usage: runtime
-    source: https://pypi.org/pypi/python-dateutil/json
+    source: https://pypi.org/pypi/python-dateutil/4.0.0/json
+    basis: declared
 id: "python-dateutil"
 name: "python-dateutil"
 kind: "package"

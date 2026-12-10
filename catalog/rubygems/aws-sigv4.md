@@ -16,7 +16,8 @@ dependencies:
   - target: rubygems/aws-eventstream
     constraint: ~> 1, >= 1.0.2
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/aws-sigv4.json
+    source: https://rubygems.org/api/v2/rubygems/aws-sigv4/versions/1.12.1.json
+    basis: declared
 id: "aws-sigv4"
 name: "aws-sigv4"
 kind: "package"

@@ -16,7 +16,8 @@ dependencies:
   - target: rubygems/public_suffix
     constraint: ">= 2.0.2, < 8.0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/addressable.json
+    source: https://rubygems.org/api/v2/rubygems/addressable/versions/2.10.0.json
+    basis: declared
 id: "addressable"
 name: "addressable"
 kind: "package"

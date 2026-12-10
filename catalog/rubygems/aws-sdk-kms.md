@@ -107,6 +107,17 @@ scopes:
         evaluation:
           status: unresolved
           note: The 1.145.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: rubygems/aws-sdk-core
+    constraint: ~> 3, >= 3.274.0
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/aws-sdk-kms/versions/1.146.0.json
+    basis: declared
+  - target: rubygems/aws-sigv4
+    constraint: ~> 1.5
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/aws-sdk-kms/versions/1.146.0.json
+    basis: declared
 ---
 
 Check aws-sdk-core transport and remote AWS KMS operations for the effective algorithms.

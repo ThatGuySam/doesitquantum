@@ -140,6 +140,42 @@ scopes:
         evaluation:
           status: unresolved
           note: The 26.5.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: pypi/cryptography
+    constraint: <52,>=49.0.0
+    usage: runtime
+    source: https://pypi.org/pypi/pyopenssl/26.5.1/json
+    basis: declared
+  - target: pypi/pretend
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/pyopenssl/26.5.1/json
+    basis: declared
+  - target: pypi/pytest
+    constraint: '>=3.0.1; extra == "test"'
+    usage: possible
+    source: https://pypi.org/pypi/pyopenssl/26.5.1/json
+    basis: declared
+  - target: pypi/pytest-rerunfailures
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/pyopenssl/26.5.1/json
+    basis: declared
+  - target: pypi/sphinx
+    constraint: '!=5.2.0,!=5.2.0.post0,!=7.2.5; extra == "docs"'
+    usage: possible
+    source: https://pypi.org/pypi/pyopenssl/26.5.1/json
+    basis: declared
+  - target: pypi/sphinx-rtd-theme
+    constraint: ; extra == "docs"
+    usage: possible
+    source: https://pypi.org/pypi/pyopenssl/26.5.1/json
+    basis: declared
+  - target: pypi/typing-extensions
+    constraint: '>=4.9; python_version < "3.13"'
+    usage: runtime
+    source: https://pypi.org/pypi/pyopenssl/26.5.1/json
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

@@ -15,84 +15,104 @@ registry: npm/typescript
 dependencies:
   - target: npm/@typescript/typescript-aix-ppc64
     constraint: 7.0.2
-    usage: runtime
-    source: https://registry.npmjs.org/typescript/latest
+    usage: possible
+    source: https://registry.npmjs.org/typescript/7.0.2
+    basis: declared
   - target: npm/@typescript/typescript-darwin-arm64
     constraint: 7.0.2
-    usage: runtime
-    source: https://registry.npmjs.org/typescript/latest
+    usage: possible
+    source: https://registry.npmjs.org/typescript/7.0.2
+    basis: declared
   - target: npm/@typescript/typescript-darwin-x64
     constraint: 7.0.2
-    usage: runtime
-    source: https://registry.npmjs.org/typescript/latest
+    usage: possible
+    source: https://registry.npmjs.org/typescript/7.0.2
+    basis: declared
   - target: npm/@typescript/typescript-freebsd-arm64
     constraint: 7.0.2
-    usage: runtime
-    source: https://registry.npmjs.org/typescript/latest
+    usage: possible
+    source: https://registry.npmjs.org/typescript/7.0.2
+    basis: declared
   - target: npm/@typescript/typescript-freebsd-x64
     constraint: 7.0.2
-    usage: runtime
-    source: https://registry.npmjs.org/typescript/latest
+    usage: possible
+    source: https://registry.npmjs.org/typescript/7.0.2
+    basis: declared
   - target: npm/@typescript/typescript-linux-arm
     constraint: 7.0.2
-    usage: runtime
-    source: https://registry.npmjs.org/typescript/latest
+    usage: possible
+    source: https://registry.npmjs.org/typescript/7.0.2
+    basis: declared
   - target: npm/@typescript/typescript-linux-arm64
     constraint: 7.0.2
-    usage: runtime
-    source: https://registry.npmjs.org/typescript/latest
+    usage: possible
+    source: https://registry.npmjs.org/typescript/7.0.2
+    basis: declared
   - target: npm/@typescript/typescript-linux-loong64
     constraint: 7.0.2
-    usage: runtime
-    source: https://registry.npmjs.org/typescript/latest
+    usage: possible
+    source: https://registry.npmjs.org/typescript/7.0.2
+    basis: declared
   - target: npm/@typescript/typescript-linux-mips64el
     constraint: 7.0.2
-    usage: runtime
-    source: https://registry.npmjs.org/typescript/latest
+    usage: possible
+    source: https://registry.npmjs.org/typescript/7.0.2
+    basis: declared
   - target: npm/@typescript/typescript-linux-ppc64
     constraint: 7.0.2
-    usage: runtime
-    source: https://registry.npmjs.org/typescript/latest
+    usage: possible
+    source: https://registry.npmjs.org/typescript/7.0.2
+    basis: declared
   - target: npm/@typescript/typescript-linux-riscv64
     constraint: 7.0.2
-    usage: runtime
-    source: https://registry.npmjs.org/typescript/latest
+    usage: possible
+    source: https://registry.npmjs.org/typescript/7.0.2
+    basis: declared
   - target: npm/@typescript/typescript-linux-s390x
     constraint: 7.0.2
-    usage: runtime
-    source: https://registry.npmjs.org/typescript/latest
+    usage: possible
+    source: https://registry.npmjs.org/typescript/7.0.2
+    basis: declared
   - target: npm/@typescript/typescript-linux-x64
     constraint: 7.0.2
-    usage: runtime
-    source: https://registry.npmjs.org/typescript/latest
+    usage: possible
+    source: https://registry.npmjs.org/typescript/7.0.2
+    basis: declared
   - target: npm/@typescript/typescript-netbsd-arm64
     constraint: 7.0.2
-    usage: runtime
-    source: https://registry.npmjs.org/typescript/latest
+    usage: possible
+    source: https://registry.npmjs.org/typescript/7.0.2
+    basis: declared
   - target: npm/@typescript/typescript-netbsd-x64
     constraint: 7.0.2
-    usage: runtime
-    source: https://registry.npmjs.org/typescript/latest
+    usage: possible
+    source: https://registry.npmjs.org/typescript/7.0.2
+    basis: declared
   - target: npm/@typescript/typescript-openbsd-arm64
     constraint: 7.0.2
-    usage: runtime
-    source: https://registry.npmjs.org/typescript/latest
+    usage: possible
+    source: https://registry.npmjs.org/typescript/7.0.2
+    basis: declared
   - target: npm/@typescript/typescript-openbsd-x64
     constraint: 7.0.2
-    usage: runtime
-    source: https://registry.npmjs.org/typescript/latest
+    usage: possible
+    source: https://registry.npmjs.org/typescript/7.0.2
+    basis: declared
   - target: npm/@typescript/typescript-sunos-x64
     constraint: 7.0.2
-    usage: runtime
-    source: https://registry.npmjs.org/typescript/latest
+    usage: possible
+    source: https://registry.npmjs.org/typescript/7.0.2
+    basis: declared
   - target: npm/@typescript/typescript-win32-arm64
     constraint: 7.0.2
-    usage: runtime
-    source: https://registry.npmjs.org/typescript/latest
+    usage: possible
+    source: https://registry.npmjs.org/typescript/7.0.2
+    basis: declared
   - target: npm/@typescript/typescript-win32-x64
     constraint: 7.0.2
-    usage: runtime
-    source: https://registry.npmjs.org/typescript/latest
+    usage: possible
+    source: https://registry.npmjs.org/typescript/7.0.2
+    basis: declared
 id: "typescript"
 name: "typescript"
 kind: "package"

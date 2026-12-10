@@ -219,6 +219,47 @@ versions:
       value: applicable
       reason_code: dependency
       reason: The product uses network or public-key operations supplied by another component.
+dependencies:
+  - target: go/github.com/davecgh/go-spew
+    constraint: v1.1.1
+    usage: runtime
+    source: https://proxy.golang.org/go.mongodb.org/mongo-driver/v2/@v/v2.10.2.mod
+    basis: declared
+  - target: go/github.com/google/go-cmp
+    constraint: v0.7.0
+    usage: runtime
+    source: https://proxy.golang.org/go.mongodb.org/mongo-driver/v2/@v/v2.10.2.mod
+    basis: declared
+  - target: go/github.com/klauspost/compress
+    constraint: v1.20.3
+    usage: runtime
+    source: https://proxy.golang.org/go.mongodb.org/mongo-driver/v2/@v/v2.10.2.mod
+    basis: declared
+  - target: go/github.com/xdg-go/scram
+    constraint: v1.4.0
+    usage: runtime
+    source: https://proxy.golang.org/go.mongodb.org/mongo-driver/v2/@v/v2.10.2.mod
+    basis: declared
+  - target: go/github.com/xdg-go/stringprep
+    constraint: v1.0.4
+    usage: runtime
+    source: https://proxy.golang.org/go.mongodb.org/mongo-driver/v2/@v/v2.10.2.mod
+    basis: declared
+  - target: go/github.com/youmark/pkcs8
+    constraint: v0.0.0-20240726163527-a2c0da244d78
+    usage: runtime
+    source: https://proxy.golang.org/go.mongodb.org/mongo-driver/v2/@v/v2.10.2.mod
+    basis: declared
+  - target: go/golang.org/x/crypto
+    constraint: v0.54.0
+    usage: runtime
+    source: https://proxy.golang.org/go.mongodb.org/mongo-driver/v2/@v/v2.10.2.mod
+    basis: declared
+  - target: go/golang.org/x/sync
+    constraint: v0.22.0
+    usage: runtime
+    source: https://proxy.golang.org/go.mongodb.org/mongo-driver/v2/@v/v2.10.2.mod
+    basis: declared
 ---
 
 Check Go crypto/tls or client-side encryption backend for the effective algorithms.

@@ -93,6 +93,27 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: npm/@peculiar/asn1-schema
+    constraint: ^3.0.0
+    usage: possible
+    source: https://registry.npmjs.org/%40peculiar%2Fwebcrypto/2.0.0
+    basis: declared
+  - target: npm/@peculiar/json-schema
+    constraint: ^3.0.0
+    usage: possible
+    source: https://registry.npmjs.org/%40peculiar%2Fwebcrypto/2.0.0
+    basis: declared
+  - target: npm/@peculiar/utils
+    constraint: ^4.1.0
+    usage: runtime
+    source: https://registry.npmjs.org/%40peculiar%2Fwebcrypto/2.0.0
+    basis: declared
+  - target: npm/webcrypto-core
+    constraint: ^2.0.0
+    usage: possible
+    source: https://registry.npmjs.org/%40peculiar%2Fwebcrypto/2.0.0
+    basis: declared
 ---
 
 The reviewed polyfill registers classical asymmetric providers.

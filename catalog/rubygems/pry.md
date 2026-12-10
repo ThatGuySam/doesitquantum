@@ -16,15 +16,18 @@ dependencies:
   - target: rubygems/coderay
     constraint: ~> 1.1
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/pry.json
+    source: https://rubygems.org/api/v2/rubygems/pry/versions/0.16.1.json
+    basis: declared
   - target: rubygems/method_source
     constraint: ~> 1.0
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/pry.json
+    source: https://rubygems.org/api/v2/rubygems/pry/versions/0.16.1.json
+    basis: declared
   - target: rubygems/reline
     constraint: ">= 0.6.0"
     usage: runtime
-    source: https://rubygems.org/api/v1/gems/pry.json
+    source: https://rubygems.org/api/v2/rubygems/pry/versions/0.16.1.json
+    basis: declared
 id: "pry"
 name: "pry"
 kind: "package"

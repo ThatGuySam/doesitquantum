@@ -81,6 +81,87 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: npm/@pnpm/exe.android-arm64
+    constraint: 12.28.0
+    usage: possible
+    source: https://registry.npmjs.org/pnpm/12.28.0
+    basis: declared
+  - target: npm/@pnpm/exe.android-x64
+    constraint: 12.28.0
+    usage: possible
+    source: https://registry.npmjs.org/pnpm/12.28.0
+    basis: declared
+  - target: npm/@pnpm/exe.darwin-arm64
+    constraint: 12.28.0
+    usage: possible
+    source: https://registry.npmjs.org/pnpm/12.28.0
+    basis: declared
+  - target: npm/@pnpm/exe.darwin-x64
+    constraint: 12.28.0
+    usage: possible
+    source: https://registry.npmjs.org/pnpm/12.28.0
+    basis: declared
+  - target: npm/@pnpm/exe.freebsd-x64
+    constraint: 12.28.0
+    usage: possible
+    source: https://registry.npmjs.org/pnpm/12.28.0
+    basis: declared
+  - target: npm/@pnpm/exe.linux-arm64
+    constraint: 12.28.0
+    usage: possible
+    source: https://registry.npmjs.org/pnpm/12.28.0
+    basis: declared
+  - target: npm/@pnpm/exe.linux-arm64-musl
+    constraint: 12.28.0
+    usage: possible
+    source: https://registry.npmjs.org/pnpm/12.28.0
+    basis: declared
+  - target: npm/@pnpm/exe.linux-loong64
+    constraint: 12.28.0
+    usage: possible
+    source: https://registry.npmjs.org/pnpm/12.28.0
+    basis: declared
+  - target: npm/@pnpm/exe.linux-ppc64
+    constraint: 12.28.0
+    usage: possible
+    source: https://registry.npmjs.org/pnpm/12.28.0
+    basis: declared
+  - target: npm/@pnpm/exe.linux-riscv64
+    constraint: 12.28.0
+    usage: possible
+    source: https://registry.npmjs.org/pnpm/12.28.0
+    basis: declared
+  - target: npm/@pnpm/exe.linux-s390x
+    constraint: 12.28.0
+    usage: possible
+    source: https://registry.npmjs.org/pnpm/12.28.0
+    basis: declared
+  - target: npm/@pnpm/exe.linux-x64
+    constraint: 12.28.0
+    usage: possible
+    source: https://registry.npmjs.org/pnpm/12.28.0
+    basis: declared
+  - target: npm/@pnpm/exe.linux-x64-musl
+    constraint: 12.28.0
+    usage: possible
+    source: https://registry.npmjs.org/pnpm/12.28.0
+    basis: declared
+  - target: npm/@pnpm/exe.netbsd-x64
+    constraint: 12.28.0
+    usage: possible
+    source: https://registry.npmjs.org/pnpm/12.28.0
+    basis: declared
+  - target: npm/@pnpm/exe.win32-arm64
+    constraint: 12.28.0
+    usage: possible
+    source: https://registry.npmjs.org/pnpm/12.28.0
+    basis: declared
+  - target: npm/@pnpm/exe.win32-x64
+    constraint: 12.28.0
+    usage: possible
+    source: https://registry.npmjs.org/pnpm/12.28.0
+    basis: declared
 ---
 
 Check Node.js tls and registry fetch for the effective algorithms.

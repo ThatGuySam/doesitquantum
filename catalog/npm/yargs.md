@@ -16,27 +16,33 @@ dependencies:
   - target: npm/cliui
     constraint: ^9.0.1
     usage: runtime
-    source: https://registry.npmjs.org/yargs/latest
+    source: https://registry.npmjs.org/yargs/18.2.1
+    basis: declared
   - target: npm/escalade
     constraint: ^3.1.1
     usage: runtime
-    source: https://registry.npmjs.org/yargs/latest
+    source: https://registry.npmjs.org/yargs/18.2.1
+    basis: declared
   - target: npm/get-caller-file
     constraint: ^2.0.5
     usage: runtime
-    source: https://registry.npmjs.org/yargs/latest
+    source: https://registry.npmjs.org/yargs/18.2.1
+    basis: declared
   - target: npm/string-width
     constraint: ^8.2.1
     usage: runtime
-    source: https://registry.npmjs.org/yargs/latest
+    source: https://registry.npmjs.org/yargs/18.2.1
+    basis: declared
   - target: npm/y18n
     constraint: ^5.0.5
     usage: runtime
-    source: https://registry.npmjs.org/yargs/latest
+    source: https://registry.npmjs.org/yargs/18.2.1
+    basis: declared
   - target: npm/yargs-parser
     constraint: ^22.0.0
     usage: runtime
-    source: https://registry.npmjs.org/yargs/latest
+    source: https://registry.npmjs.org/yargs/18.2.1
+    basis: declared
 id: "yargs"
 name: "yargs"
 kind: "package"

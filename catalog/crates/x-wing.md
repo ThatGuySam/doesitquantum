@@ -148,6 +148,37 @@ scopes:
         evaluation:
           status: unresolved
           note: The 0.1.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: crates/kem
+    constraint: ^0.3
+    usage: runtime
+    source: https://index.crates.io/x-/wi/x-wing
+    basis: declared
+  - target: crates/ml-kem
+    constraint: ^0.3
+    usage: runtime
+    source: https://index.crates.io/x-/wi/x-wing
+    basis: declared
+  - target: crates/sha3
+    constraint: ^0.12
+    usage: runtime
+    source: https://index.crates.io/x-/wi/x-wing
+    basis: declared
+  - target: crates/shake
+    constraint: ^0.1
+    usage: runtime
+    source: https://index.crates.io/x-/wi/x-wing
+    basis: declared
+  - target: crates/x25519-dalek
+    constraint: ^3
+    usage: runtime
+    source: https://index.crates.io/x-/wi/x-wing
+    basis: declared
+  - target: crates/zeroize
+    constraint: ^1.8.1
+    usage: possible
+    source: https://index.crates.io/x-/wi/x-wing
+    basis: declared
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

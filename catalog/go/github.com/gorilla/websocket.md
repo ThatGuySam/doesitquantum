@@ -88,6 +88,7 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies: []
 ---
 
 Check Go net/http and crypto/tls for WSS for the effective algorithms.

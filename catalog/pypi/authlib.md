@@ -135,6 +135,17 @@ scopes:
         evaluation:
           status: unresolved
           note: The 1.9.11 registry record declares this package. Check the installed version and selected configuration for the named operation.
+dependencies:
+  - target: pypi/cryptography
+    constraint: ">=45.0.1"
+    usage: runtime
+    source: https://pypi.org/pypi/authlib/1.9.11/json
+    basis: declared
+  - target: pypi/joserfc
+    constraint: ">=1.6.8"
+    usage: runtime
+    source: https://pypi.org/pypi/authlib/1.9.11/json
+    basis: declared
 ---
 
 Review the package’s key exchange and signature paths where it is used.

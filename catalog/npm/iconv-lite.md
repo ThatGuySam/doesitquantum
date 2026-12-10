@@ -16,7 +16,8 @@ dependencies:
   - target: npm/safer-buffer
     constraint: ">= 2.1.2 < 3.0.0"
     usage: runtime
-    source: https://registry.npmjs.org/iconv-lite/latest
+    source: https://registry.npmjs.org/iconv-lite/0.7.3
+    basis: declared
 id: "iconv-lite"
 name: "iconv-lite"
 kind: "package"

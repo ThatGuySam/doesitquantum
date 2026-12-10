@@ -81,6 +81,42 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: go/github.com/denisenkom/go-mssqldb
+    constraint: v0.0.0-20191124224453-732737034ffd
+    usage: runtime
+    source: https://proxy.golang.org/github.com/jinzhu/gorm/@v/v1.9.16.mod
+    basis: declared
+  - target: go/github.com/erikstmartin/go-testdb
+    constraint: v0.0.0-20160219214506-8d10e4a1bae5
+    usage: runtime
+    source: https://proxy.golang.org/github.com/jinzhu/gorm/@v/v1.9.16.mod
+    basis: declared
+  - target: go/github.com/go-sql-driver/mysql
+    constraint: v1.5.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/jinzhu/gorm/@v/v1.9.16.mod
+    basis: declared
+  - target: go/github.com/jinzhu/inflection
+    constraint: v1.0.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/jinzhu/gorm/@v/v1.9.16.mod
+    basis: declared
+  - target: go/github.com/jinzhu/now
+    constraint: v1.0.1
+    usage: runtime
+    source: https://proxy.golang.org/github.com/jinzhu/gorm/@v/v1.9.16.mod
+    basis: declared
+  - target: go/github.com/lib/pq
+    constraint: v1.1.1
+    usage: runtime
+    source: https://proxy.golang.org/github.com/jinzhu/gorm/@v/v1.9.16.mod
+    basis: declared
+  - target: go/github.com/mattn/go-sqlite3
+    constraint: v1.14.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/jinzhu/gorm/@v/v1.9.16.mod
+    basis: declared
 ---
 
 Check selected database driver for the effective algorithms.
