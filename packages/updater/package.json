@@ -1,0 +1,9 @@
+{
+  "name": "@doesitquantum/updater",
+  "private": true,
+  "type": "module",
+  "exports": "./src/core/index.ts",
+  "bin": {
+    "diq-update": "src/cli.ts"
+  }
+}

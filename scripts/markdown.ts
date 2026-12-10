@@ -75,6 +75,24 @@ export function parseEntry(text: string, { strictQuotes = false } = {}) {
   return { entry, warnings }
 }
 
+export function parseCatalogItem(path: string, text: string, options = {}) {
+  const result = parseEntry(text, options)
+  const problems: string[] = []
+  const body = text.replace(/\r\n/g, "\n").trimEnd()
+  const statements = result.entry.statements?.length
+    ? `\n\n${renderStatements(result.entry.statements)}`
+    : ""
+  if (statements && !body.endsWith(statements)) {
+    problems.push("update the Official statements section to match the front matter")
+  }
+  if (result.entry.list_credits && !body.endsWith(`\n\n${renderListCredits(result.entry.list_credits)}${statements}`)) {
+    problems.push("update the List credits section to match the front matter")
+  }
+  const expected = entryFile(result.entry)
+  if (path !== expected) problems.push(`expected path ${expected}`)
+  return { ...result, problems }
+}
+
 function markdownFiles(dir: string, relative = "catalog"): string[] {
   return readdirSync(join(dir, relative), { withFileTypes: true })
     .toSorted((a, b) => a.name.localeCompare(b.name))
@@ -149,22 +167,8 @@ export function loadMarkdownCatalog(dir: string, options = {}) {
   for (const path of files) {
     try {
       const text = readEntryText(join(dir, path))
-      const result = parseEntry(text, options)
-      const body = text.replace(/\r\n/g, "\n").trimEnd()
-      const statements = result.entry.statements?.length
-        ? `\n\n${renderStatements(result.entry.statements)}`
-        : ""
-      if (statements && !body.endsWith(statements)) {
-        problems.push(`${path}: update the Official statements section to match the front matter`)
-      }
-      if (
-        result.entry.list_credits &&
-        !body.endsWith(`\n\n${renderListCredits(result.entry.list_credits)}${statements}`)
-      ) {
-        problems.push(`${path}: update the List credits section to match the front matter`)
-      }
-      const expected = entryFile(result.entry)
-      if (path !== expected) problems.push(`${path}: expected path ${expected}`)
+      const result = parseCatalogItem(path, text, options)
+      problems.push(...result.problems.map((problem) => `${path}: ${problem}`))
       items.push({ path, entry: result.entry })
       warnings.push(...result.warnings.map((warning) => `${path}: ${warning}`))
     } catch (error) {
