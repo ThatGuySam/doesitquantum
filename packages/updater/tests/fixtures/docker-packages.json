@@ -1,0 +1,10 @@
+{
+  "debian": {
+    "var/lib/dpkg/status": "Package: libssl3t64\nStatus: install ok installed\nVersion: 3.5.10-1~deb13u1\n",
+    "usr/lib/os-release": "ID=debian\nVERSION_ID=\"13\"\n"
+  },
+  "alpine": {
+    "lib/apk/db/installed": "P:libssl3\nV:3.5.10-r0\n",
+    "etc/os-release": "ID=alpine\nVERSION_ID=3.25.0\n"
+  }
+}

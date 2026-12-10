@@ -18,7 +18,9 @@ export type SourceResult<T> =
 const appleHost = (host: string) => host === "itunes.apple.com" || host === "rss.marketingtools.apple.com"
 
 type HostState = { tail: Promise<unknown>; nextAt: number; failures: number }
-type BodyReader<T> = (body: string, response: { status: number; contentType: string }) => T
+type ResponseInfo = { status: number; contentType: string }
+type BodyReader<T> = (body: string, response: ResponseInfo) => T
+type ByteReader<T> = (body: Uint8Array<ArrayBuffer>, response: ResponseInfo) => T
 
 function retryDelay(raw: string | null, now: number): number {
   if (raw === null) return 0
@@ -75,6 +77,16 @@ export class HttpClient {
 
   get<T>(input: string, read: BodyReader<T>, accept = "application/json", headers?: Record<string, string>,
     limit = MAX_BODY_BYTES): Promise<SourceResult<T>> {
+    return this.queue(input, (bytes, response) => read(new TextDecoder("utf-8", { fatal: true }).decode(bytes), response),
+      accept, headers, limit)
+  }
+
+  bytes(input: string, headers: Record<string, string>, limit: number): Promise<SourceResult<Uint8Array<ArrayBuffer>>> {
+    return this.queue(input, (bytes) => bytes, "application/octet-stream", headers, limit)
+  }
+
+  private queue<T>(input: string, read: ByteReader<T>, accept: string, headers: Record<string, string> | undefined,
+    limit: number): Promise<SourceResult<T>> {
     const url = new URL(input)
     if (url.protocol !== "https:" || url.username || url.password || url.port) {
       throw new Error("Source requests require a plain HTTPS URL")
@@ -108,7 +120,7 @@ export class HttpClient {
     }
   }
 
-  private async request<T>(url: URL, state: HostState, read: BodyReader<T>, accept: string,
+  private async request<T>(url: URL, state: HostState, read: ByteReader<T>, accept: string,
     headers: Record<string, string> | undefined, limit: number): Promise<SourceResult<T>> {
     const host = url.hostname
     const failure = (status: number | null, message: string) => ({ error: { host, url: url.href, status, message } })
@@ -149,7 +161,7 @@ export class HttpClient {
       if (!body) continue
       try {
         const retrieved_at = new Date(this.now()).toISOString()
-        const value = read(new TextDecoder("utf-8", { fatal: true }).decode(body), { status: status ?? 200, contentType })
+        const value = read(body, { status: status ?? 200, contentType })
         state.failures = 0
         return { value, evidence: { url: url.href, retrieved_at, sha256: await sha256(body) } }
       } catch (error) {

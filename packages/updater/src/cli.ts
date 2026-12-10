@@ -4,7 +4,7 @@ import { parseArgs } from "node:util"
 import { calendarDate } from "../../../scripts/schema"
 import { readCatalogFlags } from "../../../scripts/catalog-flags"
 import { latestFlags } from "../../../scripts/flags"
-import { catalogCoverage, discoverApps, discoverPackages, encodeChanges, reviewDevTools, updateDependencies, updateVersions, type RunResult } from "./core"
+import { catalogCoverage, discoverApps, discoverImages, discoverPackages, encodeChanges, reviewDevTools, updateDependencies, updateVersions, type RunResult } from "./core"
 import { isPackageEcosystem } from "./core/map"
 import { ADDITIONAL_APP_STORES, discoverStoreApps } from "./core/commands/discover-store-apps"
 import { APP_STORES } from "./core/sources/apple"
@@ -23,6 +23,7 @@ Usage
   diq-update update versions [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
   diq-update update dependencies [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
   diq-update discover packages --registry E [--count N] [--limit N] [--cursor RANK] [--out FILE] [--date YYYY-MM-DD]
+  diq-update discover images [--image NAME] [--limit N] [--cursor OFFSET] [--out FILE] [--date YYYY-MM-DD]
   diq-update discover apps --store ios|mas|play|winget [--count N] [--country CC] [--out FILE] [--date YYYY-MM-DD]`
 
 async function writeResult(result: RunResult, out?: string): Promise<number> {
@@ -49,7 +50,7 @@ async function main(args: string[]): Promise<number> {
       "dry-run": { type: "boolean" }, date: { type: "string" }, help: { type: "boolean", short: "h" },
       open: { type: "boolean" },
       ecosystem: { type: "string" }, registry: { type: "string" }, store: { type: "string" }, country: { type: "string" },
-      count: { type: "string" }, limit: { type: "string" }, cursor: { type: "string" }, out: { type: "string" },
+      image: { type: "string" }, count: { type: "string" }, limit: { type: "string" }, cursor: { type: "string" }, out: { type: "string" },
     },
   })
   const [command, file] = positionals
@@ -70,6 +71,7 @@ async function main(args: string[]): Promise<number> {
     "update versions": ["date", "dry-run", "ecosystem", "cursor", "limit", "out"],
     "update dependencies": ["date", "dry-run", "ecosystem", "cursor", "limit", "out"],
     "discover packages": ["date", "dry-run", "registry", "count", "cursor", "limit", "out"],
+    "discover images": ["date", "image", "cursor", "limit", "out"],
     "discover apps": ["date", "dry-run", "store", "country", "count", "out"],
   }
   const route = command === "apply" ? "apply" : positionals.join(" ")
@@ -121,6 +123,8 @@ async function main(args: string[]): Promise<number> {
     const count = positiveNumber(values.count, "count")
     return writeResult(await discoverPackages({ catalog: readCatalog(root), date, limit, cursor, options: { registry, count } }, { fetch }), out)
   }
+  if (route === "discover images") return writeResult(await discoverImages({ catalog: readCatalog(root), date, limit, cursor,
+    options: { image: values.image } }, { fetch }), out)
   if (command === "discover" && file === "apps") {
     const store = APP_STORES.find((value) => value === values.store)
     const count = positiveNumber(values.count, "count")

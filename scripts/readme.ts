@@ -20,6 +20,7 @@ const ECOSYSTEMS = new Map([
   ["go", "Go"],
   ["ios-apps", "iPhone and iPad apps"],
   ["desktop-apps", "Desktop apps"],
+  ["docker-images", "Docker Official Images"],
   ["android-apps", "Android apps"],
   ["messaging", "Messaging"],
   ["npm", "npm"],
