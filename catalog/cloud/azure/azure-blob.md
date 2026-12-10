@@ -73,6 +73,13 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: tool/schannel
+    constraint: Azure Storage Windows TLS implementation for the public Blob service endpoint
+    basis: inferred
+    phase: runtime
+    usage: possible
+    source: https://learn.microsoft.com/en-us/azure/storage/common/transport-layer-security-configure-minimum-version
 ---
 
 Verify the negotiated group on the actual storage account endpoint.

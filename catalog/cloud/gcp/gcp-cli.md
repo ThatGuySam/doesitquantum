@@ -86,6 +86,13 @@ scopes:
         evaluation:
           status: unresolved
           note: The installation can select different Python builds and their SSL libraries.
+dependencies:
+  - target: runtime/python
+    constraint: gcloud CLI 595.0.0 x86-64 and Arm Linux distributions using their bundled CPython for outbound HTTPS
+    basis: inferred
+    phase: runtime
+    usage: possible
+    source: https://docs.cloud.google.com/sdk/docs/install-sdk
 ---
 
 Check the installed CLI interpreter and TLS build before treating SDK guarantees as gcloud guarantees.
