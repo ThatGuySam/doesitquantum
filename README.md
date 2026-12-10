@@ -21,6 +21,10 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 | [agent-base](catalog/npm/agent-base.md) | Signatures | ❓ → ➖ | The base class delegates socket creation to a subclass or caller-supplied connection function. |
+| 2026-12-10 | [agent-base](catalog/npm/agent-base.md) | Key exchange | ❓ → ➖ | The base class delegates socket creation to a subclass or caller-supplied connection function. |
+| 2026-12-10 | [cloud.google.com/go/compute/metadata](catalog/go/cloud.google.com/go/compute/metadata.md) | Signatures | ❓ → ➖ | The package sends plain HTTP to the instance metadata service in its documented configuration. |
+| 2026-12-10 | [cloud.google.com/go/compute/metadata](catalog/go/cloud.google.com/go/compute/metadata.md) | Key exchange | ❓ → ➖ | The package sends plain HTTP to the instance metadata service in its documented configuration. |
 | 2026-12-10 | [h2 &#40;Python&#41;](catalog/pypi/h2.md) | Signatures | ❓ → ➖ | The package implements HTTP/2 frames and protocol state in memory for an embedding application. |
 | 2026-12-10 | [h2 &#40;Python&#41;](catalog/pypi/h2.md) | Key exchange | ❓ → ➖ | The package implements HTTP/2 frames and protocol state in memory for an embedding application. |
 | 2026-12-10 | [github.com/emicklei/go-restful/v3](catalog/go/github.com/emicklei/go-restful/v3.md) | Signatures | ❓ → ➖ | The container dispatches requests passed to it through the hosting application’s HTTP handler. |
@@ -32,10 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-10 | [pycryptodomex](catalog/pypi/pycryptodomex.md) | Signatures | ❓ → ❌ | The library exposes PKCS&#35;1 RSA, ECDSA and EdDSA signature APIs. Applications select the algorithm a… |
 | 2026-12-10 | [oauthlib](catalog/pypi/oauthlib.md) | Signatures | ❓ → ❌ | OAuthlib implements OAuth 1 RSA request signing via PKCS&#35;1 v1.5. The application chooses the OAuth … |
 | 2026-12-10 | [xmlsec](catalog/pypi/xmlsec.md) | Signatures | ❓ → ❌ | Python xmlsec exposes RSA-SHA256 and ECDSA-SHA256 XML signature transforms. The linked XML Security… |
-| 2026-12-10 | [dnspython](catalog/pypi/dnspython.md) | Signatures | ❓ → 🔶 | Document optional ML-DSA-44 signature support for DNSSEC. |
-| 2026-12-10 | [drb](catalog/rubygems/drb.md) | Key exchange | ❓ → 🔶 | DRb 2.3.0 documents configuring X25519MLKEM768 through a supplied OpenSSL context. |
-| 2026-12-10 | [Litecoin](catalog/crypto/litecoin.md) | Key exchange | ❓ → ➖ | Document the mainnet node transport or wallet-to-node handshake. |
-| 2026-12-10 | [Dogecoin](catalog/crypto/dogecoin.md) | Key exchange | ❓ → ➖ | Document the mainnet node transport or wallet-to-node handshake. |
 
 <!-- END GENERATED: recent -->
 
@@ -126,7 +126,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [github.com/go-sql-driver/mysql](catalog/go/github.com/go-sql-driver/mysql.md) | ❌ | ❌ | ❓ | Review the package’s key exchange and signature paths where… |
 | [ring](catalog/crates/ring.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [hyper](catalog/crates/hyper.md) | 🟠 | 🟠 | ➖ | No public-key cryptography in the package’s documented role. |
-| [cloud.google.com/go/compute/metadata](catalog/go/cloud.google.com/go/compute/metadata.md) | ❓ | ❓ | ❓ | The metadata client sends HTTP requests to the Compute Engi… |
 | [drb](catalog/rubygems/drb.md) | 🔶 | 🔶 | ❓ | Distributed Ruby objects over TCP/UNIX sockets, with drb/ss… |
 | [werkzeug](catalog/pypi/werkzeug.md) | ❓ | ❓ | ❓ | The development server listens for HTTP requests and suppor… |
 | [google-api-core](catalog/pypi/google-api-core.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
@@ -396,6 +395,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [s2n-tls](catalog/crates/s2n-tls.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [sequoia-openpgp](catalog/crates/sequoia-openpgp.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [bitcoinj](catalog/crypto/bitcoinj.md) | ❓ | ❓ | ❌ | The ECKey signing path uses the Bitcoin curve and ECDSA. Th… |
+| [bitcoinjs-lib](catalog/crypto/bitcoinjs-lib.md) | ❌ | ➖ | ❌ | The reviewed PSBT paths accept classical Bitcoin signatures… |
 
 <!-- END GENERATED: infrastructure -->
 
@@ -492,7 +492,6 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [github.com/spf13/pflag](catalog/go/github.com/spf13/pflag.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [ring](catalog/crates/ring.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [hyper](catalog/crates/hyper.md) | 🟠 | 🟠 | ➖ | No public-key cryptography in the package’s documented role. |
-| [cloud.google.com/go/compute/metadata](catalog/go/cloud.google.com/go/compute/metadata.md) | ❓ | ❓ | ❓ | The metadata client sends HTTP requests to the Compute Engi… |
 | [drb](catalog/rubygems/drb.md) | 🔶 | 🔶 | ❓ | Distributed Ruby objects over TCP/UNIX sockets, with drb/ss… |
 | [rake](catalog/rubygems/rake.md) | ➖ | ➖ | ➖ | This tool helps compile or package software during a build. |
 | [bitflags](catalog/crates/bitflags.md) | ➖ | ➖ | ➖ | The crate expands macros that define bit flag types. |
@@ -594,6 +593,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [net-smtp](catalog/rubygems/net-smtp.md) | ❓ | ❓ | ❓ | SMTP client that opens connections; STARTTLS/SMTPS via Ruby… |
 | [ansi-styles](catalog/npm/ansi-styles.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [loofah](catalog/rubygems/loofah.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [thiserror-impl](catalog/crates/thiserror-impl.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [picomatch](catalog/npm/picomatch.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [strip-ansi](catalog/npm/strip-ansi.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [tslib](catalog/npm/tslib.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |

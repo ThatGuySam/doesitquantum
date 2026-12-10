@@ -5,11 +5,11 @@ description_source: null
 latest_known_version: v0.10.0
 latest_known_version_source: https://proxy.golang.org/cloud.google.com/go/compute/metadata/@latest
 latest_known_version_checked: 2026-12-09
-status_changed: 2026-12-09
+status_changed: 2026-12-10
 applicability:
-  value: applicable
-  reason_code: direct
-  reason: The metadata client sends HTTP requests to the Compute Engine metadata service.
+  value: not-applicable
+  reason_code: local-only
+  reason: The package sends plain HTTP to the instance metadata service in its documented configuration.
 aliases: []
 registry: go/cloud.google.com/go/compute/metadata
 id: cloud.google.com/go/compute/metadata
@@ -18,22 +18,32 @@ kind: package
 ecosystem: go
 vendor: null
 parent: null
-uses_public_key_crypto: indirect
+uses_public_key_crypto: no
 key_exchange:
-  status: unknown
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
-  sources: []
+  sources:
+    - url: https://raw.githubusercontent.com/googleapis/google-cloud-go/compute/metadata/v0.10.0/compute/metadata/metadata.go
+      title: Compute Engine Go metadata v0.10.0 request URL
+      published: null
+      accessed: 2026-12-10
+      quote: u := "http://" + host + "/computeMetadata/v1/" + suffix
 signatures:
-  status: unknown
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
-  sources: []
-summary: The metadata client sends HTTP requests to the Compute Engine metadata service.
+  sources:
+    - url: https://raw.githubusercontent.com/googleapis/google-cloud-go/compute/metadata/v0.10.0/compute/metadata/metadata.go
+      title: Compute Engine Go metadata v0.10.0 request URL
+      published: null
+      accessed: 2026-12-10
+      quote: u := "http://" + host + "/computeMetadata/v1/" + suffix
+summary: The Go metadata client constructs HTTP URLs for Compute Engine instance metadata requests.
 last_verified: 2026-12-10
-confidence: unverified
+confidence: primary
 upstream_url: https://github.com/googleapis/google-cloud-go
 dependencies:
   - target: go/github.com/google/go-cmp
@@ -48,4 +58,4 @@ dependencies:
     basis: declared
 ---
 
-The metadata client sends HTTP requests to the Compute Engine metadata service.
+The Go metadata client constructs HTTP URLs for Compute Engine instance metadata requests.
