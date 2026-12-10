@@ -128,6 +128,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+distributions:
+  - platform: macos
+    store: mac-app-store
+    id: "1475387142"
+    url: https://apps.apple.com/us/app/tailscale/id1475387142?platform=mac
+registry: mac-app-store/1475387142
 ---
 
 Tailscale reports that v1.106.3 uses ML-KEM-768 by default for WireGuard key exchange when both peers support it.

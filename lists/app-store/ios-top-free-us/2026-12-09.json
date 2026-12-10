@@ -1,0 +1,707 @@
+{
+  "feed_url": "https://rss.marketingtools.apple.com/api/v2/us/apps/top-free/100/apps.json",
+  "retrieved_at": "2026-12-10T02:14:59.135Z",
+  "sha256": "226bbdbcc6211e61540d7c83713e76ba0b19cd7b04236bd93ec3a92d6f23eaa1",
+  "items": [
+    {
+      "rank": 1,
+      "track_id": "6753807741",
+      "bundle_id": "com.fireapps.marquis.YapExperience",
+      "name": "frenzy - friends only",
+      "catalog_key": "ios-apps/com.fireapps.marquis.yapexperience"
+    },
+    {
+      "rank": 2,
+      "track_id": "6760173601",
+      "bundle_id": "com.facebook.hatch",
+      "name": "Muse from Meta",
+      "catalog_key": "ios-apps/com.facebook.hatch"
+    },
+    {
+      "rank": 3,
+      "track_id": "6741796873",
+      "bundle_id": "com.ss.iphone.ugc.tiktok.pro",
+      "name": "TikTok Pro - Events",
+      "catalog_key": "ios-apps/com.ss.iphone.ugc.tiktok.pro"
+    },
+    {
+      "rank": 4,
+      "track_id": "6448311069",
+      "bundle_id": "com.openai.chat",
+      "name": "ChatGPT",
+      "catalog_key": "ios-apps/com.openai.chat"
+    },
+    {
+      "rank": 5,
+      "track_id": "632064380",
+      "bundle_id": "lt.manodrabuziai.fr",
+      "name": "Vinted: Pre-loved marketplace",
+      "catalog_key": "ios-apps/lt.manodrabuziai.fr"
+    },
+    {
+      "rank": 6,
+      "track_id": "686449807",
+      "bundle_id": "ph.telegra.Telegraph",
+      "name": "Telegram Messenger",
+      "catalog_key": "ios-apps/ph.telegra.telegraph"
+    },
+    {
+      "rank": 7,
+      "track_id": "6767364919",
+      "bundle_id": "gov.trumpaccounts.release.GoldenEagle",
+      "name": "Trump Accounts: Official App",
+      "catalog_key": "ios-apps/gov.trumpaccounts.release.goldeneagle"
+    },
+    {
+      "rank": 8,
+      "track_id": "6473753684",
+      "bundle_id": "com.anthropic.claude",
+      "name": "Claude by Anthropic",
+      "catalog_key": "ios-apps/com.anthropic.claude"
+    },
+    {
+      "rank": 9,
+      "track_id": "1223471316",
+      "bundle_id": "com.jadedlabs.arrive",
+      "name": "Shop: Track, Pay, Discover",
+      "catalog_key": "ios-apps/com.jadedlabs.arrive"
+    },
+    {
+      "rank": 10,
+      "track_id": "6477489729",
+      "bundle_id": "com.google.gemini",
+      "name": "Google Gemini",
+      "catalog_key": "ios-apps/com.google.gemini"
+    },
+    {
+      "rank": 11,
+      "track_id": "6754134922",
+      "bundle_id": "com.ss.iphone.ttmd.video",
+      "name": "PineDrama - Short Dramas",
+      "catalog_key": "ios-apps/com.ss.iphone.ttmd.video"
+    },
+    {
+      "rank": 12,
+      "track_id": "6760536822",
+      "bundle_id": "com.health100.h100.app",
+      "name": "Health100",
+      "catalog_key": "ios-apps/com.health100.h100.app"
+    },
+    {
+      "rank": 13,
+      "track_id": "983156458",
+      "bundle_id": "com.microsoft.azureauthenticator",
+      "name": "Microsoft Authenticator",
+      "catalog_key": "ios-apps/com.microsoft.azureauthenticator"
+    },
+    {
+      "rank": 14,
+      "track_id": "284815942",
+      "bundle_id": "com.google.GoogleMobile",
+      "name": "Google",
+      "catalog_key": "ios-apps/com.google.googlemobile"
+    },
+    {
+      "rank": 15,
+      "track_id": "1500855883",
+      "bundle_id": "com.lemon.lvoverseas",
+      "name": "CapCut: Video & Photo Editor",
+      "catalog_key": "ios-apps/com.lemon.lvoverseas"
+    },
+    {
+      "rank": 16,
+      "track_id": "6446901002",
+      "bundle_id": "com.burbn.barcelona",
+      "name": "Threads",
+      "catalog_key": "ios-apps/com.burbn.barcelona"
+    },
+    {
+      "rank": 17,
+      "track_id": "422689480",
+      "bundle_id": "com.google.Gmail",
+      "name": "Gmail - Email by Google",
+      "catalog_key": "ios-apps/com.google.gmail"
+    },
+    {
+      "rank": 18,
+      "track_id": "310633997",
+      "bundle_id": "net.whatsapp.WhatsApp",
+      "name": "WhatsApp",
+      "catalog_key": "ios-apps/net.whatsapp.whatsapp"
+    },
+    {
+      "rank": 19,
+      "track_id": "835599320",
+      "bundle_id": "com.zhiliaoapp.musically",
+      "name": "TikTok - Videos, Shop & LIVE",
+      "catalog_key": "ios-apps/com.zhiliaoapp.musically"
+    },
+    {
+      "rank": 20,
+      "track_id": "1488269261",
+      "bundle_id": "com.whatnot",
+      "name": "Whatnot: Shop, Sell, Connect",
+      "catalog_key": "ios-apps/com.whatnot"
+    },
+    {
+      "rank": 21,
+      "track_id": "1641486558",
+      "bundle_id": "com.einnovation.temu",
+      "name": "Temu: Shop Like a Billionaire",
+      "catalog_key": "ios-apps/com.einnovation.temu"
+    },
+    {
+      "rank": 22,
+      "track_id": "535886823",
+      "bundle_id": "com.google.chrome.ios",
+      "name": "Google Chrome",
+      "catalog_key": "ios-apps/com.google.chrome.ios"
+    },
+    {
+      "rank": 23,
+      "track_id": "1113153706",
+      "bundle_id": "com.microsoft.skype.teams",
+      "name": "Microsoft Teams",
+      "catalog_key": "ios-apps/com.microsoft.skype.teams"
+    },
+    {
+      "rank": 24,
+      "track_id": "6768240254",
+      "bundle_id": "com.vlv.kukufm.freedrama",
+      "name": "FreeDrama: Watch Short Stories",
+      "catalog_key": "ios-apps/com.vlv.kukufm.freedrama"
+    },
+    {
+      "rank": 25,
+      "track_id": "407558537",
+      "bundle_id": "com.capitalone.enterprisemobilebanking",
+      "name": "Capital One Mobile",
+      "catalog_key": "ios-apps/com.capitalone.enterprisemobilebanking"
+    },
+    {
+      "rank": 26,
+      "track_id": "585027354",
+      "bundle_id": "com.google.Maps",
+      "name": "Google Maps",
+      "catalog_key": "ios-apps/com.google.maps"
+    },
+    {
+      "rank": 27,
+      "track_id": "338137227",
+      "bundle_id": "com.walmart.electronics",
+      "name": "Walmart: Shopping & Savings",
+      "catalog_key": "ios-apps/com.walmart.electronics"
+    },
+    {
+      "rank": 28,
+      "track_id": "333903271",
+      "bundle_id": "com.atebits.Tweetie2",
+      "name": "X",
+      "catalog_key": "ios-apps/com.atebits.tweetie2"
+    },
+    {
+      "rank": 29,
+      "track_id": "1089294040",
+      "bundle_id": "com.wikibuy.prod.main",
+      "name": "Capital One Shopping: Save Now",
+      "catalog_key": "ios-apps/com.wikibuy.prod.main"
+    },
+    {
+      "rank": 30,
+      "track_id": "1605170923",
+      "bundle_id": "com.gowish.app",
+      "name": "GoWish - Your Digital Wishlist",
+      "catalog_key": "ios-apps/com.gowish.app"
+    },
+    {
+      "rank": 31,
+      "track_id": "518684914",
+      "bundle_id": "com.garageitaly.garage",
+      "name": "Depop - Buy & Sell Clothes",
+      "catalog_key": "ios-apps/com.garageitaly.garage"
+    },
+    {
+      "rank": 32,
+      "track_id": "297606951",
+      "bundle_id": "com.amazon.Amazon",
+      "name": "Amazon Shopping",
+      "catalog_key": "ios-apps/com.amazon.amazon"
+    },
+    {
+      "rank": 33,
+      "track_id": "389801252",
+      "bundle_id": "com.burbn.instagram",
+      "name": "Instagram",
+      "catalog_key": "ios-apps/com.burbn.instagram"
+    },
+    {
+      "rank": 34,
+      "track_id": "1632713844",
+      "bundle_id": "com.kalshi.mobile",
+      "name": "Kalshi: Trade Sports & Events",
+      "catalog_key": "ios-apps/com.kalshi.mobile"
+    },
+    {
+      "rank": 35,
+      "track_id": "932493382",
+      "bundle_id": "com.revolut.revolut",
+      "name": "Revolut: send, spend, and save",
+      "catalog_key": "ios-apps/com.revolut.revolut"
+    },
+    {
+      "rank": 36,
+      "track_id": "324684580",
+      "bundle_id": "com.spotify.client",
+      "name": "Spotify: Music and Podcasts",
+      "catalog_key": "ios-apps/com.spotify.client"
+    },
+    {
+      "rank": 37,
+      "track_id": "932002377",
+      "bundle_id": "com.meetrixonline.DrawNamesUS",
+      "name": "Drawnames | Secret Santa app",
+      "catalog_key": "ios-apps/com.meetrixonline.drawnamesus"
+    },
+    {
+      "rank": 38,
+      "track_id": "382952264",
+      "bundle_id": "com.epic.mychart",
+      "name": "MyChart",
+      "catalog_key": "ios-apps/com.epic.mychart"
+    },
+    {
+      "rank": 39,
+      "track_id": "284882215",
+      "bundle_id": "com.facebook.Facebook",
+      "name": "Facebook",
+      "catalog_key": "ios-apps/com.facebook.facebook"
+    },
+    {
+      "rank": 40,
+      "track_id": "1064216828",
+      "bundle_id": "com.reddit.Reddit",
+      "name": "Reddit",
+      "catalog_key": "ios-apps/com.reddit.reddit"
+    },
+    {
+      "rank": 41,
+      "track_id": "544007664",
+      "bundle_id": "com.google.ios.youtube",
+      "name": "YouTube",
+      "catalog_key": "ios-apps/com.google.ios.youtube"
+    },
+    {
+      "rank": 42,
+      "track_id": "719972451",
+      "bundle_id": "doordash.DoorDashConsumer",
+      "name": "DoorDash: Food, Grocery, More",
+      "catalog_key": "ios-apps/doordash.doordashconsumer"
+    },
+    {
+      "rank": 43,
+      "track_id": "309735670",
+      "bundle_id": "com.indeed.JobSearch",
+      "name": "Indeed Job Search",
+      "catalog_key": "ios-apps/com.indeed.jobsearch"
+    },
+    {
+      "rank": 44,
+      "track_id": "283646709",
+      "bundle_id": "com.yourcompany.PPClient",
+      "name": "PayPal - Pay, Send, Save",
+      "catalog_key": "ios-apps/com.yourcompany.ppclient"
+    },
+    {
+      "rank": 45,
+      "track_id": "1673567402",
+      "bundle_id": "de.rewards.app",
+      "name": "Freecash - Get Rewarded",
+      "catalog_key": "ios-apps/de.rewards.app"
+    },
+    {
+      "rank": 46,
+      "track_id": "546505307",
+      "bundle_id": "us.zoom.videomeetings",
+      "name": "Zoom Workplace",
+      "catalog_key": "ios-apps/us.zoom.videomeetings"
+    },
+    {
+      "rank": 47,
+      "track_id": "368677368",
+      "bundle_id": "com.ubercab.UberClient",
+      "name": "Uber - Rides, Eats, Hotels",
+      "catalog_key": "ios-apps/com.ubercab.uberclient"
+    },
+    {
+      "rank": 48,
+      "track_id": "1494523953",
+      "bundle_id": "com.onefinance.one",
+      "name": "OnePay – Mobile Banking",
+      "catalog_key": "ios-apps/com.onefinance.one"
+    },
+    {
+      "rank": 49,
+      "track_id": "711923939",
+      "bundle_id": "com.squareup.cash",
+      "name": "Cash App",
+      "catalog_key": "ios-apps/com.squareup.cash"
+    },
+    {
+      "rank": 50,
+      "track_id": "507874739",
+      "bundle_id": "com.google.Drive",
+      "name": "Google Drive",
+      "catalog_key": "ios-apps/com.google.drive"
+    },
+    {
+      "rank": 51,
+      "track_id": "6670324846",
+      "bundle_id": "ai.x.GrokApp",
+      "name": "Grok",
+      "catalog_key": "ios-apps/ai.x.grokapp"
+    },
+    {
+      "rank": 52,
+      "track_id": "6472232952",
+      "bundle_id": "sto.koupon",
+      "name": "Koupon: Promo Codes & Deals",
+      "catalog_key": "ios-apps/sto.koupon"
+    },
+    {
+      "rank": 53,
+      "track_id": "922103212",
+      "bundle_id": "com.mcdonalds.gma",
+      "name": "McDonald's",
+      "catalog_key": "ios-apps/com.mcdonalds.gma"
+    },
+    {
+      "rank": 54,
+      "track_id": "1111876388",
+      "bundle_id": "com.tmobile.tuesdays",
+      "name": "T-Life",
+      "catalog_key": "ios-apps/com.tmobile.tuesdays"
+    },
+    {
+      "rank": 55,
+      "track_id": "351727428",
+      "bundle_id": "net.kortina.labs.Venmo",
+      "name": "Venmo",
+      "catalog_key": "ios-apps/net.kortina.labs.venmo"
+    },
+    {
+      "rank": 56,
+      "track_id": "429047995",
+      "bundle_id": "pinterest",
+      "name": "Pinterest",
+      "catalog_key": "ios-apps/pinterest"
+    },
+    {
+      "rank": 57,
+      "track_id": "842842640",
+      "bundle_id": "com.google.Docs",
+      "name": "Google Docs",
+      "catalog_key": "ios-apps/com.google.docs"
+    },
+    {
+      "rank": 58,
+      "track_id": "297430070",
+      "bundle_id": "com.target.Target",
+      "name": "Target: Shop. Style. Save.",
+      "catalog_key": "ios-apps/com.target.target"
+    },
+    {
+      "rank": 59,
+      "track_id": "6738967378",
+      "bundle_id": "com.burbn.basel",
+      "name": "Edits: Video Editor",
+      "catalog_key": "ios-apps/com.burbn.basel"
+    },
+    {
+      "rank": 60,
+      "track_id": "6762023973",
+      "bundle_id": "com.7brew.loyalty.app",
+      "name": "7 Brew Coffee",
+      "catalog_key": "ios-apps/com.7brew.loyalty.app"
+    },
+    {
+      "rank": 61,
+      "track_id": "388497605",
+      "bundle_id": "com.google.Authenticator",
+      "name": "Google Authenticator",
+      "catalog_key": "ios-apps/com.google.authenticator"
+    },
+    {
+      "rank": 62,
+      "track_id": "1662982304",
+      "bundle_id": "com.partiful.partiful",
+      "name": "Partiful: Party Invite Maker",
+      "catalog_key": "ios-apps/com.partiful.partiful"
+    },
+    {
+      "rank": 63,
+      "track_id": "1370293473",
+      "bundle_id": "mobi.mobilejump.freevpn",
+      "name": "VPN - Super Unlimited Proxy",
+      "catalog_key": "ios-apps/mobi.mobilejump.freevpn"
+    },
+    {
+      "rank": 64,
+      "track_id": "951937596",
+      "bundle_id": "com.microsoft.Office.Outlook",
+      "name": "Microsoft Outlook",
+      "catalog_key": "ios-apps/com.microsoft.office.outlook"
+    },
+    {
+      "rank": 65,
+      "track_id": "488818252",
+      "bundle_id": "com.engauge.Chick-fil-A",
+      "name": "Chick-fil-A",
+      "catalog_key": "ios-apps/com.engauge.chick-fil-a"
+    },
+    {
+      "rank": 66,
+      "track_id": "6596771144",
+      "bundle_id": "link.socialai.app",
+      "name": "status - sims but social media",
+      "catalog_key": "ios-apps/link.socialai.app"
+    },
+    {
+      "rank": 67,
+      "track_id": "545519333",
+      "bundle_id": "com.amazon.aiv.AIVApp",
+      "name": "Amazon Prime Video",
+      "catalog_key": "ios-apps/com.amazon.aiv.aivapp"
+    },
+    {
+      "rank": 68,
+      "track_id": "1115120118",
+      "bundle_id": "com.klarna.app",
+      "name": "Klarna: Smarter everyday money",
+      "catalog_key": "ios-apps/com.klarna.app"
+    },
+    {
+      "rank": 69,
+      "track_id": "985746746",
+      "bundle_id": "com.hammerandchisel.discord",
+      "name": "Discord - Talk, Play, Hang Out",
+      "catalog_key": "ios-apps/com.hammerandchisel.discord"
+    },
+    {
+      "rank": 70,
+      "track_id": "897446215",
+      "bundle_id": "com.canva.canvaeditor",
+      "name": "Canva: AI Video & Photo Editor",
+      "catalog_key": "ios-apps/com.canva.canvaeditor"
+    },
+    {
+      "rank": 71,
+      "track_id": "6751921248",
+      "bundle_id": "com.triumpharcade.tcg",
+      "name": "Rips by Triumph",
+      "catalog_key": "ios-apps/com.triumpharcade.tcg"
+    },
+    {
+      "rank": 72,
+      "track_id": "447188370",
+      "bundle_id": "com.toyopagroup.picaboo",
+      "name": "Snapchat",
+      "catalog_key": "ios-apps/com.toyopagroup.picaboo"
+    },
+    {
+      "rank": 73,
+      "track_id": "384830320",
+      "bundle_id": "com.life360.safetymap",
+      "name": "Life360: Family Safety & GPS",
+      "catalog_key": "ios-apps/com.life360.safetymap"
+    },
+    {
+      "rank": 74,
+      "track_id": "336377331",
+      "bundle_id": "com.ups.m.iphone",
+      "name": "UPS",
+      "catalog_key": "ios-apps/com.ups.m.iphone"
+    },
+    {
+      "rank": 75,
+      "track_id": "530168168",
+      "bundle_id": "com.cbsvideo.app",
+      "name": "Paramount+",
+      "catalog_key": "ios-apps/com.cbsvideo.app"
+    },
+    {
+      "rank": 76,
+      "track_id": "282614216",
+      "bundle_id": "com.ebay.iphone",
+      "name": "eBay online shopping & selling",
+      "catalog_key": "ios-apps/com.ebay.iphone"
+    },
+    {
+      "rank": 77,
+      "track_id": "444553167",
+      "bundle_id": "com.adp.adpmobile",
+      "name": "ADP Mobile Solutions",
+      "catalog_key": "ios-apps/com.adp.adpmobile"
+    },
+    {
+      "rank": 78,
+      "track_id": "1058959277",
+      "bundle_id": "com.ubercab.UberEats",
+      "name": "Uber Eats: Food & Groceries",
+      "catalog_key": "ios-apps/com.ubercab.ubereats"
+    },
+    {
+      "rank": 79,
+      "track_id": "1451754591",
+      "bundle_id": "com.doordash.dasher",
+      "name": "DoorDash - Dasher",
+      "catalog_key": "ios-apps/com.doordash.dasher"
+    },
+    {
+      "rank": 80,
+      "track_id": "500003565",
+      "bundle_id": "com.ticketmaster.ios.TicketmasterApp",
+      "name": "Ticketmaster－Buy, Sell Tickets",
+      "catalog_key": "ios-apps/com.ticketmaster.ios.ticketmasterapp"
+    },
+    {
+      "rank": 81,
+      "track_id": "314855255",
+      "bundle_id": "com.bestbuy.buyphone",
+      "name": "Best Buy: Tech Deals & Savings",
+      "catalog_key": "ios-apps/com.bestbuy.buyphone"
+    },
+    {
+      "rank": 82,
+      "track_id": "477128284",
+      "bundle_id": "com.etsy.etsyforios",
+      "name": "Etsy: Shop from Real People",
+      "catalog_key": "ios-apps/com.etsy.etsyforios"
+    },
+    {
+      "rank": 83,
+      "track_id": "1483998235",
+      "bundle_id": "com.walmart.sparkdriver",
+      "name": "Spark Driver",
+      "catalog_key": "ios-apps/com.walmart.sparkdriver"
+    },
+    {
+      "rank": 84,
+      "track_id": "298867247",
+      "bundle_id": "com.chase",
+      "name": "Chase Mobile®: Bank & Invest",
+      "catalog_key": "ios-apps/com.chase"
+    },
+    {
+      "rank": 85,
+      "track_id": "570060128",
+      "bundle_id": "com.duolingo.DuolingoMobile",
+      "name": "Duolingo: Learn Languages",
+      "catalog_key": "ios-apps/com.duolingo.duolingomobile"
+    },
+    {
+      "rank": 86,
+      "track_id": "586447913",
+      "bundle_id": "com.microsoft.Office.Word",
+      "name": "Microsoft Word",
+      "catalog_key": "ios-apps/com.microsoft.office.word"
+    },
+    {
+      "rank": 87,
+      "track_id": "836215269",
+      "bundle_id": "com.1debit.ChimeProdApp",
+      "name": "Chime® – Mobile Banking",
+      "catalog_key": "ios-apps/com.1debit.chimeprodapp"
+    },
+    {
+      "rank": 88,
+      "track_id": "962194608",
+      "bundle_id": "com.google.photos",
+      "name": "Google Photos: Backup & Edit",
+      "catalog_key": "ios-apps/com.google.photos"
+    },
+    {
+      "rank": 89,
+      "track_id": "497387361",
+      "bundle_id": "com.tacobell.ARgame",
+      "name": "Taco Bell Fast Food & Delivery",
+      "catalog_key": "ios-apps/com.tacobell.argame"
+    },
+    {
+      "rank": 90,
+      "track_id": "6670251421",
+      "bundle_id": "com.lastbrand.quince",
+      "name": "Quince: Luxury Essentials",
+      "catalog_key": "ios-apps/com.lastbrand.quince"
+    },
+    {
+      "rank": 91,
+      "track_id": "1558240027",
+      "bundle_id": "com.facebook.stellaapp",
+      "name": "Meta AI",
+      "catalog_key": "ios-apps/com.facebook.stellaapp"
+    },
+    {
+      "rank": 92,
+      "track_id": "535509415",
+      "bundle_id": "com.costco.costco",
+      "name": "Costco",
+      "catalog_key": "ios-apps/com.costco.costco"
+    },
+    {
+      "rank": 93,
+      "track_id": "6449206831",
+      "bundle_id": "com.localaiapp.bloom",
+      "name": "Scoopz: Your People Your Video",
+      "catalog_key": "ios-apps/com.localaiapp.bloom"
+    },
+    {
+      "rank": 94,
+      "track_id": "1017492454",
+      "bundle_id": "com.google.ios.youtubemusic",
+      "name": "YouTube Music",
+      "catalog_key": "ios-apps/com.google.ios.youtubemusic"
+    },
+    {
+      "rank": 95,
+      "track_id": "842849113",
+      "bundle_id": "com.google.Sheets",
+      "name": "Google Sheets",
+      "catalog_key": "ios-apps/com.google.sheets"
+    },
+    {
+      "rank": 96,
+      "track_id": "1043837948",
+      "bundle_id": "com.ouraring.oura",
+      "name": "Oura",
+      "catalog_key": "ios-apps/com.ouraring.oura"
+    },
+    {
+      "rank": 97,
+      "track_id": "967040652",
+      "bundle_id": "com.affirm.recharge",
+      "name": "Affirm: Buy now, pay over time",
+      "catalog_key": "ios-apps/com.affirm.recharge"
+    },
+    {
+      "rank": 98,
+      "track_id": "1510944943",
+      "bundle_id": "com.codeway.cleanerplus",
+      "name": "Cleanup: Phone Storage Cleaner",
+      "catalog_key": "ios-apps/com.codeway.cleanerplus"
+    },
+    {
+      "rank": 99,
+      "track_id": "6745274862",
+      "bundle_id": "com.dealseekorg.dealseek",
+      "name": "DealSeek: Coupons & Discounts",
+      "catalog_key": "ios-apps/com.dealseekorg.dealseek"
+    },
+    {
+      "rank": 100,
+      "track_id": "436672029",
+      "bundle_id": "com.alibaba.iAliexpress",
+      "name": "AliExpress - Shopping App",
+      "catalog_key": "ios-apps/com.alibaba.ialiexpress"
+    }
+  ]
+}

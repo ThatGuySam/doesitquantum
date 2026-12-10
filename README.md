@@ -75,26 +75,26 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Name | Status | Key exchange | Signatures | Reason |
 | --- | --- | --- | --- | --- |
-| [1Password](catalog/tool/1password.md) | ✅ | ✅ | ❌ | Web-app TLS uses hybrid ML-KEM with classical certificates;… |
-| [age](catalog/tool/age.md) | ✅ | ✅ | ➖ | Use age-inspect to check existing ciphertext and re-encrypt… |
-| [Bitwarden](catalog/tool/bitwarden.md) | ❌ | ❌ | ✅ | Check the account encryption version when evaluating vault … |
-| [Brave Browser](catalog/tool/brave.md) | ✅ | ✅ | ❓ | Check the embedded Chromium revision and the negotiated gro… |
-| [Google Chrome](catalog/tool/chrome.md) | ✅ | ✅ | 🔶 | Check the TLS group separately from the browser’s certifica… |
-| [curl / libcurl](catalog/tool/curl.md) | 🟠 | 🟠 | ❓ | Read curl -V to identify the TLS backend before assigning a… |
-| [Microsoft Edge](catalog/tool/edge.md) | ✅ | ✅ | ❓ | Check Edge policy and version independently of the Windows … |
-| [Ente Photos &#40;album casting&#41;](catalog/tool/ente-cast.md) | ✅ | ✅ | ❓ | When you cast an album, updated Ente software automatically… |
-| [Mozilla Firefox](catalog/tool/firefox.md) | ✅ | ✅ | ❓ | Check the Firefox version, platform and transport. |
-| [Git &#40;HTTPS transport&#41;](catalog/tool/git.md) | ❓ | ❓ | ❓ | Distinguish HTTPS from SSH remotes and commit signatures. |
-| [GnuPG](catalog/tool/gnupg.md) | 🔶 | 🔶 | 🔶 | Check the actual recipient subkey and OpenPGP profile. |
-| [OpenSSH client](catalog/tool/openssh-client.md) | ✅ | ✅ | 🔶 | Check both the selected host key algorithm and the SSH key … |
-| [PuTTY](catalog/tool/putty.md) | ✅ | ✅ | ❌ | Check the saved session’s SSH key-exchange order. |
-| [Safari](catalog/tool/safari.md) | ✅ | ✅ | ❓ | Check the underlying OS when Safari and macOS carry differe… |
-| [Tectia SSH Client &#40;Quantum Safe Edition&#41;](catalog/tool/tectia-quantum-safe-client.md) | ✅ | ✅ | ❓ | The Quantum Safe Edition client ranks hybrid exchanges ahea… |
-| [Termius](catalog/tool/termius.md) | ✅ | ✅ | 🔶 | Termius automatically negotiates hybrid SSH key exchange wi… |
-| [GNU Wget](catalog/tool/wget.md) | ❓ | ❓ | ❓ | Read wget --version and check the linked TLS library. |
-| [WinSCP &#40;SFTP and SCP&#41;](catalog/tool/winscp.md) | ✅ | ✅ | ❌ | In a new SSH session, WinSCP prefers a hybrid key exchange … |
-| [YubiKey](catalog/tool/yubikey.md) | ❌ | ❌ | ❌ | Check the device generation and PIV or FIDO application bef… |
-| [ExpressVPN &#40;Lightway and WireGuard&#41;](catalog/vpn/expressvpn.md) | ✅ | ✅ | ❓ | ExpressVPN uses hybrid key exchange for device-to-server tu… |
+| [frenzy - friends only](catalog/ios-apps/com.fireapps.marquis.yapexperience.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Muse from Meta](catalog/ios-apps/com.facebook.hatch.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [TikTok Pro - Events](catalog/ios-apps/com.ss.iphone.ugc.tiktok.pro.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [ChatGPT](catalog/ios-apps/com.openai.chat.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Vinted: Pre-loved marketplace](catalog/ios-apps/lt.manodrabuziai.fr.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Telegram Messenger](catalog/ios-apps/ph.telegra.telegraph.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Trump Accounts: Official App](catalog/ios-apps/gov.trumpaccounts.release.goldeneagle.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Claude by Anthropic](catalog/ios-apps/com.anthropic.claude.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Shop: Track, Pay, Discover](catalog/ios-apps/com.jadedlabs.arrive.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Google Gemini](catalog/ios-apps/com.google.gemini.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [PineDrama - Short Dramas](catalog/ios-apps/com.ss.iphone.ttmd.video.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Health100](catalog/ios-apps/com.health100.h100.app.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Microsoft Authenticator](catalog/ios-apps/com.microsoft.azureauthenticator.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Google](catalog/ios-apps/com.google.googlemobile.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [CapCut: Video &#38; Photo Editor](catalog/ios-apps/com.lemon.lvoverseas.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Threads](catalog/ios-apps/com.burbn.barcelona.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Gmail - Email by Google](catalog/ios-apps/com.google.gmail.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [WhatsApp &#40;iOS&#41;](catalog/ios-apps/net.whatsapp.whatsapp.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [TikTok - Videos, Shop &#38; LIVE](catalog/ios-apps/com.zhiliaoapp.musically.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Whatnot: Shop, Sell, Connect](catalog/ios-apps/com.whatnot.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 
 <!-- END GENERATED: apps -->
 
@@ -141,6 +141,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [psycopg-binary](catalog/pypi/psycopg-binary.md) | ❓ | ❓ | ❓ | C optimisation package for psycopg 3 bundling libpq, which … |
 | [byebug](catalog/rubygems/byebug.md) | ❓ | ❓ | ❓ | Debugger that also offers a remote debugging server/client … |
 | [rubygems-update](catalog/rubygems/rubygems-update.md) | ❓ | ❓ | 🔶 | Check the recorded algorithm, minimum version and provider … |
+| [Network.framework / URLSession](catalog/tool/network-framework.md) | ✅ | ✅ | ❓ | Use Apple’s system networking APIs on the 26 releases. |
 | [net-ssh](catalog/rubygems/net-ssh.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [hf-xet](catalog/pypi/hf-xet.md) | ❓ | ❓ | ❓ | The package uploads and downloads data from Hugging Face Xe… |
 | [github.com/dgrijalva/jwt-go](catalog/go/github.com/dgrijalva/jwt-go.md) | ❌ | ➖ | ❌ | Check JWT signature algorithm selection where this dependen… |
@@ -383,7 +384,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [libsodium](catalog/tool/libsodium.md) | 🔶 | 🔶 | ❌ | Changing the libsodium version alone does not change the cr… |
 | [libssh](catalog/tool/libssh.md) | ✅ | ✅ | ❌ | libssh 0.12.0 prefers hybrid post-quantum key exchange when… |
 | [Mbed TLS](catalog/tool/mbedtls.md) | ❓ | ❓ | 🔶 | Distinguish firmware verification from TLS certificate auth… |
-| [Network.framework / URLSession](catalog/tool/network-framework.md) | ✅ | ✅ | ❓ | Use Apple’s system networking APIs on the 26 releases. |
 | [NSS](catalog/tool/nss.md) | ✅ | ✅ | 🔶 | Check NSS defaults separately from Firefox preferences. |
 | [OpenPGP](catalog/tool/openpgp.md) | 🔶 | 🔶 | 🔶 | Choose a supported PQ recipient key and signing key separat… |
 | [OpenSSH client](catalog/tool/openssh-client.md) | ✅ | ✅ | 🔶 | Check both the selected host key algorithm and the SSH key … |
@@ -660,7 +660,9 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 - [Algorithms and standards](docs/catalog/standard.md) · 21
 - [Cloud](docs/catalog/cloud.md) · 98
 - [Cryptocurrency](docs/catalog/crypto.md) · 34
+- [Desktop apps](docs/catalog/desktop-apps.md) · 71
 - [Go](docs/catalog/go.md) · 289
+- [iPhone and iPad apps](docs/catalog/ios-apps.md) · 123
 - [Messaging](docs/catalog/messaging.md) · 7
 - [npm](docs/catalog/npm.md) · 241
 - [Operating systems](docs/catalog/os.md) · 16

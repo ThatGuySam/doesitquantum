@@ -92,6 +92,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+distributions:
+  - platform: macos
+    store: mac-app-store
+    id: "1352778147"
+    url: https://apps.apple.com/us/app/bitwarden/id1352778147?platform=mac
+registry: mac-app-store/1352778147
 ---
 
 Check the account encryption version when evaluating vault signing and sharing.

@@ -104,6 +104,12 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+distributions:
+  - platform: macos
+    store: mac-app-store
+    id: "1451685025"
+    url: https://apps.apple.com/us/app/wireguard/id1451685025?platform=mac
+registry: mac-app-store/1451685025
 ---
 
 A securely provisioned 256-bit PSK supplements the stock Curve25519 handshake.

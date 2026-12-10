@@ -1,0 +1,693 @@
+{
+  "feed_url": "https://itunes.apple.com/us/rss/topfreemacapps/limit=100/json",
+  "retrieved_at": "2026-12-10T02:15:09.320Z",
+  "sha256": "2bd352e05e73c0e2b9491bc5daf392f0fe8d6efef8eb30e0ab7112bc20c7c251",
+  "items": [
+    {
+      "rank": 1,
+      "track_id": "310633997",
+      "bundle_id": "net.whatsapp.WhatsApp",
+      "name": "WhatsApp",
+      "catalog_key": "desktop-apps/whatsapp"
+    },
+    {
+      "rank": 2,
+      "track_id": "462054704",
+      "bundle_id": "com.microsoft.Word",
+      "name": "Microsoft Word",
+      "catalog_key": "desktop-apps/microsoft-word"
+    },
+    {
+      "rank": 3,
+      "track_id": "462062816",
+      "bundle_id": "com.microsoft.Powerpoint",
+      "name": "Microsoft PowerPoint",
+      "catalog_key": "desktop-apps/microsoft-powerpoint"
+    },
+    {
+      "rank": 4,
+      "track_id": "1500855883",
+      "bundle_id": "com.lemon.lvoverseas",
+      "name": "CapCut: Video & Photo Editor",
+      "catalog_key": "desktop-apps/capcut-video-photo-editor"
+    },
+    {
+      "rank": 5,
+      "track_id": "462058435",
+      "bundle_id": "com.microsoft.Excel",
+      "name": "Microsoft Excel",
+      "catalog_key": "desktop-apps/microsoft-excel"
+    },
+    {
+      "rank": 6,
+      "track_id": "545519333",
+      "bundle_id": "com.amazon.aiv.AIVApp",
+      "name": "Amazon Prime Video",
+      "catalog_key": "desktop-apps/amazon-prime-video"
+    },
+    {
+      "rank": 7,
+      "track_id": "985367838",
+      "bundle_id": "com.microsoft.Outlook",
+      "name": "Microsoft Outlook",
+      "catalog_key": "desktop-apps/microsoft-outlook"
+    },
+    {
+      "rank": 8,
+      "track_id": "897446215",
+      "bundle_id": "com.canva.canvaeditor",
+      "name": "Canva: AI Video & Photo Editor",
+      "catalog_key": "desktop-apps/canva-ai-video-photo-editor"
+    },
+    {
+      "rank": 9,
+      "track_id": "1477110326",
+      "bundle_id": "com.wikibuy.mac-app",
+      "name": "Capital One Shopping Extension",
+      "catalog_key": "desktop-apps/capital-one-shopping-extension"
+    },
+    {
+      "rank": 10,
+      "track_id": "497799835",
+      "bundle_id": "com.apple.dt.Xcode",
+      "name": "Xcode",
+      "catalog_key": "desktop-apps/xcode"
+    },
+    {
+      "rank": 11,
+      "track_id": "1474276998",
+      "bundle_id": "com.hp.SmartMac",
+      "name": "HP: Print and Support",
+      "catalog_key": "desktop-apps/hp-print-and-support"
+    },
+    {
+      "rank": 12,
+      "track_id": "6753711999",
+      "bundle_id": "com.ai.chatbot.personalized",
+      "name": "AI Chatbot・Ask AI Anything",
+      "catalog_key": "desktop-apps/ai-chatbotask-ai-anything"
+    },
+    {
+      "rank": 13,
+      "track_id": "1509453185",
+      "bundle_id": "com.dubox.drive",
+      "name": "TeraBox: 1TB Cloud & AI Space",
+      "catalog_key": "ios-apps/com.dubox.drive"
+    },
+    {
+      "rank": 14,
+      "track_id": "1295203466",
+      "bundle_id": "com.microsoft.rdc.macos",
+      "name": "Windows App",
+      "catalog_key": "desktop-apps/windows-app"
+    },
+    {
+      "rank": 15,
+      "track_id": "747648890",
+      "bundle_id": "ru.keepcoder.Telegram",
+      "name": "Telegram",
+      "catalog_key": "desktop-apps/telegram"
+    },
+    {
+      "rank": 16,
+      "track_id": "823766827",
+      "bundle_id": "com.microsoft.OneDrive-mac",
+      "name": "OneDrive",
+      "catalog_key": "desktop-apps/onedrive"
+    },
+    {
+      "rank": 17,
+      "track_id": "302584613",
+      "bundle_id": "com.amazon.Lassen",
+      "name": "Amazon Kindle: Reading App",
+      "catalog_key": "desktop-apps/amazon-kindle-reading-app"
+    },
+    {
+      "rank": 18,
+      "track_id": "803453959",
+      "bundle_id": "com.tinyspeck.slackmacgap",
+      "name": "Slack for Desktop",
+      "catalog_key": "desktop-apps/slack"
+    },
+    {
+      "rank": 19,
+      "track_id": "6473649042",
+      "bundle_id": "pinterest.SaveToPinterest",
+      "name": "Save to Pinterest",
+      "catalog_key": "desktop-apps/save-to-pinterest"
+    },
+    {
+      "rank": 20,
+      "track_id": "490179405",
+      "bundle_id": "com.okta.mobile",
+      "name": "Okta Verify",
+      "catalog_key": "desktop-apps/okta-verify"
+    },
+    {
+      "rank": 21,
+      "track_id": "1543803459",
+      "bundle_id": "app.jeurissen.g-app-launcher",
+      "name": "G App Launcher",
+      "catalog_key": "ios-apps/app.jeurissen.g-app-launcher"
+    },
+    {
+      "rank": 22,
+      "track_id": "1462114288",
+      "bundle_id": "com.grammarly.safari.extension",
+      "name": "Grammarly: AI Writing App",
+      "catalog_key": "desktop-apps/grammarly-ai-writing-app"
+    },
+    {
+      "rank": 23,
+      "track_id": "6444276264",
+      "bundle_id": "com.optimal.vpn.m",
+      "name": "VPN: Super Unlimited, Fast VPN",
+      "catalog_key": "desktop-apps/vpn-super-unlimited-fast-vpn"
+    },
+    {
+      "rank": 24,
+      "track_id": "1451544217",
+      "bundle_id": "com.adobe.mas.lightroomCC",
+      "name": "Adobe Lightroom: Photo Editor",
+      "catalog_key": "desktop-apps/adobe-lightroom-photo-editor"
+    },
+    {
+      "rank": 25,
+      "track_id": "6469021132",
+      "bundle_id": "com.pdfeditor.pdfeditormac",
+      "name": "PDFgear: PDF Editor & Reader",
+      "catalog_key": "desktop-apps/pdfgear-pdf-editor-reader"
+    },
+    {
+      "rank": 26,
+      "track_id": "1618466427",
+      "bundle_id": "com.amicoapps.widgetwall",
+      "name": "WidgetWall",
+      "catalog_key": "desktop-apps/widgetwall"
+    },
+    {
+      "rank": 27,
+      "track_id": "663592361",
+      "bundle_id": "com.duckduckgo.mobile.ios",
+      "name": "DuckDuckGo, optional Duck.ai",
+      "catalog_key": "desktop-apps/duckduckgo-optional-duck-ai"
+    },
+    {
+      "rank": 28,
+      "track_id": "899247664",
+      "bundle_id": "com.apple.TestFlight",
+      "name": "TestFlight",
+      "catalog_key": "desktop-apps/testflight"
+    },
+    {
+      "rank": 29,
+      "track_id": "905953485",
+      "bundle_id": "com.nordvpn.NordVPN",
+      "name": "NordVPN: VPN Fast & Secure",
+      "catalog_key": "desktop-apps/nordvpn-vpn-fast-secure"
+    },
+    {
+      "rank": 30,
+      "track_id": "1514260034",
+      "bundle_id": "com.grc.JustJoin",
+      "name": "JustJoin for Zoom meetings",
+      "catalog_key": "desktop-apps/justjoin-for-zoom-meetings"
+    },
+    {
+      "rank": 31,
+      "track_id": "1475387142",
+      "bundle_id": "io.tailscale.ipn.macos",
+      "name": "Tailscale",
+      "catalog_key": "vpn/tailscale"
+    },
+    {
+      "rank": 32,
+      "track_id": "6755101229",
+      "bundle_id": "com.topmuse.newmuse",
+      "name": "Muse: AI Personal Assistant",
+      "catalog_key": "ios-apps/com.topmuse.newmuse"
+    },
+    {
+      "rank": 33,
+      "track_id": "450527929",
+      "bundle_id": "com.algoriddim.djay-iphone-free",
+      "name": "djay - DJ App & AI Mixer",
+      "catalog_key": "ios-apps/com.algoriddim.djay-iphone-free"
+    },
+    {
+      "rank": 34,
+      "track_id": "1193539993",
+      "bundle_id": "com.brother.iprint-and-scan",
+      "name": "Brother iPrint&Scan",
+      "catalog_key": "desktop-apps/brother-iprint-scan"
+    },
+    {
+      "rank": 35,
+      "track_id": "640199958",
+      "bundle_id": "developer.apple.wwdc-Release",
+      "name": "Apple Developer",
+      "catalog_key": "desktop-apps/apple-developer"
+    },
+    {
+      "rank": 36,
+      "track_id": "6770233143",
+      "bundle_id": "com.ms.codeassistant",
+      "name": "AI ChatBot - Ask AI Assistant•",
+      "catalog_key": "desktop-apps/ai-chatbot-ask-ai-assistant"
+    },
+    {
+      "rank": 37,
+      "track_id": "1444383602",
+      "bundle_id": "com.goodnotesapp.x",
+      "name": "Goodnotes: AI Notes, Docs, PDF",
+      "catalog_key": "ios-apps/com.goodnotesapp.x"
+    },
+    {
+      "rank": 38,
+      "track_id": "425424353",
+      "bundle_id": "cx.c3.theunarchiver",
+      "name": "The Unarchiver",
+      "catalog_key": "desktop-apps/the-unarchiver"
+    },
+    {
+      "rank": 39,
+      "track_id": "836500024",
+      "bundle_id": "com.tencent.xinWeChat",
+      "name": "WeChat",
+      "catalog_key": "desktop-apps/wechat"
+    },
+    {
+      "rank": 40,
+      "track_id": "6751177436",
+      "bundle_id": "com.shrek.browserhubpro",
+      "name": "Chomax Browser",
+      "catalog_key": "desktop-apps/chomax-browser"
+    },
+    {
+      "rank": 41,
+      "track_id": "6504287215",
+      "bundle_id": "su.ffg.happ",
+      "name": "Happ - Proxy Utility",
+      "catalog_key": "desktop-apps/happ-proxy-utility"
+    },
+    {
+      "rank": 42,
+      "track_id": "1631624924",
+      "bundle_id": "com.apple.FinalCutApp",
+      "name": "Final Cut Pro: Create Video",
+      "catalog_key": "ios-apps/com.apple.finalcutapp"
+    },
+    {
+      "rank": 43,
+      "track_id": "571213070",
+      "bundle_id": "com.blackmagic-design.DaVinciResolveLite",
+      "name": "DaVinci Resolve",
+      "catalog_key": "desktop-apps/davinci-resolve"
+    },
+    {
+      "rank": 44,
+      "track_id": "1531594277",
+      "bundle_id": "com.MMApps.WidgetsApp",
+      "name": "Color Widgets",
+      "catalog_key": "ios-apps/com.mmapps.widgetsapp"
+    },
+    {
+      "rank": 45,
+      "track_id": "1475620342",
+      "bundle_id": "co.jialeisun.vpnmaster",
+      "name": "VPN Proxy Maste® Unlimited VPN",
+      "catalog_key": "desktop-apps/vpn-proxy-maste-unlimited-vpn"
+    },
+    {
+      "rank": 46,
+      "track_id": "937984704",
+      "bundle_id": "com.if.Amphetamine",
+      "name": "Amphetamine",
+      "catalog_key": "desktop-apps/amphetamine"
+    },
+    {
+      "rank": 47,
+      "track_id": "6745342698",
+      "bundle_id": "net.raymondhill.uBlock-Origin-Lite",
+      "name": "uBlock Origin Lite",
+      "catalog_key": "ios-apps/net.raymondhill.ublock-origin-lite"
+    },
+    {
+      "rank": 48,
+      "track_id": "1050171910",
+      "bundle_id": "org.freevpn.vpn",
+      "name": "Free VPN by Free VPN .org™",
+      "catalog_key": "ios-apps/org.freevpn.vpn"
+    },
+    {
+      "rank": 49,
+      "track_id": "1037126344",
+      "bundle_id": "com.apple.configurator.ui",
+      "name": "Apple Configurator",
+      "catalog_key": "desktop-apps/apple-configurator"
+    },
+    {
+      "rank": 50,
+      "track_id": "784801555",
+      "bundle_id": "com.microsoft.onenote.mac",
+      "name": "Microsoft OneNote",
+      "catalog_key": "desktop-apps/microsoft-onenote"
+    },
+    {
+      "rank": 51,
+      "track_id": "6443466990",
+      "bundle_id": "pdfeditor.acepdf.com",
+      "name": "PDF Reader: PDF Editor,Convert",
+      "catalog_key": "desktop-apps/pdf-reader-pdf-editor-convert"
+    },
+    {
+      "rank": 52,
+      "track_id": "771076721",
+      "bundle_id": "com.anchorfree.hss-mac",
+      "name": "Hotspot Shield VPN—Wifi Proxy",
+      "catalog_key": "desktop-apps/hotspot-shield-vpnwifi-proxy"
+    },
+    {
+      "rank": 53,
+      "track_id": "1569813296",
+      "bundle_id": "com.1password.safari",
+      "name": "1Password for Safari",
+      "catalog_key": "desktop-apps/1password-for-safari"
+    },
+    {
+      "rank": 54,
+      "track_id": "1451685025",
+      "bundle_id": "com.wireguard.macos",
+      "name": "WireGuard",
+      "catalog_key": "vpn/wireguard"
+    },
+    {
+      "rank": 55,
+      "track_id": "6767364919",
+      "bundle_id": "gov.trumpaccounts.release.GoldenEagle",
+      "name": "Trump Accounts: Official App",
+      "catalog_key": "ios-apps/gov.trumpaccounts.release.goldeneagle"
+    },
+    {
+      "rank": 56,
+      "track_id": "6820116260",
+      "bundle_id": "printer.app.risex",
+      "name": "HP Smart Printer App ; HPSmart",
+      "catalog_key": "ios-apps/printer.app.risex"
+    },
+    {
+      "rank": 57,
+      "track_id": "1615087040",
+      "bundle_id": "com.apple.mobilelogic",
+      "name": "Logic Pro: Make Music",
+      "catalog_key": "ios-apps/com.apple.mobilelogic"
+    },
+    {
+      "rank": 58,
+      "track_id": "1537056818",
+      "bundle_id": "com.Ababe.UnzipAnyFile",
+      "name": "Unzip - RAR ZIP 7Z Unarchiver",
+      "catalog_key": "desktop-apps/unzip-rar-zip-7z-unarchiver"
+    },
+    {
+      "rank": 59,
+      "track_id": "1573024170",
+      "bundle_id": "com.eplussoft.webext",
+      "name": "Streaming+ for Netflix",
+      "catalog_key": "desktop-apps/streaming-for-netflix"
+    },
+    {
+      "rank": 60,
+      "track_id": "6717603084",
+      "bundle_id": "gavcris.app.access-docs",
+      "name": "Easy Docs for Google Docs",
+      "catalog_key": "desktop-apps/easy-docs-for-google-docs"
+    },
+    {
+      "rank": 61,
+      "track_id": "1454212375",
+      "bundle_id": "com.mac.xvpn",
+      "name": "X-VPN - Secure VPN Proxy",
+      "catalog_key": "ios-apps/com.mac.xvpn"
+    },
+    {
+      "rank": 62,
+      "track_id": "1638061186",
+      "bundle_id": "com.villow.Webcam",
+      "name": "Cam.On: Webcam Video Recorder",
+      "catalog_key": "desktop-apps/cam-on-webcam-video-recorder"
+    },
+    {
+      "rank": 63,
+      "track_id": "1538761576",
+      "bundle_id": "com.2stable.2fa",
+      "name": "Authenticator App",
+      "catalog_key": "ios-apps/com.2stable.2fa"
+    },
+    {
+      "rank": 64,
+      "track_id": "6763307411",
+      "bundle_id": "com.cricut.design.space.la.mac",
+      "name": "Design Space & Font for Cricut",
+      "catalog_key": "desktop-apps/design-space-font-for-cricut"
+    },
+    {
+      "rank": 65,
+      "track_id": "886492891",
+      "bundle_id": "com.expressvpn.iosvpn",
+      "name": "ExpressVPN · Secure & Fast VPN",
+      "catalog_key": "ios-apps/com.expressvpn.iosvpn"
+    },
+    {
+      "rank": 66,
+      "track_id": "1468073139",
+      "bundle_id": "com.kingsoft.wpsoffice.mac.global",
+      "name": "WPS Office: AI Doc, PDF, Sheet",
+      "catalog_key": "desktop-apps/wps-office-ai-doc-pdf-sheet"
+    },
+    {
+      "rank": 67,
+      "track_id": "1518721142",
+      "bundle_id": "com.bestmusicvideo.formmaster",
+      "name": "Spreadsheet-xlsx&csv editor",
+      "catalog_key": "ios-apps/com.bestmusicvideo.formmaster"
+    },
+    {
+      "rank": 68,
+      "track_id": "6756475480",
+      "bundle_id": "com.coremind.gemai",
+      "name": "Gemix - Gem AI Assistant",
+      "catalog_key": "desktop-apps/gemix-gem-ai-assistant"
+    },
+    {
+      "rank": 69,
+      "track_id": "360593530",
+      "bundle_id": "com.gingerlabs.Notability",
+      "name": "Notability: AI Notes & Study",
+      "catalog_key": "ios-apps/com.gingerlabs.notability"
+    },
+    {
+      "rank": 70,
+      "track_id": "1451893560",
+      "bundle_id": "com.ebates.safari",
+      "name": "Rakuten Cash Back",
+      "catalog_key": "desktop-apps/rakuten-cash-back"
+    },
+    {
+      "rank": 71,
+      "track_id": "1352778147",
+      "bundle_id": "com.bitwarden.desktop",
+      "name": "Bitwarden",
+      "catalog_key": "tool/bitwarden"
+    },
+    {
+      "rank": 72,
+      "track_id": "6769354677",
+      "bundle_id": "com.kodeora.lumen",
+      "name": "AI Coding Assistant : Code AI",
+      "catalog_key": "desktop-apps/ai-coding-assistant-code-ai"
+    },
+    {
+      "rank": 73,
+      "track_id": "6742376634",
+      "bundle_id": "com.alvaroneira.CamPhoto",
+      "name": "CamPhoto",
+      "catalog_key": "desktop-apps/camphoto"
+    },
+    {
+      "rank": 74,
+      "track_id": "1335612105",
+      "bundle_id": "com.rockysandstudio.MKPlayer",
+      "name": "MKPlayer - MKV & Media Player",
+      "catalog_key": "desktop-apps/mkplayer-mkv-media-player"
+    },
+    {
+      "rank": 75,
+      "track_id": "6755752326",
+      "bundle_id": "com.pingie.Snowy",
+      "name": "Snowy!",
+      "catalog_key": "ios-apps/com.pingie.snowy"
+    },
+    {
+      "rank": 76,
+      "track_id": "1437809329",
+      "bundle_id": "com.surfshark.vpnclient.macos",
+      "name": "Surfshark VPN: stable & fast",
+      "catalog_key": "desktop-apps/surfshark-vpn-stable-fast"
+    },
+    {
+      "rank": 77,
+      "track_id": "1153157709",
+      "bundle_id": "com.ookla.speedtest-macos",
+      "name": "Speedtest by Ookla",
+      "catalog_key": "desktop-apps/speedtest-by-ookla"
+    },
+    {
+      "rank": 78,
+      "track_id": "6752710976",
+      "bundle_id": "com.alnysoft.unibrowser",
+      "name": "Browser App for All Browser",
+      "catalog_key": "desktop-apps/browser-app-for-all-browser"
+    },
+    {
+      "rank": 79,
+      "track_id": "6444050820",
+      "bundle_id": "com.liuliu.draw-things",
+      "name": "Draw Things: Offline AI Art",
+      "catalog_key": "ios-apps/com.liuliu.draw-things"
+    },
+    {
+      "rank": 80,
+      "track_id": "6835834389",
+      "bundle_id": "com.nine.mice.assistant",
+      "name": "Muse Ai Prompt Helper: Agent",
+      "catalog_key": "ios-apps/com.nine.mice.assistant"
+    },
+    {
+      "rank": 81,
+      "track_id": "1661733229",
+      "bundle_id": "org.localsend.localsendApp",
+      "name": "LocalSend",
+      "catalog_key": "desktop-apps/localsend"
+    },
+    {
+      "rank": 82,
+      "track_id": "6471985961",
+      "bundle_id": "com.teleparty.Teleparty-For-Safari",
+      "name": "Teleparty - Watch TV Together",
+      "catalog_key": "desktop-apps/teleparty-watch-tv-together"
+    },
+    {
+      "rank": 83,
+      "track_id": "967004861",
+      "bundle_id": "com.hp.EasyScanMac",
+      "name": "HP Easy Scan",
+      "catalog_key": "desktop-apps/hp-easy-scan"
+    },
+    {
+      "rank": 84,
+      "track_id": "1339170533",
+      "bundle_id": "com.macpaw.CleanMyMac-mas",
+      "name": "CleanMyMac by MacPaw",
+      "catalog_key": "desktop-apps/cleanmymac-by-macpaw"
+    },
+    {
+      "rank": 85,
+      "track_id": "1553223588",
+      "bundle_id": "com.villow.wgt",
+      "name": "Widgetter - Custom Desktop",
+      "catalog_key": "desktop-apps/widgetter-custom-desktop"
+    },
+    {
+      "rank": 86,
+      "track_id": "6749790210",
+      "bundle_id": "com.PlaylistPort.www",
+      "name": "PlaylistPort：Playlist Transfer",
+      "catalog_key": "ios-apps/com.playlistport.www"
+    },
+    {
+      "rank": 87,
+      "track_id": "6746662575",
+      "bundle_id": "com.apple.pixelmator",
+      "name": "Pixelmator Pro: Edit Images",
+      "catalog_key": "ios-apps/com.apple.pixelmator"
+    },
+    {
+      "rank": 88,
+      "track_id": "1134784923",
+      "bundle_id": "com.vpn.cat",
+      "name": "VPN cat: Fast Secure Unlimited",
+      "catalog_key": "ios-apps/com.vpn.cat"
+    },
+    {
+      "rank": 89,
+      "track_id": "6796287377",
+      "bundle_id": "com.task.to.do.list.app",
+      "name": "Todo List & App for Notion",
+      "catalog_key": "desktop-apps/todo-list-app-for-notion"
+    },
+    {
+      "rank": 90,
+      "track_id": "1560727432",
+      "bundle_id": "com.microsoft.MicrosoftBingSearch",
+      "name": "Microsoft Bing for Safari",
+      "catalog_key": "desktop-apps/microsoft-bing-for-safari"
+    },
+    {
+      "rank": 91,
+      "track_id": "6745176434",
+      "bundle_id": "com.tinfine.GAppsLauncher",
+      "name": "G Apps Launcher",
+      "catalog_key": "desktop-apps/g-apps-launcher"
+    },
+    {
+      "rank": 92,
+      "track_id": "1624223891",
+      "bundle_id": "com.recorder.screen",
+      "name": "TapRecord: Screen Recorder",
+      "catalog_key": "desktop-apps/taprecord-screen-recorder"
+    },
+    {
+      "rank": 93,
+      "track_id": "585829637",
+      "bundle_id": "com.todoist.mac.Todoist",
+      "name": "Todoist: To-Do List & Calendar",
+      "catalog_key": "desktop-apps/todoist-to-do-list-calendar"
+    },
+    {
+      "rank": 94,
+      "track_id": "6443989711",
+      "bundle_id": "com.tinfine.MusicWidget",
+      "name": "VinylPod - Music Widget",
+      "catalog_key": "ios-apps/com.tinfine.musicwidget"
+    },
+    {
+      "rank": 95,
+      "track_id": "6485746065",
+      "bundle_id": "com.super.seaart",
+      "name": "Gbot 4.6 - AI Assistant",
+      "catalog_key": "desktop-apps/gbot-4-6-ai-assistant"
+    },
+    {
+      "rank": 96,
+      "track_id": "1552826194",
+      "bundle_id": "com.macosgame.iwallpaper",
+      "name": "iWallpaper - Live Wallpaper",
+      "catalog_key": "desktop-apps/iwallpaper-live-wallpaper"
+    },
+    {
+      "rank": 97,
+      "track_id": "1274495053",
+      "bundle_id": "com.microsoft.to-do-mac",
+      "name": "Microsoft To Do",
+      "catalog_key": "desktop-apps/microsoft-to-do"
+    },
+    {
+      "rank": 98,
+      "track_id": "553245401",
+      "bundle_id": "com.oecoway.friendlynetflix",
+      "name": "Friendly Streaming Browser",
+      "catalog_key": "desktop-apps/friendly-streaming-browser"
+    }
+  ]
+}
