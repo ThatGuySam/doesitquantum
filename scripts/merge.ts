@@ -1,8 +1,7 @@
 import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
-import { stringify } from "yaml"
 import { compareVersions } from "../packages/cli/src/version"
-import { type CatalogItem, entryFile, entryKey, parseEntry, renderListCredits, renderStatements, validateRelationships } from "./markdown"
+import { type CatalogItem, entryFile, entryKey, parseEntry, renderEntry, validateRelationships } from "./markdown"
 import { catalogKey, type VersionNote } from "./product"
 import { calendarDate, httpsUrl, isRecord, nonEmpty, type Entry } from "./schema"
 import { statusChanged } from "./status-history"
@@ -122,10 +121,7 @@ export function mergeProducts(root: string, items: CatalogItem[], plan: string, 
     const entry = mergedEntry(group, current, releases, root)
     const path = entryFile(entry)
     if (replacements.has(path)) throw new Error(`${path}: repeated merge target`)
-    const credits = entry.list_credits ? `\n\n${renderListCredits(entry.list_credits)}` : ""
-    const statements = entry.statements?.length ? `\n\n${renderStatements(entry.statements)}` : ""
-    const yaml = stringify(entry, { aliasDuplicateObjects: false, lineWidth: 0 })
-    const text = `---\n${yaml}---\n\n${entry.summary}${credits}${statements}\n`
+    const text = renderEntry(entry)
     parseEntry(text)
     replacements.set(path, { entry, path, text })
   }
