@@ -41,6 +41,13 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9WZDNCRFJ4P8?hl=en-US&gl=US
 priority: high
+dependencies:
+  - target: tool/schannel
+    constraint: Possible Windows system TLS for native HTTPS OneDrive transfers through WinHTTP
+    usage: possible
+    phase: runtime
+    source: https://learn.microsoft.com/en-us/windows/win32/winhttp/about-winhttp
+    basis: inferred
 ---
 
 Not reviewed yet.

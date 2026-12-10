@@ -185,16 +185,16 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [joserfc](catalog/pypi/joserfc.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [uv](catalog/pypi/uv.md) | ❓ | ❓ | ❓ | The package manager downloads packages and Python builds fr… |
 | [paramiko](catalog/pypi/paramiko.md) | ✅ | ✅ | ❌ | Check the recorded algorithm, minimum version and provider … |
+| [Schannel](catalog/tool/schannel.md) | 🔶 | 🔶 | 🔶 | Check Windows servicing level and the supported-groups poli… |
 | [crypto/tls](catalog/go/crypto/tls.md) | ✅ | ✅ | 🔶 | Check CurvePreferences, GODEBUG and the Go version embedded… |
 | [Alpine Linux](catalog/os/alpine.md) | ✅ | ✅ | 🔶 | The x86&#95;64 main repository pairs OpenSSL 3.5.10-r0 with Ope… |
 | [net-http](catalog/rubygems/net-http.md) | ❓ | ❓ | ❓ | Check Ruby OpenSSL for the effective algorithms. |
 | [ubuntu &#40;Docker image&#41;](catalog/docker-images/ubuntu.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [Schannel](catalog/tool/schannel.md) | 🔶 | 🔶 | 🔶 | Check Windows servicing level and the supported-groups poli… |
 | [nodeenv](catalog/pypi/nodeenv.md) | ❓ | ❓ | ❓ | Downloads Node.js distributions from nodejs.org over HTTPS … |
 | [aws-lc-rs](catalog/crates/aws-lc-rs.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [pymupdf](catalog/pypi/pymupdf.md) | ❓ | ❓ | ❓ | A PyMuPDF source build downloads the MuPDF source archive w… |
-| [buildpack-deps &#40;Docker image&#41;](catalog/docker-images/buildpack-deps.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [BoringSSL](catalog/tool/boringssl.md) | ✅ | ✅ | 🔶 | Identify the application’s pinned BoringSSL revision and gr… |
+| [buildpack-deps &#40;Docker image&#41;](catalog/docker-images/buildpack-deps.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [Go](catalog/runtime/go.md) | ✅ | ✅ | 🔶 | Read the toolchain version in the running Go binary. |
 | [reqwest](catalog/crates/reqwest.md) | 🟠 | 🟠 | ❓ | Check rustls or native-tls depending on version and feature… |
 | [websocket-client](catalog/pypi/websocket-client.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
@@ -227,6 +227,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [npm make-fetch-happen](catalog/npm/make-fetch-happen.md) | ❓ | ❓ | ❓ | The make-fetch-happen library uses Minipass fetch for remot… |
 | [ecdsa](catalog/pypi/ecdsa.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [github.com/ethereum/go-ethereum](catalog/go/github.com/ethereum/go-ethereum.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
+| [Chromium browser networking](catalog/tool/chromium.md) | ❓ | ❓ | ❓ | The Chromium network stack uses BoringSSL to handle TLS. |
 | [openssl](catalog/crates/openssl.md) | ✅ | ✅ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [x-wing](catalog/crates/x-wing.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
 | [node &#40;Docker image&#41;](catalog/docker-images/node.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
@@ -237,7 +238,9 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Deno](catalog/runtime/deno.md) | 🟠 | 🟠 | ❓ | Check Deno’s enabled rustls features and effective provider. |
 | [Erlang/OTP &#40;TLS and SSH&#41;](catalog/runtime/erlang-otp.md) | ✅ | ✅ | 🔶 | OTP 29 prefers hybrid key exchange for TLS and SSH connecti… |
 | [Rust](catalog/runtime/rust.md) | ❌ | ❌ | ➖ | Inspect Cargo.lock and enabled features to identify which T… |
-| [Chromium browser networking](catalog/tool/chromium.md) | ❓ | ❓ | ❓ | The Chromium network stack uses BoringSSL to handle TLS. |
+| [Microsoft Edge](catalog/tool/edge.md) | ✅ | ✅ | ❓ | Check Edge policy and version independently of the Windows … |
+| [Electron application runtime](catalog/tool/electron.md) | ❓ | ❓ | ❓ | Electron uses Chromium networking for electron.net and rend… |
+| [Windows HTTP Services &#40;WinHTTP&#41;](catalog/tool/winhttp.md) | ❓ | ❓ | ❓ | WinHTTP is a Windows HTTP client API that uses the system S… |
 | [github.com/go-git/go-git/v5](catalog/go/github.com/go-git/go-git/v5.md) | ❓ | ❓ | ❓ | The package clones and pushes repositories over HTTPS, SSH … |
 | [gunicorn](catalog/pypi/gunicorn.md) | ❓ | ❓ | ❓ | Gunicorn listens for HTTP requests and supports TLS through… |
 | [hpke](catalog/crates/hpke.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
@@ -352,11 +355,11 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [rbsecp256k1](catalog/rubygems/rbsecp256k1.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [ruby-saml](catalog/rubygems/ruby-saml.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [Bun](catalog/runtime/bun.md) | ✅ | ✅ | ❓ | Check the TLS handshake independently of Bun’s WebCrypto me… |
-| [Microsoft Edge](catalog/tool/edge.md) | ✅ | ✅ | ❓ | Check Edge policy and version independently of the Windows … |
 | [GnuTLS](catalog/tool/gnutls.md) | 🔶 | 🔶 | 🔶 | Check the distribution build and effective priority string. |
 | [github.com/streadway/amqp](catalog/go/github.com/streadway/amqp.md) | ❓ | ❓ | ❓ | AMQP 0.9.1 client; AMQPS TLS via crypto/tls. |
 | [Fedora Linux](catalog/os/fedora.md) | ✅ | ✅ | 🔶 | The stable package index pairs OpenSSL 4.0.3-1.fc45 with Op… |
-| [Electron application runtime](catalog/tool/electron.md) | ❓ | ❓ | ❓ | Electron uses Chromium networking for electron.net and rend… |
+| [Microsoft Edge WebView2 Runtime](catalog/tool/edge-webview2.md) | ❓ | ❓ | ❓ | The WebView2 Runtime embeds the Microsoft Edge web platform… |
+| [Windows Web Services for Devices &#40;WSDAPI&#41;](catalog/tool/windows-wsd.md) | ❓ | ❓ | ❓ | This trace covers WSD over HTTPS through WinHTTP when secur… |
 | [Akamai delivery](catalog/cloud/akamai.md) | 🟡 | [See products](docs/catalog/cloud.md) | [See products](docs/catalog/cloud.md) | Partly · 1 of 2 products post-quantum by default |
 | [AWS](catalog/cloud/aws.md) | 🟡 | [See products](docs/catalog/cloud.md) | [See products](docs/catalog/cloud.md) | Partly · 5 of 21 products post-quantum by default |
 | [Microsoft Azure](catalog/cloud/azure.md) | 🟡 | [See products](docs/catalog/cloud.md) | [See products](docs/catalog/cloud.md) | Partly · 1 of 16 products post-quantum by default |
@@ -393,10 +396,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [s2n-tls](catalog/crates/s2n-tls.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [sequoia-openpgp](catalog/crates/sequoia-openpgp.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [bitcoinj](catalog/crypto/bitcoinj.md) | ❓ | ❓ | ❌ | The ECKey signing path uses the Bitcoin curve and ECDSA. Th… |
-| [bitcoinjs-lib](catalog/crypto/bitcoinjs-lib.md) | ❌ | ➖ | ❌ | The reviewed PSBT paths accept classical Bitcoin signatures… |
-| [ethers.js](catalog/crypto/ethers-js.md) | ❌ | ❌ | ❌ | The SigningKey and BaseWallet software signing paths. The l… |
-| [libsecp256k1](catalog/crypto/libsecp256k1.md) | ❌ | ❌ | ❌ | libsecp256k1 implements secp256k1 ECDSA and offers modules … |
-| [OpenZeppelin Contracts](catalog/crypto/openzep-contracts.md) | ❌ | ➖ | ❌ | The named verification helpers use classical schemes. Signa… |
 
 <!-- END GENERATED: infrastructure -->
 
@@ -653,7 +652,7 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 - [Runtimes](docs/catalog/runtime.md) · 11
 - [Rust &#40;crates.io&#41;](docs/catalog/crates.md) · 241
 - [Servers](docs/catalog/server.md) · 16
-- [Tools and libraries](docs/catalog/tool.md) · 58
+- [Tools and libraries](docs/catalog/tool.md) · 59
 - [VPNs](docs/catalog/vpn.md) · 12
 - [Websites](docs/catalog/web.md) · 1
 

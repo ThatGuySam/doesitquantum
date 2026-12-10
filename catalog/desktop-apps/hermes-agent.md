@@ -41,6 +41,13 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9PMXK8CZC7KR?hl=en-US&gl=US
 priority: high
+dependencies:
+  - target: tool/electron
+    constraint: Electron 44 desktop client requests handled by Chromium in the documented Store build line
+    usage: possible
+    phase: runtime
+    source: https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.0/apps/desktop/package.json
+    basis: declared
 ---
 
 Not reviewed yet.

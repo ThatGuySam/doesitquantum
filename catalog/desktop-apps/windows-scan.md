@@ -41,6 +41,13 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9WZDNCRFJ3PV?hl=en-US&gl=US
 priority: high
+dependencies:
+  - target: tool/windows-wsd
+    constraint: Possible secure WIA network scanning via WSDAPI for a device configured to use HTTPS
+    usage: possible
+    phase: runtime
+    source: https://learn.microsoft.com/en-us/windows-hardware/drivers/image/wia-with-web-services-for-devices
+    basis: inferred
 ---
 
 First-party sources checked 2026-12-10.

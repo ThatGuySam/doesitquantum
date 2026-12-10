@@ -41,6 +41,13 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9P1J8S7CCWWT?hl=en-US&gl=US
 priority: high
+dependencies:
+  - target: tool/edge-webview2
+    constraint: Possible HTTPS transport when the Windows desktop app uses the installed WebView2 runtime
+    usage: possible
+    phase: runtime
+    source: https://support.microsoft.com/en-us/clipchamp/how-clipchamp-stores-and-processes-media-files-in-editing-projects
+    basis: inferred
 ---
 
 First-party sources checked 2026-12-10.
