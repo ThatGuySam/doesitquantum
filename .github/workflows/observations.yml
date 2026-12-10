@@ -30,6 +30,7 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
@@ -56,6 +57,8 @@ jobs:
           bun run verify
 
       - name: Commit to main
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           git add -- observations flags.jsonl changelog.jsonl catalog docs README.md
           if git diff --cached --quiet; then
@@ -64,4 +67,6 @@ jobs:
           fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "chore(observations): import TLS observations"
-          git push origin HEAD:main
+          auth=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin HEAD:main
