@@ -21,6 +21,12 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 | [Litecoin](catalog/crypto/litecoin.md) | Key exchange | ❓ → ➖ | Document the mainnet node transport or wallet-to-node handshake. |
+| 2026-12-10 | [Dogecoin](catalog/crypto/dogecoin.md) | Key exchange | ❓ → ➖ | Document the mainnet node transport or wallet-to-node handshake. |
+| 2026-12-10 | [Cardano](catalog/crypto/cardano.md) | Key exchange | ❓ → ➖ | Document the mainnet node transport or wallet-to-node handshake. |
+| 2026-12-10 | [Bitcoin Cash](catalog/crypto/bitcoin-cash.md) | Key exchange | ❓ → ➖ | Document the mainnet node transport or wallet-to-node handshake. |
+| 2026-12-10 | [Base](catalog/crypto/base.md) | Key exchange | ❓ → ❌ | Document the mainnet node transport or wallet-to-node handshake. |
+| 2026-12-10 | [Avalanche](catalog/crypto/avalanche.md) | Key exchange | ❓ → 🟠 | Document the mainnet node transport or wallet-to-node handshake. |
 | 2026-12-10 | [Mozilla Firefox](catalog/tool/firefox.md) | Signatures | ❓ → 🔶 | Mozilla documents post-quantum TLS authentication for deployments with private trust infrastructure. |
 | 2026-12-10 | [Telegram Messenger](catalog/ios-apps/ph.telegra.telegraph.md) | Key exchange | ❓ → ❌ | Telegram documents classical Diffie–Hellman for MTProto client-to-server authorization. |
 | 2026-12-10 | [WhatsApp &#40;iOS&#41;](catalog/ios-apps/net.whatsapp.whatsapp.md) | Key exchange | ❓ → ❌ | WhatsApp’s October 2026 specification uses Curve25519 for chat session setup and the long-running c… |
@@ -30,12 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-10 | [WhatsApp &#40;Windows&#41;](catalog/desktop-apps/whatsapp-inc-whatsapp.md) | Signatures | ❓ → ❌ | WhatsApp documents classical Curve25519 signatures for linking companion devices. |
 | 2026-12-10 | [WhatsApp &#40;Mac&#41;](catalog/desktop-apps/whatsapp.md) | Key exchange | ❓ → ❌ | WhatsApp’s October 2026 specification uses Curve25519 for chat session setup and the long-running c… |
 | 2026-12-10 | [WhatsApp &#40;Mac&#41;](catalog/desktop-apps/whatsapp.md) | Signatures | ❓ → ❌ | WhatsApp documents classical Curve25519 signatures for linking companion devices. |
-| 2026-12-10 | [Telegram Desktop](catalog/desktop-apps/telegram-desktop.md) | Key exchange | ❓ → ❌ | Telegram documents classical Diffie–Hellman for MTProto client-to-server authorization. |
-| 2026-12-10 | [Telegram](catalog/desktop-apps/telegram.md) | Key exchange | ❓ → ❌ | Telegram documents classical Diffie–Hellman for MTProto client-to-server authorization. |
-| 2026-12-10 | [Okta Verify](catalog/desktop-apps/okta-verify.md) | Signatures | ❓ → ❌ | Okta’s FastPass whitepaper lists ES256 for macOS challenge signatures. |
-| 2026-12-10 | [NordVPN: VPN Fast &#38; Secure](catalog/desktop-apps/nordvpn-vpn-fast-secure.md) | Key exchange | ❓ → 🔶 | Enable the post-quantum setting and use NordLynx. |
-| 2026-12-10 | [Hotspot Shield VPN - Wifi Proxy &#40;Windows&#41;](catalog/desktop-apps/hotspot-shield-vpn-wifi-proxy.md) | Key exchange | ❓ → ❌ | Hotspot Shield documents classical TLS 1.2 ECDHE for the Windows Hydra VPN tunnel. |
-| 2026-12-10 | [Telegram](catalog/android-apps/org.telegram.messenger.md) | Key exchange | ❓ → ❌ | Telegram documents classical Diffie–Hellman for MTProto client-to-server authorization. |
 
 <!-- END GENERATED: recent -->
 
@@ -668,7 +668,7 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 - [Algorithms and standards](docs/catalog/standard.md) · 21
 - [Android apps](docs/catalog/android-apps.md) · 70
 - [Cloud](docs/catalog/cloud.md) · 98
-- [Cryptocurrency](docs/catalog/crypto.md) · 84
+- [Cryptocurrency](docs/catalog/crypto.md) · 90
 - [Desktop apps](docs/catalog/desktop-apps.md) · 98
 - [Docker Official Images](docs/catalog/docker-images.md) · 70
 - [Go](docs/catalog/go.md) · 289

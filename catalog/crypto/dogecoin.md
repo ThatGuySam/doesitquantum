@@ -19,16 +19,16 @@ vendor: null
 parent: null
 uses_public_key_crypto: yes
 key_exchange:
-  status: unknown
+  status: not-applicable
   algorithm: null
-  note: The reviewed peer handshake exchanges version messages. Other transports and configurations were unresolved.
+  note: Dogecoin Core v1.14.9 uses cleartext message framing for its ordinary peer socket. That path has no session key agreement. RPC and tunnels are separate.
   since_version: null
   sources:
-    - url: https://raw.githubusercontent.com/dogecoin/dogecoin/v1.14.9/src/net_processing.cpp
-      title: net_processing.cpp
+    - url: https://raw.githubusercontent.com/dogecoin/dogecoin/v1.14.9/src/net.cpp
+      title: Dogecoin Core peer framing
       published: null
       accessed: 2026-12-10
-      quote: Make(NetMsgType::VERSION, PROTOCOL_VERSION
+      quote: CMessageHeader hdr(Params().MessageStart(), msg.command.c_str(), nMessageSize);
 signatures:
   status: not-pq
   algorithm: secp256k1 ECDSA
@@ -40,13 +40,13 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: secp256k1_ecdsa_sign(secp256k1_context_sign
-summary: Dogecoin Core’s standard software transaction signing implementation. The reviewed peer handshake exchanges version messages. Other transports and configurations were unresolved. Consensus-opcode research discussion in the project repository.
+summary: Dogecoin Core’s standard software transaction signing implementation. Dogecoin Core v1.14.9 uses cleartext message framing for its ordinary peer socket. That path has no session key agreement. RPC and tunnels are separate. Consensus-opcode research discussion in the project repository.
 last_verified: 2026-12-10
 confidence: primary
 upstream_url: https://github.com/dogecoin/dogecoin
 ---
 
-Dogecoin Core’s standard software transaction signing implementation. The reviewed peer handshake exchanges version messages. Other transports and configurations were unresolved. Consensus-opcode research discussion in the project repository.
+Dogecoin Core’s standard software transaction signing implementation. Dogecoin Core v1.14.9 uses cleartext message framing for its ordinary peer socket. That path has no session key agreement. RPC and tunnels are separate. Consensus-opcode research discussion in the project repository.
 
 [Source repository](https://github.com/dogecoin/dogecoin) · [License](https://raw.githubusercontent.com/dogecoin/dogecoin/v1.14.9/COPYING) (MIT) · [Release v1.14.9](https://github.com/dogecoin/dogecoin/releases/tag/v1.14.9)
 

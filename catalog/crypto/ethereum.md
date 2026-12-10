@@ -90,6 +90,12 @@ scope_sources:
     accessed: 2026-12-09
     quote: The EF is in favor of targeting a release of Hegotá on Mainnet in Q1 2027.
     id: signatures-5
+  - url: https://raw.githubusercontent.com/ethereum/go-ethereum/v1.17.11/p2p/rlpx/rlpx.go
+    title: RLPx shared-secret derivation
+    published: null
+    accessed: 2026-12-10
+    quote: ecies.GenerateKey(rand.Reader, crypto.S256(), nil)
+    id: mainnet-transport-1
 scopes:
   - id: transaction-signing
     label: Ethereum standard externally owned account signing
@@ -119,6 +125,30 @@ scopes:
           - signatures-3
           - signatures-4
           - signatures-5
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: mainnet-transport
+    label: Geth execution peer transport
+    operation: node-transport
+    plane: data
+    applies_when: Mainnet Geth execution nodes connected with devp2p RLPx.
+    roles:
+      - peer
+    role_coverage: complete
+    role_source_refs:
+      - mainnet-transport-1
+    claims:
+      - role: peer
+        capability: key_exchange
+        status: not-pq
+        note: Geth uses ephemeral secp256k1 keys for RLPx shared-secret derivation. Consensus-client peering and public RPC TLS are outside this execution scope.
+        basis: primary
+        since_version: null
+        algorithm: secp256k1 ECDH
+        source_refs:
+          - mainnet-transport-1
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

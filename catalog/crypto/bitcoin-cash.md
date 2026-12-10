@@ -19,16 +19,16 @@ vendor: null
 parent: null
 uses_public_key_crypto: yes
 key_exchange:
-  status: unknown
+  status: not-applicable
   algorithm: null
-  note: Bitcoin Cash Node implements the version/verack handshake. The review did not establish the full set of deployed transport modes.
+  note: Bitcoin Cash Node v29.2.0 uses cleartext message framing for its ordinary peer socket. That path has no session key agreement. RPC and tunnels are separate.
   since_version: null
   sources:
-    - url: https://raw.githubusercontent.com/bitcoin-cash-node/bitcoin-cash-node/v29.2.0/src/net_processing.cpp
-      title: net_processing.cpp
+    - url: https://raw.githubusercontent.com/bitcoin-cash-node/bitcoin-cash-node/v29.2.0/src/net.cpp
+      title: Bitcoin Cash Node peer framing
       published: null
       accessed: 2026-12-10
-      quote: msg_maker.Make(NetMsgType::VERACK)
+      quote: msg.data_source.CalculateCheckSum()
 signatures:
   status: not-pq
   algorithm: secp256k1 ECDSA and BCH Schnorr
@@ -45,12 +45,12 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: bool CPubKey::VerifySchnorr
-summary: Bitcoin Cash Node verifies both transaction signature forms. BCH Schnorr is distinct from Taproot’s BIP340 format. Bitcoin Cash Node implements the version/verack handshake. The review did not establish the full set of deployed transport modes.
+summary: Bitcoin Cash Node verifies both transaction signature forms. BCH Schnorr is distinct from Taproot’s BIP340 format. Bitcoin Cash Node v29.2.0 uses cleartext message framing for its ordinary peer socket. That path has no session key agreement. RPC and tunnels are separate.
 last_verified: 2026-12-10
 confidence: primary
 upstream_url: https://github.com/bitcoin-cash-node/bitcoin-cash-node
 ---
 
-Bitcoin Cash Node verifies both transaction signature forms. BCH Schnorr is distinct from Taproot’s BIP340 format. Bitcoin Cash Node implements the version/verack handshake. The review did not establish the full set of deployed transport modes.
+Bitcoin Cash Node verifies both transaction signature forms. BCH Schnorr is distinct from Taproot’s BIP340 format. Bitcoin Cash Node v29.2.0 uses cleartext message framing for its ordinary peer socket. That path has no session key agreement. RPC and tunnels are separate.
 
 [Source repository](https://github.com/bitcoin-cash-node/bitcoin-cash-node) · [License](https://raw.githubusercontent.com/bitcoin-cash-node/bitcoin-cash-node/v29.2.0/COPYING) (MIT) · [Release v29.2.0](https://github.com/bitcoin-cash-node/bitcoin-cash-node/releases/tag/v29.2.0)

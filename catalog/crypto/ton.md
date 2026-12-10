@@ -20,20 +20,15 @@ parent: null
 uses_public_key_crypto: yes
 key_exchange:
   status: not-pq
-  algorithm: X25519 from Ed25519 keys
-  note: The tagged TON shared-secret function converts keys for X25519 agreement. This assessment covers that path.
+  algorithm: X25519 in ADNL TCP
+  note: TON documents X25519 as the shared secret for ADNL TCP to lite servers. UDP peer transport and hosted HTTP gateways are separate.
   since_version: null
   sources:
-    - url: https://raw.githubusercontent.com/ton-blockchain/ton/v2026.11/crypto/Ed25519.cpp
-      title: Ed25519.cpp
+    - url: https://docs.ton.org/foundations/network/adnl-tcp
+      title: TON ADNL TCP
       published: null
       accessed: 2026-12-10
-      quote: Ed25519::compute_shared_secret
-    - url: https://raw.githubusercontent.com/ton-blockchain/ton/v2026.11/crypto/Ed25519.cpp
-      title: Ed25519.cpp
-      published: null
-      accessed: 2026-12-10
-      quote: EVP_PKEY_derive_set_peer(ctx, pkey_public)
+      quote: derives an X25519 shared secret from the ephemeral private key and server public key
 signatures:
   status: not-pq
   algorithm: Ed25519
@@ -45,12 +40,12 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: Wallet contracts use the Ed25519 signature scheme.
-summary: Standard wallet smart contracts use Ed25519 signatures. The tagged TON shared-secret function converts keys for X25519 agreement. This assessment covers that path.
+summary: Standard wallet smart contracts use Ed25519 signatures. TON documents X25519 as the shared secret for ADNL TCP to lite servers. UDP peer transport and hosted HTTP gateways are separate.
 last_verified: 2026-12-10
 confidence: primary
 upstream_url: https://github.com/ton-blockchain/ton
 ---
 
-Standard wallet smart contracts use Ed25519 signatures. The tagged TON shared-secret function converts keys for X25519 agreement. This assessment covers that path.
+Standard wallet smart contracts use Ed25519 signatures. TON documents X25519 as the shared secret for ADNL TCP to lite servers. UDP peer transport and hosted HTTP gateways are separate.
 
 [Source repository](https://github.com/ton-blockchain/ton) · [License](https://raw.githubusercontent.com/ton-blockchain/ton/v2026.11/LICENSE.LGPL) (LGPL-2.0-or-later) · [Release v2026.11](https://github.com/ton-blockchain/ton/releases/tag/v2026.11)

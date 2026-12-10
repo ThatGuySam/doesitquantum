@@ -51,17 +51,29 @@ signatures:
 headline_scope: transaction-signing
 scope_sources:
   - url: https://dev.algorand.co/concepts/accounts/post-quantum/
-    title: 'Algorand developer documentation: Post-Quantum Accounts'
+    title: "Algorand developer documentation: Post-Quantum Accounts"
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Post-quantum accounts work alongside existing Ed25519 accounts.
     id: signatures-1
   - url: https://algorand.co/blog/post-quantum-security-frequently-asked-questions
-    title: 'Algorand Foundation: Post-quantum security FAQ'
+    title: "Algorand Foundation: Post-quantum security FAQ"
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Algorand uses Falcon signatures in State Proofs and supports native Falcon-1024 account signatures.
     id: signatures-2
+  - url: https://raw.githubusercontent.com/algorand/go-algorand/v5.1.1-stable/config/localTemplate.go
+    title: go-algorand network mode options
+    published: null
+    accessed: 2026-12-10
+    quote: EnableGossipService enables the gossip network HTTP websockets endpoint.
+    id: mainnet-transport-1
+  - url: https://raw.githubusercontent.com/algorand/go-algorand/v5.1.1-stable/network/wsNetwork.go
+    title: go-algorand WebSocket peer scheme map
+    published: null
+    accessed: 2026-12-10
+    quote: 'map[string]string{"http": "ws", "https": "wss"}'
+    id: mainnet-transport-2
 scopes:
   - id: transaction-signing
     label: Algorand opt-in Falcon account signing
@@ -78,8 +90,7 @@ scopes:
       - role: local
         capability: signatures
         status: pq-opt-in
-        note: The v42 consensus upgrade activated native Falcon-1024 accounts alongside Ed25519 accounts. Falcon also signs State Proofs, a separate ledger
-          attestation.
+        note: The v42 consensus upgrade activated native Falcon-1024 accounts alongside Ed25519 accounts. Falcon also signs State Proofs, a separate ledger attestation.
         basis: primary
         since_version: algod v5.0.0 (mainnet August 2026)
         algorithm: Falcon-1024 (optional accounts), Ed25519 (standard accounts)
@@ -111,6 +122,32 @@ scopes:
         algorithm: null
         source_refs:
           - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: mainnet-transport
+    label: Algorand default gossip transport
+    operation: node-transport
+    plane: data
+    applies_when: Stock go-algorand v5.1.1-stable with default WebSocket gossip configuration.
+    roles:
+      - peer
+    role_coverage: complete
+    role_source_refs:
+      - mainnet-transport-1
+      - mainnet-transport-2
+    claims:
+      - role: peer
+        capability: key_exchange
+        status: needs-info
+        note: The stock config uses WebSocket gossip. The peer URL selects ws or wss, and optional P2P and hybrid modes have distinct settings. No single negotiated mainnet group was established.
+        basis: primary
+        since_version: null
+        algorithm: WebSocket gossip
+        source_refs:
+          - mainnet-transport-1
+          - mainnet-transport-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

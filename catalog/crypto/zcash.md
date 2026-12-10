@@ -21,7 +21,7 @@ uses_public_key_crypto: yes
 key_exchange:
   status: not-pq
   algorithm: Jubjub and Pallas Diffie–Hellman key agreement
-  note: This rating covers Sapling and Orchard-family note encryption, including the Ironwood pool. Peer transport is separate.
+  note: This rating covers Sapling and Orchard-family note encryption, including the Ironwood pool. Peer transport is separate. Zebra v7.3.0 wraps the direct TCP peer stream with the Zcash message codec, with no separate transport key agreement on that leg.
   since_version: null
   sources:
     - url: https://zips.z.cash/protocol/nu7.pdf
@@ -34,6 +34,11 @@ key_exchange:
       published: null
       accessed: 2026-12-10
       quote: Diffie–Hellman on Pallas
+    - url: https://raw.githubusercontent.com/ZcashFoundation/zebra/v7.3.0/zebra-network/src/peer/handshake.rs
+      title: Zebra v7.3.0 peer handshake
+      published: null
+      accessed: 2026-12-10
+      quote: let mut peer_conn = Framed::new(
 signatures:
   status: not-pq
   algorithm: secp256k1 ECDSA, RedJubjub, and RedPallas
@@ -50,13 +55,13 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: RedDSA, RedJubjub, and RedPallas
-summary: Transparent operations use ECDSA. Shielded pools use RedDSA variants. Ironwood recoverability has a separate purpose. This rating covers Sapling and Orchard-family note encryption, including the Ironwood pool. Peer transport is separate. Ironwood quantum recoverability is shipped for notes. Bonsai is a draft for transparent signatures.
+summary: Transparent operations use ECDSA. Shielded pools use RedDSA variants. Ironwood recoverability has a separate purpose. This rating covers Sapling and Orchard-family note encryption, including the Ironwood pool. Peer transport is separate. Zebra v7.3.0 wraps the direct TCP peer stream with the Zcash message codec, with no separate transport key agreement on that leg. Ironwood quantum recoverability is shipped for notes. Bonsai is a draft for transparent signatures.
 last_verified: 2026-12-10
 confidence: primary
 upstream_url: https://github.com/ZcashFoundation/zebra
 ---
 
-Transparent operations use ECDSA. Shielded pools use RedDSA variants. Ironwood recoverability has a separate purpose. This rating covers Sapling and Orchard-family note encryption, including the Ironwood pool. Peer transport is separate. Ironwood quantum recoverability is shipped for notes. Bonsai is a draft for transparent signatures.
+Transparent operations use ECDSA. Shielded pools use RedDSA variants. Ironwood recoverability has a separate purpose. This rating covers Sapling and Orchard-family note encryption, including the Ironwood pool. Peer transport is separate. Zebra v7.3.0 wraps the direct TCP peer stream with the Zcash message codec, with no separate transport key agreement on that leg. Ironwood quantum recoverability is shipped for notes. Bonsai is a draft for transparent signatures.
 
 [Source repository](https://github.com/ZcashFoundation/zebra) · [License](https://raw.githubusercontent.com/ZcashFoundation/zebra/v7.3.0/LICENSE-APACHE) (Apache-2.0 OR MIT) · [Release v7.3.0](https://github.com/ZcashFoundation/zebra/releases/tag/v7.3.0)
 

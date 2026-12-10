@@ -45,6 +45,11 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: default algorithm = Ed25519
+    - url: https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/
+      title: Canton Foundation activation schedule
+      published: null
+      accessed: 2026-12-10
+      quote: Canton Network will activate ML-DSA on MainNet
 summary: The operator supports classical signing and the foundation reports experimental ML-DSA. Mainnet activation was scheduled for December 19, 2026. Production default and per-participant configuration were unresolved. The tagged Java crypto provider implements ECIES and RSA-OAEP for participant encryption. Effective provider selection and node-transport key agreement were unresolved. Foundation reports experimental ML-DSA-65 and schedules mainnet activation for December 19, 2026.
 last_verified: 2026-12-10
 confidence: unverified

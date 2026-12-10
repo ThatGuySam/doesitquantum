@@ -2,9 +2,9 @@
 schema_version: 3
 description: Bitcoin is a peer-to-peer network for transferring and recording bitcoin.
 description_source: https://bitcoin.org/en/how-it-works
-latest_known_version: null
-latest_known_version_source: null
-latest_known_version_checked: null
+latest_known_version: v32.1
+latest_known_version_source: https://github.com/bitcoin/bitcoin/releases/tag/v32.1
+latest_known_version_checked: 2026-12-10
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -61,35 +61,41 @@ signatures:
 headline_scope: transaction-signing
 scope_sources:
   - url: https://bips.dev/324/#shared-secret-derivation
-    title: 'BIP 324: Version 2 P2P Encrypted Transport Protocol'
-    published: '2019-03-08'
-    accessed: '2026-12-03'
+    title: "BIP 324: Version 2 P2P Encrypted Transport Protocol"
+    published: 2019-03-08
+    accessed: 2026-12-03
     quote: the initiator generates an ephemeral secp256k1 keypair
     id: key-exchange-1
   - url: https://bips.dev/340/
-    title: 'BIP 340: Schnorr Signatures for secp256k1'
-    published: '2020-01-19'
-    accessed: '2026-12-03'
+    title: "BIP 340: Schnorr Signatures for secp256k1"
+    published: 2020-01-19
+    accessed: 2026-12-03
     quote: Bitcoin has traditionally used ECDSA signatures over the secp256k1 curve with SHA256 hashes for authenticating transactions.
     id: signatures-1
   - url: https://bips.dev/340/#abstract
-    title: 'BIP 340: Schnorr signature specification'
+    title: "BIP 340: Schnorr signature specification"
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Schnorr signatures over the elliptic curve secp256k1
     id: signatures-2
   - url: https://bips.dev/360/
-    title: 'BIP 360: Pay-to-Merkle-Root (P2MR)'
+    title: "BIP 360: Pay-to-Merkle-Root (P2MR)"
     published: null
-    accessed: '2026-12-03'
-    quote: 'Status: Draft'
+    accessed: 2026-12-03
+    quote: "Status: Draft"
     id: signatures-3
   - url: https://bips.dev/361/
-    title: 'BIP 361: Post Quantum Migration and Legacy Signature Sunset'
+    title: "BIP 361: Post Quantum Migration and Legacy Signature Sunset"
     published: null
-    accessed: '2026-12-03'
-    quote: 'Requires: TBD Post Quantum Signature BIP'
+    accessed: 2026-12-03
+    quote: "Requires: TBD Post Quantum Signature BIP"
     id: signatures-4
+  - url: https://raw.githubusercontent.com/bitcoin/bips/master/bip-0324.mediawiki
+    title: BIP 324 v2 transport
+    published: null
+    accessed: 2026-12-10
+    quote: the initiator generates an ephemeral secp256k1 keypair
+    id: mainnet-transport-1
 scopes:
   - id: transaction-signing
     label: Bitcoin transaction signing
@@ -118,6 +124,30 @@ scopes:
           - signatures-2
           - signatures-3
           - signatures-4
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: mainnet-transport
+    label: Bitcoin Core v2 peer transport
+    operation: node-transport
+    plane: data
+    applies_when: Bitcoin Core peers that support BIP 324 negotiate v2. The legacy peer transport has no key exchange.
+    roles:
+      - peer
+    role_coverage: complete
+    role_source_refs:
+      - mainnet-transport-1
+    claims:
+      - role: peer
+        capability: key_exchange
+        status: not-pq
+        note: Bitcoin Core defaults to v2 encrypted P2P when the other node supports it. The BIP 324 handshake derives its shared secret from secp256k1. Legacy peers can still use cleartext v1.
+        basis: primary
+        since_version: null
+        algorithm: secp256k1 ECDH (ElligatorSwift)
+        source_refs:
+          - mainnet-transport-1
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

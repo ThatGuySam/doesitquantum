@@ -19,13 +19,13 @@ vendor: null
 parent: null
 uses_public_key_crypto: yes
 key_exchange:
-  status: unknown
-  algorithm: null
-  note: AvalancheGo peer transport requires TLS 1.3. The tagged configuration does not settle the effective negotiated group for deployed peers.
+  status: needs-info
+  algorithm: TLS 1.3 peer transport
+  note: AvalancheGo v1.15.4 uses TLS 1.3 for peer connections. Its source pins Go 1.26.10 and leaves the group list unset. Go can prefer a hybrid group with compatible peers. Build flags, runtime configuration, and live negotiation remain unresolved.
   since_version: null
   sources:
     - url: https://raw.githubusercontent.com/ava-labs/avalanchego/v1.15.4/network/peer/tls_config.go
-      title: tls_config.go
+      title: AvalancheGo peer TLS configuration
       published: null
       accessed: 2026-12-10
       quote: "MinVersion:         tls.VersionTLS13,"
@@ -45,13 +45,13 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: Key returns the public BLS key if it exists.
-summary: Standard transaction signing uses secp256k1. The PlatformVM signer also handles BLS proofs. AvalancheGo peer transport requires TLS 1.3. The tagged configuration does not settle the effective negotiated group for deployed peers. Ava Labs published an EVM ML-DSA verification proof of concept.
+summary: Standard transaction signing uses secp256k1. The PlatformVM signer also handles BLS proofs. AvalancheGo v1.15.4 uses TLS 1.3 for peer connections. Its source pins Go 1.26.10 and leaves the group list unset. Go can prefer a hybrid group with compatible peers. Build flags, runtime configuration, and live negotiation remain unresolved. Ava Labs published an EVM ML-DSA verification proof of concept.
 last_verified: 2026-12-10
 confidence: primary
 upstream_url: https://github.com/ava-labs/avalanchego
 ---
 
-Standard transaction signing uses secp256k1. The PlatformVM signer also handles BLS proofs. AvalancheGo peer transport requires TLS 1.3. The tagged configuration does not settle the effective negotiated group for deployed peers. Ava Labs published an EVM ML-DSA verification proof of concept.
+Standard transaction signing uses secp256k1. The PlatformVM signer also handles BLS proofs. AvalancheGo v1.15.4 uses TLS 1.3 for peer connections. Its source pins Go 1.26.10 and leaves the group list unset. Go can prefer a hybrid group with compatible peers. Build flags, runtime configuration, and live negotiation remain unresolved. Ava Labs published an EVM ML-DSA verification proof of concept.
 
 [Source repository](https://github.com/ava-labs/avalanchego) · [License](https://raw.githubusercontent.com/ava-labs/avalanchego/v1.15.4/LICENSE) (BSD-3-Clause) · [Release v1.15.4](https://github.com/ava-labs/avalanchego/releases/tag/v1.15.4)
 

@@ -46,17 +46,23 @@ signatures:
 headline_scope: transaction-signing
 scope_sources:
   - url: https://xrpl.org/docs/concepts/accounts/cryptographic-keys#signing-algorithms
-    title: 'XRP Ledger: Cryptographic Keys'
+    title: "XRP Ledger: Cryptographic Keys"
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Many client libraries (such as xrpl.js) use Ed25519 as the default cryptographic algorithm
     id: signatures-1
   - url: https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/
-    title: 'Ripple: Post-Quantum Readiness on the XRP Ledger'
+    title: "Ripple: Post-Quantum Readiness on the XRP Ledger"
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Full transition for PQ signatures (targeting 2028)
     id: signatures-2
+  - url: https://raw.githubusercontent.com/XRPLF/rippled/3.5.0/src/xrpld/overlay/detail/ConnectAttempt.cpp
+    title: rippled outbound peer connection
+    published: null
+    accessed: 2026-12-10
+    quote: boost::asio::ssl::stream_base::client
+    id: mainnet-transport-1
 scopes:
   - id: transaction-signing
     label: XRP Ledger transaction signing
@@ -80,6 +86,30 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: mainnet-transport
+    label: rippled outbound overlay peer transport
+    operation: node-transport
+    plane: data
+    applies_when: A mainnet rippled node connecting to another rippled peer.
+    roles:
+      - peer
+    role_coverage: complete
+    role_source_refs:
+      - mainnet-transport-1
+    claims:
+      - role: peer
+        capability: key_exchange
+        status: needs-info
+        note: The implementation starts a TLS client handshake on the outbound peer leg. The negotiated key agreement group depends on the builds and peer settings and remains unresolved.
+        basis: primary
+        since_version: null
+        algorithm: TLS
+        source_refs:
+          - mainnet-transport-1
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

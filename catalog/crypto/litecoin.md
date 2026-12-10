@@ -19,16 +19,16 @@ vendor: null
 parent: null
 uses_public_key_crypto: yes
 key_exchange:
-  status: unknown
+  status: not-applicable
   algorithm: null
-  note: The source documents a version acknowledgement. The full set of deployed peer transports was unresolved.
+  note: Litecoin Core v0.21.5.8 uses cleartext message framing for its ordinary peer socket. That path has no session key agreement. RPC and tunnels are separate.
   since_version: null
   sources:
-    - url: https://raw.githubusercontent.com/litecoin-project/litecoin/v0.21.5.8/src/net_processing.cpp
-      title: net_processing.cpp
+    - url: https://raw.githubusercontent.com/litecoin-project/litecoin/v0.21.5.8/src/net.cpp
+      title: Litecoin Core peer transport selection
       published: null
       accessed: 2026-12-10
-      quote: msg_maker.Make(NetMsgType::VERACK)
+      quote: m_serializer = MakeUnique<V1TransportSerializer>(V1TransportSerializer());
 signatures:
   status: not-pq
   algorithm: secp256k1 ECDSA and Schnorr
@@ -45,12 +45,12 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: secp256k1_ecdsa_verify(secp256k1_context_verify
-summary: The reviewed Litecoin Core script verification paths include both classical forms. The source documents a version acknowledgement. The full set of deployed peer transports was unresolved.
+summary: The reviewed Litecoin Core script verification paths include both classical forms. Litecoin Core v0.21.5.8 uses cleartext message framing for its ordinary peer socket. That path has no session key agreement. RPC and tunnels are separate.
 last_verified: 2026-12-10
 confidence: primary
 upstream_url: https://github.com/litecoin-project/litecoin
 ---
 
-The reviewed Litecoin Core script verification paths include both classical forms. The source documents a version acknowledgement. The full set of deployed peer transports was unresolved.
+The reviewed Litecoin Core script verification paths include both classical forms. Litecoin Core v0.21.5.8 uses cleartext message framing for its ordinary peer socket. That path has no session key agreement. RPC and tunnels are separate.
 
 [Source repository](https://github.com/litecoin-project/litecoin) · [License](https://raw.githubusercontent.com/litecoin-project/litecoin/v0.21.5.8/COPYING) (MIT) · [Release v0.21.5.8](https://github.com/litecoin-project/litecoin/releases/tag/v0.21.5.8)

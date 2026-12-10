@@ -19,16 +19,21 @@ vendor: null
 parent: null
 uses_public_key_crypto: yes
 key_exchange:
-  status: unknown
+  status: not-applicable
   algorithm: null
-  note: The Ouroboros node handshake is documented at the mini-protocol layer. The full deployed key-establishment configuration was unresolved.
+  note: Ouroboros node-to-node mini-protocols share a raw TCP bearer with version negotiation and framing. That bearer has no cryptographic key agreement. Wallet API TLS and separate tunnels have their own settings.
   since_version: null
   sources:
     - url: https://ouroboros-network.cardano.intersectmbo.org/pdfs/network-spec/network-spec.pdf
-      title: network-spec.pdf
+      title: Ouroboros network specification
       published: null
       accessed: 2026-12-10
-      quote: Node-to-node handshake
+      quote: chain-sync, block-fetch and tx-submission mini-protocols will share a single TCP connection.
+    - url: https://raw.githubusercontent.com/IntersectMBO/ouroboros-network/main/network-mux/src/Network/Mux/Bearer/Socket.hs
+      title: Ouroboros multiplexer socket bearer
+      published: null
+      accessed: 2026-12-10
+      quote: len <- Socket.recvBuf sd rbBuf rbSize
 signatures:
   status: not-pq
   algorithm: Ed25519 and Ed25519-based KES
@@ -45,13 +50,13 @@ signatures:
       published: 2026-11-28
       accessed: 2026-12-10
       quote: the Ed25519 leaf is replaced with ML-DSA-44
-summary: Cardano wallet keys use Ed25519 derivation and block production uses a key-evolving signature with an Ed25519 leaf. The Ouroboros node handshake is documented at the mini-protocol layer. The full deployed key-establishment configuration was unresolved. Draft CIP proposes replacing the KES leaf with ML-DSA-44.
+summary: Cardano wallet keys use Ed25519 derivation and block production uses a key-evolving signature with an Ed25519 leaf. Ouroboros node-to-node mini-protocols share a raw TCP bearer with version negotiation and framing. That bearer has no cryptographic key agreement. Wallet API TLS and separate tunnels have their own settings. Draft CIP proposes replacing the KES leaf with ML-DSA-44.
 last_verified: 2026-12-10
 confidence: primary
 upstream_url: https://github.com/IntersectMBO/cardano-node
 ---
 
-Cardano wallet keys use Ed25519 derivation and block production uses a key-evolving signature with an Ed25519 leaf. The Ouroboros node handshake is documented at the mini-protocol layer. The full deployed key-establishment configuration was unresolved. Draft CIP proposes replacing the KES leaf with ML-DSA-44.
+Cardano wallet keys use Ed25519 derivation and block production uses a key-evolving signature with an Ed25519 leaf. Ouroboros node-to-node mini-protocols share a raw TCP bearer with version negotiation and framing. That bearer has no cryptographic key agreement. Wallet API TLS and separate tunnels have their own settings. Draft CIP proposes replacing the KES leaf with ML-DSA-44.
 
 [Source repository](https://github.com/IntersectMBO/cardano-node) · [License](https://raw.githubusercontent.com/IntersectMBO/cardano-node/11.1.3/LICENSE) (Apache-2.0) · [Release 11.1.3](https://github.com/IntersectMBO/cardano-node/releases/tag/11.1.3)
 

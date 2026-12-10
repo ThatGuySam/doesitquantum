@@ -57,6 +57,18 @@ scope_sources:
     accessed: 2026-12-09
     quote: Both schemes default to disabled.
     id: signatures-2
+  - url: https://raw.githubusercontent.com/tronprotocol/java-tron/GreatVoyage-v4.8.2.4/common/build.gradle
+    title: java-tron peer library dependency
+    published: null
+    accessed: 2026-12-10
+    quote: "name: 'libp2p', version: '2.2.9'"
+    id: mainnet-transport-1
+  - url: https://raw.githubusercontent.com/tronprotocol/libp2p/v2.2.9/src/main/java/org/tron/p2p/connection/Channel.java
+    title: TRON libp2p direct peer pipeline
+    published: null
+    accessed: 2026-12-10
+    quote: new ProtobufVarint32LengthFieldPrepender()
+    id: mainnet-transport-2
 scopes:
   - id: transaction-signing
     label: TRON transaction authorization
@@ -80,6 +92,32 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: mainnet-transport
+    label: java-tron node peer transport
+    operation: node-transport
+    plane: data
+    applies_when: Mainnet java-tron using its configured TRON libp2p dependency.
+    roles:
+      - peer
+    role_coverage: complete
+    role_source_refs:
+      - mainnet-transport-1
+      - mainnet-transport-2
+    claims:
+      - role: peer
+        capability: key_exchange
+        status: not-applicable
+        note: java-tron GreatVoyage-v4.8.2.4 uses TRON libp2p 2.2.9, whose ordinary direct peer pipeline frames protobuf over TCP without session key agreement. Public HTTPS and proxy transport have separate settings.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - mainnet-transport-1
+          - mainnet-transport-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

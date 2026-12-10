@@ -2,9 +2,9 @@
 schema_version: 3
 description: BNB Smart Chain is a blockchain that runs applications and smart contracts.
 description_source: https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report
-latest_known_version: null
-latest_known_version_source: null
-latest_known_version_checked: null
+latest_known_version: v1.8.2-hotfix
+latest_known_version_source: https://github.com/bnb-chain/bsc/releases/tag/v1.8.2-hotfix
+latest_known_version_checked: 2026-12-10
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -68,6 +68,12 @@ scope_sources:
     accessed: 2026-12-09
     quote: This BEP introduces two precompiled contracts allowing BSC smart contracts to verify ML-DSA-44 and SLH-DSA-SHA2-128s signatures.
     id: signatures-3
+  - url: https://raw.githubusercontent.com/bnb-chain/bsc/v1.8.2-hotfix/p2p/rlpx/rlpx.go
+    title: RLPx shared-secret derivation
+    published: null
+    accessed: 2026-12-10
+    quote: ecies.GenerateKey(rand.Reader, crypto.S256(), nil)
+    id: mainnet-transport-1
 scopes:
   - id: transaction-signing
     label: BNB Smart Chain transaction signing
@@ -93,6 +99,30 @@ scopes:
           - signatures-1
           - signatures-2
           - signatures-3
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: mainnet-transport
+    label: BSC execution peer transport
+    operation: node-transport
+    plane: data
+    applies_when: Mainnet BSC node peers using RLPx.
+    roles:
+      - peer
+    role_coverage: complete
+    role_source_refs:
+      - mainnet-transport-1
+    claims:
+      - role: peer
+        capability: key_exchange
+        status: not-pq
+        note: The BSC client derives the RLPx session secret with ephemeral secp256k1 keys. Public RPC TLS is a separate leg.
+        basis: primary
+        since_version: null
+        algorithm: secp256k1 ECDH
+        source_refs:
+          - mainnet-transport-1
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

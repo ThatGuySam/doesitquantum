@@ -2,9 +2,9 @@
 schema_version: 3
 description: Solana is a blockchain that runs programs and records transactions.
 description_source: https://blueshift.gg/research/quantum-proofing-solana
-latest_known_version: null
-latest_known_version_source: null
-latest_known_version_checked: null
+latest_known_version: v4.5.0
+latest_known_version_source: https://github.com/anza-xyz/agave/releases/tag/v4.5.0
+latest_known_version_checked: 2026-12-10
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -79,6 +79,18 @@ scope_sources:
     accessed: 2026-12-09
     quote: targeting post-quantum asset security on mainnet by March 31, 2027, and post-quantum consensus on mainnet by the end of 2027.
     id: signatures-4
+  - url: https://raw.githubusercontent.com/anza-xyz/agave/v4.5.0/tls-utils/src/crypto_provider.rs
+    title: Agave TLS crypto provider
+    published: null
+    accessed: 2026-12-10
+    quote: Disable all key exchange algorithms except X25519
+    id: mainnet-transport-1
+  - url: https://raw.githubusercontent.com/anza-xyz/agave/v4.5.0/streamer/src/quic.rs
+    title: Agave QUIC server
+    published: null
+    accessed: 2026-12-10
+    quote: tls_server_config_builder().with_single_cert
+    id: mainnet-transport-2
 scopes:
   - id: transaction-signing
     label: Solana optional Winternitz vault verification
@@ -134,6 +146,32 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-4
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: mainnet-transport
+    label: Agave transaction-ingress QUIC
+    operation: node-transport
+    plane: data
+    applies_when: Agave v4.5.0 transaction-ingress QUIC server and clients connecting to that listener.
+    roles:
+      - peer
+    role_coverage: complete
+    role_source_refs:
+      - mainnet-transport-1
+      - mainnet-transport-2
+    claims:
+      - role: peer
+        capability: key_exchange
+        status: not-pq
+        note: The published Agave TLS provider limits key agreement to X25519 for its QUIC transaction server. Gossip and public JSON-RPC use separate paths.
+        basis: primary
+        since_version: null
+        algorithm: X25519 in TLS 1.3
+        source_refs:
+          - mainnet-transport-1
+          - mainnet-transport-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

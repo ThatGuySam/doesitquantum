@@ -2,9 +2,9 @@
 schema_version: 3
 description: Sui is a blockchain whose accounts use keys to authorize transactions.
 description_source: https://github.com/MystenLabs/ts-sdks/blob/main/packages/docs/content/sui/cryptography/keypairs.mdx
-latest_known_version: null
-latest_known_version_source: null
-latest_known_version_checked: null
+latest_known_version: mainnet-v1.85.3
+latest_known_version_source: https://github.com/MystenLabs/sui/releases/tag/mainnet-v1.85.3
+latest_known_version_checked: 2026-12-10
 status_changed: 2026-12-09
 applicability:
   value: applicable
@@ -68,6 +68,12 @@ scope_sources:
     accessed: 2026-12-09
     quote: quantum-safe vaults are targeted for Mainnet in H1 2027
     id: signatures-3
+  - url: https://raw.githubusercontent.com/MystenLabs/sui/mainnet-v1.85.3/crates/sui-node/src/lib.rs
+    title: Sui mainnet node networking
+    published: null
+    accessed: 2026-12-10
+    quote: anemo_config.quic.unwrap_or_default()
+    id: mainnet-transport-1
 scopes:
   - id: transaction-signing
     label: Sui ordinary account authorization
@@ -91,6 +97,30 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: mainnet-transport
+    label: Sui anemo node peering
+    operation: node-transport
+    plane: data
+    applies_when: Sui mainnet v1.85.3 node-to-node anemo transport.
+    roles:
+      - peer
+    role_coverage: complete
+    role_source_refs:
+      - mainnet-transport-1
+    claims:
+      - role: peer
+        capability: key_exchange
+        status: needs-info
+        note: Sui nodes use anemo QUIC for this peer leg. The pinned anemo manifest enables rustls ring. The final resolved provider and deployed negotiated group remain unresolved.
+        basis: primary
+        since_version: null
+        algorithm: QUIC (anemo)
+        source_refs:
+          - mainnet-transport-1
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

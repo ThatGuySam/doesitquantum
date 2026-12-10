@@ -51,23 +51,29 @@ signatures:
 headline_scope: transaction-signing
 scope_sources:
   - url: https://stellar.org/blog/developers/introducing-bell-protocol-30-on-stellar
-    title: 'Stellar Development Foundation: Bell, Protocol 30'
+    title: "Stellar Development Foundation: Bell, Protocol 30"
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: A custom account contract can now require a quantum-safe signature to spend
     id: signatures-1
   - url: https://stellar.org/protocol-upgrades
-    title: 'Stellar: Protocol Upgrades'
+    title: "Stellar: Protocol Upgrades"
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Network transaction signatures stay Ed25519 for now.
     id: signatures-2
   - url: https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan
-    title: 'Stellar Development Foundation: Quantum Preparedness Plan'
+    title: "Stellar Development Foundation: Quantum Preparedness Plan"
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Add post-quantum signature verification to Soroban as native host functions, supporting ML-DSA-44 and ML-DSA-65
     id: signatures-3
+  - url: https://raw.githubusercontent.com/stellar/stellar-core/v30.0.0/src/overlay/PeerAuth.cpp
+    title: Stellar Core overlay peer authentication
+    published: null
+    accessed: 2026-12-10
+    quote: curve25519DeriveSharedKey(mECDHSecretKey, mECDHPublicKey, remotePublic
+    id: mainnet-transport-1
 scopes:
   - id: transaction-signing
     label: Stellar Soroban contract account verification
@@ -119,6 +125,30 @@ scopes:
         algorithm: null
         source_refs:
           - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: mainnet-transport
+    label: Stellar Core overlay peer authentication
+    operation: node-transport
+    plane: data
+    applies_when: Stellar Core mainnet overlay peer session MAC key setup.
+    roles:
+      - peer
+    role_coverage: complete
+    role_source_refs:
+      - mainnet-transport-1
+    claims:
+      - role: peer
+        capability: key_exchange
+        status: not-pq
+        note: Stellar Core derives per-direction overlay MAC keys from a Curve25519 shared secret. Public Horizon RPC TLS is a separate path.
+        basis: primary
+        since_version: null
+        algorithm: Curve25519 ECDH
+        source_refs:
+          - mainnet-transport-1
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

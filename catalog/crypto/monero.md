@@ -21,7 +21,7 @@ uses_public_key_crypto: yes
 key_exchange:
   status: not-pq
   algorithm: Edwards25519 Diffie–Hellman-style derivation
-  note: This rating covers output shared-key derivation. P2P and RPC transport are separate.
+  note: This rating covers output shared-key derivation. P2P and RPC transport are separate. Ordinary v0.18.5.5 node-to-node Levin traffic disables TLS, so that direct transport has no separate session key agreement.
   since_version: null
   sources:
     - url: https://raw.githubusercontent.com/monero-project/monero/v0.18.5.5/src/crypto/crypto.cpp
@@ -34,6 +34,11 @@ key_exchange:
       published: null
       accessed: 2026-12-10
       quote: ge_scalarmult(&point2, &unwrap(key2), &point);
+    - url: https://raw.githubusercontent.com/monero-project/monero/v0.18.5.5/src/p2p/net_node.inl
+      title: Monero direct P2P setup
+      published: null
+      accessed: 2026-12-10
+      quote: m_ssl_support = epee::net_utils::ssl_support_t::e_ssl_support_disabled;
 signatures:
   status: not-pq
   algorithm: CLSAG over the Edwards25519 group
@@ -45,13 +50,13 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: clsag result = CLSAG_Gen(message, P, sk[0]
-summary: The RingCT signing implementation constructs CLSAG ring signatures. This rating covers output shared-key derivation. P2P and RPC transport are separate. Research Lab discussion proposes research into a fully post-quantum design.
+summary: The RingCT signing implementation constructs CLSAG ring signatures. This rating covers output shared-key derivation. P2P and RPC transport are separate. Ordinary v0.18.5.5 node-to-node Levin traffic disables TLS, so that direct transport has no separate session key agreement. Research Lab discussion proposes research into a fully post-quantum design.
 last_verified: 2026-12-10
 confidence: primary
 upstream_url: https://github.com/monero-project/monero
 ---
 
-The RingCT signing implementation constructs CLSAG ring signatures. This rating covers output shared-key derivation. P2P and RPC transport are separate. Research Lab discussion proposes research into a fully post-quantum design.
+The RingCT signing implementation constructs CLSAG ring signatures. This rating covers output shared-key derivation. P2P and RPC transport are separate. Ordinary v0.18.5.5 node-to-node Levin traffic disables TLS, so that direct transport has no separate session key agreement. Research Lab discussion proposes research into a fully post-quantum design.
 
 [Source repository](https://github.com/monero-project/monero) · [License](https://raw.githubusercontent.com/monero-project/monero/v0.18.5.5/LICENSE) (BSD-3-Clause with separately licensed components) · [Release v0.18.5.5](https://github.com/monero-project/monero/releases/tag/v0.18.5.5)
 
