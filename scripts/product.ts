@@ -1,5 +1,6 @@
-import { isCatalogId, matchesSegment } from "./identity"
+import { isAppEcosystem, isCatalogId, matchesSegment } from "./identity"
 import { calendarDate, httpsUrl, isRecord, nonEmpty, type Capability, type Entry, type Source, type Status } from "./schema"
+import { distributionCoordinate, isDistribution, isStoreCoordinate, type Distribution } from "./platforms"
 import type { Scope } from "./assessment"
 
 export const APPLICABLE_REASONS = ["direct", "dependency", "unreviewed"] as const
@@ -53,6 +54,7 @@ export interface ProductFields {
   aliases: string[]
   upstream_url?: string
   registry?: string
+  distributions?: Distribution[]
   versions?: VersionNote[]
   dependencies?: DirectDependency[]
 }
@@ -66,7 +68,7 @@ export interface DependencyAssessment {
 export const PRODUCT_KEYS = [
   "description", "description_source", "latest_known_version", "latest_known_version_source",
   "latest_known_version_checked", "status_changed", "applicability", "aliases",
-  "versions", "dependencies", "registry", "upstream_url",
+  "versions", "dependencies", "registry", "upstream_url", "distributions",
 ]
 
 export function catalogKey(value: unknown): value is string {
@@ -127,12 +129,22 @@ export function checkProduct(value: Record<string, unknown>, problems: string[])
     problems.push("aliases: expected unique former ecosystem/id paths")
   }
   if (value.upstream_url !== undefined && !httpsUrl(value.upstream_url)) problems.push("upstream_url: expected HTTPS")
+  const { distributions, registry } = value
+  const appEcosystem = typeof value.ecosystem === "string" && isAppEcosystem(value.ecosystem)
+  if (appEcosystem || distributions !== undefined || isStoreCoordinate(registry)) {
+    if (!Array.isArray(distributions) || !distributions.length || !distributions.every(isDistribution) ||
+      new Set(distributions.map(({ platform, store, id }) => `${platform}/${store}/${id.toLowerCase()}`)).size !== distributions.length) {
+      problems.push("distributions: expected unique distribution records with valid platform, store, ID, and HTTPS URL")
+    } else if (!distributions.some((distribution) => distributionCoordinate(distribution) === registry)) {
+      problems.push("registry: must match a distribution")
+    }
+  }
   checkRegistryMetadata(value, problems)
 }
 
 export function checkRegistryMetadata(value: Record<string, unknown>, problems: string[], prefix = "") {
   const { dependencies } = value
-  if (value.registry !== undefined && !catalogKey(value.registry)) {
+  if (value.registry !== undefined && !catalogKey(value.registry) && !isStoreCoordinate(value.registry)) {
     problems.push(`${prefix}registry: expected ecosystem/coordinate`)
   }
   if (dependencies !== undefined && (!Array.isArray(dependencies) || !dependencies.every((dep) =>

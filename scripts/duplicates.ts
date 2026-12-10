@@ -1,4 +1,5 @@
-import { isAppStoreEcosystem, normalizeProductName as normalize } from "./identity"
+import { distributionCoordinate } from "./platforms"
+import { isAppEcosystem, normalizeProductName as normalize } from "./identity"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { type CatalogItem, entryKey } from "./markdown"
@@ -31,8 +32,9 @@ type Match = { keys: [string, string]; rules: string[] }
 export function duplicateMatches(items: CatalogItem[]): Match[] {
   const matches = new Map<string, Match>()
   function add(a: CatalogItem, b: CatalogItem, rule: string) {
-    if (rule !== "registry coordinate" && a.entry.ecosystem !== b.entry.ecosystem &&
-      isAppStoreEcosystem(a.entry.ecosystem) && isAppStoreEcosystem(b.entry.ecosystem)) return
+    if (rule !== "registry coordinate" && rule !== "distribution identifier" && a.entry.ecosystem !== b.entry.ecosystem &&
+      (isAppEcosystem(a.entry.ecosystem) || a.entry.ecosystem === "mac-apps") &&
+      (isAppEcosystem(b.entry.ecosystem) || b.entry.ecosystem === "mac-apps")) return
     const one = entryKey(a.entry)
     const two = entryKey(b.entry)
     const keys: [string, string] = one <= two ? [one, two] : [two, one]
@@ -56,6 +58,16 @@ export function duplicateMatches(items: CatalogItem[]): Match[] {
   group(({ entry }) => entry.vendor && (entry.upstream_url || entry.docs_url)
     ? `${normalize(entry.vendor)} ${upstream(entry.upstream_url ?? entry.docs_url ?? "")}` : null, "same vendor and upstream URL")
   group(({ entry }) => entry.registry ?? registryCoordinate(entry.ecosystem, entry.id), "registry coordinate")
+  const distributions = new Map<string, CatalogItem[]>()
+  for (const item of items) {
+    const coordinates = new Set((item.entry.distributions ?? []).map((distribution) => distributionCoordinate(distribution).toLowerCase()))
+    for (const coordinate of coordinates) {
+      const group = distributions.get(coordinate) ?? []
+      for (const other of group) add(item, other, "distribution identifier")
+      group.push(item)
+      distributions.set(coordinate, group)
+    }
+  }
   group(({ entry }) => entry.ecosystem === "go"
     ? entry.id.replace(/(?:\/v\d+|\.v\d+)$/i, "") : null, "Go module release family")
   const byKey = new Map(items.map((item) => [entryKey(item.entry), item]))

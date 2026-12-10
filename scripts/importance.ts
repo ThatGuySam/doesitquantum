@@ -3,7 +3,7 @@ import type { Entry } from "./schema"
 
 export const PACKAGE_ECOSYSTEMS = ["crates", "go", "npm", "pypi", "rubygems"] as const
 const packages = new Set<string>(PACKAGE_ECOSYSTEMS)
-type Rank = { rank: number; name?: string; id?: string | number; bundle_id?: string; package_id?: string; coordinate?: string }
+type Rank = { rank: number; name?: string; track_id?: string; id?: string | number; bundle_id?: string; package_id?: string; coordinate?: string }
 export type RankingSnapshot = { path: string; items: Rank[] }
 export type Criticality = { key: string; tier: 0.5; reason: string }
 export type ImportanceInput = { snapshots?: RankingSnapshot[]; criticality?: Criticality[] }
@@ -17,12 +17,12 @@ function ranking(input: RankingSnapshot[]): Map<string, number> {
   const ranks = new Map<string, number>()
   for (const [group, snapshot] of latest) {
     const [type, name] = group.replace(/^lists\//, "").split("/")
-    const coordinate = type === "registries" ? name : new Map([["app-store", "appstore"], ["play", "play"], ["winget", "winget"]]).get(type!)
+    const coordinate = type === "registries" ? name : new Map([["app-store", name?.startsWith("mac") || name?.startsWith("mas") ? "mac-app-store" : "app-store"], ["play", "play"], ["winget", "winget"]]).get(type!)
     if (!coordinate) continue
     for (const row of snapshot.items) {
       if (!Number.isInteger(row.rank) || row.rank < 1 || row.rank > snapshot.items.length) continue
       const percentile = 1 - (row.rank - 1) / snapshot.items.length
-      for (const id of [row.name, row.id, row.bundle_id, row.package_id, row.coordinate]) {
+      for (const id of [row.name, row.track_id, row.id, row.bundle_id, row.package_id, row.coordinate]) {
         if (id === undefined || id === "") continue
         const key = `${coordinate}/${id}`.toLowerCase()
         ranks.set(key, Math.max(percentile, ranks.get(key) ?? 0))
@@ -68,15 +68,14 @@ function reverseReach(entries: Entry[]): Map<string, number> {
 function popularityKeys(entry: Entry): string[] {
   const keys = [entryKey(entry)]
   if (entry.registry) keys.push(entry.registry)
-  const distributions = (entry as Entry & { distributions?: { store: string; id: string }[] }).distributions
-  for (const { store, id } of distributions ?? []) {
-    keys.push(`${store === "ios" || store === "mas" ? "appstore" : store}/${id}`)
+  for (const { store, id } of entry.distributions ?? []) {
+    keys.push(`${store}/${id}`)
   }
   return keys
 }
 
 function criticality(entry: Entry, reviewed: Set<string>): number {
-  if (entry.ecosystem === "tool" || entry.ecosystem === "vpn" || entry.ecosystem === "images" ||
+  if (entry.ecosystem === "tool" || entry.ecosystem === "vpn" || entry.ecosystem === "docker-images" ||
     ["runtime", "os", "server"].includes(entry.kind) ||
     (entry.kind === "cloud-service" && entry.parent === null) ||
     (entry.kind === "package" && entry.applicability?.reason_code === "direct")) return 1

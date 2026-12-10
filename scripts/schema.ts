@@ -1,3 +1,4 @@
+import { checkPlatformEvidence, checkSourcePlatforms, type Platform, type PlatformEvidence } from "./platforms"
 import { isCatalogId, matchesSegment, SLUG } from "./identity"
 import { checkScopes, type Scope } from "./assessment"
 import { checkProduct, checkRegistryMetadata, type DependencyAssessment, type ProductFields } from "./product"
@@ -50,6 +51,7 @@ export interface Source {
   published: string | null
   accessed: string
   quote?: string
+  platforms?: Platform[]
 }
 
 const STATEMENT_KINDS = [
@@ -70,6 +72,7 @@ export interface Capability {
   note: string
   sources: Source[]
   requires?: SetupRequirement[]
+  platform_evidence?: PlatformEvidence[]
 }
 
 interface EndpointCheck {
@@ -207,6 +210,7 @@ function checkCapability(label: string, value: unknown, problems: string[], allo
     if (published !== null && typeof published !== "string") {
       problems.push(`${at}.published: must be a string or null`)
     }
+    checkSourcePlatforms(source, at, problems)
     const quote = source.quote
     if (quote !== undefined && typeof quote !== "string") {
       problems.push(`${at}.quote: must be a string when present`)
@@ -370,6 +374,7 @@ function checkStatements(entry: Record<string, unknown>, problems: string[]): vo
     } else {
       problems.push(`${at}.url: must be an https URL without credentials`)
     }
+    checkSourcePlatforms(statement, at, problems)
     for (const field of ["title", "publisher", "quote"]) {
       if (!nonEmpty(statement[field])) problems.push(`${at}.${field}: required`)
     }
@@ -470,6 +475,7 @@ export function entryProblems(value: unknown, { allowPendingSetup = false } = {}
   }
   checkCapability("key_exchange", value.key_exchange, problems, allowPendingSetup)
   checkCapability("signatures", value.signatures, problems, allowPendingSetup)
+  checkPlatformEvidence(value, problems)
   const verified = value.last_verified
   if (typeof verified !== "string" || !DATE_PATTERN.test(verified)) {
     problems.push("last_verified: must be YYYY-MM-DD")
@@ -498,6 +504,7 @@ export function entryProblems(value: unknown, { allowPendingSetup = false } = {}
           checkCapability(`${at}.key_exchange`, version.key_exchange, problems)
           checkCapability(`${at}.signatures`, version.signatures, problems)
           checkRegistryMetadata(version, problems, `${at}.`)
+          checkPlatformEvidence({ ...version, ecosystem: value.ecosystem }, problems, `${at}.`)
           checkScopes(version, problems)
           checkStatements({ ...value, ...version, statements: version.statements }, problems)
         })

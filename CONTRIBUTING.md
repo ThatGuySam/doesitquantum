@@ -203,3 +203,14 @@ attributed statement. The maintainer records corrections in the change log and
 marks a claim unknown when the evidence no longer supports it. Accurate,
 sourced entries stay in the catalog. Send issues that could reveal an
 unreported vulnerability through the [private reporting process](SECURITY.md).
+
+Use `distributions` to record the same application build across stores and
+platforms. The primary `registry` must match one distribution's `store/id`.
+Keep iOS, Android, and desktop builds on separate entries where the source
+shows separate builds. Shared store branding or a shared display name is
+insufficient evidence to join desktop builds.
+
+Use `platform_evidence` on a capability to document a platform-specific
+finding and cite existing source IDs. Add `platforms` to a source that
+applies only to particular platforms. The overall capability follows the
+weakest documented platform.

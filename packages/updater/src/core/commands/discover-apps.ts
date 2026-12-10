@@ -22,14 +22,16 @@ function appEntry(app: ChartApp, lookup: AppleApp, id: string, ecosystem: string
   const description = plainSentence(sentence) &&
     !/\b(?:post[- ]quantum|quantum[- ]safe|not applicable|needs (?:setup|info))\b/i.test(sentence) ? sentence : null
   const version = store === "mac" && lookup.kind !== "mac-software" ? null : lookup.version
-  const url = lookup.url ?? app.url
+  const url = lookup.url ?? app.url ?? `https://apps.apple.com/app/id${app.trackId}`
   return {
     schema_version: 3, id, ecosystem, name: app.name, kind: "app", vendor: lookup.seller, parent: null,
     uses_public_key_crypto: "indirect", key_exchange: capability, signatures: capability, summary,
     last_verified: date, status_changed: date, confidence: "unverified", aliases: [],
     applicability: { value: "applicable", reason_code: "unreviewed",
       reason: "The app's network and cryptographic operations have not been reviewed yet." },
-    registry: `${ecosystem}/${app.trackId}`, ...(url ? { upstream_url: url } : {}),
+    registry: `${store === "ios" ? "app-store" : "mac-app-store"}/${app.trackId}`, upstream_url: url,
+    distributions: [{ platform: store === "ios" ? "ios" : "macos", store: store === "ios" ? "app-store" : "mac-app-store",
+      id: app.trackId, url }],
     description, description_source: description ? source.url : null,
     latest_known_version: version, latest_known_version_source: source.url, latest_known_version_checked: date,
     dependencies: [{ target: "tool/network-framework", constraint: "system", usage: "possible",
@@ -79,12 +81,12 @@ export async function discoverApps(input: RunInput<{ store: AppStore; country?: 
   const byBundle = new Map<string, string>()
   const method = "apple-app-store-chart"
   const items = chart.value.map((app) => {
-    const registry = `${ecosystem}/${app.trackId}`
+    const registry = `${store === "ios" ? "app-store" : "mac-app-store"}/${app.trackId}`
     const observation = details.get(app.trackId)
     const bundle = app.bundleId ?? observation?.app.bundleId ?? null
     const row = { rank: app.rank, track_id: app.trackId, bundle_id: bundle, name: app.name, catalog_key: null as string | null }
     const bundleKey = bundle ? `${ecosystem}/${bundle.toLowerCase()}` : null
-    const registered = byTrack.get(registry) ?? byAlias.get(registry) ??
+    const registered = byTrack.get(registry) ?? byAlias.get(registry) ?? byAlias.get(`${ecosystem}/${app.trackId}`) ??
       (bundleKey ? byAlias.get(bundleKey) ?? (byKey.has(bundleKey) ? bundleKey : null) : null) ??
       byName.get(normalizeProductName(app.name))
     if (registered) {

@@ -1,3 +1,4 @@
+import { worstPlatformStatus } from "../../../scripts/platforms"
 import { STATUS_LABELS } from "../../../scripts/schema"
 import { assessCapability } from "./evidence"
 import type { Capability, Entry, Status } from "./types"
@@ -34,7 +35,9 @@ export function assessEntry(entry: Entry, vendor?: string) {
   const fullyPostQuantum =
     !entry.dependency_assessment && statuses.includes("pq-default") &&
     statuses.every((status) => status === "pq-default" || status === "not-applicable")
-  const overallStatus = entry.dependency_assessment?.status ??
+  const platformStatus = worstPlatformStatus([entry.key_exchange, entry.signatures].flatMap(({ status, platform_evidence }) =>
+    platform_evidence?.some(({ platform }) => !platform.startsWith("variant:")) ? [status] : []))
+  const overallStatus = platformStatus ?? entry.dependency_assessment?.status ??
     (keyExchange.status === "not-applicable" ? signatures.status : keyExchange.status)
   return {
     overallStatus,

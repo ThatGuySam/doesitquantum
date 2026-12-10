@@ -720,3 +720,38 @@ test("accepts an explicitly sourced local-only exception and rejects an uncited 
   expect(parseEntry(document({ ...base, key_exchange: { ...capability, sources }, signatures: capability }))
     .entry.applicability?.reason_code).toBe("local-only")
 })
+
+test("uses matching app distributions and the worst platform finding for the headline", () => {
+  const version = { ...entry, schema_version: 3 as const, description: null, description_source: null,
+    latest_known_version: null, latest_known_version_source: null, latest_known_version_checked: null,
+    aliases: [], status_changed: "2026-12-09", id: "example-desktop", ecosystem: "desktop-apps", kind: "app" as const,
+    applicability: { value: "applicable" as const, reason_code: "direct" as const, reason: "It makes secure network connections." },
+    registry: "winget/Vendor.Example",
+    distributions: [
+      { platform: "windows" as const, store: "winget" as const, id: "Vendor.Example", url: "https://example.com/windows" },
+      { platform: "macos" as const, store: "mac-app-store" as const, id: "123", url: "https://example.com/macos" },
+    ],
+    key_exchange: {
+      ...entry.key_exchange,
+      sources: [
+        { ...entry.key_exchange.sources[0]!, id: "mac-evidence", platforms: ["macos" as const] },
+        { ...entry.key_exchange.sources[0]!, id: "win-evidence", platforms: ["windows" as const], quote: "Uses X25519." },
+      ],
+      platform_evidence: [
+        { platform: "macos" as const, status: "pq-default" as const, note: "The Mac build uses ML-KEM.", source_refs: ["mac-evidence"] },
+        { platform: "windows" as const, status: "not-pq" as const, note: "The Windows build uses X25519.", source_refs: ["win-evidence"] },
+      ],
+    },
+  }
+  expect(() => parseEntry(document(version))).toThrow("expected worst platform status not-pq")
+  expect(() => parseEntry(document({ ...version, registry: "winget/Vendor.Other" }))).toThrow("must match a distribution")
+  const valid = { ...version, key_exchange: { ...version.key_exchange, status: "not-pq" as const, note: "Windows uses X25519." } }
+  const parsed = parseEntry(document(valid)).entry
+  expect(parsed.distributions).toEqual(version.distributions)
+  expect(parsed.key_exchange.platform_evidence).toEqual(version.key_exchange.platform_evidence)
+  expect(publicEntry(parsed, dependencyIndex([parsed])).overall_status).toBe("not-pq")
+
+  const other = { ...parsed, id: "example-copy", name: "Different label", registry: "mac-app-store/123" }
+  expect(duplicateMatches([parsed, other].map((item) => ({ entry: item, path: entryFile(item) }))))
+    .toContainEqual({ keys: ["desktop-apps/example-copy", "desktop-apps/example-desktop"], rules: ["distribution identifier"] })
+})

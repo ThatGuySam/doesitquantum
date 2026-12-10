@@ -39,9 +39,10 @@ test("uses batched Lookup to propose sourced iOS entries and a feed snapshot", a
   expect(result.errors).toEqual([])
   expect(result.skipped).toEqual([])
   expect(entries(result)).toHaveLength(3)
-  const app = entries(result).find(({ entry }) => entry.registry === `ios-apps/${first}`)
+  const app = entries(result).find(({ entry }) => entry.registry === `app-store/${first}`)
   expect(app).toMatchObject({ key: "ios-apps/com.fireapps.marquis.yapexperience", entry: {
     latest_known_version: fixtures.lookups[first].body.version,
+    distributions: [{ platform: "ios", store: "app-store", id: first, url: fixtures.lookups[first].body.trackViewUrl.split("?")[0] }],
     upstream_url: fixtures.lookups[first].body.trackViewUrl.split("?")[0],
     key_exchange: { status: "unknown", sources: [] },
     dependencies: [{ target: "tool/network-framework", basis: "inferred", usage: "possible", constraint: "system",
@@ -83,9 +84,9 @@ test("keeps Mac and iOS versions and chart memberships separate", async () => {
   const mac = await discoverApps({ catalog, date, options: { store: "mac" } }, replay("mac"))
   expect(mac.errors).toEqual([])
   expect(entries(mac)).toHaveLength(2)
-  const iosWhatsApp = entries(ios).find(({ entry }) => entry.registry === `ios-apps/${whatsapp}`)!
-  const macWhatsApp = entries(mac).find(({ entry }) => entry.registry === `mac-apps/${whatsapp}`)!
-  const word = entries(mac).find(({ entry }) => entry.registry === "mac-apps/462054704")!
+  const iosWhatsApp = entries(ios).find(({ entry }) => entry.registry === `app-store/${whatsapp}`)!
+  const macWhatsApp = entries(mac).find(({ entry }) => entry.registry === `mac-app-store/${whatsapp}`)!
+  const word = entries(mac).find(({ entry }) => entry.registry === "mac-app-store/462054704")!
   expect(iosWhatsApp.entry.latest_known_version).toBe(fixtures.lookups[whatsapp].body.version)
   expect(macWhatsApp.entry.latest_known_version).toBeNull()
   expect(word.entry.latest_known_version).toBe(fixtures.lookups["462054704"].body.version)

@@ -1,3 +1,4 @@
+import { distributionCoordinate } from "../../../../scripts/platforms"
 import { isCatalogId } from "../../../../scripts/identity"
 import { entryKey } from "../../../../scripts/entry-text"
 import type { Entry } from "../../../../scripts/schema"
@@ -37,6 +38,7 @@ export function normalizeKey(key: string): string {
 export function entryIdentities(entry: Entry): string[] {
   const coordinates = [entryKey(entry), ...entry.aliases ?? []]
   if (entry.registry) coordinates.push(entry.registry)
+  coordinates.push(...(entry.distributions ?? []).map(distributionCoordinate))
   for (const version of entry.versions ?? []) {
     if (version.registry) coordinates.push(version.registry)
   }

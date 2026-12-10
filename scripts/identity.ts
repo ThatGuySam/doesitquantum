@@ -10,6 +10,7 @@ export function matchesSegment(segment: string, pattern: RegExp): boolean {
 export function isCatalogId(id: unknown, ecosystem: unknown): id is string {
   if (typeof id !== "string") return false
   const segments = id.split("/")
+  if (typeof ecosystem === "string" && isAppEcosystem(ecosystem) && segments.length !== 1) return false
   const [scope, name] = segments
   if (ecosystem === "npm" && scope?.startsWith("@")) {
     return segments.length === 2 && name !== undefined &&
@@ -18,8 +19,8 @@ export function isCatalogId(id: unknown, ecosystem: unknown): id is string {
   return segments.every((segment) => matchesSegment(segment, ecosystem === "go" ? GO_SEGMENT : SLUG))
 }
 
-export function isAppStoreEcosystem(ecosystem: string): boolean {
-  return ecosystem === "ios-apps" || ecosystem === "mac-apps"
+export function isAppEcosystem(ecosystem: string): boolean {
+  return ["ios-apps", "android-apps", "desktop-apps"].includes(ecosystem)
 }
 
 export function normalizeProductName(name: string): string {

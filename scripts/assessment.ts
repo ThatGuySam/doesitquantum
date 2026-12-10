@@ -1,3 +1,4 @@
+import { checkSourcePlatforms } from "./platforms"
 import { isCatalogId } from "./identity"
 import { calendarDate, httpsUrl, isRecord, isStatus, nonEmpty, type Entry, type Source, type Status } from "./schema"
 
@@ -128,6 +129,7 @@ function checkSources(entry: Record<string, unknown>, problems: string[]): Set<s
       problems.push(`scope source ${source.id}: expected a quoted HTTPS source and valid dates`)
       continue
     }
+    checkSourcePlatforms(source, `scope source ${source.id}`, problems)
     sources.add(source.id)
   }
   return sources

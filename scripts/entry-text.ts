@@ -30,8 +30,8 @@ const ENTRY_KEYS = [
   "list_credits",
 ]
 const CHECK_KEYS = ["kind", "host", "port"]
-const CAPABILITY_KEYS = ["status", "since_version", "algorithm", "note", "sources", "requires"]
-const SOURCE_KEYS = ["url", "title", "published", "accessed", "quote"]
+const CAPABILITY_KEYS = ["status", "since_version", "algorithm", "note", "sources", "requires", "platform_evidence"]
+const SOURCE_KEYS = ["url", "title", "published", "accessed", "quote", "platforms"]
 const STATEMENT_KEYS = [...SOURCE_KEYS, "publisher", "kind", "target_date"]
 const STATEMENTS_HEADING = "## Official statements"
 
