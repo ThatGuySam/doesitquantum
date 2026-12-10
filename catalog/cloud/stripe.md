@@ -116,6 +116,18 @@ scope_sources:
     accessed: 2026-12-05
     quote: 29,Stripe,stripe,api.stripe.com,classical,TLSv1.3,X25519,RSA-2048,,2026-12-05
     id: apideck-2026-12-05
+  - id: trace-provider-4
+    url: https://api.stripe.com/
+    title: api.stripe.com:443 · hostname-verified TLS sample
+    published: null
+    accessed: 2026-12-10
+    quote: "Peer Temp Key: X25519, 253 bits"
+  - id: trace-provider-5
+    url: https://api.stripe.com/
+    title: api.stripe.com:443 · hostname-verified TLS sample
+    published: null
+    accessed: 2026-12-10
+    quote: "Signature Algorithm: sha256WithRSAEncryption"
 scopes:
   - id: tls
     label: Stripe public API HTTPS
@@ -140,6 +152,64 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: api.stripe.com TLS key exchange
+    operation: tls
+    plane: data
+    applies_when: "TLS 1.3 sample at api.stripe.com:443 at 2026-12-10T14:53:59Z. Peer Temp Key: X25519, 253 bits. The client offered X25519MLKEM768, X25519 and P-256. Other client offers or endpoints can select different algorithms."
+    roles:
+      - server
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-4
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: supplier-1
+        role: server
+        capability: key_exchange
+        group: transport
+        target: standard/x25519
+        version_constraint: Observed with OpenSSL 3.6.5 on 2026-12-10
+        applies_when: "TLS 1.3 sample at api.stripe.com:443 at 2026-12-10T14:53:59Z. Peer Temp Key: X25519, 253 bits. The client offered X25519MLKEM768, X25519 and P-256. Other client offers or endpoints can select different algorithms."
+        feature: api.stripe.com TLS key exchange
+        source_refs:
+          - trace-provider-4
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+  - id: trace-3
+    label: api.stripe.com TLS authentication
+    operation: tls
+    plane: data
+    applies_when: "TLS 1.3 sample at api.stripe.com:443 at 2026-12-10T14:53:59Z. Signature Algorithm: sha256WithRSAEncryption. Peer signature type: rsa_pss_rsae_sha256. Leaf SHA-256 fingerprint 71:E0:B0:40:AB:7C:AF:FB:F4:5D:70:A2:EB:97:B8:6D:A6:1E:26:B8:6A:F8:F3:E5:D8:18:6C:F6:C6:95:B0:19. Other client offers or endpoints can select different algorithms."
+    roles:
+      - server
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-5
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: server
+        capability: signatures
+        group: transport
+        target: standard/rsa
+        version_constraint: Observed with OpenSSL 3.6.5 on 2026-12-10
+        applies_when: "TLS 1.3 sample at api.stripe.com:443 at 2026-12-10T14:53:59Z. Signature Algorithm: sha256WithRSAEncryption. Peer signature type: rsa_pss_rsae_sha256. Leaf SHA-256 fingerprint 71:E0:B0:40:AB:7C:AF:FB:F4:5D:70:A2:EB:97:B8:6D:A6:1E:26:B8:6A:F8:F3:E5:D8:18:6C:F6:C6:95:B0:19. Other client offers or endpoints can select different algorithms."
+        feature: api.stripe.com TLS authentication
+        source_refs:
+          - trace-provider-5
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 ---
 
 A December 5 sample used classical X25519. Stripe expects to support post-quantum key exchange for compatible clients by December 31, 2026.

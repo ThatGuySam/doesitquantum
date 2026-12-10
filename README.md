@@ -50,12 +50,12 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [ECDH](catalog/standard/ecdh.md) | ❌ | ❌ | ➖ | This algorithm does not support post-quantum encryption. |
 | [X25519](catalog/standard/x25519.md) | ❌ | ❌ | ➖ | This algorithm does not support post-quantum encryption. |
 | [ML-KEM-768](catalog/standard/ml-kem-768.md) | ✅ | ✅ | ➖ | Post-quantum algorithm |
-| [ML-DSA](catalog/standard/ml-dsa.md) | ✅ | ➖ | ✅ | Post-quantum algorithm |
 | [ECDSA](catalog/standard/ecdsa.md) | ❌ | ➖ | ❌ | This algorithm does not support post-quantum signatures. |
+| [ML-DSA](catalog/standard/ml-dsa.md) | ✅ | ➖ | ✅ | Post-quantum algorithm |
+| [X25519MLKEM768](catalog/standard/x25519mlkem768.md) | ✅ | ✅ | ➖ | Hybrid: post-quantum combined with a classical algorithm |
 | [Ed25519](catalog/standard/ed25519.md) | ❌ | ➖ | ❌ | This algorithm does not support post-quantum signatures. |
 | [P-256 ECDH](catalog/standard/p-256-ecdh.md) | ❌ | ❌ | ➖ | This algorithm does not support post-quantum encryption. |
 | [sntrup761](catalog/standard/sntrup761.md) | ✅ | ✅ | ➖ | Post-quantum algorithm |
-| [X25519MLKEM768](catalog/standard/x25519mlkem768.md) | ✅ | ✅ | ➖ | Hybrid: post-quantum combined with a classical algorithm |
 | [Finite-field Diffie–Hellman](catalog/standard/ffdhe.md) | ❌ | ❌ | ➖ | This algorithm does not support post-quantum encryption. |
 | [FN-DSA &#40;Falcon&#41;](catalog/standard/fn-dsa.md) | ✅ | ➖ | ✅ | Post-quantum algorithm |
 | [HQC](catalog/standard/hqc.md) | ✅ | ✅ | ➖ | Post-quantum algorithm |

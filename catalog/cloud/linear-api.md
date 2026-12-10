@@ -22,19 +22,29 @@ key_exchange:
   status: needs-info
   since_version: null
   algorithm: null
-  note: "API Tracker observed X25519MLKEM768 at api.linear.app on December 5, 2026, with a forced hybrid group offer. Default group selection remains unverified."
+  note: "TLS 1.3 sample at api.linear.app:443 at 2026-12-10T14:53:59Z. Negotiated TLS1.3 group: X25519MLKEM768. The client offered X25519MLKEM768, X25519 and P-256. Other client offers or endpoints can select different algorithms."
   sources:
     - url: https://apitracker.io/research/post-quantum/archive/2026-12-05/apis.csv
-      title: "API Tracker by Apideck · 2026-12-05 CSV"
-      published: "2026-12-05"
-      accessed: "2026-12-05"
-      quote: "289,Linear,linear-app,api.linear.app,ready,TLSv1.3,X25519MLKEM768,ECDSA P-256,,2026-12-05"
+      title: API Tracker by Apideck · 2026-12-05 CSV
+      published: 2026-12-05
+      accessed: 2026-12-05
+      quote: 289,Linear,linear-app,api.linear.app,ready,TLSv1.3,X25519MLKEM768,ECDSA P-256,,2026-12-05
+    - url: https://api.linear.app/
+      title: api.linear.app:443 · hostname-verified TLS sample
+      published: null
+      accessed: 2026-12-10
+      quote: "Negotiated TLS1.3 group: X25519MLKEM768"
 signatures:
   status: unknown
   since_version: null
   algorithm: null
-  note: "The TLS authentication signature and certificate-chain policy remain unverified."
-  sources: []
+  note: "TLS 1.3 sample at api.linear.app:443 at 2026-12-10T14:53:59Z. Signature Algorithm: ecdsa-with-SHA384. Peer signature type: ecdsa_secp256r1_sha256. Leaf SHA-256 fingerprint D4:9C:8E:20:54:59:E3:D9:8A:B9:0B:5D:FF:ED:C5:C9:1B:9C:58:01:35:9B:1D:03:9D:19:FD:7C:D9:D2:B4:AB. Other client offers or endpoints can select different algorithms."
+  sources:
+    - url: https://api.linear.app/
+      title: api.linear.app:443 · hostname-verified TLS sample
+      published: null
+      accessed: 2026-12-10
+      quote: "Signature Algorithm: ecdsa-with-SHA384"
 summary: "Linear's GraphQL API accepted hybrid key exchange in a dated test. Default negotiation remains unverified."
 last_verified: "2026-12-09"
 confidence: observed
@@ -80,14 +90,14 @@ scope_sources:
   - url: https://linear.app/developers/graphql#endpoint
     title: Linear GraphQL API endpoint
     published: null
-    accessed: "2026-12-05"
-    quote: "https://api.linear.app/graphql"
+    accessed: 2026-12-05
+    quote: https://api.linear.app/graphql
     id: linear-endpoint
   - url: https://apitracker.io/research/post-quantum/archive/2026-12-05/apis.csv
-    title: "API Tracker by Apideck · 2026-12-05 CSV"
-    published: "2026-12-05"
-    accessed: "2026-12-05"
-    quote: "289,Linear,linear-app,api.linear.app,ready,TLSv1.3,X25519MLKEM768,ECDSA P-256,,2026-12-05"
+    title: API Tracker by Apideck · 2026-12-05 CSV
+    published: 2026-12-05
+    accessed: 2026-12-05
+    quote: 289,Linear,linear-app,api.linear.app,ready,TLSv1.3,X25519MLKEM768,ECDSA P-256,,2026-12-05
     id: apideck-2026-12-05
 scopes:
   - id: tls
@@ -106,7 +116,7 @@ scopes:
         status: needs-info
         note: Hybrid support was observed with a forced group offer. Default group selection remains unverified.
         basis: observed
-        effective: "2026-12-05"
+        effective: 2026-12-05
         endpoint: api.linear.app:443
         since_version: null
         algorithm: null
@@ -116,6 +126,17 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: standard/x25519mlkem768
+    constraint: "TLS 1.3 sample at api.linear.app:443 at 2026-12-10T14:53:59Z. Negotiated TLS1.3 group: X25519MLKEM768. The client offered X25519MLKEM768, X25519 and P-256. Other client offers or endpoints can select different algorithms."
+    usage: possible
+    phase: runtime
+    source: https://api.linear.app/
+  - target: standard/ecdsa
+    constraint: "TLS 1.3 sample at api.linear.app:443 at 2026-12-10T14:53:59Z. Signature Algorithm: ecdsa-with-SHA384. Peer signature type: ecdsa_secp256r1_sha256. Leaf SHA-256 fingerprint D4:9C:8E:20:54:59:E3:D9:8A:B9:0B:5D:FF:ED:C5:C9:1B:9C:58:01:35:9B:1D:03:9D:19:FD:7C:D9:D2:B4:AB. Other client offers or endpoints can select different algorithms."
+    usage: possible
+    phase: runtime
+    source: https://api.linear.app/
 ---
 
 Linear's GraphQL API accepted hybrid key exchange in a dated test. Default negotiation remains unverified.

@@ -59,6 +59,24 @@ scope_sources:
     quote: Post-quantum key exchange is supported only for frontend TLS connections
     published: null
     accessed: 2026-12-03
+  - id: trace-provider-2
+    url: https://docs.cloud.google.com/load-balancing/docs/ssl-certificates/encryption-to-the-backends
+    title: Google Cloud · Encryption to backends
+    published: null
+    accessed: 2026-12-10
+    quote: the load balancer supports the cipher suites associated with the COMPATIBLE SSL policy profile
+  - id: trace-provider-3
+    url: https://docs.cloud.google.com/load-balancing/docs/ssl-policies-concepts
+    title: Google Cloud · SSL policies overview
+    published: null
+    accessed: 2026-12-10
+    quote: TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+  - id: trace-provider-4
+    url: https://docs.cloud.google.com/load-balancing/docs/ssl-policies-concepts
+    title: Google Cloud · SSL policies overview
+    published: null
+    accessed: 2026-12-10
+    quote: TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
 scopes:
   - id: tls-leg
     label: Load balancer to backend
@@ -84,6 +102,93 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Backend TLS 1.2 ECDHE support
+    operation: tls
+    plane: data
+    applies_when: When TLS 1.2 is negotiated to the origin and the origin selects an ECDHE suite from the Google COMPATIBLE profile.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-2
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: standard/ecdh
+        version_constraint: Documented connection scope
+        applies_when: When TLS 1.2 is negotiated to the origin and the origin selects an ECDHE suite from the Google COMPATIBLE profile.
+        feature: Backend TLS 1.2 ECDHE support
+        source_refs:
+          - trace-provider-2
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+  - id: trace-3
+    label: Backend TLS 1.2 RSA authentication
+    operation: tls
+    plane: data
+    applies_when: When a TLS 1.2 backend selects the RSA authentication suite from the COMPATIBLE profile that Google documents for this leg.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: signatures
+        group: transport
+        target: standard/rsa
+        version_constraint: Documented connection scope
+        applies_when: When a TLS 1.2 backend selects the RSA authentication suite from the COMPATIBLE profile that Google documents for this leg.
+        feature: Backend TLS 1.2 RSA authentication
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+  - id: trace-4
+    label: Backend TLS 1.2 ECDSA authentication
+    operation: tls
+    plane: data
+    applies_when: When a TLS 1.2 backend selects the ECDSA authentication suite from the COMPATIBLE profile that Google documents for this leg.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-4
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: signatures
+        group: transport
+        target: standard/ecdsa
+        version_constraint: Documented connection scope
+        applies_when: When a TLS 1.2 backend selects the ECDSA authentication suite from the COMPATIBLE profile that Google documents for this leg.
+        feature: Backend TLS 1.2 ECDSA authentication
+        source_refs:
+          - trace-provider-4
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 ---
 
 Record the backend connection separately from the load-balancer frontend.
