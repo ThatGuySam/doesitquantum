@@ -5,11 +5,12 @@ description_source: https://rubygems.org/api/v1/gems/mini_portile2.json
 latest_known_version: 2.8.9
 latest_known_version_source: https://rubygems.org/api/v1/gems/mini_portile2.json
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-10
 applicability:
-  value: not-applicable
-  reason_code: no-network-no-public-key
-  reason: The documented operation does not open network connections or use public keys.
+  value: applicable
+  reason_code: direct
+  reason: During a build, MiniPortile downloads configured source archives when they are missing locally.
+  phase: build
 aliases: []
 registry: rubygems/mini_portile2
 dependencies: []
@@ -19,32 +20,29 @@ kind: "package"
 ecosystem: "rubygems"
 vendor: "flavorjones"
 parent: null
-uses_public_key_crypto: "no"
+uses_public_key_crypto: indirect
 key_exchange:
-  status: "not-applicable"
+  status: unknown
   since_version: null
   algorithm: null
-  note: ""
+  note: Recipes supply the source URLs. Depending on the URL and proxy, the download can use HTTP, HTTPS or FTP.
   sources:
-    - url: "https://rubygems.org/api/v1/gems/mini_portile2.json"
-      title: "RubyGems publisher metadata for mini_portile2"
+    - url: https://raw.githubusercontent.com/flavorjones/mini_portile/v2.8.9/lib/mini_portile2/mini_portile.rb
+      title: mini_portile2 2.8.9 network behavior
+      accessed: 2026-12-10
       published: null
-      accessed: "2026-12-03"
-      quote: "Simple autoconf and cmake builder for developers. It provides a standard way to compile against dependency libraries without requiring system-wide installation. It"
+      quote: OpenURI.open_uri(url, 'rb', params) do |io|
 signatures:
-  status: "not-applicable"
+  status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources:
-    - url: "https://rubygems.org/api/v1/gems/mini_portile2.json"
-      title: "RubyGems publisher metadata for mini_portile2"
-      published: null
-      accessed: "2026-12-03"
-      quote: "Simple autoconf and cmake builder for developers. It provides a standard way to compile against dependency libraries without requiring system-wide installation. It"
-summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+  note: Public-key authentication for this path has not been assessed.
+  sources: []
+summary: During a build, MiniPortile downloads configured source archives when they are missing locally.
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 
-No public-key cryptography in the package’s documented role.
+During a build, MiniPortile downloads configured source archives when they are missing locally.
+
+Recipes supply the source URLs. Depending on the URL and proxy, the download can use HTTP, HTTPS or FTP.

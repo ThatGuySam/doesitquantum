@@ -5,11 +5,12 @@ description_source: https://registry.npmjs.org/browserslist/latest
 latest_known_version: 4.29.6
 latest_known_version_source: https://registry.npmjs.org/browserslist/latest
 latest_known_version_checked: 2026-12-09
-status_changed: 2026-12-09
+status_changed: 2026-12-10
 applicability:
-  value: not-applicable
-  reason_code: no-network-no-public-key
-  reason: The package resolves browser targets from local caniuse-lite data.
+  value: applicable
+  reason_code: dependency
+  reason: For development, the deprecated update-db option delegates registry lookups to update-browserslist-db.
+  phase: build
 aliases: []
 registry: npm/browserslist
 id: browserslist
@@ -18,22 +19,27 @@ kind: package
 ecosystem: npm
 vendor: null
 parent: null
-uses_public_key_crypto: no
+uses_public_key_crypto: indirect
 key_exchange:
-  status: not-applicable
+  status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: Ordinary browser target resolution uses local data. The CLI still handles the explicit update option.
+  sources:
+    - url: https://raw.githubusercontent.com/browserslist/browserslist/4.29.6/cli.js
+      title: browserslist 4.29.6 network behavior
+      accessed: 2026-12-10
+      published: null
+      quote: updateDb(function (str) {
 signatures:
-  status: not-applicable
+  status: unknown
   since_version: null
   algorithm: null
-  note: ""
+  note: Public-key authentication for this path has not been assessed.
   sources: []
-summary: The package resolves browser targets from local caniuse-lite data.
-last_verified: 2026-12-09
-confidence: unverified
+summary: For development, the deprecated update-db option delegates registry lookups to update-browserslist-db.
+last_verified: 2026-12-10
+confidence: primary
 upstream_url: https://github.com/browserslist/browserslist.git
 dependencies:
   - target: npm/baseline-browser-mapping
@@ -59,8 +65,11 @@ dependencies:
   - target: npm/update-browserslist-db
     constraint: ^1.4.0
     usage: runtime
-    source: https://registry.npmjs.org/browserslist/4.29.6
+    source: https://raw.githubusercontent.com/browserslist/browserslist/4.29.6/cli.js
     basis: declared
+    phase: build
 ---
 
-The package resolves browser targets from local caniuse-lite data.
+For development, the deprecated update-db option delegates registry lookups to update-browserslist-db.
+
+Ordinary browser target resolution uses local data. The CLI still handles the explicit update option.

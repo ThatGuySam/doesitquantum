@@ -5,11 +5,12 @@ description_source: https://pypi.org/pypi/matplotlib/json
 latest_known_version: 3.11.2
 latest_known_version_source: https://pypi.org/pypi/matplotlib/json
 latest_known_version_checked: 2026-12-09
-status_changed: 2026-12-09
+status_changed: 2026-12-10
 applicability:
-  value: not-applicable
-  reason_code: no-network-no-public-key
-  reason: Plotting library rendering locally.
+  value: applicable
+  reason_code: dependency
+  reason: A Matplotlib source build can download FreeType and Qhull when local copies are unavailable.
+  phase: build
 aliases: []
 registry: pypi/matplotlib
 id: matplotlib
@@ -18,22 +19,27 @@ kind: package
 ecosystem: pypi
 vendor: null
 parent: null
-uses_public_key_crypto: no
+uses_public_key_crypto: indirect
 key_exchange:
-  status: not-applicable
+  status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: This applies to source compilation with dependency downloads enabled. A wheel install takes a different path.
+  sources:
+    - url: https://matplotlib.org/stable/install/dependencies.html
+      title: matplotlib 3.11.2 network behavior
+      accessed: 2026-12-10
+      published: null
+      quote: By default, Matplotlib downloads and builds its own copies of Qhull and FreeType.
 signatures:
-  status: not-applicable
+  status: unknown
   since_version: null
   algorithm: null
-  note: ""
+  note: Public-key authentication for this path has not been assessed.
   sources: []
-summary: Plotting library rendering locally.
-last_verified: 2026-12-09
-confidence: unverified
+summary: A Matplotlib source build can download FreeType and Qhull when local copies are unavailable.
+last_verified: 2026-12-10
+confidence: primary
 upstream_url: https://github.com/matplotlib/matplotlib
 dependencies:
   - target: pypi/contourpy
@@ -83,4 +89,6 @@ dependencies:
     basis: declared
 ---
 
-Plotting library rendering locally.
+A Matplotlib source build can download FreeType and Qhull when local copies are unavailable.
+
+This applies to source compilation with dependency downloads enabled. A wheel install takes a different path.

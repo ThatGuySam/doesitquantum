@@ -5,11 +5,12 @@ description_source: https://pypi.org/pypi/pymupdf/json
 latest_known_version: "2.2"
 latest_known_version_source: https://pypi.org/pypi/pymupdf/json
 latest_known_version_checked: 2026-12-09
-status_changed: 2026-12-09
+status_changed: 2026-12-10
 applicability:
-  value: not-applicable
-  reason_code: no-network-no-public-key
-  reason: The documented scope is local or type-only and supplies no indication of network requests.
+  value: applicable
+  reason_code: direct
+  reason: A PyMuPDF source build downloads the MuPDF source archive when a local or system copy is unavailable.
+  phase: build
 aliases: []
 registry: pypi/pymupdf
 id: pymupdf
@@ -18,22 +19,27 @@ kind: package
 ecosystem: pypi
 vendor: null
 parent: null
-uses_public_key_crypto: no
+uses_public_key_crypto: indirect
 key_exchange:
-  status: not-applicable
+  status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: The build can use a packaged archive, a cached archive or an explicitly selected local or system copy.
+  sources:
+    - url: https://raw.githubusercontent.com/pymupdf/PyMuPDF/2.2/setup.py
+      title: pymupdf 2.2 network behavior
+      accessed: 2026-12-10
+      published: null
+      quote: urllib.request.urlretrieve( location, local_tgz + '-')
 signatures:
-  status: not-applicable
+  status: unknown
   since_version: null
   algorithm: null
-  note: ""
+  note: Public-key authentication for this path has not been assessed.
   sources: []
-summary: The documented scope is local or type-only and supplies no indication of network requests.
-last_verified: 2026-12-09
-confidence: unverified
+summary: A PyMuPDF source build downloads the MuPDF source archive when a local or system copy is unavailable.
+last_verified: 2026-12-10
+confidence: primary
 upstream_url: https://github.com/pymupdf/pymupdf
 dependencies:
   - target: pypi/networkx
@@ -78,4 +84,6 @@ dependencies:
     basis: declared
 ---
 
-The documented scope is local or type-only and supplies no indication of network requests.
+A PyMuPDF source build downloads the MuPDF source archive when a local or system copy is unavailable.
+
+The build can use a packaged archive, a cached archive or an explicitly selected local or system copy.

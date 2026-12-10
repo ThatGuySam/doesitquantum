@@ -5,11 +5,12 @@ description_source: https://pkg.go.dev/k8s.io/code-generator
 latest_known_version: v0.37.4
 latest_known_version_source: https://proxy.golang.org/k8s.io/code-generator/@latest
 latest_known_version_checked: 2026-12-09
-status_changed: 2026-12-09
+status_changed: 2026-12-10
 applicability:
-  value: not-applicable
-  reason_code: no-network-no-public-key
-  reason: Build-time code generators.
+  value: applicable
+  reason_code: dependency
+  reason: During code generation, kube_codegen invokes go install, which can fetch generator modules and dependencies.
+  phase: build
 aliases: []
 registry: go/k8s.io/code-generator
 id: k8s.io/code-generator
@@ -18,22 +19,27 @@ kind: package
 ecosystem: go
 vendor: null
 parent: null
-uses_public_key_crypto: no
+uses_public_key_crypto: indirect
 key_exchange:
-  status: not-applicable
+  status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: The helper runs Go to install named generators. Network use depends on module availability, the configured proxy and cache.
+  sources:
+    - url: https://raw.githubusercontent.com/kubernetes/code-generator/v0.37.4/kube_codegen.sh
+      title: k8s.io/code-generator v0.37.4 network behavior
+      accessed: 2026-12-10
+      published: null
+      quote: GO111MODULE=on go install $(printf "k8s.io/code-generator/cmd/%s " "${BINS[@]}")
 signatures:
-  status: not-applicable
+  status: unknown
   since_version: null
   algorithm: null
-  note: ""
+  note: Public-key authentication for this path has not been assessed.
   sources: []
-summary: Build-time code generators.
-last_verified: 2026-12-09
-confidence: unverified
+summary: During code generation, kube_codegen invokes go install, which can fetch generator modules and dependencies.
+last_verified: 2026-12-10
+confidence: primary
 upstream_url: https://github.com/kubernetes/code-generator
 dependencies:
   - target: go/github.com/gogo/protobuf
@@ -103,4 +109,6 @@ dependencies:
     basis: declared
 ---
 
-Build-time code generators.
+During code generation, kube_codegen invokes go install, which can fetch generator modules and dependencies.
+
+The helper runs Go to install named generators. Network use depends on module availability, the configured proxy and cache.

@@ -5,11 +5,12 @@ description_source: https://pypi.org/pypi/pyarrow/json
 latest_known_version: 26.0.1
 latest_known_version_source: https://pypi.org/pypi/pyarrow/json
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-10
 applicability:
-  value: not-applicable
-  reason_code: no-network-no-public-key
-  reason: The documented operation does not open network connections or use public keys.
+  value: applicable
+  reason_code: dependency
+  reason: A PyArrow source build can fetch Arrow C++ dependencies, and its runtime filesystem APIs can contact cloud storage.
+  phase: both
 aliases: []
 registry: pypi/pyarrow
 dependencies: []
@@ -19,32 +20,29 @@ kind: "package"
 ecosystem: "pypi"
 vendor: "apache"
 parent: null
-uses_public_key_crypto: "no"
+uses_public_key_crypto: indirect
 key_exchange:
-  status: "not-applicable"
+  status: unknown
   since_version: null
   algorithm: null
-  note: ""
+  note: CMake fetches third-party libraries when building Arrow C++ with bundled dependencies. A prebuilt wheel avoids that build. Cloud filesystem use is explicit.
   sources:
-    - url: "https://pypi.org/pypi/pyarrow/json"
-      title: "PyPI publisher metadata for pyarrow"
+    - url: https://arrow.apache.org/docs/developers/python/building.html
+      title: pyarrow 26.0.1 network behavior
+      accessed: 2026-12-10
       published: null
-      accessed: "2026-12-03"
-      quote: "Python library for Apache Arrow"
+      quote: the Arrow C++ build chain may still be able to download and compile them
 signatures:
-  status: "not-applicable"
+  status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources:
-    - url: "https://pypi.org/pypi/pyarrow/json"
-      title: "PyPI publisher metadata for pyarrow"
-      published: null
-      accessed: "2026-12-03"
-      quote: "Python library for Apache Arrow"
-summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+  note: Public-key authentication for this path has not been assessed.
+  sources: []
+summary: A PyArrow source build can fetch Arrow C++ dependencies, and its runtime filesystem APIs can contact cloud storage.
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 
-No public-key cryptography in the package’s documented role.
+A PyArrow source build can fetch Arrow C++ dependencies, and its runtime filesystem APIs can contact cloud storage.
+
+CMake fetches third-party libraries when building Arrow C++ with bundled dependencies. A prebuilt wheel avoids that build. Cloud filesystem use is explicit.

@@ -5,11 +5,12 @@ description_source: https://pypi.org/pypi/mypy/json
 latest_known_version: 2.4.1
 latest_known_version_source: https://pypi.org/pypi/mypy/json
 latest_known_version_checked: 2026-12-09
-status_changed: 2026-12-09
+status_changed: 2026-12-10
 applicability:
-  value: not-applicable
-  reason_code: no-network-no-public-key
-  reason: Static type checker; build/dev-time tooling (--install-types only shells out to pip).
+  value: applicable
+  reason_code: dependency
+  reason: During development, the install-types option invokes pip to retrieve missing type stubs when an index is needed.
+  phase: build
 aliases: []
 registry: pypi/mypy
 id: mypy
@@ -18,22 +19,27 @@ kind: package
 ecosystem: pypi
 vendor: null
 parent: null
-uses_public_key_crypto: no
+uses_public_key_crypto: indirect
 key_exchange:
-  status: not-applicable
+  status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: A type-check run that uses already-installed stubs can work offline.
+  sources:
+    - url: https://raw.githubusercontent.com/python/mypy/v2.4.1/mypy/main.py
+      title: mypy 2.4.1 network behavior
+      accessed: 2026-12-10
+      published: null
+      quote: cmd = [options.python_executable, "-m", "pip", "install"] + packages
 signatures:
-  status: not-applicable
+  status: unknown
   since_version: null
   algorithm: null
-  note: ""
+  note: Public-key authentication for this path has not been assessed.
   sources: []
-summary: Static type checker; build/dev-time tooling (--install-types only shells out to pip).
-last_verified: 2026-12-09
-confidence: unverified
+summary: During development, the install-types option invokes pip to retrieve missing type stubs when an index is needed.
+last_verified: 2026-12-10
+confidence: primary
 upstream_url: https://github.com/python/mypy
 dependencies:
   - target: pypi/ast-serialize
@@ -98,4 +104,6 @@ dependencies:
     basis: declared
 ---
 
-Static type checker; build/dev-time tooling (--install-types only shells out to pip).
+During development, the install-types option invokes pip to retrieve missing type stubs when an index is needed.
+
+A type-check run that uses already-installed stubs can work offline.

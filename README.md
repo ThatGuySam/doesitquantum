@@ -21,21 +21,21 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
-| 2026-12-09 | [strongSwan](catalog/vpn/strongswan.md) | Signatures | ❓ → 🔶 | Signatures unknown to pq-opt-in: strongSwan 6.2.0 added ML-DSA for X.509 certificates and IKEv2 aut… |
-| 2026-12-09 | [GnuPG](catalog/tool/gnupg.md) | Signatures | ❓ → 🔶 | GnuPG 2.5.25 adds ML-DSA signing/verification and ML-KEM&#43;ECC encryption to gpgsm; signatures unknow… |
-| 2026-12-09 | [Google Chrome](catalog/tool/chrome.md) | Signatures | ❓ → 🔶 | Chrome 150 added ML-DSA certificate and TLS signature support for private PKI trust anchors &#40;signat… |
-| 2026-12-09 | [1Password](catalog/tool/1password.md) | Signatures | ❓ → ❌ | Signatures unknown -&#62; not-pq for the web-app TLS headline scope &#40;no public PQ CAs&#41;; record ML-DSA p… |
-| 2026-12-09 | [Apache Tomcat](catalog/server/tomcat.md) | Signatures | ❓ → 🔶 | Signatures unknown to pq-opt-in: Tomcat 11.0.12 selects certificates of type MLDSA for TLS 1.3 clie… |
-| 2026-12-09 | [Envoy](catalog/server/envoy.md) | Key exchange | 🔶 → ✅ | Key exchange pq-opt-in to pq-default: Envoy 1.40.0 added X25519MLKEM768 to the default ECDH curves … |
-| 2026-12-09 | [Sui](catalog/crypto/sui.md) | Signatures | ❌ → 🔶 | Sui mainnet protocol version 145 accepts optional ML-DSA-65 account signatures. |
-| 2026-12-09 | [Cloud VPN IKE groups](catalog/cloud/gcp/gcp-vpn.md) | Key exchange | ❌ → 🔶 | gcloud 595.0.0 adds preview flags for extra ML-KEM key exchanges when creating Cloud VPN tunnels. T… |
-| 2026-12-09 | [RDS for MySQL client TLS](catalog/cloud/aws/aws-rds-mysql.md) | Key exchange | ✅ → 🔶 | AWS lists RDS for MySQL as opt-in. Upgrade the engine to at least 8.4.11 and use a compatible TLS c… |
-| 2026-12-09 | [Aurora MySQL client TLS](catalog/cloud/aws/aws-aurora-mysql.md) | Key exchange | ✅ → 🔶 | AWS lists Aurora MySQL as opt-in. Upgrade the engine to at least 8.4.8 and use a compatible TLS cli… |
-| 2026-12-08 | [ssh-key](catalog/crates/ssh-key.md) | Signatures | ❌ → 🔶 | ssh-key 0.7.0 adds two feature-gated ML-DSA composite signature algorithms. |
-| 2026-12-04 | [go-jose](catalog/go/github.com/go-jose/go-jose.md) | Signatures | ❌ → 🔶 | The product headline now uses the latest cataloged module release. |
-| 2026-12-04 | [Rust](catalog/runtime/rust.md) | Key exchange | ➖ → ❌ | Recorded the product&#39;s own network operation under the updated applicability rule. |
-| 2026-12-04 | [Node.js node:http](catalog/server/node-http.md) | Key exchange | ➖ → ❌ | Recorded the product&#39;s own network operation under the updated applicability rule. |
-| 2026-12-04 | [ExpressRoute Direct physical link](catalog/cloud/azure/azure-expressroute.md) | Key exchange | ➖ → ❌ | Recorded the product&#39;s own network operation under the updated applicability rule. |
+| 2026-12-10 | [nokogiri](catalog/rubygems/nokogiri.md) | Signatures | ➖ → ❓ | Open authentication review for the documented network path. |
+| 2026-12-10 | [nokogiri](catalog/rubygems/nokogiri.md) | Key exchange | ➖ → ❓ | A Nokogiri source build can fetch libxml2 and libxslt through MiniPortile when source archives are … |
+| 2026-12-10 | [mini&#95;portile2](catalog/rubygems/mini_portile2.md) | Signatures | ➖ → ❓ | Open authentication review for the documented network path. |
+| 2026-12-10 | [mini&#95;portile2](catalog/rubygems/mini_portile2.md) | Key exchange | ➖ → ❓ | During a build, MiniPortile downloads configured source archives when they are missing locally. |
+| 2026-12-10 | [pymupdf](catalog/pypi/pymupdf.md) | Signatures | ➖ → ❓ | Open authentication review for the documented network path. |
+| 2026-12-10 | [pymupdf](catalog/pypi/pymupdf.md) | Key exchange | ➖ → ❓ | A PyMuPDF source build downloads the MuPDF source archive when a local or system copy is unavailabl… |
+| 2026-12-10 | [pyarrow](catalog/pypi/pyarrow.md) | Signatures | ➖ → ❓ | Open authentication review for the documented network path. |
+| 2026-12-10 | [pyarrow](catalog/pypi/pyarrow.md) | Key exchange | ➖ → ❓ | A PyArrow source build can fetch Arrow C&#43;&#43; dependencies, and its runtime filesystem APIs can contac… |
+| 2026-12-10 | [mypy](catalog/pypi/mypy.md) | Signatures | ➖ → ❓ | Open authentication review for the documented network path. |
+| 2026-12-10 | [mypy](catalog/pypi/mypy.md) | Key exchange | ➖ → ❓ | During development, the install-types option invokes pip to retrieve missing type stubs when an ind… |
+| 2026-12-10 | [matplotlib](catalog/pypi/matplotlib.md) | Signatures | ➖ → ❓ | Open authentication review for the documented network path. |
+| 2026-12-10 | [matplotlib](catalog/pypi/matplotlib.md) | Key exchange | ➖ → ❓ | A Matplotlib source build can download FreeType and Qhull when local copies are unavailable. |
+| 2026-12-10 | [browserslist](catalog/npm/browserslist.md) | Signatures | ➖ → ❓ | Open authentication review for the documented network path. |
+| 2026-12-10 | [browserslist](catalog/npm/browserslist.md) | Key exchange | ➖ → ❓ | For development, the deprecated update-db option delegates registry lookups to update-browserslist-… |
+| 2026-12-10 | [k8s.io/code-generator](catalog/go/k8s.io/code-generator.md) | Signatures | ➖ → ❓ | Open authentication review for the documented network path. |
 
 <!-- END GENERATED: recent -->
 
@@ -111,6 +111,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [pyjwt](catalog/pypi/pyjwt.md) | ❌ | ➖ | ❌ | Check JWS signing and verification where this dependency is… |
 | [aws-sigv4](catalog/rubygems/aws-sigv4.md) | ❌ | ➖ | ❌ | Check SigV4 HMAC and SigV4a ECDSA where this dependency is … |
 | [socket2](catalog/crates/socket2.md) | 🟠 | 🟠 | ➖ | No public-key cryptography in the package’s documented role. |
+| [mini&#95;portile2](catalog/rubygems/mini_portile2.md) | ❓ | ❓ | ❓ | During a build, MiniPortile downloads configured source arc… |
 | [virtualenv](catalog/pypi/virtualenv.md) | ❓ | ❓ | ❓ | The tool can download updated seed wheels from PyPI. |
 | [jwt](catalog/rubygems/jwt.md) | ❌ | ➖ | ❌ | Check JWS signing and verification where this dependency is… |
 | [execnet](catalog/pypi/execnet.md) | ❓ | ❓ | ❓ | Creates gateways to remote Python interpreters over sockets… |
@@ -180,6 +181,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [nodeenv](catalog/pypi/nodeenv.md) | ❓ | ❓ | ❓ | Downloads Node.js distributions from nodejs.org over HTTPS … |
 | [aws-lc-rs](catalog/crates/aws-lc-rs.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [buildpack-deps &#40;Docker image&#41;](catalog/docker-images/buildpack-deps.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [pymupdf](catalog/pypi/pymupdf.md) | ❓ | ❓ | ❓ | A PyMuPDF source build downloads the MuPDF source archive w… |
 | [reqwest](catalog/crates/reqwest.md) | 🟠 | 🟠 | ❓ | Check rustls or native-tls depending on version and feature… |
 | [websocket-client](catalog/pypi/websocket-client.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
 | [github.com/gomodule/redigo](catalog/go/github.com/gomodule/redigo.md) | ❓ | ❓ | ❓ | Redis client; optional TLS via crypto/tls. |
@@ -423,8 +425,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [HAProxy](catalog/server/haproxy.md) | 🔶 | 🔶 | ❓ | Verify the package flavor and both frontend and backend TLS… |
 | [IIS](catalog/server/iis.md) | 🔶 | 🔶 | 🔶 | Check the Windows build, Schannel policy and HTTP.sys certi… |
 | [lighttpd](catalog/server/lighttpd.md) | ✅ | ✅ | 🔶 | Determine which lighttpd TLS module handles the connection. |
-| [nginx](catalog/server/nginx.md) | ✅ | ✅ | 🔶 | Check the nginx build and the ssl&#95;ecdh&#95;curve setting. |
-| [Node.js node:http](catalog/server/node-http.md) | ❌ | ❌ | ➖ | Use node:https or inspect the proxy that terminates TLS. |
 
 <!-- END GENERATED: infrastructure -->
 
@@ -449,6 +449,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [packaging](catalog/pypi/packaging.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [golang.org/x/text](catalog/go/golang.org/x/text.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [github.com/stretchr/testify](catalog/go/github.com/stretchr/testify.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [mini&#95;portile2](catalog/rubygems/mini_portile2.md) | ❓ | ❓ | ❓ | During a build, MiniPortile downloads configured source arc… |
 | [golang.org/x/net](catalog/go/golang.org/x/net.md) | ❓ | ❓ | ❓ | Check Go crypto/tls in HTTP/2 and other network packages fo… |
 | [idna](catalog/pypi/idna.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [quote](catalog/crates/quote.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
@@ -507,7 +508,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [github.com/go-logr/logr](catalog/go/github.com/go-logr/logr.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [google.golang.org/grpc](catalog/go/google.golang.org/grpc.md) | 🔶 | 🔶 | ❓ | Check Go crypto/tls or configured transport credentials for… |
 | [memchr](catalog/crates/memchr.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [nokogiri](catalog/rubygems/nokogiri.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [nokogiri](catalog/rubygems/nokogiri.md) | ❓ | ❓ | ❓ | A Nokogiri source build can fetch libxml2 and libxslt throu… |
 | [github.com/go-sql-driver/mysql](catalog/go/github.com/go-sql-driver/mysql.md) | ❌ | ❌ | ❓ | Review the package’s key exchange and signature paths where… |
 | [tzdata](catalog/pypi/tzdata.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [ruff](catalog/pypi/ruff.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
@@ -606,7 +607,6 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [github.com/gorilla/websocket](catalog/go/github.com/gorilla/websocket.md) | ❓ | ❓ | ❓ | Check Go net/http and crypto/tls for WSS for the effective … |
 | [github.com/prometheus/common](catalog/go/github.com/prometheus/common.md) | ❓ | ❓ | ❓ | Check Go net/http and crypto/tls for the effective algorith… |
 | [parking&#95;lot](catalog/crates/parking_lot.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [mini&#95;portile2](catalog/rubygems/mini_portile2.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [num-traits](catalog/crates/num-traits.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [rails-html-sanitizer](catalog/rubygems/rails-html-sanitizer.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [ffi](catalog/rubygems/ffi.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
