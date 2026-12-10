@@ -1,0 +1,272 @@
+{
+  "play": {
+    "url": "https://appgoat.ai/tools/top-charts/google-play/us/all",
+    "body": "Top free Android apps on Google Play in the US\n<div class=\"meta\">Updated Dec 9, 2026</div>\n<li><span class=\"ct-rank\">1</span><span class=\"dl same\" aria-label=\"no change\">–</span><div class=\"ct-app\"><img src=\"https://play-lh.googleusercontent.com/qDQUfohqN-eZh_a_YuWYlTsBPwjgrayoh2-Nf9o49kzN5Yjwk4yTyNUIFRI3o3PYks5lVAgEPrEPvFRYqxLP\" alt=\"\" width=\"40\" height=\"40\" loading=\"lazy\" decoding=\"async\" class=\"ct-icon\" style=\"width:40px;height:40px;border-radius:9px\"/><div><a href=\"https://play.google.com/store/apps/details?id=com.facebook.aura&amp;gl=us\" rel=\"nofollow noopener noreferrer\" target=\"_blank\" class=\"ct-title\">Muse from Meta</a><div class=\"ct-sub\">Meta Platforms, Inc. · ★ 4.8</div></div></div></li>\n<li><span class=\"ct-rank\">2</span><span class=\"dl same\" aria-label=\"no change\">–</span><div class=\"ct-app\"><img src=\"https://play-lh.googleusercontent.com/H-wlWWzGUh4WwunfCJ_ZQuI6AnY6wThH5i_7pUuuxamwG9EJf9QQ8TT_LR_11yWJEuyT_rchwvfy73HmZ_L0Aw\" alt=\"\" width=\"40\" height=\"40\" loading=\"lazy\" decoding=\"async\" class=\"ct-icon\" style=\"width:40px;height:40px;border-radius:9px\"/><div><a href=\"https://play.google.com/store/apps/details?id=com.eet.settings.launcher&amp;gl=us\" rel=\"nofollow noopener noreferrer\" target=\"_blank\" class=\"ct-title\">Settings Home</a><div class=\"ct-sub\">Utility Apps Home · ★ 4.2</div></div></div></li>\n<li><span class=\"ct-rank\">3</span><span class=\"dl same\" aria-label=\"no change\">–</span><div class=\"ct-app\"><img src=\"https://play-lh.googleusercontent.com/T9J8e9oxxPd600j_KPM4KK2GHfNpUpGBdTy8lHPXBXpOUfGusRuZXj0UMgFNrP8we6LVt9V-AibEgcLootE6VK4\" alt=\"\" width=\"40\" height=\"40\" loading=\"lazy\" decoding=\"async\" class=\"ct-icon\" style=\"width:40px;height:40px;border-radius:9px\"/><div><a href=\"https://play.google.com/store/apps/details?id=com.openai.chatgpt&amp;gl=us\" rel=\"nofollow noopener noreferrer\" target=\"_blank\" class=\"ct-title\">ChatGPT</a><div class=\"ct-sub\">OpenAI · ★ 4.8</div></div></div></li>"
+  },
+  "windows": {
+    "url": "https://www.microsoft.com/en-us/store/top-free/apps/pc",
+    "body": "Showing 1 - 49 of 1000 items\ndata-bi-pid=\"9plm9xgg6vks\" data-bi-prdname=\"ChatGPT\"\ndata-bi-pid=\"9p6k58ths811\" data-bi-prdname=\"Claude\"\ndata-bi-pid=\"9nksqgp7f2nh\" data-bi-prdname=\"WhatsApp\"\ndata-bi-pid=\"9ncbcszsjrsb\" data-bi-prdname=\"Spotify - Music and Podcasts\"\ndata-bi-pid=\"9nh2gph4jzs4\" data-bi-prdname=\"TikTok\"\ndata-bi-pid=\"9nblggh5l9xt\" data-bi-prdname=\"Instagram\"\ndata-bi-pid=\"9wzdncrfj2wl\" data-bi-prdname=\"Facebook\"\ndata-bi-pid=\"9wzdncrfj3pv\" data-bi-prdname=\"Windows Scan\"\ndata-bi-pid=\"9np83lwlpz9k\" data-bi-prdname=\"Apple Devices\"\ndata-bi-pid=\"9n9phdt62w94\" data-bi-prdname=\"HP\"\ndata-bi-pid=\"9wzdncrfj3tj\" data-bi-prdname=\"Netflix\"\ndata-bi-pid=\"9nbdxk71nk08\" data-bi-prdname=\"WhatsApp Beta\"\ndata-bi-pid=\"9nzvdkpmr9rd\" data-bi-prdname=\"Mozilla Firefox\"\ndata-bi-pid=\"9pb2mz1zmb1s\" data-bi-prdname=\"iTunes\"\ndata-bi-pid=\"9ntm2qc6qws7\" data-bi-prdname=\"Lively Wallpaper\"\ndata-bi-pid=\"9pktq5699m62\" data-bi-prdname=\"iCloud\"\ndata-bi-pid=\"9p6rc76msmmj\" data-bi-prdname=\"Prime Video for Windows\"\ndata-bi-pid=\"9pfhdsf91b9r\" data-bi-prdname=\"Pinterest\"\ndata-bi-pid=\"9pfhdd62mxs1\" data-bi-prdname=\"Apple Music\"\ndata-bi-pid=\"9nr87d6jd37p\" data-bi-prdname=\"G App Launcher\"\ndata-bi-pid=\"9n1f85v9t8bn\" data-bi-prdname=\"Windows App\"\ndata-bi-pid=\"9nsgm705mqwc\" data-bi-prdname=\"WPS Office - PDF, Word, Excel, PPT Viewer &amp; Editor (UWP)\"\ndata-bi-pid=\"9n97zckpd60q\" data-bi-prdname=\"Telegram for Windows (Unigram)\"\ndata-bi-pid=\"9wzdncrfj4mv\" data-bi-prdname=\"Lenovo Vantage\"\ndata-bi-pid=\"9pf9rtkmmq69\" data-bi-prdname=\"Snapchat\"\ndata-bi-pid=\"9nswt3ntd9l1\" data-bi-prdname=\"Winter Holiday Glow\"\ndata-bi-pid=\"9nztwsqntd0s\" data-bi-prdname=\"Telegram Desktop\"\ndata-bi-pid=\"9nt1r1c2hh7j\" data-bi-prdname=\"ChatGPT Classic\"\ndata-bi-pid=\"9p3cp9g025rm\" data-bi-prdname=\"PDF X: PDF Editor &amp; PDF Reader\"\ndata-bi-pid=\"9pmk584kqvc2\" data-bi-prdname=\"Canon PRINT\"\ndata-bi-pid=\"9nf8h0h7wmlt\" data-bi-prdname=\"NVIDIA Control Panel\"\ndata-bi-pid=\"9pf4kz2vn4w9\" data-bi-prdname=\"TranslucentTB - Taskbar Customization Tool\"\ndata-bi-pid=\"9nxqxxlfst89\" data-bi-prdname=\"Disney+\"\ndata-bi-pid=\"9mv0b5hzvk9z\" data-bi-prdname=\"XBOX\"\ndata-bi-pid=\"9ntxr16hnw1t\" data-bi-prdname=\"Power BI Desktop\"\ndata-bi-pid=\"9wzdncrdfng7\" data-bi-prdname=\"Hotspot Shield VPN - Wifi Proxy\"\ndata-bi-pid=\"9pm860492szd\" data-bi-prdname=\"Microsoft PC Manager\"\ndata-bi-pid=\"9nq7512cxl7t\" data-bi-prdname=\"Python Install Manager\"\ndata-bi-pid=\"9p1j8s7ccwwt\" data-bi-prdname=\"Microsoft Clipchamp\"\ndata-bi-pid=\"9pnrbtzxmb4z\" data-bi-prdname=\"Python 3.13\"\ndata-bi-pid=\"9pctgdfxvzlj\" data-bi-prdname=\"Quick Share\"\ndata-bi-pid=\"9n7f2sm5d1lr\" data-bi-prdname=\"Windows HDR Calibration\"\ndata-bi-pid=\"9mz95kl8mr0l\" data-bi-prdname=\"Snipping Tool\"\ndata-bi-pid=\"9nm4t8b9jqz1\" data-bi-prdname=\"Apple TV\"\ndata-bi-pid=\"9n1sv6841f0b\" data-bi-prdname=\"Tubi - Free Movies and TV\"\ndata-bi-pid=\"9pkl3h9lwmb7\" data-bi-prdname=\"X-VPN: Fast VPN &amp; Secure Proxy\"\ndata-bi-pid=\"9nrx63209r7b\" data-bi-prdname=\"Outlook for Windows\"\ndata-bi-pid=\"9wzdncrdk3wp\" data-bi-prdname=\"Slack\"\ndata-bi-pid=\"9wzdncrfj3pz\" data-bi-prdname=\"Company Portal\""
+  },
+  "catalog": {
+    "body": {
+      "Products": [
+        {
+          "ProductId": "9PLM9XGG6VKS",
+          "PreferredSkuId": "0010",
+          "LocalizedProperties": [
+            {
+              "Language": "en-us",
+              "PublisherName": "OpenAI",
+              "PublisherWebsiteUri": "https://openai.com/codex/"
+            }
+          ],
+          "DisplaySkuAvailabilities": [
+            {
+              "Sku": {
+                "SkuId": "0010",
+                "Properties": {
+                  "VersionString": "",
+                  "Packages": [
+                    {
+                      "PackageFullName": "OpenAI.Codex_26.1201.5006.0_arm64__2p2nqsd0c76g0",
+                      "Architectures": [
+                        "arm64"
+                      ]
+                    },
+                    {
+                      "PackageFullName": "OpenAI.Codex_26.1201.5006.0_x64__2p2nqsd0c76g0",
+                      "Architectures": [
+                        "x64"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Sku": {
+                "SkuId": "0011",
+                "Properties": {
+                  "VersionString": "",
+                  "Packages": [
+                    {
+                      "PackageFullName": "OpenAI.Codex_26.1201.5006.0_arm64__2p2nqsd0c76g0",
+                      "Architectures": [
+                        "arm64"
+                      ]
+                    },
+                    {
+                      "PackageFullName": "OpenAI.Codex_26.1201.5006.0_x64__2p2nqsd0c76g0",
+                      "Architectures": [
+                        "x64"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ProductId": "9P6K58THS811",
+          "PreferredSkuId": "0010",
+          "LocalizedProperties": [
+            {
+              "Language": "en-us",
+              "PublisherName": "Anthropic, PBC",
+              "PublisherWebsiteUri": ""
+            }
+          ],
+          "DisplaySkuAvailabilities": [
+            {
+              "Sku": {
+                "SkuId": "0010",
+                "Properties": {
+                  "VersionString": "",
+                  "Packages": [
+                    {
+                      "PackageFullName": "AnthropicPBC.Claude_18.57950.2.0_x64__fnn82j28hfe8t",
+                      "Architectures": [
+                        "x64"
+                      ]
+                    },
+                    {
+                      "PackageFullName": "AnthropicPBC.Claude_18.57950.2.0_arm64__fnn82j28hfe8t",
+                      "Architectures": [
+                        "arm64"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Sku": {
+                "SkuId": "0011",
+                "Properties": {
+                  "VersionString": "",
+                  "Packages": [
+                    {
+                      "PackageFullName": "AnthropicPBC.Claude_18.57950.2.0_x64__fnn82j28hfe8t",
+                      "Architectures": [
+                        "x64"
+                      ]
+                    },
+                    {
+                      "PackageFullName": "AnthropicPBC.Claude_18.57950.2.0_arm64__fnn82j28hfe8t",
+                      "Architectures": [
+                        "arm64"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ProductId": "9NKSQGP7F2NH",
+          "PreferredSkuId": "0010",
+          "LocalizedProperties": [
+            {
+              "Language": "en-us",
+              "PublisherName": "WhatsApp Inc.",
+              "PublisherWebsiteUri": "http://whatsapp.com/"
+            }
+          ],
+          "DisplaySkuAvailabilities": [
+            {
+              "Sku": {
+                "SkuId": "0010",
+                "Properties": {
+                  "VersionString": "",
+                  "Packages": [
+                    {
+                      "PackageFullName": "5319275A.WhatsAppDesktop_2.2646.104.0_neutral_~_cv1g1gvanyjgm",
+                      "Architectures": [
+                        "arm64",
+                        "x64"
+                      ]
+                    },
+                    {
+                      "PackageFullName": "5319275A.WhatsAppDesktop_2.2646.4.0_neutral_~_cv1g1gvanyjgm",
+                      "Architectures": [
+                        "arm64",
+                        "x64"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Sku": {
+                "SkuId": "0011",
+                "Properties": {
+                  "VersionString": "",
+                  "Packages": [
+                    {
+                      "PackageFullName": "5319275A.WhatsAppDesktop_2.2646.104.0_neutral_~_cv1g1gvanyjgm",
+                      "Architectures": [
+                        "arm64",
+                        "x64"
+                      ]
+                    },
+                    {
+                      "PackageFullName": "5319275A.WhatsAppDesktop_2.2646.4.0_neutral_~_cv1g1gvanyjgm",
+                      "Architectures": [
+                        "arm64",
+                        "x64"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ProductId": "9NCBCSZSJRSB",
+          "PreferredSkuId": "0010",
+          "LocalizedProperties": [
+            {
+              "Language": "en-us",
+              "PublisherName": "Spotify AB",
+              "PublisherWebsiteUri": "https://www.spotify.com"
+            }
+          ],
+          "DisplaySkuAvailabilities": [
+            {
+              "Sku": {
+                "SkuId": "0010",
+                "Properties": {
+                  "VersionString": "",
+                  "Packages": [
+                    {
+                      "PackageFullName": "SpotifyAB.SpotifyMusic_1.192.647.0_x86__zpdnekdrzrea0",
+                      "Architectures": [
+                        "x86"
+                      ]
+                    },
+                    {
+                      "PackageFullName": "SpotifyAB.SpotifyMusic_1.253.440.0_x86__zpdnekdrzrea0",
+                      "Architectures": [
+                        "x86"
+                      ]
+                    },
+                    {
+                      "PackageFullName": "SpotifyAB.SpotifyMusic_1.313.2972.0_x64__zpdnekdrzrea0",
+                      "Architectures": [
+                        "x64"
+                      ]
+                    },
+                    {
+                      "PackageFullName": "SpotifyAB.SpotifyMusic_1.313.2972.0_arm64__zpdnekdrzrea0",
+                      "Architectures": [
+                        "arm64"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Sku": {
+                "SkuId": "0011",
+                "Properties": {
+                  "VersionString": "",
+                  "Packages": [
+                    {
+                      "PackageFullName": "SpotifyAB.SpotifyMusic_1.192.647.0_x86__zpdnekdrzrea0",
+                      "Architectures": [
+                        "x86"
+                      ]
+                    },
+                    {
+                      "PackageFullName": "SpotifyAB.SpotifyMusic_1.253.440.0_x86__zpdnekdrzrea0",
+                      "Architectures": [
+                        "x86"
+                      ]
+                    },
+                    {
+                      "PackageFullName": "SpotifyAB.SpotifyMusic_1.313.2972.0_x64__zpdnekdrzrea0",
+                      "Architectures": [
+                        "x64"
+                      ]
+                    },
+                    {
+                      "PackageFullName": "SpotifyAB.SpotifyMusic_1.313.2972.0_arm64__zpdnekdrzrea0",
+                      "Architectures": [
+                        "arm64"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

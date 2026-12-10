@@ -6,6 +6,7 @@ import { readCatalogFlags } from "../../../scripts/catalog-flags"
 import { latestFlags } from "../../../scripts/flags"
 import { catalogCoverage, discoverApps, discoverPackages, encodeChanges, reviewDevTools, updateDependencies, updateVersions, type RunResult } from "./core"
 import { isPackageEcosystem } from "./core/map"
+import { ADDITIONAL_APP_STORES, discoverStoreApps } from "./core/commands/discover-store-apps"
 import { APP_STORES } from "./core/sources/apple"
 import { CITED_ECOSYSTEMS } from "./core/sources/cited"
 import { applyJsonl, readCatalog } from "./local"
@@ -22,7 +23,7 @@ Usage
   diq-update update versions [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
   diq-update update dependencies [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
   diq-update discover packages --registry E [--count N] [--limit N] [--cursor RANK] [--out FILE] [--date YYYY-MM-DD]
-  diq-update discover apps --store ios|mas [--count N] [--country CC] [--out FILE] [--date YYYY-MM-DD]`
+  diq-update discover apps --store ios|mas|play|winget [--count N] [--country CC] [--out FILE] [--date YYYY-MM-DD]`
 
 async function writeResult(result: RunResult, out?: string): Promise<number> {
   const { changes, ...report } = result
@@ -122,8 +123,11 @@ async function main(args: string[]): Promise<number> {
   }
   if (command === "discover" && file === "apps") {
     const store = APP_STORES.find((value) => value === values.store)
-    if (!store) throw new Error("Use --store ios|mas")
     const count = positiveNumber(values.count, "count")
+    const additionalStore = ADDITIONAL_APP_STORES.find((value) => value === values.store)
+    if (additionalStore) return writeResult(await discoverStoreApps({ catalog: readCatalog(root), date,
+      options: { store: additionalStore, count, country: values.country } }, { fetch }), out)
+    if (!store) throw new Error("Use --store ios|mas|play|winget")
     return writeResult(await discoverApps({ catalog: readCatalog(root), date, options: { store, count, country: values.country } }, { fetch }), out)
   }
   throw new Error(HELP)

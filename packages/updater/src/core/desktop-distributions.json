@@ -1,0 +1,386 @@
+[
+  {
+    "name": "Slack",
+    "basis": "Slack Engineering identifies a unified Electron codebase for Mac, Windows, and Linux.",
+    "distributions": [
+      {
+        "platform": "windows",
+        "store": "microsoft-store",
+        "id": "9WZDNCRDK3WP",
+        "url": "https://apps.microsoft.com/detail/9WZDNCRDK3WP?hl=en-US&gl=US"
+      },
+      {
+        "platform": "macos",
+        "store": "mac-app-store",
+        "id": "803453959",
+        "url": "https://apps.apple.com/us/app/slack-for-desktop/id803453959?mt=12&uo=2"
+      },
+      {
+        "platform": "linux",
+        "store": "snap",
+        "id": "slack",
+        "url": "https://slack.com/intl/en-gb/help/articles/212924728-Download-Slack-for-Linux--beta-"
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://slack.engineering/building-hybrid-applications-with-electron/",
+        "retrieved_at": "2026-12-10T02:41:51.139162+00:00"
+      },
+      {
+        "url": "https://slack.com/intl/en-gb/help/articles/212924728-Download-Slack-for-Linux--beta-",
+        "retrieved_at": "2026-12-10T02:41:51.419868+00:00"
+      },
+      {
+        "url": "https://apps.microsoft.com/detail/9WZDNCRDK3WP?hl=en-US&gl=US",
+        "retrieved_at": "2026-12-10T02:32:55.819857+00:00"
+      },
+      {
+        "url": "https://apps.apple.com/us/app/slack-for-desktop/id803453959?mt=12&uo=2",
+        "retrieved_at": "2026-12-10T01:37:10.509Z"
+      },
+      {
+        "url": "https://slack.com/intl/en-gb/help/articles/212924728-Download-Slack-for-Linux--beta-",
+        "retrieved_at": "2026-12-10T02:41:51.419868+00:00"
+      }
+    ]
+  },
+  {
+    "name": "Spotify",
+    "basis": "Spotify Engineering describes the Windows and Mac CEF desktop app and the UI they share. The Linux build stays outside this proposal.",
+    "distributions": [
+      {
+        "platform": "windows",
+        "store": "microsoft-store",
+        "id": "9NCBCSZSJRSB",
+        "url": "https://apps.microsoft.com/detail/9NCBCSZSJRSB?hl=en-US&gl=US"
+      },
+      {
+        "platform": "macos",
+        "store": "direct",
+        "id": "spotify-macos",
+        "url": "https://www.spotify.com/us/download/mac/"
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://engineering.atspotify.com/2021/04/building-the-future-of-our-desktop-apps",
+        "retrieved_at": "2026-12-10T02:41:51.829203+00:00"
+      },
+      {
+        "url": "https://www.spotify.com/us/download/mac/",
+        "retrieved_at": "2026-12-10T02:41:52.125759+00:00"
+      },
+      {
+        "url": "https://apps.microsoft.com/detail/9NCBCSZSJRSB?hl=en-US&gl=US",
+        "retrieved_at": "2026-12-10T02:32:55.819857+00:00"
+      },
+      {
+        "url": "https://www.spotify.com/us/download/mac/",
+        "retrieved_at": "2026-12-10T02:41:52.125759+00:00"
+      }
+    ]
+  },
+  {
+    "name": "Telegram Desktop",
+    "basis": "The Telegram Desktop repository and official download page connect one source tree to Windows, Telegram Lite for Mac and Linux. Telegram for macOS and Unigram are distinct products.",
+    "distributions": [
+      {
+        "platform": "windows",
+        "store": "microsoft-store",
+        "id": "9NZTWSQNTD0S",
+        "url": "https://apps.microsoft.com/detail/9NZTWSQNTD0S?hl=en-US&gl=US"
+      },
+      {
+        "platform": "macos",
+        "store": "mac-app-store",
+        "id": "946399090",
+        "url": "https://apps.apple.com/us/app/telegram-lite/id946399090?mt=12"
+      },
+      {
+        "platform": "linux",
+        "store": "flathub",
+        "id": "org.telegram.desktop",
+        "url": "https://flathub.org/en/apps/org.telegram.desktop"
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://github.com/telegramdesktop/tdesktop",
+        "retrieved_at": "2026-12-10T02:41:52.826089+00:00"
+      },
+      {
+        "url": "https://desktop.telegram.org/",
+        "retrieved_at": "2026-12-10T02:41:53.258462+00:00"
+      },
+      {
+        "url": "https://telegram.org/apps/desktop?setln=en",
+        "retrieved_at": "2026-12-10T02:45:01.390624+00:00"
+      },
+      {
+        "url": "https://telegram.org/dl/desktop/mac_store",
+        "retrieved_at": "2026-12-10T02:41:54.868019+00:00"
+      },
+      {
+        "url": "https://telegram.org/dl/desktop/flatpak",
+        "retrieved_at": "2026-12-10T02:41:56.472771+00:00"
+      },
+      {
+        "url": "https://apps.microsoft.com/detail/9NZTWSQNTD0S?hl=en-US&gl=US",
+        "retrieved_at": "2026-12-10T02:32:55.819857+00:00"
+      },
+      {
+        "url": "https://apps.apple.com/us/app/telegram-lite/id946399090?mt=12",
+        "retrieved_at": "2026-12-10T02:41:54.868019+00:00"
+      },
+      {
+        "url": "https://flathub.org/en/apps/org.telegram.desktop",
+        "retrieved_at": "2026-12-10T02:41:56.472771+00:00"
+      }
+    ]
+  },
+  {
+    "name": "Blender",
+    "basis": "The Blender project publishes one source tree and a Buildbot process for the Windows Store MSIX. Blender distributes macOS builds directly and publishes the Linux Snap.",
+    "distributions": [
+      {
+        "platform": "windows",
+        "store": "microsoft-store",
+        "id": "9PP3C07GTVRH",
+        "url": "https://apps.microsoft.com/detail/9PP3C07GTVRH?hl=en-US&gl=US"
+      },
+      {
+        "platform": "macos",
+        "store": "direct",
+        "id": "blender-macos",
+        "url": "https://download.blender.org/release/Blender4.5/"
+      },
+      {
+        "platform": "linux",
+        "store": "snap",
+        "id": "blender",
+        "url": "https://snapcraft.io/blender"
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://github.com/blender/blender",
+        "retrieved_at": "2026-12-10T02:41:57.224442+00:00"
+      },
+      {
+        "url": "https://developer.blender.org/docs/handbook/release_process/stores/microsoft/",
+        "retrieved_at": "2026-12-10T02:41:58.188516+00:00"
+      },
+      {
+        "url": "https://download.blender.org/release/Blender4.5/",
+        "retrieved_at": "2026-12-10T02:44:20.785727+00:00"
+      },
+      {
+        "url": "https://snapcraft.io/blender",
+        "retrieved_at": "2026-12-10T02:42:00.571615+00:00"
+      },
+      {
+        "url": "https://apps.microsoft.com/detail/9PP3C07GTVRH?hl=en-US&gl=US",
+        "retrieved_at": "2026-12-10T02:33:06.363569+00:00"
+      },
+      {
+        "url": "https://download.blender.org/release/Blender4.5/",
+        "retrieved_at": "2026-12-10T02:44:20.785727+00:00"
+      },
+      {
+        "url": "https://snapcraft.io/blender",
+        "retrieved_at": "2026-12-10T02:42:00.571615+00:00"
+      }
+    ]
+  },
+  {
+    "name": "PowerShell",
+    "basis": "Microsoft publishes one PowerShell source tree and documents its Windows Store, macOS package and Ubuntu builds.",
+    "distributions": [
+      {
+        "platform": "windows",
+        "store": "microsoft-store",
+        "id": "9MZ1SNWT0N5D",
+        "url": "https://apps.microsoft.com/detail/9MZ1SNWT0N5D?hl=en-US&gl=US"
+      },
+      {
+        "platform": "macos",
+        "store": "direct",
+        "id": "powershell-macos",
+        "url": "https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-macos?view=powershell-7.6"
+      },
+      {
+        "platform": "linux",
+        "store": "direct",
+        "id": "powershell",
+        "url": "https://learn.microsoft.com/en-us/powershell/scripting/install/install-ubuntu?view=powershell-7.6"
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://github.com/PowerShell/PowerShell",
+        "retrieved_at": "2026-12-10T02:42:01.357548+00:00"
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows?view=powershell-7.6",
+        "retrieved_at": "2026-12-10T02:42:01.623273+00:00"
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-macos?view=powershell-7.6",
+        "retrieved_at": "2026-12-10T02:42:01.780173+00:00"
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/powershell/scripting/install/install-ubuntu",
+        "retrieved_at": "2026-12-10T02:42:02.179515+00:00"
+      },
+      {
+        "url": "https://apps.microsoft.com/detail/9MZ1SNWT0N5D?hl=en-US&gl=US",
+        "retrieved_at": "2026-12-10T02:33:06.363569+00:00"
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-macos?view=powershell-7.6",
+        "retrieved_at": "2026-12-10T02:42:01.780173+00:00"
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/powershell/scripting/install/install-ubuntu?view=powershell-7.6",
+        "retrieved_at": "2026-12-10T02:42:02.179515+00:00"
+      }
+    ]
+  },
+  {
+    "name": "LocalSend",
+    "basis": "The maintainer's repository links these distribution channels and builds a shared Flutter app for Windows, Mac and Linux. Its mobile targets are separate builds.",
+    "distributions": [
+      {
+        "platform": "macos",
+        "store": "mac-app-store",
+        "id": "1661733229",
+        "url": "https://apps.apple.com/us/app/localsend/id1661733229?uo=2"
+      },
+      {
+        "platform": "windows",
+        "store": "winget",
+        "id": "LocalSend.LocalSend",
+        "url": "https://github.com/localsend/localsend"
+      },
+      {
+        "platform": "linux",
+        "store": "flathub",
+        "id": "org.localsend.localsend_app",
+        "url": "https://github.com/localsend/localsend"
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://github.com/localsend/localsend",
+        "retrieved_at": "2026-12-10T02:42:02.971437+00:00"
+      },
+      {
+        "url": "https://apps.apple.com/us/app/localsend/id1661733229?uo=2",
+        "retrieved_at": "2026-12-10T01:37:10.509Z"
+      },
+      {
+        "url": "https://github.com/localsend/localsend",
+        "retrieved_at": "2026-12-10T02:42:02.971437+00:00"
+      },
+      {
+        "url": "https://github.com/localsend/localsend",
+        "retrieved_at": "2026-12-10T02:42:02.971437+00:00"
+      }
+    ]
+  },
+  {
+    "name": "Bitwarden",
+    "basis": "Bitwarden documents one Electron and Angular desktop client across the three operating systems, and names these store and Snap channels.",
+    "distributions": [
+      {
+        "platform": "macos",
+        "store": "mac-app-store",
+        "id": "1352778147",
+        "url": "https://apps.apple.com/us/app/bitwarden/id1352778147?mt=12&uo=2"
+      },
+      {
+        "platform": "windows",
+        "store": "microsoft-store",
+        "id": "9PJSDV0VPK04",
+        "url": "https://bitwarden.com/tips/"
+      },
+      {
+        "platform": "linux",
+        "store": "snap",
+        "id": "bitwarden",
+        "url": "https://bitwarden.com/tips/"
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://bitwarden.com/en-gb/open-source/",
+        "retrieved_at": "2026-12-10T02:42:03.240217+00:00"
+      },
+      {
+        "url": "https://bitwarden.com/tips/",
+        "retrieved_at": "2026-12-10T02:42:03.921780+00:00"
+      },
+      {
+        "url": "https://apps.apple.com/us/app/bitwarden/id1352778147?mt=12&uo=2",
+        "retrieved_at": "2026-12-10T01:37:10.509Z"
+      },
+      {
+        "url": "https://bitwarden.com/tips/",
+        "retrieved_at": "2026-12-10T02:42:03.921780+00:00"
+      },
+      {
+        "url": "https://bitwarden.com/tips/",
+        "retrieved_at": "2026-12-10T02:42:03.921780+00:00"
+      }
+    ],
+    "owner": "tool/bitwarden"
+  },
+  {
+    "name": "Firefox",
+    "basis": "Mozilla's Firefox source docs build the same Desktop project on Windows, Mac and Linux. Mozilla distributes the supplemental desktop packages directly.",
+    "distributions": [
+      {
+        "platform": "windows",
+        "store": "microsoft-store",
+        "id": "9NZVDKPMR9RD",
+        "url": "https://apps.microsoft.com/detail/9NZVDKPMR9RD?hl=en-US&gl=US"
+      },
+      {
+        "platform": "macos",
+        "store": "direct",
+        "id": "firefox-macos",
+        "url": "https://www.firefox.com/en-US/download/all/"
+      },
+      {
+        "platform": "linux",
+        "store": "direct",
+        "id": "firefox-linux",
+        "url": "https://www.firefox.com/en-US/download/all/"
+      }
+    ],
+    "evidence": [
+      {
+        "url": "https://firefox-source-docs.mozilla.org/setup/index.html",
+        "retrieved_at": "2026-12-10T02:42:04.386105+00:00"
+      },
+      {
+        "url": "https://www.firefox.com/en-US/download/all/",
+        "retrieved_at": "2026-12-10T02:44:20.937037+00:00"
+      },
+      {
+        "url": "https://apps.microsoft.com/detail/9NZVDKPMR9RD?hl=en-US&gl=US",
+        "retrieved_at": "2026-12-10T02:32:55.819857+00:00"
+      },
+      {
+        "url": "https://www.firefox.com/en-US/download/all/",
+        "retrieved_at": "2026-12-10T02:44:20.937037+00:00"
+      },
+      {
+        "url": "https://www.firefox.com/en-US/download/all/",
+        "retrieved_at": "2026-12-10T02:44:20.937037+00:00"
+      }
+    ],
+    "owner": "tool/firefox"
+  }
+]

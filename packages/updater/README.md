@@ -7,7 +7,7 @@ Run `bun run update` from the catalog checkout. The `diq-update` executable expo
 | `update versions [--ecosystem E]` | Proposes version changes and refreshes check dates older than 30 days. |
 | `update dependencies [--ecosystem E]` | Proposes fresh registry declarations for the stored package version and Homebrew declarations for mapped tools. |
 | `discover packages --registry E [--count N]` | Proposes up to 100 new packages by default and a snapshot of up to 300 ranks. |
-| `discover apps --store ios\|mas [--country CC] [--count N]` | Proposes entries and a chart snapshot for up to 100 free apps in one store. The default country is `us`. |
+| `discover apps --store ios\|mas\|play\|winget [--country CC] [--count N]` | Proposes entries and a chart snapshot for up to 100 free apps in one store. The default country is `us`. Windows ranks come from the Microsoft Store US top-free PC chart and use Microsoft Store IDs in WinGet. Android ranks come from AppGoat’s US Google Play chart. |
 | `coverage [--out FILE]` | Returns the commands available for each catalog entry and counts by command and ecosystem. |
 | `apply changes.jsonl [--dry-run]` | Validates each proposal against the current checkout and reports the result. With `--dry-run`, `applied` means the proposal can be applied. |
 

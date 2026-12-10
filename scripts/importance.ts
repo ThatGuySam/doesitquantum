@@ -18,7 +18,7 @@ function ranking(input: RankingSnapshot[]): Map<string, number> {
   for (const [group, snapshot] of latest) {
     const [type, name] = group.replace(/^lists\//, "").split("/")
     if (type === "app-store" && name !== "ios-top-free-us") continue
-    const coordinate = type === "registries" ? name : new Map([["app-store", "app-store"], ["play", "play"], ["winget", "winget"]]).get(type!)
+    const coordinate = type === "registries" ? name : new Map([["app-store", "app-store"], ["play", "play"], ["winget", "microsoft-store"]]).get(type!)
     if (!coordinate) continue
     for (const row of snapshot.items) {
       if (!Number.isInteger(row.rank) || row.rank < 1 || row.rank > snapshot.items.length) continue
