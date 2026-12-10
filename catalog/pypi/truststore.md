@@ -49,15 +49,21 @@ scope_sources:
   - url: https://pypi.org/pypi/truststore/json
     title: PyPI publisher metadata for truststore
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Verify certificates using native system trust stores
     id: key-exchange-1
   - url: https://pypi.org/pypi/truststore/json
     title: PyPI publisher metadata for truststore
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Verify certificates using native system trust stores
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/sethmlarson/truststore/main/src/truststore/_api.py
+    title: Truststore SSL context
+    published: null
+    accessed: 2026-12-10
+    quote: self._ctx = _original_SSLContext(protocol)
 scopes:
   - id: certificate-signing
     label: System certificate trust integration
@@ -75,6 +81,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Truststore SSL context
+    operation: tls
+    plane: data
+    applies_when: HTTPS in a Python application using a Truststore SSL context for certificate verification.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: runtime/python
+        version_constraint: CPython ssl transport with native certificate verification where supported
+        applies_when: HTTPS in a Python application using a Truststore SSL context for certificate verification.
+        feature: Truststore SSL context
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: runtime/python
+        version_constraint: CPython ssl transport with native certificate verification where supported
+        applies_when: HTTPS in a Python application using a Truststore SSL context for certificate verification.
+        feature: Truststore SSL context
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies: []
 ---
 

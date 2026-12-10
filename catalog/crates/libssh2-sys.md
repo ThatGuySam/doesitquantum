@@ -49,15 +49,21 @@ scope_sources:
   - url: https://raw.githubusercontent.com/rust-lang/ssh2-rs/master/libssh2-sys/Cargo.toml
     title: libssh2-sys package manifest
     published: null
-    accessed: '2026-12-08'
+    accessed: 2026-12-08
     quote: name = "libssh2-sys"
     id: key-exchange-1
   - url: https://raw.githubusercontent.com/rust-lang/ssh2-rs/master/libssh2-sys/Cargo.toml
     title: libssh2-sys package manifest
     published: null
-    accessed: '2026-12-08'
+    accessed: 2026-12-08
     quote: name = "libssh2-sys"
     id: signatures-1
+  - id: trace-provider-3
+    url: https://docs.rs/crate/libssh2-sys/0.3.4/source/Cargo.toml
+    title: Native libssh2 bindings
+    published: null
+    accessed: 2026-12-10
+    quote: Native bindings to the libssh2 library
 scopes:
   - id: ssh
     label: Native libssh2 outbound SSH binding
@@ -81,6 +87,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Native libssh2 bindings
+    operation: ssh
+    plane: data
+    applies_when: SSH through the selected native libssh2 library.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: tool/libssh2
+        version_constraint: Vendored or system libssh2 build and crypto backend
+        applies_when: SSH through the selected native libssh2 library.
+        feature: Native libssh2 bindings
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: tool/libssh2
+        version_constraint: Vendored or system libssh2 build and crypto backend
+        applies_when: SSH through the selected native libssh2 library.
+        feature: Native libssh2 bindings
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: crates/libc
     constraint: ^0.2

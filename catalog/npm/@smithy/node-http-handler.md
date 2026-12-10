@@ -1,0 +1,56 @@
+---
+schema_version: 3
+description: The Smithy Node HTTP handler uses the Node HTTPS request API for HTTPS.
+description_source: https://raw.githubusercontent.com/smithy-lang/smithy-typescript/main/packages/node-http-handler/src/node-http-handler.ts
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-10
+applicability:
+  value: applicable
+  reason_code: direct
+  reason: The Smithy Node HTTP handler uses the Node HTTPS request API for HTTPS.
+aliases: []
+registry: npm/@smithy/node-http-handler
+id: "@smithy/node-http-handler"
+name: Smithy Node HTTP handler
+kind: package
+ecosystem: npm
+vendor: Smithy project
+parent: null
+uses_public_key_crypto: indirect
+key_exchange:
+  status: unknown
+  algorithm: null
+  note: The selected TLS configuration and peer determine the result.
+  since_version: null
+  sources:
+    - url: https://raw.githubusercontent.com/smithy-lang/smithy-typescript/main/packages/node-http-handler/src/node-http-handler.ts
+      title: Smithy Node HTTP handler upstream source
+      published: null
+      accessed: 2026-12-10
+      quote: const requestFunc = isSSL ? node_https.request
+signatures:
+  status: unknown
+  algorithm: null
+  note: The selected TLS configuration and peer determine the result.
+  since_version: null
+  sources:
+    - url: https://raw.githubusercontent.com/smithy-lang/smithy-typescript/main/packages/node-http-handler/src/node-http-handler.ts
+      title: Smithy Node HTTP handler upstream source
+      published: null
+      accessed: 2026-12-10
+      quote: const requestFunc = isSSL ? node_https.request
+summary: The Smithy Node HTTP handler uses the Node HTTPS request API for HTTPS.
+last_verified: 2026-12-10
+confidence: primary
+dependencies:
+  - target: runtime/nodejs
+    basis: declared
+    phase: runtime
+    usage: possible
+    constraint: Node HTTPS request path in the installed handler
+    source: https://raw.githubusercontent.com/smithy-lang/smithy-typescript/main/packages/node-http-handler/src/node-http-handler.ts
+---
+
+The Smithy Node HTTP handler uses the Node HTTPS request API for HTTPS.

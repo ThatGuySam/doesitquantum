@@ -62,6 +62,81 @@ dependencies:
     usage: runtime
     source: https://pypi.org/pypi/django/6.1.4/json
     basis: declared
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/django/django/6.1.4/django/core/mail/backends/smtp.py
+    title: Django SMTP TLS client
+    published: null
+    accessed: 2026-12-10
+    quote: ssl.create_default_context()
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: Django serves runtime HTTP applications through a WSGI or ASGI server, which can terminate TLS or sit behind a proxy.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        source_refs: []
+      - role: client
+        capability: signatures
+        status: unknown
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Django SMTP TLS client
+    operation: tls
+    plane: data
+    applies_when: SMTP with TLS or STARTTLS enabled in Django’s built-in SMTP backend.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: runtime/python
+        version_constraint: CPython smtplib and ssl
+        applies_when: SMTP with TLS or STARTTLS enabled in Django’s built-in SMTP backend.
+        feature: Django SMTP TLS client
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: runtime/python
+        version_constraint: CPython smtplib and ssl
+        applies_when: SMTP with TLS or STARTTLS enabled in Django’s built-in SMTP backend.
+        feature: Django SMTP TLS client
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 Django serves runtime HTTP applications through a WSGI or ASGI server, which can terminate TLS or sit behind a proxy.

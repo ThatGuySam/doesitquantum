@@ -54,15 +54,21 @@ scope_sources:
   - url: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/migrate-client-constructors.html
     title: AWS SDK v3 client constructors
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: If the client is running in browsers, a different set of options is available.
     id: key-exchange-1
   - url: https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/migrate-client-constructors.html
     title: AWS SDK v3 client constructors
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: If the client is running in browsers, a different set of options is available.
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/aws/aws-sdk-js-v3/main/clients/client-s3/src/runtimeConfig.ts
+    title: Amazon S3 Node SDK HTTP transport
+    published: null
+    accessed: 2026-12-10
+    quote: NodeHttpHandler
 scopes:
   - id: tls
     label: Outbound HTTPS client
@@ -86,6 +92,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Amazon S3 Node SDK HTTP transport
+    operation: tls
+    plane: data
+    applies_when: HTTPS requests with the S3 SDK’s generated default Node transport.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: npm/@smithy/node-http-handler
+        version_constraint: NodeHttpHandler selected by the S3 SDK
+        applies_when: HTTPS requests with the S3 SDK’s generated default Node transport.
+        feature: Amazon S3 Node SDK HTTP transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: npm/@smithy/node-http-handler
+        version_constraint: NodeHttpHandler selected by the S3 SDK
+        applies_when: HTTPS requests with the S3 SDK’s generated default Node transport.
+        feature: Amazon S3 Node SDK HTTP transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: npm/@aws-sdk/checksums
     constraint: ^3.1002.9

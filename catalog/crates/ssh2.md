@@ -49,13 +49,13 @@ scope_sources:
   - url: https://raw.githubusercontent.com/alexcrichton/ssh2-rs/master/README.md
     title: ssh2-rs README
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: This library depends on OpenSSL.
     id: key-exchange-1
   - url: https://raw.githubusercontent.com/alexcrichton/ssh2-rs/master/README.md
     title: ssh2-rs README
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: This library depends on OpenSSL.
     id: signatures-1
   - id: registry-1
@@ -63,7 +63,13 @@ scope_sources:
     title: ssh2 0.9.7 registry dependency declaration
     quote: '"name":"libssh2-sys","req":"^0.3.4"'
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
+  - id: trace-provider-4
+    url: https://crates.io/api/v1/crates/ssh2/0.9.7/dependencies
+    title: Rust ssh2 client
+    published: null
+    accessed: 2026-12-10
+    quote: libssh2-sys
 scopes:
   - id: ssh
     label: Rust ssh2 outbound SSH
@@ -102,6 +108,49 @@ scopes:
         evaluation:
           status: unresolved
           note: The 0.9.7 registry record declares this package. Check the installed version and selected configuration for the named operation.
+  - id: trace-2
+    label: Rust ssh2 client
+    operation: ssh
+    plane: data
+    applies_when: SSH through the libssh2 bindings declared by ssh2.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-4
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: crates/libssh2-sys
+        version_constraint: libssh2-sys selected by Cargo
+        applies_when: SSH through the libssh2 bindings declared by ssh2.
+        feature: Rust ssh2 client
+        source_refs:
+          - trace-provider-4
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: crates/libssh2-sys
+        version_constraint: libssh2-sys selected by Cargo
+        applies_when: SSH through the libssh2 bindings declared by ssh2.
+        feature: Rust ssh2 client
+        source_refs:
+          - trace-provider-4
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: crates/bitflags
     constraint: ^2

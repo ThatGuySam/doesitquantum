@@ -49,15 +49,21 @@ scope_sources:
   - url: https://rubygems.org/api/v1/gems/pg.json
     title: RubyGems publisher metadata for pg
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Pg is the Ruby interface to the PostgreSQL RDBMS. It works with PostgreSQL 10 and later.
     id: key-exchange-1
   - url: https://rubygems.org/api/v1/gems/pg.json
     title: RubyGems publisher metadata for pg
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Pg is the Ruby interface to the PostgreSQL RDBMS. It works with PostgreSQL 10 and later.
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/ged/ruby-pg/master/README.md
+    title: Ruby pg database client
+    published: null
+    accessed: 2026-12-10
+    quote: They have libpq builtin.
 scopes:
   - id: tls
     label: Database client TLS
@@ -81,6 +87,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Ruby pg database client
+    operation: tls
+    plane: data
+    applies_when: TLS database connections using ruby-pg with a TLS-capable libpq.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: tool/libpq
+        version_constraint: Bundled or system libpq selected by the gem installation
+        applies_when: TLS database connections using ruby-pg with a TLS-capable libpq.
+        feature: Ruby pg database client
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: tool/libpq
+        version_constraint: Bundled or system libpq selected by the gem installation
+        applies_when: TLS database connections using ruby-pg with a TLS-capable libpq.
+        feature: Ruby pg database client
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies: []
 ---
 

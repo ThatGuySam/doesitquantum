@@ -59,25 +59,25 @@ scope_sources:
   - url: https://docs.rs/crate/quinn/latest/features
     title: docs.rs · features
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: rustls-aws-lc-rs
     id: key-exchange-1
   - url: https://docs.rs/crate/quinn/0.11.12/source/Cargo.toml
     title: Quinn Cargo manifest
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: '"runtime-tokio", "rustls-ring", "bloom",'
     id: key-exchange-2
   - url: https://github.com/rustls/rustls/releases/tag/v/0.23.48
     title: Rustls 0.23.48 release notes
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: The aws-lc-rs provider now prefers X25519MLKEM768 key exchange regardless of crate features.
     id: key-exchange-3
   - url: https://docs.rs/crate/quinn/latest/features
     title: docs.rs · features
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: rustls-aws-lc-rs
     id: signatures-1
   - id: registry-1
@@ -85,7 +85,13 @@ scope_sources:
     title: quinn 0.11.12 registry dependency declaration
     quote: '"name":"rustls","req":"^0.23.5"'
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
+  - id: trace-provider-6
+    url: https://docs.rs/crate/quinn/0.11.12/features
+    title: Quinn QUIC TLS provider
+    published: null
+    accessed: 2026-12-10
+    quote: rustls-ring
 scopes:
   - id: quic
     label: Quinn QUIC TLS handshake
@@ -143,6 +149,49 @@ scopes:
         evaluation:
           status: unresolved
           note: The 0.11.12 registry record declares this package. Check the installed version and selected configuration for the named operation.
+  - id: trace-2
+    label: Quinn QUIC TLS provider
+    operation: quic
+    plane: data
+    applies_when: QUIC when built with the upstream default rustls-ring feature. Custom configs and feature selection can change the crypto provider.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-6
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: crates/rustls
+        version_constraint: rustls built with the Quinn-selected crypto provider
+        applies_when: QUIC when built with the upstream default rustls-ring feature. Custom configs and feature selection can change the crypto provider.
+        feature: Quinn QUIC TLS provider
+        source_refs:
+          - trace-provider-6
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: crates/rustls
+        version_constraint: rustls built with the Quinn-selected crypto provider
+        applies_when: QUIC when built with the upstream default rustls-ring feature. Custom configs and feature selection can change the crypto provider.
+        feature: Quinn QUIC TLS provider
+        source_refs:
+          - trace-provider-6
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: crates/async-io
     constraint: ^2

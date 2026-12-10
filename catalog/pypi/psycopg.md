@@ -49,15 +49,21 @@ scope_sources:
   - url: https://pypi.org/pypi/psycopg/json
     title: PyPI publisher metadata for psycopg
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: PostgreSQL database adapter for Python
     id: key-exchange-1
   - url: https://pypi.org/pypi/psycopg/json
     title: PyPI publisher metadata for psycopg
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: PostgreSQL database adapter for Python
     id: signatures-1
+  - id: trace-provider-3
+    url: https://www.psycopg.org/psycopg3/docs/basic/install.html
+    title: Psycopg 3 local database client
+    published: null
+    accessed: 2026-12-10
+    quote: Requires client libraries.
 scopes:
   - id: tls
     label: MQTT or database client TLS
@@ -81,6 +87,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Psycopg 3 local database client
+    operation: tls
+    plane: data
+    applies_when: TLS database connections using Psycopg 3’s local C or pure Python implementation.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: tool/libpq
+        version_constraint: Installed TLS-enabled libpq
+        applies_when: TLS database connections using Psycopg 3’s local C or pure Python implementation.
+        feature: Psycopg 3 local database client
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: tool/libpq
+        version_constraint: Installed TLS-enabled libpq
+        applies_when: TLS database connections using Psycopg 3’s local C or pure Python implementation.
+        feature: Psycopg 3 local database client
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: pypi/anyio
     constraint: '>=4.0; extra == "test"'
