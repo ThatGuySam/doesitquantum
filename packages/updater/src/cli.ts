@@ -2,7 +2,7 @@
 import { join } from "node:path"
 import { parseArgs } from "node:util"
 import { calendarDate } from "../../../scripts/schema"
-import { encodeChanges, updateVersions, type RunResult } from "./core"
+import { discoverPackages, encodeChanges, updateVersions, type RunResult } from "./core"
 import { isPackageEcosystem } from "./core/map"
 import { applyJsonl, readCatalog } from "./local"
 
@@ -11,7 +11,8 @@ const HELP = `Does It Quantum catalog updater
 
 Usage
   diq-update apply <changes.jsonl> [--dry-run] [--date YYYY-MM-DD]
-  diq-update update versions [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]`
+  diq-update update versions [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
+  diq-update discover packages --registry E [--count N] [--limit N] [--cursor RANK] [--out FILE] [--date YYYY-MM-DD]`
 
 async function writeResult(result: RunResult, out?: string): Promise<number> {
   const { changes, ...report } = result
@@ -22,12 +23,19 @@ async function writeResult(result: RunResult, out?: string): Promise<number> {
   return report.errors.length > 0 && report.sources_succeeded === 0 ? 3 : 0
 }
 
+function positiveNumber(value: string | undefined, flag: string): number | undefined {
+  if (value === undefined) return undefined
+  const number = Number(value)
+  if (!Number.isSafeInteger(number) || number < 1) throw new Error(`Use --${flag} with a positive integer`)
+  return number
+}
+
 async function main(args: string[]): Promise<number> {
   const { values, positionals } = parseArgs({
     args, allowPositionals: true,
     options: {
       "dry-run": { type: "boolean" }, date: { type: "string" }, help: { type: "boolean", short: "h" },
-      ecosystem: { type: "string" }, limit: { type: "string" }, cursor: { type: "string" }, out: { type: "string" },
+      ecosystem: { type: "string" }, registry: { type: "string" }, count: { type: "string" }, limit: { type: "string" }, cursor: { type: "string" }, out: { type: "string" },
     },
   })
   const [command, file] = positionals
@@ -44,12 +52,18 @@ async function main(args: string[]): Promise<number> {
     console.log(JSON.stringify(applyJsonl(root, text, { date, dryRun: values["dry-run"] ?? false }), null, 2))
     return 0
   }
+  const { cursor, out } = values
+  const limit = positiveNumber(values.limit, "limit")
   if (command === "update" && file === "versions") {
-    const { ecosystem, cursor, out } = values
+    const { ecosystem } = values
     if (ecosystem !== undefined && !isPackageEcosystem(ecosystem)) throw new Error("Use --ecosystem npm|crates|pypi|rubygems|go")
-    const limit = values.limit === undefined ? undefined : Number(values.limit)
-    if (limit !== undefined && (!Number.isSafeInteger(limit) || limit < 1)) throw new Error("Use --limit with a positive integer")
     return writeResult(await updateVersions({ catalog: readCatalog(root), date, limit, cursor, options: { ecosystem } }, { fetch }), out)
+  }
+  if (command === "discover" && file === "packages") {
+    const { registry } = values
+    if (!isPackageEcosystem(registry)) throw new Error("Use --registry npm|crates|pypi|rubygems|go")
+    const count = positiveNumber(values.count, "count")
+    return writeResult(await discoverPackages({ catalog: readCatalog(root), date, limit, cursor, options: { registry, count } }, { fetch }), out)
   }
   throw new Error(HELP)
 }

@@ -1,0 +1,288 @@
+{
+  "npm": {
+    "url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=downloads&order=desc&per_page=100&page=1",
+    "final_url": "https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=downloads&order=desc&per_page=100&page=1",
+    "retrieved_at": "2026-12-10T01:37:09.669Z",
+    "sha256": "5cc8e6640cd4ecc95d141ad413c802da70abc44f0d4c443488b3d2354ae97413",
+    "body": [
+      {
+        "name": "semver",
+        "downloads": 5240840658,
+        "downloads_period": "last-month",
+        "description": "The semantic version parser used by npm.",
+        "repository_url": "https://github.com/npm/node-semver"
+      },
+      {
+        "name": "minimatch",
+        "downloads": 4339645886,
+        "downloads_period": "last-month",
+        "description": "a glob matcher in javascript",
+        "repository_url": "https://github.com/isaacs/minimatch"
+      },
+      {
+        "name": "debug",
+        "downloads": 4083323601,
+        "downloads_period": "last-month",
+        "description": "Lightweight debugging utility for Node.js and the browser",
+        "repository_url": "https://github.com/debug-js/debug"
+      },
+      {
+        "name": "ansi-styles",
+        "downloads": 4012116503,
+        "downloads_period": "last-month",
+        "description": "ANSI escape codes for styling strings in the terminal",
+        "repository_url": "https://github.com/chalk/ansi-styles"
+      },
+      {
+        "name": "brace-expansion",
+        "downloads": 3633728300,
+        "downloads_period": "last-month",
+        "description": "Brace expansion as known from sh/bash",
+        "repository_url": "https://github.com/juliangruber/brace-expansion"
+      }
+    ]
+  },
+  "crates": {
+    "url": "https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=1",
+    "final_url": "https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=1",
+    "retrieved_at": "2026-12-10T01:37:09.605Z",
+    "sha256": "f132fe915b0178a03a2eea0cfbbdae9888c33007b29c18ee0c869632e76ad6d6",
+    "body": {
+      "crates": [
+        {
+          "name": "hashbrown",
+          "downloads": 3473828705,
+          "description": "A Rust port of Google's SwissTable hash map",
+          "repository": "https://github.com/rust-lang/hashbrown",
+          "keywords": null
+        },
+        {
+          "name": "syn",
+          "downloads": 3435585906,
+          "description": "Parser for Rust source code",
+          "repository": "https://github.com/dtolnay/syn",
+          "keywords": null
+        },
+        {
+          "name": "getrandom",
+          "downloads": 2958158768,
+          "description": "A small cross-platform library for retrieving random data from system source",
+          "repository": "https://github.com/rust-random/getrandom",
+          "keywords": null
+        },
+        {
+          "name": "bitflags",
+          "downloads": 2512944297,
+          "description": "A macro to generate structures which behave like bitflags.\n",
+          "repository": "https://github.com/bitflags/bitflags",
+          "keywords": null
+        },
+        {
+          "name": "rand_core",
+          "downloads": 2469601768,
+          "description": "Core random number generator traits and tools for implementation.\n",
+          "repository": "https://github.com/rust-lang-nursery/rand",
+          "keywords": null
+        }
+      ]
+    }
+  },
+  "pypi": {
+    "url": "https://hugovk.github.io/top-pypi-packages/top-pypi-packages-30-days.min.json",
+    "final_url": "https://hugovk.dev/top-pypi-packages/top-pypi-packages-30-days.min.json",
+    "retrieved_at": "2026-12-10T01:37:09.529Z",
+    "sha256": "d502e930718526669932733ad284d921e2bcd6b315148c810382a9d20113c9e0",
+    "body": {
+      "rows": [
+        {
+          "project": "boto3",
+          "download_count": 2441414355
+        },
+        {
+          "project": "packaging",
+          "download_count": 1960895939
+        },
+        {
+          "project": "typing-extensions",
+          "download_count": 1796281977
+        },
+        {
+          "project": "certifi",
+          "download_count": 1718791262
+        },
+        {
+          "project": "idna",
+          "download_count": 1693170010
+        }
+      ]
+    }
+  },
+  "rubygems": {
+    "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=downloads&order=desc&per_page=100&page=1",
+    "final_url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=downloads&order=desc&per_page=100&page=1",
+    "retrieved_at": "2026-12-10T01:37:10.992Z",
+    "sha256": "096b572036420eb361d33b95220fbb99b03034d452c856b2029ca2b83ad9d192",
+    "body": [
+      {
+        "name": "bundler",
+        "downloads": 4054202067,
+        "downloads_period": "total",
+        "description": "Bundler manages an application's dependencies through its entire life, across many machines, systematically and repeatably",
+        "repository_url": "https://github.com/ruby/rubygems"
+      },
+      {
+        "name": "aws-sdk-core",
+        "downloads": 1812441265,
+        "downloads_period": "total",
+        "description": "Provides API clients for AWS. This gem is part of the official AWS SDK for Ruby.",
+        "repository_url": "https://github.com/aws/aws-sdk-ruby"
+      },
+      {
+        "name": "aws-sigv4",
+        "downloads": 1607194853,
+        "downloads_period": "total",
+        "description": "Amazon Web Services Signature Version 4 signing library. Generates sigv4 signature for HTTP requests.",
+        "repository_url": "https://github.com/aws/aws-sdk-ruby"
+      },
+      {
+        "name": "aws-partitions",
+        "downloads": 1577944171,
+        "downloads_period": "total",
+        "description": "Provides interfaces to enumerate AWS partitions, regions, and services.",
+        "repository_url": "https://github.com/aws/aws-sdk-ruby"
+      },
+      {
+        "name": "i18n",
+        "downloads": 1502930931,
+        "downloads_period": "total",
+        "description": "New wave Internationalization support for Ruby.",
+        "repository_url": "https://github.com/ruby-i18n/i18n"
+      }
+    ]
+  },
+  "go": {
+    "url": "https://shape-of-go.pages.dev/data/search.json",
+    "final_url": "https://shape-of-go.pages.dev/data/search.json",
+    "retrieved_at": "2026-12-10T01:37:09.545Z",
+    "sha256": "a7915d6cc45e2f70a6e60c5998e9ea6464e2129a8335f46c8969bca509438b85",
+    "body": [
+      [
+        "github.com/stretchr/testify",
+        14,
+        346205
+      ],
+      [
+        "github.com/google/uuid",
+        200,
+        146611
+      ],
+      [
+        "github.com/spf13/cobra",
+        27,
+        137951
+      ],
+      [
+        "golang.org/x/crypto",
+        125,
+        133882
+      ],
+      [
+        "google.golang.org/grpc",
+        117,
+        131298
+      ]
+    ]
+  },
+  "packaging": {
+    "url": "https://pypi.org/pypi/packaging/json",
+    "final_url": "https://pypi.org/pypi/packaging/json",
+    "retrieved_at": "2026-12-10T02:01:13.631Z",
+    "sha256": "d7fdd48d52e059be8ccdfba3e0a0cb4809809e2a27fd7c84ea1f9a5ccce33c69",
+    "body": {
+      "info": {
+        "name": "packaging",
+        "version": "26.4",
+        "summary": "Core utilities for Python packages",
+        "keywords": null,
+        "project_urls": {
+          "Documentation": "https://packaging.pypa.io/",
+          "Source": "https://github.com/pypa/packaging"
+        },
+        "requires_dist": null
+      },
+      "urls": [
+        {
+          "yanked": false
+        },
+        {
+          "yanked": false
+        }
+      ]
+    }
+  },
+  "packaging-exact": {
+    "url": "https://pypi.org/pypi/packaging/26.4/json",
+    "final_url": "https://pypi.org/pypi/packaging/26.4/json",
+    "retrieved_at": "2026-12-10T02:01:13.714Z",
+    "sha256": "43555127cd40135ada16366b068cce77e01f3837e4c26113ca553b3847fad4a1",
+    "body": {
+      "info": {
+        "name": "packaging",
+        "version": "26.4",
+        "summary": "Core utilities for Python packages",
+        "keywords": null,
+        "project_urls": {
+          "Documentation": "https://packaging.pypa.io/",
+          "Source": "https://github.com/pypa/packaging"
+        },
+        "requires_dist": null
+      }
+    }
+  },
+  "certifi": {
+    "url": "https://pypi.org/pypi/certifi/json",
+    "final_url": "https://pypi.org/pypi/certifi/json",
+    "retrieved_at": "2026-12-10T02:01:13.825Z",
+    "sha256": "67cc2b2e2f4b91a4d324f1d0bc842dc36e0184d7939649b02f07c89884713359",
+    "body": {
+      "info": {
+        "name": "certifi",
+        "version": "2026.11.20",
+        "summary": "Python package for providing Mozilla's CA Bundle.",
+        "keywords": null,
+        "project_urls": {
+          "Homepage": "https://github.com/certifi/python-certifi",
+          "Source": "https://github.com/certifi/python-certifi"
+        },
+        "requires_dist": null
+      },
+      "urls": [
+        {
+          "yanked": false
+        },
+        {
+          "yanked": false
+        }
+      ]
+    }
+  },
+  "certifi-exact": {
+    "url": "https://pypi.org/pypi/certifi/2026.11.20/json",
+    "final_url": "https://pypi.org/pypi/certifi/2026.11.20/json",
+    "retrieved_at": "2026-12-10T02:01:13.904Z",
+    "sha256": "6959a4fa5a31855d093cdd90f5724ea5403dbdcec1402b4b4f00a6825dfdd5f7",
+    "body": {
+      "info": {
+        "name": "certifi",
+        "version": "2026.11.20",
+        "summary": "Python package for providing Mozilla's CA Bundle.",
+        "keywords": null,
+        "project_urls": {
+          "Homepage": "https://github.com/certifi/python-certifi",
+          "Source": "https://github.com/certifi/python-certifi"
+        },
+        "requires_dist": null
+      }
+    }
+  }
+}
