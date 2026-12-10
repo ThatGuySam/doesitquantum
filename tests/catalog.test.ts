@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test"
 import { assessCells, assessAdditionalScopes, type Scope } from "../scripts/assessment"
 import { as_of, publicEntry } from "../scripts/as-of"
 import { applyDependencyAssessments, dependencyIndex, dependencySummary } from "../scripts/dependencies"
-import { duplicateMatches } from "../scripts/duplicates"
+import { duplicateDisplayNameProblems, duplicateMatches } from "../scripts/duplicates"
 import { PACKAGE_ECOSYSTEMS, scoreImportance } from "../scripts/importance"
 import { checkStatusChanges } from "../scripts/changelog"
 import { describe as describeEntry } from "../packages/cli/src/cli"
@@ -663,6 +663,19 @@ test("reports unresolved runtime usage and follows a proved blocking dependency 
   expect(dependent.dependency_assessment?.waiting_on[0]).toMatchObject({
     target: "npm/supplier", version: "3.0.0", url: "https://doesitquantum.com/npm/supplier/",
   })
+})
+
+test("rejects duplicate display names across platforms after trimming and folding case", () => {
+  const ios = { ...entry, id: "com.example.app", ecosystem: "ios-apps", name: "Test Product" }
+  const android = { ...ios, ecosystem: "android-apps", name: "  test product  " }
+  const desktop = { ...ios, id: "test-product", ecosystem: "desktop-apps", name: "Test Product for desktop" }
+  const items = [ios, android, desktop].map((entry) => ({ entry, path: entryFile(entry) }))
+
+  expect(duplicateDisplayNameProblems(items)).toEqual([
+    'Duplicate display name "test product" in catalog/android-apps/com.example.app.md, catalog/ios-apps/com.example.app.md',
+  ])
+  expect(duplicateDisplayNameProblems([ios, { ...android, name: "Test Product for Android" }, desktop]
+    .map((entry) => ({ entry, path: entryFile(entry) })))).toEqual([])
 })
 
 test("finds version duplicates, normalized registry coordinates and repeated provider prefixes", () => {

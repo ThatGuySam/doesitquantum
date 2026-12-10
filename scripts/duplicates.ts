@@ -102,6 +102,13 @@ export function duplicateMatches(items: CatalogItem[]): Match[] {
   return [...matches.values()].toSorted((a, b) => a.keys.join(" ").localeCompare(b.keys.join(" ")))
 }
 
+export function duplicateDisplayNameProblems(items: CatalogItem[]): string[] {
+  const names = Map.groupBy(items, ({ entry }) => entry.name.trim().toLowerCase())
+  return [...names].flatMap(([name, group]) => group.length > 1
+    ? [`Duplicate display name ${JSON.stringify(name)} in ${group.map(({ path }) => path).sort().join(", ")}`]
+    : [])
+}
+
 export function duplicateProblems(root: string, items: CatalogItem[], { checkStaleExceptions = true } = {}) {
   const allowlist: unknown = JSON.parse(readFileSync(join(root, "scripts/duplicate-allowlist.json"), "utf8"))
   if (!isRecord(allowlist) || Object.values(allowlist).some((reason) =>

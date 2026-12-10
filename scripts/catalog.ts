@@ -5,7 +5,7 @@ import { publicEntry } from "./as-of"
 import { readCatalogFlags } from "./catalog-flags"
 import { entryEndpointObservations, readEndpointObservations } from "./catalog-observations"
 import { dependencyIndex } from "./dependencies"
-import { duplicateMatches, duplicateProblems } from "./duplicates"
+import { duplicateDisplayNameProblems, duplicateMatches, duplicateProblems } from "./duplicates"
 import { checkChangelog } from "./changelog"
 import { openFlags } from "./flags"
 import { mergeProducts } from "./merge"
@@ -53,7 +53,7 @@ try {
   } else {
     const older = items.filter(({ entry }) => entry.schema_version !== 3)
     if (older.length) throw new Error(older.map(({ path }) => `${path}: use schema_version 3`).join("\n"))
-    const duplicates = duplicateProblems(root, items)
+    const duplicates = [...duplicateDisplayNameProblems(items), ...duplicateProblems(root, items)]
     if (duplicates.length) throw new Error(duplicates.join("\n"))
     checkChangelog(root, items, process.env.CATALOG_BASE_SHA)
     if (command !== "validate") {
