@@ -102,7 +102,10 @@ function applyOne(root: string, date: string, plan: Plan, change: Exclude<Change
   if (change.op === "add-entry" && entryIdentities(change.entry).some((identity) => plan.identities.has(identity))) {
     return "exists"
   }
-  const result = applyChange(staged?.text ?? before, change, { allowPendingSetup: revoke?.rule === "requires-declared" })
+  const additionalStatusNote = revoke?.rule === "dev-tool-network" && change.op === "set" && change.changelog?.type === "status"
+    ? { ...change.changelog, capability: "signatures" as const } : undefined
+  const result = applyChange(staged?.text ?? before, change,
+    { allowPendingSetup: revoke?.rule === "requires-declared", additionalStatusNote })
   if (result.state !== "changed") return result.state
   if (result.entry) {
     const parsed = parseCatalogItem(path, result.text)
@@ -123,7 +126,11 @@ function applyOne(root: string, date: string, plan: Plan, change: Exclude<Change
       plan.identities = identities(plan.items.values())
     }
     if (change.op !== "write-file" && change.changelog) {
-      plan.log.push(changelogLine(date, candidate.entry, change.changelog, revoke && `auto-revoke:${revoke.rule}`))
+      const method = revoke && `auto-revoke:${revoke.rule}`
+      plan.log.push(changelogLine(date, candidate.entry, change.changelog, method))
+      if (additionalStatusNote) {
+        plan.log.push(changelogLine(date, candidate.entry, additionalStatusNote, method))
+      }
     }
   }
   if (before === result.text) plan.files.delete(path)
@@ -176,6 +183,8 @@ export function applyJsonl(root: string, text: string, { date, dryRun }: { date:
   const pending = new Set(records.flatMap(({ change }) =>
     change?.op === "revoke" && change.rule === "requires-declared" ? [change.path] : []))
   const catalog = readCatalog(root, pending)
+  const applicable = new Set(catalog.flatMap(({ entry }) =>
+    entry.applicability?.value === "not-applicable" ? [] : entryIdentities(entry)))
   const flagPath = "flags.jsonl"
   const oldFlags = readTarget(root, flagPath)
   const flags = parseFlags(oldFlags ?? "")
@@ -198,13 +207,17 @@ export function applyJsonl(root: string, text: string, { date, dryRun }: { date:
         } else if (change.op === "revoke") {
           const item = plan.items.get(change.path)
           if (!item || item.key !== change.key) throw new Error("Revoke key and path must identify a catalog entry")
-          const patch = revocation(change, item.entry, date, signals)
+          const patch = revocation(change, item.entry, date, signals, applicable)
           if (!patch || patch.changelog?.type !== "status") skipped = "unchanged"
           else if (holdRevokes) {
             skipped = recordFlag(date, plan, { ...change, flag: { ...change.flag, severity: "revoke-candidate" } })
           } else {
             skipped = applyOne(root, date, plan, patch, validateCatalog, change)
-            if (skipped === null) recordFlag(date, plan, change, { from: patch.changelog.from, to: patch.changelog.to })
+            if (skipped === null) {
+              const status = { from: patch.changelog.from, to: patch.changelog.to }
+              recordFlag(date, plan, change, status)
+              if (change.rule === "dev-tool-network") recordFlag(date, plan, { ...change, capability: "signatures" }, status)
+            }
           }
         } else {
           skipped = applyOne(root, date, plan, change, validateCatalog)

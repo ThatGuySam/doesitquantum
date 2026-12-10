@@ -11,8 +11,8 @@ export function changelogLine(date: string, entry: Entry, note: ChangelogNote, m
   return { date, type, ecosystem, id, summary }
 }
 
-function lineKey({ date, type, ecosystem, id, summary }: Pick<ChangelogLine, "date" | "ecosystem" | "id" | "summary"> & { type: string }): string {
-  return JSON.stringify([date, type, ecosystem, id, summary])
+function lineKey({ date, type, ecosystem, id, summary, capability }: Pick<ChangelogLine, "date" | "ecosystem" | "id" | "summary"> & { type: string; capability?: unknown }): string {
+  return JSON.stringify([date, type, ecosystem, id, summary, capability])
 }
 
 export function appendChangelog(text: string, lines: ChangelogLine[]): string {

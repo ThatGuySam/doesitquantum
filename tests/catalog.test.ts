@@ -706,3 +706,17 @@ test("uses the latest ranking snapshot and weights distinct reverse dependencies
   expect(scores.get("npm/one")).toEqual({ pop: 0.5, deps, crit: 0.5, score: 0.45 * 0.5 + 0.35 * deps + 0.20 * 0.5 })
   expect(scoreImportance(items, { snapshots: snapshots.toReversed() }).get("npm/base")).toEqual(scores.get("npm/base"))
 })
+
+test("accepts an explicitly sourced local-only exception and rejects an uncited exception", () => {
+  const base = { ...entry, schema_version: 3 as const, description: null, description_source: null,
+    latest_known_version: null, latest_known_version_source: null, latest_known_version_checked: null,
+    aliases: [], status_changed: "2026-12-09", uses_public_key_crypto: "no" as const,
+    applicability: { value: "not-applicable" as const, reason_code: "local-only" as const,
+      reason: "The default debugger listens on loopback and uses plaintext." } }
+  const capability = { status: "not-applicable" as const, since_version: null, algorithm: null, note: "", sources: [] }
+  expect(() => parseEntry(document({ ...base, key_exchange: capability, signatures: capability }))).toThrow("cite a source")
+  const sources = [{ url: "https://example.com/debugger", title: "Debugger documentation", accessed: "2026-12-09",
+    published: null, quote: "The default plaintext listener binds to 127.0.0.1." }]
+  expect(parseEntry(document({ ...base, key_exchange: { ...capability, sources }, signatures: capability }))
+    .entry.applicability?.reason_code).toBe("local-only")
+})

@@ -82,3 +82,17 @@ test("keeps a package eligible for review without a declaration or with an appli
     target: "npm/axios", constraint: "1.22.0", usage: "runtime", source: "https://registry.npmjs.org/axios/1.22.0",
   }] }, new Set(["npm/axios"])).applicability.reason_code).toBe("unreviewed")
 })
+
+test.each([
+  ["vite", "Development server and build tool.", "unreviewed"],
+  ["webpack-dev-server", "Development server for webpack.", "unreviewed"],
+  ["next", "React framework.", "unreviewed"],
+  ["astro", "Web framework.", "unreviewed"],
+  ["wrangler", "Cloudflare CLI.", "unreviewed"],
+  ["gopls", "Go language server.", "unreviewed"],
+  ["prettier", "Opinionated code formatter.", "build-time-only"],
+  ["css-loader", "Loads CSS for webpack.", "build-time-only"],
+  ["webpack", "Dev tool with a network client.", "unreviewed"],
+])("classifies developer tool %s using network evidence", (name, description, reason) => {
+  expect(classifyPackage({ name, description, dependencies: [] }, new Set()).applicability.reason_code).toBe(reason)
+})

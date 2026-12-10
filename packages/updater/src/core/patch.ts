@@ -123,7 +123,7 @@ function patchYaml(yaml: string, document: ReturnType<typeof parseDocument>, fie
   return yaml
 }
 
-function patchEntry(text: string, change: SetChange, allowPendingSetup: boolean): PatchResult {
+function patchEntry(text: string, change: SetChange, allowPendingSetup: boolean, additionalStatusNote?: ChangelogNote): PatchResult {
   const before = validateEntry(text, change, { allowPendingSetup })
   if (change.body !== undefined && !isAgent(change.method)) throw new Error("Markdown body edits require an agent method")
   for (const key of Object.keys(change.fields)) {
@@ -160,7 +160,8 @@ function patchEntry(text: string, change: SetChange, allowPendingSetup: boolean)
   for (const capability of ["key_exchange", "signatures"] as const) {
     const from = before[capability].status
     const to = entry[capability].status
-    if (from !== to && (note?.type !== "status" || note.capability !== capability || note.from !== from || note.to !== to)) {
+    if (from !== to && ![note, additionalStatusNote].some((status) =>
+      status?.type === "status" && status.capability === capability && status.from === from && status.to === to)) {
       throw new Error(`A ${capability} status change needs a matching changelog note`)
     }
   }
@@ -169,7 +170,8 @@ function patchEntry(text: string, change: SetChange, allowPendingSetup: boolean)
   return { state: "changed", text: next, entry }
 }
 
-export function applyChange(text: string | undefined, change: Change, { allowPendingSetup = false } = {}): PatchResult {
+export function applyChange(text: string | undefined, change: Change,
+  { allowPendingSetup = false, additionalStatusNote }: { allowPendingSetup?: boolean; additionalStatusNote?: ChangelogNote } = {}): PatchResult {
   if (change.op === "flag" || change.op === "revoke") throw new Error("Flag and revoke operations require the catalog batch planner")
   if (change.op === "write-file") {
     if (!/^lists\/(?:[a-z0-9][a-z0-9-]*\/)+\d{4}-\d{2}-\d{2}\.json$/.test(change.path)) {
@@ -187,5 +189,5 @@ export function applyChange(text: string | undefined, change: Change, { allowPen
     return { state: "changed", text: rendered, entry }
   }
   if (text === undefined) throw new Error("Entry does not exist")
-  return patchEntry(text, change, allowPendingSetup)
+  return patchEntry(text, change, allowPendingSetup, additionalStatusNote)
 }

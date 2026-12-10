@@ -107,10 +107,11 @@ the evidence leaves the operation or dependency use unresolved.
 The closed list of reasons for inapplicable products is:
 
 - `no-network-no-public-key` for local operations such as parsing and formatting.
-- `build-time-only` for tools that only run during build or packaging.
+- `build-time-only` for build or packaging tools whose metadata also passes the no-network and no-public-key checks.
 - `types-or-data-only` for data, interfaces, or type declarations.
 - `platform-binary-of-parent` for one platform's distribution of another product. Name the product in the reason.
 - `symmetric-or-hash-only` for shared-key operations or hashing.
+- `local-only` for a documented local mode with no public-key operations. Cite an exact source quote about the binding or local-only implementation, and set both capabilities to `not-applicable`.
 
 A dependency-only product keeps its own client and server cells marked N/A.
 Its overall answer follows the weakest relevant dependency. Use a reviewed

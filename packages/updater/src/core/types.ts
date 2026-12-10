@@ -53,7 +53,7 @@ export type FlagChange = (ChangeBase & { op: "flag"; capability: FlagRecord["cap
   { id: string; state: "resolved" | "dismissed"; reason: string }
 )
 
-export const REVOKE_RULES = ["first-party-table", "requires-declared", "evidence-gone"] as const
+export const REVOKE_RULES = ["first-party-table", "requires-declared", "evidence-gone", "dev-tool-network"] as const
 export type RevokeRule = (typeof REVOKE_RULES)[number]
 
 export interface RevokeChange extends ChangeBase {

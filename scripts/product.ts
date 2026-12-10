@@ -5,7 +5,7 @@ import type { Scope } from "./assessment"
 export const APPLICABLE_REASONS = ["direct", "dependency", "unreviewed"] as const
 export const INAPPLICABLE_REASONS = [
   "no-network-no-public-key", "build-time-only", "types-or-data-only",
-  "platform-binary-of-parent", "symmetric-or-hash-only",
+  "platform-binary-of-parent", "symmetric-or-hash-only", "local-only",
 ] as const
 
 type Reason<Codes extends readonly string[]> = { reason_code: Codes[number]; reason: string }
@@ -114,6 +114,14 @@ export function checkProduct(value: Record<string, unknown>, problems: string[])
   } else if (applicability.value === "not-applicable" &&
     [value.key_exchange, value.signatures].some((capability) => isRecord(capability) && capability.status !== "not-applicable")) {
     problems.push("applicability: both capabilities must be not-applicable for an inapplicable product")
+  }
+  if (isRecord(applicability) && applicability.reason_code === "local-only") {
+    const sources = [value.key_exchange, value.signatures].flatMap((capability) =>
+      isRecord(capability) && Array.isArray(capability.sources) ? capability.sources : [])
+      .concat(Array.isArray(value.scope_sources) ? value.scope_sources : [])
+    if (!sources.some((source) => isRecord(source) && httpsUrl(source.url) && nonEmpty(source.quote))) {
+      problems.push("applicability.local-only: cite a source with a quote showing the local-only scope")
+    }
   }
   if (!Array.isArray(aliases) || !aliases.every(catalogKey) || new Set(aliases).size !== aliases.length) {
     problems.push("aliases: expected unique former ecosystem/id paths")

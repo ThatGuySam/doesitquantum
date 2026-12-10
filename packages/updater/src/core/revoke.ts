@@ -1,4 +1,5 @@
 import { isRecord, isSetupRequirement, nonEmpty, type Entry, type SetupRequirement } from "../../../../scripts/schema"
+import { machineDevToolClassification, reclassifyDevTool } from "./classify"
 import type { Evidence, RevokeChange, SetChange } from "./types"
 
 const DAY = 86_400_000
@@ -74,7 +75,30 @@ function missingEvidence(change: RevokeChange, entry: Entry): Decision {
   return { status: "needs-info", note: `The cited evidence is no longer on the vendor page (checked ${dates[0]} and ${dates.at(-1)}).` }
 }
 
-export function revocation(change: RevokeChange, entry: Entry, date: string, signals: unknown): SetChange | null {
+function devToolRevocation(change: RevokeChange, entry: Entry, date: string, applicable: ReadonlySet<string>): SetChange | null {
+  const { key, path, flag, capability, evidence, method } = change
+  if (entry.applicability?.value !== "not-applicable") return null
+  if (capability !== "key_exchange" || method !== "classifier:dev-tool-network" ||
+    flag.kind !== "classification-changed" || flag.signal !== "dev-tool-network" ||
+    flag.entry_status !== "not-applicable" || !machineDevToolClassification(entry) ||
+    !reclassifyDevTool(entry, applicable) || entry.key_exchange.status !== "not-applicable" ||
+    entry.signatures.status !== "not-applicable" ||
+    !evidence.some(({ url }) => [entry.docs_url, entry.description_source, entry.latest_known_version_source].includes(url))) {
+    throw new Error("Dev-tool revocation needs a previously machine-classified developer tool with matching catalog evidence")
+  }
+  const summary = `Changed automatically on ${date} by rule dev-tool-network: ${flag.summary}`
+  const unknown = { status: "unknown", since_version: null, algorithm: null, note: summary, sources: [] }
+  return {
+    op: "set", key, path, method: "agent:apply verified developer tool policy", evidence,
+    fields: { key_exchange: unknown, signatures: unknown, status_changed: date, uses_public_key_crypto: "indirect",
+      applicability: { value: "applicable", reason_code: "unreviewed", reason: "Developer tool network use requires review." } },
+    changelog: { type: "status", capability, from: "not-applicable", to: "unknown", summary },
+  }
+}
+
+export function revocation(change: RevokeChange, entry: Entry, date: string, signals: unknown,
+  applicable: ReadonlySet<string> = new Set()): SetChange | null {
+  if (change.rule === "dev-tool-network") return devToolRevocation(change, entry, date, applicable)
   const { key, path, flag, capability, rule, evidence } = change
   const before = entry[capability]
   if (before.status !== "pq-default") return null

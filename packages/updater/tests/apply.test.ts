@@ -108,3 +108,38 @@ test("rejects path traversal and symlink destinations", () => withCatalog((root)
   expect(report.results.map(({ status }) => status)).toEqual(["skipped", "skipped"])
   expect(report.files).toEqual([])
 }))
+
+test("reclassifies a machine-classified dev server and logs both transitions", () => withCatalog((root) => {
+  const original = parseEntryFields(legacy).entry
+  const id = "vite"
+  const key = `npm/${id}`
+  const path = `catalog/${key}.md`
+  const source = original.description_source!
+  const status = "not-applicable" as const
+  const capability = { status, algorithm: null, since_version: null, note: "", sources: [] }
+  const entry = { ...original, id, name: "Vite", registry: key, confidence: "unverified" as const,
+    applicability: { value: "not-applicable" as const, reason_code: "build-time-only" as const,
+      reason: "Registry metadata identifies a build or testing tool." },
+    key_exchange: capability, signatures: capability, uses_public_key_crypto: "no" as const }
+  const proposal = encodeChanges([{ op: "add-entry", key, path, method: "fixture", evidence, entry,
+    changelog: { type: "added", summary: "Add the Vite fixture." } }])
+  expect(applyJsonl(root, proposal, { date, dryRun: false }).results[0]?.status).toBe("applied")
+  const jsonl = encodeChanges([{
+    op: "revoke", rule: "dev-tool-network", key, path, capability: "key_exchange", method: "classifier:dev-tool-network",
+    evidence: [{ url: source, retrieved_at: evidence[0]!.retrieved_at }],
+    flag: { kind: "classification-changed", signal: "dev-tool-network", severity: "review",
+      observed: "developer tool requires network review", entry_status: status, summary: "Review the developer tool's network use." },
+  }])
+  const report = applyJsonl(root, jsonl, { date, dryRun: false })
+  expect(report.results[0]).toMatchObject({ status: "applied" })
+  const changed = parseEntryFields(readFileSync(join(root, path), "utf8")).entry
+  expect(changed.applicability).toMatchObject({ value: "applicable", reason_code: "unreviewed" })
+  expect([changed.key_exchange.status, changed.signatures.status]).toEqual(["unknown", "unknown"])
+  for (const file of ["flags.jsonl", "changelog.jsonl"]) {
+    const transitions = readFileSync(join(root, file), "utf8").trim().split("\n").map((line) => JSON.parse(line))
+      .filter(({ method }) => method === "auto-revoke:dev-tool-network")
+    expect(transitions.map(({ capability }) => capability).sort()).toEqual(["key_exchange", "signatures"])
+    expect(transitions.every(({ from, to }) => from === "not-applicable" && to === "unknown")).toBe(true)
+  }
+  expect(applyJsonl(root, jsonl, { date, dryRun: false }).files).toEqual([])
+}))

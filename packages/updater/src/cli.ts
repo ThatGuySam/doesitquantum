@@ -4,7 +4,7 @@ import { parseArgs } from "node:util"
 import { calendarDate } from "../../../scripts/schema"
 import { readCatalogFlags } from "../../../scripts/catalog-flags"
 import { latestFlags } from "../../../scripts/flags"
-import { catalogCoverage, discoverApps, discoverPackages, encodeChanges, updateDependencies, updateVersions, type RunResult } from "./core"
+import { catalogCoverage, discoverApps, discoverPackages, encodeChanges, reviewDevTools, updateDependencies, updateVersions, type RunResult } from "./core"
 import { isPackageEcosystem } from "./core/map"
 import { APP_STORES } from "./core/sources/apple"
 import { CITED_ECOSYSTEMS } from "./core/sources/cited"
@@ -18,6 +18,7 @@ Usage
   diq-update flags [--open] [--out FILE]
   diq-update apply <changes.jsonl> [--dry-run] [--date YYYY-MM-DD]
   diq-update apply --generated-docs
+  diq-update classify dev-tools [--out FILE] [--date YYYY-MM-DD]
   diq-update update versions [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
   diq-update update dependencies [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
   diq-update discover packages --registry E [--count N] [--limit N] [--cursor RANK] [--out FILE] [--date YYYY-MM-DD]
@@ -64,6 +65,7 @@ async function main(args: string[]): Promise<number> {
     coverage: ["out"],
     flags: ["open", "out"],
     apply: ["date", "dry-run"],
+    "classify dev-tools": ["date", "out"],
     "update versions": ["date", "dry-run", "ecosystem", "cursor", "limit", "out"],
     "update dependencies": ["date", "dry-run", "ecosystem", "cursor", "limit", "out"],
     "discover packages": ["date", "dry-run", "registry", "count", "cursor", "limit", "out"],
@@ -95,6 +97,7 @@ async function main(args: string[]): Promise<number> {
     return 0
   }
   const { cursor, out } = values
+  if (route === "classify dev-tools") return writeResult(reviewDevTools({ catalog: readCatalog(root), date }), out)
   const limit = positiveNumber(values.limit, "limit")
   if (command === "update" && file === "versions") {
     const { ecosystem } = values
