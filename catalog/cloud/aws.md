@@ -86,9 +86,108 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: docker-images/aws-app-runner-nodejs22-build
+    constraint: App Runner nodejs22 build image
+    usage: possible
+    phase: build
+    source: https://docs.aws.amazon.com/apprunner/latest/dg/service-source-code.html
+    basis: declared
+  - target: docker-images/aws-app-runner-nodejs22-runtime
+    constraint: App Runner nodejs22 runtime image
+    usage: possible
+    phase: runtime
+    source: https://docs.aws.amazon.com/apprunner/latest/dg/service-source-code.html
+    basis: declared
+  - target: docker-images/aws-app-runner-python311-build
+    constraint: App Runner python311 build image
+    usage: possible
+    phase: build
+    source: https://docs.aws.amazon.com/apprunner/latest/dg/service-source-code.html
+    basis: declared
+  - target: docker-images/aws-app-runner-python311-runtime
+    constraint: App Runner python311 runtime image
+    usage: possible
+    phase: runtime
+    source: https://docs.aws.amazon.com/apprunner/latest/dg/service-source-code.html
+    basis: declared
+  - target: docker-images/aws-app-runner-corretto11
+    constraint: App Runner corretto11 both image
+    usage: possible
+    phase: both
+    source: https://docs.aws.amazon.com/apprunner/latest/dg/service-source-code.html
+    basis: declared
+  - target: docker-images/aws-app-runner-corretto8
+    constraint: App Runner corretto8 both image
+    usage: possible
+    phase: both
+    source: https://docs.aws.amazon.com/apprunner/latest/dg/service-source-code.html
+    basis: declared
+  - target: docker-images/aws-codebuild-standard-6-0
+    constraint: aws/codebuild/standard:6.0
+    usage: possible
+    phase: build
+    source: https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-available.html
+    basis: declared
+  - target: docker-images/aws-codebuild-amazonlinux-x86_64-standard-5-0
+    constraint: aws/codebuild/amazonlinux-x86_64-standard:5.0
+    usage: possible
+    phase: build
+    source: https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-available.html
+    basis: declared
+  - target: docker-images/aws-codebuild-amazonlinux-aarch64-standard-3-0
+    constraint: aws/codebuild/amazonlinux-aarch64-standard:3.0
+    usage: possible
+    phase: build
+    source: https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-available.html
+    basis: declared
+  - target: docker-images/aws-codebuild-standard-8-0
+    constraint: aws/codebuild/standard:8.0
+    usage: possible
+    phase: build
+    source: https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-available.html
+    basis: declared
+  - target: docker-images/aws-codebuild-standard-7-0
+    constraint: aws/codebuild/standard:7.0
+    usage: possible
+    phase: build
+    source: https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-available.html
+    basis: declared
+  - target: docker-images/aws-codebuild-amazonlinux-x86_64-standard-6-0
+    constraint: aws/codebuild/amazonlinux-x86_64-standard:6.0
+    usage: possible
+    phase: build
+    source: https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-available.html
+    basis: declared
+  - target: docker-images/aws-codebuild-amazonlinux-aarch64-standard-4-0
+    constraint: aws/codebuild/amazonlinux-aarch64-standard:4.0
+    usage: possible
+    phase: build
+    source: https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-available.html
+    basis: declared
 ---
 
 AWS is not fully post-quantum because RDS Proxy lacks hybrid key exchange and ACM public certificates use classical keys.
+
+## Default images
+
+- App Runner Node.js 22 build default image [`App Runner nodejs22 build image`](https://doesitquantum.com/docker-images/aws-app-runner-nodejs22-build/). AWS supplies the managed image after the source runtime is selected.
+- App Runner Node.js 22 runtime default image [`App Runner nodejs22 runtime image`](https://doesitquantum.com/docker-images/aws-app-runner-nodejs22-runtime/). AWS supplies the managed image after the source runtime is selected.
+- App Runner Python 3.11 build default image [`App Runner python311 build image`](https://doesitquantum.com/docker-images/aws-app-runner-python311-build/). AWS supplies the managed image after the source runtime is selected.
+- App Runner Python 3.11 runtime default image [`App Runner python311 runtime image`](https://doesitquantum.com/docker-images/aws-app-runner-python311-runtime/). AWS supplies the managed image after the source runtime is selected.
+- App Runner Corretto 11 both default image [`App Runner corretto11 both image`](https://doesitquantum.com/docker-images/aws-app-runner-corretto11/). AWS supplies the managed image after the source runtime is selected.
+- App Runner Corretto 8 both default image [`App Runner corretto8 both image`](https://doesitquantum.com/docker-images/aws-app-runner-corretto8/). AWS supplies the managed image after the source runtime is selected.
+- CodeBuild standard 6.0 default image [`aws/codebuild/standard:6.0`](https://doesitquantum.com/docker-images/aws-codebuild-standard-6-0/). Managed build image after choosing the compute OS and image family. The console can follow the latest image revision within that family.
+- CodeBuild amazonlinux-x86_64-standard 5.0 default image [`aws/codebuild/amazonlinux-x86_64-standard:5.0`](https://doesitquantum.com/docker-images/aws-codebuild-amazonlinux-x86_64-standard-5-0/). Managed build image after choosing the compute OS and image family. The console can follow the latest image revision within that family.
+- CodeBuild amazonlinux-aarch64-standard 3.0 default image [`aws/codebuild/amazonlinux-aarch64-standard:3.0`](https://doesitquantum.com/docker-images/aws-codebuild-amazonlinux-aarch64-standard-3-0/). Managed build image after choosing the compute OS and image family. The console can follow the latest image revision within that family.
+- CodeBuild standard 8.0 default image [`aws/codebuild/standard:8.0`](https://doesitquantum.com/docker-images/aws-codebuild-standard-8-0/). Managed build image after choosing the compute OS and image family. The console can follow the latest image revision within that family.
+- CodeBuild standard 7.0 default image [`aws/codebuild/standard:7.0`](https://doesitquantum.com/docker-images/aws-codebuild-standard-7-0/). Managed build image after choosing the compute OS and image family. The console can follow the latest image revision within that family.
+- CodeBuild amazonlinux-x86_64-standard 6.0 default image [`aws/codebuild/amazonlinux-x86_64-standard:6.0`](https://doesitquantum.com/docker-images/aws-codebuild-amazonlinux-x86_64-standard-6-0/). Managed build image after choosing the compute OS and image family. The console can follow the latest image revision within that family.
+- CodeBuild amazonlinux-aarch64-standard 4.0 default image [`aws/codebuild/amazonlinux-aarch64-standard:4.0`](https://doesitquantum.com/docker-images/aws-codebuild-amazonlinux-aarch64-standard-4-0/). Managed build image after choosing the compute OS and image family. The console can follow the latest image revision within that family.
+
+## Selectable Lambda base images
+
+For a container deployment, the Dockerfile selects the base image. AWS publishes supported Lambda bases by runtime, including [Node.js 26](https://doesitquantum.com/docker-images/aws-lambda-nodejs-26/), [Python 3.15](https://doesitquantum.com/docker-images/aws-lambda-python-3-15/), and [Amazon Linux 2023 for a custom runtime](https://doesitquantum.com/docker-images/aws-lambda-provided-al2023/).
 
 ## Official statements
 

@@ -142,6 +142,13 @@ statements:
   quote: App Platform includes a built-in CDN powered by Cloudflare.
   publisher: DigitalOcean
   kind: documentation
+dependencies:
+  - target: docker-images/digitalocean-app-platform-ubuntu-22
+    constraint: Ubuntu 22 stack
+    usage: possible
+    phase: both
+    source: https://docs.digitalocean.com/products/app-platform/reference/buildpacks/
+    basis: declared
 ---
 
 A tested DigitalOcean App Platform hostname used hybrid key exchange and an ECDSA handshake signature.
@@ -158,6 +165,10 @@ openssl s_client -connect "$host:443" -servername "$host" \
   -verify_hostname "$host" -verify_return_error -brief -tls1_3 \
   -groups X25519MLKEM768:X25519 </dev/null
 ```
+
+## Default images
+
+- App Platform buildpack build/run default image [`Ubuntu 22 stack`](https://doesitquantum.com/docker-images/digitalocean-app-platform-ubuntu-22/). App Platform detects a buildpack for source projects without a Dockerfile. The published default stack is Ubuntu 22.
 
 ## Official statements
 

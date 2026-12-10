@@ -99,6 +99,24 @@ scopes:
     requirements: []
 statement_hosts:
   - docs.railway.com
+dependencies:
+  - target: docker-images/railway-railpack-builder
+    constraint: ghcr.io/railwayapp/railpack-builder:mise-2026.12.3
+    usage: possible
+    phase: build
+    source: https://docs.railway.com/builds/railpack
+    basis: declared
+  - target: docker-images/railway-railpack-runtime
+    constraint: ghcr.io/railwayapp/railpack-runtime:mise-2026.12.3
+    usage: possible
+    phase: runtime
+    source: https://docs.railway.com/builds/railpack
+    basis: declared
 ---
 
 Railway documents ECDSA certificates. Its public TLS documentation leaves hybrid key exchange unconfirmed.
+
+## Default images
+
+- Railpack builder default image [`ghcr.io/railwayapp/railpack-builder:mise-2026.12.3`](https://doesitquantum.com/docker-images/railway-railpack-builder/). Railpack auto-detects source projects. This tag is the pin in the inspected Railpack source revision.
+- Railpack runtime default image [`ghcr.io/railwayapp/railpack-runtime:mise-2026.12.3`](https://doesitquantum.com/docker-images/railway-railpack-runtime/). Railpack auto-detects source projects. This tag is the pin in the inspected Railpack source revision.

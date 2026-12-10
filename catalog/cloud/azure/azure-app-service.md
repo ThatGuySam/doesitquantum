@@ -113,9 +113,55 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: docker-images/azure-app-service-oryx-build
+    constraint: mcr.microsoft.com/oryx/build:latest
+    usage: possible
+    phase: build
+    source: https://github.com/microsoft/Oryx
+    basis: declared
+  - target: docker-images/azure-app-service-node
+    constraint: mcr.microsoft.com/appsvc/node:<runtime release>
+    usage: possible
+    phase: runtime
+    source: https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs
+    basis: declared
+  - target: docker-images/azure-app-service-python
+    constraint: mcr.microsoft.com/appsvc/python:<runtime release>
+    usage: possible
+    phase: runtime
+    source: https://learn.microsoft.com/en-us/azure/app-service/containers/how-to-configure-python
+    basis: declared
+  - target: docker-images/azure-app-service-dotnet
+    constraint: App Service built-in .NET Linux stack
+    usage: possible
+    phase: runtime
+    source: https://learn.microsoft.com/en-us/azure/app-service/configure-language-dotnetcore
+    basis: declared
+  - target: docker-images/azure-app-service-java
+    constraint: mcr.microsoft.com/azure-app-service/java:<stack version>
+    usage: possible
+    phase: runtime
+    source: https://learn.microsoft.com/en-us/azure/app-service/configure-language-java
+    basis: declared
+  - target: docker-images/azure-app-service-php
+    constraint: App Service built-in PHP Linux stack
+    usage: possible
+    phase: runtime
+    source: https://learn.microsoft.com/en-us/azure/app-service/configure-language-php
+    basis: declared
 ---
 
 Compatible TLS 1.3 clients negotiate a hybrid with supporting public Azure front ends. Check the specific App Service hostname during rollout.
+
+## Default images
+
+- Oryx source build default image [`mcr.microsoft.com/oryx/build:latest`](https://doesitquantum.com/docker-images/azure-app-service-oryx-build/). App Service source build automation invokes Oryx when enabled. This public tag is the upstream reproduction image. The hosted worker digest is unpublished.
+- Node.js Linux run default image [`mcr.microsoft.com/appsvc/node:<runtime release>`](https://doesitquantum.com/docker-images/azure-app-service-node/). App Service provides the built-in Linux image for the configured language and version.
+- Python Linux run default image [`mcr.microsoft.com/appsvc/python:<runtime release>`](https://doesitquantum.com/docker-images/azure-app-service-python/). App Service provides the built-in Linux image for the configured language and version.
+- .NET Linux run default image [`App Service built-in .NET Linux stack`](https://doesitquantum.com/docker-images/azure-app-service-dotnet/). App Service selects a managed Linux image for the configured runtime route. Public Java registry examples cover only selected stacks.
+- Java Linux run default image [`mcr.microsoft.com/azure-app-service/java:<stack version>`](https://doesitquantum.com/docker-images/azure-app-service-java/). App Service selects a managed Linux image for the configured runtime route. Public Java registry examples cover only selected stacks.
+- PHP Linux run default image [`App Service built-in PHP Linux stack`](https://doesitquantum.com/docker-images/azure-app-service-php/). App Service selects a managed Linux image for the configured runtime route. Public Java registry examples cover only selected stacks.
 
 ## Official statements
 

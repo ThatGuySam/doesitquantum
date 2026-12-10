@@ -1,0 +1,61 @@
+---
+schema_version: 3
+description: null
+description_source: null
+latest_known_version: null
+latest_known_version_source: null
+latest_known_version_checked: null
+status_changed: 2026-12-10
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The deployed workload and its TLS settings need review.
+  phase: runtime
+aliases: []
+id: aws-app-runner-nodejs22-runtime
+name: AWS App Runner Node.js 22 runtime (Docker image)
+kind: software
+ecosystem: docker-images
+vendor: null
+parent: null
+uses_public_key_crypto: indirect
+key_exchange:
+  status: unknown
+  since_version: null
+  algorithm: null
+  note: ""
+  sources: []
+signatures:
+  status: unknown
+  since_version: null
+  algorithm: null
+  note: ""
+  sources: []
+summary: AWS App Runner Node.js 22 runtime. AWS supplies the managed image after the source runtime is selected. Default post-quantum TLS is undetermined for the workload.
+last_verified: 2026-12-10
+confidence: unverified
+upstream_url: https://docs.aws.amazon.com/apprunner/latest/dg/service-source-code.html
+dependencies:
+  - target: os/amazon-linux
+    constraint: "*"
+    usage: possible
+    basis: inferred
+    source: https://docs.aws.amazon.com/apprunner/latest/dg/service-source-code.html
+  - target: runtime/nodejs
+    constraint: "22"
+    usage: possible
+    basis: inferred
+    source: https://docs.aws.amazon.com/apprunner/latest/dg/service-source-code-nodejs.html
+---
+
+AWS App Runner Node.js 22 runtime. AWS supplies the managed image after the source runtime is selected. Default post-quantum TLS is undetermined for the workload.
+
+Image or stack `App Runner nodejs22 runtime image`. Node normally bundles OpenSSL. The exact bundled revision depends on the Node binary. App Runner applies runtime updates within the selected version range on deployments and service updates. AWS limits the service to existing customers.
+
+Base OS. Amazon Linux.
+
+System crypto evidence. OpenSSL (unknown).
+
+Platform entry [`cloud/aws`](https://doesitquantum.com/cloud/aws/).
+
+Sources [apprunner](https://docs.aws.amazon.com/apprunner/latest/dg/service-source-code.html), [apprunner-node](https://docs.aws.amazon.com/apprunner/latest/dg/service-source-code-nodejs.html), [apprunner-availability](https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.html), [node-tls](https://github.com/nodejs/node/blob/main/BUILDING.md).

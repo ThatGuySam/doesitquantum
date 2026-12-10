@@ -133,6 +133,21 @@ scopes:
     evaluation:
       status: unresolved
       note: The issuer supplies the automatic certificate. Imported certificates are a separate path.
+dependencies:
+  - target: docker-images/netlify-build-noble
+    constraint: netlify/build:noble
+    usage: possible
+    phase: build
+    source: https://docs.netlify.com/build/configure-builds/available-software-at-build-time/
+    basis: declared
 ---
 
 Use the managed certificate and check the negotiated key exchange for the deployed hostname.
+
+## Default images
+
+- managed build default image [`netlify/build:noble`](https://doesitquantum.com/docker-images/netlify-build-noble/). Netlify documents Noble as the current build image. Docker Hub publishes the noble tag.
+
+## Functions runtime
+
+Netlify documents managed Functions runtimes separately from the Noble build image. The provider’s documentation gives no public runtime image reference. [Netlify Functions](https://docs.netlify.com/build/functions/overview/).

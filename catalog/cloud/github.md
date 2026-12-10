@@ -76,9 +76,20 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: docker-images/github-codespaces-universal
+    constraint: mcr.microsoft.com/devcontainers/universal:linux
+    usage: possible
+    phase: both
+    source: https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers
+    basis: declared
 ---
 
 No. GitHub SSH supports hybrid key exchange and Actions OIDC still advertises RS256.
+
+## Default images
+
+- Codespaces default dev container default image [`mcr.microsoft.com/devcontainers/universal:linux`](https://doesitquantum.com/docker-images/github-codespaces-universal/). Codespaces selects its Universal image when the repository has no dev-container configuration.
 
 ## Official statements
 

@@ -130,9 +130,24 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: docker-images/vercel-build
+    constraint: Vercel build image
+    usage: possible
+    phase: build
+    source: https://vercel.com/docs/builds/build-image
+    basis: declared
 ---
 
 Use a current browser for the Vercel edge and verify any upstream connection separately.
+
+## Default images
+
+- managed build default image [`Vercel build image`](https://doesitquantum.com/docker-images/vercel-build/). Vercel selects its managed build image for framework and source builds.
+
+## Functions runtime
+
+Vercel selects a Functions runtime based on the function’s language and configuration. The provider’s documentation gives no public runtime image reference. [Vercel Functions runtimes](https://vercel.com/docs/functions/runtimes).
 
 ## Official statements
 

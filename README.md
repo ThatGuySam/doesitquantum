@@ -142,6 +142,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [pynacl](catalog/pypi/pynacl.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [psycopg-binary](catalog/pypi/psycopg-binary.md) | ❓ | ❓ | ❓ | C optimisation package for psycopg 3 bundling libpq, which … |
 | [byebug](catalog/rubygems/byebug.md) | ❓ | ❓ | ❓ | Debugger that also offers a remote debugging server/client … |
+| [OpenSSL](catalog/tool/openssl.md) | ✅ | ✅ | 🔶 | Check the active providers and group list when an applicati… |
 | [rubygems-update](catalog/rubygems/rubygems-update.md) | ❓ | ❓ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [net-ssh](catalog/rubygems/net-ssh.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [hf-xet](catalog/pypi/hf-xet.md) | ❓ | ❓ | ❓ | The package uploads and downloads data from Hugging Face Xe… |
@@ -152,8 +153,10 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [nix](catalog/crates/nix.md) | ❓ | ❓ | ❓ | The crate exposes POSIX socket operations, including connec… |
 | [webrick](catalog/rubygems/webrick.md) | ❓ | ❓ | ❓ | The web server listens for HTTP and HTTPS requests and can … |
 | [github.com/docker/go-connections](catalog/go/github.com/docker/go-connections.md) | ❓ | ❓ | ❓ | Socket, proxy and TLS-configuration helpers for Docker clie… |
+| [Ubuntu](catalog/os/ubuntu.md) | ✅ | ✅ | 🔶 | The release pocket pairs OpenSSL 4.0.3-1ubuntu1 with OpenSS… |
 | [github.com/decred/dcrd/dcrec/secp256k1/v4](catalog/go/github.com/decred/dcrd/dcrec/secp256k1/v4.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [aws-sdk-resources](catalog/rubygems/aws-sdk-resources.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
+| [Debian](catalog/os/debian.md) | ✅ | ✅ | 🔶 | The release package index pairs OpenSSL 3.5.10-1&#126;deb13u1 wi… |
 | [github.com/miekg/dns](catalog/go/github.com/miekg/dns.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [vite](catalog/npm/vite.md) | ❓ | ❓ | ❓ | Vite runs HTTP and WebSocket servers for development and ca… |
 | [github.com/go-openapi/swag](catalog/go/github.com/go-openapi/swag.md) | ❓ | ❓ | ❓ | The module includes a loader that retrieves OpenAPI documen… |
@@ -163,9 +166,8 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [jose](catalog/npm/jose.md) | ❌ | ❌ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [aws-sdk](catalog/rubygems/aws-sdk.md) | ❓ | ❓ | ❓ | Meta gem for the AWS SDK; aws-sdk-core sends HTTPS requests… |
 | [selenium-webdriver](catalog/rubygems/selenium-webdriver.md) | ❓ | ❓ | ❓ | The package communicates over WebDriver HTTP and WebSocket … |
-| [Debian](catalog/os/debian.md) | ✅ | ✅ | 🔶 | The release package index pairs OpenSSL 3.5.10-1&#126;deb13u1 wi… |
-| [OpenSSL](catalog/tool/openssl.md) | ✅ | ✅ | 🔶 | Check the active providers and group list when an applicati… |
 | [github.com/docker/distribution](catalog/go/github.com/docker/distribution.md) | ❓ | ❓ | ❓ | The module includes an HTTP registry server and a client fo… |
+| [Amazon Linux](catalog/os/amazon-linux.md) | 🔶 | 🔶 | 🔶 | The 2023.12.20261021 package snapshot pairs OpenSSL 3.5.8 w… |
 | [github.com/Azure/go-autorest](catalog/go/github.com/Azure/go-autorest.md) | ❓ | ❓ | ❓ | The client sends requests for Azure SDKs using Go HTTP tran… |
 | [prompt-toolkit](catalog/pypi/prompt-toolkit.md) | ❓ | ❓ | ❓ | The package can serve terminal applications over Telnet or … |
 | [debian &#40;Docker image&#41;](catalog/docker-images/debian.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
@@ -174,19 +176,23 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [paramiko](catalog/pypi/paramiko.md) | ✅ | ✅ | ❌ | Check the recorded algorithm, minimum version and provider … |
 | [joserfc](catalog/pypi/joserfc.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [eventmachine](catalog/rubygems/eventmachine.md) | ❓ | ❓ | ❓ | Event-driven network engine; its start&#95;tls integrates OpenS… |
+| [Alpine Linux](catalog/os/alpine.md) | ✅ | ✅ | 🔶 | The x86&#95;64 main repository pairs OpenSSL 3.5.10-r0 with Ope… |
+| [Java &#40;OpenJDK / SunJSSE&#41;](catalog/runtime/java.md) | ✅ | ✅ | 🔶 | Check the JSSE provider, named groups and JDK update line. |
 | [uv](catalog/pypi/uv.md) | ❓ | ❓ | ❓ | The package manager downloads packages and Python builds fr… |
 | [net-http](catalog/rubygems/net-http.md) | ❓ | ❓ | ❓ | Check Ruby OpenSSL for the effective algorithms. |
-| [Ubuntu](catalog/os/ubuntu.md) | ✅ | ✅ | 🔶 | The release pocket pairs OpenSSL 4.0.3-1ubuntu1 with OpenSS… |
 | [ubuntu &#40;Docker image&#41;](catalog/docker-images/ubuntu.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [nodeenv](catalog/pypi/nodeenv.md) | ❓ | ❓ | ❓ | Downloads Node.js distributions from nodejs.org over HTTPS … |
 | [aws-lc-rs](catalog/crates/aws-lc-rs.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [buildpack-deps &#40;Docker image&#41;](catalog/docker-images/buildpack-deps.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [Node.js](catalog/runtime/nodejs.md) | ✅ | ✅ | 🔶 | Check process.versions.openssl for the node:tls and node:ht… |
+| [Python ssl &#40;CPython&#41;](catalog/runtime/python.md) | ✅ | ✅ | 🔶 | Read ssl.OPENSSL&#95;VERSION in the exact Python interpreter se… |
 | [pymupdf](catalog/pypi/pymupdf.md) | ❓ | ❓ | ❓ | A PyMuPDF source build downloads the MuPDF source archive w… |
+| [Go](catalog/runtime/go.md) | ✅ | ✅ | 🔶 | Read the toolchain version in the running Go binary. |
 | [reqwest](catalog/crates/reqwest.md) | 🟠 | 🟠 | ❓ | Check rustls or native-tls depending on version and feature… |
 | [websocket-client](catalog/pypi/websocket-client.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
 | [github.com/gomodule/redigo](catalog/go/github.com/gomodule/redigo.md) | ❓ | ❓ | ❓ | Redis client; optional TLS via crypto/tls. |
 | [prometheus-client](catalog/pypi/prometheus-client.md) | ❓ | ❓ | ❓ | The package runs a metrics HTTP server and can send metrics… |
-| [Alpine Linux](catalog/os/alpine.md) | ✅ | ✅ | 🔶 | The x86&#95;64 main repository pairs OpenSSL 3.5.10-r0 with Ope… |
+| [Ruby / OpenSSL](catalog/runtime/ruby.md) | ✅ | ✅ | 🔶 | Check the Ruby/OpenSSL gem and the loaded SSL library. |
 | [github.com/hashicorp/go-retryablehttp](catalog/go/github.com/hashicorp/go-retryablehttp.md) | ❓ | ❓ | ❓ | HTTP client with retries; TLS via net/http and crypto/tls. |
 | [golang-jwt](catalog/go/github.com/golang-jwt/jwt.md) | ❌ | ➖ | ❌ | Check JWT signature algorithm selection where this dependen… |
 | [google-cloud-storage](catalog/pypi/google-cloud-storage.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
@@ -194,7 +200,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [p384](catalog/crates/p384.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [eclipse-temurin &#40;Docker image&#41;](catalog/docker-images/eclipse-temurin.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [pycryptodome](catalog/pypi/pycryptodome.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
-| [Java &#40;OpenJDK / SunJSSE&#41;](catalog/runtime/java.md) | ✅ | ✅ | 🔶 | Check the JSSE provider, named groups and JDK update line. |
 | [github.com/valyala/fasthttp](catalog/go/github.com/valyala/fasthttp.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
 | [ml-kem](catalog/crates/ml-kem.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
 | [p521](catalog/crates/p521.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
@@ -202,9 +207,10 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [alpine &#40;Docker image&#41;](catalog/docker-images/alpine.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [php &#40;Docker image&#41;](catalog/docker-images/php.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [openssl](catalog/rubygems/openssl.md) | ✅ | ✅ | 🔶 | Check the recorded algorithm, minimum version and provider … |
+| [.NET](catalog/runtime/dotnet.md) | 🟠 | 🟠 | 🔶 | Check both the OS TLS provider and the PQ API’s IsSupported… |
+| [PHP OpenSSL streams](catalog/runtime/php.md) | ✅ | ✅ | 🔶 | Check the OpenSSL library reported by the PHP installation … |
 | [ed25519-dalek](catalog/crates/ed25519-dalek.md) | ❌ | ➖ | ❌ | Check Ed25519 where this dependency is used. |
 | [x25519-dalek](catalog/crates/x25519-dalek.md) | ❌ | ❌ | ➖ | Check X25519 where this dependency is used. |
-| [Go](catalog/runtime/go.md) | ✅ | ✅ | 🔶 | Read the toolchain version in the running Go binary. |
 | [github.com/coreos/etcd](catalog/go/github.com/coreos/etcd.md) | ❓ | ❓ | ❓ | The legacy etcd module includes the server and its TLS tran… |
 | [github.com/btcsuite/btcd/btcec/v2](catalog/go/github.com/btcsuite/btcd/btcec/v2.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [ml-dsa](catalog/crates/ml-dsa.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
@@ -216,14 +222,105 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [github.com/cloudflare/circl](catalog/go/github.com/cloudflare/circl.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [github.com/nats-io/nats.go](catalog/go/github.com/nats-io/nats.go.md) | ❓ | ❓ | ❓ | NATS client; TLS via crypto/tls and NKey/JWT Ed25519 auth s… |
 | [json-jwt](catalog/rubygems/json-jwt.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [Node.js](catalog/runtime/nodejs.md) | ✅ | ✅ | 🔶 | Check process.versions.openssl for the node:tls and node:ht… |
+| [Deno](catalog/runtime/deno.md) | 🟠 | 🟠 | ❓ | Check Deno’s enabled rustls features and effective provider. |
+| [Erlang/OTP &#40;TLS and SSH&#41;](catalog/runtime/erlang-otp.md) | ✅ | ✅ | 🔶 | OTP 29 prefers hybrid key exchange for TLS and SSH connecti… |
+| [Rust](catalog/runtime/rust.md) | ❌ | ❌ | ➖ | Inspect Cargo.lock and enabled features to identify which T… |
 | [github.com/go-git/go-git/v5](catalog/go/github.com/go-git/go-git/v5.md) | ❓ | ❓ | ❓ | The package clones and pushes repositories over HTTPS, SSH … |
 | [gunicorn](catalog/pypi/gunicorn.md) | ❓ | ❓ | ❓ | Gunicorn listens for HTTP requests and supports TLS through… |
 | [hpke](catalog/crates/hpke.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
 | [slh-dsa](catalog/crates/slh-dsa.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [ssh-key](catalog/crates/ssh-key.md) | 🔶 | ➖ | 🔶 | Version 0.7.0 supports opt-in composite ML-DSA signatures f… |
 | [amazonlinux &#40;Docker image&#41;](catalog/docker-images/amazonlinux.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [AWS App Runner Corretto 11 both &#40;Docker image&#41;](catalog/docker-images/aws-app-runner-corretto11.md) | ❓ | ❓ | ❓ | AWS App Runner Corretto 11 both. AWS supplies the managed i… |
+| [AWS App Runner Corretto 8 both &#40;Docker image&#41;](catalog/docker-images/aws-app-runner-corretto8.md) | ❓ | ❓ | ❓ | AWS App Runner Corretto 8 both. AWS supplies the managed im… |
+| [AWS App Runner Node.js 22 build &#40;Docker image&#41;](catalog/docker-images/aws-app-runner-nodejs22-build.md) | ❓ | ❓ | ❓ | AWS App Runner Node.js 22 build. AWS supplies the managed i… |
+| [AWS App Runner Node.js 22 runtime &#40;Docker image&#41;](catalog/docker-images/aws-app-runner-nodejs22-runtime.md) | ❓ | ❓ | ❓ | AWS App Runner Node.js 22 runtime. AWS supplies the managed… |
+| [AWS App Runner Python 3.11 build &#40;Docker image&#41;](catalog/docker-images/aws-app-runner-python311-build.md) | ❓ | ❓ | ❓ | AWS App Runner Python 3.11 build. AWS supplies the managed … |
+| [AWS App Runner Python 3.11 runtime &#40;Docker image&#41;](catalog/docker-images/aws-app-runner-python311-runtime.md) | ❓ | ❓ | ❓ | AWS App Runner Python 3.11 runtime. AWS supplies the manage… |
+| [AWS CodeBuild amazonlinux-aarch64-standard 3.0 &#40;Docker image&#41;](catalog/docker-images/aws-codebuild-amazonlinux-aarch64-standard-3-0.md) | ❓ | ❓ | ❓ | AWS CodeBuild amazonlinux-aarch64-standard 3.0. Managed bui… |
+| [AWS CodeBuild amazonlinux-aarch64-standard 4.0 &#40;Docker image&#41;](catalog/docker-images/aws-codebuild-amazonlinux-aarch64-standard-4-0.md) | ❓ | ❓ | ❓ | AWS CodeBuild amazonlinux-aarch64-standard 4.0. Managed bui… |
+| [AWS CodeBuild amazonlinux-x86&#95;64-standard 5.0 &#40;Docker image&#41;](catalog/docker-images/aws-codebuild-amazonlinux-x86_64-standard-5-0.md) | ❓ | ❓ | ❓ | AWS CodeBuild amazonlinux-x86&#95;64-standard 5.0. Managed buil… |
+| [AWS CodeBuild amazonlinux-x86&#95;64-standard 6.0 &#40;Docker image&#41;](catalog/docker-images/aws-codebuild-amazonlinux-x86_64-standard-6-0.md) | ❓ | ❓ | ❓ | AWS CodeBuild amazonlinux-x86&#95;64-standard 6.0. Managed buil… |
+| [AWS CodeBuild standard 6.0 &#40;Docker image&#41;](catalog/docker-images/aws-codebuild-standard-6-0.md) | ❓ | ❓ | ❓ | AWS CodeBuild standard 6.0. Managed build image after choos… |
+| [AWS CodeBuild standard 7.0 &#40;Docker image&#41;](catalog/docker-images/aws-codebuild-standard-7-0.md) | ❓ | ❓ | ❓ | AWS CodeBuild standard 7.0. Managed build image after choos… |
+| [AWS CodeBuild standard 8.0 &#40;Docker image&#41;](catalog/docker-images/aws-codebuild-standard-8-0.md) | ❓ | ❓ | ❓ | AWS CodeBuild standard 8.0. Managed build image after choos… |
+| [Azure App Service .NET Linux run &#40;Docker image&#41;](catalog/docker-images/azure-app-service-dotnet.md) | ❓ | ❓ | ❓ | Azure App Service .NET Linux run. App Service selects a man… |
+| [Azure App Service Java Linux run &#40;Docker image&#41;](catalog/docker-images/azure-app-service-java.md) | ❓ | ❓ | ❓ | Azure App Service Java Linux run. App Service selects a man… |
+| [Azure App Service Node.js Linux run &#40;Docker image&#41;](catalog/docker-images/azure-app-service-node.md) | ❓ | ❓ | ❓ | Azure App Service Node.js Linux run. App Service provides t… |
+| [Azure App Service Oryx source build &#40;Docker image&#41;](catalog/docker-images/azure-app-service-oryx-build.md) | ❓ | ❓ | ❓ | Azure App Service Oryx source build. App Service source bui… |
+| [Azure App Service PHP Linux run &#40;Docker image&#41;](catalog/docker-images/azure-app-service-php.md) | ❓ | ❓ | ❓ | Azure App Service PHP Linux run. App Service selects a mana… |
+| [Azure App Service Python Linux run &#40;Docker image&#41;](catalog/docker-images/azure-app-service-python.md) | ❓ | ❓ | ❓ | Azure App Service Python Linux run. App Service provides th… |
+| [Azure Container Apps GitHub Action Oryx&#43;&#43; bookworm build &#40;Docker image&#41;](catalog/docker-images/azure-container-apps-oryx-builder-bookworm.md) | ❓ | ❓ | ❓ | Azure Container Apps GitHub Action Oryx&#43;&#43; bookworm build. T… |
+| [Azure Container Apps GitHub Action Oryx&#43;&#43; bullseye build &#40;Docker image&#41;](catalog/docker-images/azure-container-apps-oryx-builder-bullseye.md) | ❓ | ❓ | ❓ | Azure Container Apps GitHub Action Oryx&#43;&#43; bullseye build. T… |
+| [Azure Container Apps GitHub Action Oryx CLI helper &#40;Docker image&#41;](catalog/docker-images/azure-container-apps-oryx-cli.md) | ❓ | ❓ | ❓ | Azure Container Apps GitHub Action Oryx CLI helper. The sou… |
 | [centos &#40;Docker image&#41;](catalog/docker-images/centos.md) | ❓ | ❓ | ❓ | The registry did not publish a Linux/amd64 latest manifest … |
+| [DigitalOcean App Platform buildpack build/run &#40;Docker image&#41;](catalog/docker-images/digitalocean-app-platform-ubuntu-22.md) | ❓ | ❓ | ❓ | DigitalOcean App Platform buildpack build/run. App Platform… |
+| [Fly.io Bridgetown build/run &#40;Docker image&#41;](catalog/docker-images/fly-bridgetown.md) | ❓ | ❓ | ❓ | Fly.io Bridgetown build/run. Fly Launch generates these sta… |
+| [Fly.io Bun framework build/run &#40;Docker image&#41;](catalog/docker-images/fly-bun.md) | ❓ | ❓ | ❓ | Fly.io Bun framework build/run. Fly Launch generates these … |
+| [Fly.io Deno binary stage &#40;Docker image&#41;](catalog/docker-images/fly-deno-binary.md) | ❓ | ❓ | ❓ | Fly.io Deno binary stage. Fly Launch generates these stages… |
+| [Fly.io Deno library stage &#40;Docker image&#41;](catalog/docker-images/fly-deno-distroless.md) | ❓ | ❓ | ❓ | Fly.io Deno library stage. Fly Launch generates these stage… |
+| [Fly.io Deno run &#40;Docker image&#41;](catalog/docker-images/fly-deno-run.md) | ❓ | ❓ | ❓ | Fly.io Deno run. Fly Launch generates these stages when it … |
+| [Fly.io Depot remote builder &#40;Docker image&#41;](catalog/docker-images/fly-depot-builder.md) | ❓ | ❓ | ❓ | Fly.io Depot remote builder. Fly&#39;s remote Dockerfile build … |
+| [Fly.io Django build/run &#40;Docker image&#41;](catalog/docker-images/fly-django.md) | ❓ | ❓ | ❓ | Fly.io Django build/run. Fly Launch generates these stages … |
+| [Fly.io .NET SDK build &#40;Docker image&#41;](catalog/docker-images/fly-dotnet-build.md) | ❓ | ❓ | ❓ | Fly.io .NET SDK build. Fly Launch generates these stages wh… |
+| [Fly.io ASP.NET run &#40;Docker image&#41;](catalog/docker-images/fly-dotnet-run.md) | ❓ | ❓ | ❓ | Fly.io ASP.NET run. Fly Launch generates these stages when … |
+| [Fly.io Flask build/run &#40;Docker image&#41;](catalog/docker-images/fly-flask.md) | ❓ | ❓ | ❓ | Fly.io Flask build/run. Fly Launch generates these stages w… |
+| [Fly.io Go build &#40;Docker image&#41;](catalog/docker-images/fly-go-builder.md) | ❓ | ❓ | ❓ | Fly.io Go build. Fly Launch generates these stages when it … |
+| [Fly.io Go run &#40;Docker image&#41;](catalog/docker-images/fly-go-run.md) | ❓ | ❓ | ❓ | Fly.io Go run. Fly Launch generates these stages when it de… |
+| [Fly.io Laravel PHP run &#40;Docker image&#41;](catalog/docker-images/fly-laravel.md) | ❓ | ❓ | ❓ | Fly.io Laravel PHP run. Fly Launch generates these stages w… |
+| [Fly.io Laravel frontend asset build &#40;Docker image&#41;](catalog/docker-images/fly-laravel-assets.md) | ❓ | ❓ | ❓ | Fly.io Laravel frontend asset build. Fly&#39;s Laravel generato… |
+| [Fly.io Lucky Crystal build &#40;Docker image&#41;](catalog/docker-images/fly-lucky-crystal.md) | ❓ | ❓ | ❓ | Fly.io Lucky Crystal build. Fly Launch generates these stag… |
+| [Fly.io Lucky assets build &#40;Docker image&#41;](catalog/docker-images/fly-lucky-node.md) | ❓ | ❓ | ❓ | Fly.io Lucky assets build. Fly Launch generates these stage… |
+| [Fly.io Lucky run &#40;Docker image&#41;](catalog/docker-images/fly-lucky-run.md) | ❓ | ❓ | ❓ | Fly.io Lucky run. Fly Launch generates these stages when it… |
+| [Fly.io Node.js framework build/run &#40;Docker image&#41;](catalog/docker-images/fly-node.md) | ❓ | ❓ | ❓ | Fly.io Node.js framework build/run. Fly Launch generates th… |
+| [Fly.io Phoenix build &#40;Docker image&#41;](catalog/docker-images/fly-phoenix-build.md) | ❓ | ❓ | ❓ | Fly.io Phoenix build. Fly Launch generates these stages whe… |
+| [Fly.io Phoenix run &#40;Docker image&#41;](catalog/docker-images/fly-phoenix-run.md) | ❓ | ❓ | ❓ | Fly.io Phoenix run. Fly Launch generates these stages when … |
+| [Fly.io Python build &#40;Docker image&#41;](catalog/docker-images/fly-python-build.md) | ❓ | ❓ | ❓ | Fly.io Python build. Fly Launch generates these stages when… |
+| [Fly.io Python run &#40;Docker image&#41;](catalog/docker-images/fly-python-run.md) | ❓ | ❓ | ❓ | Fly.io Python run. Fly Launch generates these stages when i… |
+| [Fly.io Rails build/run &#40;Docker image&#41;](catalog/docker-images/fly-rails.md) | ❓ | ❓ | ❓ | Fly.io Rails build/run. Fly Launch generates these stages w… |
+| [Fly.io RedwoodJS build/run &#40;Docker image&#41;](catalog/docker-images/fly-redwood.md) | ❓ | ❓ | ❓ | Fly.io RedwoodJS build/run. Fly Launch generates these stag… |
+| [Fly.io Ruby build/run &#40;Docker image&#41;](catalog/docker-images/fly-ruby.md) | ❓ | ❓ | ❓ | Fly.io Ruby build/run. Fly Launch generates these stages wh… |
+| [Fly.io Rust Cargo Chef build &#40;Docker image&#41;](catalog/docker-images/fly-rust-builder.md) | ❓ | ❓ | ❓ | Fly.io Rust Cargo Chef build. Fly Launch generates these st… |
+| [Fly.io Rust run &#40;Docker image&#41;](catalog/docker-images/fly-rust-run.md) | ❓ | ❓ | ❓ | Fly.io Rust run. Fly Launch generates these stages when it … |
+| [Fly.io Static site run &#40;Docker image&#41;](catalog/docker-images/fly-static.md) | ❓ | ❓ | ❓ | Fly.io Static site run. Fly Launch generates these stages w… |
+| [Google Cloud Buildpacks google-24 build &#40;Docker image&#41;](catalog/docker-images/gcp-buildpacks-google-24-build.md) | ❓ | ❓ | ❓ | Google Cloud Buildpacks google-24 build. Cloud Run chooses … |
+| [Google Cloud Buildpacks google-24 builder &#40;Docker image&#41;](catalog/docker-images/gcp-buildpacks-google-24-builder.md) | ❓ | ❓ | ❓ | Google Cloud Buildpacks google-24 builder. Cloud Run choose… |
+| [Google Cloud Buildpacks google-24 run &#40;Docker image&#41;](catalog/docker-images/gcp-buildpacks-google-24-run.md) | ❓ | ❓ | ❓ | Google Cloud Buildpacks google-24 run. Cloud Run chooses th… |
+| [Google Cloud Cloud Run functions dotnet10 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-dotnet10.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions dotnet10. Google&#39;s default… |
+| [Google Cloud Cloud Run functions dotnet8 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-dotnet8.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions dotnet8. Google&#39;s default … |
+| [Google Cloud Cloud Run functions go124 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-go124.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions go124. Google&#39;s default st… |
+| [Google Cloud Cloud Run functions go125 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-go125.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions go125. Google&#39;s default st… |
+| [Google Cloud Cloud Run functions go126 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-go126.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions go126. Google&#39;s default st… |
+| [Google Cloud Cloud Run functions go127 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-go127.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions go127. Google&#39;s default st… |
+| [Google Cloud Cloud Run functions java17 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-java17.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions java17. Google&#39;s default s… |
+| [Google Cloud Cloud Run functions java21 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-java21.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions java21. Google&#39;s default s… |
+| [Google Cloud Cloud Run functions java25 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-java25.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions java25. Google&#39;s default s… |
+| [Google Cloud Cloud Run functions nodejs22 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-nodejs22.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions nodejs22. Google&#39;s default… |
+| [Google Cloud Cloud Run functions nodejs24 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-nodejs24.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions nodejs24. Google&#39;s default… |
+| [Google Cloud Cloud Run functions nodejs26 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-nodejs26.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions nodejs26. Google&#39;s default… |
+| [Google Cloud Cloud Run functions php82 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-php82.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions php82. Google&#39;s default st… |
+| [Google Cloud Cloud Run functions php83 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-php83.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions php83. Google&#39;s default st… |
+| [Google Cloud Cloud Run functions php84 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-php84.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions php84. Google&#39;s default st… |
+| [Google Cloud Cloud Run functions php85 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-php85.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions php85. Google&#39;s default st… |
+| [Google Cloud Cloud Run functions python310 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-python310.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions python310. Google&#39;s defaul… |
+| [Google Cloud Cloud Run functions python311 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-python311.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions python311. Google&#39;s defaul… |
+| [Google Cloud Cloud Run functions python312 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-python312.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions python312. Google&#39;s defaul… |
+| [Google Cloud Cloud Run functions python313 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-python313.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions python313. Google&#39;s defaul… |
+| [Google Cloud Cloud Run functions python314 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-python314.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions python314. Google&#39;s defaul… |
+| [Google Cloud Cloud Run functions python315 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-python315.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions python315. Google&#39;s defaul… |
+| [Google Cloud Cloud Run functions ruby33 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-ruby33.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions ruby33. Google&#39;s default s… |
+| [Google Cloud Cloud Run functions ruby34 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-ruby34.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions ruby34. Google&#39;s default s… |
+| [Google Cloud Cloud Run functions ruby40 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-ruby40.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions ruby40. Google&#39;s default s… |
+| [GitHub Codespaces default dev container &#40;Docker image&#41;](catalog/docker-images/github-codespaces-universal.md) | ❓ | ❓ | ❓ | GitHub Codespaces default dev container. Codespaces selects… |
+| [GitLab GitLab.com hosted Linux CI &#40;Docker image&#41;](catalog/docker-images/gitlab-ci-ruby-3-1.md) | ❓ | ❓ | ❓ | GitLab GitLab.com hosted Linux CI. GitLab.com hosted Linux … |
+| [Heroku 24 run base &#40;Docker image&#41;](catalog/docker-images/heroku-24.md) | ❓ | ❓ | ❓ | Heroku 24 run base. New Cedar buildpack apps use heroku-24.… |
+| [Heroku 24 build base &#40;Docker image&#41;](catalog/docker-images/heroku-24-build.md) | ❓ | ❓ | ❓ | Heroku 24 build base. Selected with the default Heroku-24 b… |
+| [Heroku 24 CNB builder &#40;Docker image&#41;](catalog/docker-images/heroku-24-cnb-builder.md) | ❓ | ❓ | ❓ | Heroku 24 CNB builder. Selected with the default Heroku-24 … |
+| [Netlify managed build &#40;Docker image&#41;](catalog/docker-images/netlify-build-noble.md) | ❓ | ❓ | ❓ | Netlify managed build. Netlify documents Noble as the curre… |
+| [Railway Railpack builder &#40;Docker image&#41;](catalog/docker-images/railway-railpack-builder.md) | ❓ | ❓ | ❓ | Railway Railpack builder. Railpack auto-detects source proj… |
+| [Railway Railpack runtime &#40;Docker image&#41;](catalog/docker-images/railway-railpack-runtime.md) | ❓ | ❓ | ❓ | Railway Railpack runtime. Railpack auto-detects source proj… |
+| [Render native runtimes &#40;Docker image&#41;](catalog/docker-images/render-native.md) | ❓ | ❓ | ❓ | Render native runtimes. Render chooses a native environment… |
+| [Vercel managed build &#40;Docker image&#41;](catalog/docker-images/vercel-build.md) | ❓ | ❓ | ❓ | Vercel managed build. Vercel selects its managed build imag… |
 | [JWX](catalog/go/github.com/lestrrat-go/jwx.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [github.com/ProtonMail/go-crypto](catalog/go/github.com/ProtonMail/go-crypto.md) | 🔶 | 🔶 | 🔶 | Version 1.5.0 adds opt-in OpenPGP ML-KEM, ML-DSA and SLH-DS… |
 | [@hpke/core](catalog/npm/%40hpke/core.md) | 🔶 | 🔶 | ➖ | Use a compatible HPKE extension to select a post-quantum KE… |
@@ -237,6 +334,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [gpgme](catalog/rubygems/gpgme.md) | ❓ | ❓ | ❓ | Review the package’s key exchange and signature paths where… |
 | [rbsecp256k1](catalog/rubygems/rbsecp256k1.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [ruby-saml](catalog/rubygems/ruby-saml.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
+| [Bun](catalog/runtime/bun.md) | ✅ | ✅ | ❓ | Check the TLS handshake independently of Bun’s WebCrypto me… |
 | [GnuTLS](catalog/tool/gnutls.md) | 🔶 | 🔶 | 🔶 | Check the distribution build and effective priority string. |
 | [github.com/streadway/amqp](catalog/go/github.com/streadway/amqp.md) | ❓ | ❓ | ❓ | AMQP 0.9.1 client; AMQPS TLS via crypto/tls. |
 | [Fedora Linux](catalog/os/fedora.md) | ✅ | ✅ | 🔶 | The stable package index pairs OpenSSL 4.0.3-1.fc45 with Op… |
@@ -251,6 +349,8 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Fly.io Fly Proxy TLS](catalog/cloud/fly.md) | ❓ | ❓ | ❌ | Verify the negotiated group on the specific Fly Proxy endpo… |
 | [Google Cloud](catalog/cloud/gcp.md) | 🟡 | [See products](docs/catalog/cloud.md) | [See products](docs/catalog/cloud.md) | Partly · 7 of 15 products post-quantum by default |
 | [GitHub](catalog/cloud/github.md) | 🟡 | [See products](docs/catalog/cloud.md) | [See products](docs/catalog/cloud.md) | Partly · 1 of 4 products post-quantum by default |
+| [GitLab.com Hosted Linux CI Runners](catalog/cloud/gitlab.md) | ❓ | ❓ | ❓ | GitLab.com hosted Linux Docker runners use Ruby 3.1 when a … |
+| [Heroku](catalog/cloud/heroku.md) | ❓ | ❓ | ❓ | Heroku-24 is the default buildpack stack. Workload TLS depe… |
 | [Let’s Encrypt production public certificate issuance](catalog/cloud/letsencrypt.md) | ❌ | ➖ | ❌ | Let’s Encrypt is aiming for general availability of Merkle … |
 | [Linear GraphQL API TLS](catalog/cloud/linear-api.md) ⚑ | 🟠 | 🟠 | ❓ | Linear&#39;s GraphQL API accepted hybrid key exchange in a date… |
 | [Netlify-managed HTTPS](catalog/cloud/netlify.md) | ❓ | ❓ | ❌ | Use the managed certificate and check the negotiated key ex… |
@@ -284,147 +384,13 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [almalinux &#40;Docker image&#41;](catalog/docker-images/almalinux.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [amazoncorretto &#40;Docker image&#41;](catalog/docker-images/amazoncorretto.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [archlinux &#40;Docker image&#41;](catalog/docker-images/archlinux.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [azul-zulu &#40;Docker image&#41;](catalog/docker-images/azul-zulu.md) | ❓ | ❓ | ❓ | The registry did not publish a Linux/amd64 latest manifest … |
-| [bash &#40;Docker image&#41;](catalog/docker-images/bash.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [busybox &#40;Docker image&#41;](catalog/docker-images/busybox.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [caddy &#40;Docker image&#41;](catalog/docker-images/caddy.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [cassandra &#40;Docker image&#41;](catalog/docker-images/cassandra.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [composer &#40;Docker image&#41;](catalog/docker-images/composer.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [consul &#40;Docker image&#41;](catalog/docker-images/consul.md) | ❓ | ❓ | ❓ | The registry did not publish a Linux/amd64 latest manifest … |
-| [couchdb &#40;Docker image&#41;](catalog/docker-images/couchdb.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [docker &#40;Docker image&#41;](catalog/docker-images/docker.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [drupal &#40;Docker image&#41;](catalog/docker-images/drupal.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [eclipse-mosquitto &#40;Docker image&#41;](catalog/docker-images/eclipse-mosquitto.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [elasticsearch &#40;Docker image&#41;](catalog/docker-images/elasticsearch.md) | ❓ | ❓ | ❓ | The registry did not publish a Linux/amd64 latest manifest … |
-| [erlang &#40;Docker image&#41;](catalog/docker-images/erlang.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [fedora &#40;Docker image&#41;](catalog/docker-images/fedora.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [ghost &#40;Docker image&#41;](catalog/docker-images/ghost.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [golang &#40;Docker image&#41;](catalog/docker-images/golang.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [gradle &#40;Docker image&#41;](catalog/docker-images/gradle.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [haproxy &#40;Docker image&#41;](catalog/docker-images/haproxy.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [hello-world &#40;Docker image&#41;](catalog/docker-images/hello-world.md) | ➖ | ➖ | ➖ | The scratch image runs a local hello-world program. |
-| [httpd &#40;Docker image&#41;](catalog/docker-images/httpd.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [ibm-semeru-runtimes &#40;Docker image&#41;](catalog/docker-images/ibm-semeru-runtimes.md) | ❓ | ❓ | ❓ | The registry did not publish a Linux/amd64 latest manifest … |
-| [ibmjava &#40;Docker image&#41;](catalog/docker-images/ibmjava.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [influxdb &#40;Docker image&#41;](catalog/docker-images/influxdb.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [kibana &#40;Docker image&#41;](catalog/docker-images/kibana.md) | ❓ | ❓ | ❓ | The registry did not publish a Linux/amd64 latest manifest … |
-| [kong &#40;Docker image&#41;](catalog/docker-images/kong.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [logstash &#40;Docker image&#41;](catalog/docker-images/logstash.md) | ❓ | ❓ | ❓ | The registry did not publish a Linux/amd64 latest manifest … |
-| [mariadb &#40;Docker image&#41;](catalog/docker-images/mariadb.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [maven &#40;Docker image&#41;](catalog/docker-images/maven.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [memcached &#40;Docker image&#41;](catalog/docker-images/memcached.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [mongo &#40;Docker image&#41;](catalog/docker-images/mongo.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [mongo-express &#40;Docker image&#41;](catalog/docker-images/mongo-express.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [mysql &#40;Docker image&#41;](catalog/docker-images/mysql.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [nats &#40;Docker image&#41;](catalog/docker-images/nats.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [neo4j &#40;Docker image&#41;](catalog/docker-images/neo4j.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [nextcloud &#40;Docker image&#41;](catalog/docker-images/nextcloud.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [nginx &#40;Docker image&#41;](catalog/docker-images/nginx.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [openjdk &#40;Docker image&#41;](catalog/docker-images/openjdk.md) | ❓ | ❓ | ❓ | The registry did not publish a Linux/amd64 latest manifest … |
-| [percona &#40;Docker image&#41;](catalog/docker-images/percona.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [perl &#40;Docker image&#41;](catalog/docker-images/perl.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [postgres &#40;Docker image&#41;](catalog/docker-images/postgres.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [pypy &#40;Docker image&#41;](catalog/docker-images/pypy.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [python &#40;Docker image&#41;](catalog/docker-images/python.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [rabbitmq &#40;Docker image&#41;](catalog/docker-images/rabbitmq.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [redis &#40;Docker image&#41;](catalog/docker-images/redis.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [registry &#40;Docker image&#41;](catalog/docker-images/registry.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [rockylinux &#40;Docker image&#41;](catalog/docker-images/rockylinux.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [ruby &#40;Docker image&#41;](catalog/docker-images/ruby.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [rust &#40;Docker image&#41;](catalog/docker-images/rust.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [sapmachine &#40;Docker image&#41;](catalog/docker-images/sapmachine.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [solr &#40;Docker image&#41;](catalog/docker-images/solr.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [sonarqube &#40;Docker image&#41;](catalog/docker-images/sonarqube.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [telegraf &#40;Docker image&#41;](catalog/docker-images/telegraf.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [tomcat &#40;Docker image&#41;](catalog/docker-images/tomcat.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [traefik &#40;Docker image&#41;](catalog/docker-images/traefik.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [vault &#40;Docker image&#41;](catalog/docker-images/vault.md) | ❓ | ❓ | ❓ | The registry did not publish a Linux/amd64 latest manifest … |
-| [wordpress &#40;Docker image&#41;](catalog/docker-images/wordpress.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [zookeeper &#40;Docker image&#41;](catalog/docker-images/zookeeper.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [crypto/mldsa](catalog/go/crypto/mldsa.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
-| [crypto/mlkem](catalog/go/crypto/mlkem.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
-| [crypto/tls](catalog/go/crypto/tls.md) | ✅ | ✅ | 🔶 | Check CurvePreferences, GODEBUG and the Go version embedded… |
-| [crypto/x509](catalog/go/crypto/x509.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
-| [filippo.io/age](catalog/go/filippo.io/age.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
-| [github.com/cloudflare/odoh-go](catalog/go/github.com/cloudflare/odoh-go.md) | ❌ | ❌ | ➖ | Check ODoH HPKE encryption where this dependency is used. |
-| [github.com/coreos/go-oidc/v3](catalog/go/github.com/coreos/go-oidc/v3.md) | ❓ | ❓ | 🔶 | Review the package’s key exchange and signature paths where… |
-| [github.com/crewjam/saml](catalog/go/github.com/crewjam/saml.md) | ❌ | ❌ | ❓ | Review the package’s key exchange and signature paths where… |
-| [go-jose](catalog/go/github.com/go-jose/go-jose.md) | ❌ | ❌ | 🔶 | Check the recorded algorithm, minimum version and provider … |
-| [github.com/go-resty/resty/v2](catalog/go/github.com/go-resty/resty/v2.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
-| [github.com/go-webauthn/webauthn](catalog/go/github.com/go-webauthn/webauthn.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
-| [github.com/open-quantum-safe/liboqs-go](catalog/go/github.com/open-quantum-safe/liboqs-go.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
-| [github.com/refraction-networking/utls](catalog/go/github.com/refraction-networking/utls.md) | 🔶 | 🔶 | ❓ | Check the recorded algorithm, minimum version and provider … |
-| [github.com/sigstore/cosign/v3](catalog/go/github.com/sigstore/cosign/v3.md) | ❓ | ❓ | ❓ | Review the package’s key exchange and signature paths where… |
-| [github.com/tink-crypto/tink-go/v2](catalog/go/github.com/tink-crypto/tink-go/v2.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
-| [github.com/zitadel/oidc/v3](catalog/go/github.com/zitadel/oidc/v3.md) | ❓ | ❓ | ❓ | Review the package’s key exchange and signature paths where… |
-| [golang.org/x/crypto/ssh](catalog/go/golang.org/x/crypto/ssh.md) | ✅ | ✅ | 🔶 | Check the recorded algorithm, minimum version and provider … |
-| [@aws-crypto/client-node](catalog/npm/%40aws-crypto/client-node.md) | ❌ | ❌ | ❌ | The built-in signed message suites use ECDSA. Check the con… |
-| [@aws-sdk/signature-v4a](catalog/npm/%40aws-sdk/signature-v4a.md) | ❌ | ➖ | ❌ | SigV4a signs requests with classical ECDSA P-256. |
-| [@hpke/hybridkem-x-wing](catalog/npm/%40hpke/hybridkem-x-wing.md) | 🔶 | 🔶 | ➖ | Install and select the X-Wing KEM explicitly. |
-| [@noble/ed25519](catalog/npm/%40noble/ed25519.md) | ❌ | ➖ | ❌ | Provides classical Ed25519 signatures. |
-| [@noble/post-quantum](catalog/npm/%40noble/post-quantum.md) | 🔶 | 🔶 | 🔶 | Select the ML-KEM, ML-DSA or SLH-DSA API for the cryptograp… |
-| [@noble/secp256k1](catalog/npm/%40noble/secp256k1.md) | ❌ | ❌ | ❌ | Provides classical secp256k1 signatures and key agreement. |
-| [@node-saml/node-saml](catalog/npm/%40node-saml/node-saml.md) | ❌ | ❌ | ❌ | The reviewed SAML implementation uses classical XML encrypt… |
-| [@peculiar/webcrypto](catalog/npm/%40peculiar/webcrypto.md) | ❌ | ❌ | ❌ | The reviewed polyfill registers classical asymmetric provid… |
-| [@sigstore/sign](catalog/npm/%40sigstore/sign.md) | ❓ | ❓ | ❓ | The caller chooses the signing implementation and its algor… |
-| [@simplewebauthn/server](catalog/npm/%40simplewebauthn/server.md) | ✅ | ➖ | ✅ | From 14.0.0, compatible registration paths prefer ML-DSA-44… |
-| [elliptic](catalog/npm/elliptic.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [hpke-js](catalog/npm/hpke-js.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
-| [jsonwebtoken](catalog/npm/jsonwebtoken.md) | ❌ | ➖ | ❌ | Check RSA, ECDSA and HMAC JWT where this dependency is used. |
-| [libsodium-wrappers](catalog/npm/libsodium-wrappers.md) | 🔶 | 🔶 | ❌ | Check the recorded algorithm, minimum version and provider … |
-| [node-forge](catalog/npm/node-forge.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [node-rsa](catalog/npm/node-rsa.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [oauth4webapi](catalog/npm/oauth4webapi.md) | ❓ | ❓ | 🔶 | Check the recorded algorithm, minimum version and provider … |
-| [openpgp](catalog/npm/openpgp.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [ssh2](catalog/npm/ssh2.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [sshpk](catalog/npm/sshpk.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [AlmaLinux](catalog/os/alma.md) | ✅ | ✅ | 🔶 | The BaseOS x86&#95;64 index pairs OpenSSL 3.5.9 with OpenSSH 9.… |
-| [Amazon Linux](catalog/os/amazon-linux.md) | 🔶 | 🔶 | 🔶 | The 2023.12.20261021 package snapshot pairs OpenSSL 3.5.8 w… |
-| [Android](catalog/os/android.md) | 🟠 | 🟠 | ❓ | Check the installed Conscrypt module and the TLS provider t… |
-| [Arch Linux](catalog/os/arch-linux.md) | ✅ | ✅ | 🔶 | The rolling x86&#95;64 core repository pairs OpenSSL 4.1.1-1 wi… |
-| [iOS](catalog/os/ios.md) | ✅ | ✅ | ❓ | Check system TLS separately from iMessage PQ3 and third-par… |
-| [macOS](catalog/os/macos.md) | ✅ | ✅ | ❓ | Check system TLS separately from iMessage PQ3 and third-par… |
-| [Omarchy](catalog/os/omarchy.md) | ✅ | ✅ | 🔶 | On Omarchy 4.5.0, OpenSSL and OpenSSH prefer hybrid key exc… |
-| [Red Hat Enterprise Linux](catalog/os/rhel.md) | ✅ | ✅ | 🔶 | Red Hat’s public UBI BaseOS index pairs OpenSSL 3.5.9 with … |
-| [Rocky Linux](catalog/os/rocky.md) | ✅ | ✅ | 🔶 | The BaseOS x86&#95;64 index pairs OpenSSL 3.5.9 with OpenSSH 9.… |
-| [Apple Watch and iPhone pairing](catalog/os/watchos-iphone-pairing.md) | ✅ | ✅ | ❌ | Pairing an Apple Watch running watchOS 26 or later with an … |
-| [Windows](catalog/os/windows.md) | 🔶 | 🔶 | 🔶 | Check the OS build, Schannel group policy and separately se… |
-| [Windows Server](catalog/os/windows-server.md) | 🔶 | 🔶 | 🔶 | Check the OS build, Schannel group policy and separately se… |
-| [asyncssh](catalog/pypi/asyncssh.md) | 🔶 | 🔶 | ❌ | Check the recorded algorithm, minimum version and provider … |
-| [jwcrypto](catalog/pypi/jwcrypto.md) | ❌ | ❌ | 🔶 | Check the recorded algorithm, minimum version and provider … |
-| [liboqs-python](catalog/pypi/liboqs-python.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
-| [m2crypto](catalog/pypi/m2crypto.md) | ❓ | ❓ | ❓ | Review the package’s key exchange and signature paths where… |
-| [pgpy](catalog/pypi/pgpy.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [pqcrypto](catalog/pypi/pqcrypto.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
-| [pycryptodomex](catalog/pypi/pycryptodomex.md) | ❓ | ❓ | ❓ | Review the package’s key exchange and signature paths where… |
-| [pyhpke](catalog/pypi/pyhpke.md) | ❌ | ❌ | ➖ | Check HPKE KEMs where this dependency is used. |
-| [pysaml2](catalog/pypi/pysaml2.md) | ❓ | ❓ | ❓ | Review the package’s key exchange and signature paths where… |
-| [python3-saml](catalog/pypi/python3-saml.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [sigstore](catalog/pypi/sigstore.md) | ❓ | ❓ | ❓ | Review the package’s key exchange and signature paths where… |
-| [tlslite-ng](catalog/pypi/tlslite-ng.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [webauthn](catalog/pypi/webauthn.md) | 🔶 | ➖ | 🔶 | Check WebAuthn credential and attestation signatures where … |
-| [xmlsec](catalog/pypi/xmlsec.md) | ❓ | ❓ | ❓ | Review the package’s key exchange and signature paths where… |
-| [acme-client](catalog/rubygems/acme-client.md) | ❓ | ❓ | ❓ | Review the package’s key exchange and signature paths where… |
-| [doorkeeper-openid&#95;connect](catalog/rubygems/doorkeeper-openid_connect.md) | ❓ | ❓ | ❓ | Review the package’s key exchange and signature paths where… |
-| [ecdsa](catalog/rubygems/ecdsa.md) | ❌ | ➖ | ❌ | Check ECDSA where this dependency is used. |
-| [eth](catalog/rubygems/eth.md) | ❌ | ➖ | ❌ | Check Ethereum secp256k1 signatures where this dependency i… |
-| [jwt-eddsa](catalog/rubygems/jwt-eddsa.md) | ❌ | ➖ | ❌ | Check EdDSA for ruby-jwt where this dependency is used. |
-| [openid&#95;connect](catalog/rubygems/openid_connect.md) | ❓ | ❓ | ❓ | Review the package’s key exchange and signature paths where… |
-| [rbnacl](catalog/rubygems/rbnacl.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [saml&#95;idp](catalog/rubygems/saml_idp.md) | ❓ | ➖ | ❓ | Check SAML assertions and XML signatures where this depende… |
-| [sshkey](catalog/rubygems/sshkey.md) | ❌ | ➖ | ❌ | Check Classical SSH key generation and fingerprints where t… |
-| [webauthn](catalog/rubygems/webauthn.md) | ❓ | ➖ | ❓ | Check WebAuthn and COSE signatures where this dependency is… |
-| [xmldsig](catalog/rubygems/xmldsig.md) | ❓ | ➖ | ❓ | Check XML digital signatures where this dependency is used. |
-| [Bun](catalog/runtime/bun.md) | ✅ | ✅ | ❓ | Check the TLS handshake independently of Bun’s WebCrypto me… |
-| [Deno](catalog/runtime/deno.md) | 🟠 | 🟠 | ❓ | Check Deno’s enabled rustls features and effective provider. |
-| [.NET](catalog/runtime/dotnet.md) | 🟠 | 🟠 | 🔶 | Check both the OS TLS provider and the PQ API’s IsSupported… |
-| [Erlang/OTP &#40;TLS and SSH&#41;](catalog/runtime/erlang-otp.md) | ✅ | ✅ | 🔶 | OTP 29 prefers hybrid key exchange for TLS and SSH connecti… |
-| [PHP OpenSSL streams](catalog/runtime/php.md) | ✅ | ✅ | 🔶 | Check the OpenSSL library reported by the PHP installation … |
-| [Python ssl &#40;CPython&#41;](catalog/runtime/python.md) | ✅ | ✅ | 🔶 | Read ssl.OPENSSL&#95;VERSION in the exact Python interpreter se… |
-| [Ruby / OpenSSL](catalog/runtime/ruby.md) | ✅ | ✅ | 🔶 | Check the Ruby/OpenSSL gem and the loaded SSL library. |
-| [Rust](catalog/runtime/rust.md) | ❌ | ❌ | ➖ | Inspect Cargo.lock and enabled features to identify which T… |
-| [Apache HTTP Server](catalog/server/apache-httpd.md) | ✅ | ✅ | 🔶 | Check the OpenSSL linked to mod&#95;ssl and any SSLOpenSSLConfC… |
-| [Caddy](catalog/server/caddy.md) | ✅ | ✅ | ❓ | Use the stock curve list and check the Go version in custom… |
+| [AWS Lambda dotnet 10 base &#40;Docker image&#41;](catalog/docker-images/aws-lambda-dotnet-10.md) | ❓ | ❓ | ❓ | AWS Lambda dotnet 10 base. AWS-published runtime base for c… |
+| [AWS Lambda java 11 base &#40;Docker image&#41;](catalog/docker-images/aws-lambda-java-11.md) | ❓ | ❓ | ❓ | AWS Lambda java 11 base. AWS-published runtime base for con… |
+| [AWS Lambda java 11.al2023 base &#40;Docker image&#41;](catalog/docker-images/aws-lambda-java-11-al2023.md) | ❓ | ❓ | ❓ | AWS Lambda java 11.al2023 base. AWS-published runtime base … |
+| [AWS Lambda java 17 base &#40;Docker image&#41;](catalog/docker-images/aws-lambda-java-17.md) | ❓ | ❓ | ❓ | AWS Lambda java 17 base. AWS-published runtime base for con… |
+| [AWS Lambda java 17.al2023 base &#40;Docker image&#41;](catalog/docker-images/aws-lambda-java-17-al2023.md) | ❓ | ❓ | ❓ | AWS Lambda java 17.al2023 base. AWS-published runtime base … |
+| [AWS Lambda java 21 base &#40;Docker image&#41;](catalog/docker-images/aws-lambda-java-21.md) | ❓ | ❓ | ❓ | AWS Lambda java 21 base. AWS-published runtime base for con… |
+| [AWS Lambda java 25 base &#40;Docker image&#41;](catalog/docker-images/aws-lambda-java-25.md) | ❓ | ❓ | ❓ | AWS Lambda java 25 base. AWS-published runtime base for con… |
 
 <!-- END GENERATED: infrastructure -->
 
@@ -667,10 +633,10 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 
 - [Algorithms and standards](docs/catalog/standard.md) · 21
 - [Android apps](docs/catalog/android-apps.md) · 70
-- [Cloud](docs/catalog/cloud.md) · 98
+- [Cloud](docs/catalog/cloud.md) · 100
 - [Cryptocurrency](docs/catalog/crypto.md) · 90
 - [Desktop apps](docs/catalog/desktop-apps.md) · 98
-- [Docker Official Images](docs/catalog/docker-images.md) · 70
+- [Docker Official Images](docs/catalog/docker-images.md) · 189
 - [Go](docs/catalog/go.md) · 289
 - [iPhone and iPad apps](docs/catalog/ios-apps.md) · 105
 - [Messaging](docs/catalog/messaging.md) · 7

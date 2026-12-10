@@ -1,0 +1,61 @@
+---
+schema_version: 3
+description: null
+description_source: null
+latest_known_version: public.ecr.aws/lambda/provided:al2023
+latest_known_version_source: https://docs.aws.amazon.com/lambda/latest/dg/images-create.html
+latest_known_version_checked: 2026-12-10
+status_changed: 2026-12-10
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The deployed workload and its TLS settings need review.
+  phase: runtime
+aliases: []
+id: aws-lambda-provided-al2023
+name: AWS Lambda provided al2023 base (Docker image)
+kind: software
+ecosystem: docker-images
+vendor: null
+parent: null
+uses_public_key_crypto: indirect
+key_exchange:
+  status: unknown
+  since_version: null
+  algorithm: null
+  note: ""
+  sources: []
+signatures:
+  status: unknown
+  since_version: null
+  algorithm: null
+  note: ""
+  sources: []
+summary: AWS Lambda provided al2023 base. AWS-published runtime base for container builds. The author selects it in the recipe. AWS managed zip runtimes use their selected language runtime separately. Default post-quantum TLS is undetermined for the workload.
+last_verified: 2026-12-10
+confidence: unverified
+upstream_url: https://docs.aws.amazon.com/lambda/latest/dg/images-create.html
+dependencies:
+  - target: os/amazon-linux
+    constraint: "2023"
+    usage: possible
+    basis: inferred
+    source: https://docs.aws.amazon.com/lambda/latest/dg/images-create.html
+  - target: tool/openssl
+    constraint: "*"
+    usage: possible
+    basis: inferred
+    source: https://docs.aws.amazon.com/linux/al2023/ug/al2023-container-image-types.html
+---
+
+AWS Lambda provided al2023 base. AWS-published runtime base for container builds. The author selects it in the recipe. AWS managed zip runtimes use their selected language runtime separately. Default post-quantum TLS is undetermined for the workload.
+
+Image or stack `public.ecr.aws/lambda/provided:al2023`. The application supplies its runtime. A Go build using the standard library includes crypto/tls. AWS refreshes the published base tags. Lambda resolves the deployed container tag to a digest, so users rebuild and explicitly update the function to consume a new base.
+
+Base OS. Amazon Linux 2023.
+
+System crypto evidence. OpenSSL openssl-libs (minimal AL2023 base lists package; per-tag RPM revision unverified). The package index lists `3.5.8-1.amzn2023.0.3`.
+
+Platform entry [`cloud/aws`](https://doesitquantum.com/cloud/aws/).
+
+Sources [lambda](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html), [lambda-versions](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html), [amazon-packages](https://docs.aws.amazon.com/linux/al2023/ug/al2023-container-image-types.html), [amazon-vcmp](https://docs.aws.amazon.com/linux/al2023/release-notes/vercmp-AL2023.12-AL2023.12.html), [lambda-go](https://docs.aws.amazon.com/lambda/latest/dg/go-image.html).

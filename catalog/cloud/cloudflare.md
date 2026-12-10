@@ -84,9 +84,14 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+how_to_check: For Containers, inspect the image or Dockerfile specified by the deployment configuration.
 ---
 
 Cloudflare is not fully post-quantum because public edge authentication and part of its internal key exchange migration remain unfinished.
+
+## Container images
+
+The deployment configuration supplies a registry image or a Dockerfile. [Cloudflare Containers image management](https://developers.cloudflare.com/containers/guides/image-management/).
 
 ## Official statements
 

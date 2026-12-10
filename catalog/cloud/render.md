@@ -140,6 +140,13 @@ statements:
     quote: Render's load balancer terminates SSL for inbound HTTPS requests, then forwards those requests to your web service over HTTP.
     publisher: Render
     kind: documentation
+dependencies:
+  - target: docker-images/render-native
+    constraint: Render native runtimes
+    usage: possible
+    phase: both
+    source: https://render.com/docs/native-runtimes
+    basis: declared
 ---
 
 A tested Render Web Service hostname used hybrid key exchange and an ECDSA handshake signature.
@@ -156,6 +163,10 @@ openssl s_client -connect "$host:443" -servername "$host" \
   -verify_hostname "$host" -verify_return_error -brief -tls1_3 \
   -groups X25519MLKEM768:X25519 </dev/null
 ```
+
+## Default images
+
+- native runtimes default image [`Render native runtimes`](https://doesitquantum.com/docker-images/render-native/). Render chooses a native environment after the language is selected or detected.
 
 ## Official statements
 

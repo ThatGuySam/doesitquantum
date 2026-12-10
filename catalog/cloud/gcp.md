@@ -81,9 +81,209 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: docker-images/gcp-buildpacks-google-24-builder
+    constraint: gcr.io/buildpacks/builder:google-24
+    usage: possible
+    phase: build
+    source: https://docs.cloud.google.com/docs/buildpacks/support-policy
+    basis: declared
+  - target: docker-images/gcp-buildpacks-google-24-build
+    constraint: gcr.io/buildpacks/google-24/build
+    usage: possible
+    phase: build
+    source: https://docs.cloud.google.com/docs/buildpacks/support-policy
+    basis: declared
+  - target: docker-images/gcp-buildpacks-google-24-run
+    constraint: gcr.io/buildpacks/google-24/run
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/docs/buildpacks/support-policy
+    basis: declared
+  - target: docker-images/gcp-functions-nodejs26
+    constraint: google-24/nodejs26
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-nodejs24
+    constraint: google-24/nodejs24
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-nodejs22
+    constraint: google-22/nodejs22
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-python315
+    constraint: google-24/python315
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-python314
+    constraint: google-24/python314
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-python313
+    constraint: google-22/python313
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-python312
+    constraint: google-22/python312
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-python311
+    constraint: google-22/python311
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-python310
+    constraint: google-22/python310
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-go127
+    constraint: google-24/go127
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-go126
+    constraint: google-24/go126
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-go125
+    constraint: google-22/go125
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-go124
+    constraint: google-22/go124
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-java25
+    constraint: google-24/java25
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-java21
+    constraint: google-22/java21
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-java17
+    constraint: google-22/java17
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-ruby40
+    constraint: google-24-full/ruby40
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-ruby34
+    constraint: google-22/ruby34
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-ruby33
+    constraint: google-22/ruby33
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-php85
+    constraint: google-24-full/php85
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-php84
+    constraint: google-22-full/php84
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-php83
+    constraint: google-22-full/php83
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-php82
+    constraint: google-22-full/php82
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-dotnet10
+    constraint: google-24/dotnet10
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
+  - target: docker-images/gcp-functions-dotnet8
+    constraint: google-22/dotnet8
+    usage: possible
+    phase: runtime
+    source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
+    basis: declared
 ---
 
 Google Cloud is not fully post-quantum because the load-balancer rollout covers frontends and CA Service still lists RSA and ECDSA.
+
+## Default images
+
+- Buildpacks google-24 builder default image [`gcr.io/buildpacks/builder:google-24`](https://doesitquantum.com/docker-images/gcp-buildpacks-google-24-builder/). Cloud Run chooses the latest Google builder when source is deployed without a Dockerfile through the conventional buildpack path.
+- Buildpacks google-24 build default image [`gcr.io/buildpacks/google-24/build`](https://doesitquantum.com/docker-images/gcp-buildpacks-google-24-build/). Cloud Run chooses the latest Google builder when source is deployed without a Dockerfile through the conventional buildpack path.
+- Buildpacks google-24 run default image [`gcr.io/buildpacks/google-24/run`](https://doesitquantum.com/docker-images/gcp-buildpacks-google-24-run/). Cloud Run chooses the latest Google builder when source is deployed without a Dockerfile through the conventional buildpack path.
+- Cloud Run functions nodejs26 default image [`google-24/nodejs26`](https://doesitquantum.com/docker-images/gcp-functions-nodejs26/). Google's default stack for this selected function runtime.
+- Cloud Run functions nodejs24 default image [`google-24/nodejs24`](https://doesitquantum.com/docker-images/gcp-functions-nodejs24/). Google's default stack for this selected function runtime.
+- Cloud Run functions nodejs22 default image [`google-22/nodejs22`](https://doesitquantum.com/docker-images/gcp-functions-nodejs22/). Google's default stack for this selected function runtime.
+- Cloud Run functions python315 default image [`google-24/python315`](https://doesitquantum.com/docker-images/gcp-functions-python315/). Google's default stack for this selected function runtime.
+- Cloud Run functions python314 default image [`google-24/python314`](https://doesitquantum.com/docker-images/gcp-functions-python314/). Google's default stack for this selected function runtime.
+- Cloud Run functions python313 default image [`google-22/python313`](https://doesitquantum.com/docker-images/gcp-functions-python313/). Google's default stack for this selected function runtime.
+- Cloud Run functions python312 default image [`google-22/python312`](https://doesitquantum.com/docker-images/gcp-functions-python312/). Google's default stack for this selected function runtime.
+- Cloud Run functions python311 default image [`google-22/python311`](https://doesitquantum.com/docker-images/gcp-functions-python311/). Google's default stack for this selected function runtime.
+- Cloud Run functions python310 default image [`google-22/python310`](https://doesitquantum.com/docker-images/gcp-functions-python310/). Google's default stack for this selected function runtime.
+- Cloud Run functions go127 default image [`google-24/go127`](https://doesitquantum.com/docker-images/gcp-functions-go127/). Google's default stack for this selected function runtime.
+- Cloud Run functions go126 default image [`google-24/go126`](https://doesitquantum.com/docker-images/gcp-functions-go126/). Google's default stack for this selected function runtime.
+- Cloud Run functions go125 default image [`google-22/go125`](https://doesitquantum.com/docker-images/gcp-functions-go125/). Google's default stack for this selected function runtime.
+- Cloud Run functions go124 default image [`google-22/go124`](https://doesitquantum.com/docker-images/gcp-functions-go124/). Google's default stack for this selected function runtime.
+- Cloud Run functions java25 default image [`google-24/java25`](https://doesitquantum.com/docker-images/gcp-functions-java25/). Google's default stack for this selected function runtime.
+- Cloud Run functions java21 default image [`google-22/java21`](https://doesitquantum.com/docker-images/gcp-functions-java21/). Google's default stack for this selected function runtime.
+- Cloud Run functions java17 default image [`google-22/java17`](https://doesitquantum.com/docker-images/gcp-functions-java17/). Google's default stack for this selected function runtime.
+- Cloud Run functions ruby40 default image [`google-24-full/ruby40`](https://doesitquantum.com/docker-images/gcp-functions-ruby40/). Google's default stack for this selected function runtime.
+- Cloud Run functions ruby34 default image [`google-22/ruby34`](https://doesitquantum.com/docker-images/gcp-functions-ruby34/). Google's default stack for this selected function runtime.
+- Cloud Run functions ruby33 default image [`google-22/ruby33`](https://doesitquantum.com/docker-images/gcp-functions-ruby33/). Google's default stack for this selected function runtime.
+- Cloud Run functions php85 default image [`google-24-full/php85`](https://doesitquantum.com/docker-images/gcp-functions-php85/). Google's default stack for this selected function runtime.
+- Cloud Run functions php84 default image [`google-22-full/php84`](https://doesitquantum.com/docker-images/gcp-functions-php84/). Google's default stack for this selected function runtime.
+- Cloud Run functions php83 default image [`google-22-full/php83`](https://doesitquantum.com/docker-images/gcp-functions-php83/). Google's default stack for this selected function runtime.
+- Cloud Run functions php82 default image [`google-22-full/php82`](https://doesitquantum.com/docker-images/gcp-functions-php82/). Google's default stack for this selected function runtime.
+- Cloud Run functions dotnet10 default image [`google-24/dotnet10`](https://doesitquantum.com/docker-images/gcp-functions-dotnet10/). Google's default stack for this selected function runtime.
+- Cloud Run functions dotnet8 default image [`google-22/dotnet8`](https://doesitquantum.com/docker-images/gcp-functions-dotnet8/). Google's default stack for this selected function runtime.
 
 ## Official statements
 

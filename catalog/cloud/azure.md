@@ -76,9 +76,38 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: docker-images/azure-container-apps-oryx-builder-bullseye
+    constraint: mcr.microsoft.com/oryx/builder:debian-bullseye-20240124.1
+    usage: possible
+    phase: build
+    source: https://learn.microsoft.com/en-us/azure/container-apps/quickstart-repo-to-cloud
+    basis: declared
+  - target: docker-images/azure-container-apps-oryx-builder-bookworm
+    constraint: mcr.microsoft.com/oryx/builder:debian-bookworm-20240124.1
+    usage: possible
+    phase: build
+    source: https://learn.microsoft.com/en-us/azure/container-apps/quickstart-repo-to-cloud
+    basis: declared
+  - target: docker-images/azure-container-apps-oryx-cli
+    constraint: mcr.microsoft.com/oryx/cli:builder-debian-bullseye-20230926.1
+    usage: possible
+    phase: build
+    source: https://raw.githubusercontent.com/Azure/container-apps-deploy-action/main/README.md
+    basis: declared
 ---
 
 Azure is not fully post-quantum because Front Door’s hybrid viewer TLS stops at the edge and Key Vault certificate keys remain classical.
+
+## Default images
+
+- GitHub Action Oryx++ bullseye build default image [`mcr.microsoft.com/oryx/builder:debian-bullseye-20240124.1`](https://doesitquantum.com/docker-images/azure-container-apps-oryx-builder-bullseye/). The deploy action tries Oryx++ for source without a Dockerfile. First candidate in the action's fallback list.
+- GitHub Action Oryx++ bookworm build default image [`mcr.microsoft.com/oryx/builder:debian-bookworm-20240124.1`](https://doesitquantum.com/docker-images/azure-container-apps-oryx-builder-bookworm/). The deploy action tries Oryx++ for source without a Dockerfile. Second candidate in the action's fallback list.
+- GitHub Action Oryx CLI helper default image [`mcr.microsoft.com/oryx/cli:builder-debian-bullseye-20230926.1`](https://doesitquantum.com/docker-images/azure-container-apps-oryx-cli/). The source-build action pins this helper when creating an app image through its Oryx CLI path.
+
+## Container Apps workload image
+
+The source-build path produces the workload image from the repository. An image-based deployment uses the image supplied by the application owner. [Azure Container Apps source deployment](https://learn.microsoft.com/en-us/azure/container-apps/quickstart-repo-to-cloud).
 
 ## Official statements
 
