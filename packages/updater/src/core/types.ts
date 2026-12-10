@@ -22,6 +22,12 @@ export type ChangelogNote =
   | { type: "added" | "corrected"; summary: string }
   | { type: "status"; summary: string; capability: "key_exchange" | "signatures"; from: Status; to: Status }
 
+export interface RemoveEntryChange extends ChangeBase {
+  op: "remove-entry"
+  expect: { key: string }
+  reason: string
+}
+
 interface ChangeBase {
   key: string
   path: string
@@ -69,7 +75,7 @@ export interface AppendObservationsChange extends ChangeBase {
   observations: TlsObservation[]
 }
 
-export type Change = AppendObservationsChange | SetChange | AddEntryChange | WriteFileChange | FlagChange | RevokeChange
+export type Change = AppendObservationsChange | SetChange | AddEntryChange | RemoveEntryChange | WriteFileChange | FlagChange | RevokeChange
 
 export interface SourceError {
   host: string

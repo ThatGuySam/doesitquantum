@@ -3,13 +3,15 @@ import type { Entry } from "../../../../scripts/schema"
 import { compareText, type ChangelogNote } from "./types"
 
 type Provenance = { recorded_at?: string; source?: string; field?: "latest_known_version" }
-type ChangelogLine = ChangelogNote & Provenance & { date: string; ecosystem: string; id: string; method?: string }
+type LogNote = ChangelogNote | { type: "removed"; summary: string }
+type ChangelogLine = LogNote & Provenance & { date: string; ecosystem: string; id: string; method?: string }
 
-export function changelogLine(date: string, entry: Entry, note: ChangelogNote, method?: string,
+export function changelogLine(date: string, entry: Entry, note: LogNote, method?: string,
   provenance?: Provenance): ChangelogLine {
   const { ecosystem, id } = entry
   const { type, summary } = note
   if (type === "status") return { date, type, ecosystem, id, summary, capability: note.capability, from: note.from, to: note.to, method, ...provenance }
+  if (type === "removed") return { date, type, ecosystem, id, summary, method, ...provenance }
   return { date, type, ecosystem, id, summary, ...provenance }
 }
 

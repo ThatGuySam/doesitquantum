@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
+import { cpSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { parseEntryFields } from "../../../scripts/entry-text"
@@ -107,6 +107,38 @@ test("rejects path traversal and symlink destinations", () => withCatalog((root)
   const report = applyJsonl(root, changes, { date, dryRun: false })
   expect(report.results.map(({ status }) => status)).toEqual(["skipped", "skipped"])
   expect(report.files).toEqual([])
+}))
+
+test("guards removal and applies it only when surviving entries drop their dependency", () => withCatalog((root) => {
+  const consumerKey = "npm/fixture-consumer"
+  const consumerPath = `catalog/${consumerKey}.md`
+  const original = parseEntryFields(legacy).entry
+  const entry = { ...original, id: "fixture-consumer", name: "Fixture consumer", registry: consumerKey,
+    dependencies: [{ target: "npm/axios", constraint: "^1.22.0", source: evidence[0]!.url, usage: "runtime" as const }] }
+  const add = encodeChanges([{ op: "add-entry", key: consumerKey, path: consumerPath, entry, method: "fixture", evidence,
+    changelog: { type: "added", summary: "Add dependency fixture." } }])
+  expect(applyJsonl(root, add, { date, dryRun: false }).results[0]?.status).toBe("applied")
+  const key = "npm/axios"
+  const remove = { op: "remove-entry", key, path, expect: { key }, reason: "Retire the fixture.",
+    method: "agent:review fixtures", evidence } as const
+  for (const change of [{ ...remove, method: "fixture" }, { ...remove, expect: undefined }, { ...remove, reason: " " }]) {
+    expect(applyJsonl(root, JSON.stringify(change), { date, dryRun: false }).results[0]?.reason).toContain("Removal requires")
+  }
+  const mismatched = { ...remove, key: consumerKey, expect: { key: consumerKey } }
+  expect(applyJsonl(root, JSON.stringify(mismatched), { date, dryRun: false }).results[0]?.reason).toBe("stale")
+  expect(applyJsonl(root, JSON.stringify(remove), { date, dryRun: false }).results[0]?.reason).toContain("fixture-consumer depends on npm/axios")
+  const batch = encodeChanges([remove, { op: "set", key: consumerKey, path: consumerPath,
+    fields: { dependencies: [] }, method: "fixture", evidence }])
+  const preview = applyJsonl(root, batch, { date, dryRun: true })
+  expect(preview.results.map(({ status }) => status)).toEqual(["applied", "applied"])
+  expect(readFileSync(join(root, path), "utf8")).toBe(legacy)
+  expect(applyJsonl(root, batch, { date, dryRun: false }).results).toEqual(preview.results)
+  expect(existsSync(join(root, path))).toBe(false)
+  expect(parseEntryFields(readFileSync(join(root, consumerPath), "utf8")).entry.dependencies).toEqual([])
+  const log = readFileSync(join(root, "changelog.jsonl"), "utf8")
+  expect(JSON.parse(log.trim().split("\n").at(-1)!)).toMatchObject({ type: "removed", ecosystem: "npm", id: "axios", summary: remove.reason })
+  expect(applyJsonl(root, batch, { date, dryRun: false }).files).toEqual([])
+  expect(readFileSync(join(root, "changelog.jsonl"), "utf8")).toBe(log)
 }))
 
 test("reclassifies a machine-classified dev server and logs both transitions", () => withCatalog((root) => {

@@ -56,6 +56,7 @@ Each JSONL line contains one change with `op`, `key`, `path`, `method`, and `evi
 | --- | --- |
 | `set` | `fields` contains the proposed entry fields. `expect` holds the values the change was based on. `changelog` records a correction or status change when applicable. |
 | `add-entry` | `entry` contains the full front matter. `body` can supply Markdown. `changelog` records the addition. |
+| `remove-entry` | Requires an agent method, `expect: {"key": "ecosystem/id"}`, and a one-line `reason`. The entry is deleted and the reason is recorded as a removal in the changelog. Remove any incoming dependency edges in the same batch. |
 | `write-file` | `content` contains a dated list snapshot, the signal registry, or a generated daily digest. The method identifies the allowed output path. |
 
 Agents can submit the same format with `method` starting with `agent:`. Use a short description after the colon. `apply` flags agent changes for review. The following proposal records a verified curl release tag.

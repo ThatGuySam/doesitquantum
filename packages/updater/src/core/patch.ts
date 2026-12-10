@@ -48,6 +48,13 @@ export function readChange(line: string): Change {
   if (method.startsWith("agent:") && !isAgent(method)) throw new Error("Agent methods need a description")
   const base = { key, path, method, evidence }
   const changelog = readNote(value.changelog)
+  if (value.op === "remove-entry") {
+    if (!isAgent(method) || !isRecord(value.expect) || value.expect.key !== key ||
+      !nonEmpty(value.reason) || /[\r\n]/.test(value.reason) || changelog !== null) {
+      throw new Error("Removal requires an agent method, a matching expect.key, and a one-line reason")
+    }
+    return { ...base, op: "remove-entry", expect: { key }, reason: value.reason }
+  }
   if (value.op === "set" && isRecord(value.fields) && (Object.keys(value.fields).length || typeof value.body === "string") &&
     (value.body === undefined || typeof value.body === "string") &&
     (value.expect == null || isRecord(value.expect)) && changelog?.type !== "added") {
@@ -96,6 +103,7 @@ export function sameValue(a: unknown, b: unknown): boolean {
 
 type PatchResult =
   | { state: "unchanged" | "stale" | "exists" }
+  | { state: "removed"; entry: Entry }
   | { state: "changed"; text: string; entry?: Entry }
 
 function validateEntry(text: string, change: Change, { allowPendingSetup = false } = {}): Entry {
@@ -180,6 +188,16 @@ function patchEntry(text: string, change: SetChange, allowPendingSetup: boolean,
 export function applyChange(text: string | undefined, change: Change,
   { allowPendingSetup = false, additionalStatusNote }: { allowPendingSetup?: boolean; additionalStatusNote?: ChangelogNote } = {}): PatchResult {
   if (change.op === "flag" || change.op === "revoke") throw new Error("Flag and revoke operations require the catalog batch planner")
+  if (change.op === "remove-entry") {
+    if (!isAgent(change.method) || change.expect.key !== change.key || !nonEmpty(change.reason) || /[\r\n]/.test(change.reason)) {
+      throw new Error("Removal requires an agent method, a matching expect.key, and a one-line reason")
+    }
+    if (!change.path.startsWith("catalog/") || !change.path.endsWith(".md")) throw new Error("Removal requires a catalog entry path")
+    if (text === undefined) return { state: "unchanged" }
+    const { entry } = parseEntryFields(text)
+    if (entryKey(entry) !== change.expect.key || entryFile(entry) !== change.path) return { state: "stale" }
+    return { state: "removed", entry }
+  }
   if (change.op === "append-observations") {
     const host = change.observations[0]?.host
     if (!host || change.method !== "observe:tls" || change.path !== observationPath(host) ||

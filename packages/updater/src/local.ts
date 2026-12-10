@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto"
 import { lstatSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
+import { dependencyIndex } from "../../../scripts/dependencies"
 import { duplicateProblems } from "../../../scripts/duplicates"
 import { appendFlags, flagIdentity, latestFlags, parseFlags, type FlagRecord } from "../../../scripts/flags"
 import { entryKey, loadMarkdownCatalog, parseCatalogItem, validateRelationships } from "../../../scripts/markdown"
@@ -20,9 +21,10 @@ export function readCatalog(root: string, allowPendingSetupFor?: ReadonlySet<str
 }
 
 type ReportLine = { line: number; path: string; status: "applied" | "skipped"; reason?: string; review?: true }
-type Staged = { before: string | undefined; text: string }
+type Staged = { before: string | undefined; text: string | undefined }
 type Plan = {
   items: Map<string, CatalogInput>
+  removed: Map<string, Entry>
   files: Map<string, Staged>
   log: ReturnType<typeof changelogLine>[]
   identities: Set<string>
@@ -33,7 +35,16 @@ type Plan = {
 
 function catalogProblems(root: string, items: Iterable<CatalogInput>) {
   const entries = [...items]
-  return [...validateRelationships(entries), ...duplicateProblems(root, entries)]
+  return entries.length ? [...validateRelationships(entries), ...duplicateProblems(root, entries)] : ["Catalog must contain an entry"]
+}
+
+function removedDependency(items: Iterable<CatalogInput>, removed: Iterable<Entry>): string | undefined {
+  const targets = dependencyIndex([...removed])
+  if (!targets.size) return
+  for (const { entry, key } of items) {
+    const edge = entry.dependencies?.find(({ target }) => targets.has(target))
+    if (edge) return `${key} depends on ${edge.target}`
+  }
 }
 
 function message(error: unknown): string {
@@ -77,7 +88,8 @@ function commitFiles(root: string, files: Map<string, Staged>) {
   try {
     for (const [path, file] of files) {
       if (readTarget(root, path) !== file.before) throw new Error(`File changed while applying: ${path}`)
-      writeTarget(root, path, file.text)
+      if (file.text === undefined) unlinkSync(join(root, path))
+      else writeTarget(root, path, file.text)
       written.push([path, file])
     }
   } catch (error) {
@@ -107,8 +119,27 @@ function applyOne(root: string, date: string, plan: Plan, change: Exclude<Change
   }
   const additionalStatusNote = revoke?.rule === "dev-tool-network" && change.op === "set" && change.changelog?.type === "status"
     ? { ...change.changelog, capability: "signatures" as const } : undefined
-  const result = applyChange(staged?.text ?? before, change,
+  const result = applyChange(staged ? staged.text : before, change,
     { allowPendingSetup: revoke?.rule === "requires-declared", additionalStatusNote })
+  if (result.state === "removed" && change.op === "remove-entry") {
+    if (!previous) throw new Error("Path is not a catalog entry")
+    plan.items.delete(path)
+    if (validateCatalog) {
+      const dependency = removedDependency(plan.items.values(), [result.entry])
+      const errors = dependency ? [dependency] : catalogProblems(root, plan.items.values())
+      if (errors.length) {
+        plan.items.set(path, previous)
+        throw new Error(errors.join("\n"))
+      }
+    }
+    plan.removed.set(path, result.entry)
+    plan.identities = identities(plan.items.values())
+    if (before === undefined) plan.files.delete(path)
+    else plan.files.set(path, { before, text: undefined })
+    plan.log.push(changelogLine(date, result.entry, { type: "removed", summary: change.reason }, change.method,
+      { recorded_at: plan.recordedAt, source: change.evidence[0]?.url }))
+    return null
+  }
   if (result.state !== "changed") return result.state
   if (result.entry) {
     const parsed = parseCatalogItem(path, result.text)
@@ -116,7 +147,8 @@ function applyOne(root: string, date: string, plan: Plan, change: Exclude<Change
     const candidate = { path, key: change.key, text: result.text, entry: parsed.entry }
     plan.items.set(path, candidate)
     if (validateCatalog) {
-      const errors = catalogProblems(root, plan.items.values())
+      const dependency = removedDependency([candidate], plan.removed.values())
+      const errors = dependency ? [dependency] : catalogProblems(root, plan.items.values())
       if (errors.length) {
         if (previous) plan.items.set(path, previous)
         else plan.items.delete(path)
@@ -209,7 +241,7 @@ export function applyJsonl(root: string, text: string, { date, dryRun, recordedA
   const holdRevokes = candidates.length > 5 || [...bySignal.values()].some((group) => group.length > 2)
 
   function buildPlan(validateCatalog: boolean) {
-    const plan: Plan = { items: new Map(catalog.map((item) => [item.path, item])), files: new Map(), log: [],
+    const plan: Plan = { items: new Map(catalog.map((item) => [item.path, item])), removed: new Map(), files: new Map(), log: [],
       identities: identities(catalog), flags: latestFlags(flags), flagLog: [], recordedAt }
     const results: ReportLine[] = records.map(({ line, change, reason }) => {
       if (!change) return { line, path: "", status: "skipped", reason }
@@ -247,7 +279,9 @@ export function applyJsonl(root: string, text: string, { date, dryRun, recordedA
   // Validate the proposed catalog before touching disk. If the batch introduces a
   // conflict, replay it with per-change checks so independent changes can still land.
   let { plan, results } = buildPlan(false)
-  if (catalogProblems(root, plan.items.values()).length) ({ plan, results } = buildPlan(true))
+  if (removedDependency(plan.items.values(), plan.removed.values()) || catalogProblems(root, plan.items.values()).length) {
+    ({ plan, results } = buildPlan(true))
+  }
   const changelog = "changelog.jsonl"
   if (plan.log.length) {
     const before = readTarget(root, changelog)
