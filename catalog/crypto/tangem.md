@@ -19,7 +19,7 @@ vendor: "Tangem"
 parent: null
 uses_public_key_crypto: "yes"
 summary: "Tangem documents secp256k1 ECDSA for its ordinary Bitcoin signing path."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "unknown"
@@ -67,8 +67,7 @@ scopes:
     label: Tangem Bitcoin spending
     operation: wallet-signing
     plane: at-rest
-    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections
-      are separate.
+    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections are separate.
     roles:
       - local
     role_coverage: complete
@@ -79,8 +78,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-pq
-        note: The card signs transactions for the chosen network. Tangem documents AES-256 encryption for the card-to-app NFC link. The NFC transport and
-          future network migrations have separate scopes from Bitcoin signing.
+        note: The card signs transactions for the chosen network. Tangem documents AES-256 encryption for the card-to-app NFC link. The NFC transport and future network migrations have separate scopes from Bitcoin signing.
         basis: primary
         since_version: null
         algorithm: ECDSA (secp256k1)

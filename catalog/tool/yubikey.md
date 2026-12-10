@@ -51,7 +51,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "ML-DSA (FIPS 204) for digital signatures"
 summary: "Check the device generation and PIV or FIDO application before assigning a status."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: device-signing
 scope_sources:

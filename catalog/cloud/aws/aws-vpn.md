@@ -36,7 +36,7 @@ signatures:
   note: "No verified post-quantum signing status for this scope."
   sources: []
 summary: "Set an additional ML-KEM exchange in each tunnel and configure a compatible peer."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "customer-configured"
 docs_url: "https://docs.aws.amazon.com/vpn/latest/s2svpn/tunnel-configure.html"
@@ -53,37 +53,37 @@ statements:
     quote: "Site-to-Site VPN supports hybrid post-quantum key exchange for IKEv2 tunnels."
 headline_scope: ikev2
 scope_sources:
-- url: https://docs.aws.amazon.com/vpn/latest/s2svpn/tunnel-configure.html
-  title: Configure tunnel options for AWS Site-to-Site VPN - AWS Site-to-Site VPN
-  published: null
-  accessed: '2026-12-03'
-  quote: Site-to-Site VPN supports hybrid post-quantum key exchange for IKEv2 tunnels.
-  id: key-exchange-1
+  - url: https://docs.aws.amazon.com/vpn/latest/s2svpn/tunnel-configure.html
+    title: Configure tunnel options for AWS Site-to-Site VPN - AWS Site-to-Site VPN
+    published: null
+    accessed: '2026-12-03'
+    quote: Site-to-Site VPN supports hybrid post-quantum key exchange for IKEv2 tunnels.
+    id: key-exchange-1
 scopes:
-- id: ikev2
-  label: Site-to-Site VPN IKEv2 tunnel
-  operation: ikev2
-  plane: data
-  applies_when: An AWS-managed tunnel with an additional ML-KEM exchange configured and a compatible customer gateway.
-  roles:
-  - peer
-  role_coverage: complete
-  role_source_refs:
-  - key-exchange-1
-  claims:
-  - role: peer
-    capability: key_exchange
-    status: pq-opt-in
-    note: An AWS-managed tunnel with an additional ML-KEM exchange configured and a compatible customer gateway.
-    basis: primary
-    since_version: '2026-11-19'
-    algorithm: DH + ML-KEM-512/768/1024
-    source_refs:
-    - key-exchange-1
-  dependency_review:
-    key_exchange: unreviewed
-    signatures: unreviewed
-  requirements: []
+  - id: ikev2
+    label: Site-to-Site VPN IKEv2 tunnel
+    operation: ikev2
+    plane: data
+    applies_when: An AWS-managed tunnel with an additional ML-KEM exchange configured and a compatible customer gateway.
+    roles:
+      - peer
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+    claims:
+      - role: peer
+        capability: key_exchange
+        status: pq-opt-in
+        note: An AWS-managed tunnel with an additional ML-KEM exchange configured and a compatible customer gateway.
+        basis: primary
+        since_version: '2026-11-19'
+        algorithm: DH + ML-KEM-512/768/1024
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Set an additional ML-KEM exchange in each tunnel and configure a compatible peer.

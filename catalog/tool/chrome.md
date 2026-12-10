@@ -5,7 +5,7 @@ description_source: https://www.google.com/chrome/
 latest_known_version: 160.0.8195.19
 latest_known_version_source: https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json
 latest_known_version_checked: 2026-12-09
-status_changed: 2026-12-03
+status_changed: 2026-12-09
 applicability:
   value: applicable
   reason_code: dependency
@@ -40,18 +40,28 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "Chrome will switch from supporting Kyber to ML-KEM"
 signatures:
-  status: "unknown"
-  since_version: null
-  algorithm: null
-  note: "The Chrome Root Store’s published MTC plan does not establish a default PQ certificate chain."
+  status: pq-opt-in
+  since_version: "150"
+  algorithm: ML-DSA
+  note: Chrome 150 and later accept ML-DSA certificates and TLS signatures in private PKI hierarchies whose trust anchors an administrator or user installs (chrome://certificate-manager or the CACertificates enterprise policies); non-iOS platforms only. The public Chrome Root Store has no ML-DSA roots; its planned Quantum-resistant Root Store uses Merkle Tree Certificates and remains a Canary test behind flags.
   sources:
-    - url: "https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/"
-      title: "Cultivating a robust and efficient quantum-safe HTTPS"
+    - url: https://googlechrome.github.io/chromerootprogram/cqrp/testing/
+      title: Chrome Quantum-resistant Root Program - Testing Instructions
+      published: 2026-12-07
+      accessed: 2026-12-09
+      quote: Beginning in Chrome 150, Chrome supports ML-DSA in private PKI hierarchies, making it possible to test non-MTC post-quantum X.509 certificates locally or within enterprise environments.
+    - url: https://chromestatus.com/feature/5174590524489728
+      title: Support for ML-DSA in TLS - Chrome Platform Status
       published: null
-      accessed: "2026-12-03"
-      quote: "every MTC-based connection is backed by a traditional, trusted X.509 certificate during this experiment."
+      accessed: 2026-12-09
+      quote: Chrome 150 adds support for Module-Lattice-Based Digital Signature Algorithm (ML-DSA) signing algorithms and certificates in TLS.
+    - url: https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/
+      title: Cultivating a robust and efficient quantum-safe HTTPS
+      published: null
+      accessed: 2026-12-09
+      quote: every MTC-based connection is backed by a traditional, trusted X.509 certificate during this experiment.
 summary: "Check the TLS group separately from the browser’s certificate trust policy."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "blog.google"

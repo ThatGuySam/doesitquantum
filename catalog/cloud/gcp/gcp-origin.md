@@ -36,7 +36,7 @@ signatures:
   note: "No verified post-quantum signing status for this scope."
   sources: []
 summary: "Record the backend connection separately from the load-balancer frontend."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "shared"
 responsibility_note: "Google manages the load balancer. You choose and configure its backend."

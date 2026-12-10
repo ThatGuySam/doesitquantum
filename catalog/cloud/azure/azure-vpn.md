@@ -36,44 +36,44 @@ signatures:
   note: "No verified post-quantum signing status for this scope."
   sources: []
 summary: "The published site-to-site policy offers only classical groups for IKE key exchange."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "customer-configured"
 docs_url: "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-compliance-crypto"
 docs_title: "Cryptographic requirements for VPN gateways - Azure VPN Gateway | Microsoft Learn"
 headline_scope: ikev2
 scope_sources:
-- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-compliance-crypto
-  title: Cryptographic requirements for VPN gateways - Azure VPN Gateway | Microsoft Learn
-  published: null
-  accessed: '2026-12-03'
-  quote: DH group DHGroup24, ECP384, ECP256, DHGroup14, DHGroup2048, DHGroup2, DHGroup1, None
-  id: key-exchange-1
+  - url: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-compliance-crypto
+    title: Cryptographic requirements for VPN gateways - Azure VPN Gateway | Microsoft Learn
+    published: null
+    accessed: '2026-12-03'
+    quote: DH group DHGroup24, ECP384, ECP256, DHGroup14, DHGroup2048, DHGroup2, DHGroup1, None
+    id: key-exchange-1
 scopes:
-- id: ikev2
-  label: Site-to-site VPN IKE exchange
-  operation: ikev2
-  plane: data
-  applies_when: The published site-to-site policy offers only classical groups for IKE key exchange.
-  roles:
-  - peer
-  role_coverage: complete
-  role_source_refs:
-  - key-exchange-1
-  claims:
-  - role: peer
-    capability: key_exchange
-    status: not-pq
-    note: The published site-to-site policy offers only classical groups for IKE key exchange.
-    basis: primary
-    since_version: null
-    algorithm: Classical DH / ECDH
-    source_refs:
-    - key-exchange-1
-  dependency_review:
-    key_exchange: unreviewed
-    signatures: unreviewed
-  requirements: []
+  - id: ikev2
+    label: Site-to-site VPN IKE exchange
+    operation: ikev2
+    plane: data
+    applies_when: The published site-to-site policy offers only classical groups for IKE key exchange.
+    roles:
+      - peer
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+    claims:
+      - role: peer
+        capability: key_exchange
+        status: not-pq
+        note: The published site-to-site policy offers only classical groups for IKE key exchange.
+        basis: primary
+        since_version: null
+        algorithm: Classical DH / ECDH
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 The published site-to-site policy offers only classical groups for IKE key exchange.

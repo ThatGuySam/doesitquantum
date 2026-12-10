@@ -36,7 +36,7 @@ signatures:
   note: "Go 1.27 supports TLS ML-DSA; evidence for bundled Caddy certificates is separate."
   sources: []
 summary: "Use the stock curve list and check the Go version in custom Caddy builds."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "github.com/caddyserver"

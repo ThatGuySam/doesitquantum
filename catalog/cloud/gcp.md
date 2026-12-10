@@ -46,7 +46,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "two families of algorithms for asymmetric signing operations suitable for CAs: RSA and ECDSA."
 summary: "Google Cloud is not fully post-quantum because the load-balancer rollout covers frontends and CA Service still lists RSA and ECDSA."
-last_verified: "2026-12-08"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "developers.google.com"
@@ -69,18 +69,18 @@ statements:
     target_date: "2029"
 headline_scope: provider-portfolio
 scopes:
-- id: provider-portfolio
-  label: Google Cloud product portfolio
-  operation: provider-portfolio
-  plane: data
-  applies_when: The provider’s cataloged products have individually assessed operations.
-  roles: []
-  role_coverage: unreviewed
-  claims: []
-  dependency_review:
-    key_exchange: unreviewed
-    signatures: unreviewed
-  requirements: []
+  - id: provider-portfolio
+    label: Google Cloud product portfolio
+    operation: provider-portfolio
+    plane: data
+    applies_when: The provider’s cataloged products have individually assessed operations.
+    roles: []
+    role_coverage: unreviewed
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Google Cloud is not fully post-quantum because the load-balancer rollout covers frontends and CA Service still lists RSA and ECDSA.

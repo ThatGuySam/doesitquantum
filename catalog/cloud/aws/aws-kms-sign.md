@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "AWS KMS adds support for post-quantum ML-DSA digital signatures"
 summary: "Create an ML-DSA signing key and update verifiers before issuing production signatures."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "customer-configured"
 docs_url: "https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose-key-spec.html"

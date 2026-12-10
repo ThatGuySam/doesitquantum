@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "With the October 2026 security update, Windows expands that foundation with pure post-quantum key exchange and authentication."
 summary: "On updated Windows enable a supported hybrid group in Schannel and confirm the SDK uses that TLS provider."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "customer-configured"
 docs_url: "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/asp-net-kestrel-and-schannel-ga-with-tls-1-3-post-quantum-cryptography/4536649"
@@ -65,58 +65,58 @@ statements:
     quote: "Hybrid TLS using ML-KEM key exchange groups is now generally available (GA) in Windows 11 and Windows Server 2025."
 headline_scope: tls
 scope_sources:
-- url: https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/asp-net-kestrel-and-schannel-ga-with-tls-1-3-post-quantum-cryptography/4536649
-  title: ASP.NET, Kestrel and Schannel GA with TLS 1.3 Post-Quantum Cryptography
-  published: '2026-07-14'
-  accessed: '2026-12-03'
-  quote: the PQC groups are not enabled by default, so you must set them up.
-  id: key-exchange-1
-- url: https://techcommunity.microsoft.com/blog/microsoft-security-blog/preparing-for-a-post-quantum-future-with-tls-in-windows/4572619
-  title: Preparing for a Post-Quantum Future with TLS in Windows
-  published: '2026-11-17'
-  accessed: '2026-12-03'
-  quote: With the October 2026 security update, Windows expands that foundation with pure post-quantum key exchange and authentication.
-  id: signatures-1
+  - url: https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/asp-net-kestrel-and-schannel-ga-with-tls-1-3-post-quantum-cryptography/4536649
+    title: ASP.NET, Kestrel and Schannel GA with TLS 1.3 Post-Quantum Cryptography
+    published: '2026-07-14'
+    accessed: '2026-12-03'
+    quote: the PQC groups are not enabled by default, so you must set them up.
+    id: key-exchange-1
+  - url: https://techcommunity.microsoft.com/blog/microsoft-security-blog/preparing-for-a-post-quantum-future-with-tls-in-windows/4572619
+    title: Preparing for a Post-Quantum Future with TLS in Windows
+    published: '2026-11-17'
+    accessed: '2026-12-03'
+    quote: With the October 2026 security update, Windows expands that foundation with pure post-quantum key exchange and authentication.
+    id: signatures-1
 scopes:
-- id: tls
-  label: SDK HTTPS via Windows Schannel
-  operation: tls
-  plane: data
-  applies_when: On updated Windows enable a supported hybrid group in Schannel and confirm the SDK uses that TLS provider.
-  roles:
-  - client
-  role_coverage: complete
-  role_source_refs:
-  - key-exchange-1
-  - signatures-1
-  claims:
-  - role: client
-    capability: key_exchange
-    status: pq-opt-in
-    note: On updated Windows enable a supported hybrid group in Schannel and confirm the SDK uses that TLS provider.
-    basis: primary
-    since_version: Windows 11 / Server 2025 (GA announced 2026-07-14)
-    algorithm: Hybrid ML-KEM
-    source_refs:
-    - key-exchange-1
-  dependency_review:
-    key_exchange: partial
-    signatures: unreviewed
-  requirements:
-  - id: requirement-1
-    role: client
-    capability: key_exchange
-    group: schannel
-    target: tool/schannel
-    version_constraint: Serviced Windows with hybrid Schannel groups
+  - id: tls
+    label: SDK HTTPS via Windows Schannel
+    operation: tls
+    plane: data
     applies_when: On updated Windows enable a supported hybrid group in Schannel and confirm the SDK uses that TLS provider.
-    feature: Hybrid TLS groups in the Windows provider
-    source_refs:
-    - key-exchange-1
-    selection: selected
-    evaluation:
-      status: unresolved
-      note: This is the Windows Schannel path. Confirm that the SDK selects Schannel and that the required group is enabled.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-opt-in
+        note: On updated Windows enable a supported hybrid group in Schannel and confirm the SDK uses that TLS provider.
+        basis: primary
+        since_version: Windows 11 / Server 2025 (GA announced 2026-07-14)
+        algorithm: Hybrid ML-KEM
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: requirement-1
+        role: client
+        capability: key_exchange
+        group: schannel
+        target: tool/schannel
+        version_constraint: Serviced Windows with hybrid Schannel groups
+        applies_when: On updated Windows enable a supported hybrid group in Schannel and confirm the SDK uses that TLS provider.
+        feature: Hybrid TLS groups in the Windows provider
+        source_refs:
+          - key-exchange-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: This is the Windows Schannel path. Confirm that the SDK selects Schannel and that the required group is enabled.
 ---
 
 On updated Windows enable a supported hybrid group in Schannel and confirm the SDK uses that TLS provider.

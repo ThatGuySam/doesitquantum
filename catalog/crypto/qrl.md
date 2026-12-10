@@ -19,7 +19,7 @@ vendor: null
 parent: null
 uses_public_key_crypto: "yes"
 summary: "QRL mainnet uses XMSS hash-based signatures for transactions."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "not-applicable"

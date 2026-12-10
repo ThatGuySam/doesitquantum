@@ -64,7 +64,7 @@ signatures:
       accessed: 2026-12-03
       quote: TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,
 summary: The release pocket pairs OpenSSL 4.0.3-1ubuntu1 with OpenSSH 1:10.5p1-1ubuntu2.
-last_verified: 2026-12-03
+last_verified: 2026-12-09
 confidence: primary
 statement_hosts:
   - ubuntu.com

@@ -19,7 +19,7 @@ vendor: null
 parent: null
 uses_public_key_crypto: "yes"
 summary: "Stellar Protocol 30 supports ML-DSA verification for optional contract accounts. Ordinary network transaction signatures remain Ed25519."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "not-applicable"
@@ -85,8 +85,7 @@ scopes:
       - role: local
         capability: signatures
         status: pq-opt-in
-        note: Under CAP-0087 a contract account can require an ML-DSA signature. The public Horizon API reported Protocol 30 on mainnet on December 3, 2026.
-          The Stellar Development Foundation's plan targets a native signer type for classic accounts in 2027.
+        note: Under CAP-0087 a contract account can require an ML-DSA signature. The public Horizon API reported Protocol 30 on mainnet on December 3, 2026. The Stellar Development Foundation's plan targets a native signer type for classic accounts in 2027.
         basis: primary
         since_version: Protocol 30
         algorithm: ML-DSA-44 and ML-DSA-65 (contract authorization), Ed25519 (native transactions)

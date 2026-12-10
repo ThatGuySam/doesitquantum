@@ -36,7 +36,7 @@ signatures:
   note: "The TLS authentication signature and certificate-chain policy remain unverified."
   sources: []
 summary: "Linear's GraphQL API accepted hybrid key exchange in a dated test. Default negotiation remains unverified."
-last_verified: "2026-12-05"
+last_verified: "2026-12-09"
 confidence: observed
 responsibility: provider-managed
 check:

@@ -2,9 +2,9 @@
 schema_version: 3
 description: The AWS CLI manages AWS services from a terminal.
 description_source: https://github.com/aws/aws-cli
-latest_known_version: 2.43.3
+latest_known_version: 2.43.6
 latest_known_version_source: https://raw.githubusercontent.com/aws/aws-cli/v2/CHANGELOG.rst
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -36,7 +36,7 @@ signatures:
   note: "No verified post-quantum signing status for this scope."
   sources: []
 summary: "Upgrade the Linux CLI to 2.34.54 or later and check the destination endpoint."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "customer-configured"
 docs_url: "https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html"

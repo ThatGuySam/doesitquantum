@@ -36,7 +36,7 @@ signatures:
   note: "No verified post-quantum signing status for this scope."
   sources: []
 summary: "Verify the negotiated group on the actual storage account endpoint."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "shared"
 responsibility_note: "Azure operates the endpoint. The customer sets the storage account’s minimum TLS version."
@@ -45,34 +45,34 @@ docs_title: "Enforce a Minimum Required Version of Transport Layer Security (TLS
 how_to_check: "Verify the negotiated group on the actual storage account endpoint."
 headline_scope: tls
 scope_sources:
-- url: https://learn.microsoft.com/en-us/azure/storage/common/transport-layer-security-configure-minimum-version
-  title: Enforce a Minimum Required Version of Transport Layer Security (TLS) - Azure Storage | Microsoft Learn
-  published: null
-  accessed: '2026-12-03'
-  quote: Clients using the latest TLS versions automatically negotiate to use TLS 1.3 if available
-  id: key-exchange-1
+  - url: https://learn.microsoft.com/en-us/azure/storage/common/transport-layer-security-configure-minimum-version
+    title: Enforce a Minimum Required Version of Transport Layer Security (TLS) - Azure Storage | Microsoft Learn
+    published: null
+    accessed: '2026-12-03'
+    quote: Clients using the latest TLS versions automatically negotiate to use TLS 1.3 if available
+    id: key-exchange-1
 scopes:
-- id: tls
-  label: Storage account HTTPS endpoint
-  operation: tls
-  plane: data
-  applies_when: Verify the negotiated group on the actual storage account endpoint.
-  roles:
-  - server
-  role_coverage: complete
-  role_source_refs:
-  - key-exchange-1
-  claims:
-  - role: server
-    capability: key_exchange
-    status: unknown
-    note: The minimum TLS version setting does not identify the group on the storage endpoint.
-    source_refs:
-    - key-exchange-1
-  dependency_review:
-    key_exchange: unreviewed
-    signatures: unreviewed
-  requirements: []
+  - id: tls
+    label: Storage account HTTPS endpoint
+    operation: tls
+    plane: data
+    applies_when: Verify the negotiated group on the actual storage account endpoint.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+    claims:
+      - role: server
+        capability: key_exchange
+        status: unknown
+        note: The minimum TLS version setting does not identify the group on the storage endpoint.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Verify the negotiated group on the actual storage account endpoint.

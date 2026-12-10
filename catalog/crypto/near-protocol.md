@@ -2,9 +2,9 @@
 schema_version: 3
 description: NEAR is a blockchain with a reference node implementation called nearcore.
 description_source: https://github.com/near/nearcore/blob/master/CHANGELOG.md#2130
-latest_known_version: 2.14.1
+latest_known_version: 2.15.1
 latest_known_version_source: https://api.github.com/repos/near/nearcore/releases/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -19,7 +19,7 @@ vendor: null
 parent: null
 uses_public_key_crypto: "yes"
 summary: "NEAR supports optional ML-DSA-65 transaction signatures alongside its existing elliptic-curve schemes."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "not-applicable"

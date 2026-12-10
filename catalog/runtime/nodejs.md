@@ -66,7 +66,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "v24.6.0 Add support for ML-DSA key pairs."
 summary: "Check process.versions.openssl for the node:tls and node:https paths."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "nodejs.org"

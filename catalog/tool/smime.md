@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "using the ML-DSA signature algorithm with the Cryptographic Message Syntax (CMS)"
 summary: "Check the algorithms in the recipient certificate and signed message."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: file-encryption
 scope_sources:

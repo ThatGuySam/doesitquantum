@@ -36,7 +36,7 @@ signatures:
   note: "No verified post-quantum signing status for this scope."
   sources: []
 summary: "Check the account-specific S3 API endpoint separately from the documented public bucket edge."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
 docs_url: "https://developers.cloudflare.com/r2/api/s3/api/"
@@ -44,34 +44,34 @@ docs_title: "S3 API compatibility · Cloudflare R2 docs"
 how_to_check: "Check the account-specific S3 API endpoint separately from the documented public bucket edge."
 headline_scope: tls
 scope_sources:
-- url: https://developers.cloudflare.com/r2/api/s3/api/
-  title: S3 API compatibility · Cloudflare R2 docs
-  published: null
-  accessed: '2026-12-03'
-  quote: https://<ACCOUNT_ID>.r2.cloudflarestorage.com endpoint.
-  id: key-exchange-1
+  - url: https://developers.cloudflare.com/r2/api/s3/api/
+    title: S3 API compatibility · Cloudflare R2 docs
+    published: null
+    accessed: '2026-12-03'
+    quote: https://<ACCOUNT_ID>.r2.cloudflarestorage.com endpoint.
+    id: key-exchange-1
 scopes:
-- id: tls
-  label: Account-specific R2 S3 API HTTPS
-  operation: tls
-  plane: data
-  applies_when: Check the account-specific S3 API endpoint separately from the documented public bucket edge.
-  roles:
-  - server
-  role_coverage: complete
-  role_source_refs:
-  - key-exchange-1
-  claims:
-  - role: server
-    capability: key_exchange
-    status: unknown
-    note: The S3-compatible endpoint is documented. Its negotiated group remains unverified.
-    source_refs:
-    - key-exchange-1
-  dependency_review:
-    key_exchange: unreviewed
-    signatures: unreviewed
-  requirements: []
+  - id: tls
+    label: Account-specific R2 S3 API HTTPS
+    operation: tls
+    plane: data
+    applies_when: Check the account-specific S3 API endpoint separately from the documented public bucket edge.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+    claims:
+      - role: server
+        capability: key_exchange
+        status: unknown
+        note: The S3-compatible endpoint is documented. Its negotiated group remains unverified.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the account-specific S3 API endpoint separately from the documented public bucket edge.

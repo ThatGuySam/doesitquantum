@@ -12,7 +12,7 @@ description_source: https://docs.digitalocean.com/products/spaces/how-to/enable-
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null
-last_verified: '2026-12-05'
+last_verified: '2026-12-09'
 status_changed: '2026-12-05'
 aliases: []
 applicability:
@@ -25,24 +25,23 @@ key_exchange:
   algorithm: X25519MLKEM768
   note: The tested provider hostname negotiated hybrid key exchange with a compatible client after CDN enablement.
   sources:
-  - url: https://art-aesthetic-computer.sfo3.cdn.digitaloceanspaces.com
-    title: Observed TLS 1.3 handshake
-    published: null
-    accessed: '2026-12-05'
-    quote: 'Negotiated TLS1.3 group: X25519MLKEM768'
+    - url: https://art-aesthetic-computer.sfo3.cdn.digitaloceanspaces.com
+      title: Observed TLS 1.3 handshake
+      published: null
+      accessed: '2026-12-05'
+      quote: 'Negotiated TLS1.3 group: X25519MLKEM768'
 signatures:
   status: not-pq
   since_version: null
   algorithm: ECDSA P-256
   note: The tested CDN hostname authenticated its TLS 1.3 handshake with ECDSA P-256.
   sources:
-  - url: https://art-aesthetic-computer.sfo3.cdn.digitaloceanspaces.com
-    title: Observed TLS 1.3 handshake
-    published: null
-    accessed: '2026-12-05'
-    quote: 'Signature type: ecdsa_secp256r1_sha256'
-summary: DigitalOcean reports post-quantum cipher support on the Spaces CDN. A tested CDN hostname used hybrid key
-  exchange and an ECDSA handshake signature.
+    - url: https://art-aesthetic-computer.sfo3.cdn.digitaloceanspaces.com
+      title: Observed TLS 1.3 handshake
+      published: null
+      accessed: '2026-12-05'
+      quote: 'Signature type: ecdsa_secp256r1_sha256'
+summary: DigitalOcean reports post-quantum cipher support on the Spaces CDN. A tested CDN hostname used hybrid key exchange and an ECDSA handshake signature.
 confidence: observed
 responsibility: provider-managed
 docs_url: https://docs.digitalocean.com/products/spaces/how-to/enable-cdn/
@@ -51,108 +50,105 @@ console_url: https://cloud.digitalocean.com/spaces
 how_to_check: Enable the CDN and test the supplied CDN hostname. Check custom hostnames and origin connections separately.
 headline_scope: public-https
 scope_sources:
-- id: key-exchange-1
-  url: https://art-aesthetic-computer.sfo3.cdn.digitaloceanspaces.com
-  title: Observed TLS 1.3 handshake
-  published: null
-  accessed: '2026-12-05'
-  quote: 'Negotiated TLS1.3 group: X25519MLKEM768'
-- id: key-exchange-2
-  url: https://docs.digitalocean.com/products/spaces/how-to/enable-cdn/
-  title: How to Enable the DigitalOcean Spaces CDN
-  published: null
-  accessed: '2026-12-05'
-  quote: Once you enable the Spaces CDN for a bucket, you can access the contents of that bucket using the edge
-    URL
-- id: key-exchange-3
-  url: https://www.digitalocean.com/blog/post-quantum-cryptography-at-digitalocean
-  title: How DigitalOcean is Preparing for Post-Quantum Cryptography
-  published: '2026-12-03'
-  accessed: '2026-12-05'
-  quote: We support PQC-safe ciphers on all DigitalOcean domains, including our Spaces Object Storage CDN product.
-- id: signatures-1
-  url: https://art-aesthetic-computer.sfo3.cdn.digitaloceanspaces.com
-  title: Observed TLS 1.3 handshake
-  published: null
-  accessed: '2026-12-05'
-  quote: 'Signature type: ecdsa_secp256r1_sha256'
-- id: signatures-2
-  url: https://docs.digitalocean.com/products/spaces/how-to/enable-cdn/
-  title: How to Enable the DigitalOcean Spaces CDN
-  published: null
-  accessed: '2026-12-05'
-  quote: Once you enable the Spaces CDN for a bucket, you can access the contents of that bucket using the edge
-    URL
-- id: hostname-operator
-  url: https://tangled.org/aesthetic.computer/core/blob/1a1c5ac28d51acfd86e9bcdcfbacdf28891919c0/oven/REPORT.md
-  title: Aesthetic Computer deployment report
-  published: null
-  accessed: '2026-12-05'
-  quote: art-aesthetic-computer.sfo3.cdn.digitaloceanspaces.com
+  - id: key-exchange-1
+    url: https://art-aesthetic-computer.sfo3.cdn.digitaloceanspaces.com
+    title: Observed TLS 1.3 handshake
+    published: null
+    accessed: '2026-12-05'
+    quote: 'Negotiated TLS1.3 group: X25519MLKEM768'
+  - id: key-exchange-2
+    url: https://docs.digitalocean.com/products/spaces/how-to/enable-cdn/
+    title: How to Enable the DigitalOcean Spaces CDN
+    published: null
+    accessed: '2026-12-05'
+    quote: Once you enable the Spaces CDN for a bucket, you can access the contents of that bucket using the edge URL
+  - id: key-exchange-3
+    url: https://www.digitalocean.com/blog/post-quantum-cryptography-at-digitalocean
+    title: How DigitalOcean is Preparing for Post-Quantum Cryptography
+    published: '2026-12-03'
+    accessed: '2026-12-05'
+    quote: We support PQC-safe ciphers on all DigitalOcean domains, including our Spaces Object Storage CDN product.
+  - id: signatures-1
+    url: https://art-aesthetic-computer.sfo3.cdn.digitaloceanspaces.com
+    title: Observed TLS 1.3 handshake
+    published: null
+    accessed: '2026-12-05'
+    quote: 'Signature type: ecdsa_secp256r1_sha256'
+  - id: signatures-2
+    url: https://docs.digitalocean.com/products/spaces/how-to/enable-cdn/
+    title: How to Enable the DigitalOcean Spaces CDN
+    published: null
+    accessed: '2026-12-05'
+    quote: Once you enable the Spaces CDN for a bucket, you can access the contents of that bucket using the edge URL
+  - id: hostname-operator
+    url: https://tangled.org/aesthetic.computer/core/blob/1a1c5ac28d51acfd86e9bcdcfbacdf28891919c0/oven/REPORT.md
+    title: Aesthetic Computer deployment report
+    published: null
+    accessed: '2026-12-05'
+    quote: art-aesthetic-computer.sfo3.cdn.digitaloceanspaces.com
 scopes:
-- id: public-https
-  label: Observed Spaces CDN edge
-  operation: tls
-  plane: data
-  applies_when: Client to art-aesthetic-computer.sfo3.cdn.digitaloceanspaces.com after CDN enablement for its Spaces
-    bucket.
-  roles:
-  - server
-  role_coverage: complete
-  role_source_refs:
-  - key-exchange-1
-  - key-exchange-2
-  - key-exchange-3
-  - signatures-1
-  - signatures-2
-  - hostname-operator
-  claims:
-  - role: server
-    capability: key_exchange
-    status: pq-default
-    note: The tested provider hostname negotiated hybrid key exchange with a compatible client after CDN enablement.
-    source_refs:
-    - key-exchange-1
-    - key-exchange-2
-    - key-exchange-3
-    - hostname-operator
-    basis: observed
-    since_version: null
-    algorithm: X25519MLKEM768
-    endpoint: art-aesthetic-computer.sfo3.cdn.digitaloceanspaces.com
-    effective: '2026-12-05'
-  - role: server
-    capability: signatures
-    status: not-pq
-    note: The tested CDN hostname authenticated its TLS 1.3 handshake with ECDSA P-256.
-    source_refs:
-    - signatures-1
-    - signatures-2
-    - hostname-operator
-    basis: observed
-    since_version: null
-    algorithm: ECDSA P-256
-    endpoint: art-aesthetic-computer.sfo3.cdn.digitaloceanspaces.com
-    effective: '2026-12-05'
-  dependency_review:
-    key_exchange: unreviewed
-    signatures: unreviewed
-  requirements: []
+  - id: public-https
+    label: Observed Spaces CDN edge
+    operation: tls
+    plane: data
+    applies_when: Client to art-aesthetic-computer.sfo3.cdn.digitaloceanspaces.com after CDN enablement for its Spaces bucket.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - key-exchange-2
+      - key-exchange-3
+      - signatures-1
+      - signatures-2
+      - hostname-operator
+    claims:
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        note: The tested provider hostname negotiated hybrid key exchange with a compatible client after CDN enablement.
+        source_refs:
+          - key-exchange-1
+          - key-exchange-2
+          - key-exchange-3
+          - hostname-operator
+        basis: observed
+        since_version: null
+        algorithm: X25519MLKEM768
+        endpoint: art-aesthetic-computer.sfo3.cdn.digitaloceanspaces.com
+        effective: '2026-12-05'
+      - role: server
+        capability: signatures
+        status: not-pq
+        note: The tested CDN hostname authenticated its TLS 1.3 handshake with ECDSA P-256.
+        source_refs:
+          - signatures-1
+          - signatures-2
+          - hostname-operator
+        basis: observed
+        since_version: null
+        algorithm: ECDSA P-256
+        endpoint: art-aesthetic-computer.sfo3.cdn.digitaloceanspaces.com
+        effective: '2026-12-05'
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 check:
-- kind: tls
-  host: art-aesthetic-computer.sfo3.cdn.digitaloceanspaces.com
-  port: 443
+  - kind: tls
+    host: art-aesthetic-computer.sfo3.cdn.digitaloceanspaces.com
+    port: 443
 effective: Observed 2026-12-05
 statement_hosts:
-- www.digitalocean.com
+  - www.digitalocean.com
 statements:
-- url: https://www.digitalocean.com/blog/post-quantum-cryptography-at-digitalocean
-  title: How DigitalOcean is Preparing for Post-Quantum Cryptography
-  published: '2026-12-03'
-  accessed: '2026-12-05'
-  quote: We support PQC-safe ciphers on all DigitalOcean domains, including our Spaces Object Storage CDN product.
-  publisher: DigitalOcean
-  kind: status
+  - url: https://www.digitalocean.com/blog/post-quantum-cryptography-at-digitalocean
+    title: How DigitalOcean is Preparing for Post-Quantum Cryptography
+    published: '2026-12-03'
+    accessed: '2026-12-05'
+    quote: We support PQC-safe ciphers on all DigitalOcean domains, including our Spaces Object Storage CDN product.
+    publisher: DigitalOcean
+    kind: status
 ---
 
 DigitalOcean reports post-quantum cipher support on the Spaces CDN. A tested CDN hostname used hybrid key exchange and an ECDSA handshake signature.

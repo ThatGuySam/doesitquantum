@@ -4,8 +4,8 @@ description: Cloudflare Tunnel connects services to Cloudflare through an outbou
 description_source: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/
 latest_known_version: 2026.12.0
 latest_known_version_source: https://api.github.com/repos/cloudflare/cloudflared/releases/latest
-latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+latest_known_version_checked: 2026-12-09
+status_changed: 2026-12-09
 applicability:
   value: applicable
   reason_code: direct
@@ -19,16 +19,16 @@ vendor: "Cloudflare"
 parent: "cloudflare"
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "pq-default"
+  status: pq-default
   since_version: null
-  algorithm: "X25519MLKEM768"
-  note: "Earlier catalog scope and release details include quic."
+  algorithm: X25519MLKEM768
+  note: Default hybrid key agreement with classical fallback; --post-quantum forbids fallback. From cloudflared 2026.5.0 it covers both quic and http2; earlier versions support it only over quic.
   sources:
-    - url: "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/"
-      title: "Tunnel run parameters · Cloudflare One docs"
+    - url: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/
+      title: Tunnel run parameters · Cloudflare One docs
       published: null
-      accessed: "2026-12-03"
-      quote: "By default, Cloudflare Tunnel connections over quic are encrypted using post-quantum cryptography (PQC)"
+      accessed: 2026-12-09
+      quote: By default, Cloudflare Tunnel connections are encrypted using post-quantum cryptography (PQC) but will fall back to non-PQ if there are issues connecting.
 signatures:
   status: "not-pq"
   since_version: null
@@ -40,14 +40,14 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Post-quantum signatures are not yet used for authentication on that path."
-summary: "Use QUIC and set --post-quantum if classical fallback is unacceptable."
-last_verified: "2026-12-03"
+summary: "PQ key agreement is the default over QUIC, and over HTTP/2 from cloudflared 2026.5.0. Set --post-quantum if classical fallback is unacceptable."
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "shared"
 responsibility_note: "Cloudflare manages its endpoint. The customer runs cloudflared and can choose the tunnel protocol."
-effective: "QUIC"
+effective: "QUIC; HTTP/2 from cloudflared 2026.5.0"
 console_url: "https://dash.cloudflare.com/?to=/:account/tunnels"
-how_to_check: "Check that your tunnel uses QUIC and whether the fallback setting permits classical key exchange."
+how_to_check: "Check that cloudflared is 2026.5.0 or later if it may use HTTP/2, and whether the fallback setting permits classical key exchange."
 docs_url: "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/"
 docs_title: "Tunnel run parameters · Cloudflare One docs"
 statements:
@@ -63,21 +63,21 @@ scope_sources:
   - url: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/
     title: Tunnel run parameters · Cloudflare One docs
     published: null
-    accessed: '2026-12-03'
-    quote: By default, Cloudflare Tunnel connections over quic are encrypted using post-quantum cryptography (PQC)
+    accessed: 2026-12-09
+    quote: By default, Cloudflare Tunnel connections are encrypted using post-quantum cryptography (PQC) but will fall back to non-PQ if there are issues connecting.
     id: key-exchange-1
   - url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/
     title: Post-quantum between Cloudflare and origin servers · Cloudflare SSL/TLS docs
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Post-quantum signatures are not yet used for authentication on that path.
     id: signatures-1
   - id: http2-transport
     url: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/#post-quantum
-    title: Cloudflare Tunnel run parameters
-    quote: Post-quantum key agreements are not supported when using `http2` protocol.
+    title: Tunnel run parameters · Cloudflare One docs
+    quote: Starting in cloudflared version 2026.5.0, post-quantum key agreements are supported over both the quic and http2 protocols
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-09
 scopes:
   - id: quic
     label: cloudflared to edge over QUIC
@@ -136,7 +136,7 @@ scopes:
     label: cloudflared to edge over HTTP/2
     operation: tls
     plane: data
-    applies_when: The HTTP/2 tunnel transport, including when automatic protocol selection falls back from QUIC.
+    applies_when: The HTTP/2 tunnel transport, including when automatic protocol selection falls back from QUIC. Hybrid key agreement needs cloudflared 2026.5.0 or later.
     roles:
       - client
       - server
@@ -148,20 +148,20 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: not-pq
-        note: Cloudflare explicitly excludes hybrid key agreement on the HTTP/2 tunnel transport.
+        status: pq-default
+        note: From cloudflared 2026.5.0, the default hybrid key agreement also applies to the HTTP/2 transport; earlier versions use classical key agreement on HTTP/2.
         basis: primary
-        since_version: null
-        algorithm: null
+        since_version: 2026.5.0
+        algorithm: X25519MLKEM768
         source_refs:
           - http2-transport
       - role: server
         capability: key_exchange
-        status: not-pq
-        note: Cloudflare explicitly excludes hybrid key agreement on the HTTP/2 tunnel transport.
+        status: pq-default
+        note: From cloudflared 2026.5.0, the default hybrid key agreement also applies to the HTTP/2 transport; earlier versions use classical key agreement on HTTP/2.
         basis: primary
-        since_version: null
-        algorithm: null
+        since_version: 2026.5.0
+        algorithm: X25519MLKEM768
         source_refs:
           - http2-transport
     dependency_review:

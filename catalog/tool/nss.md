@@ -2,9 +2,9 @@
 schema_version: 3
 description: Network Security Services provides libraries for cryptography and network security.
 description_source: https://firefox-source-docs.mozilla.org/security/nss/
-latest_known_version: "3.134"
-latest_known_version_source: https://firefox-source-docs.mozilla.org/security/nss/releases/index.html
-latest_known_version_checked: 2026-12-04
+latest_known_version: "3.135"
+latest_known_version_source: https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_135.html
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -71,7 +71,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "ssl_sig_mldsa44, ssl_sig_mldsa65, ssl_sig_mldsa87,"
 summary: "Check NSS defaults separately from Firefox preferences."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: tls
 scope_sources:

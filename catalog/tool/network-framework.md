@@ -36,7 +36,7 @@ signatures:
   note: "CryptoKit signing support is distinct from the TLS credential selected by Network.framework."
   sources: []
 summary: "Use Apple’s system networking APIs on the 26 releases."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "support.apple.com"

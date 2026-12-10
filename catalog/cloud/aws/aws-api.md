@@ -41,7 +41,7 @@ signatures:
   note: "The reviewed AWS documentation establishes hybrid key exchange. The KMS, ACM and Secrets Manager TLS certificate signature policies remain unverified."
   sources: []
 summary: "Use a hybrid-capable client and check the AWS readiness table for the service, region and FIPS endpoint."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
 effective: "2025-04-07"

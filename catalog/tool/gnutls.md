@@ -51,7 +51,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "ML-DSA signatures can now be used in TLS"
 summary: "Check the distribution build and effective priority string."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "raw.githubusercontent.com/gnutls"

@@ -66,7 +66,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "This scheme is not enabled by default. To use it, you'll need to add it to HostKeyAlgorithms"
 summary: "Check both the selected host key algorithm and the SSH key exchange."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "www.openssh.org"

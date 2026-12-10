@@ -36,7 +36,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "you can create an RSA or ED25519 key pair"
 summary: "Check guest sshd and client versions for key exchange and distinguish EC2-managed keys from guest-managed keys."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "customer-configured"
 docs_url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html"

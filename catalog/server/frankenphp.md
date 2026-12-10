@@ -41,7 +41,7 @@ signatures:
   note: "The cited documentation establishes key exchange. Evidence for post-quantum signatures is insufficient."
   sources: []
 summary: "When FrankenPHP terminates HTTPS itself, its bundled Caddy server offers hybrid TLS key exchange to compatible clients by default."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -73,8 +73,7 @@ scopes:
       - role: server
         capability: key_exchange
         status: pq-default
-        note: Confirmed in the stock 1.12.7 distribution, which pins Caddy 2.11.4. A custom TLS group list or a separate HTTPS proxy determines its own
-          behavior.
+        note: Confirmed in the stock 1.12.7 distribution, which pins Caddy 2.11.4. A custom TLS group list or a separate HTTPS proxy determines its own behavior.
         basis: primary
         since_version: null
         algorithm: X25519MLKEM768

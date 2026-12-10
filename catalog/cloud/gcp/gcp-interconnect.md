@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "After your Cloud Interconnect connection completes testing and is ready for use, you can set up MACsec by creating MACsec pre-shared keys and configuring your on-premises router."
 summary: "Provision MACsec keys for the physical link and assess TLS or HA VPN separately."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "customer-configured"
 docs_url: "https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/macsec-overview"
@@ -57,58 +57,57 @@ statements:
     quote: "After your Cloud Interconnect connection completes testing and is ready for use, you can set up MACsec by creating MACsec pre-shared keys and configuring your on-premises router."
 headline_scope: macsec
 scope_sources:
-- url: https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/macsec-overview
-  title: MACsec for Cloud Interconnect overview | Google Cloud Documentation
-  published: null
-  accessed: '2026-12-03'
-  quote: set up MACsec by creating MACsec pre-shared keys
-  id: key-exchange-1
-- url: https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/macsec-overview
-  title: MACsec for Cloud Interconnect overview | Google Cloud Documentation
-  published: null
-  accessed: '2026-12-03'
-  quote: After your Cloud Interconnect connection completes testing and is ready for use, you can set up MACsec by creating MACsec pre-shared keys and configuring
-    your on-premises router.
-  id: signatures-1
+  - url: https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/macsec-overview
+    title: MACsec for Cloud Interconnect overview | Google Cloud Documentation
+    published: null
+    accessed: '2026-12-03'
+    quote: set up MACsec by creating MACsec pre-shared keys
+    id: key-exchange-1
+  - url: https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/macsec-overview
+    title: MACsec for Cloud Interconnect overview | Google Cloud Documentation
+    published: null
+    accessed: '2026-12-03'
+    quote: After your Cloud Interconnect connection completes testing and is ready for use, you can set up MACsec by creating MACsec pre-shared keys and configuring your on-premises router.
+    id: signatures-1
 scopes:
-- id: macsec
-  label: Cloud Interconnect MACsec
-  operation: macsec
-  plane: data
-  applies_when: Provision MACsec keys for the physical link and assess TLS or HA VPN separately.
-  roles:
-  - local
-  role_coverage: complete
-  role_source_refs:
-  - key-exchange-1
-  - signatures-1
-  claims:
-  - role: local
-    capability: key_exchange
-    status: not-applicable
-    note: Provision MACsec keys for the physical link and assess TLS or HA VPN separately.
-    basis: primary
-    since_version: null
-    algorithm: null
-    source_refs:
-    - key-exchange-1
-  - role: local
-    capability: signatures
-    status: not-applicable
-    note: Google documents pre-shared keys for establishing the MACsec link. This scope has no public-key signature.
-    basis: primary
-    since_version: null
-    algorithm: null
-    source_refs:
-    - signatures-1
-  dependency_review:
-    key_exchange: unreviewed
-    signatures:
-      status: none
-      note: Cloud Interconnect MACsec uses a pre-shared symmetric key without a public-key signing operation.
-      source_refs:
+  - id: macsec
+    label: Cloud Interconnect MACsec
+    operation: macsec
+    plane: data
+    applies_when: Provision MACsec keys for the physical link and assess TLS or HA VPN separately.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
       - key-exchange-1
-  requirements: []
+      - signatures-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: not-applicable
+        note: Provision MACsec keys for the physical link and assess TLS or HA VPN separately.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+      - role: local
+        capability: signatures
+        status: not-applicable
+        note: Google documents pre-shared keys for establishing the MACsec link. This scope has no public-key signature.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures:
+        status: none
+        note: Cloud Interconnect MACsec uses a pre-shared symmetric key without a public-key signing operation.
+        source_refs:
+          - key-exchange-1
+    requirements: []
 ---
 
 Provision MACsec keys for the physical link and assess TLS or HA VPN separately.

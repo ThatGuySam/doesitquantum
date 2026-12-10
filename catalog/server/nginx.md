@@ -56,7 +56,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,"
 summary: "Check the nginx build and the ssl_ecdh_curve setting."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "blog.nginx.org"

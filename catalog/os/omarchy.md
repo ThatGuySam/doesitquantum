@@ -2,9 +2,9 @@
 schema_version: 3
 description: Omarchy is a Linux distribution built on Arch Linux.
 description_source: https://github.com/basecamp/omarchy
-latest_known_version: v4.5.0
-latest_known_version_source: https://api.github.com/repos/basecamp/omarchy/releases/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version: v4.6.1
+latest_known_version_source: https://api.github.com/repos/omacom/omarchy/releases/latest
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -19,30 +19,30 @@ vendor: "Omarchy"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "pq-default"
+  status: pq-default
   since_version: null
-  algorithm: "X25519MLKEM768 (TLS), mlkem768x25519-sha256 (SSH)"
-  note: "Verified on Omarchy 4.5.0-3 x86_64. OpenSSL 3.6.5-1 negotiated hybrid TLS 1.3 on loopback with default groups. OpenSSH 10.6p1-2 lists hybrid key exchange first in its client defaults. Remote peers must support the negotiated algorithm."
+  algorithm: X25519MLKEM768 (TLS), mlkem768x25519-sha256 (SSH)
+  note: Verified on Omarchy 4.5.0-3 x86_64. OpenSSL 3.6.5-1 negotiated hybrid TLS 1.3 on loopback with default groups. OpenSSH 10.6p1-2 lists hybrid key exchange first in its client defaults. Remote peers must support the negotiated algorithm.
   sources:
-    - url: "https://omarchy.org/manual/updates/"
-      title: "Omarchy Manual — Updates"
+    - url: https://omarchy.org/manual/updates/
+      title: Omarchy Manual — Updates
       published: null
-      accessed: "2026-12-03"
-      quote: "New installations start on the stable channel"
-    - url: "https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/"
-      title: "OpenSSL — TLS group defaults"
+      accessed: 2026-12-09
+      quote: New installations start here
+    - url: https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/
+      title: OpenSSL — TLS group defaults
       published: null
-      accessed: "2026-12-03"
-      quote: "The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares."
-    - url: "https://www.openssh.org/pq.html"
-      title: "OpenSSH — Post-Quantum Cryptography"
+      accessed: 2026-12-03
+      quote: The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares.
+    - url: https://www.openssh.org/pq.html
+      title: OpenSSH — Post-Quantum Cryptography
       published: null
-      accessed: "2026-12-03"
-      quote: "it was made the new default scheme in OpenSSH 10.0"
-    - url: "https://github.com/ThatGuySam/doesitquantum/blob/main/catalog/os/omarchy.md#local-verification"
-      title: "Observed TLS negotiation and SSH client preference on Omarchy 4.5.0-3"
-      published: "2026-12-03"
-      accessed: "2026-12-03"
+      accessed: 2026-12-03
+      quote: it was made the new default scheme in OpenSSH 10.0
+    - url: https://github.com/ThatGuySam/doesitquantum/blob/main/catalog/os/omarchy.md#local-verification
+      title: Observed TLS negotiation and SSH client preference on Omarchy 4.5.0-3
+      published: 2026-12-03
+      accessed: 2026-12-03
       quote: "Negotiated TLS1.3 group: X25519MLKEM768"
 signatures:
   status: "pq-opt-in"
@@ -61,44 +61,44 @@ signatures:
       accessed: "2026-12-03"
       quote: "Signature Verified Successfully"
 summary: "On Omarchy 4.5.0, OpenSSL and OpenSSH prefer hybrid key exchange with compatible peers. Applications can opt into ML-DSA signatures through OpenSSL."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "observed"
 headline_scope: tls
 scope_sources:
   - url: https://omarchy.org/manual/updates/
     title: Omarchy Manual — Updates
     published: null
-    accessed: '2026-12-03'
-    quote: New installations start on the stable channel
+    accessed: 2026-12-09
+    quote: New installations start here
     id: key-exchange-1
   - url: https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/
     title: OpenSSL — TLS group defaults
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares.
     id: key-exchange-2
   - url: https://www.openssh.org/pq.html
     title: OpenSSH — Post-Quantum Cryptography
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: it was made the new default scheme in OpenSSH 10.0
     id: key-exchange-3
   - url: https://github.com/ThatGuySam/doesitquantum/blob/main/catalog/os/omarchy.md#local-verification
     title: Observed TLS negotiation and SSH client preference on Omarchy 4.5.0-3
-    published: '2026-12-03'
-    accessed: '2026-12-03'
-    quote: 'Negotiated TLS1.3 group: X25519MLKEM768'
+    published: 2026-12-03
+    accessed: 2026-12-03
+    quote: "Negotiated TLS1.3 group: X25519MLKEM768"
     id: key-exchange-4
   - url: https://docs.openssl.org/3.6/man7/EVP_SIGNATURE-ML-DSA/
     title: OpenSSL 3.6 — ML-DSA signatures
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: The ML-DSA-44, ML-DSA-65 and ML-DSA-87 EVP_PKEY implementations support key generation, and one-shot sign and verify
     id: signatures-1
   - url: https://github.com/ThatGuySam/doesitquantum/blob/main/catalog/os/omarchy.md#local-verification
     title: Observed OpenSSL ML-DSA-65 signing on Omarchy 4.5.0-3
-    published: '2026-12-03'
-    accessed: '2026-12-03'
+    published: 2026-12-03
+    accessed: 2026-12-03
     quote: Signature Verified Successfully
     id: signatures-2
 scopes:

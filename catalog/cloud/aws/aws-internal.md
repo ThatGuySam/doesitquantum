@@ -36,7 +36,7 @@ signatures:
   note: "No verified post-quantum signing status for this scope."
   sources: []
 summary: "Request evidence for the specific managed service and internal connection."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
 docs_url: "https://aws.amazon.com/blogs/security/aws-post-quantum-cryptography-migration-plan/"
@@ -52,18 +52,18 @@ statements:
     quote: "This transition will happen in phases, starting with systems that communicate over untrusted networks such as the internet."
 headline_scope: internal-transport
 scopes:
-- id: internal-transport
-  label: Internal service transport
-  operation: internal-transport
-  plane: data
-  applies_when: An individual AWS-managed service path outside the public HTTPS endpoints.
-  roles: []
-  role_coverage: unreviewed
-  claims: []
-  dependency_review:
-    key_exchange: unreviewed
-    signatures: unreviewed
-  requirements: []
+  - id: internal-transport
+    label: Internal service transport
+    operation: internal-transport
+    plane: data
+    applies_when: An individual AWS-managed service path outside the public HTTPS endpoints.
+    roles: []
+    role_coverage: unreviewed
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Request evidence for the specific managed service and internal connection.

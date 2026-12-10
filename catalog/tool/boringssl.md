@@ -51,7 +51,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "OPENSSL_EXPORT int MLDSA65_sign("
 summary: "Identify the application’s pinned BoringSSL revision and group preferences."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: tls
 scope_sources:

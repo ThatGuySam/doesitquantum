@@ -19,7 +19,7 @@ vendor: "Bitcoin.com"
 parent: null
 uses_public_key_crypto: "yes"
 summary: "Bitcoin.com Wallet follows the network's signing rules. The documented ordinary Bitcoin spending path uses Bitcoin signatures."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "unknown"
@@ -62,8 +62,7 @@ scopes:
     label: Bitcoin.com Wallet Bitcoin spending
     operation: wallet-signing
     plane: at-rest
-    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections
-      are separate.
+    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections are separate.
     roles:
       - local
     role_coverage: complete

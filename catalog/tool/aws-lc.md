@@ -51,7 +51,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "ML-DSA-44 | 1312 | 2560 | 2420"
 summary: "Check the consuming TLS stack for an explicit group list."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: tls
 scope_sources:

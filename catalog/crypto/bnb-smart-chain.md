@@ -19,7 +19,7 @@ vendor: null
 parent: null
 uses_public_key_crypto: "yes"
 summary: "BNB Smart Chain uses secp256k1 ECDSA for ordinary transactions."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "not-applicable"
@@ -28,35 +28,46 @@ key_exchange:
   note: "This field covers the ledger itself. Peer transport is outside the rating."
   sources: []
 signatures:
-  status: "not-pq"
+  status: not-pq
   since_version: null
-  algorithm: "ECDSA (secp256k1)"
-  note: "BNB Chain's May 2026 migration report evaluates ML-DSA-44 transaction signatures and post-quantum vote aggregation on a modified client. The evaluation has a separate scope from deployed BSC transaction rules."
+  algorithm: ECDSA (secp256k1)
+  note: BNB Chain's May 2026 migration report evaluates ML-DSA-44 transaction signatures and post-quantum vote aggregation on a modified client. The evaluation has a separate scope from deployed BSC transaction rules. Draft BEP-736, created November 13, 2026, proposes ML-DSA-44 and SLH-DSA-SHA2-128s verification precompiles so smart accounts can opt in. It is not activated.
   sources:
-    - url: "https://raw.githubusercontent.com/bnb-chain/bsc/master/crypto/signature_cgo.go"
-      title: "BNB Smart Chain signing implementation"
+    - url: https://raw.githubusercontent.com/bnb-chain/bsc/master/crypto/signature_cgo.go
+      title: BNB Smart Chain signing implementation
       published: null
-      accessed: "2026-12-03"
-      quote: "Sign calculates an ECDSA signature."
-    - url: "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report"
+      accessed: 2026-12-03
+      quote: Sign calculates an ECDSA signature.
+    - url: https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report
       title: "BNB Chain: BSC Post-Quantum Cryptography Migration Report"
-      published: "2026-05-14"
-      accessed: "2026-12-03"
-      quote: "ECDSA (secp256k1)"
+      published: 2026-05-14
+      accessed: 2026-12-03
+      quote: ECDSA (secp256k1)
+    - url: https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md
+      title: "BEP-736: Post-Quantum Signature Verification Precompiles"
+      published: 2026-11-13
+      accessed: 2026-12-09
+      quote: This BEP introduces two precompiled contracts allowing BSC smart contracts to verify ML-DSA-44 and SLH-DSA-SHA2-128s signatures.
 headline_scope: transaction-signing
 scope_sources:
   - url: https://raw.githubusercontent.com/bnb-chain/bsc/master/crypto/signature_cgo.go
     title: BNB Smart Chain signing implementation
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Sign calculates an ECDSA signature.
     id: signatures-1
   - url: https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report
-    title: 'BNB Chain: BSC Post-Quantum Cryptography Migration Report'
-    published: '2026-05-14'
-    accessed: '2026-12-03'
+    title: "BNB Chain: BSC Post-Quantum Cryptography Migration Report"
+    published: 2026-05-14
+    accessed: 2026-12-03
     quote: ECDSA (secp256k1)
     id: signatures-2
+  - url: https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md
+    title: "BEP-736: Post-Quantum Signature Verification Precompiles"
+    published: 2026-11-13
+    accessed: 2026-12-09
+    quote: This BEP introduces two precompiled contracts allowing BSC smart contracts to verify ML-DSA-44 and SLH-DSA-SHA2-128s signatures.
+    id: signatures-3
 scopes:
   - id: transaction-signing
     label: BNB Smart Chain transaction signing
@@ -69,18 +80,19 @@ scopes:
     role_source_refs:
       - signatures-1
       - signatures-2
+      - signatures-3
     claims:
       - role: local
         capability: signatures
         status: not-pq
-        note: BNB Chain's May 2026 migration report evaluates ML-DSA-44 transaction signatures and post-quantum vote aggregation on a modified client. The
-          evaluation has a separate scope from deployed BSC transaction rules.
+        note: BNB Chain's May 2026 migration report evaluates ML-DSA-44 transaction signatures and post-quantum vote aggregation on a modified client. The evaluation has a separate scope from deployed BSC transaction rules. Draft BEP-736, created November 13, 2026, proposes ML-DSA-44 and SLH-DSA-SHA2-128s verification precompiles so smart accounts can opt in. It is not activated.
         basis: primary
         since_version: null
         algorithm: ECDSA (secp256k1)
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-3
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

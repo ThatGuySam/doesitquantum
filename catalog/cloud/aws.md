@@ -46,7 +46,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "ACM supports these RSA and ECDSA public key algorithms"
 summary: "AWS is not fully post-quantum because RDS Proxy lacks hybrid key exchange and ACM public certificates use classical keys."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "aws.amazon.com"
@@ -74,18 +74,18 @@ statements:
     quote: "The endpoints transparently enforce use of PQ key exchange for any client that advertises support for ML-KEM."
 headline_scope: provider-portfolio
 scopes:
-- id: provider-portfolio
-  label: AWS product portfolio
-  operation: provider-portfolio
-  plane: data
-  applies_when: The provider’s cataloged products have individually assessed operations.
-  roles: []
-  role_coverage: unreviewed
-  claims: []
-  dependency_review:
-    key_exchange: unreviewed
-    signatures: unreviewed
-  requirements: []
+  - id: provider-portfolio
+    label: AWS product portfolio
+    operation: provider-portfolio
+    plane: data
+    applies_when: The provider’s cataloged products have individually assessed operations.
+    roles: []
+    role_coverage: unreviewed
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 AWS is not fully post-quantum because RDS Proxy lacks hybrid key exchange and ACM public certificates use classical keys.

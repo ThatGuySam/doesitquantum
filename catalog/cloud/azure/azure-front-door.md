@@ -41,7 +41,7 @@ signatures:
   note: "No verified post-quantum signing status for this scope."
   sources: []
 summary: "Use a TLS 1.3 client that offers a hybrid group and check custom-domain policies."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
 applies_to: "new-and-existing"

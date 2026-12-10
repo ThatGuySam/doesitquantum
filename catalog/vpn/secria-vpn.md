@@ -36,7 +36,7 @@ signatures:
   note: "The provider documents signatures for inter-server connections and release files. A post-quantum signature for the client-to-relay handshake is unconfirmed."
   sources: []
 summary: "Secria reports that each connection from its VPN app adds a fresh post-quantum secret to the WireGuard tunnel."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "secria.me"

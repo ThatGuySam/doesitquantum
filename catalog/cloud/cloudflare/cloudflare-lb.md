@@ -28,7 +28,7 @@ key_exchange:
       title: "PQC in Cloudflare products · Cloudflare SSL/TLS docs"
       published: null
       accessed: "2026-12-03"
-      quote: "Key agreement \u2705 X25519MLKEM768"
+      quote: "Key agreement ✅ X25519MLKEM768"
 signatures:
   status: "not-pq"
   since_version: null
@@ -39,9 +39,9 @@ signatures:
       title: "PQC in Cloudflare products · Cloudflare SSL/TLS docs"
       published: null
       accessed: "2026-12-03"
-      quote: "Signatures \U0001F4DD Planned via Merkle Tree Certificates"
+      quote: "Signatures 📝 Planned via Merkle Tree Certificates"
 summary: "Use proxied mode for Cloudflare edge TLS and evaluate the destination directly for DNS-only balancing."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
 docs_url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"

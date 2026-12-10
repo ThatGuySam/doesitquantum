@@ -56,7 +56,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "ML-DSA-44 -48 CBOR Object Signing Algorithm for ML-DSA-44"
 summary: "Inspect the algorithm on the registered credential."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: webauthn
 scope_sources:

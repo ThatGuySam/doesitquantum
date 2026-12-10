@@ -36,7 +36,7 @@ signatures:
   note: "No verified post-quantum signing status for this scope."
   sources: []
 summary: "Verify origin TLS separately before counting the path as protected."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "shared"
 responsibility_note: "Azure manages Front Door. You choose and configure the origin."

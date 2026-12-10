@@ -19,7 +19,7 @@ vendor: "Trezor"
 parent: null
 uses_public_key_crypto: "yes"
 summary: "Trezor's Bitcoin transaction signatures follow Bitcoin's rules. Safe 7 also uses post-quantum signatures for firmware checks and device authenticity."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "unknown"
@@ -84,8 +84,7 @@ scopes:
     label: Trezor Bitcoin transaction signing
     operation: wallet-signing
     plane: at-rest
-    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections
-      are separate.
+    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections are separate.
     roles:
       - local
     role_coverage: complete
@@ -96,8 +95,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-pq
-        note: This rating covers Bitcoin transaction signing. Trezor documents hybrid Ed25519 and SLH-DSA firmware validation on Safe 7, plus ML-DSA-44
-          in the Safe 7 device authenticity check from May 2026. Those signatures concern the device and firmware.
+        note: This rating covers Bitcoin transaction signing. Trezor documents hybrid Ed25519 and SLH-DSA firmware validation on Safe 7, plus ML-DSA-44 in the Safe 7 device authenticity check from May 2026. Those signatures concern the device and firmware.
         basis: primary
         since_version: null
         algorithm: ECDSA and BIP 340 Schnorr (secp256k1)

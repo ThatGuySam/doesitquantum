@@ -54,7 +54,7 @@ signatures:
       accessed: 2026-12-03
       quote: X.509 certificates using ML-DSA
 summary: Check the OS build, Schannel group policy and separately serviced OpenSSH feature.
-last_verified: 2026-12-08
+last_verified: 2026-12-09
 confidence: primary
 statement_hosts:
   - learn.microsoft.com

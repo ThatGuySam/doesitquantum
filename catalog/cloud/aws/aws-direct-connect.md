@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Direct Connect supports only static CAK mode but not dynamic CAK mode."
 summary: "Check the circuit encryption separately from the Direct Connect management API."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "shared"
 responsibility_note: "AWS supplies the Direct Connect device. The other end of the circuit uses your or your partner’s network device."
@@ -58,57 +58,57 @@ statements:
     quote: "Direct Connect supports only static CAK mode but not dynamic CAK mode."
 headline_scope: macsec
 scope_sources:
-- url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html
-  title: MAC Security in Direct Connect
-  published: null
-  accessed: '2026-12-03'
-  quote: Direct Connect supports only static CAK mode but not dynamic CAK mode.
-  id: key-exchange-1
-- url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html
-  title: MAC Security in Direct Connect
-  published: null
-  accessed: '2026-12-03'
-  quote: Direct Connect supports only static CAK mode but not dynamic CAK mode.
-  id: signatures-1
+  - url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html
+    title: MAC Security in Direct Connect
+    published: null
+    accessed: '2026-12-03'
+    quote: Direct Connect supports only static CAK mode but not dynamic CAK mode.
+    id: key-exchange-1
+  - url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html
+    title: MAC Security in Direct Connect
+    published: null
+    accessed: '2026-12-03'
+    quote: Direct Connect supports only static CAK mode but not dynamic CAK mode.
+    id: signatures-1
 scopes:
-- id: macsec
-  label: Static MACsec circuit keys
-  operation: macsec
-  plane: data
-  applies_when: Check the circuit encryption separately from the Direct Connect management API.
-  roles:
-  - local
-  role_coverage: complete
-  role_source_refs:
-  - key-exchange-1
-  - signatures-1
-  claims:
-  - role: local
-    capability: key_exchange
-    status: not-applicable
-    note: AWS documents static symmetric MACsec keys for the circuit. PQ TLS guidance applies when delivering the key over the management connection.
-    basis: primary
-    since_version: null
-    algorithm: null
-    source_refs:
-    - key-exchange-1
-  - role: local
-    capability: signatures
-    status: not-applicable
-    note: The MACsec circuit uses a static symmetric connectivity association key for peer authentication.
-    basis: primary
-    since_version: null
-    algorithm: null
-    source_refs:
-    - signatures-1
-  dependency_review:
-    key_exchange: unreviewed
-    signatures:
-      status: none
-      note: The documented circuit path uses a static symmetric key and has no public-key signing supplier.
-      source_refs:
+  - id: macsec
+    label: Static MACsec circuit keys
+    operation: macsec
+    plane: data
+    applies_when: Check the circuit encryption separately from the Direct Connect management API.
+    roles:
+      - local
+    role_coverage: complete
+    role_source_refs:
       - key-exchange-1
-  requirements: []
+      - signatures-1
+    claims:
+      - role: local
+        capability: key_exchange
+        status: not-applicable
+        note: AWS documents static symmetric MACsec keys for the circuit. PQ TLS guidance applies when delivering the key over the management connection.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+      - role: local
+        capability: signatures
+        status: not-applicable
+        note: The MACsec circuit uses a static symmetric connectivity association key for peer authentication.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures:
+        status: none
+        note: The documented circuit path uses a static symmetric key and has no public-key signing supplier.
+        source_refs:
+          - key-exchange-1
+    requirements: []
 ---
 
 Check the circuit encryption separately from the Direct Connect management API.

@@ -34,7 +34,7 @@ signatures:
       accessed: 2026-12-03
       quote: developers can use ML-DSA-65 and ML-DSA-87.
 summary: Check system TLS separately from iMessage PQ3 and third-party TLS stacks.
-last_verified: 2026-12-03
+last_verified: 2026-12-09
 confidence: primary
 statement_hosts:
   - support.apple.com

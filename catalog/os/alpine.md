@@ -59,7 +59,7 @@ signatures:
       accessed: 2026-12-03
       quote: TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,
 summary: The x86_64 main repository pairs OpenSSL 3.5.10-r0 with OpenSSH 10.3_p1-r2.
-last_verified: 2026-12-03
+last_verified: 2026-12-09
 confidence: primary
 headline_scope: tls
 scope_sources:

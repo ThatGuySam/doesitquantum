@@ -41,7 +41,7 @@ signatures:
   note: "No verified post-quantum signing status for this scope."
   sources: []
 summary: "Compatible TLS 1.3 clients negotiate a hybrid with supporting public Azure front ends. Check the specific App Service hostname during rollout."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
 effective: "Phased rollout announced 2026-11-09"

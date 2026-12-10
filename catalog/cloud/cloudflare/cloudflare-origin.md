@@ -46,7 +46,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "2026-06-17 Post-quantum ML-DSA certificates for Authenticated Origin Pulls and Custom Origin Trust Store"
 summary: "Keep Automatic key exchange, enable hybrid TLS at the origin and configure private ML-DSA trust for authentication."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "shared"
 responsibility_note: "Cloudflare supplies Automatic key exchange. The customer configures the origin and its trust policy."

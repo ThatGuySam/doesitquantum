@@ -66,7 +66,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s"
 summary: "Official Mullvad apps use a post-quantum key exchange by default for WireGuard tunnels to Mullvad relays."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "mullvad.net"

@@ -15,12 +15,12 @@ key_exchange:
     - url: https://packages.debian.org/trixie/openssl
       title: Debian -- Details of package openssl in trixie
       published: null
-      accessed: 2026-12-03
-      quote: "Package: openssl (3.5.9-1~deb13u1)"
+      accessed: 2026-12-09
+      quote: "Package: openssl (3.5.10-1~deb13u1)"
     - url: https://packages.debian.org/trixie/openssh-client
       title: Debian -- Details of package openssh-client in trixie
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-09
       quote: "Package: openssh-client (1:10.0p1-7+deb13u4)"
     - url: https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/
       title: SSL_CTX_set1_curves - OpenSSL Documentation
@@ -41,28 +41,28 @@ signatures:
     - url: https://packages.debian.org/trixie/openssl
       title: Debian -- Details of package openssl in trixie
       published: null
-      accessed: 2026-12-03
-      quote: "Package: openssl (3.5.9-1~deb13u1)"
+      accessed: 2026-12-09
+      quote: "Package: openssl (3.5.10-1~deb13u1)"
     - url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c
       title: raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c
       published: null
       accessed: 2026-12-03
       quote: TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,
-summary: The release package index pairs OpenSSL 3.5.9-1~deb13u1 with OpenSSH 1:10.0p1-7+deb13u4.
-last_verified: 2026-12-03
+summary: The release package index pairs OpenSSL 3.5.10-1~deb13u1 with OpenSSH 1:10.0p1-7+deb13u4.
+last_verified: 2026-12-09
 confidence: primary
 headline_scope: tls
 scope_sources:
   - url: https://packages.debian.org/trixie/openssl
     title: Debian -- Details of package openssl in trixie
     published: null
-    accessed: 2026-12-03
-    quote: "Package: openssl (3.5.9-1~deb13u1)"
+    accessed: 2026-12-09
+    quote: "Package: openssl (3.5.10-1~deb13u1)"
     id: key-exchange-1
   - url: https://packages.debian.org/trixie/openssh-client
     title: Debian -- Details of package openssh-client in trixie
     published: null
-    accessed: 2026-12-03
+    accessed: 2026-12-09
     quote: "Package: openssh-client (1:10.0p1-7+deb13u4)"
     id: key-exchange-2
   - url: https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/
@@ -80,8 +80,8 @@ scope_sources:
   - url: https://packages.debian.org/trixie/openssl
     title: Debian -- Details of package openssl in trixie
     published: null
-    accessed: 2026-12-03
-    quote: "Package: openssl (3.5.9-1~deb13u1)"
+    accessed: 2026-12-09
+    quote: "Package: openssl (3.5.10-1~deb13u1)"
     id: signatures-1
   - url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c
     title: raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c
@@ -203,7 +203,7 @@ description: Debian is a community-developed operating system distributed with f
 description_source: https://www.debian.org/intro/about
 latest_known_version: "13.8"
 latest_known_version_source: https://www.debian.org/releases/
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

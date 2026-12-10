@@ -19,7 +19,7 @@ vendor: "Consensys"
 parent: null
 uses_public_key_crypto: "yes"
 summary: "MetaMask uses the network's signing rules. Ordinary Ethereum accounts use secp256k1 ECDSA."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "unknown"
@@ -62,8 +62,7 @@ scopes:
     label: MetaMask Ethereum account signing
     operation: wallet-signing
     plane: at-rest
-    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections
-      are separate.
+    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections are separate.
     roles:
       - local
     role_coverage: complete
@@ -74,8 +73,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-pq
-        note: This covers Ethereum externally owned account transactions signed by MetaMask. Snaps and other supported account types have their own authorization
-          paths.
+        note: This covers Ethereum externally owned account transactions signed by MetaMask. Snaps and other supported account types have their own authorization paths.
         basis: primary
         since_version: null
         algorithm: ECDSA (secp256k1)

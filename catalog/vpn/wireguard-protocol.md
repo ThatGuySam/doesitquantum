@@ -51,7 +51,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s"
 summary: "An optional strong preshared key protects recorded traffic without adding a PQ public-key exchange."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "www.wireguard.com"

@@ -46,7 +46,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Signatures Not yet"
 summary: "Ask for the specific internal path if the workload requires end-to-end evidence."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
 docs_url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"

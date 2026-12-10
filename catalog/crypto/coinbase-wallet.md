@@ -19,7 +19,7 @@ vendor: "Coinbase"
 parent: null
 uses_public_key_crypto: "yes"
 summary: "Coinbase Wallet uses network-specific signatures for key-based accounts and supports P-256 passkeys for its smart wallet."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "unknown"
@@ -77,8 +77,7 @@ scopes:
     label: Coinbase Wallet Ethereum account signing
     operation: wallet-signing
     plane: at-rest
-    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections
-      are separate.
+    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections are separate.
     roles:
       - local
     role_coverage: complete
@@ -89,8 +88,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-pq
-        note: The mobile app, previously branded Base App, documents distinct mnemonic, email or social login, and passkey wallet modes. The smart wallet
-          supports P-256 passkeys or Ethereum address owners. Ordinary Ethereum and Solana account signatures follow each network's rules.
+        note: The mobile app, previously branded Base App, documents distinct mnemonic, email or social login, and passkey wallet modes. The smart wallet supports P-256 passkeys or Ethereum address owners. Ordinary Ethereum and Solana account signatures follow each network's rules.
         basis: primary
         since_version: null
         algorithm: ECDSA (secp256k1 and P-256) and Ed25519

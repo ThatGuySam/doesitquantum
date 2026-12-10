@@ -44,7 +44,7 @@ signatures:
       accessed: 2026-12-03
       quote: has started signing its RPM packages with this key
 summary: Red Hat’s public UBI BaseOS index pairs OpenSSL 3.5.9 with OpenSSH 9.9p1.
-last_verified: 2026-12-03
+last_verified: 2026-12-09
 confidence: primary
 statement_hosts:
   - access.redhat.com

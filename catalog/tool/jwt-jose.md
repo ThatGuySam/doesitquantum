@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "ML-DSA-44 as described in US NIST FIPS 204 alg Optional"
 summary: "Check the JWS algorithm allowlist and the JWE key-management algorithm separately."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: token-signing
 scope_sources:

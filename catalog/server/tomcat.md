@@ -5,7 +5,7 @@ description_source: https://tomcat.apache.org/
 latest_known_version: 11.0.30
 latest_known_version_source: https://tomcat.apache.org/download-11.cgi
 latest_known_version_checked: 2026-12-09
-status_changed: 2026-12-03
+status_changed: 2026-12-09
 applicability:
   value: applicable
   reason_code: dependency
@@ -45,13 +45,28 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "The X25519MLKEM768 group is enabled by default and is the most preferred group."
 signatures:
-  status: "unknown"
-  since_version: null
-  algorithm: null
-  note: "The release’s TLS signature selection and matching credentials were not established."
-  sources: []
+  status: pq-opt-in
+  since_version: 11.0.12
+  algorithm: ML-DSA
+  note: Tomcat 11.0.12 added TLS 1.3 certificate selection for certificates configured with type MLDSA, chosen from the client hello; 11.0.11 added ML-DSA keys to PEMFile. The administrator must configure an ML-DSA certificate, and the TLS implementation (JSSE or OpenSSL) and the client must support ML-DSA signatures; which implementations do so was not established.
+  sources:
+    - url: https://tomcat.apache.org/tomcat-11.0-doc/changelog.html
+      title: Apache Tomcat 11 changelog (11.0.12)
+      published: null
+      accessed: 2026-12-09
+      quote: Add specific certificate selection code for TLS 1.3 supporting post quantum cryptography. Certificates defined with type MLDSA will be selected depending on the TLS client hello.
+    - url: https://tomcat.apache.org/tomcat-11.0-doc/changelog.html
+      title: Apache Tomcat 11 changelog (11.0.11)
+      published: null
+      accessed: 2026-12-09
+      quote: Add new ML-DSA key algorithm to PEMFile
+    - url: https://tomcat.apache.org/tomcat-11.0-doc/config/http.html
+      title: Apache Tomcat 11 HTTP connector configuration
+      published: null
+      accessed: 2026-12-09
+      quote: It must be one of UNDEFINED, RSA, DSA, EC or MLDSA.
 summary: "Check the connector implementation and the JDK or OpenSSL it actually loads."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: tls
 scope_sources:

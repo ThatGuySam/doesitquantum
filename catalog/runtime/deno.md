@@ -46,7 +46,7 @@ signatures:
   note: "The release’s TLS signature selection and matching credentials were not established."
   sources: []
 summary: "Check Deno’s enabled rustls features and effective provider."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "docs.deno.com"

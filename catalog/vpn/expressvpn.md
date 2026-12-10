@@ -36,7 +36,7 @@ signatures:
   note: "The cited documentation establishes key exchange. Evidence for post-quantum signatures is insufficient."
   sources: []
 summary: "ExpressVPN uses hybrid key exchange for device-to-server tunnels made with its Lightway and WireGuard implementations."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "www.expressvpn.com"
@@ -72,8 +72,7 @@ scopes:
       - role: client
         capability: key_exchange
         status: pq-default
-        note: Install the official app and select Lightway or WireGuard for predictable coverage. Automatic can choose another protocol. OpenVPN and manual
-          configurations are outside this rating.
+        note: Install the official app and select Lightway or WireGuard for predictable coverage. Automatic can choose another protocol. OpenVPN and manual configurations are outside this rating.
         basis: primary
         since_version: null
         algorithm: Hybrid ML-KEM

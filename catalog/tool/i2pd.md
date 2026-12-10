@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "ED25519-SHA512"
 summary: "i2pd enables hybrid end-to-end encryption between compatible I2P destinations in builds linked with OpenSSL 3.5.0 or later."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: messaging
 scope_sources:

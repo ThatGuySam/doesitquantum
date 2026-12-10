@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "18 ML-DSA-44 MLDSA44 Y * MAY MAY MAY MAY"
 summary: "Verify the zone algorithm and the validating resolver’s support."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: dnssec
 scope_sources:

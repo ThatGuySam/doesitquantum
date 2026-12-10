@@ -45,7 +45,7 @@ signatures:
       quote: ACM supports RSA certificates with 2048, 3072, and 4096-bit key lengths, and all ECDSA certificates.
       id: listener-certificates
 summary: Hybrid post-quantum key exchange is on by default for HTTPS listeners created in the AWS console and needs setup for listeners created through the API, CLI or infrastructure as code.
-last_verified: 2026-12-03
+last_verified: 2026-12-09
 confidence: primary
 responsibility: customer-configured
 applies_to: new-and-existing

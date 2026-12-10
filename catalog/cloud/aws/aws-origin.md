@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "CloudFront supports HTTPS connections to both viewers and origins using RSA and ECDSA certificates."
 summary: "Treat the origin connection as classical when assessing a CloudFront distribution."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "shared"
 responsibility_note: "AWS manages the edge side of origin TLS. You operate the origin."

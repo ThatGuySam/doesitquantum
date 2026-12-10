@@ -1635,3 +1635,260 @@
 {"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"putty","summary":"Record declared dependencies for v0.85."}
 {"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"wget","summary":"Record declared dependencies for v1.25.0."}
 {"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"wolfssl","summary":"Record declared dependencies for v5.9.4."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"akamai","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"akamai-edge","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"akamai-origin","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-acm","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-alb","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-api","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-aurora-mysql","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-aurora-pg","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-cli","summary":"Record AWS CLI 2.43.6 as the latest release; re-verified the PQ TLS default source."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-cloudfront","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-direct-connect","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-internal","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-kms-kem","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-kms-sign","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-nlb","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-origin","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-private-ca","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-rds-mysql","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-rds-pg","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-rds-proxy","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-s3","summary":"Add the 2026-11-17 extension of PQ-TLS key exchange to S3 Vectors and PrivateLink for S3 interface endpoints; status unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-sdk","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-ssh","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-vpn","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"azure","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"azure-api","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"azure-app-gateway","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"azure-app-service","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"azure-blob","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"azure-cert","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"azure-cli","summary":"Record Azure CLI 2.94.1 as the latest release; re-verified the dependency-list source."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"azure-db","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"azure-expressroute","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"azure-front-door","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"azure-front-door-origin","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"azure-internal","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"azure-key-vault-kem","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"azure-key-vault-sign","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"azure-sdk","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"azure-ssh","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"azure-vpn","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare-api","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare-cert","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare-d1","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare-db","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare-edge","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare-internal","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare-ipsec","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare-keyless","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare-lb","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare-managed-keys","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare-origin","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare-r2","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare-r2-api","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare-sdk","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare-sdk-go","summary":"Re-verified; v7.16.0 is still the latest cloudflare-go release (2026-12-02). Claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare-ssh","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare-tunnel","summary":"HTTP/2 transport scope key_exchange not-pq -> pq-default: Cloudflare now documents post-quantum key agreement over both quic and http2 from cloudflared 2026.5.0. Headline (quic) status unchanged; cited quotes refreshed."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare-warp","summary":"Re-verified; trimmed the MASQUE default quote so it matches the page text without the bold label markup (meaning unchanged)."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare-workers-kem","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare-workers-sign","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"digitalocean-spaces-cdn","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"fastly","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"gcp","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"gcp-alts","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"gcp-api","summary":"Re-verified; dropped the trailing period after the linked phrase so the whitepaper quote matches page text."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"gcp-cas","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"gcp-cdn","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"gcp-cli","summary":"Record gcloud CLI 595.0.0 (2026-12-08); re-verified cited startup page. Transport status unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"gcp-db","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"gcp-interconnect","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"gcp-kms-kem","summary":"Re-verified; dropped the trailing period outside the linked capability text so the quote matches. KEMs remain Preview per release notes (no GA note found)."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"gcp-kms-sign","summary":"Re-verified; replaced the link-split algorithm list quote with a contiguous excerpt from the same sentence."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"gcp-lb","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"gcp-origin","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"gcp-sdk","summary":"Re-verified; replaced quotes that carried code-markup spacing with the plain-text clause from the same sentence."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"gcp-ssh","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"gcp-storage","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"gcp-vpn","summary":"Record the gcloud 595.0.0 preview flags for ML-KEM key exchange on Cloud VPN tunnels."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"github","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"github-https","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"github-oidc","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"github-pages","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"github-ssh","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"letsencrypt","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"linear-api","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"npm","summary":"Record a reproducible 2026-12-09 handshake: registry.npmjs.org selected X25519MLKEM768 when offered. Status unchanged pending a first-party statement."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"railway","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"render","summary":"Re-verified cited sources on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"stripe","summary":"Re-verified; dropped the period after the linked word HTTPS so the quote matches. Status unchanged: a 2026-12-09 handshake with api.stripe.com offering X25519MLKEM768 first still selected X25519; Stripe targets 2026-12-31."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"vercel","summary":"Add Vercel’s 2026-12-03 statement: X25519MLKEM768 on by default since 2025-11-07 and PQ certificates to follow CA adoption. Statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"abelian","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"aptos","summary":"Record that SLH-DSA feature 107 is now enabled on testnet; mainnet still disabled."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"bitcoin","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"bitcoin-com-wallet","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"bitcoin-core","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"bitget-wallet","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"bnb-smart-chain","summary":"Note draft BEP-736 post-quantum verification precompiles; ordinary transactions unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"cellframe","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"coinbase-wallet","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"ethereum","summary":"Cite the Ethereum Foundation's December 8 Q1 2027 Hegotá target; re-verified existing quotes."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"ledger-hardware-wallets","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"libsecp256k1","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"liquid-network","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"metamask","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"minima","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"mochimo","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"near-protocol","summary":"Record nearcore 2.15.1; re-verified cited quotes, no new post-quantum changes in 2.15."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"nervos-ckb","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"phantom","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"qrl","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"quantus","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"solana","summary":"Cite the December 9 Post-Quantum Working Group announcement and its March 31, 2027 target; status unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"stellar","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"tangem","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"tidecoin","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"trezor","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"tron","summary":"Note java-tron's merged, disabled-by-default FN-DSA-512 and ML-DSA-44 branch work; mainnet unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"trust-wallet","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"xrp-ledger","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"messaging","id":"imessage","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"messaging","id":"secria-mail","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"messaging","id":"signal-protocol","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"messaging","id":"simplex","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"messaging","id":"tuta","summary":"The support/security page is now a navigation stub; the cited sentence moved to tuta.com/encryption."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"messaging","id":"whatsapp","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"os","id":"alma","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"os","id":"alpine","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"os","id":"amazon-linux","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"os","id":"android","summary":"Add Android 17 source evidence: Conscrypt still defaults to classical groups (X25519, P-256, P-384) although its BoringSSL defaults to X25519MLKEM768 first; status stays needs-info."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"os","id":"arch-linux","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"os","id":"debian","summary":"trixie now ships openssl 3.5.10-1~deb13u1 (same 3.5 defaults); update package quotes. Debian 13.8 is still the latest point release."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"os","id":"fedora","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"os","id":"ios","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"os","id":"macos","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"os","id":"omarchy","summary":"Updates manual now lists channels in a table; quote the stable row. Record v4.6.1 (repository moved to omacom/omarchy)."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"os","id":"rhel","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"os","id":"rocky","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"os","id":"ubuntu","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"os","id":"watchos-iphone-pairing","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"os","id":"windows","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"os","id":"windows-server","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"runtime","id":"bun","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"runtime","id":"deno","summary":"Record v2.9.9; cited sources re-read and still support the statuses."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"runtime","id":"dotnet","summary":"Record 11.0.1; cited sources re-read and still support the statuses."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"runtime","id":"erlang-otp","summary":"Record OTP-29.2, which adds RFC 10042 SSH hybrid KEX methods and opt-in SSH ML-DSA keys; statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"runtime","id":"go","summary":"Record 1.27.5; cited sources re-read and still support the statuses."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"runtime","id":"java","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"runtime","id":"nodejs","summary":"Record v26.15.0; cited sources re-read and still support the statuses."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"runtime","id":"php","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"runtime","id":"python","summary":"Record 3.15.3; cited sources re-read and still support the statuses."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"runtime","id":"ruby","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"runtime","id":"rust","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"server","id":"apache-httpd","summary":"Record 2.4.72; cited sources re-read and still support the statuses."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"server","id":"caddy","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"server","id":"dovecot","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"server","id":"dropbear","summary":"Record DROPBEAR_2026.95; cited sources re-read and still support the statuses."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"server","id":"frankenphp","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"server","id":"haproxy","summary":"Record 3.5.0; cited sources re-read and still support the statuses."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"server","id":"iis","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"server","id":"lighttpd","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"server","id":"nginx","summary":"Record 1.31.11; cited sources re-read and still support the statuses."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"server","id":"node-http","summary":"Record v26.15.0; cited sources re-read and still support the statuses."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"server","id":"openssh-sshd","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"server","id":"postfix","summary":"Record 3.11.8; cited sources re-read and still support the statuses."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"server","id":"tectia-quantum-safe","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"server","id":"traefik","summary":"Record v3.8.1; cited sources re-read and still support the statuses."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"standard","id":"ecdh","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"standard","id":"ecdsa","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"standard","id":"ed25519","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"standard","id":"ffdhe","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"standard","id":"fn-dsa","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"standard","id":"hqc","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"standard","id":"ml-dsa","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"standard","id":"ml-kem","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"standard","id":"mlkem1024nistp384-sha384","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"standard","id":"mlkem768nistp256-sha256","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"standard","id":"mlkem768x25519-sha256","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"standard","id":"rsa","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"standard","id":"secp256r1mlkem768","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"standard","id":"secp384r1mlkem1024","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"standard","id":"slh-dsa","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"standard","id":"sntrup761","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"standard","id":"sntrup761x25519-sha512","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"standard","id":"ssh-mldsa44-ed25519","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"standard","id":"ssh-mldsa87-p384","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"standard","id":"x25519","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"standard","id":"x25519mlkem768","summary":"Re-verified cited evidence on 2026-12-09; claims unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"age","summary":"Re-verified cited sources; quotes still present and no newer PQ change found."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"aws-lc","summary":"Re-verified cited sources; quotes still present and no newer PQ change found."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"bitwarden","summary":"Re-verified security white paper quotes (RSA-OAEP sharing, ML-DSA-44 signing keys); Bitwarden's PQC blog puts hybrid ML-KEM key sharing in 2027."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"boringssl","summary":"Re-verified cited sources; quotes still present and no newer PQ change found."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"botan","summary":"Fix the TLS handbook quote: the page names the group HYBRID_X25519_ML_KEM_768 (x25519/ML-KEM-768), not X25519MLKEM768. Re-verified 3.7.0/3.6.0 news quotes; 3.14.1 remains latest."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"bouncy-castle","summary":"Re-verified cited sources; quotes still present and no newer PQ change found."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"brave","summary":"Re-verified cited Brave release and Chrome ML-KEM sources; quotes still present."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"curl","summary":"Re-verified libcurl TLS backend docs; curl 8.24.0 (2026-12-09) changelog has no curl-level PQ change, so the backend still decides."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"dnssec","summary":"Re-verified cited sources; quotes still present and no newer PQ change found."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"does-it-quantum-cli","summary":"Re-verified pinned-commit source quotes."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"edge","summary":"Re-verified Edge 131 ML-KEM release note and PostQuantumKeyAgreementEnabled policy page; 158 notes add no PQ change."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"ente-cast","summary":"Re-verified cited sources; quotes still present and no newer PQ change found."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"firefox","summary":"Re-verified Firefox 132 release note and pinned StaticPrefList.yaml defaults; 161/162 release notes add no PQ change."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"git","summary":"Re-verified git-config http.sslBackend docs; 2.56.1 remains latest."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"gnutls","summary":"Re-verified cited sources; quotes still present and no newer PQ change found."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"i2p","summary":"Record I2P 2.13.0 and its NTCP2 post-quantum transport note; re-verified the 2.11.0 ratchet-default quote."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"i2pd","summary":"Re-verified i2pd 2.58.0 ML-KEM release note and tunnel signature docs; 3.0.0 remains latest with no PQ change."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"jwt-jose","summary":"Re-verified IANA JOSE ML-DSA registrations and the HPKE PQ/T draft (-02); no PQ KEM is registered yet."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"liboqs","summary":"Pin README citation to the 0.17.0 tag and quote rendered prose instead of a Markdown table fragment. 0.17.0 (2026-12-09) keeps ML-KEM/ML-DSA/SLH-DSA API opt-in, disables Classic McEliece by default and adds four NIST on-ramp signature schemes."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"libressl","summary":"Re-verified cited sources; quotes still present and no newer PQ change found."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"libsodium","summary":"Replace the Markdown-source signature quote with the rendered page wording; re-verified X-Wing/ML-KEM ChangeLog and crypto_kx docs. 1.0.22 remains latest."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"libssh","summary":"Record libssh 0.12.2 (security release); re-verified the 0.12.0 hybrid KEX announcement and kex.c host-key table. No ML-DSA in 0.12.2 or master kex.c."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"mbedtls","summary":"Re-verified LMS ChangeLog quote; Mbed TLS 4.3.0 / TF-PSA-Crypto 1.3.0 still expose no ML-KEM and keep ML-DSA driver-only."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"network-framework","summary":"Re-verified Apple support article 122756 quote."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"nss","summary":"Record NSS 3.135 (released 2026-12-04; no PQ changes in its notes) and re-verify the cited sslsock.c group tables and release notes."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"openpgp","summary":"Re-verified cited sources; quotes still present and no newer PQ change found."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"openssh-client","summary":"Re-verified OpenSSH PQ KEX page, 10.6 release notes and pinned source; 10.6p2 (2026-11-05, portable bugfix) adds no PQ change."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"openssl","summary":"Re-verified OpenSSL 3.2/3.5/4.0/4.1 SSL_CTX_set1_curves docs and 3.5 release sources; 4.1.1 (2026-12-01) remains latest."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"play-app-signing","summary":"Re-verified cited sources; quotes still present and no newer PQ change found."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"putty","summary":"Re-verified changes.html and 0.84 manual quotes; 0.85 (2026-08-16) remains latest and adds no PQ change."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"quic-http3","summary":"Re-verified cited sources; quotes still present and no newer PQ change found."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"rosenpass","summary":"Docs moved: rosenpass.eu/docs/ is now a meta-refresh to /docs/rosenpass-tool/, which carries the cited quote. Whitepaper quote re-verified (PDF now redirects to the papers-pdf branch on GitHub). v0.2.3 remains latest."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"safari","summary":"Re-verified Apple support article 122756 and WWDC25 session quotes."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"schannel","summary":"Re-verified Microsoft Learn supported-groups page and the Nov 2026 Windows PQ TLS blog; ML-KEM groups still disabled by default."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"secure-transport","summary":"Re-verified WWDC25 session quote that Secure Transport will not support quantum-secure TLS."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"smime","summary":"Re-verified cited sources; quotes still present and no newer PQ change found."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"ssh","summary":"Re-verified OpenSSH PQ KEX page and release notes quotes."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"tectia-quantum-safe-client","summary":"Re-verified cited sources; quotes still present and no newer PQ change found."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"termius","summary":"Re-verified cited sources; quotes still present and no newer PQ change found."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"tls","summary":"Re-verified cited sources; quotes still present and no newer PQ change found."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"webauthn","summary":"Re-verified cited sources; quotes still present and no newer PQ change found."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"wget","summary":"Re-verified configure.ac backend default (GnuTLS); 1.25.0 remains latest."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"winscp","summary":"Re-verified pinned SessionData.cpp and KEX docs quotes; 6.7.2 is not released yet (history dated 2026-12-08 bundles OpenSSL 3.5.10)."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"wolfssl","summary":"Re-verified cited sources; quotes still present and no newer PQ change found."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"yubikey","summary":"Re-verified YubiKey 5 PIV algorithm list and the PQC beta program page; production keys remain classical, the PQC key is beta-only."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"vpn","id":"expressvpn","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"vpn","id":"ikev2","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"vpn","id":"ivpn","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"vpn","id":"mullvad","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"vpn","id":"openvpn","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"vpn","id":"secria-vpn","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"vpn","id":"surfshark-dausos","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"vpn","id":"surfshark-wireguard","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"vpn","id":"tailscale","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"vpn","id":"wireguard","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"vpn","id":"wireguard-protocol","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"web","id":"does-it-quantum","summary":"Cited sources re-read; quotes still present and statuses unchanged."}
+{"date":"2026-12-09","type":"status","ecosystem":"cloud","id":"aws-aurora-mysql","summary":"AWS lists Aurora MySQL as opt-in. Upgrade the engine to at least 8.4.8 and use a compatible TLS client.","capability":"key_exchange","from":"pq-default","to":"pq-opt-in"}
+{"date":"2026-12-09","type":"status","ecosystem":"cloud","id":"aws-rds-mysql","summary":"AWS lists RDS for MySQL as opt-in. Upgrade the engine to at least 8.4.11 and use a compatible TLS client.","capability":"key_exchange","from":"pq-default","to":"pq-opt-in"}
+{"date":"2026-12-09","type":"status","ecosystem":"cloud","id":"gcp-vpn","summary":"gcloud 595.0.0 adds preview flags for extra ML-KEM key exchanges when creating Cloud VPN tunnels. The preview needs setup on both IKE peers.","capability":"key_exchange","from":"not-pq","to":"pq-opt-in"}
+{"date":"2026-12-09","type":"status","ecosystem":"crypto","id":"sui","summary":"Sui mainnet protocol version 145 accepts optional ML-DSA-65 account signatures.","capability":"signatures","from":"not-pq","to":"pq-opt-in"}
+{"date":"2026-12-09","type":"status","ecosystem":"server","id":"envoy","summary":"Key exchange pq-opt-in to pq-default: Envoy 1.40.0 added X25519MLKEM768 to the default ECDH curves for both TLS legs.","capability":"key_exchange","from":"pq-opt-in","to":"pq-default"}
+{"date":"2026-12-09","type":"status","ecosystem":"server","id":"tomcat","summary":"Signatures unknown to pq-opt-in: Tomcat 11.0.12 selects certificates of type MLDSA for TLS 1.3 clients that offer ML-DSA.","capability":"signatures","from":"unknown","to":"pq-opt-in"}
+{"date":"2026-12-09","type":"status","ecosystem":"tool","id":"1password","summary":"Signatures unknown -> not-pq for the web-app TLS headline scope (no public PQ CAs); record ML-DSA passkeys since 8.12.44 and the Q1 2027 hybrid ML-DSA SSH target.","capability":"signatures","from":"unknown","to":"not-pq"}
+{"date":"2026-12-09","type":"status","ecosystem":"tool","id":"chrome","summary":"Chrome 150 added ML-DSA certificate and TLS signature support for private PKI trust anchors (signatures unknown -> pq-opt-in). Cited key-exchange quotes re-checked and still present.","capability":"signatures","from":"unknown","to":"pq-opt-in"}
+{"date":"2026-12-09","type":"status","ecosystem":"tool","id":"gnupg","summary":"GnuPG 2.5.25 adds ML-DSA signing/verification and ML-KEM+ECC encryption to gpgsm; signatures unknown -> pq-opt-in (gpgsm scope). Record 2.5.25.","capability":"signatures","from":"unknown","to":"pq-opt-in"}
+{"date":"2026-12-09","type":"status","ecosystem":"vpn","id":"strongswan","summary":"Signatures unknown to pq-opt-in: strongSwan 6.2.0 added ML-DSA for X.509 certificates and IKEv2 authentication.","capability":"signatures","from":"unknown","to":"pq-opt-in"}

@@ -28,7 +28,7 @@ key_exchange:
       title: "PQC in Cloudflare products · Cloudflare SSL/TLS docs"
       published: null
       accessed: "2026-12-03"
-      quote: "Key agreement \u2705 X25519MLKEM768"
+      quote: "Key agreement ✅ X25519MLKEM768"
     - url: "https://api.cloudflare.com/"
       title: "observed handshake"
       published: "2026-12-03"
@@ -54,14 +54,14 @@ signatures:
       title: "PQC in Cloudflare products · Cloudflare SSL/TLS docs"
       published: null
       accessed: "2026-12-03"
-      quote: "Signatures \U0001F4DD Planned via Merkle Tree Certificates"
+      quote: "Signatures 📝 Planned via Merkle Tree Certificates"
     - url: "https://api.cloudflare.com/"
       title: "observed handshake"
       published: "2026-12-03"
       accessed: "2026-12-03"
       quote: "Signature type: ecdsa_secp256r1_sha256"
 summary: "Use a TLS 1.3 client with hybrid key exchange for api.cloudflare.com."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
 check:
@@ -111,68 +111,68 @@ list_credits:
         stale: ""
 headline_scope: tls
 scope_sources:
-- url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
-  title: PQC in Cloudflare products · Cloudflare SSL/TLS docs
-  published: null
-  accessed: '2026-12-03'
-  quote: Key agreement ✅ X25519MLKEM768
-  id: key-exchange-1
-- url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
-  title: PQC in Cloudflare products · Cloudflare SSL/TLS docs
-  published: null
-  accessed: '2026-12-03'
-  quote: Signatures 📝 Planned via Merkle Tree Certificates
-  id: signatures-1
-- url: https://api.cloudflare.com/
-  title: observed handshake
-  published: '2026-12-03'
-  accessed: '2026-12-03'
-  quote: 'Signature type: ecdsa_secp256r1_sha256'
-  id: signatures-2
-- url: https://apitracker.io/research/post-quantum/archive/2026-12-05/apis.csv
-  title: "API Tracker by Apideck · 2026-12-05 CSV"
-  published: "2026-12-05"
-  accessed: "2026-12-05"
-  quote: "2,Cloudflare,cloudflare,api.cloudflare.com,ready,TLSv1.3,X25519MLKEM768,ECDSA P-256,,2026-12-05"
-  id: apideck-2026-12-05
+  - url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
+    title: PQC in Cloudflare products · Cloudflare SSL/TLS docs
+    published: null
+    accessed: '2026-12-03'
+    quote: Key agreement ✅ X25519MLKEM768
+    id: key-exchange-1
+  - url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
+    title: PQC in Cloudflare products · Cloudflare SSL/TLS docs
+    published: null
+    accessed: '2026-12-03'
+    quote: Signatures 📝 Planned via Merkle Tree Certificates
+    id: signatures-1
+  - url: https://api.cloudflare.com/
+    title: observed handshake
+    published: '2026-12-03'
+    accessed: '2026-12-03'
+    quote: 'Signature type: ecdsa_secp256r1_sha256'
+    id: signatures-2
+  - url: https://apitracker.io/research/post-quantum/archive/2026-12-05/apis.csv
+    title: "API Tracker by Apideck · 2026-12-05 CSV"
+    published: "2026-12-05"
+    accessed: "2026-12-05"
+    quote: "2,Cloudflare,cloudflare,api.cloudflare.com,ready,TLSv1.3,X25519MLKEM768,ECDSA P-256,,2026-12-05"
+    id: apideck-2026-12-05
 scopes:
-- id: tls
-  label: Cloudflare API HTTPS listener
-  operation: tls
-  plane: data
-  applies_when: Use a TLS 1.3 client with hybrid key exchange for api.cloudflare.com.
-  roles:
-  - server
-  role_coverage: complete
-  role_source_refs:
-  - key-exchange-1
-  - signatures-1
-  - signatures-2
-  claims:
-  - role: server
-    capability: key_exchange
-    status: pq-default
-    note: "Cloudflare documents hybrid key exchange for compatible clients. Apideck's December 5 forced offer corroborates hybrid group support."
-    basis: primary
-    since_version: null
-    algorithm: X25519MLKEM768
-    source_refs:
-    - key-exchange-1
-    - apideck-2026-12-05
-  - role: server
-    capability: signatures
-    status: not-pq
-    note: Use a TLS 1.3 client with hybrid key exchange for api.cloudflare.com.
-    basis: primary
-    since_version: null
-    algorithm: null
-    source_refs:
-    - signatures-1
-    - signatures-2
-  dependency_review:
-    key_exchange: unreviewed
-    signatures: unreviewed
-  requirements: []
+  - id: tls
+    label: Cloudflare API HTTPS listener
+    operation: tls
+    plane: data
+    applies_when: Use a TLS 1.3 client with hybrid key exchange for api.cloudflare.com.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: server
+        capability: key_exchange
+        status: pq-default
+        note: "Cloudflare documents hybrid key exchange for compatible clients. Apideck's December 5 forced offer corroborates hybrid group support."
+        basis: primary
+        since_version: null
+        algorithm: X25519MLKEM768
+        source_refs:
+          - key-exchange-1
+          - apideck-2026-12-05
+      - role: server
+        capability: signatures
+        status: not-pq
+        note: Use a TLS 1.3 client with hybrid key exchange for api.cloudflare.com.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Use a TLS 1.3 client with hybrid key exchange for api.cloudflare.com.

@@ -41,7 +41,7 @@ signatures:
   note: "The cited documentation establishes key exchange. Evidence for post-quantum signatures is insufficient."
   sources: []
 summary: "The Quantum Safe Edition client ranks hybrid exchanges ahead of classical ones for SSH and SFTP connections to a compatible server."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: ssh
 scope_sources:
@@ -73,8 +73,7 @@ scopes:
       - role: client
         capability: key_exchange
         status: pq-default
-        note: The vendor’s 6.6 manual lists the order for new configurations. A license is required. Review explicit key-exchange lists carried forward
-          from older installations.
+        note: The vendor’s 6.6 manual lists the order for new configurations. A license is required. Review explicit key-exchange lists carried forward from older installations.
         basis: primary
         since_version: 6.6 series
         algorithm: Hybrid ML-KEM, FrodoKEM, NTRU Prime or Kyber with ECDH

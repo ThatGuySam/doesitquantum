@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Supported key types are RSA, RSA-HSM, EC, EC-HSM, and oct."
 summary: "Azure is not fully post-quantum because Front Door’s hybrid viewer TLS stops at the edge and Key Vault certificate keys remain classical."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "www.microsoft.com"
@@ -64,18 +64,18 @@ statements:
     target_date: "2033"
 headline_scope: provider-portfolio
 scopes:
-- id: provider-portfolio
-  label: Azure product portfolio
-  operation: provider-portfolio
-  plane: data
-  applies_when: The provider’s cataloged products have individually assessed operations.
-  roles: []
-  role_coverage: unreviewed
-  claims: []
-  dependency_review:
-    key_exchange: unreviewed
-    signatures: unreviewed
-  requirements: []
+  - id: provider-portfolio
+    label: Azure product portfolio
+    operation: provider-portfolio
+    plane: data
+    applies_when: The provider’s cataloged products have individually assessed operations.
+    roles: []
+    role_coverage: unreviewed
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Azure is not fully post-quantum because Front Door’s hybrid viewer TLS stops at the edge and Key Vault certificate keys remain classical.

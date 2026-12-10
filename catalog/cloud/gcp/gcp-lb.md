@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "the public key algorithm (ECDSA or RSA) of the certificate that the load balancer selected."
 summary: "Keep the default on application or supported global external and classic proxy network load balancers."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
 applies_to: "new-and-existing"

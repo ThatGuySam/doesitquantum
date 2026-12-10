@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "composite public key signatures based on ML-DSA"
 summary: "Choose a supported PQ recipient key and signing key separately."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: file-encryption
 scope_sources:

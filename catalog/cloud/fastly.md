@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "matching 256-bit ECDSA private key (recommended) or 2048-bit RSA private key"
 summary: "Enable a TLS 1.3 configuration and verify the actual client handshake."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
 docs_url: "https://www.fastly.com/blog/future-proofing-tls-encryption-against-quantum-threats"

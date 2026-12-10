@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "This impacts browsers that are used to view the GitHub website, any software that uses the GitHub API, and Git clients that push and pull over HTTPS."
 summary: "GitHub documents HTTPS protocol changes. The current HTTPS key exchange and certificate signatures are unverified."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
 check:
@@ -53,43 +53,41 @@ check:
     port: 443
 headline_scope: tls
 scope_sources:
-- url: https://blog.github.com/changelog/2026-04-20-sunsetting-sha-1-in-https-on-github/
-  title: GitHub’s HTTPS SHA-1 retirement
-  published: '2026-04-20'
-  accessed: '2026-12-03'
-  quote: This impacts browsers that are used to view the GitHub website, any software that uses the GitHub API, and Git clients that push and pull over
-    HTTPS.
-  id: key-exchange-1
-- url: https://blog.github.com/changelog/2026-04-20-sunsetting-sha-1-in-https-on-github/
-  title: GitHub’s HTTPS SHA-1 retirement
-  published: '2026-04-20'
-  accessed: '2026-12-03'
-  quote: This impacts browsers that are used to view the GitHub website, any software that uses the GitHub API, and Git clients that push and pull over
-    HTTPS.
-  id: signatures-1
+  - url: https://blog.github.com/changelog/2026-04-20-sunsetting-sha-1-in-https-on-github/
+    title: GitHub’s HTTPS SHA-1 retirement
+    published: '2026-04-20'
+    accessed: '2026-12-03'
+    quote: This impacts browsers that are used to view the GitHub website, any software that uses the GitHub API, and Git clients that push and pull over HTTPS.
+    id: key-exchange-1
+  - url: https://blog.github.com/changelog/2026-04-20-sunsetting-sha-1-in-https-on-github/
+    title: GitHub’s HTTPS SHA-1 retirement
+    published: '2026-04-20'
+    accessed: '2026-12-03'
+    quote: This impacts browsers that are used to view the GitHub website, any software that uses the GitHub API, and Git clients that push and pull over HTTPS.
+    id: signatures-1
 scopes:
-- id: tls
-  label: GitHub web and Git HTTPS
-  operation: tls
-  plane: data
-  applies_when: GitHub documents HTTPS protocol changes. The current HTTPS key exchange and certificate signatures are unverified.
-  roles:
-  - server
-  role_coverage: complete
-  role_source_refs:
-  - key-exchange-1
-  - signatures-1
-  claims:
-  - role: server
-    capability: key_exchange
-    status: unknown
-    note: GitHub’s HTTPS SHA-1 notice documents the endpoints, without publishing their key exchange groups.
-    source_refs:
-    - key-exchange-1
-  dependency_review:
-    key_exchange: unreviewed
-    signatures: unreviewed
-  requirements: []
+  - id: tls
+    label: GitHub web and Git HTTPS
+    operation: tls
+    plane: data
+    applies_when: GitHub documents HTTPS protocol changes. The current HTTPS key exchange and certificate signatures are unverified.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: server
+        capability: key_exchange
+        status: unknown
+        note: GitHub’s HTTPS SHA-1 notice documents the endpoints, without publishing their key exchange groups.
+        source_refs:
+          - key-exchange-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 GitHub documents HTTPS protocol changes. The current HTTPS key exchange and certificate signatures are unverified.

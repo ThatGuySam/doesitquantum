@@ -36,7 +36,7 @@ signatures:
   note: "The cited documentation establishes key exchange. Evidence for post-quantum signatures is insufficient."
   sources: []
 summary: "Secria reports that its apps seal stored mailbox messages with hybrid key exchange on every plan, including the free plan."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "secria.me"

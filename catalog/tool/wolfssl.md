@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "ML-DSA, SLH-DSA, LMS and XMSS are off by default."
 summary: "Check the configure options used for the embedded build."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: tls
 scope_sources:

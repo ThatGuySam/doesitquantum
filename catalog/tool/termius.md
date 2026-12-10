@@ -46,7 +46,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Added support for ML-DSA key generation and authentication (requires server-side ML-DSA support)."
 summary: "Termius automatically negotiates hybrid SSH key exchange with a compatible server. Users can also configure ML-DSA keys for authentication."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: ssh
 scope_sources:
@@ -85,8 +85,7 @@ scopes:
       - role: client
         capability: key_exchange
         status: pq-default
-        note: Use a current Termius client and a server offering the hybrid group. The earliest documented implementation in 9.25.0 required a specific
-          server configuration.
+        note: Use a current Termius client and a server offering the hybrid group. The earliest documented implementation in 9.25.0 required a specific server configuration.
         basis: primary
         since_version: null
         algorithm: ML-KEM-768 + X25519

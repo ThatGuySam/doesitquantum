@@ -51,7 +51,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "\\fIRSA\\fR, \\fIDSS\\fR, \\fIECDSA\\fR, or \\fIEd25519\\fR format SSH private key"
 summary: "Verify that the embedded vendor kept the upstream build options."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "raw.githubusercontent.com/mkj"

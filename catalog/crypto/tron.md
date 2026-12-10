@@ -19,7 +19,7 @@ vendor: null
 parent: null
 uses_public_key_crypto: "yes"
 summary: "TRON authorizes transactions with secp256k1 ECDSA."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "not-applicable"
@@ -28,24 +28,35 @@ key_exchange:
   note: "This field covers the ledger itself. Peer transport is outside the rating."
   sources: []
 signatures:
-  status: "not-pq"
+  status: not-pq
   since_version: null
-  algorithm: "ECDSA (secp256k1)"
-  note: "TRON's documentation describes the same signature scheme for ordinary single-signature and weighted multisignature accounts."
+  algorithm: ECDSA (secp256k1)
+  note: TRON's documentation describes the same signature scheme for ordinary single-signature and weighted multisignature accounts. On December 8, 2026 java-tron merged FN-DSA-512 and ML-DSA-44 transaction signature support into its release_post_quantum branch, ported from the Nile testnet. Both schemes default to disabled and need later witness proposals to activate, so mainnet rules are unchanged.
   sources:
-    - url: "https://developers.tron.network/docs/transaction-signature-validation"
+    - url: https://developers.tron.network/docs/transaction-signature-validation
       title: "TRON: Signature validation"
       published: null
-      accessed: "2026-12-03"
-      quote: "TRON uses ECDSA over the secp256k1 curve"
+      accessed: 2026-12-03
+      quote: TRON uses ECDSA over the secp256k1 curve
+    - url: https://github.com/tronprotocol/java-tron/pull/7149
+      title: "java-tron pull request 7149: add post-quantum signature support"
+      published: 2026-12-07
+      accessed: 2026-12-09
+      quote: Both schemes default to disabled.
 headline_scope: transaction-signing
 scope_sources:
   - url: https://developers.tron.network/docs/transaction-signature-validation
-    title: 'TRON: Signature validation'
+    title: "TRON: Signature validation"
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: TRON uses ECDSA over the secp256k1 curve
     id: signatures-1
+  - url: https://github.com/tronprotocol/java-tron/pull/7149
+    title: "java-tron pull request 7149: add post-quantum signature support"
+    published: 2026-12-07
+    accessed: 2026-12-09
+    quote: Both schemes default to disabled.
+    id: signatures-2
 scopes:
   - id: transaction-signing
     label: TRON transaction authorization
@@ -57,16 +68,18 @@ scopes:
     role_coverage: complete
     role_source_refs:
       - signatures-1
+      - signatures-2
     claims:
       - role: local
         capability: signatures
         status: not-pq
-        note: TRON's documentation describes the same signature scheme for ordinary single-signature and weighted multisignature accounts.
+        note: TRON's documentation describes the same signature scheme for ordinary single-signature and weighted multisignature accounts. On December 8, 2026 java-tron merged FN-DSA-512 and ML-DSA-44 transaction signature support into its release_post_quantum branch, ported from the Nile testnet. Both schemes default to disabled and need later witness proposals to activate, so mainnet rules are unchanged.
         basis: primary
         since_version: null
         algorithm: ECDSA (secp256k1)
         source_refs:
           - signatures-1
+          - signatures-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

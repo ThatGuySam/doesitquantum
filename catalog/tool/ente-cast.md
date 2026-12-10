@@ -36,7 +36,7 @@ signatures:
   note: "The cited documentation establishes key exchange. Evidence for post-quantum signatures is insufficient."
   sources: []
 summary: "When you cast an album, updated Ente software automatically uses a hybrid exchange to share the album access details with the display."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "ente.com"

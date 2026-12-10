@@ -46,7 +46,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Authentication in PQXDH is not quantum-secure."
 summary: "PQXDH protects session setup. The later Triple Ratchet adds ongoing hybrid rekeying."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "signal.org"

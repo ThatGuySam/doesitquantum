@@ -39,7 +39,7 @@ signatures:
       accessed: 2026-12-03
       quote: crypto/tls now supports ML-DSA signatures in TLS 1.3
 summary: Check the negotiated group and certificate authentication separately.
-last_verified: 2026-12-03
+last_verified: 2026-12-09
 confidence: primary
 headline_scope: tls
 scope_sources:

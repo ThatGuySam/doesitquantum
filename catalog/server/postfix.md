@@ -2,9 +2,9 @@
 schema_version: 3
 description: Postfix is a mail transfer agent that routes and delivers email.
 description_source: https://www.postfix.org/
-latest_known_version: 3.11.7
-latest_known_version_source: https://www.postfix.org/announcements/postfix-3.11.7.html
-latest_known_version_checked: 2026-12-04
+latest_known_version: 3.11.8
+latest_known_version_source: https://www.postfix.org/announcements/postfix-3.11.8.html
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -56,7 +56,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,"
 summary: "For SMTP, inspect inbound and outbound STARTTLS separately."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "www.postfix.org"

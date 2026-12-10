@@ -19,7 +19,7 @@ vendor: null
 parent: null
 uses_public_key_crypto: "yes"
 summary: "XRP Ledger documents Ed25519 and secp256k1 ECDSA for transaction authorization."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "not-applicable"
@@ -73,8 +73,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-pq
-        note: The default varies by client. Ripple's roadmap targets a transition to post-quantum signatures by 2028. The signing schemes in the current
-          mainnet documentation are elliptic-curve schemes.
+        note: The default varies by client. Ripple's roadmap targets a transition to post-quantum signatures by 2028. The signing schemes in the current mainnet documentation are elliptic-curve schemes.
         basis: primary
         since_version: null
         algorithm: Ed25519 and ECDSA (secp256k1)

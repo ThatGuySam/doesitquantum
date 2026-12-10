@@ -46,7 +46,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "addSignatureAlgorithm(provider, \"ML-DSA-44\""
 summary: "Identify the installed Bouncy Castle provider and distinguish BCJSSE from SunJSSE."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: tls
 scope_sources:

@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "an RSA key pair for public-key encryption, and an ML-DSA-44 key pair for digital signatures."
 summary: "Check the account encryption version when evaluating vault signing and sharing."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: vault-encryption
 scope_sources:

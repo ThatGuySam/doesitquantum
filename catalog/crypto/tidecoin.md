@@ -19,7 +19,7 @@ vendor: null
 parent: null
 uses_public_key_crypto: "yes"
 summary: "Tidecoin uses Falcon-512 transaction signatures from genesis."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "not-applicable"
@@ -73,8 +73,7 @@ scopes:
       - role: local
         capability: signatures
         status: pq-default
-        note: Tidecoin dates genesis to December 27, 2020. Its technology page lists Falcon-1024 and three ML-DSA parameter sets as implemented and tested,
-          with mainnet activation pending.
+        note: Tidecoin dates genesis to December 27, 2020. Its technology page lists Falcon-1024 and three ML-DSA parameter sets as implemented and tested, with mainnet activation pending.
         basis: primary
         since_version: null
         algorithm: Falcon-512

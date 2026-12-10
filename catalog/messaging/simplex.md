@@ -51,7 +51,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Ed25519 signatures used for recipient commands and notifier commands."
 summary: "SimpleX Chat defaults to hybrid encryption for direct chats when both clients run 5.7 or later."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "simplex.chat"
@@ -107,8 +107,7 @@ scopes:
       - role: peer
         capability: key_exchange
         status: pq-default
-        note: Both clients need 5.7 or later for the documented default in direct chats. New compatible chats start with quantum-resistant encryption. Existing
-          chats negotiate it after exchanging messages. The 5.6 release supported it as an option.
+        note: Both clients need 5.7 or later for the documented default in direct chats. New compatible chats start with quantum-resistant encryption. Existing chats negotiate it after exchanging messages. The 5.6 release supported it as an option.
         basis: primary
         since_version: '5.7'
         algorithm: X448 + sntrup761 in the hybrid Double Ratchet

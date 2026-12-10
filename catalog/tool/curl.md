@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "libcurl can use different TLS backends, selected at both build-time and runtime."
 summary: "Read curl -V to identify the TLS backend before assigning a default."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: tls
 scope_sources:

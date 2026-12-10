@@ -19,7 +19,7 @@ vendor: "Ledger"
 parent: null
 uses_public_key_crypto: "yes"
 summary: "Ledger's Bitcoin spending signatures follow Bitcoin's rules. Ledger also ships ML-DSA and ML-KEM APIs in its developer SDK."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "unknown"
@@ -84,8 +84,7 @@ scopes:
     label: Ledger Bitcoin transaction signing
     operation: wallet-signing
     plane: at-rest
-    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections
-      are separate.
+    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections are separate.
     roles:
       - local
     role_coverage: complete
@@ -97,8 +96,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-pq
-        note: This rating covers Bitcoin transaction signing. Ledger's June 2026 SDK adds ML-DSA signing and ML-KEM key establishment for app developers.
-          That SDK announcement covers primitives for apps. Production wallet-to-server key exchange and firmware update signing have separate scopes.
+        note: This rating covers Bitcoin transaction signing. Ledger's June 2026 SDK adds ML-DSA signing and ML-KEM key establishment for app developers. That SDK announcement covers primitives for apps. Production wallet-to-server key exchange and firmware update signing have separate scopes.
         basis: primary
         since_version: null
         algorithm: ECDSA and BIP 340 Schnorr (secp256k1)

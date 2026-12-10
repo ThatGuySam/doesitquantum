@@ -19,21 +19,21 @@ vendor: "Botan"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "pq-default"
-  since_version: "3.7.0"
-  algorithm: "X25519MLKEM768"
-  note: "The application must use Botan’s TLS stack with a policy permitting this group, and the peer must negotiate it. Classical groups remain available."
+  status: pq-default
+  since_version: 3.7.0
+  algorithm: X25519MLKEM768
+  note: The application must use Botan’s TLS stack with a policy permitting this group, and the peer must negotiate it. Classical groups remain available.
   sources:
-    - url: "https://botan.randombit.net/news.html"
-      title: "Botan 3.7.0 release notes"
-      published: "2025-02-04"
-      accessed: "2026-12-03"
-      quote: "by default for clients and servers"
-    - url: "https://botan.randombit.net/handbook/api_ref/tls.html"
-      title: "Botan TLS policies"
+    - url: https://botan.randombit.net/news.html
+      title: Botan 3.7.0 release notes
+      published: 2025-02-04
+      accessed: 2026-12-09
+      quote: by default for clients and servers
+    - url: https://botan.randombit.net/handbook/api_ref/tls.html
+      title: Botan TLS policies
       published: null
-      accessed: "2026-12-03"
-      quote: "X25519MLKEM768"
+      accessed: 2026-12-09
+      quote: HYBRID_X25519_ML_KEM_768 (“x25519/ML-KEM-768”)
 signatures:
   status: "pq-opt-in"
   since_version: "3.6.0"
@@ -46,7 +46,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Add support for FIPS 204 ML-DSA"
 summary: "Botan enables hybrid key exchange in its default TLS client and server policy. Applications can also use its post-quantum signature APIs."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "botan.randombit.net"
@@ -62,20 +62,20 @@ headline_scope: tls
 scope_sources:
   - url: https://botan.randombit.net/news.html
     title: Botan 3.7.0 release notes
-    published: '2025-02-04'
-    accessed: '2026-12-03'
+    published: 2025-02-04
+    accessed: 2026-12-09
     quote: by default for clients and servers
     id: key-exchange-1
   - url: https://botan.randombit.net/handbook/api_ref/tls.html
     title: Botan TLS policies
     published: null
-    accessed: '2026-12-03'
-    quote: X25519MLKEM768
+    accessed: 2026-12-09
+    quote: HYBRID_X25519_ML_KEM_768 (“x25519/ML-KEM-768”)
     id: key-exchange-2
   - url: https://botan.randombit.net/news.html
     title: Botan 3.6.0 release notes
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-09
     quote: Add support for FIPS 204 ML-DSA
     id: signatures-1
 scopes:

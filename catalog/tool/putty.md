@@ -56,7 +56,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "You can select rsa, dsa, ecdsa, eddsa, ed25519, ed448, or rsa1."
 summary: "Check the saved session’s SSH key-exchange order."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "www.chiark.greenend.org.uk"

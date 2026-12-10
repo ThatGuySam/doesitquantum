@@ -2,10 +2,10 @@
 schema_version: 3
 description: GnuPG encrypts and signs files and messages using OpenPGP.
 description_source: https://lists.gnupg.org/pipermail/gnupg-announce/2026q3/000516.html
-latest_known_version: 2.5.24
-latest_known_version_source: https://gnupg.org/download/
-latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+latest_known_version: 2.5.25
+latest_known_version_source: https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/000518.html
+latest_known_version_checked: 2026-12-09
+status_changed: 2026-12-09
 applicability:
   value: applicable
   reason_code: direct
@@ -35,23 +35,23 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "In 9980 mode support PQC encryption using ML-KEM"
 signatures:
-  status: "unknown"
-  since_version: null
-  algorithm: null
-  note: "2.5.24 recognizes composite signing IDs but its algorithm-support check lacks a backend mapping; a working stable OpenPGP signing path was not verified."
+  status: pq-opt-in
+  since_version: 2.5.25 (gpgsm)
+  algorithm: ML-DSA (gpgsm S/MIME/CMS)
+  note: "GnuPG 2.5.25 (2026-12-09) adds ML-DSA signing and verification to gpgsm, the S/MIME/CMS tool, for users with ML-DSA keys and certificates. OpenPGP (gpg) composite ML-DSA signing: 2.5.24/2.5.25 recognize the composite IDs but a working stable signing path was not verified."
   sources:
-    - url: "https://raw.githubusercontent.com/gpg/gnupg/gnupg-2.5.24/g10/misc.c"
-      title: "raw.githubusercontent.com/gpg/gnupg/gnupg-2.5.24/g10/misc.c"
+    - url: https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/000518.html
+      title: "[Announce] GnuPG 2.5.25 released"
+      published: 2026-12-09
+      accessed: 2026-12-09
+      quote: "gpgsm: Support for ML-DSA signing and verification."
+    - url: https://raw.githubusercontent.com/gpg/gnupg/gnupg-2.5.25/g10/misc.c
+      title: raw.githubusercontent.com/gpg/gnupg/gnupg-2.5.25/g10/misc.c
       published: null
-      accessed: "2026-12-03"
-      quote: "if (!ga) return gpg_error (GPG_ERR_PUBKEY_ALGO);"
-    - url: "https://raw.githubusercontent.com/gpg/gnupg/gnupg-2.5.24/g10/misc.c"
-      title: "raw.githubusercontent.com/gpg/gnupg/gnupg-2.5.24/g10/misc.c"
-      published: null
-      accessed: "2026-12-03"
-      quote: "case PUBKEY_ALGO_MLD87_448: use = PUBKEY_USAGE_CERT | PUBKEY_USAGE_SIG;"
+      accessed: 2026-12-09
+      quote: "case PUBKEY_ALGO_MLD87_448:"
 summary: "Check the actual recipient subkey and OpenPGP profile."
-last_verified: "2026-12-06"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "raw.githubusercontent.com/gpg"

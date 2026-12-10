@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "CloudFront supports HTTPS connections to both viewers and origins using RSA and ECDSA certificates."
 summary: "Use TLS 1.3 and offer a supported hybrid group on the viewer connection."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
 applies_to: "new-and-existing"

@@ -44,7 +44,7 @@ signatures:
       quote: Supported key algorithms RSA 1024-bit RSA 2048-bit RSA 3072-bit ECDSA 256-bit ECDSA 384-bit ECDSA 521-bit
       id: listener-certificates
 summary: Hybrid post-quantum key exchange is on by default for TLS listeners created in the AWS console and needs setup for listeners created through the API, CLI or infrastructure as code.
-last_verified: 2026-12-03
+last_verified: 2026-12-09
 confidence: primary
 responsibility: customer-configured
 applies_to: new-and-existing

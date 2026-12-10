@@ -2,9 +2,9 @@
 schema_version: 3
 description: libssh is a library for writing SSH clients and servers.
 description_source: https://www.libssh.org/
-latest_known_version: null
-latest_known_version_source: null
-latest_known_version_checked: null
+latest_known_version: 0.12.2
+latest_known_version_source: https://www.libssh.org/files/0.12/
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "#define HOSTKEYS \"ssh-ed25519,\" \\ EC_HOSTKEYS \\ \"sk-ssh-ed25519@openssh.com,\" \\ EC_SK_HOSTKEYS \\ \"rsa-sha2-512,\" \\ \"rsa-sha2-256,\" \\ \"ssh-rsa\""
 summary: "libssh 0.12.0 prefers hybrid post-quantum key exchange when an SSH client and server offer a compatible algorithm."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "www.libssh.org"

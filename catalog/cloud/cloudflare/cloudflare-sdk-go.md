@@ -4,7 +4,7 @@ description: The Cloudflare Go library lets Go applications call the Cloudflare 
 description_source: https://github.com/cloudflare/cloudflare-go
 latest_known_version: v7.16.0
 latest_known_version_source: https://api.github.com/repos/cloudflare/cloudflare-go/releases/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -41,7 +41,7 @@ signatures:
   note: "No verified post-quantum signing status for this scope."
   sources: []
 summary: "Keep the Go SDK default HTTP client and use a Go runtime with hybrid TLS enabled."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "customer-configured"
 docs_url: "https://go.dev/doc/go1.24"

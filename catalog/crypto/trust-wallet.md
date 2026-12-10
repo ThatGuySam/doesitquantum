@@ -19,7 +19,7 @@ vendor: "Trust Wallet"
 parent: null
 uses_public_key_crypto: "yes"
 summary: "Trust Wallet follows the signing rules of each supported network. Ordinary Ethereum and Solana transactions use ECDSA and Ed25519 respectively."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "unknown"
@@ -84,8 +84,7 @@ scopes:
     label: Trust Wallet Ethereum and Solana transaction signing
     operation: wallet-signing
     plane: at-rest
-    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections
-      are separate.
+    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections are separate.
     roles:
       - local
     role_coverage: complete
@@ -98,8 +97,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-pq
-        note: Trust Wallet uses Wallet Core. The rating covers ordinary Ethereum and Solana account transactions. Chain-specific account types and Wallet
-          Core capabilities vary.
+        note: Trust Wallet uses Wallet Core. The rating covers ordinary Ethereum and Solana account transactions. Chain-specific account types and Wallet Core capabilities vary.
         basis: primary
         since_version: null
         algorithm: ECDSA (secp256k1) and Ed25519

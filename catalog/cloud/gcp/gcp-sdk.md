@@ -36,7 +36,7 @@ signatures:
   note: "No verified post-quantum signing status for this scope."
   sources: []
 summary: "Keep the default rustls aws-lc-rs provider or verify the replacement."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "customer-configured"
 docs_url: "https://docs.cloud.google.com/rust/docs/post-quantum-cryptography"
@@ -56,15 +56,15 @@ scope_sources:
   - url: https://docs.cloud.google.com/rust/docs/post-quantum-cryptography
     title: Post-quantum cryptography (PQC) support | Rust | Google Cloud Documentation
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: automatically negotiates post-quantum key exchange when connecting to supported Google Cloud services.
     id: key-exchange-1
   - id: rustls-provider
     url: https://docs.cloud.google.com/rust/docs/post-quantum-cryptography
     title: Google Cloud Rust SDK PQC
-    quote: The underlying TLS engine (`rustls` with the default `aws-lc-rs` provider) automatically negotiates post-quantum key exchange
+    quote: automatically negotiates post-quantum key exchange when connecting to supported Google Cloud services.
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-09
 scopes:
   - id: tls
     label: Google Cloud Rust SDK outbound TLS

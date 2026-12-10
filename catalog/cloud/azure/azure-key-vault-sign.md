@@ -46,7 +46,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Sign/Verify EC-P256, EC-P256K, EC-P384, EC-P521 NA ES256 ES256K ES384 ES512"
 summary: "Check the Key Vault and Managed HSM algorithm tables before selecting a signing service."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "customer-configured"
 docs_url: "https://learn.microsoft.com/en-us/azure/key-vault/keys/about-keys-details"
@@ -69,61 +69,61 @@ statements:
     quote: "Signs a message using a post-quantum ML-DSA (AKP) key."
 headline_scope: signing
 scope_sources:
-- url: https://learn.microsoft.com/en-us/azure/key-vault/keys/about-keys-details
-  title: Key types, algorithms, and operations - Azure Key Vault | Microsoft Learn
-  published: null
-  accessed: '2026-12-03'
-  quote: Sign/Verify
-  id: key-exchange-1
-- url: https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/about-keys-details
-  title: Key types, algorithms, and operations - Azure Key Vault Managed HSM | Microsoft Learn
-  published: null
-  accessed: '2026-12-03'
-  quote: Managed HSM supports RSA, Elliptic Curve, and symmetric (AES) keys.
-  id: signatures-1
-- url: https://learn.microsoft.com/en-us/azure/key-vault/keys/about-keys-details
-  title: Key types, algorithms, and operations - Azure Key Vault | Microsoft Learn
-  published: null
-  accessed: '2026-12-03'
-  quote: Sign/Verify EC-P256, EC-P256K, EC-P384, EC-P521 NA ES256 ES256K ES384 ES512
-  id: signatures-2
+  - url: https://learn.microsoft.com/en-us/azure/key-vault/keys/about-keys-details
+    title: Key types, algorithms, and operations - Azure Key Vault | Microsoft Learn
+    published: null
+    accessed: '2026-12-03'
+    quote: Sign/Verify
+    id: key-exchange-1
+  - url: https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/about-keys-details
+    title: Key types, algorithms, and operations - Azure Key Vault Managed HSM | Microsoft Learn
+    published: null
+    accessed: '2026-12-03'
+    quote: Managed HSM supports RSA, Elliptic Curve, and symmetric (AES) keys.
+    id: signatures-1
+  - url: https://learn.microsoft.com/en-us/azure/key-vault/keys/about-keys-details
+    title: Key types, algorithms, and operations - Azure Key Vault | Microsoft Learn
+    published: null
+    accessed: '2026-12-03'
+    quote: Sign/Verify EC-P256, EC-P256K, EC-P384, EC-P521 NA ES256 ES256K ES384 ES512
+    id: signatures-2
 scopes:
-- id: signing
-  label: Key Vault and Managed HSM signing
-  operation: signing
-  plane: data
-  applies_when: Check the Key Vault and Managed HSM algorithm tables before selecting a signing service.
-  roles:
-  - server
-  role_coverage: complete
-  role_source_refs:
-  - key-exchange-1
-  - signatures-1
-  - signatures-2
-  claims:
-  - role: server
-    capability: key_exchange
-    status: not-applicable
-    note: This entry covers only the named cryptographic operation.
-    basis: primary
-    since_version: null
-    algorithm: null
-    source_refs:
-    - key-exchange-1
-  - role: server
-    capability: signatures
-    status: not-pq
-    note: Check the Key Vault and Managed HSM algorithm tables before selecting a signing service.
-    basis: primary
-    since_version: null
-    algorithm: RSA / ECDSA
-    source_refs:
-    - signatures-1
-    - signatures-2
-  dependency_review:
-    key_exchange: unreviewed
-    signatures: unreviewed
-  requirements: []
+  - id: signing
+    label: Key Vault and Managed HSM signing
+    operation: signing
+    plane: data
+    applies_when: Check the Key Vault and Managed HSM algorithm tables before selecting a signing service.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: server
+        capability: key_exchange
+        status: not-applicable
+        note: This entry covers only the named cryptographic operation.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+      - role: server
+        capability: signatures
+        status: not-pq
+        note: Check the Key Vault and Managed HSM algorithm tables before selecting a signing service.
+        basis: primary
+        since_version: null
+        algorithm: RSA / ECDSA
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Check the Key Vault and Managed HSM algorithm tables before selecting a signing service.

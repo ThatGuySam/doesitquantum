@@ -36,7 +36,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Signature verification is production-ready, but generation is for testing purposes only."
 summary: "Distinguish firmware verification from TLS certificate authentication."
-last_verified: "2026-12-06"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "raw.githubusercontent.com/mbed-tls"

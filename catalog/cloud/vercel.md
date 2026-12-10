@@ -19,16 +19,21 @@ vendor: "Vercel"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "pq-default"
+  status: pq-default
   since_version: null
-  algorithm: null
-  note: "Earlier catalog scope and release details include 2025-11-07."
+  algorithm: X25519MLKEM768
+  note: Enabled by default on Vercel-hosted domains since 2025-11-07; reconfirmed in Vercel’s 2026-12-03 statement.
   sources:
-    - url: "https://vercel.com/changelog/post-quantum-crypto"
-      title: "Vercel now supports post-quantum cryptography"
-      published: "2025-11-07"
-      accessed: "2026-12-03"
-      quote: "Modern browsers will automatically use it with no configuration or additional cost required."
+    - url: https://vercel.com/changelog/post-quantum-crypto
+      title: Vercel now supports post-quantum cryptography
+      published: 2025-11-07
+      accessed: 2026-12-09
+      quote: Modern browsers will automatically use it with no configuration or additional cost required.
+    - url: https://vercel.com/blog/vercels-response-to-the-nsa-guidance-on-post-quantum-cryptography
+      title: Vercel’s response to the NSA guidance on post-quantum cryptography
+      published: 2026-12-03
+      accessed: 2026-12-09
+      quote: has enabled X25519MLKEM768 by default since November 7, 2025
 signatures:
   status: "not-pq"
   since_version: null
@@ -46,7 +51,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Vercel uses Let's Encrypt as its certificate authority (CA) to auto-provision TLS certificates"
 summary: "Use a current browser for the Vercel edge and verify any upstream connection separately."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
 docs_url: "https://vercel.com/changelog/post-quantum-crypto"

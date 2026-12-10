@@ -36,7 +36,7 @@ signatures:
   note: "The release’s TLS signature selection and matching credentials were not established."
   sources: []
 summary: "Read wget --version and check the linked TLS library."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: tls
 scope_sources:

@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "two families of algorithms for asymmetric signing operations suitable for CAs: RSA and ECDSA."
 summary: "Use the CA Service signing-key list when choosing a private CA."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "shared"
 responsibility_note: "You choose the signing algorithm and key size. Google manages the lifecycle of Google-owned keys."
@@ -58,53 +58,53 @@ statements:
     quote: "Cloud KMS supports two families of algorithms for asymmetric signing operations suitable for CAs: RSA and ECDSA."
 headline_scope: certificate-signing
 scope_sources:
-- url: https://docs.cloud.google.com/certificate-authority-service/docs/choosing-key-algorithm
-  title: Configure a CA signing key | Certificate Authority Service | Google Cloud Documentation
-  published: null
-  accessed: '2026-12-03'
-  quote: asymmetric signing operations suitable for CAs
-  id: key-exchange-1
-- url: https://docs.cloud.google.com/certificate-authority-service/docs/choosing-key-algorithm
-  title: Configure a CA signing key | Certificate Authority Service | Google Cloud Documentation
-  published: null
-  accessed: '2026-12-03'
-  quote: 'two families of algorithms for asymmetric signing operations suitable for CAs: RSA and ECDSA.'
-  id: signatures-1
+  - url: https://docs.cloud.google.com/certificate-authority-service/docs/choosing-key-algorithm
+    title: Configure a CA signing key | Certificate Authority Service | Google Cloud Documentation
+    published: null
+    accessed: '2026-12-03'
+    quote: asymmetric signing operations suitable for CAs
+    id: key-exchange-1
+  - url: https://docs.cloud.google.com/certificate-authority-service/docs/choosing-key-algorithm
+    title: Configure a CA signing key | Certificate Authority Service | Google Cloud Documentation
+    published: null
+    accessed: '2026-12-03'
+    quote: 'two families of algorithms for asymmetric signing operations suitable for CAs: RSA and ECDSA.'
+    id: signatures-1
 scopes:
-- id: certificate-signing
-  label: CA Service certificate signing
-  operation: certificate-signing
-  plane: data
-  applies_when: Use the CA Service signing-key list when choosing a private CA.
-  roles:
-  - server
-  role_coverage: complete
-  role_source_refs:
-  - key-exchange-1
-  - signatures-1
-  claims:
-  - role: server
-    capability: key_exchange
-    status: not-applicable
-    note: This entry covers only the named cryptographic operation.
-    basis: primary
-    since_version: null
-    algorithm: null
-    source_refs:
-    - key-exchange-1
-  - role: server
-    capability: signatures
-    status: not-pq
-    note: Use the CA Service signing-key list when choosing a private CA.
-    basis: primary
-    since_version: null
-    algorithm: RSA / ECDSA
-    source_refs:
-    - signatures-1
-  dependency_review:
-    key_exchange: unreviewed
-    signatures: unreviewed
-  requirements: []
+  - id: certificate-signing
+    label: CA Service certificate signing
+    operation: certificate-signing
+    plane: data
+    applies_when: Use the CA Service signing-key list when choosing a private CA.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: server
+        capability: key_exchange
+        status: not-applicable
+        note: This entry covers only the named cryptographic operation.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+      - role: server
+        capability: signatures
+        status: not-pq
+        note: Use the CA Service signing-key list when choosing a private CA.
+        basis: primary
+        since_version: null
+        algorithm: RSA / ECDSA
+        source_refs:
+          - signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Use the CA Service signing-key list when choosing a private CA.

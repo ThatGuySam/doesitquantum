@@ -35,23 +35,23 @@ key_exchange:
       accessed: "2026-12-04"
       quote: "crypto_kx uses X25519 and is not post-quantum secure."
 signatures:
-  status: "not-pq"
+  status: not-pq
   since_version: null
   algorithm: null
-  note: "The documented crypto_sign API uses Ed25519 or Ed25519ph."
+  note: The documented crypto_sign API uses Ed25519 or Ed25519ph.
   sources:
-    - url: "https://doc.libsodium.org/doc/classical_cryptography/public-key_signatures"
-      title: "Public-key signatures | The Sodium crypto library (libsodium)"
+    - url: https://doc.libsodium.org/doc/classical_cryptography/public-key_signatures
+      title: Public-key signatures | The Sodium crypto library (libsodium)
       published: null
-      accessed: "2026-12-07"
-      quote: "`crypto_sign` uses Ed25519. It is a [classical signature scheme](https://libsodium.gitbook.io/doc/classical_cryptography.md), not a post-quantum signature scheme."
-    - url: "https://doc.libsodium.org/doc/classical_cryptography/public-key_signatures"
-      title: "Public-key signatures | The Sodium crypto library (libsodium)"
+      accessed: 2026-12-09
+      quote: crypto_sign uses Ed25519. It is a classical signature scheme, not a post-quantum signature scheme.
+    - url: https://doc.libsodium.org/doc/classical_cryptography/public-key_signatures
+      title: Public-key signatures | The Sodium crypto library (libsodium)
       published: null
-      accessed: "2026-12-03"
-      quote: "This uses the Ed25519ph signature system"
+      accessed: 2026-12-09
+      quote: This uses the Ed25519ph signature system
 summary: "Changing the libsodium version alone does not change the crypto_kx wire protocol."
-last_verified: "2026-12-07"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: primitive-api
 scope_sources:

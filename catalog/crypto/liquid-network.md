@@ -19,7 +19,7 @@ vendor: null
 parent: null
 uses_public_key_crypto: "yes"
 summary: "Liquid supports optional SHRINCS signature verification through Simplicity spending conditions."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "not-applicable"
@@ -49,8 +49,7 @@ scope_sources:
     title: 'Blockstream: Post-quantum signatures on Liquid'
     published: '2026-03-03'
     accessed: '2026-12-03'
-    quote: The verifier implements a variant of SHRINCS, a compact hash-based post-quantum signature scheme developed by Blockstream Research specifically
-      for blockchain use cases.
+    quote: The verifier implements a variant of SHRINCS, a compact hash-based post-quantum signature scheme developed by Blockstream Research specifically for blockchain use cases.
     id: signatures-1
   - url: https://blockstream.com/quantum
     title: 'Blockstream: Bitcoin and quantum computing'
@@ -74,8 +73,7 @@ scopes:
       - role: local
         capability: signatures
         status: pq-opt-in
-        note: Blockstream reported a post-quantum-signed Liquid mainnet transaction on March 3, 2026. The signature check belongs to the chosen spending
-          contract. Federation signing and ordinary spend paths have a separate scope.
+        note: Blockstream reported a post-quantum-signed Liquid mainnet transaction on March 3, 2026. The signature check belongs to the chosen spending contract. Federation signing and ordinary spend paths have a separate scope.
         basis: primary
         since_version: null
         algorithm: SHRINCS (Simplicity contracts)

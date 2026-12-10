@@ -19,21 +19,21 @@ vendor: "Cloudflare"
 parent: "cloudflare"
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "pq-default"
+  status: pq-default
   since_version: null
-  algorithm: "X25519MLKEM768"
-  note: "Earlier catalog scope and release details include MASQUE."
+  algorithm: X25519MLKEM768
+  note: Earlier catalog scope and release details include MASQUE.
   sources:
-    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-and-zero-trust/"
-      title: "Post-quantum cryptography in Cloudflare One · Cloudflare SSL/TLS docs"
+    - url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-and-zero-trust/
+      title: Post-quantum cryptography in Cloudflare One · Cloudflare SSL/TLS docs
       published: null
-      accessed: "2026-12-03"
-      quote: "using TLS 1.3 with hybrid ML-KEM."
-    - url: "https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/"
-      title: "Device client settings · Cloudflare One docs"
+      accessed: 2026-12-03
+      quote: using TLS 1.3 with hybrid ML-KEM.
+    - url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/
+      title: Device client settings · Cloudflare One docs
       published: null
-      accessed: "2026-12-03"
-      quote: "MASQUE: (default) Establishes an HTTP/3 connection to Cloudflare."
+      accessed: 2026-12-09
+      quote: (default) Establishes an HTTP/3 connection to Cloudflare.
 signatures:
   status: "not-pq"
   since_version: null
@@ -46,7 +46,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Signatures Not yet"
 summary: "Use the MASQUE device tunnel and check for profiles pinned to WireGuard."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "shared"
 responsibility_note: "Cloudflare supplies MASQUE support. The customer manages device profiles and the selected tunnel protocol."
@@ -67,19 +67,19 @@ scope_sources:
   - url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-and-zero-trust/
     title: Post-quantum cryptography in Cloudflare One · Cloudflare SSL/TLS docs
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: using TLS 1.3 with hybrid ML-KEM.
     id: key-exchange-1
   - url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/
     title: Device client settings · Cloudflare One docs
     published: null
-    accessed: '2026-12-03'
-    quote: 'MASQUE: (default) Establishes an HTTP/3 connection to Cloudflare.'
+    accessed: 2026-12-09
+    quote: (default) Establishes an HTTP/3 connection to Cloudflare.
     id: key-exchange-2
   - url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
     title: PQC in Cloudflare products · Cloudflare SSL/TLS docs
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Signatures Not yet
     id: signatures-1
 scopes:

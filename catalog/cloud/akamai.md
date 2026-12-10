@@ -41,7 +41,7 @@ signatures:
   note: "No verified post-quantum signing status for this scope."
   sources: []
 summary: "Akamai defaults to hybrid key exchange at eligible viewer endpoints. Enable the origin behavior separately."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "techdocs.akamai.com"
@@ -71,18 +71,18 @@ statements:
     quote: "Post Quantum Cryptography (PQC) Client to Edge is enabled by default for all Enhanced TLS and Standard TLS hostnames."
 headline_scope: provider-portfolio
 scopes:
-- id: provider-portfolio
-  label: Akamai product portfolio
-  operation: provider-portfolio
-  plane: data
-  applies_when: The provider’s cataloged products have individually assessed operations.
-  roles: []
-  role_coverage: unreviewed
-  claims: []
-  dependency_review:
-    key_exchange: unreviewed
-    signatures: unreviewed
-  requirements: []
+  - id: provider-portfolio
+    label: Akamai product portfolio
+    operation: provider-portfolio
+    plane: data
+    applies_when: The provider’s cataloged products have individually assessed operations.
+    roles: []
+    role_coverage: unreviewed
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Akamai defaults to hybrid key exchange at eligible viewer endpoints. Enable the origin behavior separately.

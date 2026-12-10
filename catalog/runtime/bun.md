@@ -56,7 +56,7 @@ signatures:
   note: "The release’s TLS signature selection and matching credentials were not established."
   sources: []
 summary: "Check the TLS handshake independently of Bun’s WebCrypto methods."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: tls
 scope_sources:

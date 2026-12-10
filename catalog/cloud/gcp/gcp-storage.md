@@ -46,7 +46,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Signature type: ecdsa_secp256r1_sha256"
 summary: "Offer the hybrid group to storage.googleapis.com and verify the session for your client."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "observed"
 responsibility: "provider-managed"
 check:

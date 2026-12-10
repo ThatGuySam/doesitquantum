@@ -51,7 +51,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Each message is individually signed with ECDSA"
 summary: "Compatible iMessage device pairs use PQ3 for initial key establishment and periodic rekeying."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "security.apple.com"

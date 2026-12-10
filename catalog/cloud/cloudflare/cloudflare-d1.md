@@ -46,7 +46,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Signatures Not yet"
 summary: "Use the binding and ask for D1-specific evidence before making a database transport claim."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
 docs_url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
@@ -65,8 +65,7 @@ scope_sources:
     title: PQC in Cloudflare products
     published: null
     accessed: '2026-12-03'
-    quote: When a Worker fetches data from a backend storage service (D1, KV, Durable Objects, R2, Workers AI, Hyperdrive, and similar), that connection
-      is governed by the Cloudflare internal network section.
+    quote: When a Worker fetches data from a backend storage service (D1, KV, Durable Objects, R2, Workers AI, Hyperdrive, and similar), that connection is governed by the Cloudflare internal network section.
     id: key-exchange-1
   - url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/#cloudflare-internal-network
     title: Cloudflare internal network

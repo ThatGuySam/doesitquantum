@@ -36,7 +36,7 @@ signatures:
   note: "No verified post-quantum signing status for this scope."
   sources: []
 summary: "Use Go 1.24+, JDK 27+, Node 22.20 or 24.9+ on those release lines, or Python linked to PQ-capable OpenSSL."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "customer-configured"
 docs_url: "https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html"

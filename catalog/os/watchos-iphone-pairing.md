@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "each device generates random Ed25519 public-private key pairs"
 summary: "Pairing an Apple Watch running watchOS 26 or later with an iPhone on iOS 26 or later uses hybrid key exchange automatically."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: device-pairing
 scope_sources:

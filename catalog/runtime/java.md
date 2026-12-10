@@ -66,7 +66,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Provide ML-DSA implementations of the KeyPairGenerator, Signature, and KeyFactory APIs"
 summary: "Check the JSSE provider, named groups and JDK update line."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "www.oracle.com"

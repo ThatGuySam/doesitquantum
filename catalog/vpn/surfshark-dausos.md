@@ -46,7 +46,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Built-in ML-DSA root certificates are used to verify the server’s identity."
 summary: "Dausos uses hybrid key exchange and post-quantum server authentication for its VPN tunnel."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "surfshark.com"
@@ -96,8 +96,7 @@ scopes:
       - role: client
         capability: key_exchange
         status: pq-default
-        note: These properties apply when Dausos is the active protocol. The macOS app’s Automatic mode can choose Dausos or another protocol depending
-          on the network.
+        note: These properties apply when Dausos is the active protocol. The macOS app’s Automatic mode can choose Dausos or another protocol depending on the network.
         basis: primary
         since_version: null
         algorithm: X25519 + ML-KEM
@@ -116,8 +115,7 @@ scopes:
       - role: server
         capability: key_exchange
         status: pq-default
-        note: These properties apply when Dausos is the active protocol. The macOS app’s Automatic mode can choose Dausos or another protocol depending
-          on the network.
+        note: These properties apply when Dausos is the active protocol. The macOS app’s Automatic mode can choose Dausos or another protocol depending on the network.
         basis: primary
         since_version: null
         algorithm: X25519 + ML-KEM

@@ -46,7 +46,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "signed by the Identity Key"
 summary: "For message confidentiality use WhatsApp’s published session setup, independently of Meta edge TLS."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: messaging
 scope_sources:

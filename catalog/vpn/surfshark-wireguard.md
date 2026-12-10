@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "ML-DSA — secures authentication."
 summary: "Surfshark reports that its WireGuard connections on iOS and macOS use post-quantum key exchange and verify the VPN server with a post-quantum signature."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "surfshark.com"

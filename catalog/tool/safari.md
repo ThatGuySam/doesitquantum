@@ -41,7 +41,7 @@ signatures:
   note: "The release’s TLS signature selection and matching credentials were not established."
   sources: []
 summary: "Check the underlying OS when Safari and macOS carry different version numbers."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "support.apple.com"

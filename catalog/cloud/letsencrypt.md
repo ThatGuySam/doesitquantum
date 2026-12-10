@@ -46,7 +46,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Key type: RSA 4096"
 summary: "Let’s Encrypt is aiming for general availability of Merkle Tree Certificates in early February 2027."
-last_verified: "2026-12-06"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "letsencrypt.org"
@@ -76,61 +76,61 @@ statements:
     target_date: "2027"
 headline_scope: certificate-signing
 scope_sources:
-- url: https://letsencrypt.org/2026/06/03/pq-certs
-  title: A Post-Quantum Future for Let's Encrypt - Let's Encrypt
-  published: '2026-06-03'
-  accessed: '2026-12-03'
-  quote: the ACME protocol our subscribers use to obtain certificates
-  id: key-exchange-1
-- url: https://letsencrypt.org/2026/06/03/pq-certs
-  title: A Post-Quantum Future for Let's Encrypt - Let's Encrypt
-  published: '2026-06-03'
-  accessed: '2026-12-03'
-  quote: We are targeting late 2026 for a staging environment that issues MTCs, and 2027 for a production-ready environment.
-  id: signatures-1
-- url: https://letsencrypt.org/certificates/
-  title: Chains of Trust - Let's Encrypt
-  published: null
-  accessed: '2026-12-03'
-  quote: 'Key type: RSA 4096'
-  id: signatures-2
+  - url: https://letsencrypt.org/2026/06/03/pq-certs
+    title: A Post-Quantum Future for Let's Encrypt - Let's Encrypt
+    published: '2026-06-03'
+    accessed: '2026-12-03'
+    quote: the ACME protocol our subscribers use to obtain certificates
+    id: key-exchange-1
+  - url: https://letsencrypt.org/2026/06/03/pq-certs
+    title: A Post-Quantum Future for Let's Encrypt - Let's Encrypt
+    published: '2026-06-03'
+    accessed: '2026-12-03'
+    quote: We are targeting late 2026 for a staging environment that issues MTCs, and 2027 for a production-ready environment.
+    id: signatures-1
+  - url: https://letsencrypt.org/certificates/
+    title: Chains of Trust - Let's Encrypt
+    published: null
+    accessed: '2026-12-03'
+    quote: 'Key type: RSA 4096'
+    id: signatures-2
 scopes:
-- id: certificate-signing
-  label: ACME public certificate signing
-  operation: certificate-signing
-  plane: data
-  applies_when: Let’s Encrypt is aiming for general availability of Merkle Tree Certificates in early February 2027.
-  roles:
-  - server
-  role_coverage: complete
-  role_source_refs:
-  - key-exchange-1
-  - signatures-1
-  - signatures-2
-  claims:
-  - role: server
-    capability: key_exchange
-    status: not-applicable
-    note: This entry covers only the named cryptographic operation.
-    basis: primary
-    since_version: null
-    algorithm: null
-    source_refs:
-    - key-exchange-1
-  - role: server
-    capability: signatures
-    status: not-pq
-    note: Let’s Encrypt is aiming for general availability of Merkle Tree Certificates in early February 2027.
-    basis: primary
-    since_version: null
-    algorithm: RSA / ECDSA
-    source_refs:
-    - signatures-1
-    - signatures-2
-  dependency_review:
-    key_exchange: unreviewed
-    signatures: unreviewed
-  requirements: []
+  - id: certificate-signing
+    label: ACME public certificate signing
+    operation: certificate-signing
+    plane: data
+    applies_when: Let’s Encrypt is aiming for general availability of Merkle Tree Certificates in early February 2027.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: server
+        capability: key_exchange
+        status: not-applicable
+        note: This entry covers only the named cryptographic operation.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - key-exchange-1
+      - role: server
+        capability: signatures
+        status: not-pq
+        note: Let’s Encrypt is aiming for general availability of Merkle Tree Certificates in early February 2027.
+        basis: primary
+        since_version: null
+        algorithm: RSA / ECDSA
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Let’s Encrypt is aiming for general availability of Merkle Tree Certificates in early February 2027.

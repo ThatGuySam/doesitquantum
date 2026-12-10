@@ -56,7 +56,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "crypto/tls now supports ML-DSA signatures in TLS 1.3"
 summary: "Read the toolchain version in the running Go binary."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "go.dev"

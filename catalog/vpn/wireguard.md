@@ -51,7 +51,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s"
 summary: "A securely provisioned 256-bit PSK supplements the stock Curve25519 handshake."
-last_verified: "2026-12-08"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "git.zx2c4.com"

@@ -19,7 +19,7 @@ vendor: "Bitget Wallet"
 parent: null
 uses_public_key_crypto: "yes"
 summary: "Bitget Wallet follows the chosen network's signing rules. Its ordinary Ethereum account path uses secp256k1 ECDSA."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "unknown"
@@ -62,8 +62,7 @@ scopes:
     label: Bitget Wallet Ethereum account signing
     operation: wallet-signing
     plane: at-rest
-    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections
-      are separate.
+    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections are separate.
     roles:
       - local
     role_coverage: complete
@@ -74,8 +73,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-pq
-        note: This covers the documented EVM wallet path for ordinary Ethereum accounts. Bitget documents separate key management for seed-phrase and social-login
-          accounts.
+        note: This covers the documented EVM wallet path for ordinary Ethereum accounts. Bitget documents separate key management for seed-phrase and social-login accounts.
         basis: primary
         since_version: null
         algorithm: ECDSA (secp256k1)

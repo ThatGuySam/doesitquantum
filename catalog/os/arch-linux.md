@@ -61,7 +61,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,"
 summary: "The rolling x86_64 core repository pairs OpenSSL 4.1.1-1 with OpenSSH 10.6p2-1."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: tls
 scope_sources:

@@ -44,7 +44,7 @@ signatures:
       accessed: 2026-12-03
       quote: post-quantum digital signatures using the Module-Lattice-Based Digital Signature Standard
 summary: The 2023.12.20261021 package snapshot pairs OpenSSL 3.5.8 with OpenSSH 9.9p1.
-last_verified: 2026-12-08
+last_verified: 2026-12-09
 confidence: primary
 statement_hosts:
   - docs.aws.amazon.com

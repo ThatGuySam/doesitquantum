@@ -46,7 +46,7 @@ signatures:
       accessed: "2026-12-03"
       quote: ".NET 10 includes support for three new asymmetric algorithms: ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FIPS 205)."
 summary: "Check both the OS TLS provider and the PQ API’s IsSupported property."
-last_verified: "2026-12-08"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "learn.microsoft.com"

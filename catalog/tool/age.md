@@ -51,7 +51,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "HMAC-SHA-256"
 summary: "Use age-inspect to check existing ciphertext and re-encrypt files for new PQ recipients."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "age-encryption.org"

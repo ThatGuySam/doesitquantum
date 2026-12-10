@@ -5,7 +5,7 @@ description_source: https://github.com/MystenLabs/ts-sdks/blob/main/packages/doc
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null
-status_changed: 2026-12-03
+status_changed: 2026-12-09
 applicability:
   value: applicable
   reason_code: direct
@@ -18,8 +18,8 @@ ecosystem: "crypto"
 vendor: null
 parent: null
 uses_public_key_crypto: "yes"
-summary: "Sui's ordinary transaction authorization includes Ed25519, secp256k1 and secp256r1."
-last_verified: "2026-12-03"
+summary: "Sui mainnet accepts optional ML-DSA-65 account signatures from protocol version 145. Ed25519 and ECDSA remain available for ordinary accounts."
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "not-applicable"
@@ -28,35 +28,46 @@ key_exchange:
   note: "This field covers the ledger itself. Peer transport is outside the rating."
   sources: []
 signatures:
-  status: "not-pq"
-  since_version: null
-  algorithm: "Ed25519, ECDSA (secp256k1 and secp256r1)"
-  note: "Sui reports native ML-DSA-65 accounts on testnet. Mainnet account authentication is targeted for Q1 2027 and mainnet quantum-safe vaults for the first half of 2027. The rating covers native mainnet account signatures."
+  status: pq-opt-in
+  since_version: protocol version 145
+  algorithm: ML-DSA-65 (optional), Ed25519, ECDSA (secp256k1 and secp256r1)
+  note: Sui mainnet accepts optional ML-DSA-65 account signatures from protocol version 145. On December 9, 2026 Sui's public GraphQL endpoint reported mainnet at protocol version 145 with the mldsa65_auth feature flag enabled. New addresses can use an ML-DSA-65 key, and existing addresses can move to one through address aliases. Ed25519 and ECDSA remain available and accounts are not switched automatically. Validator protocol keys stay BLS12-381 and network keys stay Ed25519; post-quantum validator keys are a separate effort. Sui targets mainnet quantum-safe vaults for the first half of 2027.
   sources:
-    - url: "https://github.com/MystenLabs/ts-sdks/blob/main/packages/docs/content/sui/cryptography/keypairs.mdx"
+    - url: https://docs.sui.io/develop/transactions/transaction-auth/post-quantum-signatures
+      title: "Sui Documentation: Post-Quantum Signatures"
+      published: null
+      accessed: 2026-12-09
+      quote: Devnet and Testnet accept ML-DSA-65 signatures. Mainnet accepts them from protocol version 145.
+    - url: https://github.com/MystenLabs/ts-sdks/blob/main/packages/docs/content/sui/cryptography/keypairs.mdx
       title: "Mysten Labs: Sui SDK keypairs"
       published: null
-      accessed: "2026-12-03"
-      quote: "To use the Ed25519 scheme"
-    - url: "https://www.sui.io/blog/making-sui-quantum-ready"
+      accessed: 2026-12-09
+      quote: to use the Ed25519 scheme
+    - url: https://www.sui.io/blog/making-sui-quantum-ready
       title: "Sui: Making Sui Quantum Ready"
-      published: "2026-08-06"
-      accessed: "2026-12-03"
-      quote: "native account authentication on Mainnet is targeted for Q1 2027."
+      published: 2026-08-06
+      accessed: 2026-12-09
+      quote: quantum-safe vaults are targeted for Mainnet in H1 2027
 headline_scope: transaction-signing
 scope_sources:
-  - url: https://github.com/MystenLabs/ts-sdks/blob/main/packages/docs/content/sui/cryptography/keypairs.mdx
-    title: 'Mysten Labs: Sui SDK keypairs'
+  - url: https://docs.sui.io/develop/transactions/transaction-auth/post-quantum-signatures
+    title: "Sui Documentation: Post-Quantum Signatures"
     published: null
-    accessed: '2026-12-03'
-    quote: To use the Ed25519 scheme
+    accessed: 2026-12-09
+    quote: Devnet and Testnet accept ML-DSA-65 signatures. Mainnet accepts them from protocol version 145.
     id: signatures-1
-  - url: https://www.sui.io/blog/making-sui-quantum-ready
-    title: 'Sui: Making Sui Quantum Ready'
-    published: '2026-08-06'
-    accessed: '2026-12-03'
-    quote: native account authentication on Mainnet is targeted for Q1 2027.
+  - url: https://github.com/MystenLabs/ts-sdks/blob/main/packages/docs/content/sui/cryptography/keypairs.mdx
+    title: "Mysten Labs: Sui SDK keypairs"
+    published: null
+    accessed: 2026-12-09
+    quote: to use the Ed25519 scheme
     id: signatures-2
+  - url: https://www.sui.io/blog/making-sui-quantum-ready
+    title: "Sui: Making Sui Quantum Ready"
+    published: 2026-08-06
+    accessed: 2026-12-09
+    quote: quantum-safe vaults are targeted for Mainnet in H1 2027
+    id: signatures-3
 scopes:
   - id: transaction-signing
     label: Sui ordinary account authorization
@@ -72,12 +83,11 @@ scopes:
     claims:
       - role: local
         capability: signatures
-        status: not-pq
-        note: Sui reports native ML-DSA-65 accounts on testnet. Mainnet account authentication is targeted for Q1 2027 and mainnet quantum-safe vaults for
-          the first half of 2027. The rating covers native mainnet account signatures.
+        status: pq-opt-in
+        note: Sui mainnet accepts optional ML-DSA-65 account signatures from protocol version 145. On December 9, 2026 Sui's public GraphQL endpoint reported mainnet at protocol version 145 with the mldsa65_auth feature flag enabled. New addresses can use an ML-DSA-65 key, and existing addresses can move to one through address aliases. Ed25519 and ECDSA remain available and accounts are not switched automatically. Validator protocol keys stay BLS12-381 and network keys stay Ed25519; post-quantum validator keys are a separate effort. Sui targets mainnet quantum-safe vaults for the first half of 2027.
         basis: primary
-        since_version: null
-        algorithm: Ed25519, ECDSA (secp256k1 and secp256r1)
+        since_version: protocol version 145
+        algorithm: ML-DSA-65 (optional), Ed25519, ECDSA (secp256k1 and secp256r1)
         source_refs:
           - signatures-1
           - signatures-2

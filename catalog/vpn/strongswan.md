@@ -2,10 +2,10 @@
 schema_version: 3
 description: strongSwan implements IPsec VPNs and the IKE protocols.
 description_source: https://github.com/strongswan/strongswan
-latest_known_version: 6.1.0
-latest_known_version_source: https://api.github.com/repos/strongswan/strongswan/releases/latest
-latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+latest_known_version: 6.2.0
+latest_known_version_source: https://www.strongswan.org/download.html
+latest_known_version_checked: 2026-12-09
+status_changed: 2026-12-09
 applicability:
   value: applicable
   reason_code: direct
@@ -30,23 +30,23 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "x25519-ke1_mlkem768 adds ML-KEM-768 as additional key exchange method"
 signatures:
-  status: "unknown"
-  since_version: null
-  algorithm: null
-  note: "Current stable is 6.1.0; development NEWS lists ML-DSA for 6.2.0."
+  status: pq-opt-in
+  since_version: 6.2.0
+  algorithm: ML-DSA; RFC 10073 composite ML-DSA with Ed25519/ECDSA
+  note: strongSwan 6.2.0 (2026-12-07) authenticates IKEv2 with ML-DSA certificates via the botan, ml, openssl (OpenSSL 3.5+ or AWS-LC 5.6.0+), pkcs11 and wolfssl plugins; the compsigs plugin adds composite signatures. Both peers need ML-DSA certificates, and charon.max_packet may need raising.
   sources:
-    - url: "https://www.strongswan.org/download.html"
-      title: "strongSwan - Download"
-      published: null
-      accessed: "2026-12-03"
-      quote: "Current Release Version: 6.1.0"
-    - url: "https://raw.githubusercontent.com/strongswan/strongswan/master/NEWS"
-      title: "raw.githubusercontent.com/strongswan/strongswan/master/NEWS"
-      published: null
-      accessed: "2026-12-03"
-      quote: "Added support for ML-DSA via the botan, ml, openssl, pkcs11 and wolfssl plugins."
-summary: "Check the IKE proposal, loaded plugins and certificate authentication separately."
-last_verified: "2026-12-03"
+    - url: https://www.strongswan.org/blog/2026/12/07/strongswan-6.2.0-released.html
+      title: strongSwan 6.2.0 Released
+      published: 2026-12-07
+      accessed: 2026-12-09
+      quote: Support for ML-DSA (FIPS 204) has been added for X.509 certificates and IKEv2 authentication
+    - url: https://raw.githubusercontent.com/strongswan/strongswan/6.2.0/NEWS
+      title: strongSwan 6.2.0 NEWS
+      published: 2026-12-07
+      accessed: 2026-12-09
+      quote: Added support for ML-DSA via the botan, ml, openssl, pkcs11 and wolfssl plugins.
+summary: "strongSwan supports ML-KEM in IKEv2 since 6.0.0 and ML-DSA certificate authentication since 6.2.0; both need explicit configuration on both peers."
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "www.strongswan.org"
@@ -70,34 +70,34 @@ headline_scope: ikev2
 scope_sources:
   - url: https://www.strongswan.org/blog/2024/12/03/strongswan-6.0.0-released.html
     title: strongSwan - strongSwan 6.0.0 Released
-    published: '2024-12-03'
-    accessed: '2026-12-03'
+    published: 2024-12-03
+    accessed: 2026-12-03
     quote: x25519-ke1_mlkem768 adds ML-KEM-768 as additional key exchange method
     id: key-exchange-1
-  - url: https://www.strongswan.org/download.html
-    title: strongSwan - Download
-    published: null
-    accessed: '2026-12-03'
-    quote: 'Current Release Version: 6.1.0'
-    id: signatures-1
-  - url: https://raw.githubusercontent.com/strongswan/strongswan/master/NEWS
-    title: raw.githubusercontent.com/strongswan/strongswan/master/NEWS
-    published: null
-    accessed: '2026-12-03'
+  - id: signatures-1
+    url: https://www.strongswan.org/blog/2026/12/07/strongswan-6.2.0-released.html
+    title: strongSwan 6.2.0 Released
+    published: 2026-12-07
+    accessed: 2026-12-09
+    quote: Support for ML-DSA (FIPS 204) has been added for X.509 certificates and IKEv2 authentication
+  - id: signatures-2
+    url: https://raw.githubusercontent.com/strongswan/strongswan/6.2.0/NEWS
+    title: strongSwan 6.2.0 NEWS
+    published: 2026-12-07
+    accessed: 2026-12-09
     quote: Added support for ML-DSA via the botan, ml, openssl, pkcs11 and wolfssl plugins.
-    id: signatures-2
   - id: ike-providers
     url: https://docs.strongswan.org/docs/6.0/news/whatsNew.html
     title: strongSwan 6.0 cryptographic plugins
     quote: ML-KEM is also supported via Botan
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
   - id: ike-provider-table
     url: https://docs.strongswan.org/docs/latest/config/proposals.html
     title: strongSwan IKE provider table
     quote: OpenSSL or AWS-LC crypto library
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
 scopes:
   - id: ikev2
     label: strongSwan IKEv2 additional ML-KEM exchange
@@ -123,6 +123,16 @@ scopes:
         algorithm: ML-KEM plus classical IKEv2 KE
         source_refs:
           - key-exchange-1
+      - role: peer
+        capability: signatures
+        status: pq-opt-in
+        note: Configure ML-DSA (or composite) certificates and IKEv2 public-key authentication with a capable plugin on both gateways.
+        basis: primary
+        since_version: 6.2.0
+        algorithm: ML-DSA
+        source_refs:
+          - signatures-1
+          - signatures-2
     dependency_review:
       key_exchange: partial
       signatures: unreviewed

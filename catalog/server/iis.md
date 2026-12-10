@@ -56,7 +56,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "X.509 certificates using ML-DSA"
 summary: "Check the Windows build, Schannel policy and HTTP.sys certificate binding."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "techcommunity.microsoft.com"

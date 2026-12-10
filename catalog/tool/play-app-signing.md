@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "automatically enrolled in quantum-ready, hybrid signing with Google-generated keys."
 summary: "Google Play automatically signs new apps with a hybrid key. Android 17 and later verify the hybrid APK signature."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: code-signing
 scope_sources:
@@ -82,8 +82,7 @@ scopes:
       - role: server
         capability: signatures
         status: pq-default
-        note: New apps using the default Google-generated keys receive APK Signature Scheme v3.2. Existing apps require an upgrade. Earlier Android versions
-          verify the classical signature.
+        note: New apps using the default Google-generated keys receive APK Signature Scheme v3.2. Existing apps require an upgrade. Earlier Android versions verify the classical signature.
         basis: primary
         since_version: Android 17 (verification)
         algorithm: RSA-4096 + ML-DSA-65

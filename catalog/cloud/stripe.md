@@ -19,34 +19,34 @@ vendor: "Stripe"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "API Tracker recorded a fallback TLS 1.3 handshake with X25519 at api.stripe.com after its December 5, 2026 hybrid-group probes. Support for hybrid key exchange and the default for compatible clients remain unverified."
+  note: API Tracker recorded a fallback TLS 1.3 handshake with X25519 at api.stripe.com after its December 5, 2026 hybrid-group probes. Support for hybrid key exchange and the default for compatible clients remain unverified.
   sources:
-    - url: "https://docs.stripe.com/api"
-      title: "Stripe API reference"
+    - url: https://docs.stripe.com/api
+      title: Stripe API reference
       published: null
-      accessed: "2026-12-03"
-      quote: "Make all API requests over HTTPS."
+      accessed: 2026-12-09
+      quote: Make all API requests over HTTPS
     - url: https://apitracker.io/research/post-quantum/archive/2026-12-05/apis.csv
-      title: "API Tracker by Apideck · 2026-12-05 CSV"
-      published: "2026-12-05"
-      accessed: "2026-12-05"
-      quote: "29,Stripe,stripe,api.stripe.com,classical,TLSv1.3,X25519,RSA-2048,,2026-12-05"
+      title: API Tracker by Apideck · 2026-12-05 CSV
+      published: 2026-12-05
+      accessed: 2026-12-05
+      quote: 29,Stripe,stripe,api.stripe.com,classical,TLSv1.3,X25519,RSA-2048,,2026-12-05
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Stripe’s API documentation gives no certificate signature policy. The inherited claim lacks a reproducible transcript."
+  note: Stripe’s API documentation gives no certificate signature policy. The inherited claim lacks a reproducible transcript.
   sources:
-    - url: "https://docs.stripe.com/api"
-      title: "Stripe API reference"
+    - url: https://docs.stripe.com/api
+      title: Stripe API reference
       published: null
-      accessed: "2026-12-03"
-      quote: "Make all API requests over HTTPS."
+      accessed: 2026-12-09
+      quote: Make all API requests over HTTPS
 summary: "A December 5 sample used classical X25519. Stripe expects to support post-quantum key exchange for compatible clients by December 31, 2026."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
 check:
@@ -98,48 +98,48 @@ statements:
     quote: "Stripe expects to support post-quantum key exchange algorithms for compatible clients across our customer-facing dashboard and API by December 31, 2026."
 headline_scope: tls
 scope_sources:
-- url: https://docs.stripe.com/api
-  title: Stripe API reference
-  published: null
-  accessed: '2026-12-03'
-  quote: Make all API requests over HTTPS.
-  id: key-exchange-1
-- url: https://docs.stripe.com/api
-  title: Stripe API reference
-  published: null
-  accessed: '2026-12-03'
-  quote: Make all API requests over HTTPS.
-  id: signatures-1
-- url: https://apitracker.io/research/post-quantum/archive/2026-12-05/apis.csv
-  title: "API Tracker by Apideck · 2026-12-05 CSV"
-  published: "2026-12-05"
-  accessed: "2026-12-05"
-  quote: "29,Stripe,stripe,api.stripe.com,classical,TLSv1.3,X25519,RSA-2048,,2026-12-05"
-  id: apideck-2026-12-05
+  - url: https://docs.stripe.com/api
+    title: Stripe API reference
+    published: null
+    accessed: 2026-12-09
+    quote: Make all API requests over HTTPS
+    id: key-exchange-1
+  - url: https://docs.stripe.com/api
+    title: Stripe API reference
+    published: null
+    accessed: 2026-12-09
+    quote: Make all API requests over HTTPS
+    id: signatures-1
+  - url: https://apitracker.io/research/post-quantum/archive/2026-12-05/apis.csv
+    title: API Tracker by Apideck · 2026-12-05 CSV
+    published: 2026-12-05
+    accessed: 2026-12-05
+    quote: 29,Stripe,stripe,api.stripe.com,classical,TLSv1.3,X25519,RSA-2048,,2026-12-05
+    id: apideck-2026-12-05
 scopes:
-- id: tls
-  label: Stripe public API HTTPS
-  operation: tls
-  plane: data
-  applies_when: TLS connections to api.stripe.com:443.
-  roles:
-  - server
-  role_coverage: complete
-  role_source_refs:
-  - key-exchange-1
-  - signatures-1
-  claims:
-  - role: server
-    capability: key_exchange
-    status: unknown
-    note: The December 5 sample used X25519. Hybrid availability and default negotiation remain unverified.
-    source_refs:
-    - key-exchange-1
-    - apideck-2026-12-05
-  dependency_review:
-    key_exchange: unreviewed
-    signatures: unreviewed
-  requirements: []
+  - id: tls
+    label: Stripe public API HTTPS
+    operation: tls
+    plane: data
+    applies_when: TLS connections to api.stripe.com:443.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+    claims:
+      - role: server
+        capability: key_exchange
+        status: unknown
+        note: The December 5 sample used X25519. Hybrid availability and default negotiation remain unverified.
+        source_refs:
+          - key-exchange-1
+          - apideck-2026-12-05
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 A December 5 sample used classical X25519. Stripe expects to support post-quantum key exchange for compatible clients by December 31, 2026.

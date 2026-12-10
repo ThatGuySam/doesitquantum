@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Keyless SSL connections that use RSA certificates negotiate up to TLS 1.2."
 summary: "Treat Keyless SSL as delegated TLS signing and verify supported keys on both sides."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "shared"
 responsibility_note: "Cloudflare operates the TLS edge. A separate key server performs signing."
@@ -58,45 +58,45 @@ statements:
     quote: "Keyless SSL supports TLS 1.3 for ECDSA certificates."
 headline_scope: signing
 scope_sources:
-- url: https://developers.cloudflare.com/ssl/keyless-ssl/
-  title: Cloudflare Keyless SSL limitations
-  published: null
-  accessed: '2026-12-03'
-  quote: TLS 1.3 is supported for Keyless SSL with ECDSA certificates.
-  id: signatures-1
-- url: https://developers.cloudflare.com/ssl/keyless-ssl/
-  title: Cloudflare Keyless SSL limitations
-  published: null
-  accessed: '2026-12-03'
-  quote: Keyless SSL connections that use RSA certificates negotiate up to TLS 1.2.
-  id: signatures-2
+  - url: https://developers.cloudflare.com/ssl/keyless-ssl/
+    title: Cloudflare Keyless SSL limitations
+    published: null
+    accessed: '2026-12-03'
+    quote: TLS 1.3 is supported for Keyless SSL with ECDSA certificates.
+    id: signatures-1
+  - url: https://developers.cloudflare.com/ssl/keyless-ssl/
+    title: Cloudflare Keyless SSL limitations
+    published: null
+    accessed: '2026-12-03'
+    quote: Keyless SSL connections that use RSA certificates negotiate up to TLS 1.2.
+    id: signatures-2
 scopes:
-- id: signing
-  label: Delegated Keyless SSL signing
-  operation: signing
-  plane: data
-  applies_when: The Keyless SSL key service signs for the edge. The TLS key exchange occurs on another leg.
-  roles:
-  - server
-  role_coverage: complete
-  role_source_refs:
-  - signatures-1
-  - signatures-2
-  claims:
-  - role: server
-    capability: signatures
-    status: not-pq
-    note: Cloudflare documents ECDSA for TLS 1.3 with Keyless certificates and RSA with up to TLS 1.2.
-    basis: primary
-    since_version: null
-    algorithm: ECDSA or RSA
-    source_refs:
-    - signatures-1
-    - signatures-2
-  dependency_review:
-    key_exchange: unreviewed
-    signatures: unreviewed
-  requirements: []
+  - id: signing
+    label: Delegated Keyless SSL signing
+    operation: signing
+    plane: data
+    applies_when: The Keyless SSL key service signs for the edge. The TLS key exchange occurs on another leg.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - signatures-1
+      - signatures-2
+    claims:
+      - role: server
+        capability: signatures
+        status: not-pq
+        note: Cloudflare documents ECDSA for TLS 1.3 with Keyless certificates and RSA with up to TLS 1.2.
+        basis: primary
+        since_version: null
+        algorithm: ECDSA or RSA
+        source_refs:
+          - signatures-1
+          - signatures-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
 Treat Keyless SSL as delegated TLS signing and verify supported keys on both sides.

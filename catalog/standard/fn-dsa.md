@@ -19,19 +19,19 @@ signatures:
   algorithm: FN-DSA (Falcon)
   note: NIST selected Falcon for FIPS 206. The standard is in development as of this review.
   sources:
-  - url: https://csrc.nist.gov/pqc-standardization
-    title: NIST Post-Quantum Cryptography Standardization
-    published: null
-    accessed: '2026-12-05'
-    quote: FALCON was also selected and will be published in FIPS 206 (in development).
+    - url: https://csrc.nist.gov/pqc-standardization
+      title: NIST Post-Quantum Cryptography Standardization
+      published: null
+      accessed: '2026-12-05'
+      quote: FALCON was also selected and will be published in FIPS 206 (in development).
 summary: Post-quantum algorithm
-last_verified: '2026-12-05'
+last_verified: '2026-12-09'
 confidence: primary
 description: A lattice-based digital signature algorithm derived from the Falcon submission.
 description_source: https://csrc.nist.gov/pqc-standardization
 latest_known_version: null
 latest_known_version_source: https://csrc.nist.gov/pqc-standardization
-latest_known_version_checked: '2026-12-05'
+latest_known_version_checked: '2026-12-09'
 status_changed: '2026-12-05'
 applicability:
   value: applicable

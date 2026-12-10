@@ -46,7 +46,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "The server is authenticated with a digital signature based on an RSA, DSA, ECDSA or Ed25519 public-key algorithm."
 summary: "New Tectia Quantum Safe Edition server installations enable hybrid SSH key exchange for clients that prefer a compatible hybrid algorithm."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "www.ssh.com"

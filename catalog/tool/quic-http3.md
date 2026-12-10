@@ -51,7 +51,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "0x0904,mldsa44,N"
 summary: "Check the QUIC TLS handshake separately from an HTTPS connection over TCP."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: quic
 scope_sources:

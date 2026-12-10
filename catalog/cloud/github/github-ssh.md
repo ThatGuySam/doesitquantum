@@ -46,7 +46,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "\"SHA256_ED25519\""
 summary: "Use a client that prefers hybrid key exchange and verify GitHub’s published classical host keys."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
 docs_url: "https://blog.github.com/changelog/2026-09-22-security-improvements-for-ssh/"

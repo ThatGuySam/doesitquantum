@@ -46,7 +46,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Stateless Hash-Based Digital Signatures (SLH-DSA), can be employed as authentication methods within the IKEv2 protocol"
 summary: "Select compatible additional key exchanges at both VPN gateways."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: ikev2
 scope_sources:

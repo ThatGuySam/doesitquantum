@@ -5,7 +5,7 @@ description_source: https://1password.com/password-manager/
 latest_known_version: 8.12.50-18 (macOS)
 latest_known_version_source: https://releases.1password.com/mac/
 latest_known_version_checked: 2026-12-09
-status_changed: 2026-12-03
+status_changed: 2026-12-09
 applicability:
   value: applicable
   reason_code: direct
@@ -30,13 +30,33 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "hybrid post-quantum key exchange (X25519MLKEM768) for all 1Password web application connections."
 signatures:
-  status: "unknown"
+  status: not-pq
   since_version: null
   algorithm: null
-  note: "The web-app TLS announcement does not establish PQ signatures for vaults or client updates."
-  sources: []
-summary: "Treat web transport and the stored vault as separate encryption layers."
-last_verified: "2026-12-03"
+  note: "Headline scope is web-app TLS: 1Password says publicly trusted PQ certificate authorities are not yet available, so its web server authentication stays classical. Separately, 1Password 8.12.44 and later create ML-DSA passkeys when the website (relying party) supports ML-DSA (creation not yet on iOS or the native macOS autofill extension), and hybrid ML-DSA/Ed25519 SSH signatures are targeted for Q1 2027."
+  sources:
+    - url: https://1password.com/blog/what-nsas-post-quantum-guidance-means-for-1password-customers
+      title: What NSA's post-quantum guidance means for 1Password customers
+      published: 2026-12-04
+      accessed: 2026-12-09
+      quote: Publicly trusted post-quantum certificate authorities aren’t available for the web yet.
+    - url: https://1password.com/blog/what-nsas-post-quantum-guidance-means-for-1password-customers
+      title: What NSA's post-quantum guidance means for 1Password customers
+      published: 2026-12-04
+      accessed: 2026-12-09
+      quote: We’re working on support for those signatures in 1Password, with a target of Q1 2027.
+    - url: https://1password.com/blog/post-quantum-passkeys
+      title: Launching post-quantum safe passkeys
+      published: 2026-10-20
+      accessed: 2026-12-09
+      quote: Starting on version 8.12.44, 1Password will support using the post-quantum safe algorithm, ML-DSA, for passkeys.
+    - url: https://1password.com/blog/post-quantum-passkeys
+      title: Launching post-quantum safe passkeys
+      published: 2026-10-20
+      accessed: 2026-12-09
+      quote: Remember that both sides have to understand the same algorithm, so we will only create these keys for websites that support ML-DSA for passkeys.
+summary: "Web-app TLS uses hybrid ML-KEM with classical certificates; passkeys use ML-DSA only on sites that support it (8.12.44+); SSH keys stay classical until the Q1 2027 target."
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "1password.com"

@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "HTTPS is the HTTP protocol over TLS/SSL. In Node.js this is implemented as a separate module."
 summary: "Use node:https or inspect the proxy that terminates TLS."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: http
 scope_sources:

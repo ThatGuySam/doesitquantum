@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "The CLI does not perform key exchange or verify signatures."
 summary: The CLI scans local files and can observe the algorithms a named server supports through Bun's TCP sockets. Both public-key capabilities are outside the probe's scope.
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: primary
 headline_scope: inspection
 scope_sources:
@@ -62,8 +62,7 @@ scopes:
     label: Local catalog and wire-offer inspection
     operation: inspection
     plane: data
-    applies_when: The CLI scans local files and can observe the algorithms a named server supports through Bun's TCP sockets. Both public-key capabilities
-      are outside the probe's scope.
+    applies_when: The CLI scans local files and can observe the algorithms a named server supports through Bun's TCP sockets. Both public-key capabilities are outside the probe's scope.
     roles:
       - local
     role_coverage: complete

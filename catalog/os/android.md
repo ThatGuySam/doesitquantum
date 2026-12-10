@@ -10,7 +10,7 @@ key_exchange:
   status: needs-info
   since_version: null
   algorithm: null
-  note: Android 16 initial BoringSSL source lists classical groups as defaults and implements a hybrid group separately. The installed Conscrypt module and application configuration determine which groups are offered.
+  note: "Android 16 initial BoringSSL source lists classical groups as defaults and implements a hybrid group separately. In the android-17.0.0_r2 source, BoringSSL's own default group list starts with X25519MLKEM768, but Conscrypt overrides it: when an app sets no named groups and jdk.tls.namedGroups is unset, Conscrypt sets X25519, P-256 and P-384, while accepting X25519MLKEM768 and MLKEM1024 when named explicitly. The Mainline Conscrypt module on a device can differ from the tagged source, and app TLS stacks (Cronet, OkHttp with its own provider) are separate."
   sources:
     - url: https://source.android.com/docs/core/ota/modular-system/conscrypt
       title: Conscrypt | Android OS core topics | Android Open Source Project
@@ -27,6 +27,21 @@ key_exchange:
       published: null
       accessed: 2026-12-03
       quote: "case SSL_GROUP_X25519_MLKEM768:"
+    - url: https://android.googlesource.com/platform/external/conscrypt/+/refs/tags/android-17.0.0_r2/common/src/main/java/org/conscrypt/NativeSsl.java?format=TEXT
+      title: Conscrypt NativeSsl.java (android-17.0.0_r2)
+      published: null
+      accessed: 2026-12-09
+      quote: toBoringSslGroups(new String[] {"X25519", "P-256", "P-384"});
+    - url: https://android.googlesource.com/platform/external/conscrypt/+/refs/tags/android-17.0.0_r2/common/src/main/java/org/conscrypt/NativeSsl.java?format=TEXT
+      title: Conscrypt NativeSsl.java (android-17.0.0_r2)
+      published: null
+      accessed: 2026-12-09
+      quote: 'case "X25519MLKEM768":'
+    - url: https://android.googlesource.com/platform/external/boringssl/+/refs/tags/android-17.0.0_r2/src/ssl/ssl_key_share.cc?format=TEXT
+      title: BoringSSL ssl_key_share.cc (android-17.0.0_r2)
+      published: null
+      accessed: 2026-12-09
+      quote: static const uint16_t kDefaultSupportedGroupIds[] = { SSL_GROUP_X25519_MLKEM768,
 signatures:
   status: unknown
   since_version: null
@@ -34,7 +49,7 @@ signatures:
   note: Default TLS certificate authentication for this OS release was not established.
   sources: []
 summary: Check the installed Conscrypt module and the TLS provider the application uses.
-last_verified: 2026-12-03
+last_verified: 2026-12-09
 confidence: primary
 headline_scope: tls
 scope_sources:
@@ -117,7 +132,7 @@ description: Android is an operating system for phones and other connected devic
 description_source: https://source.android.com/docs/setup/about
 latest_known_version: "17"
 latest_known_version_source: https://source.android.com/docs/setup/reference/build-numbers
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

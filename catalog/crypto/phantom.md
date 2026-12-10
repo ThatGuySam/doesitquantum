@@ -19,7 +19,7 @@ vendor: "Phantom"
 parent: null
 uses_public_key_crypto: "yes"
 summary: "Phantom follows each network's signature rules for ordinary accounts. Solana uses Ed25519 and Ethereum uses secp256k1 ECDSA."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "unknown"
@@ -73,8 +73,7 @@ scopes:
     label: Phantom Solana and Ethereum transaction signing
     operation: wallet-signing
     plane: at-rest
-    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections
-      are separate.
+    applies_when: Signing the named blockchain transaction with the wallet’s ordinary account or spending key. Device identity, backups and network connections are separate.
     roles:
       - local
     role_coverage: complete

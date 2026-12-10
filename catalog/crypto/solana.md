@@ -19,7 +19,7 @@ vendor: null
 parent: null
 uses_public_key_crypto: "yes"
 summary: "Solana uses Ed25519 for ordinary transactions. The optional Winternitz vault adds a separate signature check for vault spends."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "not-applicable"
@@ -28,46 +28,57 @@ key_exchange:
   note: "This field covers the ledger itself. Peer transport is outside the rating."
   sources: []
 signatures:
-  status: "pq-opt-in"
+  status: pq-opt-in
   since_version: null
-  algorithm: "Winternitz one-time signatures (vault), Ed25519 (native)"
-  note: "Blueshift reports that its optional Winternitz vault runs on mainnet as a program. Its withdrawal authorization is separate from the native Ed25519 transaction signature. On December 3, 2026 the Solana Foundation targeted Q1 2027 for a native recovery-key program and the end of 2027 for Quantumglow consensus activation."
+  algorithm: Winternitz one-time signatures (vault), Ed25519 (native)
+  note: Blueshift reports that its optional Winternitz vault runs on mainnet as a program. Its withdrawal authorization is separate from the native Ed25519 transaction signature. On December 3, 2026 the Solana Foundation targeted Q1 2027 for a native recovery-key program and the end of 2027 for Quantumglow consensus activation. On December 9, 2026 the Foundation announced a Post-Quantum Working Group and set March 31, 2027 as the target for post-quantum asset security on mainnet.
   sources:
-    - url: "https://solana.com/developers/docs/core/transactions/transaction-structure#signatures"
-      title: "Solana transaction structure"
+    - url: https://solana.com/developers/docs/core/transactions/transaction-structure#signatures
+      title: Solana transaction structure
       published: null
-      accessed: "2026-12-03"
-      quote: "is a 64-byte Ed25519 signature of the serialized"
-    - url: "https://blueshift.gg/research/quantum-proofing-solana"
+      accessed: 2026-12-03
+      quote: is a 64-byte Ed25519 signature of the serialized
+    - url: https://blueshift.gg/research/quantum-proofing-solana
       title: "Blueshift: Quantum-Proofing Solana"
-      published: "2026-04-27"
-      accessed: "2026-12-03"
-      quote: "The vault operates as a standard Solana program. No SIMDs, no validator upgrades, no governance votes. It works today, on mainnet"
-    - url: "https://solana.com/news/solana-is-going-post-quantum"
-      title: "Solana Foundation's post-quantum roadmap"
-      published: "2026-12-03"
-      accessed: "2026-12-03"
-      quote: "Quantumglow is planned to be live by the end of 2027."
+      published: 2026-04-27
+      accessed: 2026-12-03
+      quote: The vault operates as a standard Solana program. No SIMDs, no validator upgrades, no governance votes. It works today, on mainnet
+    - url: https://solana.com/news/solana-is-going-post-quantum
+      title: Solana Foundation's post-quantum roadmap
+      published: 2026-12-03
+      accessed: 2026-12-03
+      quote: Quantumglow is planned to be live by the end of 2027.
+    - url: https://solana.com/news/announcing-solanas-post-quantum-working-group
+      title: "Solana Foundation: Announcing Solana's Post-Quantum Working Group"
+      published: 2026-12-09
+      accessed: 2026-12-09
+      quote: targeting post-quantum asset security on mainnet by March 31, 2027, and post-quantum consensus on mainnet by the end of 2027.
 headline_scope: transaction-signing
 scope_sources:
   - url: https://solana.com/developers/docs/core/transactions/transaction-structure#signatures
     title: Solana transaction structure
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: is a 64-byte Ed25519 signature of the serialized
     id: signatures-1
   - url: https://blueshift.gg/research/quantum-proofing-solana
-    title: 'Blueshift: Quantum-Proofing Solana'
-    published: '2026-04-27'
-    accessed: '2026-12-03'
+    title: "Blueshift: Quantum-Proofing Solana"
+    published: 2026-04-27
+    accessed: 2026-12-03
     quote: The vault operates as a standard Solana program. No SIMDs, no validator upgrades, no governance votes. It works today, on mainnet
     id: signatures-2
   - url: https://solana.com/news/solana-is-going-post-quantum
     title: Solana Foundation's post-quantum roadmap
-    published: '2026-12-03'
-    accessed: '2026-12-03'
+    published: 2026-12-03
+    accessed: 2026-12-03
     quote: Quantumglow is planned to be live by the end of 2027.
     id: signatures-3
+  - url: https://solana.com/news/announcing-solanas-post-quantum-working-group
+    title: "Solana Foundation: Announcing Solana's Post-Quantum Working Group"
+    published: 2026-12-09
+    accessed: 2026-12-09
+    quote: targeting post-quantum asset security on mainnet by March 31, 2027, and post-quantum consensus on mainnet by the end of 2027.
+    id: signatures-4
 scopes:
   - id: transaction-signing
     label: Solana optional Winternitz vault verification
@@ -81,13 +92,12 @@ scopes:
       - signatures-1
       - signatures-2
       - signatures-3
+      - signatures-4
     claims:
       - role: local
         capability: signatures
         status: pq-opt-in
-        note: Blueshift reports that its optional Winternitz vault runs on mainnet as a program. Its withdrawal authorization is separate from the native
-          Ed25519 transaction signature. On December 3, 2026 the Solana Foundation targeted Q1 2027 for a native recovery-key program and the end of 2027
-          for Quantumglow consensus activation.
+        note: Blueshift reports that its optional Winternitz vault runs on mainnet as a program. Its withdrawal authorization is separate from the native Ed25519 transaction signature. On December 3, 2026 the Solana Foundation targeted Q1 2027 for a native recovery-key program and the end of 2027 for Quantumglow consensus activation. On December 9, 2026 the Foundation announced a Post-Quantum Working Group and set March 31, 2027 as the target for post-quantum asset security on mainnet.
         basis: primary
         since_version: null
         algorithm: Winternitz one-time signatures (vault), Ed25519 (native)
@@ -95,6 +105,7 @@ scopes:
           - signatures-1
           - signatures-2
           - signatures-3
+          - signatures-4
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -111,6 +122,7 @@ scopes:
       - signatures-1
       - signatures-2
       - signatures-3
+      - signatures-4
     claims:
       - role: local
         capability: signatures
@@ -121,6 +133,7 @@ scopes:
         algorithm: null
         source_refs:
           - signatures-1
+          - signatures-4
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

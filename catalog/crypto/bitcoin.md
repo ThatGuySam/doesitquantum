@@ -19,7 +19,7 @@ vendor: null
 parent: null
 uses_public_key_crypto: "yes"
 summary: "Bitcoin uses secp256k1 ECDSA and Taproot Schnorr signatures for transaction spending."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "not-applicable"
@@ -109,9 +109,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-pq
-        note: Legacy and SegWit v0 spends use ECDSA. Taproot uses Schnorr. BIP 360 (Pay-to-Merkle-Root, assigned December 2024) and BIP 361 (migration and
-          legacy signature sunset, assigned February 2026) were drafts on December 3, 2026. BIP 360 proposes removing the Taproot key path for the new output
-          type. BIP 361 depends on a future post-quantum output type.
+        note: Legacy and SegWit v0 spends use ECDSA. Taproot uses Schnorr. BIP 360 (Pay-to-Merkle-Root, assigned December 2024) and BIP 361 (migration and legacy signature sunset, assigned February 2026) were drafts on December 3, 2026. BIP 360 proposes removing the Taproot key path for the new output type. BIP 361 depends on a future post-quantum output type.
         basis: primary
         since_version: null
         algorithm: ECDSA and BIP 340 Schnorr (secp256k1)

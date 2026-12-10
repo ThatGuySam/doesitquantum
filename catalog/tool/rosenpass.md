@@ -19,42 +19,42 @@ vendor: "Rosenpass"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "pq-default"
+  status: pq-default
   since_version: null
-  algorithm: "Classic McEliece + Kyber"
-  note: "Install Rosenpass on both peers and exchange their public keys through a trusted channel. Post-quantum exchange is the daemon’s normal operation. A plain WireGuard installation requires this additional setup."
+  algorithm: Classic McEliece + Kyber
+  note: Install Rosenpass on both peers and exchange their public keys through a trusted channel. Post-quantum exchange is the daemon’s normal operation. A plain WireGuard installation requires this additional setup.
   sources:
-    - url: "https://rosenpass.eu/docs/"
-      title: "The Rosenpass tool"
+    - url: https://rosenpass.eu/docs/rosenpass-tool/
+      title: The Rosenpass tool
       published: null
-      accessed: "2026-12-03"
-      quote: "It uses two cryptographic methods, Classic McEliece and Kyber"
+      accessed: 2026-12-09
+      quote: It uses two cryptographic methods, Classic McEliece and Kyber
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
-  note: "The handshake authenticates both peers by possession of their static KEM private keys. It uses encapsulation for this step rather than a digital signature."
+  note: The handshake authenticates both peers by possession of their static KEM private keys. It uses encapsulation for this step rather than a digital signature.
   sources:
-    - url: "https://rosenpass.eu/whitepaper.pdf"
-      title: "Rosenpass protocol whitepaper, section 1"
+    - url: https://rosenpass.eu/whitepaper.pdf
+      title: Rosenpass protocol whitepaper, section 1
       published: null
-      accessed: "2026-12-03"
-      quote: "Authenticity is based on the security of Classic McEliece alone."
+      accessed: 2026-12-09
+      quote: Authenticity is based on the security of Classic McEliece alone.
 summary: "The Rosenpass daemon runs a post-quantum authenticated key exchange between configured peers. It can feed the resulting key to WireGuard or write it to a file."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: vpn
 scope_sources:
-  - url: https://rosenpass.eu/docs/
+  - url: https://rosenpass.eu/docs/rosenpass-tool/
     title: The Rosenpass tool
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-09
     quote: It uses two cryptographic methods, Classic McEliece and Kyber
     id: key-exchange-1
   - url: https://rosenpass.eu/whitepaper.pdf
     title: Rosenpass protocol whitepaper, section 1
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-09
     quote: Authenticity is based on the security of Classic McEliece alone.
     id: signatures-1
 scopes:
@@ -73,8 +73,7 @@ scopes:
       - role: peer
         capability: key_exchange
         status: pq-default
-        note: Install Rosenpass on both peers and exchange their public keys through a trusted channel. Post-quantum exchange is the daemon’s normal operation.
-          A plain WireGuard installation requires this additional setup.
+        note: Install Rosenpass on both peers and exchange their public keys through a trusted channel. Post-quantum exchange is the daemon’s normal operation. A plain WireGuard installation requires this additional setup.
         basis: primary
         since_version: null
         algorithm: Classic McEliece + Kyber
@@ -83,8 +82,7 @@ scopes:
       - role: peer
         capability: signatures
         status: not-applicable
-        note: The handshake authenticates both peers by possession of their static KEM private keys. It uses encapsulation for this step rather than a digital
-          signature.
+        note: The handshake authenticates both peers by possession of their static KEM private keys. It uses encapsulation for this step rather than a digital signature.
         basis: primary
         since_version: null
         algorithm: null

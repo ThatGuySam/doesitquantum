@@ -28,7 +28,7 @@ key_exchange:
       title: "PQC in Cloudflare products · Cloudflare SSL/TLS docs"
       published: null
       accessed: "2026-12-03"
-      quote: "Key agreement \u2705 X25519MLKEM768"
+      quote: "Key agreement ✅ X25519MLKEM768"
     - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/"
       title: "Post-quantum cryptography (PQC) · Cloudflare SSL/TLS docs"
       published: null
@@ -44,9 +44,9 @@ signatures:
       title: "PQC in Cloudflare products · Cloudflare SSL/TLS docs"
       published: null
       accessed: "2026-12-03"
-      quote: "Signatures \U0001F4DD Planned via Merkle Tree Certificates"
+      quote: "Signatures 📝 Planned via Merkle Tree Certificates"
 summary: "Use a modern TLS 1.3 client on a proxied hostname."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
 console_url: "https://dash.cloudflare.com/?to=/:account/:zone/ssl-tls/edge-certificates"

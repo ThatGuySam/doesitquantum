@@ -41,7 +41,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "enable hybrid post-quantum ssh-mldsa44-ed25519 signature algorithm"
 summary: "OpenSSH offers hybrid SSH key exchange by default from 9.0. Check the negotiated group and host key separately."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: ssh
 scope_sources:

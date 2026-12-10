@@ -26,11 +26,11 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 
 | Status | Headline | Key exchange | Signatures |
 | --- | ---: | ---: | ---: |
-| ✅ Post-quantum by default | 138 | 124 | 18 |
-| 🔶 Available with setup | 84 | 60 | 100 |
-| ❌ Not post-quantum | 101 | 69 | 143 |
+| ✅ Post-quantum by default | 137 | 123 | 18 |
+| 🔶 Available with setup | 87 | 62 | 105 |
+| ❌ Not post-quantum | 99 | 68 | 143 |
 | 🟠 Needs more info | 198 | 17 | 3 |
-| ❓ Unknown | 174 | 173 | 211 |
+| ❓ Unknown | 174 | 173 | 206 |
 | 🟡 Partly | 6 | — | — |
 
 - [Algorithms and standards](docs/catalog/standard.md) · 21

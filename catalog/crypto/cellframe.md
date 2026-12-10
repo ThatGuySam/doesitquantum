@@ -19,7 +19,7 @@ vendor: null
 parent: null
 uses_public_key_crypto: "yes"
 summary: "Cellframe documents CRYSTALS-Dilithium as its default digital signature scheme."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 key_exchange:
   status: "not-applicable"
@@ -73,8 +73,7 @@ scopes:
       - role: local
         capability: signatures
         status: pq-default
-        note: Cellframe's whitepaper names the pre-standardization scheme as its default. Its FAQ also documents an implementation of Falcon. This row covers
-          the network's documented signing default.
+        note: Cellframe's whitepaper names the pre-standardization scheme as its default. Its FAQ also documents an implementation of Falcon. This row covers the network's documented signing default.
         basis: primary
         since_version: null
         algorithm: CRYSTALS-Dilithium

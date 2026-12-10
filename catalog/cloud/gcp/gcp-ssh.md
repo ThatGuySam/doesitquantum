@@ -36,7 +36,7 @@ signatures:
   note: "No verified post-quantum signing status for this scope."
   sources: []
 summary: "Update OpenSSH in both the VM and the client and check host and user key types separately."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "customer-configured"
 effective: "Guest OpenSSH 10.0 for ML-KEM"

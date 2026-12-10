@@ -36,7 +36,7 @@ signatures:
   note: "No verified post-quantum signing status for this scope."
   sources: []
 summary: "Enable the origin behavior and SNI TLS extension, and offer X25519MLKEM768 on the origin."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "shared"
 responsibility_note: "Akamai supplies the origin-facing TLS option. The customer enables it and configures the origin."

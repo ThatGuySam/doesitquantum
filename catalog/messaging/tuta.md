@@ -19,26 +19,26 @@ vendor: "Tuta"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "pq-default"
+  status: pq-default
   since_version: null
-  algorithm: "TutaCrypt (X25519 + Kyber-1024)"
-  note: "Current clients automatically use TutaCrypt for new end-to-end encrypted mail between Tuta accounts. The dates refer to account rollout. Earlier mail can still use legacy keys. Earlier catalog scope and release details include March 2024 (new accounts) / March 2026 (all accounts)."
+  algorithm: TutaCrypt (X25519 + Kyber-1024)
+  note: Current clients automatically use TutaCrypt for new end-to-end encrypted mail between Tuta accounts. The dates refer to account rollout. Earlier mail can still use legacy keys. Earlier catalog scope and release details include March 2024 (new accounts) / March 2026 (all accounts).
   sources:
-    - url: "https://tuta.com/blog/post-quantum-cryptography"
-      title: "Tuta Offers Post Quantum Cryptography For Email"
-      published: "2026-08-26"
-      accessed: "2026-12-03"
-      quote: "as of March 2026 all Tuta accounts are protected with post-quantum encryption."
-    - url: "https://tuta.com/support/security"
-      title: "Tuta Support: Security and Privacy"
+    - url: https://tuta.com/blog/post-quantum-cryptography
+      title: Tuta Offers Post Quantum Cryptography For Email
+      published: 2026-08-26
+      accessed: 2026-12-03
+      quote: as of March 2026 all Tuta accounts are protected with post-quantum encryption.
+    - url: https://tuta.com/encryption
+      title: Tuta encryption
       published: null
-      accessed: "2026-12-03"
-      quote: "When both parties use Tuta, all emails are automatically end-to-end encrypted (asymmetric encryption)."
-    - url: "https://tuta.com/documents/tuta-crypt-spec.pdf"
-      title: "TutaCrypt Protocol Specification 1.0"
-      published: "2024-03-11"
-      accessed: "2026-12-03"
-      quote: "an Elliptic-Curve-Diffie-Hellmann key exchange (x25519) to agree on a shared secret."
+      accessed: 2026-12-09
+      quote: When both parties use Tuta, all emails are automatically end-to-end encrypted (asymmetric encryption).
+    - url: https://tuta.com/documents/tuta-crypt-spec.pdf
+      title: TutaCrypt Protocol Specification 1.0
+      published: 2024-03-11
+      accessed: 2026-12-03
+      quote: an Elliptic-Curve-Diffie-Hellmann key exchange (x25519) to agree on a shared secret.
 signatures:
   status: "not-pq"
   since_version: null
@@ -56,7 +56,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "authentication in the protocol is only based on the ECDH between static identity keys."
 summary: "Tuta Mail uses TutaCrypt by default for new mail between Tuta accounts."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "tuta.com"
@@ -72,32 +72,32 @@ headline_scope: messaging
 scope_sources:
   - url: https://tuta.com/blog/post-quantum-cryptography
     title: Tuta Offers Post Quantum Cryptography For Email
-    published: '2026-08-26'
-    accessed: '2026-12-03'
+    published: 2026-08-26
+    accessed: 2026-12-03
     quote: as of March 2026 all Tuta accounts are protected with post-quantum encryption.
     id: key-exchange-1
-  - url: https://tuta.com/support/security
-    title: 'Tuta Support: Security and Privacy'
+  - url: https://tuta.com/encryption
+    title: Tuta encryption
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-09
     quote: When both parties use Tuta, all emails are automatically end-to-end encrypted (asymmetric encryption).
     id: key-exchange-2
   - url: https://tuta.com/documents/tuta-crypt-spec.pdf
     title: TutaCrypt Protocol Specification 1.0
-    published: '2024-03-11'
-    accessed: '2026-12-03'
+    published: 2024-03-11
+    accessed: 2026-12-03
     quote: an Elliptic-Curve-Diffie-Hellmann key exchange (x25519) to agree on a shared secret.
     id: key-exchange-3
   - url: https://github.com/tutao/tutanota/blob/master/src/platform-kit/base/base-crypto/PublicKeySignatureFacade.ts
     title: Tuta public encryption key signature implementation
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: this.ed25519Facade.sign(privateIdentityKey.object, encodedKeyPairForSigning)
     id: signatures-1
   - url: https://tuta.com/documents/tuta-crypt-spec.pdf
     title: TutaCrypt Protocol Specification 1.0
-    published: '2024-03-11'
-    accessed: '2026-12-03'
+    published: 2024-03-11
+    accessed: 2026-12-03
     quote: authentication in the protocol is only based on the ECDH between static identity keys.
     id: signatures-2
 scopes:

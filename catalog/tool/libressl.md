@@ -41,7 +41,7 @@ signatures:
   note: "PQ certificate signing or validation in a stable libtls release was not established."
   sources: []
 summary: "Check whether the application uses libtls or configures libssl directly."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "raw.githubusercontent.com/libressl"

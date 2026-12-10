@@ -46,7 +46,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "{ hkED448, hkED25519, hkECDSA, hkRSA, hkDSA, hkWarn }"
 summary: "In a new SSH session, WinSCP prefers a hybrid key exchange when the file server offers one."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: ssh
 scope_sources:
@@ -85,8 +85,7 @@ scopes:
       - role: client
         capability: key_exchange
         status: pq-default
-        note: Applies to SFTP and SCP over SSH. The server, saved preferences, and GSSAPI negotiation can change the result. Review Advanced Site Settings
-          → SSH → Key exchange.
+        note: Applies to SFTP and SCP over SSH. The server, saved preferences, and GSSAPI negotiation can change the result. Review Advanced Site Settings → SSH → Key exchange.
         basis: primary
         since_version: '6.1'
         algorithm: NTRU Prime + Curve25519; later versions also offer ML-KEM hybrids

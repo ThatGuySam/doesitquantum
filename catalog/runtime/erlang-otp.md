@@ -19,29 +19,39 @@ vendor: "Erlang/OTP"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "pq-default"
+  status: pq-default
   since_version: "29.0"
-  algorithm: "ML-KEM-768 + X25519"
-  note: "Use a crypto backend that supports the hybrid group. OTP can negotiate a classical exchange with an older peer."
+  algorithm: ML-KEM-768 + X25519
+  note: Use a crypto backend that supports the hybrid group. OTP can negotiate a classical exchange with an older peer. OTP 29.2 also adds mlkem768nistp256-sha256 and mlkem1024nistp384-sha384 to SSH, enabled by default and placed last in the key exchange list.
   sources:
-    - url: "https://www.erlang.org/blog/highlights-otp-29/"
-      title: "Erlang/OTP 29 Highlights"
+    - url: https://www.erlang.org/blog/highlights-otp-29/
+      title: Erlang/OTP 29 Highlights
       published: null
-      accessed: "2026-12-03"
-      quote: "by default the most preferred key exchange algorithm is now a hybrid quantum-resistant algorithm combining ML-KEM-768 with X25519."
+      accessed: 2026-12-03
+      quote: by default the most preferred key exchange algorithm is now a hybrid quantum-resistant algorithm combining ML-KEM-768 with X25519.
+    - url: https://github.com/erlang/otp/releases/tag/OTP-29.2
+      title: Erlang/OTP 29.2 release notes
+      published: null
+      accessed: 2026-12-09
+      quote: The two methods are enabled by default and placed last in the key exchange list
 signatures:
-  status: "pq-opt-in"
+  status: pq-opt-in
   since_version: "29.0"
-  algorithm: "ML-DSA or SLH-DSA (TLS)"
-  note: "TLS can use these signatures when the operator provisions a suitable certificate and the peer supports it. The signature rating applies to TLS."
+  algorithm: ML-DSA or SLH-DSA (TLS)
+  note: TLS can use these signatures when the operator provisions a suitable certificate and the peer supports it. The signature rating applies to TLS. OTP 29.2 (ssh) adds ssh-mldsa-44/65/87 host keys and user authentication, disabled by default because the specification is still an Internet-Draft; they need crypto with OpenSSL 3.5 or later.
   sources:
-    - url: "https://www.erlang.org/downloads/29"
-      title: "Erlang/OTP 29 release"
+    - url: https://www.erlang.org/downloads/29
+      title: Erlang/OTP 29 release
       published: null
-      accessed: "2026-12-03"
-      quote: "ML-DSA and SLH-DSA the most preferred signature algorithms where such a certificate is configured."
+      accessed: 2026-12-03
+      quote: ML-DSA and SLH-DSA the most preferred signature algorithms where such a certificate is configured.
+    - url: https://github.com/erlang/otp/releases/tag/OTP-29.2
+      title: Erlang/OTP 29.2 release notes
+      published: null
+      accessed: 2026-12-09
+      quote: Because their specification is still an Internet-Draft, the algorithms are disabled by default.
 summary: "OTP 29 prefers hybrid key exchange for TLS and SSH connections to compatible peers."
-last_verified: "2026-12-03"
+last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
   - "www.erlang.org"
