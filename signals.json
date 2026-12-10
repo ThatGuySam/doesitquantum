@@ -1,0 +1,769 @@
+[
+  {
+    "id": "aptos-features-107",
+    "kind": "json",
+    "url": "https://fullnode.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features",
+    "entries": [
+      "crypto/aptos"
+    ],
+    "capability": "signatures",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "jsonpath",
+      "expr": "data.features|bit|107"
+    }
+  },
+  {
+    "id": "aws-pq-readiness",
+    "kind": "html",
+    "url": "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/",
+    "entries": [
+      {
+        "key": "cloud/aws-alb",
+        "row": "Elastic Load Balancing: Application Load Balancer (ALB)"
+      },
+      {
+        "key": "cloud/aws-api",
+        "row": "Amazon API Gateway",
+        "review_only": true
+      },
+      {
+        "key": "cloud/aws-aurora-mysql",
+        "row": "Amazon Aurora MySQL",
+        "review_only": true
+      },
+      {
+        "key": "cloud/aws-aurora-pg",
+        "row": "Amazon Aurora PostgreSQL",
+        "review_only": true
+      },
+      {
+        "key": "cloud/aws-cloudfront",
+        "row": "Amazon CloudFront",
+        "review_only": true
+      },
+      {
+        "key": "cloud/aws-nlb",
+        "row": "Elastic Load Balancing: Network Load Balancer (NLB)"
+      },
+      {
+        "key": "cloud/aws-rds-mysql",
+        "row": "Amazon Relational Database Service (RDS) for MySQL",
+        "review_only": true
+      },
+      {
+        "key": "cloud/aws-rds-pg",
+        "row": "Amazon Relational Database Service (RDS) for PostgreSQL",
+        "review_only": true
+      },
+      {
+        "key": "cloud/aws-vpn",
+        "row": "AWS Site-to-Site VPN (S2S VPN)",
+        "review_only": true
+      }
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "table-row",
+      "expr": "2"
+    },
+    "title": "AWS support for post-quantum confidentiality",
+    "status_map": {
+      "Opt in": {
+        "status": "pq-opt-in",
+        "requires": [
+          "setting"
+        ]
+      }
+    }
+  },
+  {
+    "id": "aws-whats-new",
+    "kind": "feed",
+    "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "entries": [
+      {
+        "key": "cloud/aws-kms-kem",
+        "contains": "KMS"
+      },
+      "cloud/aws"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "aws-whats-new-signatures",
+    "kind": "feed",
+    "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "entries": [
+      {
+        "key": "cloud/aws-kms-sign",
+        "contains": "KMS"
+      },
+      {
+        "key": "cloud/aws-private-ca",
+        "contains": "Private CA"
+      }
+    ],
+    "capability": "signatures",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "bun-releases",
+    "kind": "github-releases",
+    "url": "https://api.github.com/repos/oven-sh/bun/releases",
+    "entries": [
+      "runtime/bun"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "caddy-releases",
+    "kind": "github-releases",
+    "url": "https://api.github.com/repos/caddyserver/caddy/releases",
+    "entries": [
+      "server/caddy"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "chromestatus-5174590524489728",
+    "kind": "json",
+    "url": "https://chromestatus.com/api/v0/features/5174590524489728",
+    "entries": [
+      "tool/chrome"
+    ],
+    "capability": "signatures",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "jsonpath",
+      "expr": "stages"
+    }
+  },
+  {
+    "id": "cloudflare-changelog",
+    "kind": "feed",
+    "url": "https://blog.cloudflare.com/rss/",
+    "entries": [
+      "cloud/cloudflare"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "cloudflare-changelog-signatures",
+    "kind": "feed",
+    "url": "https://blog.cloudflare.com/rss/",
+    "entries": [
+      "cloud/cloudflare-cert"
+    ],
+    "capability": "signatures",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "deno-releases",
+    "kind": "github-releases",
+    "url": "https://api.github.com/repos/denoland/deno/releases",
+    "entries": [
+      "runtime/deno"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "digitalocean-changelog",
+    "kind": "feed",
+    "url": "https://docs.digitalocean.com/release-notes/index.xml",
+    "entries": [
+      "cloud/digitalocean"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "dropbear-releases",
+    "kind": "github-releases",
+    "url": "https://api.github.com/repos/mkj/dropbear/releases",
+    "entries": [
+      "server/dropbear"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "envoy-releases",
+    "kind": "github-releases",
+    "url": "https://api.github.com/repos/envoyproxy/envoy/releases",
+    "entries": [
+      "server/envoy"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "erlang-releases",
+    "kind": "github-releases",
+    "url": "https://api.github.com/repos/erlang/otp/releases",
+    "entries": [
+      "runtime/erlang-otp"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "ethereum-blog",
+    "kind": "feed",
+    "url": "https://blog.ethereum.org/en/feed.xml",
+    "entries": [
+      "crypto/ethereum"
+    ],
+    "capability": "signatures",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "fly-blog",
+    "kind": "feed",
+    "url": "https://fly.io/blog/feed.xml",
+    "entries": [
+      "cloud/fly"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "frankenphp-releases",
+    "kind": "github-releases",
+    "url": "https://api.github.com/repos/php/frankenphp/releases",
+    "entries": [
+      "server/frankenphp"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "gcp-kms-release-notes",
+    "kind": "feed",
+    "url": "https://cloud.google.com/feeds/kms-release-notes.xml",
+    "entries": [
+      "cloud/gcp-kms-kem"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "gcp-kms-signature-release-notes",
+    "kind": "feed",
+    "url": "https://cloud.google.com/feeds/kms-release-notes.xml",
+    "entries": [
+      "cloud/gcp-kms-sign"
+    ],
+    "capability": "signatures",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "gcp-lb-release-notes",
+    "kind": "feed",
+    "url": "https://cloud.google.com/feeds/cloud-load-balancing-release-notes.xml",
+    "entries": [
+      "cloud/gcp-lb",
+      "cloud/gcp-cdn"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "gcp-sdk-release-notes",
+    "kind": "feed",
+    "url": "https://cloud.google.com/feeds/gcloud-release-notes.xml",
+    "entries": [
+      "cloud/gcp-cli",
+      "cloud/gcp-vpn"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "gcp-sql-release-notes",
+    "kind": "feed",
+    "url": "https://cloud.google.com/feeds/cloud-sql-release-notes.xml",
+    "entries": [
+      "cloud/gcp-db"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "github-changelog",
+    "kind": "feed",
+    "url": "https://github.blog/changelog/feed/",
+    "entries": [
+      "cloud/github-https"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "gnupg-release-notes",
+    "kind": "markdown",
+    "url": "https://raw.githubusercontent.com/gpg/gnupg/master/NEWS",
+    "entries": [
+      "tool/gnupg"
+    ],
+    "capability": "signatures",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "regex",
+      "expr": "(?<![\\s\\S])[\\s\\S]*?^\\* (Noteworthy changes in version [\\d.]+ \\(\\d{4}-\\d{2}-\\d{2}\\))"
+    }
+  },
+  {
+    "id": "ietf-drafts",
+    "kind": "json",
+    "url": "https://datatracker.ietf.org/api/v1/doc/document/draft-ietf-sshm-composite-sigs/?format=json",
+    "entries": [
+      "standard/ssh-mldsa44-ed25519",
+      "standard/ssh-mldsa87-p384"
+    ],
+    "capability": "signatures",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "jsonpath",
+      "expr": "rev"
+    }
+  },
+  {
+    "id": "ivpn-releases",
+    "kind": "github-releases",
+    "url": "https://api.github.com/repos/ivpn/desktop-app/releases",
+    "entries": [
+      "vpn/ivpn"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "java-tron-release-post-quantum",
+    "kind": "git-branch",
+    "url": "https://api.github.com/repos/tronprotocol/java-tron/commits?sha=release_post_quantum&per_page=1",
+    "entries": [
+      "crypto/tron"
+    ],
+    "capability": "signatures",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "jsonpath",
+      "expr": "0.sha"
+    }
+  },
+  {
+    "id": "letsencrypt-blog",
+    "kind": "feed",
+    "url": "https://letsencrypt.org/feed.xml",
+    "entries": [
+      "cloud/letsencrypt",
+      "cloud/github-pages"
+    ],
+    "capability": "signatures",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    },
+    "keywords": [
+      "post-quantum",
+      "PQC",
+      "ML-DSA",
+      "Merkle Tree Certificate",
+      "MTC"
+    ]
+  },
+  {
+    "id": "liboqs-releases",
+    "kind": "github-releases",
+    "url": "https://api.github.com/repos/open-quantum-safe/liboqs/releases/latest",
+    "entries": [
+      "tool/liboqs",
+      {
+        "key": "tool/rosenpass",
+        "contains": "McEliece"
+      }
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    },
+    "keywords": [
+      "McEliece",
+      "ML-KEM",
+      "ML-DSA",
+      "SLH-DSA",
+      "post-quantum",
+      "FN-DSA",
+      "HQC"
+    ]
+  },
+  {
+    "id": "libsignal-releases",
+    "kind": "github-releases",
+    "url": "https://api.github.com/repos/signalapp/libsignal/releases",
+    "entries": [
+      "messaging/signal-protocol"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "mullvad-releases",
+    "kind": "github-releases",
+    "url": "https://api.github.com/repos/mullvad/mullvadvpn-app/releases",
+    "entries": [
+      "vpn/mullvad"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "netlify-changelog",
+    "kind": "feed",
+    "url": "https://www.netlify.com/changelog/feed.xml",
+    "entries": [
+      "cloud/netlify"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "nist-fips-206-ipd",
+    "kind": "status-code",
+    "url": "https://csrc.nist.gov/pubs/fips/206/ipd",
+    "entries": [
+      "standard/fn-dsa"
+    ],
+    "capability": "signatures",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "status",
+      "expr": ""
+    },
+    "title": "NIST FIPS 206 initial public draft"
+  },
+  {
+    "id": "nist-fips-207-ipd",
+    "kind": "status-code",
+    "url": "https://csrc.nist.gov/pubs/fips/207/ipd",
+    "entries": [
+      "standard/hqc"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "status",
+      "expr": ""
+    },
+    "title": "NIST FIPS 207 initial public draft"
+  },
+  {
+    "id": "omarchy-releases",
+    "kind": "github-releases",
+    "url": "https://api.github.com/repos/omacom/omarchy/releases",
+    "entries": [
+      "os/omarchy"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "openssl-releases",
+    "kind": "github-releases",
+    "url": "https://api.github.com/repos/openssl/openssl/releases",
+    "entries": [
+      "tool/openssl"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "openvpn-releases",
+    "kind": "github-releases",
+    "url": "https://api.github.com/repos/OpenVPN/openvpn/releases",
+    "entries": [
+      "vpn/openvpn"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "simplex-releases",
+    "kind": "github-releases",
+    "url": "https://api.github.com/repos/simplex-chat/simplex-chat/releases",
+    "entries": [
+      "messaging/simplex"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "strongswan-releases",
+    "kind": "github-releases",
+    "url": "https://api.github.com/repos/strongswan/strongswan/releases",
+    "entries": [
+      "vpn/strongswan"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "sui-mldsa65-auth",
+    "kind": "graphql",
+    "url": "https://graphql.mainnet.sui.io/graphql",
+    "entries": [
+      "crypto/sui"
+    ],
+    "capability": "signatures",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "jsonpath",
+      "expr": "data.protocolConfigs.featureFlags|flag|mldsa65_auth"
+    },
+    "method": "POST",
+    "body": {
+      "query": "{ protocolConfigs { protocolVersion featureFlags { key value } } }"
+    }
+  },
+  {
+    "id": "tailscale-releases",
+    "kind": "github-releases",
+    "url": "https://api.github.com/repos/tailscale/tailscale/releases",
+    "entries": [
+      "vpn/tailscale"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "tomcat-release-notes",
+    "kind": "html",
+    "url": "https://tomcat.apache.org/tomcat-11.0-doc/changelog.html",
+    "entries": [
+      "server/tomcat"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "regex",
+      "expr": "(?<![\\s\\S])[\\s\\S]*?<h3[^>]*>\\s*(Tomcat 11\\.0\\.\\d+[^<]*)"
+    }
+  },
+  {
+    "id": "traefik-releases",
+    "kind": "github-releases",
+    "url": "https://api.github.com/repos/traefik/traefik/releases",
+    "entries": [
+      "server/traefik"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "tuta-releases",
+    "kind": "github-releases",
+    "url": "https://api.github.com/repos/tutao/tutanota/releases",
+    "entries": [
+      "messaging/tuta"
+    ],
+    "capability": "signatures",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  },
+  {
+    "id": "vercel-changelog",
+    "kind": "feed",
+    "url": "https://vercel.com/atom",
+    "entries": [
+      "cloud/vercel"
+    ],
+    "capability": "key_exchange",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "feed-keywords",
+      "expr": ""
+    }
+  }
+]
