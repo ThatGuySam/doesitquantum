@@ -13,6 +13,7 @@
     "update": "bun --no-install packages/updater/src/cli.ts"
   },
   "dependencies": {
+    "entities": "6.0.1",
     "yaml": "2.9.1"
   },
   "workspaces": [

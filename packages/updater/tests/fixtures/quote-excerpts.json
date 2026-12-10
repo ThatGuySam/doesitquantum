@@ -1,0 +1,38 @@
+{
+  "openssh": {
+    "key": "tool/openssh-client",
+    "url": "https://www.openssh.org/pq.html",
+    "retrieved_at": "2026-12-10T03:03:06.243329Z",
+    "body": "<p>\nOpenSSH has offered post-quantum key agreement (<i>KexAlgorithms</i>)\nby default since release 9.0 (April 2022), initially via the\n<code>sntrup761x25519-sha512</code> algorithm. More recently, in OpenSSH 9.9,\nwe have added a second post-quantum key agreement <code>mlkem768x25519-sha256</code>"
+  },
+  "openssl": {
+    "key": "tool/openssl",
+    "url": "https://docs.openssl.org/3.2/man3/SSL_CTX_set1_curves/",
+    "retrieved_at": "2026-12-10T03:07:50.310109+00:00",
+    "body": "Currently supported groups for <strong>TLSv1.3</strong> are <strong>P-256</strong>, <strong>P-384</strong>, <strong>P-521</strong>, <strong>X25519</strong>, <strong>X448</strong>, <strong>brainpoolP256r1tls13</strong>, <strong>brainpoolP384r1tls13</strong>, <strong>brainpoolP512r1tls13</strong>, <strong>ffdhe20"
+  },
+  "ethereum": {
+    "key": "crypto/ethereum",
+    "url": "https://ethereum.org/roadmap/security/quantum-resistance/",
+    "retrieved_at": "2026-12-10T03:07:13.494210+00:00",
+    "body": "Every standard Ethereum account (externally owned account, or <span class=\"inline-block\"><button type=\"button\" class=\"focus-visible:rounded-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-hover\"><u class=\"cursor-help decoration-dotted underline-offset-3 hover:text-primary-hover hover:decoration-primary-hover\">EOA</u></button></span>) uses ECDSA on the secp256k1 curve to sign transactions. This is what protects your funds.</p>"
+  },
+  "libsodium": {
+    "key": "tool/libsodium",
+    "url": "https://doc.libsodium.org/doc/classical_cryptography/public-key_signatures",
+    "retrieved_at": "2026-12-10T03:07:50.543305+00:00",
+    "body": "<p data-cover-aware-text=\"\" class=\"paragraph gb-block max-w-3xl w-full gb-align-start\"><code class=\"py-px px-1.5 min-w-6.5 justify-center items-center ring-1 ring-inset ring-tint bg-tint rounded-sm text-[.875em] leading-[calc(max(1.20em,1.25rem))] break-words hyphens-none\">crypto_sign</code> uses Ed25519. It is a <span id=\"base-ui-_R_v06jl5fivcdmiv5ubsnpfivb_\"><a class=\"underline decoration-[max(0.07em,1px)] underline-offset-2 links-accent:underline-offset-4 links-default:decoration-primary/6 links-default:text-primary-subtle hover:links-default:text-primary-strong contrast-more:links-default:text-primary contrast-more:hover:links-default:text-primary-strong links-accent:decoration-primary-subtle hover:links-accent:decoration-[3px] hover:links-accent:[text-decoration-skip-ink:none] transition-all duration-100\" href=\"/doc/classical_cryptography\">classical signature scheme</a></span>, not a post-quantum signature scheme.</p>"
+  },
+  "botan": {
+    "key": "tool/botan",
+    "url": "https://botan.randombit.net/news.html",
+    "retrieved_at": "2026-12-10T03:07:50.861453+00:00",
+    "body": "enable the hybrid x25519/ML-KEM-768 post quantum secure key\nexchange by default for clients and servers. (GH #4305)</p>"
+  },
+  "aws": {
+    "key": "cloud/aws-aurora-mysql",
+    "url": "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/",
+    "retrieved_at": "2026-12-10T03:03:05.750285Z",
+    "body": "<p>For database communication - Opt in: Customers must upgrade to at least MySQL version 8.4.8, and update clients as appropriate.&nbsp;</p></td>\\n   <td>TLS information for connections can be included in database logs.</td>\\n   <td>Review the <a href=\\\"https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-aurora-mysql-848-available/\\\">"
+  }
+}

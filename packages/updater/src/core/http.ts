@@ -16,6 +16,7 @@ export type SourceResult<T> =
   | { error: SourceError }
 
 type HostState = { tail: Promise<unknown>; nextAt: number; failures: number }
+type BodyReader<T> = (body: string, response: { status: number; contentType: string }) => T
 
 function retryDelay(raw: string | null, now: number): number {
   if (raw === null) return 0
@@ -70,7 +71,7 @@ export class HttpClient {
     this.wait = deps.wait ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms)))
   }
 
-  get<T>(input: string, read: (body: string) => T, accept = "application/json", headers?: Record<string, string>,
+  get<T>(input: string, read: BodyReader<T>, accept = "application/json", headers?: Record<string, string>,
     limit = MAX_BODY_BYTES): Promise<SourceResult<T>> {
     const url = new URL(input)
     if (url.protocol !== "https:" || url.username || url.password || url.port) {
@@ -95,7 +96,8 @@ export class HttpClient {
       })
       const body = response.ok ? await readBytes(response, limit) : undefined
       if (!response.ok) await response.body?.cancel().catch(() => {})
-      return { status: response.status, retryAfter: response.headers.get("Retry-After"), body }
+      return { status: response.status, retryAfter: response.headers.get("Retry-After"),
+        contentType: response.headers.get("Content-Type") ?? "", body }
     } finally {
       const next = this.waiting.shift()
       if (next) next()
@@ -103,7 +105,7 @@ export class HttpClient {
     }
   }
 
-  private async request<T>(url: URL, state: HostState, read: (body: string) => T, accept: string,
+  private async request<T>(url: URL, state: HostState, read: BodyReader<T>, accept: string,
     headers: Record<string, string> | undefined, limit: number): Promise<SourceResult<T>> {
     const host = url.hostname
     const failure = (status: number | null, message: string) => ({ error: { host, url: url.href, status, message } })
@@ -117,10 +119,12 @@ export class HttpClient {
       if (gap > 0) await this.wait(gap)
       status = null
       let body: Awaited<ReturnType<HttpClient["fetchBody"]>>["body"]
+      let contentType = ""
       try {
         const response = await this.fetchBody(url, accept, state, headers, limit)
         status = response.status
         body = response.body
+        contentType = response.contentType
         if (!body) {
           message = `HTTP ${status}`
           if (status === 429 || status === 503) {
@@ -142,7 +146,7 @@ export class HttpClient {
       if (!body) continue
       try {
         const retrieved_at = new Date(this.now()).toISOString()
-        const value = read(new TextDecoder("utf-8", { fatal: true }).decode(body))
+        const value = read(new TextDecoder("utf-8", { fatal: true }).decode(body), { status: status ?? 200, contentType })
         state.failures = 0
         return { value, evidence: { url: url.href, retrieved_at, sha256: await sha256(body) } }
       } catch (error) {
