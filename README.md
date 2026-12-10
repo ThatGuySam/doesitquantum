@@ -128,8 +128,8 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [ring](catalog/crates/ring.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [werkzeug](catalog/pypi/werkzeug.md) | ❓ | ❓ | ❓ | The development server listens for HTTP requests and suppor… |
 | [google-api-core](catalog/pypi/google-api-core.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
-| [psycopg2-binary](catalog/pypi/psycopg2-binary.md) | ❓ | ❓ | ❓ | PostgreSQL adapter whose bundled libpq connects to servers;… |
 | [uvloop](catalog/pypi/uvloop.md) | ❓ | ❓ | ❓ | The event loop implements TCP and UDP transports using libu… |
+| [psycopg2-binary](catalog/pypi/psycopg2-binary.md) | ❓ | ❓ | ❓ | PostgreSQL adapter whose bundled libpq connects to servers;… |
 | [h2](catalog/crates/h2.md) | ❓ | ❓ | ❓ | The crate implements HTTP/2 over a transport supplied by it… |
 | [net-imap](catalog/rubygems/net-imap.md) | ❓ | ❓ | ❓ | IMAP client that opens connections; TLS via Ruby&#39;s openssl … |
 | [Mozilla Firefox](catalog/tool/firefox.md) | ✅ | ✅ | ❓ | Check the Firefox version, platform and transport. |
@@ -138,8 +138,8 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [net-protocol](catalog/rubygems/net-protocol.md) | ❓ | ❓ | ❓ | The package supplies shared socket I/O and TLS helpers to n… |
 | [net-smtp](catalog/rubygems/net-smtp.md) | ❓ | ❓ | ❓ | SMTP client that opens connections; STARTTLS/SMTPS via Ruby… |
 | [googleauth](catalog/rubygems/googleauth.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
-| [pynacl](catalog/pypi/pynacl.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [pyopenssl](catalog/pypi/pyopenssl.md) | ✅ | ✅ | ❓ | Check the recorded algorithm, minimum version and provider … |
+| [pynacl](catalog/pypi/pynacl.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [psycopg-binary](catalog/pypi/psycopg-binary.md) | ❓ | ❓ | ❓ | C optimisation package for psycopg 3 bundling libpq, which … |
 | [byebug](catalog/rubygems/byebug.md) | ❓ | ❓ | ❓ | Debugger that also offers a remote debugging server/client … |
 | [rubygems-update](catalog/rubygems/rubygems-update.md) | ❓ | ❓ | 🔶 | Check the recorded algorithm, minimum version and provider … |
@@ -218,6 +218,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [json-jwt](catalog/rubygems/json-jwt.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [Node.js](catalog/runtime/nodejs.md) | ✅ | ✅ | 🔶 | Check process.versions.openssl for the node:tls and node:ht… |
 | [github.com/go-git/go-git/v5](catalog/go/github.com/go-git/go-git/v5.md) | ❓ | ❓ | ❓ | The package clones and pushes repositories over HTTPS, SSH … |
+| [gunicorn](catalog/pypi/gunicorn.md) | ❓ | ❓ | ❓ | Gunicorn listens for HTTP requests and supports TLS through… |
 | [hpke](catalog/crates/hpke.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
 | [slh-dsa](catalog/crates/slh-dsa.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [ssh-key](catalog/crates/ssh-key.md) | 🔶 | ➖ | 🔶 | Version 0.7.0 supports opt-in composite ML-DSA signatures f… |
@@ -424,7 +425,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Rust](catalog/runtime/rust.md) | ❌ | ❌ | ➖ | Inspect Cargo.lock and enabled features to identify which T… |
 | [Apache HTTP Server](catalog/server/apache-httpd.md) | ✅ | ✅ | 🔶 | Check the OpenSSL linked to mod&#95;ssl and any SSLOpenSSLConfC… |
 | [Caddy](catalog/server/caddy.md) | ✅ | ✅ | ❓ | Use the stock curve list and check the Go version in custom… |
-| [Dovecot](catalog/server/dovecot.md) | ✅ | ✅ | 🔶 | Check the library and the effective ssl&#95;curve&#95;list for IMAP… |
 
 <!-- END GENERATED: infrastructure -->
 
@@ -445,31 +445,31 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [golang.org/x/sys](catalog/go/golang.org/x/sys.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [typing-extensions](catalog/pypi/typing-extensions.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [socket2](catalog/crates/socket2.md) | 🟠 | 🟠 | ➖ | No public-key cryptography in the package’s documented role. |
-| [syn](catalog/crates/syn.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [packaging](catalog/pypi/packaging.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [syn](catalog/crates/syn.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [golang.org/x/text](catalog/go/golang.org/x/text.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [github.com/stretchr/testify](catalog/go/github.com/stretchr/testify.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [mini&#95;portile2](catalog/rubygems/mini_portile2.md) | ❓ | ❓ | ❓ | During a build, MiniPortile downloads configured source arc… |
-| [golang.org/x/net](catalog/go/golang.org/x/net.md) | ❓ | ❓ | ❓ | Check Go crypto/tls in HTTP/2 and other network packages fo… |
 | [idna](catalog/pypi/idna.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [golang.org/x/net](catalog/go/golang.org/x/net.md) | ❓ | ❓ | ❓ | Check Go crypto/tls in HTTP/2 and other network packages fo… |
 | [quote](catalog/crates/quote.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [proc-macro2](catalog/crates/proc-macro2.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [github.com/google/go-cmp](catalog/go/github.com/google/go-cmp.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [pyyaml](catalog/pypi/pyyaml.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [github.com/google/go-cmp](catalog/go/github.com/google/go-cmp.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [certifi](catalog/pypi/certifi.md) | ➖ | ➖ | ➖ | This product supplies types, interfaces or data for other s… |
 | [urllib3](catalog/pypi/urllib3.md) | ❓ | ❓ | ❓ | Check Python ssl and linked OpenSSL for the effective algor… |
-| [serde](catalog/crates/serde.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [serde&#95;derive](catalog/crates/serde_derive.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [pluggy](catalog/pypi/pluggy.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [pytest](catalog/pypi/pytest.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [charset-normalizer](catalog/pypi/charset-normalizer.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [serde](catalog/crates/serde.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [serde&#95;derive](catalog/crates/serde_derive.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [pygments](catalog/pypi/pygments.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [libc](catalog/crates/libc.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [charset-normalizer](catalog/pypi/charset-normalizer.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [virtualenv](catalog/pypi/virtualenv.md) | ❓ | ❓ | ❓ | The tool can download updated seed wheels from PyPI. |
+| [libc](catalog/crates/libc.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [setuptools](catalog/pypi/setuptools.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [numpy](catalog/pypi/numpy.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [golang.org/x/tools](catalog/go/golang.org/x/tools.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [attrs](catalog/pypi/attrs.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [golang.org/x/tools](catalog/go/golang.org/x/tools.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [iniconfig](catalog/pypi/iniconfig.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [jwt](catalog/rubygems/jwt.md) | ❌ | ➖ | ❌ | Check JWS signing and verification where this dependency is… |
 | [golang.org/x/sync](catalog/go/golang.org/x/sync.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
@@ -486,51 +486,51 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [google-auth](catalog/pypi/google-auth.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [github.com/davecgh/go-spew](catalog/go/github.com/davecgh/go-spew.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [i18n](catalog/rubygems/i18n.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [activesupport](catalog/rubygems/activesupport.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [click](catalog/pypi/click.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [golang.org/x/term](catalog/go/golang.org/x/term.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [activesupport](catalog/rubygems/activesupport.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [unicode-ident](catalog/crates/unicode-ident.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [golang.org/x/term](catalog/go/golang.org/x/term.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [windows-sys](catalog/crates/windows-sys.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [dnspython](catalog/pypi/dnspython.md) | ❓ | ❓ | ❓ | The package makes DNS queries over UDP, TCP, TLS, HTTPS and… |
-| [rack](catalog/rubygems/rack.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [distlib](catalog/pypi/distlib.md) | ❓ | ❓ | ❓ | The package queries package indexes and can upload distribu… |
+| [rack](catalog/rubygems/rack.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [pip](catalog/pypi/pip.md) | ❓ | ❓ | ❓ | Check vendored requests and Python ssl for the effective al… |
 | [github.com/cespare/xxhash/v2](catalog/go/github.com/cespare/xxhash/v2.md) | ➖ | ➖ | ➖ | The package computes noncryptographic xxHash digests locall… |
 | [tzinfo](catalog/rubygems/tzinfo.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [log](catalog/crates/log.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [pip](catalog/pypi/pip.md) | ❓ | ❓ | ❓ | Check vendored requests and Python ssl for the effective al… |
 | [rustls](catalog/crates/rustls.md) | ✅ | ✅ | 🔶 | Check the recorded algorithm, minimum version and provider … |
+| [filelock](catalog/pypi/filelock.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [log](catalog/crates/log.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [pycparser](catalog/pypi/pycparser.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [minitest](catalog/rubygems/minitest.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [filelock](catalog/pypi/filelock.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [h2 &#40;Python&#41;](catalog/pypi/h2.md) | ❓ | ❓ | ❓ | The package implements HTTP/2 using a transport provided by… |
 | [python-dateutil](catalog/pypi/python-dateutil.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [hashbrown](catalog/crates/hashbrown.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [github.com/go-logr/logr](catalog/go/github.com/go-logr/logr.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [google.golang.org/grpc](catalog/go/google.golang.org/grpc.md) | 🔶 | 🔶 | ❓ | Check Go crypto/tls or configured transport credentials for… |
+| [github.com/go-logr/logr](catalog/go/github.com/go-logr/logr.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [memchr](catalog/crates/memchr.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [nokogiri](catalog/rubygems/nokogiri.md) | ❓ | ❓ | ❓ | A Nokogiri source build can fetch libxml2 and libxslt throu… |
-| [github.com/go-sql-driver/mysql](catalog/go/github.com/go-sql-driver/mysql.md) | ❌ | ❌ | ❓ | Review the package’s key exchange and signature paths where… |
 | [tzdata](catalog/pypi/tzdata.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [ruff](catalog/pypi/ruff.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [github.com/go-sql-driver/mysql](catalog/go/github.com/go-sql-driver/mysql.md) | ❌ | ❌ | ❓ | Review the package’s key exchange and signature paths where… |
 | [anyio](catalog/pypi/anyio.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [ruff](catalog/pypi/ruff.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [rustls-webpki](catalog/crates/rustls-webpki.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [markupsafe](catalog/pypi/markupsafe.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [pathspec](catalog/pypi/pathspec.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [platformdirs](catalog/pypi/platformdirs.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [jinja2](catalog/pypi/jinja2.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [faraday](catalog/rubygems/faraday.md) | ❓ | ❓ | ❓ | Check configured Faraday adapter, usually net-http for the … |
-| [platformdirs](catalog/pypi/platformdirs.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [drb](catalog/rubygems/drb.md) | ❓ | ❓ | ❓ | Distributed Ruby objects over TCP/UNIX sockets, with drb/ss… |
 | [rake](catalog/rubygems/rake.md) | ➖ | ➖ | ➖ | This tool helps compile or package software during a build. |
 | [hyper](catalog/crates/hyper.md) | 🟠 | 🟠 | ➖ | No public-key cryptography in the package’s documented role. |
+| [bitflags](catalog/crates/bitflags.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [github.com/spf13/pflag](catalog/go/github.com/spf13/pflag.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [cloud.google.com/go/compute/metadata](catalog/go/cloud.google.com/go/compute/metadata.md) | ❓ | ❓ | ❓ | The metadata client sends HTTP requests to the Compute Engi… |
-| [bitflags](catalog/crates/bitflags.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [github.com/stretchr/objx](catalog/go/github.com/stretchr/objx.md) | ➖ | ➖ | ➖ | The package accesses and transforms nested maps and JSON da… |
+| [h11](catalog/pypi/h11.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [indexmap](catalog/crates/indexmap.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [github.com/stretchr/objx](catalog/go/github.com/stretchr/objx.md) | ➖ | ➖ | ➖ | The package accesses and transforms nested maps and JSON da… |
+| [psutil](catalog/pypi/psutil.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [ring](catalog/crates/ring.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [rand](catalog/crates/rand.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [h11](catalog/pypi/h11.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [psutil](catalog/pypi/psutil.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [coverage](catalog/pypi/coverage.md) | ➖ | ➖ | ➖ | Code coverage measurement and reporting; local test tooling. |
 | [once&#95;cell](catalog/crates/once_cell.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [smallvec](catalog/crates/smallvec.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
@@ -538,53 +538,53 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [connection&#95;pool](catalog/rubygems/connection_pool.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [werkzeug](catalog/pypi/werkzeug.md) | ❓ | ❓ | ❓ | The development server listens for HTTP requests and suppor… |
 | [parking&#95;lot&#95;core](catalog/crates/parking_lot_core.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [base64](catalog/rubygems/base64.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [google-api-core](catalog/pypi/google-api-core.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
+| [base64](catalog/rubygems/base64.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [uvloop](catalog/pypi/uvloop.md) | ❓ | ❓ | ❓ | The event loop implements TCP and UDP transports using libu… |
 | [psycopg2-binary](catalog/pypi/psycopg2-binary.md) | ❓ | ❓ | ❓ | PostgreSQL adapter whose bundled libpq connects to servers;… |
+| [lxml](catalog/pypi/lxml.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [github.com/json-iterator/go](catalog/go/github.com/json-iterator/go.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [serde&#95;core](catalog/crates/serde_core.md) | ➖ | ➖ | ➖ | Serde serialization traits only; pure computation. |
 | [pillow](catalog/pypi/pillow.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [serde&#95;core](catalog/crates/serde_core.md) | ➖ | ➖ | ➖ | Serde serialization traits only; pure computation. |
 | [github.com/mattn/go-isatty](catalog/go/github.com/mattn/go-isatty.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [block-buffer](catalog/crates/block-buffer.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [lxml](catalog/pypi/lxml.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [digest](catalog/crates/digest.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [racc](catalog/rubygems/racc.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [python-dotenv](catalog/pypi/python-dotenv.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [itoa](catalog/crates/itoa.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [golang.org/x/mod](catalog/go/golang.org/x/mod.md) | ➖ | ➖ | ➖ | The module provides local Go module tooling and can verify … |
 | [pydantic](catalog/pypi/pydantic.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [golang.org/x/mod](catalog/go/golang.org/x/mod.md) | ➖ | ➖ | ➖ | The module provides local Go module tooling and can verify … |
 | [github.com/klauspost/compress](catalog/go/github.com/klauspost/compress.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [uvloop](catalog/pypi/uvloop.md) | ❓ | ❓ | ❓ | The event loop implements TCP and UDP transports using libu… |
 | [pydantic-core](catalog/pypi/pydantic-core.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [github.com/modern-go/reflect2](catalog/go/github.com/modern-go/reflect2.md) | ➖ | ➖ | ➖ | The package provides in-process reflection helpers. |
 | [github.com/pmezard/go-difflib](catalog/go/github.com/pmezard/go-difflib.md) | ➖ | ➖ | ➖ | The package computes and formats local sequence diffs. |
 | [opentelemetry-api](catalog/pypi/opentelemetry-api.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [typing-inspection](catalog/pypi/typing-inspection.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [h2](catalog/crates/h2.md) | ❓ | ❓ | ❓ | The crate implements HTTP/2 over a transport supplied by it… |
-| [protobuf](catalog/pypi/protobuf.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [typing-inspection](catalog/pypi/typing-inspection.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [importlib-metadata](catalog/pypi/importlib-metadata.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [protobuf](catalog/pypi/protobuf.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [aiohttp](catalog/pypi/aiohttp.md) | ❓ | ❓ | ❓ | Check asyncio and Python ssl for the effective algorithms. |
 | [builder](catalog/rubygems/builder.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [net-imap](catalog/rubygems/net-imap.md) | ❓ | ❓ | ❓ | IMAP client that opens connections; TLS via Ruby&#39;s openssl … |
-| [aiohttp](catalog/pypi/aiohttp.md) | ❓ | ❓ | ❓ | Check asyncio and Python ssl for the effective algorithms. |
 | [pin-project-lite](catalog/crates/pin-project-lite.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [ms](catalog/npm/ms.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [logger](catalog/rubygems/logger.md) | ➖ | ➖ | ➖ | The documented scope is local or type-only and supplies no … |
-| [annotated-types](catalog/pypi/annotated-types.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [yarl](catalog/pypi/yarl.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [ms](catalog/npm/ms.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [annotated-types](catalog/pypi/annotated-types.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [logger](catalog/rubygems/logger.md) | ➖ | ➖ | ➖ | The documented scope is local or type-only and supplies no … |
 | [wheel](catalog/pypi/wheel.md) | ➖ | ➖ | ➖ | Build-time command line tool for manipulating wheel archive… |
+| [httpx](catalog/pypi/httpx.md) | ❓ | ❓ | ❓ | Check httpcore and Python ssl for the effective algorithms. |
 | [colorama](catalog/pypi/colorama.md) | ➖ | ➖ | ➖ | Cross-platform ANSI terminal colour output. |
 | [aws-eventstream](catalog/rubygems/aws-eventstream.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [rack-test](catalog/rubygems/rack-test.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [github.com/mattn/go-colorable](catalog/go/github.com/mattn/go-colorable.md) | ➖ | ➖ | ➖ | Coloured console writer for Windows. |
+| [rich](catalog/pypi/rich.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [bigdecimal](catalog/rubygems/bigdecimal.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [actionpack](catalog/rubygems/actionpack.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [faraday-net&#95;http](catalog/rubygems/faraday-net_http.md) | ❓ | ❓ | ❓ | Check net-http and Ruby OpenSSL for the effective algorithm… |
 | [base64](catalog/crates/base64.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [public&#95;suffix](catalog/rubygems/public_suffix.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [botocore](catalog/pypi/botocore.md) | ❓ | ❓ | ❓ | Check urllib3 and Python ssl or a CRT-backed path for the e… |
-| [httpx](catalog/pypi/httpx.md) | ❓ | ❓ | ❓ | Check httpcore and Python ssl for the effective algorithms. |
 | [cpufeatures](catalog/crates/cpufeatures.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [rich](catalog/pypi/rich.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [aws-sdk-core](catalog/rubygems/aws-sdk-core.md) | ❓ | ❓ | ❓ | Check Net::HTTP and Ruby OpenSSL for the effective algorith… |
 | [github.com/fsnotify/fsnotify](catalog/go/github.com/fsnotify/fsnotify.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [addressable](catalog/rubygems/addressable.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
@@ -617,8 +617,8 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [mini&#95;mime](catalog/rubygems/mini_mime.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [minimatch](catalog/npm/minimatch.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [ansi-regex](catalog/npm/ansi-regex.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [loofah](catalog/rubygems/loofah.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [balanced-match](catalog/npm/balanced-match.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [loofah](catalog/rubygems/loofah.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [rails-dom-testing](catalog/rubygems/rails-dom-testing.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [net-smtp](catalog/rubygems/net-smtp.md) | ❓ | ❓ | ❓ | SMTP client that opens connections; STARTTLS/SMTPS via Ruby… |
 | [ansi-styles](catalog/npm/ansi-styles.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
@@ -676,7 +676,7 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 - [Messaging](docs/catalog/messaging.md) · 7
 - [npm](docs/catalog/npm.md) · 241
 - [Operating systems](docs/catalog/os.md) · 16
-- [Python &#40;PyPI&#41;](docs/catalog/pypi.md) · 233
+- [Python &#40;PyPI&#41;](docs/catalog/pypi.md) · 235
 - [RubyGems](docs/catalog/rubygems.md) · 241
 - [Runtimes](docs/catalog/runtime.md) · 11
 - [Rust &#40;crates.io&#41;](docs/catalog/crates.md) · 241

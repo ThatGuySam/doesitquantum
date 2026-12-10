@@ -4,6 +4,8 @@
 
 [Catalog index](../../README.md#catalog)
 
+- ❓ **[django](https://doesitquantum.com/pypi/django/)** · Django is a Python web framework. · As of 6.1.4 · Key exchange: unknown · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/pypi/django/#dependencies) · [Entry](../../catalog/pypi/django.md)
+- ❓ **[gunicorn](https://doesitquantum.com/pypi/gunicorn/)** · Gunicorn is an HTTP application server for Python. · As of 27.0.1 · Key exchange: unknown · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/pypi/gunicorn/#dependencies) · [Entry](../../catalog/pypi/gunicorn.md)
 - ❓ **[matplotlib](https://doesitquantum.com/pypi/matplotlib/)** · Python plotting package. · As of 3.11.2 · Key exchange: unknown · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/pypi/matplotlib/#dependencies) · [Entry](../../catalog/pypi/matplotlib.md)
 - ❓ **[mypy](https://doesitquantum.com/pypi/mypy/)** · Optional static typing for Python. · As of 2.4.1 · Key exchange: unknown · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/pypi/mypy/#dependencies) · [Entry](../../catalog/pypi/mypy.md)
 - ❓ **[pyarrow](https://doesitquantum.com/pypi/pyarrow/)** · Python library for Apache Arrow. · As of 26.0.1 · Key exchange: unknown · ❓ Signatures: unknown · [Roles unknown](https://doesitquantum.com/pypi/pyarrow/#dependencies) · [Entry](../../catalog/pypi/pyarrow.md)
