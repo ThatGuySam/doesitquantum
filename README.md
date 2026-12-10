@@ -669,7 +669,7 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 - [Android apps](docs/catalog/android-apps.md) · 70
 - [Cloud](docs/catalog/cloud.md) · 98
 - [Cryptocurrency](docs/catalog/crypto.md) · 84
-- [Desktop apps](docs/catalog/desktop-apps.md) · 99
+- [Desktop apps](docs/catalog/desktop-apps.md) · 98
 - [Docker Official Images](docs/catalog/docker-images.md) · 70
 - [Go](docs/catalog/go.md) · 289
 - [iPhone and iPad apps](docs/catalog/ios-apps.md) · 105
