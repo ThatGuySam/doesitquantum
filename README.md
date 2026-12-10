@@ -223,6 +223,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [ml-dsa](catalog/crates/ml-dsa.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [github.com/cloudflare/circl](catalog/go/github.com/cloudflare/circl.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [Go standard HTTP transport](catalog/go/net/http.md) | ❓ | ❓ | ❓ | The Go standard library HTTP transport uses crypto/tls for … |
+| [AWS Common Runtime for Node.js](catalog/npm/aws-crt.md) | ❌ | ➖ | ❌ | The AWS Common Runtime Node bindings expose native ECDSA P-… |
 | [npm make-fetch-happen](catalog/npm/make-fetch-happen.md) | ❓ | ❓ | ❓ | The make-fetch-happen library uses Minipass fetch for remot… |
 | [ecdsa](catalog/pypi/ecdsa.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [github.com/ethereum/go-ethereum](catalog/go/github.com/ethereum/go-ethereum.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
@@ -395,7 +396,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [s2n-tls](catalog/crates/s2n-tls.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [sequoia-openpgp](catalog/crates/sequoia-openpgp.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [bitcoinj](catalog/crypto/bitcoinj.md) | ❓ | ❓ | ❌ | The ECKey signing path uses the Bitcoin curve and ECDSA. Th… |
-| [bitcoinjs-lib](catalog/crypto/bitcoinjs-lib.md) | ❌ | ➖ | ❌ | The reviewed PSBT paths accept classical Bitcoin signatures… |
 
 <!-- END GENERATED: infrastructure -->
 
@@ -645,7 +645,7 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 - [Go](docs/catalog/go.md) · 291
 - [iPhone and iPad apps](docs/catalog/ios-apps.md) · 105
 - [Messaging](docs/catalog/messaging.md) · 7
-- [npm](docs/catalog/npm.md) · 246
+- [npm](docs/catalog/npm.md) · 250
 - [Operating systems](docs/catalog/os.md) · 16
 - [Python &#40;PyPI&#41;](docs/catalog/pypi.md) · 238
 - [RubyGems](docs/catalog/rubygems.md) · 243

@@ -1,0 +1,57 @@
+---
+schema_version: 3
+description: The SDK loader supplies the aws-crt package for native AWS Common Runtime signing.
+description_source: https://registry.npmjs.org/@aws-sdk%2Fcrt-loader/3.972.92
+latest_known_version: 3.972.92
+latest_known_version_source: https://registry.npmjs.org/@aws-sdk%2Fcrt-loader/3.972.92
+latest_known_version_checked: 2026-12-10
+status_changed: 2026-12-10
+applicability:
+  value: applicable
+  reason_code: dependency
+  reason: The SDK loader supplies the aws-crt package for native AWS Common Runtime signing.
+aliases: []
+registry: npm/@aws-sdk/crt-loader
+id: "@aws-sdk/crt-loader"
+name: AWS SDK Common Runtime loader
+kind: package
+ecosystem: npm
+vendor: AWS
+parent: null
+uses_public_key_crypto: indirect
+key_exchange:
+  status: unknown
+  since_version: null
+  algorithm: null
+  note: This trace covers a signing operation.
+  sources:
+    - url: https://registry.npmjs.org/@aws-sdk%2Fcrt-loader/3.972.92
+      title: AWS SDK CRT loader npm dependencies
+      published: null
+      accessed: 2026-12-10
+      quote: '"aws-crt":"^1.31.0"'
+signatures:
+  status: unknown
+  since_version: null
+  algorithm: null
+  note: The SDK loader supplies the aws-crt package for native AWS Common Runtime signing.
+  sources:
+    - url: https://registry.npmjs.org/@aws-sdk%2Fcrt-loader/3.972.92
+      title: AWS SDK CRT loader npm dependencies
+      published: null
+      accessed: 2026-12-10
+      quote: '"aws-crt":"^1.31.0"'
+summary: The SDK loader supplies the aws-crt package for native AWS Common Runtime signing.
+last_verified: 2026-12-10
+confidence: primary
+upstream_url: https://registry.npmjs.org/@aws-sdk%2Fcrt-loader/3.972.92
+dependencies:
+  - target: npm/aws-crt
+    constraint: ^1.31.0 for native SigV4a signing
+    usage: possible
+    phase: runtime
+    source: https://registry.npmjs.org/@aws-sdk%2Fcrt-loader/3.972.92
+    basis: declared
+---
+
+The SDK loader supplies the aws-crt package for native AWS Common Runtime signing.
