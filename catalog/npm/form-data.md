@@ -61,6 +61,12 @@ dependencies:
     usage: runtime
     source: https://registry.npmjs.org/form-data/4.0.7
     basis: declared
+  - target: runtime/nodejs
+    basis: inferred
+    phase: runtime
+    usage: possible
+    constraint: form-data 4.0.7 submit with an HTTPS URL under Node.js
+    source: https://raw.githubusercontent.com/form-data/form-data/v4.0.7/lib/form_data.js
 ---
 
 The package can submit multipart requests through the Node.js HTTP or HTTPS client.

@@ -118,6 +118,12 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/jsonschema/4.26.0/json
     basis: declared
+  - target: runtime/python
+    basis: inferred
+    phase: runtime
+    usage: possible
+    constraint: jsonschema 4.26.0 deprecated automatic remote reference retrieval over HTTPS with CPython urllib
+    source: https://raw.githubusercontent.com/python-jsonschema/jsonschema/v4.26.0/jsonschema/validators.py
 id: "jsonschema"
 name: "jsonschema"
 kind: "package"

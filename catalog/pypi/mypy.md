@@ -102,6 +102,83 @@ dependencies:
     usage: runtime
     source: https://pypi.org/pypi/mypy/2.4.1/json
     basis: declared
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/python/mypy/v2.4.1/mypy/main.py
+    title: mypy 2.4.1 optional stub installation
+    published: null
+    accessed: 2026-12-10
+    quote: cmd = [options.python_executable, "-m", "pip", "install"] + packages
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: During development, the install-types option invokes pip to retrieve missing type stubs when an index is needed.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: A type-check run that uses already-installed stubs can work offline.
+        source_refs: []
+      - role: client
+        capability: signatures
+        status: unknown
+        note: Public-key authentication for this path has not been assessed.
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Download missing type stubs
+    operation: tls
+    plane: data
+    applies_when: The user runs mypy with --install-types and pip resolves missing stubs from an HTTPS package index.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: pypi/pip
+        version_constraint: mypy 2.4.1 --install-types
+        applies_when: The user runs mypy with --install-types and pip resolves missing stubs from an HTTPS package index.
+        feature: Download missing type stubs
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: pypi/pip
+        version_constraint: mypy 2.4.1 --install-types
+        applies_when: The user runs mypy with --install-types and pip resolves missing stubs from an HTTPS package index.
+        feature: Download missing type stubs
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 During development, the install-types option invokes pip to retrieve missing type stubs when an index is needed.

@@ -295,6 +295,73 @@ signatures:
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-10"
 confidence: "primary"
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/pypa/setuptools/v84.2.1/setuptools/installer.py
+    title: setuptools 84.2.1 build dependency fetch
+    published: null
+    accessed: 2026-12-10
+    quote: Use pip/wheel to fetch/build a wheel.
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: No public-key cryptography in the package’s documented role.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Build dependency downloads using the legacy installer
+    operation: tls
+    plane: data
+    applies_when: A build triggers setuptools fetch_build_eggs and the pip subprocess downloads a wheel or source from an HTTPS index.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: pypi/pip
+        version_constraint: setuptools 84.2.1 legacy setup requirements
+        applies_when: A build triggers setuptools fetch_build_eggs and the pip subprocess downloads a wheel or source from an HTTPS index.
+        feature: Build dependency downloads using the legacy installer
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: pypi/pip
+        version_constraint: setuptools 84.2.1 legacy setup requirements
+        applies_when: A build triggers setuptools fetch_build_eggs and the pip subprocess downloads a wheel or source from an HTTPS index.
+        feature: Build dependency downloads using the legacy installer
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 No public-key cryptography in the package’s documented role.

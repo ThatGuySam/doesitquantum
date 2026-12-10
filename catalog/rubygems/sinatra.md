@@ -66,6 +66,81 @@ dependencies:
     usage: runtime
     source: https://rubygems.org/api/v2/rubygems/sinatra/versions/4.2.2.json
     basis: declared
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/sinatra/sinatra/v4.2.2/README.md
+    title: Sinatra 4.2.2 Rack server selection
+    published: null
+    accessed: 2026-12-10
+    quote: specify rack server/handler (default is puma)
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: Web DSL served through a Rack server (Puma, WEBrick etc.), which handles sockets and TLS.
+    roles:
+      - server
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: server
+        capability: key_exchange
+        status: unknown
+        source_refs: []
+      - role: server
+        capability: signatures
+        status: unknown
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Sinatra HTTPS listener using Puma
+    operation: tls
+    plane: data
+    applies_when: The app runs with the Puma Rack handler and configures a TLS listener on a native OpenSSL build.
+    roles:
+      - server
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: server
+        capability: key_exchange
+        group: transport
+        target: rubygems/puma
+        version_constraint: Sinatra 4.2.2 with an OpenSSL-enabled Puma
+        applies_when: The app runs with the Puma Rack handler and configures a TLS listener on a native OpenSSL build.
+        feature: Sinatra HTTPS listener using Puma
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: server
+        capability: signatures
+        group: transport
+        target: rubygems/puma
+        version_constraint: Sinatra 4.2.2 with an OpenSSL-enabled Puma
+        applies_when: The app runs with the Puma Rack handler and configures a TLS listener on a native OpenSSL build.
+        feature: Sinatra HTTPS listener using Puma
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 Web DSL served through a Rack server (Puma, WEBrick etc.), which handles sockets and TLS.

@@ -90,6 +90,73 @@ signatures:
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-03"
 confidence: "primary"
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/open-telemetry/opentelemetry-go/v1.48.0/README.md
+    title: OpenTelemetry Go v1.48.0 SDK setup
+    published: null
+    accessed: 2026-12-10
+    quote: "There are two steps to this process: instrument your application, and"
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: No public-key cryptography in the package’s documented role.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Configured trace export
+    operation: tls
+    plane: data
+    applies_when: An application installs the Go OpenTelemetry SDK as the API trace provider and configures the OTLP HTTP trace exporter with TLS.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: go/go.opentelemetry.io/otel/sdk
+        version_constraint: OpenTelemetry Go v1.48.0 SDK with the OTLP HTTP exporter
+        applies_when: An application installs the Go OpenTelemetry SDK as the API trace provider and configures the OTLP HTTP trace exporter with TLS.
+        feature: Configured trace export
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: go/go.opentelemetry.io/otel/sdk
+        version_constraint: OpenTelemetry Go v1.48.0 SDK with the OTLP HTTP exporter
+        applies_when: An application installs the Go OpenTelemetry SDK as the API trace provider and configures the OTLP HTTP trace exporter with TLS.
+        feature: Configured trace export
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 No public-key cryptography in the package’s documented role.

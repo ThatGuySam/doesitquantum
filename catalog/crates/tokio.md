@@ -78,6 +78,12 @@ dependencies:
     usage: possible
     source: https://index.crates.io/to/ki/tokio
     basis: declared
+  - target: crates/tokio-rustls
+    basis: inferred
+    phase: runtime
+    usage: possible
+    constraint: Tokio applications explicitly wrapping a Tokio stream with tokio-rustls 0.26.6
+    source: https://docs.rs/tokio-rustls/0.26.6/tokio_rustls/
 id: "tokio"
 name: "tokio"
 kind: "package"
