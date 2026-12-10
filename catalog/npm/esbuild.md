@@ -143,6 +143,12 @@ dependencies:
     usage: possible
     source: https://registry.npmjs.org/esbuild/0.28.2
     basis: declared
+  - target: go/net/http
+    constraint: v0.28.2 development server with certfile and keyfile configured
+    basis: inferred
+    phase: runtime
+    usage: possible
+    source: https://raw.githubusercontent.com/evanw/esbuild/v0.28.2/pkg/api/serve_other.go
 id: "esbuild"
 name: "esbuild"
 kind: "package"

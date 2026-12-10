@@ -7,9 +7,9 @@ latest_known_version_source: https://registry.npmjs.org/glob/latest
 latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The package expands path patterns against a filesystem.
 aliases: []
 registry: npm/glob
 dependencies:
@@ -31,29 +31,39 @@ vendor: "isaacs"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://registry.npmjs.org/glob/latest"
-      title: "npm publisher metadata for glob"
+    - url: https://registry.npmjs.org/glob/latest
+      title: npm publisher metadata for glob
       published: null
-      accessed: "2026-12-03"
-      quote: "the correct fast glob implementation in JavaScript"
+      accessed: 2026-12-03
+      quote: the correct fast glob implementation in JavaScript
+    - url: https://registry.npmjs.org/glob/15.0.3
+      title: npm package publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: the correct fast glob implementation in JavaScript
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://registry.npmjs.org/glob/latest"
-      title: "npm publisher metadata for glob"
+    - url: https://registry.npmjs.org/glob/latest
+      title: npm publisher metadata for glob
       published: null
-      accessed: "2026-12-03"
-      quote: "the correct fast glob implementation in JavaScript"
+      accessed: 2026-12-03
+      quote: the correct fast glob implementation in JavaScript
+    - url: https://registry.npmjs.org/glob/15.0.3
+      title: npm package publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: the correct fast glob implementation in JavaScript
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 
