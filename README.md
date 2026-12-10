@@ -21,6 +21,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 | [drb](catalog/rubygems/drb.md) | Key exchange | ❓ → 🔶 | DRb 2.3.0 documents configuring X25519MLKEM768 through a supplied OpenSSL context. |
 | 2026-12-10 | [Litecoin](catalog/crypto/litecoin.md) | Key exchange | ❓ → ➖ | Document the mainnet node transport or wallet-to-node handshake. |
 | 2026-12-10 | [Dogecoin](catalog/crypto/dogecoin.md) | Key exchange | ❓ → ➖ | Document the mainnet node transport or wallet-to-node handshake. |
 | 2026-12-10 | [Cardano](catalog/crypto/cardano.md) | Key exchange | ❓ → ➖ | Document the mainnet node transport or wallet-to-node handshake. |
@@ -35,7 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-10 | [WhatsApp &#40;Windows&#41;](catalog/desktop-apps/whatsapp-inc-whatsapp.md) | Key exchange | ❓ → ❌ | WhatsApp’s October 2026 specification uses Curve25519 for chat session setup and the long-running c… |
 | 2026-12-10 | [WhatsApp &#40;Windows&#41;](catalog/desktop-apps/whatsapp-inc-whatsapp.md) | Signatures | ❓ → ❌ | WhatsApp documents classical Curve25519 signatures for linking companion devices. |
 | 2026-12-10 | [WhatsApp &#40;Mac&#41;](catalog/desktop-apps/whatsapp.md) | Key exchange | ❓ → ❌ | WhatsApp’s October 2026 specification uses Curve25519 for chat session setup and the long-running c… |
-| 2026-12-10 | [WhatsApp &#40;Mac&#41;](catalog/desktop-apps/whatsapp.md) | Signatures | ❓ → ❌ | WhatsApp documents classical Curve25519 signatures for linking companion devices. |
 
 <!-- END GENERATED: recent -->
 
@@ -123,7 +123,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [github.com/go-sql-driver/mysql](catalog/go/github.com/go-sql-driver/mysql.md) | ❌ | ❌ | ❓ | Review the package’s key exchange and signature paths where… |
 | [rustls-webpki](catalog/crates/rustls-webpki.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [cloud.google.com/go/compute/metadata](catalog/go/cloud.google.com/go/compute/metadata.md) | ❓ | ❓ | ❓ | The metadata client sends HTTP requests to the Compute Engi… |
-| [drb](catalog/rubygems/drb.md) | ❓ | ❓ | ❓ | Distributed Ruby objects over TCP/UNIX sockets, with drb/ss… |
+| [drb](catalog/rubygems/drb.md) | 🔶 | 🔶 | ❓ | Distributed Ruby objects over TCP/UNIX sockets, with drb/ss… |
 | [hyper](catalog/crates/hyper.md) | 🟠 | 🟠 | ➖ | No public-key cryptography in the package’s documented role. |
 | [ring](catalog/crates/ring.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [werkzeug](catalog/pypi/werkzeug.md) | ❓ | ❓ | ❓ | The development server listens for HTTP requests and suppor… |
@@ -487,7 +487,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [faraday](catalog/rubygems/faraday.md) | ❓ | ❓ | ❓ | Check configured Faraday adapter, usually net-http for the … |
 | [github.com/spf13/pflag](catalog/go/github.com/spf13/pflag.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [cloud.google.com/go/compute/metadata](catalog/go/cloud.google.com/go/compute/metadata.md) | ❓ | ❓ | ❓ | The metadata client sends HTTP requests to the Compute Engi… |
-| [drb](catalog/rubygems/drb.md) | ❓ | ❓ | ❓ | Distributed Ruby objects over TCP/UNIX sockets, with drb/ss… |
+| [drb](catalog/rubygems/drb.md) | 🔶 | 🔶 | ❓ | Distributed Ruby objects over TCP/UNIX sockets, with drb/ss… |
 | [rake](catalog/rubygems/rake.md) | ➖ | ➖ | ➖ | This tool helps compile or package software during a build. |
 | [github.com/stretchr/objx](catalog/go/github.com/stretchr/objx.md) | ➖ | ➖ | ➖ | The package accesses and transforms nested maps and JSON da… |
 | [hyper](catalog/crates/hyper.md) | 🟠 | 🟠 | ➖ | No public-key cryptography in the package’s documented role. |
