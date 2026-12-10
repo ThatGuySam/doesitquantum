@@ -36,13 +36,13 @@ signatures:
   algorithm: null
   note: "The service-account JWT signer uses RSA or classical elliptic curves."
   sources:
-    - url: "https://raw.githubusercontent.com/googleapis/google-auth-library-python/main/google/auth/crypt/rsa.py"
-      title: "raw.githubusercontent.com · rsa.py"
+    - url: "https://raw.githubusercontent.com/googleapis/google-cloud-python/google-auth-v2.63.4/packages/google-auth/google/auth/crypt/rsa.py"
+      title: "Google Auth 2.63.4 RSA signer and verifier source"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-10"
       quote: "RSA cryptography signer and verifier."
 summary: "Review the package’s key exchange and signature paths where it is used."
-last_verified: "2026-12-03"
+last_verified: "2026-12-10"
 confidence: "primary"
 headline_scope: token-signing
 scope_sources:
@@ -52,10 +52,10 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Google Authentication Library
     id: key-exchange-1
-  - url: https://raw.githubusercontent.com/googleapis/google-auth-library-python/main/google/auth/crypt/rsa.py
-    title: raw.githubusercontent.com · rsa.py
+  - url: https://raw.githubusercontent.com/googleapis/google-cloud-python/google-auth-v2.63.4/packages/google-auth/google/auth/crypt/rsa.py
+    title: Google Auth 2.63.4 RSA signer and verifier source
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-10'
     quote: RSA cryptography signer and verifier.
     id: signatures-1
 scopes:
