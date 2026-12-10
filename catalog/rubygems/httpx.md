@@ -49,15 +49,21 @@ scope_sources:
   - url: https://rubygems.org/api/v1/gems/httpx.json
     title: RubyGems publisher metadata for httpx
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: A client library for making HTTP requests from Ruby.
     id: key-exchange-1
   - url: https://rubygems.org/api/v1/gems/httpx.json
     title: RubyGems publisher metadata for httpx
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: A client library for making HTTP requests from Ruby.
     id: signatures-1
+  - id: trace-provider-3
+    url: https://gitlab.com/os85/httpx/-/raw/master/lib/httpx/io/ssl.rb
+    title: Ruby HTTPX TLS transport
+    published: null
+    accessed: 2026-12-10
+    quote: OpenSSL::SSL::SSLSocket.new(@io, @ctx)
 scopes:
   - id: tls
     label: Outbound HTTPS client
@@ -81,6 +87,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Ruby HTTPX TLS transport
+    operation: tls
+    plane: data
+    applies_when: HTTPS on the standard Ruby SSL socket.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: rubygems/openssl
+        version_constraint: Ruby OpenSSL used by the cited HTTPX TLS adapter
+        applies_when: HTTPS on the standard Ruby SSL socket.
+        feature: Ruby HTTPX TLS transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: rubygems/openssl
+        version_constraint: Ruby OpenSSL used by the cited HTTPX TLS adapter
+        applies_when: HTTPS on the standard Ruby SSL socket.
+        feature: Ruby HTTPX TLS transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: rubygems/http-2
     constraint: ">= 1.3.1"

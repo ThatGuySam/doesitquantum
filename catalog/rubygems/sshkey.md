@@ -32,16 +32,21 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "Generate private/public SSH keypairs using pure Ruby"
 signatures:
-  status: "not-pq"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "The gem generates classical signing keys."
+  algorithm: RSA, ECDSA, Ed25519
+  note: Key generation supports RSA, ECDSA and Ed25519 as documented by the library.
   sources:
-    - url: "https://raw.githubusercontent.com/bensie/sshkey/master/README.md"
-      title: "raw.githubusercontent.com · README.md"
+    - url: https://raw.githubusercontent.com/bensie/sshkey/master/README.md
+      title: raw.githubusercontent.com · README.md
       published: null
-      accessed: "2026-12-03"
-      quote: "Generate and inspect SSH keys (RSA, ECDSA, and Ed25519, plus reading existing DSA keys)"
+      accessed: 2026-12-03
+      quote: Generate and inspect SSH keys (RSA, ECDSA, and Ed25519, plus reading existing DSA keys)
+    - url: https://rubygems.org/api/v1/gems/sshkey.json
+      title: Upstream signature implementation
+      published: null
+      accessed: 2026-12-10
+      quote: Generate private/public SSH keypairs
 summary: "Check Classical SSH key generation and fingerprints where this dependency is used."
 last_verified: "2026-12-03"
 confidence: "primary"

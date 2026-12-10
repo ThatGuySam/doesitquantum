@@ -49,15 +49,21 @@ scope_sources:
   - url: https://rubygems.org/api/v1/gems/net-ldap.json
     title: RubyGems publisher metadata for net-ldap
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Net::LDAP for Ruby (also called net-ldap) implements client access for the Lightweight Directory Access Protocol (LDAP), an IETF standard protocol for accessing
     id: key-exchange-1
   - url: https://rubygems.org/api/v1/gems/net-ldap.json
     title: RubyGems publisher metadata for net-ldap
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Net::LDAP for Ruby (also called net-ldap) implements client access for the Lightweight Directory Access Protocol (LDAP), an IETF standard protocol for accessing
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/ruby-ldap/ruby-net-ldap/v0.21.0/lib/net/ldap/connection.rb
+    title: Ruby LDAP TLS transport
+    published: null
+    accessed: 2026-12-10
+    quote: OpenSSL::SSL::SSLSocket.new
 scopes:
   - id: tls
     label: LDAP client TLS
@@ -81,6 +87,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Ruby LDAP TLS transport
+    operation: tls
+    plane: data
+    applies_when: LDAP using simple TLS or after STARTTLS.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: rubygems/openssl
+        version_constraint: Provider used by the cited implementation
+        applies_when: LDAP using simple TLS or after STARTTLS.
+        feature: Ruby LDAP TLS transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: rubygems/openssl
+        version_constraint: Provider used by the cited implementation
+        applies_when: LDAP using simple TLS or after STARTTLS.
+        feature: Ruby LDAP TLS transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: rubygems/base64
     constraint: ">= 0"

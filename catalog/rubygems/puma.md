@@ -49,15 +49,21 @@ scope_sources:
   - url: https://raw.githubusercontent.com/puma/puma/master/lib/puma/minissl.rb
     title: raw.githubusercontent.com · minissl.rb
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: MiniSSL
     id: key-exchange-1
   - url: https://raw.githubusercontent.com/puma/puma/master/lib/puma/minissl.rb
     title: raw.githubusercontent.com · minissl.rb
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: MiniSSL
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/puma/puma/v8.2.0/ext/puma_http11/mini_ssl.c
+    title: Puma OpenSSL listener
+    published: null
+    accessed: 2026-12-10
+    quote: SSL_CTX_new
 scopes:
   - id: tls
     label: Rails HTTPS application server
@@ -81,6 +87,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Puma OpenSSL listener
+    operation: tls
+    plane: data
+    applies_when: Puma HTTPS listener on the native OpenSSL build.
+    roles:
+      - server
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: server
+        capability: key_exchange
+        group: transport
+        target: tool/openssl
+        version_constraint: Provider used by the cited implementation
+        applies_when: Puma HTTPS listener on the native OpenSSL build.
+        feature: Puma OpenSSL listener
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: server
+        capability: signatures
+        group: transport
+        target: tool/openssl
+        version_constraint: Provider used by the cited implementation
+        applies_when: Puma HTTPS listener on the native OpenSSL build.
+        feature: Puma OpenSSL listener
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: rubygems/nio4r
     constraint: ~> 2.0

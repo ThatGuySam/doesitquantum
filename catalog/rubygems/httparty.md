@@ -49,15 +49,21 @@ scope_sources:
   - url: https://rubygems.org/api/v1/gems/httparty.json
     title: RubyGems publisher metadata for httparty
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Makes http fun! Also, makes consuming restful web services dead easy.
     id: key-exchange-1
   - url: https://rubygems.org/api/v1/gems/httparty.json
     title: RubyGems publisher metadata for httparty
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Makes http fun! Also, makes consuming restful web services dead easy.
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/jnunemaker/httparty/main/lib/httparty/connection_adapter.rb
+    title: HTTParty HTTP transport
+    published: null
+    accessed: 2026-12-10
+    quote: Net::HTTP.new
 scopes:
   - id: tls
     label: Outbound HTTPS client
@@ -81,6 +87,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: HTTParty HTTP transport
+    operation: tls
+    plane: data
+    applies_when: HTTPS using HTTParty’s default connection adapter.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: rubygems/net-http
+        version_constraint: Provider used by the cited implementation
+        applies_when: HTTPS using HTTParty’s default connection adapter.
+        feature: HTTParty HTTP transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: rubygems/net-http
+        version_constraint: Provider used by the cited implementation
+        applies_when: HTTPS using HTTParty’s default connection adapter.
+        feature: HTTParty HTTP transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: rubygems/csv
     constraint: ">= 0"

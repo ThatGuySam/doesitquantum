@@ -31,16 +31,21 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "SAML Ruby toolkit. Add SAML support to your Ruby software using this library"
 signatures:
-  status: "not-pq"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "Shipped XML signature constants use classical algorithms."
+  algorithm: RSA
+  note: The shipped XML signature methods include RSA with SHA-256.
   sources:
-    - url: "https://raw.githubusercontent.com/saml-toolkits/ruby-saml/master/lib/xml_security.rb"
-      title: "raw.githubusercontent.com · xml_security.rb"
+    - url: https://raw.githubusercontent.com/saml-toolkits/ruby-saml/master/lib/xml_security.rb
+      title: raw.githubusercontent.com · xml_security.rb
       published: null
-      accessed: "2026-12-03"
-      quote: "RSA_SHA256"
+      accessed: 2026-12-03
+      quote: RSA_SHA256
+    - url: https://raw.githubusercontent.com/saml-toolkits/ruby-saml/v1.18.1/lib/xml_security.rb
+      title: Upstream signature implementation
+      published: null
+      accessed: 2026-12-10
+      quote: RSA_SHA256
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"

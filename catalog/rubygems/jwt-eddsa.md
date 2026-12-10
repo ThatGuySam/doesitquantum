@@ -47,16 +47,21 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "Extends the ruby-jwt gem with EdDSA signing, verification and JWK importing/exporting"
 signatures:
-  status: "not-pq"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "This extension adds EdDSA to ruby-jwt."
+  algorithm: Ed25519
+  note: The EdDSA extension uses Ed25519.
   sources:
-    - url: "https://rubygems.org/api/v1/gems/jwt-eddsa.json"
-      title: "RubyGems publisher metadata for jwt-eddsa"
+    - url: https://rubygems.org/api/v1/gems/jwt-eddsa.json
+      title: RubyGems publisher metadata for jwt-eddsa
       published: null
-      accessed: "2026-12-03"
-      quote: "EdDSA"
+      accessed: 2026-12-03
+      quote: EdDSA
+    - url: https://raw.githubusercontent.com/jwt/ruby-jwt-eddsa/main/README.md
+      title: Upstream signature implementation
+      published: null
+      accessed: 2026-12-10
+      quote: "Two algorithm names are supported for Ed25519 keys:"
 summary: "Check EdDSA for ruby-jwt where this dependency is used."
 last_verified: "2026-12-03"
 confidence: "primary"

@@ -59,15 +59,21 @@ scope_sources:
   - url: https://rubygems.org/api/v1/gems/aws-sdk-core.json
     title: RubyGems publisher metadata for aws-sdk-core
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Provides API clients for AWS. This gem is part of the official AWS SDK for Ruby.
     id: key-exchange-1
   - url: https://rubygems.org/api/v1/gems/aws-sdk-core.json
     title: RubyGems publisher metadata for aws-sdk-core
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Provides API clients for AWS. This gem is part of the official AWS SDK for Ruby.
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/aws/aws-sdk-ruby/version-3/gems/aws-sdk-core/lib/seahorse/client/net_http/connection_pool.rb
+    title: AWS SDK for Ruby HTTP transport
+    published: null
+    accessed: 2026-12-10
+    quote: Net::HTTP.new
 scopes:
   - id: tls
     label: AWS Ruby SDK HTTPS
@@ -91,6 +97,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: AWS SDK for Ruby HTTP transport
+    operation: tls
+    plane: data
+    applies_when: Requests using the SDK default Net::HTTP connection pool and an HTTPS endpoint.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: rubygems/net-http
+        version_constraint: Provider used by the cited implementation
+        applies_when: Requests using the SDK default Net::HTTP connection pool and an HTTPS endpoint.
+        feature: AWS SDK for Ruby HTTP transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: rubygems/net-http
+        version_constraint: Provider used by the cited implementation
+        applies_when: Requests using the SDK default Net::HTTP connection pool and an HTTPS endpoint.
+        feature: AWS SDK for Ruby HTTP transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: rubygems/aws-eventstream
     constraint: ~> 1, >= 1.4.1

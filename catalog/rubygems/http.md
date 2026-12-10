@@ -49,15 +49,21 @@ scope_sources:
   - url: https://rubygems.org/api/v1/gems/http.json
     title: RubyGems publisher metadata for http
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: An easy-to-use client library for making requests from Ruby. It uses a simple method chaining system for building requests, similar to Python's
     id: key-exchange-1
   - url: https://rubygems.org/api/v1/gems/http.json
     title: RubyGems publisher metadata for http
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: An easy-to-use client library for making requests from Ruby. It uses a simple method chaining system for building requests, similar to Python's
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/httprb/http/v6.0.5/lib/http/options.rb
+    title: HTTP.rb TLS transport
+    published: null
+    accessed: 2026-12-10
+    quote: "@default_ssl_socket_class = OpenSSL::SSL::SSLSocket"
 scopes:
   - id: tls
     label: Outbound HTTPS client
@@ -81,6 +87,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: HTTP.rb TLS transport
+    operation: tls
+    plane: data
+    applies_when: HTTPS using the default HTTP.rb TLS socket class.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: rubygems/openssl
+        version_constraint: Provider used by the cited implementation
+        applies_when: HTTPS using the default HTTP.rb TLS socket class.
+        feature: HTTP.rb TLS transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: rubygems/openssl
+        version_constraint: Provider used by the cited implementation
+        applies_when: HTTPS using the default HTTP.rb TLS socket class.
+        feature: HTTP.rb TLS transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: rubygems/http-cookie
     constraint: ~> 1.0

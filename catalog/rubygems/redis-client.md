@@ -49,15 +49,21 @@ scope_sources:
   - url: https://rubygems.org/api/v1/gems/redis-client.json
     title: RubyGems publisher metadata for redis-client
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Simple low-level client for Redis 6+
     id: key-exchange-1
   - url: https://rubygems.org/api/v1/gems/redis-client.json
     title: RubyGems publisher metadata for redis-client
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Simple low-level client for Redis 6+
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/redis-rb/redis-client/v0.31.0/lib/redis_client/ruby_connection.rb
+    title: redis-client Ruby TLS transport
+    published: null
+    accessed: 2026-12-10
+    quote: OpenSSL::SSL::SSLSocket.new
 scopes:
   - id: tls
     label: Database client TLS
@@ -81,6 +87,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: redis-client Ruby TLS transport
+    operation: tls
+    plane: data
+    applies_when: Redis connections configured for TLS and using the pure Ruby connection driver.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: rubygems/openssl
+        version_constraint: Provider used by the cited implementation
+        applies_when: Redis connections configured for TLS and using the pure Ruby connection driver.
+        feature: redis-client Ruby TLS transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: rubygems/openssl
+        version_constraint: Provider used by the cited implementation
+        applies_when: Redis connections configured for TLS and using the pure Ruby connection driver.
+        feature: redis-client Ruby TLS transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: rubygems/connection_pool
     constraint: ">= 0"

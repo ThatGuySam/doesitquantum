@@ -37,16 +37,26 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "A pure ruby implementation of the RFC 7519 OAuth JSON Web Token (JWT) standard."
 signatures:
-  status: "not-pq"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "The bundled algorithm list remains classical or symmetric. Applications can register a custom signer."
+  algorithm: RSA, ECDSA
+  note: JWT supports classical RSA and ECDSA signing for the corresponding configured algorithms.
   sources:
-    - url: "https://raw.githubusercontent.com/jwt/ruby-jwt/main/README.md"
-      title: "raw.githubusercontent.com · README.md"
+    - url: https://raw.githubusercontent.com/jwt/ruby-jwt/main/README.md
+      title: raw.githubusercontent.com · README.md
       published: null
-      accessed: "2026-12-03"
-      quote: "RS256 - RSA using SHA-256 hash algorithm"
+      accessed: 2026-12-03
+      quote: RS256 - RSA using SHA-256 hash algorithm
+    - url: https://raw.githubusercontent.com/jwt/ruby-jwt/main/README.md
+      title: Upstream signature implementation
+      published: null
+      accessed: 2026-12-10
+      quote: RS256 - RSA using SHA-256 hash algorithm
+    - url: https://raw.githubusercontent.com/jwt/ruby-jwt/main/README.md
+      title: JWT ECDSA options
+      published: null
+      accessed: 2026-12-10
+      quote: ES256 - ECDSA using P-256 and SHA-256
 summary: "Check JWS signing and verification where this dependency is used."
 last_verified: "2026-12-06"
 confidence: "primary"

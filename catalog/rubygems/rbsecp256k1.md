@@ -31,16 +31,21 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "secp256k1"
 signatures:
-  status: "not-pq"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "This binding implements classical secp256k1 operations."
+  algorithm: ECDSA, BIP340 Schnorr
+  note: The gem implements ECDSA and Schnorr signatures on secp256k1. Signing mode is selected by the caller.
   sources:
-    - url: "https://rubygems.org/api/v1/gems/rbsecp256k1.json"
-      title: "RubyGems publisher metadata for rbsecp256k1"
+    - url: https://rubygems.org/api/v1/gems/rbsecp256k1.json
+      title: RubyGems publisher metadata for rbsecp256k1
       published: null
-      accessed: "2026-12-03"
-      quote: "secp256k1"
+      accessed: 2026-12-03
+      quote: secp256k1
+    - url: https://rubygems.org/api/v1/gems/rbsecp256k1.json
+      title: Upstream signature implementation
+      published: null
+      accessed: 2026-12-10
+      quote: secp256k1 ECDSA and Schnorr signatures
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"

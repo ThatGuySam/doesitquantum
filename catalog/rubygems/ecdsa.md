@@ -32,16 +32,21 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "This gem implements the Ellipctic Curve Digital Signature Algorithm (ECDSA) almost entirely in pure Ruby."
 signatures:
-  status: "not-pq"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "The gem implements ECDSA."
+  algorithm: ECDSA
+  note: The gem implements ECDSA signing and verification in Ruby.
   sources:
-    - url: "https://raw.githubusercontent.com/DavidEGrayson/ruby_ecdsa/master/README.md"
-      title: "raw.githubusercontent.com · README.md"
+    - url: https://raw.githubusercontent.com/DavidEGrayson/ruby_ecdsa/master/README.md
+      title: raw.githubusercontent.com · README.md
       published: null
-      accessed: "2026-12-03"
-      quote: "Elliptic Curve Digital Signature Algorithm"
+      accessed: 2026-12-03
+      quote: Elliptic Curve Digital Signature Algorithm
+    - url: https://rubygems.org/api/v1/gems/ecdsa.json
+      title: Upstream signature implementation
+      published: null
+      accessed: 2026-12-10
+      quote: Ellipctic Curve Digital Signature Algorithm (ECDSA)
 summary: "Check ECDSA where this dependency is used."
 last_verified: "2026-12-03"
 confidence: "primary"
