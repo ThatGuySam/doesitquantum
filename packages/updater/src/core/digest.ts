@@ -44,7 +44,8 @@ function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (character) => html[character]!)
 }
 function escapeMarkdown(value: string) {
-  return value.replace(/[\\()[\]<>*&_`]/g, "\\$&")
+  return value.replace(/[\\()[\]<>*&_`#!~|]/g, "\\$&")
+    .replace(/\b(https?:)(?=\/\/)|\b(www)(?=\.)/gi, "$1$2\u200b")
 }
 function safeHref(url: string) {
   return url.replace(/[()<>\s]/g, encodeURIComponent)

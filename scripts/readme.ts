@@ -1,7 +1,7 @@
 import { assessEntry } from "../packages/cli/src/verdict"
 import { as_of } from "./as-of"
 import { assessCells, CELL_ROLES, cellLabel } from "./assessment"
-import { scoreImportance, selectPackages, type ImportanceInput } from "./importance"
+import { PACKAGE_REGISTRY_MINIMUM, scoreImportance, selectPackages, type ImportanceInput } from "./importance"
 import { flagMark, type OpenFlagIndex } from "./flags"
 import { type CatalogItem, entryKey, renderListCredit } from "./markdown"
 import { officialSources } from "./readme-sources"
@@ -239,12 +239,21 @@ function concise(value: string, length = 60): string {
   return text(chars.length > length ? chars.slice(0, length - 1).join("") + "…" : chars.join(""))
 }
 
-function fitRows(rows: string[], bytes: number, heading = ""): string {
+function fitRows(rows: string[], bytes: number, heading = "", required = new Set<number>()): string {
   const fitted = heading ? [heading] : []
+  const sizes = rows.map((row) => byteLength(row) + 1)
   let remaining = bytes - byteLength(heading)
-  for (const row of rows) {
-    remaining -= byteLength(row) + 1
-    if (remaining < 0) break
+  for (const index of required) remaining -= sizes[index]!
+  if (remaining < 0) throw new Error("Required README rows exceed their byte budget")
+  for (const [index, row] of rows.entries()) {
+    const size = sizes[index]!
+    if (!required.has(index)) {
+      if (size > remaining) {
+        if (!required.size) break
+        continue
+      }
+      remaining -= size
+    }
     fitted.push(row)
   }
   return fitted.join("\n")
@@ -280,12 +289,20 @@ function renderCurated(readme: string, items: CatalogItem[], flags?: OpenFlagInd
   const counts = Map.groupBy(entries, ({ ecosystem }) => ecosystem)
   const sitemap = [...counts].sort(([a], [b]) => compare(ECOSYSTEMS.get(a) ?? a, ECOSYSTEMS.get(b) ?? b))
     .map(([ecosystem, list]) => `- [${text(ECOSYSTEMS.get(ecosystem) ?? ecosystem)}](docs/catalog/${urlPath(ecosystem)}.md) · ${list.length}`)
+  const packages = byScore.filter(({ entry }) => chosen.has(entryKey(entry)))
+  const required = new Set<number>()
+  const registryCounts = new Map<string, number>()
+  for (const [index, { entry: { ecosystem } }] of packages.entries()) {
+    const count = registryCounts.get(ecosystem) ?? 0
+    if (count < PACKAGE_REGISTRY_MINIMUM) required.add(index)
+    registryCounts.set(ecosystem, count + 1)
+  }
   const content = {
     recent: fitRows(recent, README_BUDGETS.recent, "| Date | Entry | Capability | Change | Evidence update |\n| --- | --- | --- | --- | --- |"),
     algorithms: fitRows(byScore.filter(({ entry }) => ["standard", "protocol"].includes(entry.ecosystem)).map(row), README_BUDGETS.algorithms, TABLE_HEAD),
     apps: fitRows(apps.slice(0, 20).map(row), README_BUDGETS.apps, TABLE_HEAD),
     infrastructure: fitRows(byScore.filter(({ entry }) => entry.priority !== "low" && scores.get(entryKey(entry))!.crit > 0).map(row), README_BUDGETS.infrastructure, TABLE_HEAD),
-    packages: fitRows(byScore.filter(({ entry }) => chosen.has(entryKey(entry))).map(row), README_BUDGETS.packages, TABLE_HEAD),
+    packages: fitRows(packages.map(row), README_BUDGETS.packages, TABLE_HEAD, required),
     sitemap: fitRows(sitemap, README_BUDGETS.sitemap),
   }
   let rendered = readme

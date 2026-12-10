@@ -26,7 +26,7 @@ for (const [key, excerpt] of Object.entries(excerpts)) {
     const result = await checkSourceQuote(client(() => new Response(excerpt.body,
       { headers: { "Content-Type": "text/html" } })), excerpt.url, quote)
     expect(result.kind).toBe("found")
-    expect(result.evidence[0]?.quote_missing).toBe(false)
+    expect(result.evidence[0]?.quote_missing).toBeUndefined()
   })
 }
 
@@ -51,6 +51,10 @@ test("checks the official Markdown route before HTML and distinguishes inaccessi
     ? new Response("Different text") : new Response("<p>Changed text</p>")), "https://example.com/docs", "cited text")
   expect(missing.kind).toBe("quote-missing")
   expect(missing.evidence).toHaveLength(2)
+  expect(missing.evidence[0]?.quote_missing).toEqual({ quote: "cited text", html: true, markdown: true })
+  const oneVariant = await checkSourceQuote(client(() => new Response("<p>Changed text</p>")),
+    "https://example.com/docs", "cited text")
+  expect(oneVariant.evidence.every(({ quote_missing }) => !quote_missing)).toBe(true)
   for (const status of [403, 404, 429, 503]) {
     const unavailable = await checkSourceQuote(client(() => new Response(null, { status })), url, "cited text")
     expect(unavailable.kind).toBe("source-unreachable")

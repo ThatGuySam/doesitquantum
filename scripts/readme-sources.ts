@@ -198,6 +198,14 @@ function shortTitle(title: string): string {
   return `${heading.slice(0, end >= 42 ? end : 63).trimEnd()}…`
 }
 
+function sourceUrl(value: string) {
+  try {
+    return new URL(value)
+  } catch {
+    return undefined
+  }
+}
+
 export function officialSources(entry: Entry, parent?: Entry) {
   const publisher = (entry.vendor ?? parent?.vendor ?? parent?.name ?? entry.name).trim().toLowerCase()
   const hosts = new Set(entry.statement_hosts?.map((host) => host.toLowerCase()))
@@ -208,7 +216,7 @@ export function officialSources(entry: Entry, parent?: Entry) {
   }
   const statementHosts = new Set(hosts)
   for (const href of [entry.docs_url, entry.console_url]) {
-    const url = href && URL.parse(href)
+    const url = href && sourceUrl(href)
     if (url) statementHosts.add(url.hostname)
   }
   const fallback = [...entry.key_exchange.sources, ...entry.signatures.sources]
@@ -218,7 +226,7 @@ export function officialSources(entry: Entry, parent?: Entry) {
     { sources: fallback, allowed: hosts },
   ]) {
     for (const source of sources.toSorted(newestFirst)) {
-      const url = URL.parse(source.url)
+      const url = sourceUrl(source.url)
       if (!url || url.protocol !== "https:" || url.username || url.password || /^observed\b/i.test(source.title)) {
         continue
       }

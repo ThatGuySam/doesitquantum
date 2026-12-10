@@ -2,6 +2,7 @@ import { entryKey } from "./markdown"
 import type { Entry } from "./schema"
 
 export const PACKAGE_ECOSYSTEMS = ["crates", "go", "npm", "pypi", "rubygems"] as const
+export const PACKAGE_REGISTRY_MINIMUM = 20
 const packages = new Set<string>(PACKAGE_ECOSYSTEMS)
 type Rank = { rank: number; name?: string; track_id?: string; id?: string | number; bundle_id?: string; package_id?: string; coordinate?: string }
 export type RankingSnapshot = { path: string; items: Rank[] }
@@ -102,8 +103,8 @@ export function selectPackages(entries: Entry[], scores: Map<string, Importance>
     .toSorted((a, b) => scores.get(b)!.score - scores.get(a)!.score || a.localeCompare(b, "en"))
   const ecosystem = (key: string) => key.slice(0, key.indexOf("/"))
   const groups = Map.groupBy(sorted, ecosystem)
-  const chosen = new Set([...groups.values()].flatMap((keys) => keys.slice(0, 20)))
-  const counts = new Map([...groups].map(([name, keys]) => [name, Math.min(keys.length, 20)]))
+  const chosen = new Set([...groups.values()].flatMap((keys) => keys.slice(0, PACKAGE_REGISTRY_MINIMUM)))
+  const counts = new Map([...groups].map(([name, keys]) => [name, Math.min(keys.length, PACKAGE_REGISTRY_MINIMUM)]))
   for (const key of sorted) {
     if (chosen.size >= 200) break
     const group = ecosystem(key)

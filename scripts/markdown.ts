@@ -177,7 +177,7 @@ export function loadMarkdownCatalog(dir: string, { allowPendingSetupFor, ...opti
   for (const path of files) {
     try {
       const text = readEntryText(join(dir, path))
-      const result = parseCatalogItem(path, text, { ...options, allowPendingSetup: allowPendingSetupFor?.has(path) })
+      const result = parseCatalogItem(path, text, { ...options, allowPendingSetup: allowPendingSetupFor?.has(path) ?? options.allowPendingSetup })
       problems.push(...result.problems.map((problem) => `${path}: ${problem}`))
       items.push({ path, entry: result.entry })
       warnings.push(...result.warnings.map((warning) => `${path}: ${warning}`))

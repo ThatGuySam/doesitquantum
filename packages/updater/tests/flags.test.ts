@@ -91,6 +91,16 @@ test("requires a valid rule and two dated readings before revoking green", () =>
     type: "status", from: "pq-default", to: "pq-opt-in", method: "auto-revoke:first-party-table",
   })
   expect(apply(root, [change]).files).toEqual([])
+  expect(apply(root, [{
+    op: "set", key: change.key, path: change.path, method: "agent:restore reviewed status",
+    fields: { key_exchange: green().key_exchange }, evidence: change.evidence,
+    changelog: { type: "status", capability: "key_exchange", from: "pq-opt-in", to: "pq-default",
+      summary: "Restored the previous status after review." },
+  }]).files).toContain(change.path)
+  expect(apply(root, [change]).files).toContain(change.path)
+  const [first, second, ...extra] = parseFlags(readFileSync(join(root, "flags.jsonl"), "utf8"))
+  expect(extra).toEqual([])
+  expect(second).toMatchObject({ id: first?.id, state: "revoked", from: "pq-default", to: "pq-opt-in" })
 }))
 
 test("turns all revokes into flags if a run proposes more than five or one signal proposes more than two", () => {

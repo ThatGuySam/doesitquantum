@@ -86,3 +86,17 @@ test("rejects duplicate signals and disallows status maps on third-party sources
   expect(() => parseSignals(JSON.stringify([registry[0], registry[0]]))).toThrow("uniquely sorted")
   expect(() => parseSignals(JSON.stringify([{ ...registry[1], authority: "third-party" }]))).toThrow("valid")
 })
+
+test("scans declared setup even when no vendor source is due", async () => {
+  const item = catalog[0]!
+  const entry: Entry = { ...item.entry, key_exchange: { ...item.entry.key_exchange, requires: ["flag"] } }
+  const result = await updateSignals({ state: {}, registry: [], catalog: [{ ...item, entry }] }, {
+    now: () => FIXTURE,
+    fetch: async () => { throw new Error("No network request is required") },
+  })
+  expect(result.changes).toHaveLength(1)
+  const change = result.changes[0]
+  expect(change).toMatchObject({ op: "revoke", rule: "requires-declared", capability: "key_exchange" })
+  expect(change?.op === "revoke" && revocation(change, entry, "2026-12-09", [])?.changelog)
+    .toMatchObject({ from: "pq-default", to: "pq-opt-in" })
+})

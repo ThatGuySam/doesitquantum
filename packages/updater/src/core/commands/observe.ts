@@ -28,17 +28,18 @@ function hourOffset(value: string) {
 
 export function observeTargets(catalog: readonly CatalogInput[], config: ObserveConfig): Target[] {
   const targets = new Map<string, Target>()
-  const optOut = new Set(config.opt_out.map((host) => host.toLowerCase()))
+  const optOut = config.opt_out.map((host) => host.toLowerCase())
+  const optedOut = (host: string) => optOut.some((domain) => host === domain || host.endsWith(`.${domain}`))
   for (const { host, port = 443, provider } of config.targets) {
     if (!probeHostname(host) || !Number.isInteger(port) || port < 1 || port > 65535 || !/^[a-z0-9][a-z0-9.-]*$/.test(provider)) {
       throw new Error("Invalid reviewed TLS target")
     }
-    if (!optOut.has(host)) targets.set(host, { host, port, provider, entries: [], hour: 0 })
+    if (!optedOut(host)) targets.set(host, { host, port, provider, entries: [], hour: 0 })
   }
   for (const item of catalog) {
     for (const endpoint of item.entry.check ?? []) {
       const host = endpoint.host.toLowerCase()
-      if (endpoint.kind !== "tls" || !probeHostname(host) || optOut.has(host)) continue
+      if (endpoint.kind !== "tls" || !probeHostname(host) || optedOut(host)) continue
       const provider = host.split(".").slice(-2).join(".")
       const target = targets.get(host) ?? { host, port: endpoint.port, provider, entries: [], hour: 0 }
       if (target.port === endpoint.port && !target.entries.includes(item)) target.entries.push(item)

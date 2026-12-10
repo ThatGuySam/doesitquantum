@@ -120,7 +120,7 @@ async function main(args: string[]): Promise<number> {
     const registry = parseSignals(await Bun.file(join(root, "signals.json")).text())
     const stateFile = values.state ? Bun.file(values.state) : undefined
     const state = stateFile && await stateFile.exists() ? parseSignalState(await stateFile.text()) : {}
-    const { state: nextState, ...result } = await updateSignals({ catalog: readCatalog(root), registry, state,
+    const { state: nextState, ...result } = await updateSignals({ catalog: readCatalog(root, "scan"), registry, state,
       id: values.id, limit: positiveNumber(values.limit, "limit") }, { fetch })
     const exit = await writeResult(result, values.out)
     if (values.state) {

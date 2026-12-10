@@ -102,3 +102,11 @@ test("skips low-priority apps and obsolete app links while reporting removals", 
   expect(result.markdown).toContain("Retire obsolete app")
   expect(result.markdown).not.toContain("https://doesitquantum.com/ios-apps/obsolete/")
 })
+
+test("escapes Markdown syntax and prevents bare links from the catalog text", () => {
+  const result = generateDigest({ ...input, changelog: jsonl([{
+    ...base, type: "corrected", field: "latest_known_version",
+    summary: "# Example ![image] ~strike~ https://example.com www.example.com",
+  }]) })
+  expect(result.markdown).toContain("\\# Example \\!\\[image\\] \\~strike\\~ https:\u200b//example.com www\u200b.example.com")
+})

@@ -64,6 +64,8 @@ export async function checkSourceQuote(client: HttpClient, input: string, quote:
   const errors: SourceError[] = []
   if (!needle || /\.pdf$/i.test(new URL(input).pathname)) return { kind: "could-not-check", evidence, errors }
   let unchecked = false
+  let missedHtml = false
+  let missedMarkdown = false
   for (const variant of variants(input)) {
     const result = await client.get(variant.url, (body, metadata) => ({ body, ...metadata }), variant.accept)
     if ("error" in result) {
@@ -79,13 +81,24 @@ export async function checkSourceQuote(client: HttpClient, input: string, quote:
       continue
     }
     const found = normalized.includes(needle)
-    const isHtml = contentType.includes(acceptHtml) || /^\s*(?:<!doctype html|<html\b)/i.test(body)
+    const isHtml = contentType.includes(acceptHtml) || /^\s*(?:<!doctype html|<[a-z][a-z0-9-]*[\s>])/i.test(body)
     if (variant.accept === acceptHtml || !isHtml || found) {
-      evidence.push({ ...result.evidence, http_status: status, quote_missing: !found })
+      evidence.push({ ...result.evidence, http_status: status })
     }
     if (found) return { kind: "found", evidence }
+    if (isHtml) missedHtml = true
+    else if (variant.accept === acceptMarkdown || contentType.includes(acceptMarkdown)) missedMarkdown = true
   }
   if (errors.some(({ status }) => status === null || status !== 200)) return { kind: "source-unreachable", evidence, errors }
   if (errors.length || unchecked || !evidence.length) return { kind: "could-not-check", evidence, errors }
+  if (missedHtml && missedMarkdown) {
+    const source = new URL(input)
+    source.hash = ""
+    const canonical = evidence.find(({ url }) => url === source.href)
+    if (canonical) {
+      canonical.url = input
+      canonical.quote_missing = { quote, html: true, markdown: true }
+    }
+  }
   return { kind: "quote-missing", evidence }
 }

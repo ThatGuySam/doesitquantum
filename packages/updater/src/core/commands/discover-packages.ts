@@ -29,9 +29,9 @@ function descriptionSentence(description: string | undefined): string | null {
 export async function discoverPackages(input: RunInput<{ registry: PackageEcosystem; count?: number }>, deps: RunDeps): Promise<RunResult> {
   const { date, options } = input
   if (!calendarDate(date)) throw new Error("Expected a run date in YYYY-MM-DD format")
-  const ecosystem = options?.registry
-  if (!isPackageEcosystem(ecosystem)) throw new Error("Expected a package registry")
-  const count = Math.min(options?.count ?? 100, input.limit ?? Infinity)
+  if (!options || !isPackageEcosystem(options.registry)) throw new Error("Expected a package registry")
+  const { registry: ecosystem } = options
+  const count = Math.min(options.count ?? 100, input.limit ?? Infinity)
   const afterRank = Number(input.cursor ?? 0)
   if (!Number.isSafeInteger(count) || count < 1 || !Number.isSafeInteger(afterRank) || afterRank < 0) {
     throw new Error("Expected a positive count and nonnegative rank cursor")

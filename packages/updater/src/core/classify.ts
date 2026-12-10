@@ -8,6 +8,9 @@ const DIRECT = /(?:^|[^\p{L}\p{N}])(?:crypto(?:graphy|graphic)?|tls|ssl|openssl|
 const NETWORK = /(?:^|[^\p{L}\p{N}])(?:https?|ssh|sockets?|websockets?|grpc|requests?|fetch|client|sdk|oauth|jwt|smtp|ftp|dns|proxy|aws|azure|gcp|cloud|api|net|network)(?=$|[^\p{L}\p{N}])/iu
 
 const DEV_NETWORK = /^(?:vite|webpack-dev-server|next|astro|wrangler|gopls|rust-analyzer|ssh-agent|docker|npm|pnpm|yarn|pip|cargo|uv|bun|gcloud|aws-cli|azure-cli)$/i
+const BUILD_TIME_REASON = "Registry metadata indicates a build tool without network or public-key operations."
+const LOCAL_ONLY_REASON = "Registry metadata indicates local use without network or public-key operations."
+const TYPES_ONLY_REASON = "Registry metadata identifies type declarations or stubs."
 const UNREVIEWED = { value: "applicable", reason_code: "unreviewed", reason: "Network and public-key operations have not been reviewed yet." } as const
 
 interface Classification {
@@ -37,7 +40,7 @@ export function classifyPackage({ name, description, keywords, dependencies, ins
   const text = `${identity} ${description ?? ""}`
   if (isNetworkDevTool(name)) return { uses_public_key_crypto: "indirect", applicability: UNREVIEWED }
   if (!installScript && (name.startsWith("@types/") || TYPES.test(text))) {
-    return inapplicable("types-or-data-only", "Registry metadata identifies type declarations or stubs.")
+    return inapplicable("types-or-data-only", TYPES_ONLY_REASON)
   }
   if (DIRECT.test(identity)) return {
     uses_public_key_crypto: "yes",
@@ -47,8 +50,8 @@ export function classifyPackage({ name, description, keywords, dependencies, ins
       applicableKeys.has(normalizeKey(edge.target))) &&
     !DIRECT.test(text) && !NETWORK.test(text) && !/^ws$/i.test(name)) {
     return isBuildTool(name)
-      ? inapplicable("build-time-only", "Registry metadata indicates a build tool without network or public-key operations.")
-      : inapplicable("no-network-no-public-key", "Registry metadata indicates local use without network or public-key operations.")
+      ? inapplicable("build-time-only", BUILD_TIME_REASON)
+      : inapplicable("no-network-no-public-key", LOCAL_ONLY_REASON)
   }
   return {
     uses_public_key_crypto: "indirect",
@@ -62,9 +65,10 @@ function inapplicable(reason_code: Extract<Applicability, { value: "not-applicab
 
 
 const automatedReasons = new Set([
+  BUILD_TIME_REASON,
   "Registry metadata identifies a build or testing tool.",
-  "Registry metadata indicates local use without network or public-key operations.",
-  "Registry metadata identifies type declarations or stubs.",
+  LOCAL_ONLY_REASON,
+  TYPES_ONLY_REASON,
 ])
 
 export function machineDevToolClassification(entry: Entry): boolean {

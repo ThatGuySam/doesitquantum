@@ -43,7 +43,7 @@ export const connectTlsSocket: TlsConnect = (host, port, signal) => new Promise(
 })
 
 function publicAddress(address: string, family: number) {
-  if (family === 6) return /^[23][a-f0-9]{3}:/i.test(address) && !/^2001:db8:/i.test(address)
+  if (family === 6) return /^[23][a-f0-9]{3}:/i.test(address) && !/^(?:2001:(?:db8:|0*:)|2002:)/i.test(address)
   const [a, b, c] = address.split(".").map(Number)
   return a !== undefined && a > 0 && a < 224 && a !== 10 && a !== 127 && b !== undefined &&
     !(a === 100 && b >= 64 && b <= 127) && !(a === 169 && b === 254) &&

@@ -13,8 +13,8 @@ import { applyChange, isAgent, readChange } from "./core/patch"
 import { revocation } from "./core/revoke"
 import type { CatalogInput, Change, FlagChange, RevokeChange } from "./core/types"
 
-export function readCatalog(root: string, allowPendingSetupFor?: ReadonlySet<string>): CatalogInput[] {
-  const { items, problems } = loadMarkdownCatalog(root, { allowPendingSetupFor })
+export function readCatalog(root: string, allowPendingSetupFor?: ReadonlySet<string> | "scan"): CatalogInput[] {
+  const { items, problems } = loadMarkdownCatalog(root, allowPendingSetupFor === "scan" ? { allowPendingSetup: true } : { allowPendingSetupFor })
   const errors = [...problems, ...duplicateProblems(root, items)]
   if (errors.length) throw new Error(errors.join("\n"))
   return items.map((item) => ({ ...item, key: entryKey(item.entry), text: readFileSync(join(root, item.path), "utf8") }))
@@ -196,7 +196,7 @@ function recordFlag(date: string, plan: Plan, change: FlagChange | RevokeChange,
     const { flag } = change
     const id = createHash("sha256").update(flagIdentity(key, capability, flag)).digest("hex").slice(0, 16)
     const previous = plan.flags.get(id)
-    if (previous && (!statuses || previous.state === "revoked")) return "unchanged"
+    if (previous && !statuses) return "unchanged"
     record = { ...flag, id, key, capability, opened: previous?.opened ?? date,
       opened_at: previous ? previous.opened_at : plan.recordedAt, evidence,
       method: statuses && change.op === "revoke" ? `auto-revoke:${change.rule}` : change.method,
@@ -219,7 +219,7 @@ export function applyJsonl(root: string, text: string, { date, dryRun, recordedA
   if (recordedAt !== undefined && (!utcTimestamp(recordedAt) || !recordedAt.startsWith(date))) {
     throw new Error("Apply timestamp must match the UTC apply date")
   }
-  const records = text.split(/\r?\n/).flatMap((raw, index) => {
+  const records = text.split(/\r?\n/).flatMap<{ line: number; change?: Change; reason?: string }>((raw, index) => {
     if (!raw.trim()) return []
     const line = index + 1
     try {

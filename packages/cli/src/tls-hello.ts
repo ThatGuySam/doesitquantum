@@ -156,7 +156,7 @@ export function readTlsFlight(bytes: Uint8Array): TlsFlight | null {
 }
 
 export interface TlsSocket {
-  readable: ReadableStream<Uint8Array>
+  readable: { getReader(): Pick<ReadableStreamDefaultReader<Uint8Array>, "read" | "releaseLock"> }
   writable: WritableStream<Uint8Array>
   remoteAddress: string | null
   close: () => void

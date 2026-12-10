@@ -8,7 +8,7 @@
     "convert": "bun scripts/catalog.ts convert",
     "readme:apply": "bun scripts/catalog.ts readme:apply",
     "readme:check": "bun scripts/catalog.ts readme:check",
-    "verify": "bun run readme:check && bun test",
+    "verify": "bun run --cwd packages/updater typecheck && bun run readme:check && bun test",
     "cli": "bun --no-install packages/cli/src/cli.ts",
     "update": "bun --no-install packages/updater/src/cli.ts"
   },

@@ -61,10 +61,10 @@ export async function updateDependencies(input: RunInput<{ ecosystem?: string }>
     }
   }))
   return {
-    changes: results.flatMap(({ change }) => change ? [change] : []).sort((a, b) => compareText(a.path, b.path)),
-    errors: results.flatMap(({ error }) => error ? [error] : []),
+    changes: results.flatMap((result) => "change" in result && result.change ? [result.change] : []).sort((a, b) => compareText(a.path, b.path)),
+    errors: results.flatMap((result) => "error" in result && result.error ? [result.error] : []),
     skipped: results.flatMap(({ skipped }) => skipped ? [skipped] : []),
-    sources_succeeded: results.filter(({ success }) => success).length,
+    sources_succeeded: results.filter((result) => "success" in result && result.success).length,
     cursor: batch.length < entries.length ? batch.at(-1)?.key ?? null : null,
   }
 }

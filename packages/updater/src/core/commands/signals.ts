@@ -4,7 +4,7 @@ import { DAY_MS } from "../observations"
 import { normalizeQuoteText } from "../quote"
 import { keywordHit, scalarSignal, signalArticles, tableValue } from "../signal-extract"
 import { signalKey, type Signal, type SignalTarget } from "../signal-registry"
-import { compareText, type Evidence, type FlagChange, type RunDeps, type RunResult, type RunInput } from "../types"
+import { compareText, type Evidence, type FlagChange, type RevokeChange, type RunDeps, type RunResult, type RunInput } from "../types"
 
 interface Sample {
   value_hash: string
@@ -36,12 +36,30 @@ function targetContains(target: SignalTarget, text: string): boolean {
   return typeof target === "string" || !target.contains || text.includes(normalizeQuoteText(target.contains))
 }
 
+function declaredSetupRevokes(catalog: SignalInput["catalog"], retrieved_at: string): RevokeChange[] {
+  return catalog.flatMap(({ entry, key, path }) => (["key_exchange", "signatures"] as const).flatMap((capability) => {
+    const { status, requires, sources } = entry[capability]
+    if (status !== "pq-default" || !requires?.length) return []
+    const observed = [...requires].sort().join(", ")
+    const url = sources[0]?.url ?? `https://github.com/ThatGuySam/doesitquantum/blob/main/${path.split("/").map(encodeURIComponent).join("/")}`
+    return [{
+      op: "revoke", rule: "requires-declared", key, path, capability, method: "signals:requires-declared",
+      evidence: [{ url, retrieved_at }],
+      flag: { kind: "setup-required", severity: "revoke-candidate", signal: `requires-declared:${key}`,
+        observed, entry_status: status, summary: `Catalog declares required setup (${observed}).` },
+    }]
+  }))
+}
+
 export async function updateSignals(input: SignalInput, deps: RunDeps): Promise<RunResult & { state: SignalState }> {
   if (input.id && !input.registry.some(({ id }) => id === input.id)) throw new Error(`Unknown signal ${input.id}`)
   const now = deps.now ?? Date.now
   const started = now()
   const state: SignalState = Object.fromEntries(Object.entries(input.state))
-  const result: RunResult & { state: SignalState } = { changes: [], skipped: [], errors: [], cursor: null, sources_succeeded: 0, state }
+  const result: RunResult & { state: SignalState } = {
+    changes: declaredSetupRevokes(input.catalog, new Date(started).toISOString()),
+    skipped: [], errors: [], cursor: null, sources_succeeded: 0, state,
+  }
   const catalog = new Map(input.catalog.map((entry) => [entry.key, entry]))
   const client = new HttpClient(deps)
   const due = input.registry.filter(({ id, cadence_days }) => {

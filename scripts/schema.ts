@@ -234,7 +234,7 @@ export function nonEmpty(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0
 }
 
-export function httpsUrl(value: unknown): boolean {
+export function httpsUrl(value: unknown): value is string {
   if (typeof value !== "string" || !value.startsWith("https://") || !URL.canParse(value)) {
     return false
   }
