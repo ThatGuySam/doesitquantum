@@ -34,7 +34,7 @@ function catalogEntry(text = entryText): CatalogInput {
 
 function pagedFetch(pages: unknown[], seen: string[] = []) {
   return async (input: string | URL | Request, init?: RequestInit) => {
-    expect(init?.redirect).toBe("error")
+    expect(init?.redirect).toBe("manual")
     seen.push(String(input))
     const since = Number(new URL(String(input)).searchParams.get("since"))
     const page = pages.find((value) => (value as { since: number }).since === since) as { body: unknown } | undefined
@@ -335,4 +335,14 @@ test("the series apply allowance refuses edits outside the narrow key-exchange c
       catch { return "refused" } })()]).toEqual([name, "refused"])
   }
   expect(applyChange(item.text, readChange(JSON.stringify(change)))).toMatchObject({ state: "changed" })
+})
+
+test("reads the observer with a redirect mode the Workers runtime accepts and refuses redirects", async () => {
+  await expect(run([], {}, async () => new Response(null, { status: 301, headers: { Location: "https://evil.example/" } })))
+    .rejects.toThrow("HTTP 301")
+  const workerd = async (input: string | URL | Request, init?: RequestInit) => {
+    if (init?.redirect === "error") throw new TypeError("Invalid redirect value")
+    return pagedFetch([])(input, init)
+  }
+  expect((await run([], {}, workerd)).changes.map(({ op }) => op)).toEqual(["write-file"])
 })

@@ -140,9 +140,9 @@ export async function importObservations(input: ImportInput, deps: ImportDeps): 
   let received = 0
   for (let pages = 0; pages < IMPORT_LIMITS.pages; pages++) {
     const url = `${input.source}?since=${cursor}`
-    const response = await deps.fetch(url, { redirect: "error", signal: AbortSignal.timeout(IMPORT_LIMITS.timeoutMs),
+    const response = await deps.fetch(url, { redirect: "manual", signal: AbortSignal.timeout(IMPORT_LIMITS.timeoutMs),
       headers: { Accept: "application/json" } })
-    if (!response.ok) throw new Error(`Observer returned HTTP ${response.status}`)
+    if (response.status !== 200) throw new Error(`Observer returned HTTP ${response.status}`)
     const page = parsePage(await boundedText(response), cursor)
     if (generation !== null && page.generation !== generation) {
       throw new Error(`Observer ledger generation changed from ${generation} to ${page.generation}. ` +

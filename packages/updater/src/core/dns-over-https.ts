@@ -10,8 +10,9 @@ type Fetcher = (input: string | URL | Request, init?: RequestInit) => Promise<Re
 async function query(fetcher: Fetcher, host: string, type: 1 | 28, signal: AbortSignal): Promise<string[]> {
   const url = new URL(DOH_ENDPOINT)
   url.search = new URLSearchParams({ name: host, type: String(type) }).toString()
-  const response = await fetcher(url, { redirect: "error", signal, headers: { Accept: "application/dns-json" } })
-  if (!response.ok) throw new Error(`DNS-over-HTTPS returned HTTP ${response.status}`)
+  // Workers reject redirect: "error". "manual" plus the status check refuses redirects everywhere.
+  const response = await fetcher(url, { redirect: "manual", signal, headers: { Accept: "application/dns-json" } })
+  if (response.status !== 200) throw new Error(`DNS-over-HTTPS returned HTTP ${response.status}`)
   const text = await response.text()
   if (text.length > MAX_DNS_BYTES) throw new Error("DNS-over-HTTPS response is too large")
   const reply: unknown = JSON.parse(text)

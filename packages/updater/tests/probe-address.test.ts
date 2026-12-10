@@ -45,7 +45,7 @@ test("connects only to reviewed DNS hostnames on port 443", () => {
 
 function dnsFetch(answers: Record<number, string[]>, calls: string[] = []) {
   return async (input: string | URL | Request, init?: RequestInit) => {
-    expect(init?.redirect).toBe("error")
+    expect(init?.redirect).toBe("manual")
     const url = new URL(String(input))
     calls.push(url.search)
     const type = Number(url.searchParams.get("type"))
@@ -98,4 +98,16 @@ test("parses the reviewed target list strictly", async () => {
     JSON.stringify({ targets: Array.from({ length: 501 }, (_, i) => ({ host: `h${i}.example.com`, provider: "x" })), opt_out: [] }),
   ]
   for (const value of hostile) expect(() => parseObserveConfig(value)).toThrow()
+})
+
+test("uses a redirect mode the Workers runtime accepts and refuses redirects", async () => {
+  const signal = new AbortController().signal
+  // workerd throws on redirect: "error"; this stand-in does the same.
+  const workerd = async (_: string | URL | Request, init?: RequestInit) => {
+    if (init?.redirect === "error") throw new TypeError("Invalid redirect value")
+    return Response.json({ Status: 0, Answer: [{ type: 1, data: "8.8.8.8" }] })
+  }
+  expect(await dohResolver(workerd)("api.stripe.com", signal)).toBe("8.8.8.8")
+  const redirecting = async () => new Response(null, { status: 302, headers: { Location: "https://10.0.0.1/" } })
+  await expect(dohResolver(redirecting)("api.stripe.com", signal)).rejects.toThrow("DNS resolution failed")
 })
