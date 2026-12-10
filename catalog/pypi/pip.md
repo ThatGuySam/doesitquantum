@@ -2,9 +2,9 @@
 schema_version: 3
 description: The PyPA recommended tool for installing Python packages.
 description_source: https://pypi.org/pypi/pip/json
-latest_known_version: "26.3"
+latest_known_version: "26.3.1"
 latest_known_version_source: https://pypi.org/pypi/pip/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-10
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -30,6 +30,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "The PyPA recommended tool for installing Python packages."
+    - url: "https://pip.pypa.io/en/stable/news/#v26-3-1"
+      title: "pip 26.3.1 release notes"
+      published: "2026-12-10"
+      accessed: "2026-12-10"
+      quote: "26.3.1 (2026-12-10)"
 signatures:
   status: "unknown"
   since_version: null
@@ -42,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "The PyPA recommended tool for installing Python packages."
 summary: "Check vendored requests and Python ssl for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-10"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
