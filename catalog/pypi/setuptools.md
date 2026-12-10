@@ -293,7 +293,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Most extensible Python build backend with support for C/C++ extension modules"
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: "2026-12-10"
 confidence: "primary"
 ---
 
