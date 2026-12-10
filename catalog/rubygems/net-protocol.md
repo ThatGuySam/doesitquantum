@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: The package supplies shared socket I/O and TLS helpers to network clients.
-last_verified: 2026-12-09
+last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://github.com/ruby/net-protocol
 dependencies:
