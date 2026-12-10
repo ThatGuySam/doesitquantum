@@ -2460,3 +2460,7 @@
 {"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"sui","summary":"Sync entry prose and the published record with reviewed evidence."}
 {"date":"2026-12-09","type":"corrected","ecosystem":"server","id":"envoy","summary":"Sync entry prose and the published record with reviewed evidence."}
 {"date":"2026-12-09","type":"corrected","ecosystem":"vpn","id":"strongswan","summary":"Sync entry prose and the published record with reviewed evidence."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-aurora-mysql","summary":"Record required setup for key exchange."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"aws-rds-mysql","summary":"Record required setup for key exchange."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"gcp-vpn","summary":"Record required setup for key exchange."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"chrome","summary":"Record required setup for signatures."}

@@ -39,6 +39,9 @@ key_exchange:
       published: 2026-12-08
       accessed: 2026-12-09
       quote: to configure Post-Quantum Cryptography (PQC) key exchanges for IKE Phase 1 and Phase 2.
+  requires:
+    - preview
+    - flag
 signatures:
   status: "unknown"
   since_version: null

@@ -34,6 +34,8 @@ key_exchange:
       published: null
       accessed: 2026-12-03
       quote: Clients that support post-quantum key exchange negotiate a quantum-resistant shared secret automatically.
+  requires:
+    - setting
 signatures:
   status: "not-pq"
   since_version: null

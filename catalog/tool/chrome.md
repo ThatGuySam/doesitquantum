@@ -60,6 +60,8 @@ signatures:
       published: null
       accessed: 2026-12-09
       quote: every MTC-based connection is backed by a traditional, trusted X.509 certificate during this experiment.
+  requires:
+    - private-pki
 summary: "Check the TLS group separately from the browser’s certificate trust policy."
 last_verified: "2026-12-09"
 confidence: "primary"
