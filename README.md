@@ -117,7 +117,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [execnet](catalog/pypi/execnet.md) | ❓ | ❓ | ❓ | Creates gateways to remote Python interpreters over sockets… |
 | [google-auth](catalog/pypi/google-auth.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [dnspython](catalog/pypi/dnspython.md) | ❓ | ❓ | ❓ | The package makes DNS queries over UDP, TCP, TLS, HTTPS and… |
-| [distlib](catalog/pypi/distlib.md) | ❓ | ❓ | ❓ | The package queries package indexes and can upload distribu… |
+| [distlib](catalog/pypi/distlib.md) | 🟠 | 🟠 | ❓ | The package queries package indexes and can upload distribu… |
 | [rustls](catalog/crates/rustls.md) | ✅ | ✅ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [h2 &#40;Python&#41;](catalog/pypi/h2.md) | ❓ | ❓ | ❓ | The package implements HTTP/2 using a transport provided by… |
 | [github.com/go-sql-driver/mysql](catalog/go/github.com/go-sql-driver/mysql.md) | ❌ | ❌ | ❓ | Review the package’s key exchange and signature paths where… |
@@ -391,7 +391,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [AWS Lambda java 11.al2023 base &#40;Docker image&#41;](catalog/docker-images/aws-lambda-java-11-al2023.md) | ❓ | ❓ | ❓ | AWS Lambda java 11.al2023 base. AWS-published runtime base … |
 | [AWS Lambda java 17 base &#40;Docker image&#41;](catalog/docker-images/aws-lambda-java-17.md) | ❓ | ❓ | ❓ | AWS Lambda java 17 base. AWS-published runtime base for con… |
 | [AWS Lambda java 17.al2023 base &#40;Docker image&#41;](catalog/docker-images/aws-lambda-java-17-al2023.md) | ❓ | ❓ | ❓ | AWS Lambda java 17.al2023 base. AWS-published runtime base … |
-| [AWS Lambda java 21 base &#40;Docker image&#41;](catalog/docker-images/aws-lambda-java-21.md) | ❓ | ❓ | ❓ | AWS Lambda java 21 base. AWS-published runtime base for con… |
 
 <!-- END GENERATED: infrastructure -->
 
@@ -459,7 +458,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [unicode-ident](catalog/crates/unicode-ident.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [windows-sys](catalog/crates/windows-sys.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [dnspython](catalog/pypi/dnspython.md) | ❓ | ❓ | ❓ | The package makes DNS queries over UDP, TCP, TLS, HTTPS and… |
-| [distlib](catalog/pypi/distlib.md) | ❓ | ❓ | ❓ | The package queries package indexes and can upload distribu… |
+| [distlib](catalog/pypi/distlib.md) | 🟠 | 🟠 | ❓ | The package queries package indexes and can upload distribu… |
 | [github.com/cespare/xxhash/v2](catalog/go/github.com/cespare/xxhash/v2.md) | ➖ | ➖ | ➖ | The package computes noncryptographic xxHash digests locall… |
 | [rack](catalog/rubygems/rack.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [pip](catalog/pypi/pip.md) | ❓ | ❓ | ❓ | Check vendored requests and Python ssl for the effective al… |
