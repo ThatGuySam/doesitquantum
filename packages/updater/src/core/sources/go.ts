@@ -1,5 +1,5 @@
-import { isGoModulePath } from "../map"
 import { isRecord } from "../../../../../scripts/schema"
+import { isGoModulePath } from "../map"
 import { dependency, sortedDependencies, sourceMetadata, type DependencySource } from "./metadata"
 import { record, release, type ReleaseSource } from "./release"
 
@@ -22,11 +22,21 @@ export const goLatest: ReleaseSource = (client, name) => client.get(
   },
 )
 
+function matchesModule(declared: string | undefined, requested: string): boolean {
+  if (declared === requested) return true
+  if (!declared?.startsWith("github.com/") || !requested.startsWith("github.com/")) return false
+  // GitHub folds owner and repository names. Go module subdirectories keep their case.
+  const [, owner, repo, ...directory] = declared.split("/")
+  const [, expectedOwner, expectedRepo, ...expectedDirectory] = requested.split("/")
+  return owner?.toLowerCase() === expectedOwner?.toLowerCase() && repo?.toLowerCase() === expectedRepo?.toLowerCase() &&
+    directory.join("/") === expectedDirectory.join("/")
+}
+
 export const goDependencies: DependencySource = (client, name, version) => {
   const url = `${goModuleUrl(name)}/@v/${encodeURIComponent(goEscape(version))}.mod`
   return client.get(url, (body) => {
     const module = /^module[ \t]+(?:"([^"\n]+)"|([^\s"]+))/m.exec(body)
-    if ((module?.[1] ?? module?.[2]) !== name) throw new Error("Manifest does not match the requested Go module")
+    if (!matchesModule(module?.[1] ?? module?.[2], name)) throw new Error("Manifest does not match the requested Go module")
     const requirements = [
       ...[...body.matchAll(/^require[ \t]+\([^\S\r\n]*\r?\n([\s\S]*?)^[ \t]*\)/gm)].flatMap((block) => (block[1] ?? "").split(/\r?\n/)),
       ...[...body.matchAll(/^require[ \t]+(?![ \t]*\()([^\r\n]+)$/gm)].map((line) => line[1] ?? ""),

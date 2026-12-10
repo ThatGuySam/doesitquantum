@@ -1,0 +1,43 @@
+{
+  "go-case-alias": {
+    "url": "https://proxy.golang.org/github.com/puerkitobio/goquery/@v/v1.14.0.mod",
+    "retrieved_at": "2026-12-10T02:18:17.766Z",
+    "sha256": "4742eb07dcad4acee653e553f6fa4db3fd6c149b1570ceb59d99b4b7e3ef1b1c",
+    "manifest_module": "github.com/PuerkitoBio/goquery",
+    "body": "module github.com/PuerkitoBio/goquery\n\nrequire (\n\tgithub.com/andybalholm/cascadia v1.3.5\n\tgolang.org/x/net v0.62.0\n)\n\ngo 1.26.0\n"
+  },
+  "go-moved-module": {
+    "url": "https://proxy.golang.org/github.com/charmbracelet/ssh/@v/v0.4.3.mod",
+    "retrieved_at": "2026-12-10T02:18:17.039Z",
+    "sha256": "20c85169b9a1e9d4c8461e9ecd586c24e3125e1c1fcac301a5dd61accf867247",
+    "manifest_module": "charm.land/ssh",
+    "body": "module charm.land/ssh\n\ngo 1.25.0\n\ntoolchain go1.25.10\n\nrequire (\n\tgithub.com/anmitsu/go-shlex v0.0.0-20200514113438-38f4b401e2be\n\tgithub.com/charmbracelet/x/conpty v0.2.0\n\tgithub.com/charmbracelet/x/termios v0.1.1\n\tgithub.com/creack/pty v1.1.24\n\tgithub.com/pires/go-proxyproto v0.12.0\n\tgolang.org/x/crypto v0.54.0\n\tgolang.org/x/sys v0.47.0\n)\n"
+  },
+  "homebrew-plus-token": {
+    "url": "https://formulae.brew.sh/api/formula/putty.json",
+    "retrieved_at": "2026-12-10T02:02:53.610Z",
+    "sha256": "37066909f8d8c1106c2911c107dbdd272965d574bcdd882fd28acd94877756f7",
+    "body": {
+      "name": "putty",
+      "homepage": "https://putty.software/",
+      "versions": {
+        "stable": "0.85",
+        "head": "HEAD",
+        "bottle": true
+      },
+      "dependencies": [
+        "cairo",
+        "gdk-pixbuf",
+        "glib",
+        "gtk+3",
+        "pango"
+      ],
+      "build_dependencies": [
+        "cmake",
+        "halibut",
+        "pkgconf"
+      ],
+      "optional_dependencies": []
+    }
+  }
+}

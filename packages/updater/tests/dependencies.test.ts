@@ -7,6 +7,7 @@ import { PACKAGE_ECOSYSTEMS } from "../src/core/map"
 import { applyChange } from "../src/core/patch"
 import { encodeChanges, type CatalogInput } from "../src/core/types"
 import fixtures from "./fixtures/declared-dependencies.json"
+import identityFixtures from "./fixtures/dependency-identity.json"
 
 const date = "2026-12-09"
 const base = parseEntryFields(await Bun.file(new URL("./fixtures/catalog/npm/axios.md", import.meta.url)).text()).entry
@@ -76,4 +77,35 @@ test("uses only runtime Homebrew declarations and maps listed formula targets", 
   expect(applyChange(target.text, change).state).toBe("changed")
   const stale = item({ ...target.entry, dependencies: [recordedEdge] })
   expect(applyChange(stale.text, change).state).toBe("stale")
+})
+
+test("preserves a Homebrew formula token containing a plus sign", async () => {
+  const fixture = identityFixtures["homebrew-plus-token"]
+  const target = item({ id: "putty", ecosystem: "tool", kind: "software", registry: undefined, dependencies: undefined })
+  const result = await updateDependencies({ date, catalog: [target] }, replay(fixture))
+  expect(result.errors).toEqual([])
+  const [change] = result.changes
+  if (change?.op !== "set") throw new Error("Expected formula dependency change")
+  expect(change.fields.dependencies).toContainEqual({
+    target: "homebrew/gtk+3", constraint: "*", usage: "runtime", source: fixture.url, basis: "declared",
+  })
+  expect(applyChange(target.text, change).state).toBe("changed")
+})
+
+test("accepts GitHub repository casing but rejects a manifest for a moved Go module", async () => {
+  const alias = identityFixtures["go-case-alias"]
+  const name = "github.com/puerkitobio/goquery"
+  const target = item({ ecosystem: "go", id: name, name, registry: `go/${name}`, latest_known_version: "v1.14.0" })
+  const result = await updateDependencies({ date, catalog: [target] }, replay(alias))
+  expect(result.errors).toEqual([])
+  expect(result.changes).toMatchObject([{ fields: { dependencies: [
+    { target: "go/github.com/andybalholm/cascadia" }, { target: "go/golang.org/x/net" },
+  ] } }])
+  const moved = identityFixtures["go-moved-module"]
+  const old = "github.com/charmbracelet/ssh"
+  const movedResult = await updateDependencies({ date, catalog: [
+    item({ ecosystem: "go", id: old, name: old, registry: `go/${old}`, latest_known_version: "v0.4.3" }),
+  ] }, replay(moved))
+  expect(movedResult.changes).toEqual([])
+  expect(movedResult.errors).toMatchObject([{ url: moved.url, message: "Manifest does not match the requested Go module" }])
 })

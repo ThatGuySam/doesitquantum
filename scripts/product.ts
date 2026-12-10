@@ -1,4 +1,4 @@
-import { isCatalogId } from "./identity"
+import { isCatalogId, matchesSegment } from "./identity"
 import { calendarDate, httpsUrl, isRecord, nonEmpty, type Capability, type Entry, type Source, type Status } from "./schema"
 import type { Scope } from "./assessment"
 
@@ -77,6 +77,12 @@ export function catalogKey(value: unknown): value is string {
     isCatalogId(value.slice(slash + 1), ecosystem)
 }
 
+export function dependencyTargetKey(value: unknown): value is string {
+  if (catalogKey(value)) return true
+  return typeof value === "string" && value.startsWith("homebrew/") &&
+    matchesSegment(value.slice("homebrew/".length), /^[a-z0-9][a-z0-9._@+-]*$/)
+}
+
 export function plainSentence(value: unknown): value is string {
   return typeof value === "string" && value.length <= 120 && /^(?!\s)[^\r\n<>]+[.!?]$/.test(value) &&
     !/[.!?]\s+[A-Z][a-z]+\s+[a-z]/.test(value.replace(/\b(?:e\.g|i\.e|Node\.js)\./g, ""))
@@ -122,7 +128,7 @@ export function checkRegistryMetadata(value: Record<string, unknown>, problems: 
     problems.push(`${prefix}registry: expected ecosystem/coordinate`)
   }
   if (dependencies !== undefined && (!Array.isArray(dependencies) || !dependencies.every((dep) =>
-    isRecord(dep) && catalogKey(dep.target) && nonEmpty(dep.constraint) &&
+    isRecord(dep) && dependencyTargetKey(dep.target) && nonEmpty(dep.constraint) &&
     (dep.usage === "runtime" || dep.usage === "possible") && httpsUrl(dep.source)))) {
     problems.push(`${prefix}dependencies: expected catalog targets, constraints, usage and registry sources`)
   }

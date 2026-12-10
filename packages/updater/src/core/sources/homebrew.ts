@@ -1,4 +1,4 @@
-import { catalogKey, type DirectDependency } from "../../../../../scripts/product"
+import { dependencyTargetKey, type DirectDependency } from "../../../../../scripts/product"
 import type { HttpClient } from "../http"
 import homebrewMap from "./homebrew-map.json"
 import { sortedDependencies } from "./metadata"
@@ -29,7 +29,7 @@ export function homebrewDependencies(client: HttpClient, formula: string) {
     const edges = row.dependencies.map((name: unknown): DirectDependency => {
       if (typeof name !== "string" || !tokens.test(name)) throw new Error("Invalid Homebrew dependency name")
       const target = (Object.hasOwn(catalogDependency, name) ? catalogDependency[name] : undefined) ?? `homebrew/${name}`
-      if (!catalogKey(target)) throw new Error("Invalid Homebrew dependency target")
+      if (!dependencyTargetKey(target)) throw new Error("Invalid Homebrew dependency target")
       return { target, constraint: "*", usage: "runtime", source: url, basis: "declared" }
     })
     return { version, dependencies: sortedDependencies(edges) }
