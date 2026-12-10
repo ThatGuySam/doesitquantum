@@ -36,6 +36,81 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/coreos/etcd
 dependencies: []
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/etcd-io/etcd/v2.3.8/pkg/transport/listener.go
+    title: etcd v2 TLS listener
+    published: null
+    accessed: 2026-12-10
+    quote: tls.NewListener
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: The legacy etcd module includes the server and its TLS transports for client and peer communication.
+    roles:
+      - server
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: server
+        capability: key_exchange
+        status: unknown
+        source_refs: []
+      - role: server
+        capability: signatures
+        status: unknown
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: etcd v2 TLS listener
+    operation: tls
+    plane: data
+    applies_when: TLS-enabled etcd v2 listener.
+    roles:
+      - server
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: server
+        capability: key_exchange
+        group: transport
+        target: go/crypto/tls
+        version_constraint: Go standard-library provider in the selected toolchain
+        applies_when: TLS-enabled etcd v2 listener.
+        feature: etcd v2 TLS listener
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: server
+        capability: signatures
+        group: transport
+        target: go/crypto/tls
+        version_constraint: Go standard-library provider in the selected toolchain
+        applies_when: TLS-enabled etcd v2 listener.
+        feature: etcd v2 TLS listener
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 The legacy etcd module includes the server and its TLS transports for client and peer communication.

@@ -530,6 +530,81 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.6.0/json
     basis: declared
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/huggingface/huggingface_hub/main/src/huggingface_hub/utils/_http.py
+    title: Hugging Face Hub HTTP client
+    published: null
+    accessed: 2026-12-10
+    quote: httpx2.Client(
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: The manifest declares requests, a networking dependency that can perform requests when used.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        source_refs: []
+      - role: client
+        capability: signatures
+        status: unknown
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Hugging Face Hub HTTP client
+    operation: tls
+    plane: data
+    applies_when: HTTPS requests using the default synchronous HTTP client.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: pypi/httpx2
+        version_constraint: Provider used by the cited transport path
+        applies_when: HTTPS requests using the default synchronous HTTP client.
+        feature: Hugging Face Hub HTTP client
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: pypi/httpx2
+        version_constraint: Provider used by the cited transport path
+        applies_when: HTTPS requests using the default synchronous HTTP client.
+        feature: Hugging Face Hub HTTP client
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 The manifest declares requests, a networking dependency that can perform requests when used.

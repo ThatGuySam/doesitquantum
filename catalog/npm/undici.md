@@ -49,13 +49,13 @@ scope_sources:
   - url: https://raw.githubusercontent.com/nodejs/undici/v8.14.1/lib/core/connect.js
     title: raw.githubusercontent.com · connect.js
     published: null
-    accessed: '2026-12-08'
+    accessed: 2026-12-08
     quote: socket = tls.connect(
     id: key-exchange-1
   - url: https://raw.githubusercontent.com/nodejs/undici/v8.14.1/lib/core/connect.js
     title: raw.githubusercontent.com · connect.js
     published: null
-    accessed: '2026-12-08'
+    accessed: 2026-12-08
     quote: socket = tls.connect(
     id: signatures-1
   - id: node-tls
@@ -63,13 +63,19 @@ scope_sources:
     title: Node.js TLS module
     quote: is built on top of OpenSSL
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
   - id: undici-connector
     url: https://undici.nodejs.org/api/Connector
     title: Undici connector
     quote: "It opens a net.Socket for http: targets or a tls.TLSSocket for https: targets"
     published: null
-    accessed: '2026-12-08'
+    accessed: 2026-12-08
+  - id: trace-provider-5
+    url: https://raw.githubusercontent.com/nodejs/undici/v8.14.1/lib/core/connect.js
+    title: Undici Node.js HTTPS transport
+    published: null
+    accessed: 2026-12-10
+    quote: tls.connect
 scopes:
   - id: tls
     label: Undici outbound HTTPS
@@ -110,6 +116,49 @@ scopes:
         evaluation:
           status: unresolved
           note: The stock connector selects Node TLS. Custom connectors and different Node builds change the provider.
+  - id: trace-2
+    label: Undici Node.js HTTPS transport
+    operation: tls
+    plane: data
+    applies_when: HTTPS on the default Undici connector.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-5
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: runtime/nodejs
+        version_constraint: Provider used by the cited transport path
+        applies_when: HTTPS on the default Undici connector.
+        feature: Undici Node.js HTTPS transport
+        source_refs:
+          - trace-provider-5
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: runtime/nodejs
+        version_constraint: Provider used by the cited transport path
+        applies_when: HTTPS on the default Undici connector.
+        feature: Undici Node.js HTTPS transport
+        source_refs:
+          - trace-provider-5
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies: []
 ---
 

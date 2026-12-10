@@ -71,6 +71,81 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp/@v/v0.73.0.mod
     basis: declared
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/open-telemetry/opentelemetry-go-contrib/instrumentation/net/http/otelhttp/v0.73.0/instrumentation/net/http/otelhttp/transport.go
+    title: OpenTelemetry Go HTTP instrumentation
+    published: null
+    accessed: 2026-12-10
+    quote: http.DefaultTransport
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: Wraps net/http clients and servers (including Get/Post helpers) to add tracing; connections and TLS come from net/http.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        source_refs: []
+      - role: client
+        capability: signatures
+        status: unknown
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: OpenTelemetry Go HTTP instrumentation
+    operation: tls
+    plane: data
+    applies_when: HTTPS using the instrumented Go default HTTP transport.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: go/net/http
+        version_constraint: Go standard-library provider in the selected toolchain
+        applies_when: HTTPS using the instrumented Go default HTTP transport.
+        feature: OpenTelemetry Go HTTP instrumentation
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: go/net/http
+        version_constraint: Go standard-library provider in the selected toolchain
+        applies_when: HTTPS using the instrumented Go default HTTP transport.
+        feature: OpenTelemetry Go HTTP instrumentation
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 Wraps net/http clients and servers (including Get/Post helpers) to add tracing; connections and TLS come from net/http.

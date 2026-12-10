@@ -49,15 +49,21 @@ scope_sources:
   - url: https://github.com/moby/moby
     title: moby/moby repository description
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: The Moby Project - a collaborative project for the container ecosystem to assemble container-based systems
     id: key-exchange-1
   - url: https://github.com/moby/moby
     title: moby/moby repository description
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: The Moby Project - a collaborative project for the container ecosystem to assemble container-based systems
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/moby/moby/v28.5.2/client/options.go
+    title: Docker Go daemon client transport
+    published: null
+    accessed: 2026-12-10
+    quote: transport.TLSClientConfig
 scopes:
   - id: tls
     label: Docker daemon and registry TLS
@@ -88,6 +94,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Docker Go daemon client transport
+    operation: tls
+    plane: data
+    applies_when: Daemon requests to a TLS endpoint with the TLS client options enabled.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: go/net/http
+        version_constraint: Go standard-library provider in the selected toolchain
+        applies_when: Daemon requests to a TLS endpoint with the TLS client options enabled.
+        feature: Docker Go daemon client transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: go/net/http
+        version_constraint: Go standard-library provider in the selected toolchain
+        applies_when: Daemon requests to a TLS endpoint with the TLS client options enabled.
+        feature: Docker Go daemon client transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies: []
 ---
 

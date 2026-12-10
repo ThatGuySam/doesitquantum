@@ -49,15 +49,21 @@ scope_sources:
   - url: https://pypi.org/pypi/m2crypto/json
     title: PyPI publisher metadata for m2crypto
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: A Python crypto and SSL toolkit
     id: key-exchange-1
   - url: https://pypi.org/pypi/m2crypto/json
     title: PyPI publisher metadata for m2crypto
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: A Python crypto and SSL toolkit
     id: signatures-1
+  - id: trace-provider-3
+    url: https://pypi.org/pypi/m2crypto/0.51.0/json
+    title: M2Crypto OpenSSL bindings
+    published: null
+    accessed: 2026-12-10
+    quote: OpenSSL
 scopes:
   - id: tls
     label: OpenSSL binding TLS
@@ -88,6 +94,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: M2Crypto OpenSSL bindings
+    operation: tls
+    plane: data
+    applies_when: TLS through the OpenSSL-backed M2Crypto SSL API.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: tool/openssl
+        version_constraint: Linked OpenSSL version and configuration
+        applies_when: TLS through the OpenSSL-backed M2Crypto SSL API.
+        feature: M2Crypto OpenSSL bindings
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: tool/openssl
+        version_constraint: Linked OpenSSL version and configuration
+        applies_when: TLS through the OpenSSL-backed M2Crypto SSL API.
+        feature: M2Crypto OpenSSL bindings
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: pypi/packaging
     constraint: "*"

@@ -49,15 +49,21 @@ scope_sources:
   - url: https://registry.npmjs.org/pnpm/latest
     title: npm publisher metadata for pnpm
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Fast, disk space efficient package manager
     id: key-exchange-1
   - url: https://registry.npmjs.org/pnpm/latest
     title: npm publisher metadata for pnpm
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Fast, disk space efficient package manager
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/pnpm/pnpm/v12.28.0/pnpm/crates/network/src/client_builder.rs
+    title: pnpm native HTTP client
+    published: null
+    accessed: 2026-12-10
+    quote: reqwest::Client
 scopes:
   - id: tls
     label: Outbound HTTPS client
@@ -81,6 +87,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: pnpm native HTTP client
+    operation: tls
+    plane: data
+    applies_when: HTTPS on the native pnpm build and its configured network client.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: crates/reqwest
+        version_constraint: Provider used by the cited transport path
+        applies_when: HTTPS on the native pnpm build and its configured network client.
+        feature: pnpm native HTTP client
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: crates/reqwest
+        version_constraint: Provider used by the cited transport path
+        applies_when: HTTPS on the native pnpm build and its configured network client.
+        feature: pnpm native HTTP client
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: npm/@pnpm/exe.android-arm64
     constraint: 12.28.0

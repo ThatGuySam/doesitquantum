@@ -117,6 +117,81 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/gunicorn/27.0.1/json
     basis: declared
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/benoitc/gunicorn/27.0.1/gunicorn/sock.py
+    title: Gunicorn HTTPS listener
+    published: null
+    accessed: 2026-12-10
+    quote: ssl.create_default_context(ssl.Purpose.CLIENT_AUTH
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: Gunicorn listens for HTTP requests and supports TLS through Python ssl when configured with a certificate and key.
+    roles:
+      - server
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: server
+        capability: key_exchange
+        status: unknown
+        source_refs: []
+      - role: server
+        capability: signatures
+        status: unknown
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Gunicorn HTTPS listener
+    operation: tls
+    plane: data
+    applies_when: Gunicorn directly serving HTTPS with a configured certificate.
+    roles:
+      - server
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: server
+        capability: key_exchange
+        group: transport
+        target: runtime/python
+        version_constraint: Provider used by the cited transport path
+        applies_when: Gunicorn directly serving HTTPS with a configured certificate.
+        feature: Gunicorn HTTPS listener
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: server
+        capability: signatures
+        group: transport
+        target: runtime/python
+        version_constraint: Provider used by the cited transport path
+        applies_when: Gunicorn directly serving HTTPS with a configured certificate.
+        feature: Gunicorn HTTPS listener
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 Gunicorn listens for HTTP requests and supports TLS through Python ssl when configured with a certificate and key.
