@@ -12,7 +12,7 @@ applicability:
   reason: The product has documented network or public-key operations.
 aliases: []
 id: "1password"
-name: "1Password"
+name: 1Password web app
 kind: "app"
 ecosystem: "tool"
 vendor: "1Password"

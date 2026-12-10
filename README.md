@@ -21,6 +21,12 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 | [Zoom Workplace](catalog/ios-apps/us.zoom.videomeetings.md) | Key exchange | ❓ → 🔶 | Zoom Workplace uses post-quantum key exchange in meetings with end-to-end encryption enabled and co… |
+| 2026-12-10 | [Discord - Talk, Play, Hang Out](catalog/ios-apps/com.hammerandchisel.discord.md) | Signatures | ❓ → ❌ | Discord’s documented DAVE v1 voice and video encryption uses classical P-256 key exchange and signa… |
+| 2026-12-10 | [Discord - Talk, Play, Hang Out](catalog/ios-apps/com.hammerandchisel.discord.md) | Key exchange | ❓ → ❌ | Discord’s documented DAVE v1 voice and video encryption uses classical P-256 key exchange and signa… |
+| 2026-12-10 | [Zoom Workplace](catalog/android-apps/us.zoom.videomeetings.md) | Key exchange | ❓ → 🔶 | Zoom Workplace uses post-quantum key exchange in meetings with end-to-end encryption enabled and co… |
+| 2026-12-10 | [Discord - Talk, Play, Hang Out](catalog/android-apps/com.discord.md) | Signatures | ❓ → ❌ | Discord’s documented DAVE v1 voice and video encryption uses classical P-256 key exchange and signa… |
+| 2026-12-10 | [Discord - Talk, Play, Hang Out](catalog/android-apps/com.discord.md) | Key exchange | ❓ → ❌ | Discord’s documented DAVE v1 voice and video encryption uses classical P-256 key exchange and signa… |
 | 2026-12-10 | [nokogiri](catalog/rubygems/nokogiri.md) | Signatures | ➖ → ❓ | Open authentication review for the documented network path. |
 | 2026-12-10 | [nokogiri](catalog/rubygems/nokogiri.md) | Key exchange | ➖ → ❓ | A Nokogiri source build can fetch libxml2 and libxslt through MiniPortile when source archives are … |
 | 2026-12-10 | [mini&#95;portile2](catalog/rubygems/mini_portile2.md) | Signatures | ➖ → ❓ | Open authentication review for the documented network path. |
@@ -30,12 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-10 | [pyarrow](catalog/pypi/pyarrow.md) | Signatures | ➖ → ❓ | Open authentication review for the documented network path. |
 | 2026-12-10 | [pyarrow](catalog/pypi/pyarrow.md) | Key exchange | ➖ → ❓ | A PyArrow source build can fetch Arrow C&#43;&#43; dependencies, and its runtime filesystem APIs can contac… |
 | 2026-12-10 | [mypy](catalog/pypi/mypy.md) | Signatures | ➖ → ❓ | Open authentication review for the documented network path. |
-| 2026-12-10 | [mypy](catalog/pypi/mypy.md) | Key exchange | ➖ → ❓ | During development, the install-types option invokes pip to retrieve missing type stubs when an ind… |
-| 2026-12-10 | [matplotlib](catalog/pypi/matplotlib.md) | Signatures | ➖ → ❓ | Open authentication review for the documented network path. |
-| 2026-12-10 | [matplotlib](catalog/pypi/matplotlib.md) | Key exchange | ➖ → ❓ | A Matplotlib source build can download FreeType and Qhull when local copies are unavailable. |
-| 2026-12-10 | [browserslist](catalog/npm/browserslist.md) | Signatures | ➖ → ❓ | Open authentication review for the documented network path. |
-| 2026-12-10 | [browserslist](catalog/npm/browserslist.md) | Key exchange | ➖ → ❓ | For development, the deprecated update-db option delegates registry lookups to update-browserslist-… |
-| 2026-12-10 | [k8s.io/code-generator](catalog/go/k8s.io/code-generator.md) | Signatures | ➖ → ❓ | Open authentication review for the documented network path. |
 
 <!-- END GENERATED: recent -->
 
@@ -77,7 +77,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | --- | --- | --- | --- | --- |
 | [Muse from Meta](catalog/android-apps/com.facebook.aura.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 | [ChatGPT](catalog/desktop-apps/chatgpt.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Claude](catalog/desktop-apps/claude.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Claude](catalog/desktop-apps/claude.md) | ❓ | ❓ | ❓ | Claude’s desktop app is available on Windows and macOS, wit… |
 | [Muse from Meta](catalog/ios-apps/com.facebook.hatch.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 | [ChatGPT](catalog/android-apps/com.openai.chatgpt.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 | [WhatsApp &#40;Windows&#41;](catalog/desktop-apps/whatsapp-inc-whatsapp.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
@@ -666,13 +666,13 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 <!-- BEGIN GENERATED: sitemap -->
 
 - [Algorithms and standards](docs/catalog/standard.md) · 21
-- [Android apps](docs/catalog/android-apps.md) · 64
+- [Android apps](docs/catalog/android-apps.md) · 70
 - [Cloud](docs/catalog/cloud.md) · 98
 - [Cryptocurrency](docs/catalog/crypto.md) · 84
-- [Desktop apps](docs/catalog/desktop-apps.md) · 94
+- [Desktop apps](docs/catalog/desktop-apps.md) · 99
 - [Docker Official Images](docs/catalog/docker-images.md) · 70
 - [Go](docs/catalog/go.md) · 289
-- [iPhone and iPad apps](docs/catalog/ios-apps.md) · 98
+- [iPhone and iPad apps](docs/catalog/ios-apps.md) · 105
 - [Messaging](docs/catalog/messaging.md) · 7
 - [npm](docs/catalog/npm.md) · 241
 - [Operating systems](docs/catalog/os.md) · 16
@@ -681,7 +681,7 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 - [Runtimes](docs/catalog/runtime.md) · 11
 - [Rust &#40;crates.io&#41;](docs/catalog/crates.md) · 241
 - [Servers](docs/catalog/server.md) · 16
-- [Tools and libraries](docs/catalog/tool.md) · 48
+- [Tools and libraries](docs/catalog/tool.md) · 47
 - [VPNs](docs/catalog/vpn.md) · 12
 - [Websites](docs/catalog/web.md) · 1
 

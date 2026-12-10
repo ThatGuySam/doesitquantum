@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Perplexity provides AI-assisted search and research.
+description_source: https://www.perplexity.ai/personal-computer-setup
 latest_known_version: 2026.12.2726.0
 latest_known_version_source: https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9P9XG917PWCJ%2C9N74NHXCH1N6%2C9N8CJ4W95TBZ%2C9MVZQVXJBQ9V%2C9NBLGGH4R2R6%2C9P8JQ0JJSTLL%2C9NQXVPNH8400%2C9N95Q1ZZPMH4%2C9PC3H3V7Q9CH%2C9NBLGGH30XJ3&market=US&languages=en-us
 latest_known_version_checked: 2026-12-10
@@ -17,6 +17,14 @@ distributions:
     store: microsoft-store
     id: 9P9XG917PWCJ
     url: https://apps.microsoft.com/detail/9P9XG917PWCJ?hl=en-US&gl=US
+  - platform: macos
+    store: direct
+    id: perplexity-macos
+    url: https://www.perplexity.ai/personal-computer-setup
+  - platform: linux
+    store: direct
+    id: perplexity
+    url: https://www.perplexity.ai/en-GB/hub/products/portable-computer
 id: perplexity
 name: Perplexity
 kind: app
@@ -36,11 +44,11 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Perplexity offers desktop apps for Windows and macOS and Portable Computer for supported Linux systems.
 last_verified: 2026-12-10
 confidence: unverified
-upstream_url: https://apps.microsoft.com/detail/9P9XG917PWCJ?hl=en-US&gl=US
+upstream_url: https://www.perplexity.ai/personal-computer-setup
 priority: high
 ---
 
-Not reviewed yet.
+Perplexity offers desktop apps for Windows and macOS and Portable Computer for supported Linux systems.

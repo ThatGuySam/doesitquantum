@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: ChatGPT is OpenAI’s AI assistant.
+description_source: https://chatgpt.com/download/
 latest_known_version: 26.1201.5006.0
 latest_known_version_source: https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9PLM9XGG6VKS%2C9P6K58THS811%2C9NKSQGP7F2NH%2C9NCBCSZSJRSB%2C9NH2GPH4JZS4%2C9NBLGGH5L9XT%2C9WZDNCRFJ2WL%2C9WZDNCRFJ3PV%2C9NP83LWLPZ9K%2C9N9PHDT62W94&market=US&languages=en-us
 latest_known_version_checked: 2026-12-10
@@ -17,6 +17,10 @@ distributions:
     store: microsoft-store
     id: 9PLM9XGG6VKS
     url: https://apps.microsoft.com/detail/9PLM9XGG6VKS?hl=en-US&gl=US
+  - platform: macos
+    store: direct
+    id: chatgpt-macos
+    url: https://chatgpt.com/download/
 id: chatgpt
 name: ChatGPT
 kind: app
@@ -39,7 +43,7 @@ signatures:
 summary: Not reviewed yet.
 last_verified: 2026-12-10
 confidence: unverified
-upstream_url: https://apps.microsoft.com/detail/9PLM9XGG6VKS?hl=en-US&gl=US
+upstream_url: https://chatgpt.com/download/
 priority: high
 ---
 

@@ -10,51 +10,68 @@ applicability:
   value: applicable
   reason_code: direct
   reason: The product has documented network or public-key operations.
-aliases: []
-id: "bitwarden"
-name: "Bitwarden"
-kind: "app"
-ecosystem: "tool"
-vendor: "Bitwarden"
+aliases:
+  - tool/bitwarden
+registry: mac-app-store/1352778147
+distributions:
+  - platform: macos
+    store: mac-app-store
+    id: "1352778147"
+    url: https://apps.apple.com/us/app/bitwarden/id1352778147?platform=mac
+  - platform: windows
+    store: winget
+    id: Bitwarden.Bitwarden
+    url: https://github.com/microsoft/winget-pkgs/tree/master/manifests/b/Bitwarden/Bitwarden
+  - platform: linux
+    store: direct
+    id: bitwarden-linux
+    url: https://bitwarden.com/download/
+id: bitwarden
+name: Bitwarden
+kind: app
+priority: high
+ecosystem: desktop-apps
+vendor: Bitwarden
 parent: null
-uses_public_key_crypto: "yes"
+uses_public_key_crypto: yes
 key_exchange:
-  status: "not-pq"
+  status: not-pq
   since_version: null
   algorithm: null
-  note: "Public-key encryption for sharing uses RSA-OAEP on account encryption versions 1 and 2."
+  note: Public-key encryption for sharing uses RSA-OAEP on account encryption versions 1 and 2.
   sources:
-    - url: "https://bitwarden.com/help/bitwarden-security-white-paper/"
-      title: "Bitwarden Security Whitepaper | Bitwarden"
+    - url: https://bitwarden.com/help/bitwarden-security-white-paper/
+      title: Bitwarden Security Whitepaper | Bitwarden
       published: null
-      accessed: "2026-12-03"
-      quote: "Public-key encryption is performed using RSA in Optimal Asymmetric Encryption Padding (OAEP) mode"
+      accessed: 2026-12-03
+      quote: Public-key encryption is performed using RSA in Optimal Asymmetric Encryption Padding (OAEP) mode
 signatures:
-  status: "pq-default"
-  since_version: "account encryption v2"
-  algorithm: "ML-DSA-44"
-  note: "New accounts from November 2026 use a signing key under account encryption version 2."
+  status: pq-default
+  since_version: account encryption v2
+  algorithm: ML-DSA-44
+  note: New accounts from November 2026 use a signing key under account encryption version 2.
   sources:
-    - url: "https://bitwarden.com/help/bitwarden-security-white-paper/"
-      title: "Bitwarden Security Whitepaper | Bitwarden"
+    - url: https://bitwarden.com/help/bitwarden-security-white-paper/
+      title: Bitwarden Security Whitepaper | Bitwarden
       published: null
-      accessed: "2026-12-03"
-      quote: "an RSA key pair for public-key encryption, and an ML-DSA-44 key pair for digital signatures."
-summary: "Check the account encryption version when evaluating vault signing and sharing."
-last_verified: "2026-12-09"
-confidence: "primary"
+      accessed: 2026-12-03
+      quote: an RSA key pair for public-key encryption, and an ML-DSA-44 key pair for digital signatures.
+summary: Check the account encryption version when evaluating vault signing and sharing.
+last_verified: 2026-12-09
+confidence: primary
+upstream_url: https://bitwarden.com/download/
 headline_scope: vault-encryption
 scope_sources:
   - url: https://bitwarden.com/help/bitwarden-security-white-paper/
     title: Bitwarden Security Whitepaper | Bitwarden
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Public-key encryption is performed using RSA in Optimal Asymmetric Encryption Padding (OAEP) mode
     id: key-exchange-1
   - url: https://bitwarden.com/help/bitwarden-security-white-paper/
     title: Bitwarden Security Whitepaper | Bitwarden
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: an RSA key pair for public-key encryption, and an ML-DSA-44 key pair for digital signatures.
     id: signatures-1
 scopes:
@@ -92,12 +109,6 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
-distributions:
-  - platform: macos
-    store: mac-app-store
-    id: "1352778147"
-    url: https://apps.apple.com/us/app/bitwarden/id1352778147?platform=mac
-registry: mac-app-store/1352778147
 ---
 
 Check the account encryption version when evaluating vault signing and sharing.

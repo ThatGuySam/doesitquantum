@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: TradingView provides market charts, alerts and trading tools.
+description_source: https://www.tradingview.com/desktop/
 latest_known_version: 3.5.1.0
 latest_known_version_source: https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9WZDNCRFJ3L1%2C9WZDNCRFJ41Q%2C9WZDNCRFJ4P8%2C9P6PMZTM93LR%2C9NBLGGH4VVNH%2C9WZDNCRFJ15T%2C9NDJWKSTBT25%2C9PP3C07GTVRH%2C9WZDNCRFJBH4%2C9NBLGGH67WLK&market=US&languages=en-us
 latest_known_version_checked: 2026-12-10
@@ -17,6 +17,14 @@ distributions:
     store: microsoft-store
     id: 9NDJWKSTBT25
     url: https://apps.microsoft.com/detail/9NDJWKSTBT25?hl=en-US&gl=US
+  - platform: macos
+    store: direct
+    id: tradingview-macos
+    url: https://www.tradingview.com/desktop/
+  - platform: linux
+    store: snap
+    id: tradingview
+    url: https://snapcraft.io/tradingview
 id: tradingview
 name: TradingView
 kind: app
@@ -39,7 +47,7 @@ signatures:
 summary: Not reviewed yet.
 last_verified: 2026-12-10
 confidence: unverified
-upstream_url: https://apps.microsoft.com/detail/9NDJWKSTBT25?hl=en-US&gl=US
+upstream_url: https://www.tradingview.com/desktop/
 priority: high
 ---
 

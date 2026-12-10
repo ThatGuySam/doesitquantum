@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Claude is Anthropic’s AI assistant.
+description_source: https://claude.com/download
 latest_known_version: 18.57950.2.0
 latest_known_version_source: https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9PLM9XGG6VKS%2C9P6K58THS811%2C9NKSQGP7F2NH%2C9NCBCSZSJRSB%2C9NH2GPH4JZS4%2C9NBLGGH5L9XT%2C9WZDNCRFJ2WL%2C9WZDNCRFJ3PV%2C9NP83LWLPZ9K%2C9N9PHDT62W94&market=US&languages=en-us
 latest_known_version_checked: 2026-12-10
@@ -17,6 +17,14 @@ distributions:
     store: microsoft-store
     id: 9P6K58THS811
     url: https://apps.microsoft.com/detail/9P6K58THS811?hl=en-US&gl=US
+  - platform: macos
+    store: direct
+    id: claude-macos
+    url: https://claude.com/download
+  - platform: linux
+    store: direct
+    id: claude-desktop
+    url: https://support.claude.com/en/articles/10065433-install-claude-desktop
 id: claude
 name: Claude
 kind: app
@@ -36,11 +44,11 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Claude’s desktop app is available on Windows and macOS, with a beta for Ubuntu and Debian.
 last_verified: 2026-12-10
 confidence: unverified
-upstream_url: https://apps.microsoft.com/detail/9P6K58THS811?hl=en-US&gl=US
+upstream_url: https://claude.com/download
 priority: high
 ---
 
-Not reviewed yet.
+Claude’s desktop app is available on Windows and macOS, with a beta for Ubuntu and Debian.
