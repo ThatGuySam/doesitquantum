@@ -26,14 +26,26 @@ key_exchange:
   note: ""
   sources: []
 signatures:
-  status: unknown
-  since_version: null
-  algorithm: null
-  note: ""
-  sources: []
+  status: pq-opt-in
+  since_version: '2.9.0'
+  algorithm: ML-DSA-44
+  note: The optional DNSSEC signing and validation path supports ML-DSA-44 with cryptography installed.
+  requires:
+    - setting
+  sources:
+    - url: https://dnspython.readthedocs.io/en/stable/whatsnew.html
+      title: dnspython 2.9.0 release notes
+      published: null
+      accessed: '2026-12-10'
+      quote: DNSSEC now supports ML-DSA-44, a post-quantum signature algorithm.
+    - url: https://dnspython.readthedocs.io/en/stable/installation.html
+      title: dnspython installation and DNSSEC dependencies
+      published: null
+      accessed: '2026-12-10'
+      quote: If cryptography is installed, then dnspython will be able to do low-level DNSSEC signature generation and validation.
 summary: The package makes DNS queries over UDP, TCP, TLS, HTTPS and QUIC and supports DNSSEC.
-last_verified: 2026-12-09
-confidence: unverified
+last_verified: 2026-12-10
+confidence: primary
 upstream_url: https://github.com/rthalley/dnspython.git
 dependencies:
   - target: pypi/aioquic
