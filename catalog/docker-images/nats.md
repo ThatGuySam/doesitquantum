@@ -1,0 +1,48 @@
+---
+schema_version: 3
+description: null
+description_source: null
+latest_known_version: latest@sha256:be646c8caa022c84124c304a75f82607e993d85db764537e7d3ba0f6e8e91120
+latest_known_version_source: https://registry-1.docker.io/v2/library/nats/manifests/sha256:be646c8caa022c84124c304a75f82607e993d85db764537e7d3ba0f6e8e91120
+latest_known_version_checked: 2026-12-10
+status_changed: 2026-12-10
+applicability:
+  value: applicable
+  reason_code: unreviewed
+  reason: The default image's workload and TLS settings need review.
+aliases: []
+registry: docker-hub/library/nats
+id: nats
+name: nats (Docker image)
+kind: software
+ecosystem: docker-images
+vendor: null
+parent: null
+uses_public_key_crypto: indirect
+key_exchange:
+  status: unknown
+  since_version: null
+  algorithm: null
+  note: ""
+  sources: []
+signatures:
+  status: unknown
+  since_version: null
+  algorithm: null
+  note: ""
+  sources: []
+summary: Post-quantum TLS for the default Linux/amd64 image has not been verified.
+last_verified: 2026-12-10
+confidence: unverified
+upstream_url: https://hub.docker.com/_/nats
+dependencies:
+  - target: runtime/go
+    constraint: "*"
+    usage: possible
+    basis: inferred
+    source: https://raw.githubusercontent.com/nats-io/nats-docker/28d8df6d32abe43a6116bf9e40bbc3cf37ee9f56/2.15.x/scratch/Dockerfile
+---
+
+Post-quantum TLS for the default Linux/amd64 image has not been verified.
+
+The recipe supplies a released Go program. The compiler version and any alternative crypto build settings are unknown from this metadata. [Workload evidence](https://raw.githubusercontent.com/nats-io/nats-docker/28d8df6d32abe43a6116bf9e40bbc3cf37ee9f56/2.15.x/scratch/Dockerfile).

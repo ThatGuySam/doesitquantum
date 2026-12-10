@@ -162,9 +162,12 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [jose](catalog/npm/jose.md) | ❌ | ❌ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [aws-sdk](catalog/rubygems/aws-sdk.md) | ❓ | ❓ | ❓ | Meta gem for the AWS SDK; aws-sdk-core sends HTTPS requests… |
 | [selenium-webdriver](catalog/rubygems/selenium-webdriver.md) | ❓ | ❓ | ❓ | The package communicates over WebDriver HTTP and WebSocket … |
+| [Debian](catalog/os/debian.md) | ✅ | ✅ | 🔶 | The release package index pairs OpenSSL 3.5.10-1&#126;deb13u1 wi… |
+| [OpenSSL](catalog/tool/openssl.md) | ✅ | ✅ | 🔶 | Check the active providers and group list when an applicati… |
 | [github.com/docker/distribution](catalog/go/github.com/docker/distribution.md) | ❓ | ❓ | ❓ | The module includes an HTTP registry server and a client fo… |
 | [github.com/Azure/go-autorest](catalog/go/github.com/Azure/go-autorest.md) | ❓ | ❓ | ❓ | The client sends requests for Azure SDKs using Go HTTP tran… |
 | [prompt-toolkit](catalog/pypi/prompt-toolkit.md) | ❓ | ❓ | ❓ | The package can serve terminal applications over Telnet or … |
+| [debian &#40;Docker image&#41;](catalog/docker-images/debian.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [pymysql](catalog/pypi/pymysql.md) | ❌ | ❌ | ❓ | Review the package’s key exchange and signature paths where… |
 | [authlib](catalog/pypi/authlib.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [paramiko](catalog/pypi/paramiko.md) | ✅ | ✅ | ❌ | Check the recorded algorithm, minimum version and provider … |
@@ -172,26 +175,34 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [eventmachine](catalog/rubygems/eventmachine.md) | ❓ | ❓ | ❓ | Event-driven network engine; its start&#95;tls integrates OpenS… |
 | [uv](catalog/pypi/uv.md) | ❓ | ❓ | ❓ | The package manager downloads packages and Python builds fr… |
 | [net-http](catalog/rubygems/net-http.md) | ❓ | ❓ | ❓ | Check Ruby OpenSSL for the effective algorithms. |
+| [Ubuntu](catalog/os/ubuntu.md) | ✅ | ✅ | 🔶 | The release pocket pairs OpenSSL 4.0.3-1ubuntu1 with OpenSS… |
+| [ubuntu &#40;Docker image&#41;](catalog/docker-images/ubuntu.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [nodeenv](catalog/pypi/nodeenv.md) | ❓ | ❓ | ❓ | Downloads Node.js distributions from nodejs.org over HTTPS … |
 | [aws-lc-rs](catalog/crates/aws-lc-rs.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
+| [buildpack-deps &#40;Docker image&#41;](catalog/docker-images/buildpack-deps.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [reqwest](catalog/crates/reqwest.md) | 🟠 | 🟠 | ❓ | Check rustls or native-tls depending on version and feature… |
 | [websocket-client](catalog/pypi/websocket-client.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
 | [github.com/gomodule/redigo](catalog/go/github.com/gomodule/redigo.md) | ❓ | ❓ | ❓ | Redis client; optional TLS via crypto/tls. |
 | [prometheus-client](catalog/pypi/prometheus-client.md) | ❓ | ❓ | ❓ | The package runs a metrics HTTP server and can send metrics… |
+| [Alpine Linux](catalog/os/alpine.md) | ✅ | ✅ | 🔶 | The x86&#95;64 main repository pairs OpenSSL 3.5.10-r0 with Ope… |
 | [github.com/hashicorp/go-retryablehttp](catalog/go/github.com/hashicorp/go-retryablehttp.md) | ❓ | ❓ | ❓ | HTTP client with retries; TLS via net/http and crypto/tls. |
 | [golang-jwt](catalog/go/github.com/golang-jwt/jwt.md) | ❌ | ➖ | ❌ | Check JWT signature algorithm selection where this dependen… |
 | [google-cloud-storage](catalog/pypi/google-cloud-storage.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
 | [p256](catalog/crates/p256.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [p384](catalog/crates/p384.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
+| [eclipse-temurin &#40;Docker image&#41;](catalog/docker-images/eclipse-temurin.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [pycryptodome](catalog/pypi/pycryptodome.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
-| [OpenSSL](catalog/tool/openssl.md) | ✅ | ✅ | 🔶 | Check the active providers and group list when an applicati… |
+| [Java &#40;OpenJDK / SunJSSE&#41;](catalog/runtime/java.md) | ✅ | ✅ | 🔶 | Check the JSSE provider, named groups and JDK update line. |
 | [github.com/valyala/fasthttp](catalog/go/github.com/valyala/fasthttp.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
 | [ml-kem](catalog/crates/ml-kem.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
 | [p521](catalog/crates/p521.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [rsa](catalog/crates/rsa.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
+| [alpine &#40;Docker image&#41;](catalog/docker-images/alpine.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [php &#40;Docker image&#41;](catalog/docker-images/php.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [openssl](catalog/rubygems/openssl.md) | ✅ | ✅ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [ed25519-dalek](catalog/crates/ed25519-dalek.md) | ❌ | ➖ | ❌ | Check Ed25519 where this dependency is used. |
 | [x25519-dalek](catalog/crates/x25519-dalek.md) | ❌ | ❌ | ➖ | Check X25519 where this dependency is used. |
+| [Go](catalog/runtime/go.md) | ✅ | ✅ | 🔶 | Read the toolchain version in the running Go binary. |
 | [github.com/coreos/etcd](catalog/go/github.com/coreos/etcd.md) | ❓ | ❓ | ❓ | The legacy etcd module includes the server and its TLS tran… |
 | [github.com/btcsuite/btcd/btcec/v2](catalog/go/github.com/btcsuite/btcd/btcec/v2.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [ml-dsa](catalog/crates/ml-dsa.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
@@ -199,13 +210,17 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [github.com/ethereum/go-ethereum](catalog/go/github.com/ethereum/go-ethereum.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [openssl](catalog/crates/openssl.md) | ✅ | ✅ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [x-wing](catalog/crates/x-wing.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
+| [node &#40;Docker image&#41;](catalog/docker-images/node.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [github.com/cloudflare/circl](catalog/go/github.com/cloudflare/circl.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [github.com/nats-io/nats.go](catalog/go/github.com/nats-io/nats.go.md) | ❓ | ❓ | ❓ | NATS client; TLS via crypto/tls and NKey/JWT Ed25519 auth s… |
 | [json-jwt](catalog/rubygems/json-jwt.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
+| [Node.js](catalog/runtime/nodejs.md) | ✅ | ✅ | 🔶 | Check process.versions.openssl for the node:tls and node:ht… |
 | [github.com/go-git/go-git/v5](catalog/go/github.com/go-git/go-git/v5.md) | ❓ | ❓ | ❓ | The package clones and pushes repositories over HTTPS, SSH … |
 | [hpke](catalog/crates/hpke.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
 | [slh-dsa](catalog/crates/slh-dsa.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [ssh-key](catalog/crates/ssh-key.md) | 🔶 | ➖ | 🔶 | Version 0.7.0 supports opt-in composite ML-DSA signatures f… |
+| [amazonlinux &#40;Docker image&#41;](catalog/docker-images/amazonlinux.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [centos &#40;Docker image&#41;](catalog/docker-images/centos.md) | ❓ | ❓ | ❓ | The registry did not publish a Linux/amd64 latest manifest … |
 | [JWX](catalog/go/github.com/lestrrat-go/jwx.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [github.com/ProtonMail/go-crypto](catalog/go/github.com/ProtonMail/go-crypto.md) | 🔶 | 🔶 | 🔶 | Version 1.5.0 adds opt-in OpenPGP ML-KEM, ML-DSA and SLH-DS… |
 | [@hpke/core](catalog/npm/%40hpke/core.md) | 🔶 | 🔶 | ➖ | Use a compatible HPKE extension to select a post-quantum KE… |
@@ -221,6 +236,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [ruby-saml](catalog/rubygems/ruby-saml.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [GnuTLS](catalog/tool/gnutls.md) | 🔶 | 🔶 | 🔶 | Check the distribution build and effective priority string. |
 | [github.com/streadway/amqp](catalog/go/github.com/streadway/amqp.md) | ❓ | ❓ | ❓ | AMQP 0.9.1 client; AMQPS TLS via crypto/tls. |
+| [Fedora Linux](catalog/os/fedora.md) | ✅ | ✅ | 🔶 | The stable package index pairs OpenSSL 4.0.3-1.fc45 with Op… |
 | [Akamai delivery](catalog/cloud/akamai.md) | 🟡 | [See products](docs/catalog/cloud.md) | [See products](docs/catalog/cloud.md) | Partly · 1 of 2 products post-quantum by default |
 | [AWS](catalog/cloud/aws.md) | 🟡 | [See products](docs/catalog/cloud.md) | [See products](docs/catalog/cloud.md) | Partly · 5 of 21 products post-quantum by default |
 | [Microsoft Azure](catalog/cloud/azure.md) | 🟡 | [See products](docs/catalog/cloud.md) | [See products](docs/catalog/cloud.md) | Partly · 1 of 16 products post-quantum by default |
@@ -255,6 +271,67 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [s2n-tls](catalog/crates/s2n-tls.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [sequoia-openpgp](catalog/crates/sequoia-openpgp.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [libsecp256k1](catalog/crypto/libsecp256k1.md) | ❌ | ❌ | ❌ | libsecp256k1 implements secp256k1 ECDSA and offers modules … |
+| [adminer &#40;Docker image&#41;](catalog/docker-images/adminer.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [almalinux &#40;Docker image&#41;](catalog/docker-images/almalinux.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [amazoncorretto &#40;Docker image&#41;](catalog/docker-images/amazoncorretto.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [archlinux &#40;Docker image&#41;](catalog/docker-images/archlinux.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [azul-zulu &#40;Docker image&#41;](catalog/docker-images/azul-zulu.md) | ❓ | ❓ | ❓ | The registry did not publish a Linux/amd64 latest manifest … |
+| [bash &#40;Docker image&#41;](catalog/docker-images/bash.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [busybox &#40;Docker image&#41;](catalog/docker-images/busybox.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [caddy &#40;Docker image&#41;](catalog/docker-images/caddy.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [cassandra &#40;Docker image&#41;](catalog/docker-images/cassandra.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [composer &#40;Docker image&#41;](catalog/docker-images/composer.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [consul &#40;Docker image&#41;](catalog/docker-images/consul.md) | ❓ | ❓ | ❓ | The registry did not publish a Linux/amd64 latest manifest … |
+| [couchdb &#40;Docker image&#41;](catalog/docker-images/couchdb.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [docker &#40;Docker image&#41;](catalog/docker-images/docker.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [drupal &#40;Docker image&#41;](catalog/docker-images/drupal.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [eclipse-mosquitto &#40;Docker image&#41;](catalog/docker-images/eclipse-mosquitto.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [elasticsearch &#40;Docker image&#41;](catalog/docker-images/elasticsearch.md) | ❓ | ❓ | ❓ | The registry did not publish a Linux/amd64 latest manifest … |
+| [erlang &#40;Docker image&#41;](catalog/docker-images/erlang.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [fedora &#40;Docker image&#41;](catalog/docker-images/fedora.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [ghost &#40;Docker image&#41;](catalog/docker-images/ghost.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [golang &#40;Docker image&#41;](catalog/docker-images/golang.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [gradle &#40;Docker image&#41;](catalog/docker-images/gradle.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [haproxy &#40;Docker image&#41;](catalog/docker-images/haproxy.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [hello-world &#40;Docker image&#41;](catalog/docker-images/hello-world.md) | ➖ | ➖ | ➖ | The scratch image runs a local hello-world program. |
+| [httpd &#40;Docker image&#41;](catalog/docker-images/httpd.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [ibm-semeru-runtimes &#40;Docker image&#41;](catalog/docker-images/ibm-semeru-runtimes.md) | ❓ | ❓ | ❓ | The registry did not publish a Linux/amd64 latest manifest … |
+| [ibmjava &#40;Docker image&#41;](catalog/docker-images/ibmjava.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [influxdb &#40;Docker image&#41;](catalog/docker-images/influxdb.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [kibana &#40;Docker image&#41;](catalog/docker-images/kibana.md) | ❓ | ❓ | ❓ | The registry did not publish a Linux/amd64 latest manifest … |
+| [kong &#40;Docker image&#41;](catalog/docker-images/kong.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [logstash &#40;Docker image&#41;](catalog/docker-images/logstash.md) | ❓ | ❓ | ❓ | The registry did not publish a Linux/amd64 latest manifest … |
+| [mariadb &#40;Docker image&#41;](catalog/docker-images/mariadb.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [maven &#40;Docker image&#41;](catalog/docker-images/maven.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [memcached &#40;Docker image&#41;](catalog/docker-images/memcached.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [mongo &#40;Docker image&#41;](catalog/docker-images/mongo.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [mongo-express &#40;Docker image&#41;](catalog/docker-images/mongo-express.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [mysql &#40;Docker image&#41;](catalog/docker-images/mysql.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [nats &#40;Docker image&#41;](catalog/docker-images/nats.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [neo4j &#40;Docker image&#41;](catalog/docker-images/neo4j.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [nextcloud &#40;Docker image&#41;](catalog/docker-images/nextcloud.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [nginx &#40;Docker image&#41;](catalog/docker-images/nginx.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [openjdk &#40;Docker image&#41;](catalog/docker-images/openjdk.md) | ❓ | ❓ | ❓ | The registry did not publish a Linux/amd64 latest manifest … |
+| [percona &#40;Docker image&#41;](catalog/docker-images/percona.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [perl &#40;Docker image&#41;](catalog/docker-images/perl.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [postgres &#40;Docker image&#41;](catalog/docker-images/postgres.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [pypy &#40;Docker image&#41;](catalog/docker-images/pypy.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [python &#40;Docker image&#41;](catalog/docker-images/python.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [rabbitmq &#40;Docker image&#41;](catalog/docker-images/rabbitmq.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [redis &#40;Docker image&#41;](catalog/docker-images/redis.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [registry &#40;Docker image&#41;](catalog/docker-images/registry.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [rockylinux &#40;Docker image&#41;](catalog/docker-images/rockylinux.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [ruby &#40;Docker image&#41;](catalog/docker-images/ruby.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [rust &#40;Docker image&#41;](catalog/docker-images/rust.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [sapmachine &#40;Docker image&#41;](catalog/docker-images/sapmachine.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [solr &#40;Docker image&#41;](catalog/docker-images/solr.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [sonarqube &#40;Docker image&#41;](catalog/docker-images/sonarqube.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [telegraf &#40;Docker image&#41;](catalog/docker-images/telegraf.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [tomcat &#40;Docker image&#41;](catalog/docker-images/tomcat.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [traefik &#40;Docker image&#41;](catalog/docker-images/traefik.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [vault &#40;Docker image&#41;](catalog/docker-images/vault.md) | ❓ | ❓ | ❓ | The registry did not publish a Linux/amd64 latest manifest … |
+| [wordpress &#40;Docker image&#41;](catalog/docker-images/wordpress.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [zookeeper &#40;Docker image&#41;](catalog/docker-images/zookeeper.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [crypto/mldsa](catalog/go/crypto/mldsa.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [crypto/mlkem](catalog/go/crypto/mlkem.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
 | [crypto/tls](catalog/go/crypto/tls.md) | ✅ | ✅ | 🔶 | Check CurvePreferences, GODEBUG and the Go version embedded… |
@@ -293,18 +370,14 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [ssh2](catalog/npm/ssh2.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [sshpk](catalog/npm/sshpk.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [AlmaLinux](catalog/os/alma.md) | ✅ | ✅ | 🔶 | The BaseOS x86&#95;64 index pairs OpenSSL 3.5.9 with OpenSSH 9.… |
-| [Alpine Linux](catalog/os/alpine.md) | ✅ | ✅ | 🔶 | The x86&#95;64 main repository pairs OpenSSL 3.5.10-r0 with Ope… |
 | [Amazon Linux](catalog/os/amazon-linux.md) | 🔶 | 🔶 | 🔶 | The 2023.12.20261021 package snapshot pairs OpenSSL 3.5.8 w… |
 | [Android](catalog/os/android.md) | 🟠 | 🟠 | ❓ | Check the installed Conscrypt module and the TLS provider t… |
 | [Arch Linux](catalog/os/arch-linux.md) | ✅ | ✅ | 🔶 | The rolling x86&#95;64 core repository pairs OpenSSL 4.1.1-1 wi… |
-| [Debian](catalog/os/debian.md) | ✅ | ✅ | 🔶 | The release package index pairs OpenSSL 3.5.10-1&#126;deb13u1 wi… |
-| [Fedora Linux](catalog/os/fedora.md) | ✅ | ✅ | 🔶 | The stable package index pairs OpenSSL 4.0.3-1.fc45 with Op… |
 | [iOS](catalog/os/ios.md) | ✅ | ✅ | ❓ | Check system TLS separately from iMessage PQ3 and third-par… |
 | [macOS](catalog/os/macos.md) | ✅ | ✅ | ❓ | Check system TLS separately from iMessage PQ3 and third-par… |
 | [Omarchy](catalog/os/omarchy.md) | ✅ | ✅ | 🔶 | On Omarchy 4.5.0, OpenSSL and OpenSSH prefer hybrid key exc… |
 | [Red Hat Enterprise Linux](catalog/os/rhel.md) | ✅ | ✅ | 🔶 | Red Hat’s public UBI BaseOS index pairs OpenSSL 3.5.9 with … |
 | [Rocky Linux](catalog/os/rocky.md) | ✅ | ✅ | 🔶 | The BaseOS x86&#95;64 index pairs OpenSSL 3.5.9 with OpenSSH 9.… |
-| [Ubuntu](catalog/os/ubuntu.md) | ✅ | ✅ | 🔶 | The release pocket pairs OpenSSL 4.0.3-1ubuntu1 with OpenSS… |
 | [Apple Watch and iPhone pairing](catalog/os/watchos-iphone-pairing.md) | ✅ | ✅ | ❌ | Pairing an Apple Watch running watchOS 26 or later with an … |
 | [Windows](catalog/os/windows.md) | 🔶 | 🔶 | 🔶 | Check the OS build, Schannel group policy and separately se… |
 | [Windows Server](catalog/os/windows-server.md) | 🔶 | 🔶 | 🔶 | Check the OS build, Schannel group policy and separately se… |
@@ -337,9 +410,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Deno](catalog/runtime/deno.md) | 🟠 | 🟠 | ❓ | Check Deno’s enabled rustls features and effective provider. |
 | [.NET](catalog/runtime/dotnet.md) | 🟠 | 🟠 | 🔶 | Check both the OS TLS provider and the PQ API’s IsSupported… |
 | [Erlang/OTP &#40;TLS and SSH&#41;](catalog/runtime/erlang-otp.md) | ✅ | ✅ | 🔶 | OTP 29 prefers hybrid key exchange for TLS and SSH connecti… |
-| [Go](catalog/runtime/go.md) | ✅ | ✅ | 🔶 | Read the toolchain version in the running Go binary. |
-| [Java &#40;OpenJDK / SunJSSE&#41;](catalog/runtime/java.md) | ✅ | ✅ | 🔶 | Check the JSSE provider, named groups and JDK update line. |
-| [Node.js](catalog/runtime/nodejs.md) | ✅ | ✅ | 🔶 | Check process.versions.openssl for the node:tls and node:ht… |
 | [PHP OpenSSL streams](catalog/runtime/php.md) | ✅ | ✅ | 🔶 | Check the OpenSSL library reported by the PHP installation … |
 | [Python ssl &#40;CPython&#41;](catalog/runtime/python.md) | ✅ | ✅ | 🔶 | Read ssl.OPENSSL&#95;VERSION in the exact Python interpreter se… |
 | [Ruby / OpenSSL](catalog/runtime/ruby.md) | ✅ | ✅ | 🔶 | Check the Ruby/OpenSSL gem and the loaded SSL library. |
@@ -355,68 +425,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [lighttpd](catalog/server/lighttpd.md) | ✅ | ✅ | 🔶 | Determine which lighttpd TLS module handles the connection. |
 | [nginx](catalog/server/nginx.md) | ✅ | ✅ | 🔶 | Check the nginx build and the ssl&#95;ecdh&#95;curve setting. |
 | [Node.js node:http](catalog/server/node-http.md) | ❌ | ❌ | ➖ | Use node:https or inspect the proxy that terminates TLS. |
-| [OpenSSH sshd](catalog/server/openssh-sshd.md) | ✅ | ✅ | 🔶 | Check the host key actually negotiated as well as KexAlgori… |
-| [Postfix](catalog/server/postfix.md) | ✅ | ✅ | 🔶 | For SMTP, inspect inbound and outbound STARTTLS separately. |
-| [Tectia SSH Server &#40;Quantum Safe Edition&#41;](catalog/server/tectia-quantum-safe.md) | ✅ | ✅ | ❌ | New Tectia Quantum Safe Edition server installations enable… |
-| [Apache Tomcat](catalog/server/tomcat.md) | ✅ | ✅ | 🔶 | Check the connector implementation and the JDK or OpenSSL i… |
-| [Traefik](catalog/server/traefik.md) | ✅ | ✅ | ❓ | Check both the bundled Go version and the TLS options on th… |
-| [1Password](catalog/tool/1password.md) | ✅ | ✅ | ❌ | Web-app TLS uses hybrid ML-KEM with classical certificates;… |
-| [age](catalog/tool/age.md) | ✅ | ✅ | ➖ | Use age-inspect to check existing ciphertext and re-encrypt… |
-| [AWS-LC](catalog/tool/aws-lc.md) | ✅ | ✅ | 🔶 | Check the consuming TLS stack for an explicit group list. |
-| [Bitwarden](catalog/tool/bitwarden.md) | ❌ | ❌ | ✅ | Check the account encryption version when evaluating vault … |
-| [BoringSSL](catalog/tool/boringssl.md) | ✅ | ✅ | 🔶 | Identify the application’s pinned BoringSSL revision and gr… |
-| [Botan](catalog/tool/botan.md) | ✅ | ✅ | 🔶 | Botan enables hybrid key exchange in its default TLS client… |
-| [Bouncy Castle &#40;Java&#41;](catalog/tool/bouncy-castle.md) | ✅ | ✅ | 🔶 | Identify the installed Bouncy Castle provider and distingui… |
-| [Brave Browser](catalog/tool/brave.md) | ✅ | ✅ | ❓ | Check the embedded Chromium revision and the negotiated gro… |
-| [Google Chrome](catalog/tool/chrome.md) | ✅ | ✅ | 🔶 | Check the TLS group separately from the browser’s certifica… |
-| [curl / libcurl](catalog/tool/curl.md) | 🟠 | 🟠 | ❓ | Read curl -V to identify the TLS backend before assigning a… |
-| [DNSSEC](catalog/tool/dnssec.md) | 🔶 | ➖ | 🔶 | Verify the zone algorithm and the validating resolver’s sup… |
-| [Does It Quantum CLI](catalog/tool/does-it-quantum-cli.md) | ❌ | ❌ | ➖ | The CLI scans local files and can observe the algorithms a … |
-| [Microsoft Edge](catalog/tool/edge.md) | ✅ | ✅ | ❓ | Check Edge policy and version independently of the Windows … |
-| [Ente Photos &#40;album casting&#41;](catalog/tool/ente-cast.md) | ✅ | ✅ | ❓ | When you cast an album, updated Ente software automatically… |
-| [Git &#40;HTTPS transport&#41;](catalog/tool/git.md) | ❓ | ❓ | ❓ | Distinguish HTTPS from SSH remotes and commit signatures. |
-| [GnuPG](catalog/tool/gnupg.md) | 🔶 | 🔶 | 🔶 | Check the actual recipient subkey and OpenPGP profile. |
-| [I2P &#40;Java router&#41;](catalog/tool/i2p.md) | ✅ | ✅ | ❓ | I2P enables post-quantum key agreement for compatible desti… |
-| [i2pd &#40;C&#43;&#43; I2P router&#41;](catalog/tool/i2pd.md) | ✅ | ✅ | ❌ | i2pd enables hybrid end-to-end encryption between compatibl… |
-| [JWT / JOSE](catalog/tool/jwt-jose.md) | ❓ | ❓ | 🔶 | Check the JWS algorithm allowlist and the JWE key-managemen… |
-| [liboqs](catalog/tool/liboqs.md) | 🔶 | 🔶 | 🔶 | Choose the algorithm and check the integration that puts it… |
-| [LibreSSL](catalog/tool/libressl.md) | ✅ | ✅ | ❓ | Check whether the application uses libtls or configures lib… |
-| [libsodium](catalog/tool/libsodium.md) | 🔶 | 🔶 | ❌ | Changing the libsodium version alone does not change the cr… |
-| [libssh](catalog/tool/libssh.md) | ✅ | ✅ | ❌ | libssh 0.12.0 prefers hybrid post-quantum key exchange when… |
-| [Mbed TLS](catalog/tool/mbedtls.md) | ❓ | ❓ | 🔶 | Distinguish firmware verification from TLS certificate auth… |
-| [NSS](catalog/tool/nss.md) | ✅ | ✅ | 🔶 | Check NSS defaults separately from Firefox preferences. |
-| [OpenPGP](catalog/tool/openpgp.md) | 🔶 | 🔶 | 🔶 | Choose a supported PQ recipient key and signing key separat… |
-| [OpenSSH client](catalog/tool/openssh-client.md) | ✅ | ✅ | 🔶 | Check both the selected host key algorithm and the SSH key … |
-| [Google Play App Signing &#40;new apps&#41;](catalog/tool/play-app-signing.md) | ✅ | ➖ | ✅ | Google Play automatically signs new apps with a hybrid key.… |
-| [PuTTY](catalog/tool/putty.md) | ✅ | ✅ | ❌ | Check the saved session’s SSH key-exchange order. |
-| [QUIC / HTTP/3](catalog/tool/quic-http3.md) | 🔶 | 🔶 | 🔶 | Check the QUIC TLS handshake separately from an HTTPS conne… |
-| [Rosenpass](catalog/tool/rosenpass.md) | ✅ | ✅ | ➖ | The Rosenpass daemon runs a post-quantum authenticated key … |
-| [Safari](catalog/tool/safari.md) | ✅ | ✅ | ❓ | Check the underlying OS when Safari and macOS carry differe… |
-| [Schannel](catalog/tool/schannel.md) | 🔶 | 🔶 | 🔶 | Check Windows servicing level and the supported-groups poli… |
-| [Secure Transport](catalog/tool/secure-transport.md) | ❌ | ❌ | ❓ | Migrate legacy Secure Transport clients to Network.framewor… |
-| [S/MIME](catalog/tool/smime.md) | 🔶 | 🔶 | 🔶 | Check the algorithms in the recipient certificate and signe… |
-| [SSH](catalog/tool/ssh.md) | ✅ | ✅ | 🔶 | OpenSSH offers hybrid SSH key exchange by default from 9.0.… |
-| [Tectia SSH Client &#40;Quantum Safe Edition&#41;](catalog/tool/tectia-quantum-safe-client.md) | ✅ | ✅ | ❓ | The Quantum Safe Edition client ranks hybrid exchanges ahea… |
-| [Termius](catalog/tool/termius.md) | ✅ | ✅ | 🔶 | Termius automatically negotiates hybrid SSH key exchange wi… |
-| [TLS](catalog/tool/tls.md) | 🔶 | 🔶 | 🔶 | Check the negotiated group and certificate authentication s… |
-| [WebAuthn / passkeys](catalog/tool/webauthn.md) | 🔶 | ➖ | 🔶 | Inspect the algorithm on the registered credential. |
-| [GNU Wget](catalog/tool/wget.md) | ❓ | ❓ | ❓ | Read wget --version and check the linked TLS library. |
-| [WinSCP &#40;SFTP and SCP&#41;](catalog/tool/winscp.md) | ✅ | ✅ | ❌ | In a new SSH session, WinSCP prefers a hybrid key exchange … |
-| [wolfSSL](catalog/tool/wolfssl.md) | ✅ | ✅ | 🔶 | Check the configure options used for the embedded build. |
-| [YubiKey](catalog/tool/yubikey.md) | ❌ | ❌ | ❌ | Check the device generation and PIV or FIDO application bef… |
-| [ExpressVPN &#40;Lightway and WireGuard&#41;](catalog/vpn/expressvpn.md) | ✅ | ✅ | ❓ | ExpressVPN uses hybrid key exchange for device-to-server tu… |
-| [IPsec / IKEv2](catalog/vpn/ikev2.md) | 🔶 | 🔶 | ❓ | Select compatible additional key exchanges at both VPN gate… |
-| [IVPN &#40;WireGuard&#41;](catalog/vpn/ivpn.md) | ✅ | ✅ | ❓ | The official IVPN apps automatically exchange a post-quantu… |
-| [Mullvad VPN](catalog/vpn/mullvad.md) | ✅ | ✅ | ➖ | Official Mullvad apps use a post-quantum key exchange by de… |
-| [OpenVPN](catalog/vpn/openvpn.md) | ✅ | ✅ | 🔶 | Inspect the control-channel TLS group and the library used … |
-| [Secria VPN](catalog/vpn/secria-vpn.md) | ✅ | ✅ | ❓ | Secria reports that each connection from its VPN app adds a… |
-| [strongSwan](catalog/vpn/strongswan.md) | 🔶 | 🔶 | 🔶 | strongSwan supports ML-KEM in IKEv2 since 6.0.0 and ML-DSA … |
-| [Surfshark VPN &#40;Dausos&#41;](catalog/vpn/surfshark-dausos.md) | ✅ | ✅ | ✅ | Dausos uses hybrid key exchange and post-quantum server aut… |
-| [Surfshark VPN &#40;WireGuard on iOS and macOS&#41;](catalog/vpn/surfshark-wireguard.md) | ✅ | ✅ | ✅ | Surfshark reports that its WireGuard connections on iOS and… |
-| [Tailscale](catalog/vpn/tailscale.md) | ✅ | ✅ | ❌ | Tailscale reports that v1.106.3 uses ML-KEM-768 by default … |
-| [WireGuard](catalog/vpn/wireguard.md) | ❌ | ❌ | ➖ | A securely provisioned 256-bit PSK supplements the stock Cu… |
-| [WireGuard protocol](catalog/vpn/wireguard-protocol.md) | ❌ | ❌ | ➖ | An optional strong preshared key protects recorded traffic … |
-| [axios](catalog/npm/axios.md) | ❓ | ❓ | ❓ | Check Node.js HTTPS agents or browser TLS for the effective… |
 
 <!-- END GENERATED: infrastructure -->
 
@@ -662,6 +670,7 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 - [Cloud](docs/catalog/cloud.md) · 98
 - [Cryptocurrency](docs/catalog/crypto.md) · 34
 - [Desktop apps](docs/catalog/desktop-apps.md) · 169
+- [Docker Official Images](docs/catalog/docker-images.md) · 70
 - [Go](docs/catalog/go.md) · 289
 - [iPhone and iPad apps](docs/catalog/ios-apps.md) · 123
 - [Messaging](docs/catalog/messaging.md) · 7
