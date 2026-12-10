@@ -1,0 +1,15 @@
+{
+  "name": "doesitquantum",
+  "version": "1.0.0",
+  "description": "Check documented post-quantum cryptography support for software and cloud services, including key exchange, signatures, and software inventories.",
+  "author": {
+    "name": "Does It Quantum",
+    "url": "https://doesitquantum.com"
+  },
+  "homepage": "https://doesitquantum.com/mcp/",
+  "repository": "https://github.com/ThatGuySam/doesitquantum",
+  "license": "Apache-2.0",
+  "keywords": ["post-quantum", "cryptography", "key-exchange", "signatures", "inventory"],
+  "logo": "assets/logo.png",
+  "skills": "skills/"
+}

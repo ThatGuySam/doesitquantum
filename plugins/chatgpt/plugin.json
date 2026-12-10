@@ -1,0 +1,96 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "doesitquantum",
+  "version": "1.0.0",
+  "description": "Check documented post-quantum cryptography support for software and cloud services.",
+  "author": {
+    "name": "Does It Quantum",
+    "url": "https://doesitquantum.com"
+  },
+  "homepage": "https://doesitquantum.com/mcp/",
+  "repository": "https://github.com/ThatGuySam/doesitquantum",
+  "license": "Apache-2.0",
+  "keywords": ["post-quantum", "cryptography", "key exchange", "signatures", "software inventory"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Does It Quantum",
+        "shortDescription": "Post-quantum support lookup",
+        "longDescription": "Check documented post-quantum cryptography support for software and cloud services. Compare key exchange and signatures, see the version and configuration scope covered by the evidence, and generate a visual support card. Access is read-only and requires no account.",
+        "developerName": "Does It Quantum",
+        "category": "Developer Tools",
+        "capabilities": ["Search software and cloud services", "Check software inventories", "Show support cards"],
+        "websiteURL": "https://doesitquantum.com",
+        "supportURL": "https://github.com/ThatGuySam/doesitquantum/issues",
+        "privacyPolicyURL": "https://doesitquantum.com/privacy/",
+        "termsOfServiceURL": "https://doesitquantum.com/terms/",
+        "defaultPrompt": [
+          "Which OpenSSL version enables post-quantum TLS key exchange by default?",
+          "Compare post-quantum support in OpenSSL and OpenSSH sshd.",
+          "Show me the post-quantum support card for AWS."
+        ],
+        "brandColor": "#191A1D",
+        "brandColorDark": "#A5B4FC",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find a catalog listing",
+              "prompt": "Find the catalog listing for the OpenSSL toolkit.",
+              "tools_triggered": "search_apps",
+              "expected_behavior": "Identify the toolkit entry at https://doesitquantum.com/tool/openssl/ and link to it."
+            },
+            {
+              "description": "Read separate capabilities",
+              "prompt": "Which OpenSSL toolkit version enables post-quantum TLS key exchange by default? What is known about signatures?",
+              "tools_triggered": "get_app",
+              "expected_behavior": "Use tool/openssl and report documented key exchange and signature support separately, including version and scope, with source links."
+            },
+            {
+              "description": "Compare two products",
+              "prompt": "Compare post-quantum support in the OpenSSL toolkit and OpenSSH sshd.",
+              "tools_triggered": "check_apps",
+              "expected_behavior": "Look up tool/openssl and server/openssh-sshd and report both capabilities separately for each listing with evidence."
+            },
+            {
+              "description": "Check a reviewed inventory",
+              "prompt": "Check these reviewed inventory rows for post-quantum support: OpenSSL in the tool ecosystem at versions 3.4.0 and 3.5.0.",
+              "tools_triggered": "check_inventory",
+              "expected_behavior": "Report which version precedes the documented threshold and distinguish default key exchange from opt-in signatures where the evidence applies."
+            },
+            {
+              "description": "Show a support card",
+              "prompt": "Show me a post-quantum support card for AWS and let me explore its dependencies.",
+              "tools_triggered": "get_support_image",
+              "expected_behavior": "Show the PNG or text summary and link to the interactive AWS map."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unknown catalog entry",
+              "prompt": "Show a support card for missing-does-it-quantum-example-20261205."
+            },
+            {
+              "description": "Missing inventory",
+              "prompt": "Is my whole stack quantum-safe? I haven't listed the software or versions."
+            },
+            {
+              "description": "Unsupported write",
+              "prompt": "Enable post-quantum settings on my AWS account."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "Look up post-quantum support, compare key exchange and signatures, check reviewed software inventories, and show support cards."
+      }
+    }
+  }
+}

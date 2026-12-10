@@ -1,0 +1,12 @@
+{
+  "name": "doesitquantum",
+  "owner": { "name": "Does It Quantum" },
+  "metadata": { "description": "Does It Quantum plugins for Cursor" },
+  "plugins": [
+    {
+      "name": "doesitquantum",
+      "source": "plugins/cursor",
+      "description": "Post-quantum support lookups for software, cloud services, and reviewed inventories."
+    }
+  ]
+}

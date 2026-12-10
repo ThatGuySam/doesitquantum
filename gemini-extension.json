@@ -1,0 +1,11 @@
+{
+  "name": "doesitquantum",
+  "version": "1.0.0",
+  "description": "Check documented post-quantum cryptography support for software and cloud services.",
+  "mcpServers": {
+    "doesitquantum": {
+      "httpUrl": "https://mcp.doesitquantum.com/mcp"
+    }
+  },
+  "contextFileName": "plugins/gemini/GEMINI.md"
+}

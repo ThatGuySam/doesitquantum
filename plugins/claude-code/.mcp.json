@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "doesitquantum": {
+      "type": "http",
+      "url": "https://mcp.doesitquantum.com/mcp"
+    }
+  }
+}
