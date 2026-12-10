@@ -41,6 +41,82 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9PCTGDFXVZLJ?hl=en-US&gl=US
 priority: high
+scope_sources:
+  - id: trace-provider-1
+    url: https://www.samsung.com/us/support/answer/ANS10002958/
+    title: Samsung Quick Share on Galaxy Book PC
+    published: null
+    accessed: 2026-12-10
+    quote: Select Create link to send a link that can be opened using a web browser.
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: First-party sources checked 2026-12-10.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: First-party sources checked 2026-12-10. The build’s default post-quantum key exchange remains unverified.
+        source_refs: []
+      - role: client
+        capability: signatures
+        status: unknown
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Browser retrieval of a Quick Share cloud link
+    operation: tls
+    plane: data
+    applies_when: When the Galaxy Book Windows app creates a share link and the recipient opens its HTTPS URL in Microsoft Edge.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: tool/edge
+        version_constraint: Optional Create link mode in Samsung Quick Share for Windows
+        applies_when: When the Galaxy Book Windows app creates a share link and the recipient opens its HTTPS URL in Microsoft Edge.
+        feature: Browser retrieval of a Quick Share cloud link
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: tool/edge
+        version_constraint: Optional Create link mode in Samsung Quick Share for Windows
+        applies_when: When the Galaxy Book Windows app creates a share link and the recipient opens its HTTPS URL in Microsoft Edge.
+        feature: Browser retrieval of a Quick Share cloud link
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 First-party sources checked 2026-12-10.

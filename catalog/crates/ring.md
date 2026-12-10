@@ -20,32 +20,47 @@ vendor: "briansmith"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "not-pq"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "The agreement API documents classical curve algorithms."
+  algorithm: X25519, P-256, P-384
+  note: ring exposes X25519 and ECDH on P-256 and P-384. Rustls 0.23.35 offers all three by default when its ring provider is selected.
   sources:
-    - url: "https://docs.rs/ring/latest/ring/agreement/index.html"
-      title: "docs.rs · index.html"
+    - url: https://docs.rs/ring/latest/ring/agreement/index.html
+      title: docs.rs · index.html
       published: null
-      accessed: "2026-12-03"
-      quote: "X25519"
-    - url: "https://github.com/briansmith/ring/issues/1685"
-      title: "Closed upstream tracker"
-      published: "2023-10-02"
-      accessed: "2026-12-03"
-      quote: "Add Kyber"
+      accessed: 2026-12-03
+      quote: X25519
+    - url: https://github.com/briansmith/ring/issues/1685
+      title: Closed upstream tracker
+      published: 2023-10-02
+      accessed: 2026-12-03
+      quote: Add Kyber
+    - url: https://raw.githubusercontent.com/rustls/rustls/v/0.23.35/rustls/src/crypto/ring/mod.rs
+      title: Rustls 0.23.35 default ring key exchange groups
+      published: null
+      accessed: 2026-12-10
+      quote: "&[kx_group::X25519, kx_group::SECP256R1, kx_group::SECP384R1];"
 signatures:
-  status: "not-pq"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "The signature module lists RSA, ECDSA and Ed25519."
+  algorithm: ECDSA, Ed25519, RSA
+  note: The ring API supports ECDSA, Ed25519 and RSA including PSS and PKCS#1 v1.5. Rustls 0.23.35 uses these families for TLS verification when its ring provider is selected.
   sources:
-    - url: "https://docs.rs/ring/latest/ring/signature/index.html"
-      title: "docs.rs · index.html"
+    - url: https://docs.rs/ring/latest/ring/signature/index.html
+      title: docs.rs · index.html
       published: null
-      accessed: "2026-12-03"
-      quote: "ECDSA_*_ASN1"
+      accessed: 2026-12-03
+      quote: ECDSA_*_ASN1
+    - url: https://docs.rs/ring/0.17.14/ring/signature/index.html
+      title: ring 0.17.14 signature algorithms
+      published: null
+      accessed: 2026-12-10
+      quote: Signing and verifying with Ed25519
+    - url: https://raw.githubusercontent.com/rustls/rustls/v/0.23.35/rustls/src/crypto/ring/mod.rs
+      title: Rustls 0.23.35 ring signature verification schemes
+      published: null
+      accessed: 2026-12-10
+      quote: (SignatureScheme::ED25519, &[webpki_algs::ED25519]),
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-05"
 confidence: "primary"

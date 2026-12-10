@@ -95,6 +95,73 @@ signatures:
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-03"
 confidence: "primary"
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/spf13/viper/v1.21.0/README.md
+    title: Viper 1.21.0 remote configuration documentation
+    published: null
+    accessed: 2026-12-10
+    quote: To enable remote support in Viper
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: No public-key cryptography in the package’s documented role.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Optional Viper remote NATS configuration
+    operation: tls
+    plane: data
+    applies_when: When the program imports the separate viper/remote module and selects a NATS endpoint configured for TLS.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: go/github.com/spf13/viper/remote
+        version_constraint: Documented optional remote module v1.21.0
+        applies_when: When the program imports the separate viper/remote module and selects a NATS endpoint configured for TLS.
+        feature: Optional Viper remote NATS configuration
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: go/github.com/spf13/viper/remote
+        version_constraint: Documented optional remote module v1.21.0
+        applies_when: When the program imports the separate viper/remote module and selects a NATS endpoint configured for TLS.
+        feature: Optional Viper remote NATS configuration
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 No public-key cryptography in the package’s documented role.

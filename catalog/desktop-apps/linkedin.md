@@ -41,6 +41,82 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9WZDNCRFJ4Q7?hl=en-US&gl=US
 priority: high
+scope_sources:
+  - id: trace-provider-1
+    url: https://www.linkedin.com/help/linkedin/answer/a1593535
+    title: LinkedIn Windows Store app browser sign-in
+    published: null
+    accessed: 2026-12-10
+    quote: You'll be redirected to sign in on the browser.
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: First-party sources checked 2026-12-10.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: First-party sources checked 2026-12-10. The build’s default post-quantum key exchange remains unverified.
+        source_refs: []
+      - role: client
+        capability: signatures
+        status: unknown
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Browser sign-in from the Windows app
+    operation: tls
+    plane: data
+    applies_when: When the LinkedIn Windows app hands browser sign-in to Microsoft Edge and the browser opens the LinkedIn HTTPS sign-in page.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: tool/edge
+        version_constraint: Optional external browser sign-in documented for the Windows Store app
+        applies_when: When the LinkedIn Windows app hands browser sign-in to Microsoft Edge and the browser opens the LinkedIn HTTPS sign-in page.
+        feature: Browser sign-in from the Windows app
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: tool/edge
+        version_constraint: Optional external browser sign-in documented for the Windows Store app
+        applies_when: When the LinkedIn Windows app hands browser sign-in to Microsoft Edge and the browser opens the LinkedIn HTTPS sign-in page.
+        feature: Browser sign-in from the Windows app
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 First-party sources checked 2026-12-10.

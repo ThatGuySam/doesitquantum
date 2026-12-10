@@ -46,6 +46,11 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/github.com/!microsoft/go-winio/@v/v0.6.4.mod
     basis: declared
+  - target: tool/windows-smb
+    constraint: Remote IPC$ named pipe connection over SMB 3.1.1 with AES-GCM encryption enabled
+    phase: runtime
+    usage: possible
+    source: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-wpo/4de75e21-36fd-440a-859b-75accc74487c
 ---
 
 The package can open Windows named pipes using Win32 I/O APIs.
