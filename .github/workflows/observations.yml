@@ -1,0 +1,67 @@
+name: Import TLS observations
+
+# Pulls new early-flight TLS observations from the observer Worker's public read
+# endpoint, applies them through the normal updater gates, validates the whole
+# catalog and commits to main only when every check passes. A failing check
+# leaves main untouched and the run red. The job is skipped until the
+# repository variable TLS_OBSERVER_ORIGIN holds the Worker origin.
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: observations-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    name: Import, validate and commit
+    if: vars.TLS_OBSERVER_ORIGIN != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out main
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.3.14"
+          no-cache: true
+
+      - name: Install pinned dependencies
+        run: bun install --frozen-lockfile --ignore-scripts
+
+      - name: Import and apply observations
+        env:
+          OBSERVER_ORIGIN: ${{ vars.TLS_OBSERVER_ORIGIN }}
+        run: bun --no-install packages/updater/src/import-run.ts "${OBSERVER_ORIGIN%/}/v1/observations"
+
+      - name: Regenerate catalog documents
+        run: bun run readme:apply
+
+      - name: Validate the catalog and run the tests
+        env:
+          CATALOG_BASE_SHA: ${{ github.sha }}
+        run: |
+          bun run validate
+          bun run verify
+
+      - name: Commit to main
+        run: |
+          git add -- observations flags.jsonl changelog.jsonl catalog docs README.md
+          if git diff --cached --quiet; then
+            echo "No new observations."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "chore(observations): import TLS observations"
+          git push origin HEAD:main
