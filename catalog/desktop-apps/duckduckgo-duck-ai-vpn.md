@@ -41,6 +41,13 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9N74NHXCH1N6?hl=en-US&gl=US
 priority: high
+dependencies:
+  - target: vpn/wireguard
+    constraint: Traffic carried inside the DuckDuckGo VPN tunnel.
+    basis: declared
+    usage: possible
+    phase: runtime
+    source: https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/vpn/protocols
 ---
 
 Not reviewed yet.

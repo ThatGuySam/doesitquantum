@@ -49,15 +49,21 @@ scope_sources:
   - url: https://rubygems.org/api/v1/gems/async-http.json
     title: RubyGems publisher metadata for async-http
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: A HTTP client and server library.
     id: key-exchange-1
   - url: https://rubygems.org/api/v1/gems/async-http.json
     title: RubyGems publisher metadata for async-http
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: A HTTP client and server library.
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/socketry/async-http/main/lib/async/http/endpoint.rb
+    title: Async HTTP secure endpoint
+    published: null
+    accessed: 2026-12-10
+    quote: ::IO::Endpoint::SSLEndpoint.new(endpoint
 scopes:
   - id: tls
     label: Async HTTP client or listener TLS
@@ -88,6 +94,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Async HTTP secure endpoint
+    operation: tls
+    plane: data
+    applies_when: HTTPS through the upstream Async HTTP SSL endpoint.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: rubygems/io-endpoint
+        version_constraint: Installed io-endpoint Ruby gem
+        applies_when: HTTPS through the upstream Async HTTP SSL endpoint.
+        feature: Async HTTP secure endpoint
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: rubygems/io-endpoint
+        version_constraint: Installed io-endpoint Ruby gem
+        applies_when: HTTPS through the upstream Async HTTP SSL endpoint.
+        feature: Async HTTP secure endpoint
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: rubygems/async
     constraint: ">= 2.35.1"

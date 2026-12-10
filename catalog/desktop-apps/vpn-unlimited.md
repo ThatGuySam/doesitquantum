@@ -41,6 +41,13 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9NRQBLR605RG?hl=en-US&gl=US
 priority: high
+dependencies:
+  - target: vpn/wireguard
+    constraint: The Windows app when configured to connect using WireGuard.
+    basis: declared
+    usage: possible
+    phase: runtime
+    source: https://www.vpnunlimited.com/help/manuals/wireguard/windows
 ---
 
 Not reviewed yet.

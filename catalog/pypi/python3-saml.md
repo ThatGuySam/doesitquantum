@@ -49,15 +49,21 @@ scope_sources:
   - url: https://raw.githubusercontent.com/SAML-Toolkits/python3-saml/master/src/onelogin/saml2/constants.py
     title: raw.githubusercontent.com · constants.py
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: RSA_OAEP_MGF1P
     id: key-exchange-1
   - url: https://raw.githubusercontent.com/SAML-Toolkits/python3-saml/master/src/onelogin/saml2/constants.py
     title: raw.githubusercontent.com · constants.py
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: RSA_SHA256
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/SAML-Toolkits/python3-saml/v1.16.0/setup.py
+    title: Python SAML XML signature provider
+    published: null
+    accessed: 2026-12-10
+    quote: xmlsec>=1.3.9
 scopes:
   - id: assertion-signing
     label: Local SAML and XML signature processing
@@ -93,6 +99,35 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Python SAML XML signature provider
+    operation: saml
+    plane: data
+    applies_when: SAML XML signatures processed using the installed xmlsec dependency.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: signatures
+        group: transport
+        target: pypi/xmlsec
+        version_constraint: xmlsec>=1.3.9 and its linked XML Security Library
+        applies_when: SAML XML signatures processed using the installed xmlsec dependency.
+        feature: Python SAML XML signature provider
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies: []
 ---
 

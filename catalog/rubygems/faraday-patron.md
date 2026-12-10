@@ -41,6 +41,81 @@ dependencies:
     usage: runtime
     source: https://rubygems.org/api/v2/rubygems/faraday-patron/versions/2.0.2.json
     basis: declared
+scope_sources:
+  - id: trace-provider-1
+    url: https://github.com/toland/patron
+    title: Faraday Patron HTTPS transport
+    published: null
+    accessed: 2026-12-10
+    quote: based on libcurl
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: Faraday adapter that sends requests via Patron (libcurl).
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        source_refs: []
+      - role: client
+        capability: signatures
+        status: unknown
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Faraday Patron HTTPS transport
+    operation: tls
+    plane: data
+    applies_when: HTTPS on a Faraday connection configured to use its Patron adapter.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: tool/curl
+        version_constraint: Patron’s linked libcurl and its TLS backend
+        applies_when: HTTPS on a Faraday connection configured to use its Patron adapter.
+        feature: Faraday Patron HTTPS transport
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: tool/curl
+        version_constraint: Patron’s linked libcurl and its TLS backend
+        applies_when: HTTPS on a Faraday connection configured to use its Patron adapter.
+        feature: Faraday Patron HTTPS transport
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 Faraday adapter that sends requests via Patron (libcurl).

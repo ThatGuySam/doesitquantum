@@ -41,6 +41,81 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9PG6VWGV9454?hl=en-US&gl=US
 priority: high
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/2dust/v2rayN/master/v2rayN/ServiceLib/Helper/HttpClientHelper.cs
+    title: v2rayN .NET HTTP client
+    published: null
+    accessed: 2026-12-10
+    quote: new HttpClient(handler)
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: Not reviewed yet.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        source_refs: []
+      - role: client
+        capability: signatures
+        status: unknown
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: v2rayN .NET HTTP client
+    operation: tls
+    plane: data
+    applies_when: HTTPS requests made by the v2rayN .NET HTTP helper, including the paths that use it for downloads.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: runtime/dotnet
+        version_constraint: Running .NET platform TLS provider for HTTPS
+        applies_when: HTTPS requests made by the v2rayN .NET HTTP helper, including the paths that use it for downloads.
+        feature: v2rayN .NET HTTP client
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: runtime/dotnet
+        version_constraint: Running .NET platform TLS provider for HTTPS
+        applies_when: HTTPS requests made by the v2rayN .NET HTTP helper, including the paths that use it for downloads.
+        feature: v2rayN .NET HTTP client
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 Not reviewed yet.

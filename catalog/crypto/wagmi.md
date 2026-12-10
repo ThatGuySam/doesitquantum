@@ -44,6 +44,69 @@ summary: Wagmi delegates transaction signing to viem and a configured account or
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://github.com/wevm/wagmi
+scope_sources:
+  - id: trace-provider-1
+    url: https://wagmi.sh/
+    title: Wagmi configured account signer
+    published: null
+    accessed: 2026-12-10
+    quote: Built on Viem
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: wallet
+    plane: data
+    applies_when: Wagmi delegates transaction signing to viem and a configured account or connected wallet. The wallet determines the effective signature algorithm. Connector and transport selection determine external key establishment.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: Connector and transport selection determine external key establishment.
+        source_refs: []
+      - role: client
+        capability: signatures
+        status: unknown
+        note: Wagmi delegates transaction signing to viem and a configured account or connected wallet. The wallet determines the effective signature algorithm.
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Wagmi configured account signer
+    operation: wallet
+    plane: data
+    applies_when: Wagmi transaction signing when the connected account selects Viem’s reviewed native private-key signer.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: signatures
+        group: transport
+        target: crypto/viem
+        version_constraint: Installed Viem and the selected local account
+        applies_when: Wagmi transaction signing when the connected account selects Viem’s reviewed native private-key signer.
+        feature: Wagmi configured account signer
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 Wagmi delegates transaction signing to viem and a configured account or connected wallet. The wallet determines the effective signature algorithm. Connector and transport selection determine external key establishment.

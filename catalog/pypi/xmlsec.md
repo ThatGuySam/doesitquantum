@@ -5,7 +5,7 @@ description_source: https://pypi.org/pypi/xmlsec/json
 latest_known_version: 1.3.18
 latest_known_version_source: https://pypi.org/pypi/xmlsec/json
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-10
 applicability:
   value: applicable
   reason_code: direct
@@ -31,16 +31,26 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "Python bindings for the XML Security Library"
 signatures:
-  status: "unknown"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "Check XML signatures via libxmlsec."
+  algorithm: RSA, ECDSA
+  note: Python xmlsec exposes RSA-SHA256 and ECDSA-SHA256 XML signature transforms. The linked XML Security Library crypto backend, selected transform and key determine behavior.
   sources:
-    - url: "https://pypi.org/pypi/xmlsec/json"
-      title: "PyPI publisher metadata for xmlsec"
+    - url: https://pypi.org/pypi/xmlsec/json
+      title: PyPI publisher metadata for xmlsec
       published: null
-      accessed: "2026-12-03"
-      quote: "Python bindings for the XML Security Library"
+      accessed: 2026-12-03
+      quote: Python bindings for the XML Security Library
+    - url: https://raw.githubusercontent.com/xmlsec/python-xmlsec/1.3.18/src/constants.c
+      title: python-xmlsec 1.3.18 RSA signature transform
+      published: null
+      accessed: 2026-12-10
+      quote: TransformRsaSha256, "RSA_SHA256"
+    - url: https://raw.githubusercontent.com/xmlsec/python-xmlsec/1.3.18/src/constants.c
+      title: python-xmlsec 1.3.18 ECDSA signature transform
+      published: null
+      accessed: 2026-12-10
+      quote: TransformEcdsaSha256, "ECDSA_SHA256"
 summary: "Review the package’s key exchange and signature paths where it is used."
 last_verified: "2026-12-03"
 confidence: "primary"
