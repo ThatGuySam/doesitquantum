@@ -249,9 +249,9 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Google Cloud](catalog/cloud/gcp.md) | 🟡 | [See products](docs/catalog/cloud.md) | [See products](docs/catalog/cloud.md) | Partly · 7 of 15 products post-quantum by default |
 | [GitHub](catalog/cloud/github.md) | 🟡 | [See products](docs/catalog/cloud.md) | [See products](docs/catalog/cloud.md) | Partly · 1 of 4 products post-quantum by default |
 | [Let’s Encrypt production public certificate issuance](catalog/cloud/letsencrypt.md) | ❌ | ➖ | ❌ | Let’s Encrypt is aiming for general availability of Merkle … |
-| [Linear GraphQL API TLS](catalog/cloud/linear-api.md) | 🟠 | 🟠 | ❓ | Linear&#39;s GraphQL API accepted hybrid key exchange in a date… |
+| [Linear GraphQL API TLS](catalog/cloud/linear-api.md) ⚑ | 🟠 | 🟠 | ❓ | Linear&#39;s GraphQL API accepted hybrid key exchange in a date… |
 | [Netlify-managed HTTPS](catalog/cloud/netlify.md) | ❓ | ❓ | ❌ | Use the managed certificate and check the negotiated key ex… |
-| [npm public registry TLS and registry package signatures](catalog/cloud/npm.md) | ❓ | ❓ | 🟠 | npm documents classical ECDSA package signatures. The regis… |
+| [npm public registry TLS and registry package signatures](catalog/cloud/npm.md) ⚑ | ❓ | ❓ | 🟠 | npm documents classical ECDSA package signatures. The regis… |
 | [Railway Public Networking HTTPS](catalog/cloud/railway.md) | 🟠 | 🟠 | ❌ | Railway documents ECDSA certificates. Its public TLS docume… |
 | [Render Web Services HTTPS](catalog/cloud/render.md) | ✅ | ✅ | ❌ | A tested Render Web Service hostname used hybrid key exchan… |
 | [Scaleway Edge Services HTTPS](catalog/cloud/scaleway-edge-services.md) | 🟠 | 🟠 | 🟠 | Scaleway documents managed and imported certificates. Hybri… |
