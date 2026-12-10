@@ -64,6 +64,12 @@ dependencies:
     usage: possible
     phase: runtime
     source: https://developer.apple.com/tutorials/data/documentation/network.json
+  - target: tool/electron
+    constraint: Only builds using Electron, for HTTPS requests made by Chromium networking. The packaged Chromium line determines availability.
+    basis: inferred
+    usage: possible
+    phase: runtime
+    source: https://www.electronjs.org/docs/latest/why-electron
 ---
 
 OpenAI and Anthropic announced an accelerated systems migration.

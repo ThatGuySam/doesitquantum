@@ -41,6 +41,82 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9NQ7512CXL7T?hl=en-US&gl=US
 priority: high
+scope_sources:
+  - id: trace-provider-1
+    url: https://github.com/python/pymanager/releases
+    title: Python Install Manager WinHTTP fallback
+    published: null
+    accessed: 2026-12-10
+    quote: Allow fallback to WinHTTP if BITS reports 'no internet'
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: First-party sources checked 2026-12-10.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: First-party sources checked 2026-12-10. The build’s default post-quantum key exchange remains unverified.
+        source_refs: []
+      - role: client
+        capability: signatures
+        status: unknown
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Python Install Manager WinHTTP fallback
+    operation: tls
+    plane: data
+    applies_when: HTTPS downloads when the installer falls back from BITS to WinHTTP.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: tool/winhttp
+        version_constraint: WinHTTP on the installed Windows release
+        applies_when: HTTPS downloads when the installer falls back from BITS to WinHTTP.
+        feature: Python Install Manager WinHTTP fallback
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: tool/winhttp
+        version_constraint: WinHTTP on the installed Windows release
+        applies_when: HTTPS downloads when the installer falls back from BITS to WinHTTP.
+        feature: Python Install Manager WinHTTP fallback
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 First-party sources checked 2026-12-10.

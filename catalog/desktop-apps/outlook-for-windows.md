@@ -53,6 +53,82 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9NRX63209R7B?hl=en-US&gl=US
 priority: high
+scope_sources:
+  - id: trace-provider-1
+    url: https://learn.microsoft.com/microsoft-365-apps/outlook
+    title: Outlook for Windows web client
+    published: null
+    accessed: 2026-12-10
+    quote: utilizes WebView2
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: First-party sources checked 2026-12-10.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: First-party sources checked 2026-12-10. The build’s default post-quantum key exchange remains unverified.
+        source_refs: []
+      - role: client
+        capability: signatures
+        status: unknown
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Outlook for Windows web client
+    operation: tls
+    plane: data
+    applies_when: HTTPS requests made by new Outlook through its embedded WebView2 Runtime.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: tool/edge-webview2
+        version_constraint: Installed Microsoft Edge WebView2 Runtime
+        applies_when: HTTPS requests made by new Outlook through its embedded WebView2 Runtime.
+        feature: Outlook for Windows web client
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: tool/edge-webview2
+        version_constraint: Installed Microsoft Edge WebView2 Runtime
+        applies_when: HTTPS requests made by new Outlook through its embedded WebView2 Runtime.
+        feature: Outlook for Windows web client
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 First-party sources checked 2026-12-10.

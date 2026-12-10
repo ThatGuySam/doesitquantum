@@ -81,6 +81,82 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9MZ1SNWT0N5D?hl=en-US&gl=US
 priority: high
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/PowerShell/PowerShell/v7.6.0/src/Microsoft.PowerShell.Commands.Utility/commands/utility/WebCmdlet/Common/WebRequestPSCmdlet.Common.cs
+    title: PowerShell web cmdlets
+    published: null
+    accessed: 2026-12-10
+    quote: HttpClient client
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: First-party sources checked 2026-12-10.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: First-party sources checked 2026-12-10. The build’s default post-quantum key exchange remains unverified. Apple documents automatic X25519MLKEM768 in system TLS from iOS, iPadOS and macOS 26 when compatible endpoints use URLSession or Network.framework. This build’s use and negotiation are unverified.
+        source_refs: []
+      - role: client
+        capability: signatures
+        status: unknown
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: PowerShell web cmdlets
+    operation: tls
+    plane: data
+    applies_when: HTTPS in Invoke-WebRequest or Invoke-RestMethod on PowerShell 7.6.0.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: runtime/dotnet
+        version_constraint: System.Net.Http.HttpClient in the running .NET runtime
+        applies_when: HTTPS in Invoke-WebRequest or Invoke-RestMethod on PowerShell 7.6.0.
+        feature: PowerShell web cmdlets
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: runtime/dotnet
+        version_constraint: System.Net.Http.HttpClient in the running .NET runtime
+        applies_when: HTTPS in Invoke-WebRequest or Invoke-RestMethod on PowerShell 7.6.0.
+        feature: PowerShell web cmdlets
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 Microsoft publishes one PowerShell source tree and documents its Windows Store, macOS package and Ubuntu builds.

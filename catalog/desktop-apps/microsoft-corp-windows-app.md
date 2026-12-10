@@ -53,6 +53,13 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9N1F85V9T8BN?hl=en-US&gl=US
 priority: high
+dependencies:
+  - target: tool/schannel
+    constraint: Possible TLS in Windows App remote sessions configured for Enhanced RDP Security using the Windows security provider.
+    basis: inferred
+    usage: possible
+    phase: runtime
+    source: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-rdpbcgr/592a0337-dc91-4de3-a901-e1829665291d
 ---
 
 First-party sources checked 2026-12-10.

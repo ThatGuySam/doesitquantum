@@ -53,6 +53,13 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9NTXR16HNW1T?hl=en-US&gl=US
 priority: high
+dependencies:
+  - target: tool/schannel
+    constraint: Power BI Desktop HTTPS endpoints using Windows TLS. Individual connectors can have separate transport settings.
+    basis: inferred
+    usage: possible
+    phase: runtime
+    source: https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-power-bi-security
 ---
 
 First-party sources checked 2026-12-10.

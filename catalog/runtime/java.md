@@ -242,6 +242,13 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: tool/sunjsse
+    constraint: TLS operations that select the bundled SunJSSE provider
+    basis: declared
+    usage: possible
+    phase: runtime
+    source: https://docs.oracle.com/en/java/javase/25/security/java-secure-socket-extension-jsse-reference-guide.html
 ---
 
 Check the JSSE provider, named groups and JDK update line.

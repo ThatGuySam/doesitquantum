@@ -41,6 +41,13 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9PGJGD53TN86?hl=en-US&gl=US
 priority: high
+dependencies:
+  - target: tool/schannel
+    constraint: Possible system TLS when native WinDbg retrieves symbols from an HTTPS symbol server.
+    basis: inferred
+    usage: possible
+    phase: runtime
+    source: https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/using-a-symbol-server
 ---
 
 Not reviewed yet.
