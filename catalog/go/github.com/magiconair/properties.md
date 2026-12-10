@@ -36,6 +36,81 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/magiconair/properties
 dependencies: []
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/magiconair/properties/v1.19.0/load.go
+    title: Go properties URL loader
+    published: null
+    accessed: 2026-12-10
+    quote: resp, err := http.Get(url)
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: Besides local .properties parsing, LoadURL fetches properties over HTTP(S) via net/http.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        source_refs: []
+      - role: client
+        capability: signatures
+        status: unknown
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Go properties URL loader
+    operation: tls
+    plane: data
+    applies_when: Loading a properties file from an HTTPS URL using LoadURL.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: go/net/http
+        version_constraint: Standard Go HTTP client
+        applies_when: Loading a properties file from an HTTPS URL using LoadURL.
+        feature: Go properties URL loader
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: go/net/http
+        version_constraint: Standard Go HTTP client
+        applies_when: Loading a properties file from an HTTPS URL using LoadURL.
+        feature: Go properties URL loader
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 Besides local .properties parsing, LoadURL fetches properties over HTTP(S) via net/http.

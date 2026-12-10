@@ -5,7 +5,7 @@ description_source: https://pypi.org/pypi/oauthlib/json
 latest_known_version: 4.0.1
 latest_known_version_source: https://pypi.org/pypi/oauthlib/json
 latest_known_version_checked: 2026-12-09
-status_changed: 2026-12-09
+status_changed: 2026-12-10
 applicability:
   value: applicable
   reason_code: direct
@@ -26,11 +26,16 @@ key_exchange:
   note: ""
   sources: []
 signatures:
-  status: unknown
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: ""
-  sources: []
+  algorithm: RSA
+  note: OAuthlib implements OAuth 1 RSA request signing via PKCS#1 v1.5. The application chooses the OAuth signature method and credentials.
+  sources:
+    - url: https://raw.githubusercontent.com/oauthlib/oauthlib/master/oauthlib/oauth1/rfc5849/signature.py
+      title: OAuthlib RSA OAuth 1 signing implementation
+      published: null
+      accessed: 2026-12-10
+      quote: RSASSA-PKCS1-v1_5
 summary: The library implements OAuth protocol logic and request signing for caller-supplied HTTP transport.
 last_verified: 2026-12-09
 confidence: unverified

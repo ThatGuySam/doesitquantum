@@ -41,6 +41,81 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/hf-xet/1.8.2/json
     basis: declared
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/huggingface/xet-core/main/xet_client/Cargo.toml
+    title: Hugging Face Xet HTTP transport
+    published: null
+    accessed: 2026-12-10
+    quote: rustls-tls = ["reqwest/rustls"]
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: The package uploads and downloads data from Hugging Face Xet storage over HTTPS.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        source_refs: []
+      - role: client
+        capability: signatures
+        status: unknown
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Hugging Face Xet HTTP transport
+    operation: tls
+    plane: data
+    applies_when: HTTPS object transfers via the Xet client compiled with the rustls-tls feature.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: crates/reqwest
+        version_constraint: Reqwest version and rustls feature selected by the build
+        applies_when: HTTPS object transfers via the Xet client compiled with the rustls-tls feature.
+        feature: Hugging Face Xet HTTP transport
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: crates/reqwest
+        version_constraint: Reqwest version and rustls feature selected by the build
+        applies_when: HTTPS object transfers via the Xet client compiled with the rustls-tls feature.
+        feature: Hugging Face Xet HTTP transport
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 The package uploads and downloads data from Hugging Face Xet storage over HTTPS.

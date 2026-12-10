@@ -21,6 +21,9 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 | [Secure Transport](catalog/tool/secure-transport.md) | Signatures | ❓ → ❌ | Apple’s legacy Secure Transport implementation lists ECDHE suites using ECDSA or RSA authentication… |
+| 2026-12-10 | [pycryptodomex](catalog/pypi/pycryptodomex.md) | Signatures | ❓ → ❌ | The library exposes PKCS&#35;1 RSA, ECDSA and EdDSA signature APIs. Applications select the algorithm a… |
+| 2026-12-10 | [oauthlib](catalog/pypi/oauthlib.md) | Signatures | ❓ → ❌ | OAuthlib implements OAuth 1 RSA request signing via PKCS&#35;1 v1.5. The application chooses the OAuth … |
 | 2026-12-10 | [xmlsec](catalog/pypi/xmlsec.md) | Signatures | ❓ → ❌ | Python xmlsec exposes RSA-SHA256 and ECDSA-SHA256 XML signature transforms. The linked XML Security… |
 | 2026-12-10 | [dnspython](catalog/pypi/dnspython.md) | Signatures | ❓ → 🔶 | Document optional ML-DSA-44 signature support for DNSSEC. |
 | 2026-12-10 | [drb](catalog/rubygems/drb.md) | Key exchange | ❓ → 🔶 | DRb 2.3.0 documents configuring X25519MLKEM768 through a supplied OpenSSL context. |
@@ -33,9 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-10 | [Mozilla Firefox](catalog/tool/firefox.md) | Signatures | ❓ → 🔶 | Mozilla documents post-quantum TLS authentication for deployments with private trust infrastructure. |
 | 2026-12-10 | [Telegram Messenger](catalog/ios-apps/ph.telegra.telegraph.md) | Key exchange | ❓ → ❌ | Telegram documents classical Diffie–Hellman for MTProto client-to-server authorization. |
 | 2026-12-10 | [WhatsApp &#40;iOS&#41;](catalog/ios-apps/net.whatsapp.whatsapp.md) | Key exchange | ❓ → ❌ | WhatsApp’s October 2026 specification uses Curve25519 for chat session setup and the long-running c… |
-| 2026-12-10 | [WhatsApp &#40;iOS&#41;](catalog/ios-apps/net.whatsapp.whatsapp.md) | Signatures | ❓ → ❌ | WhatsApp documents classical Curve25519 signatures for linking companion devices. |
-| 2026-12-10 | [X-VPN: Fast VPN &#38; Secure Proxy](catalog/desktop-apps/x-vpn-fast-vpn-secure-proxy.md) | Key exchange | ❓ → ❌ | X-VPN says its Windows post-quantum tunnel is exclusive to the website download. |
-| 2026-12-10 | [WhatsApp &#40;Windows&#41;](catalog/desktop-apps/whatsapp-inc-whatsapp.md) | Key exchange | ❓ → ❌ | WhatsApp’s October 2026 specification uses Curve25519 for chat session setup and the long-running c… |
 
 <!-- END GENERATED: recent -->
 
@@ -45,13 +45,15 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Name | Status | Key exchange | Signatures | Reason |
 | --- | --- | --- | --- | --- |
+| [AES-GCM](catalog/standard/aes-gcm.md) | ➖ | ➖ | ➖ | AES-GCM is a symmetric authenticated-encryption mode for th… |
 | [ML-KEM](catalog/standard/ml-kem.md) | ✅ | ✅ | ➖ | Post-quantum algorithm |
 | [ECDH](catalog/standard/ecdh.md) | ❌ | ❌ | ➖ | This algorithm does not support post-quantum encryption. |
 | [X25519](catalog/standard/x25519.md) | ❌ | ❌ | ➖ | This algorithm does not support post-quantum encryption. |
-| [AES-GCM](catalog/standard/aes-gcm.md) | ➖ | ➖ | ➖ | AES-GCM is a symmetric authenticated-encryption mode for th… |
+| [ML-KEM-768](catalog/standard/ml-kem-768.md) | ✅ | ✅ | ➖ | Post-quantum algorithm |
 | [ML-DSA](catalog/standard/ml-dsa.md) | ✅ | ➖ | ✅ | Post-quantum algorithm |
 | [ECDSA](catalog/standard/ecdsa.md) | ❌ | ➖ | ❌ | This algorithm does not support post-quantum signatures. |
 | [Ed25519](catalog/standard/ed25519.md) | ❌ | ➖ | ❌ | This algorithm does not support post-quantum signatures. |
+| [P-256 ECDH](catalog/standard/p-256-ecdh.md) | ❌ | ❌ | ➖ | This algorithm does not support post-quantum encryption. |
 | [sntrup761](catalog/standard/sntrup761.md) | ✅ | ✅ | ➖ | Post-quantum algorithm |
 | [X25519MLKEM768](catalog/standard/x25519mlkem768.md) | ✅ | ✅ | ➖ | Hybrid: post-quantum combined with a classical algorithm |
 | [Finite-field Diffie–Hellman](catalog/standard/ffdhe.md) | ❌ | ❌ | ➖ | This algorithm does not support post-quantum encryption. |
@@ -150,7 +152,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [hf-xet](catalog/pypi/hf-xet.md) | ❓ | ❓ | ❓ | The package uploads and downloads data from Hugging Face Xe… |
 | [github.com/dgrijalva/jwt-go](catalog/go/github.com/dgrijalva/jwt-go.md) | ❌ | ➖ | ❌ | Check JWT signature algorithm selection where this dependen… |
 | [Network.framework / URLSession](catalog/tool/network-framework.md) | ✅ | ✅ | ❓ | Use Apple’s system networking APIs on the 26 releases. |
-| [oauthlib](catalog/pypi/oauthlib.md) | ❓ | ❓ | ❓ | The library implements OAuth protocol logic and request sig… |
+| [oauthlib](catalog/pypi/oauthlib.md) | ❓ | ❓ | 🟠 | The library implements OAuth protocol logic and request sig… |
 | [scikit-learn](catalog/pypi/scikit-learn.md) | ❓ | ❓ | ❓ | The dataset utilities can download data over HTTPS. |
 | [nix](catalog/crates/nix.md) | ❓ | ❓ | ❓ | The crate exposes POSIX socket operations, including connec… |
 | [webrick](catalog/rubygems/webrick.md) | ❓ | ❓ | ❓ | The web server listens for HTTP and HTTPS requests and can … |
@@ -635,7 +637,7 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 
 <!-- BEGIN GENERATED: sitemap -->
 
-- [Algorithms and standards](docs/catalog/standard.md) · 22
+- [Algorithms and standards](docs/catalog/standard.md) · 24
 - [Android apps](docs/catalog/android-apps.md) · 70
 - [Cloud](docs/catalog/cloud.md) · 100
 - [Cryptocurrency](docs/catalog/crypto.md) · 90

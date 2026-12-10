@@ -285,6 +285,73 @@ signatures:
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-03"
 confidence: "primary"
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/pandas-dev/pandas/v3.1.2/pandas/io/common.py
+    title: Pandas HTTP data input
+    published: null
+    accessed: 2026-12-10
+    quote: return urllib.request.urlopen(*args, **kwargs)
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: No public-key cryptography in the package’s documented role.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Pandas HTTP data input
+    operation: tls
+    plane: data
+    applies_when: Reading an HTTPS input through the built-in Python URL opener. Other formats and configured filesystems can select another path.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: runtime/python
+        version_constraint: CPython urllib and ssl
+        applies_when: Reading an HTTPS input through the built-in Python URL opener. Other formats and configured filesystems can select another path.
+        feature: Pandas HTTP data input
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: runtime/python
+        version_constraint: CPython urllib and ssl
+        applies_when: Reading an HTTPS input through the built-in Python URL opener. Other formats and configured filesystems can select another path.
+        feature: Pandas HTTP data input
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 No public-key cryptography in the package’s documented role.

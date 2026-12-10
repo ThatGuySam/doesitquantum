@@ -47,6 +47,18 @@ dependencies:
     constraint: as specified
     usage: runtime
     source: https://www.rfc-editor.org/rfc/rfc10024.html#section-7.2
+  - target: standard/ml-kem-768
+    constraint: ML-KEM-768 component of the TLS hybrid group
+    basis: declared
+    usage: possible
+    phase: runtime
+    source: https://www.rfc-editor.org/rfc/rfc10024.html#section-7.2
+  - target: standard/p-256-ecdh
+    constraint: P-256 ECDH component of the TLS hybrid group
+    basis: declared
+    usage: possible
+    phase: runtime
+    source: https://www.rfc-editor.org/rfc/rfc10024.html#section-7.2
 ---
 
 Hybrid: post-quantum combined with a classical algorithm

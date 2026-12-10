@@ -5,7 +5,7 @@ description_source: https://developer.apple.com/videos/play/wwdc2025/314/
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null
-status_changed: 2026-12-03
+status_changed: 2026-12-10
 applicability:
   value: applicable
   reason_code: direct
@@ -19,22 +19,37 @@ vendor: "Apple"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "not-pq"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "Apple directs callers to its modern networking APIs for PQ TLS."
+  algorithm: ECDH
+  note: Apple’s legacy Secure Transport source lists ECDHE suites. The enabled suite list, TLS version and peer determine whether ECDHE is negotiated.
   sources:
-    - url: "https://developer.apple.com/videos/play/wwdc2025/314/"
-      title: "Get ahead with quantum-secure cryptography - WWDC25 - Videos - Apple Developer"
+    - url: https://developer.apple.com/videos/play/wwdc2025/314/
+      title: Get ahead with quantum-secure cryptography - WWDC25 - Videos - Apple Developer
       published: null
-      accessed: "2026-12-03"
-      quote: "Secure Transport, as these will not support quantum-secure TLS."
+      accessed: 2026-12-03
+      quote: Secure Transport, as these will not support quantum-secure TLS.
+    - url: https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/libsecurity_ssl/lib/sslCipherSpecs.c
+      title: Apple Secure Transport ECDHE cipher suite
+      published: null
+      accessed: 2026-12-10
+      quote: TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
 signatures:
-  status: "unknown"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "No PQ signature path was established for legacy Secure Transport."
-  sources: []
+  algorithm: ECDSA, RSA
+  note: Apple’s legacy Secure Transport implementation lists ECDHE suites using ECDSA or RSA authentication. The enabled suite, peer and certificate determine the signature.
+  sources:
+    - url: https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/libsecurity_ssl/lib/sslCipherSpecs.c
+      title: Apple Secure Transport ECDSA cipher suite
+      published: null
+      accessed: 2026-12-10
+      quote: TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+    - url: https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/libsecurity_ssl/lib/sslCipherSpecs.c
+      title: Apple Secure Transport RSA cipher suite
+      published: null
+      accessed: 2026-12-10
+      quote: TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
 summary: "Migrate legacy Secure Transport clients to Network.framework or URLSession."
 last_verified: "2026-12-09"
 confidence: "primary"
