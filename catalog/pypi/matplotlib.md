@@ -87,6 +87,83 @@ dependencies:
     usage: runtime
     source: https://pypi.org/pypi/matplotlib/3.11.2/json
     basis: declared
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/matplotlib/matplotlib/v3.11.2/pyproject.toml
+    title: Matplotlib 3.11.2 source build manifest
+    published: null
+    accessed: 2026-12-10
+    quote: build-backend = "mesonpy"
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: A Matplotlib source build can download FreeType and Qhull when local copies are unavailable.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        note: This applies to source compilation with dependency downloads enabled. A wheel install takes a different path.
+        source_refs: []
+      - role: client
+        capability: signatures
+        status: unknown
+        note: Public-key authentication for this path has not been assessed.
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Matplotlib source build dependency downloads
+    operation: tls
+    plane: data
+    applies_when: When building Matplotlib from source with the meson-python backend and HTTPS downloads for bundled subprojects such as FreeType are enabled.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: pypi/meson-python
+        version_constraint: Declared PEP 517 build backend in Matplotlib 3.11.2
+        applies_when: When building Matplotlib from source with the meson-python backend and HTTPS downloads for bundled subprojects such as FreeType are enabled.
+        feature: Matplotlib source build dependency downloads
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: pypi/meson-python
+        version_constraint: Declared PEP 517 build backend in Matplotlib 3.11.2
+        applies_when: When building Matplotlib from source with the meson-python backend and HTTPS downloads for bundled subprojects such as FreeType are enabled.
+        feature: Matplotlib source build dependency downloads
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 A Matplotlib source build can download FreeType and Qhull when local copies are unavailable.
