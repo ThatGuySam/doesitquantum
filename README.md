@@ -190,9 +190,9 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [net-http](catalog/rubygems/net-http.md) | ❓ | ❓ | ❓ | Check Ruby OpenSSL for the effective algorithms. |
 | [ubuntu &#40;Docker image&#41;](catalog/docker-images/ubuntu.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [nodeenv](catalog/pypi/nodeenv.md) | ❓ | ❓ | ❓ | Downloads Node.js distributions from nodejs.org over HTTPS … |
+| [crypto/tls](catalog/go/crypto/tls.md) | ✅ | ✅ | 🔶 | Check CurvePreferences, GODEBUG and the Go version embedded… |
 | [pymupdf](catalog/pypi/pymupdf.md) | ❓ | ❓ | ❓ | A PyMuPDF source build downloads the MuPDF source archive w… |
 | [aws-lc-rs](catalog/crates/aws-lc-rs.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
-| [crypto/tls](catalog/go/crypto/tls.md) | ✅ | ✅ | 🔶 | Check CurvePreferences, GODEBUG and the Go version embedded… |
 | [buildpack-deps &#40;Docker image&#41;](catalog/docker-images/buildpack-deps.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [BoringSSL](catalog/tool/boringssl.md) | ✅ | ✅ | 🔶 | Identify the application’s pinned BoringSSL revision and gr… |
 | [Go](catalog/runtime/go.md) | ✅ | ✅ | 🔶 | Read the toolchain version in the running Go binary. |
@@ -420,7 +420,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [packaging](catalog/pypi/packaging.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [syn](catalog/crates/syn.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [golang.org/x/text](catalog/go/golang.org/x/text.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [github.com/stretchr/testify](catalog/go/github.com/stretchr/testify.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [github.com/stretchr/testify](catalog/go/github.com/stretchr/testify.md) | ➖ | ➖ | ➖ | The package supplies test assertions and mocks. |
 | [golang.org/x/net](catalog/go/golang.org/x/net.md) | ❓ | ❓ | ❓ | Check Go crypto/tls in HTTP/2 and other network packages fo… |
 | [mini&#95;portile2](catalog/rubygems/mini_portile2.md) | ❓ | ❓ | ❓ | During a build, MiniPortile downloads configured source arc… |
 | [idna](catalog/pypi/idna.md) | ➖ | ➖ | ➖ | The package converts internationalized domain names as text. |
@@ -515,7 +515,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [uvloop](catalog/pypi/uvloop.md) | ❓ | ❓ | ❓ | The event loop implements TCP and UDP transports using libu… |
 | [psycopg2-binary](catalog/pypi/psycopg2-binary.md) | ❓ | ❓ | ❓ | PostgreSQL adapter whose bundled libpq connects to servers;… |
 | [base64](catalog/rubygems/base64.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [github.com/json-iterator/go](catalog/go/github.com/json-iterator/go.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [github.com/json-iterator/go](catalog/go/github.com/json-iterator/go.md) | ➖ | ➖ | ➖ | The package encodes and decodes caller-supplied JSON. |
 | [pillow](catalog/pypi/pillow.md) | ➖ | ➖ | ➖ | The package decodes and transforms images from files and ca… |
 | [lxml](catalog/pypi/lxml.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [github.com/pmezard/go-difflib](catalog/go/github.com/pmezard/go-difflib.md) | ➖ | ➖ | ➖ | The package computes and formats local sequence diffs. |
@@ -542,7 +542,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [github.com/mattn/go-colorable](catalog/go/github.com/mattn/go-colorable.md) | ➖ | ➖ | ➖ | Coloured console writer for Windows. |
 | [ms](catalog/npm/ms.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [pin-project-lite](catalog/crates/pin-project-lite.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [github.com/spf13/cobra](catalog/go/github.com/spf13/cobra.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [github.com/spf13/cobra](catalog/go/github.com/spf13/cobra.md) | ➖ | ➖ | ➖ | The package parses arguments and defines command trees for … |
 | [yarl](catalog/pypi/yarl.md) | ➖ | ➖ | ➖ | The package parses and manipulates URL values. |
 | [annotated-types](catalog/pypi/annotated-types.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [base64](catalog/crates/base64.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
@@ -590,7 +590,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [minimatch](catalog/npm/minimatch.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [mini&#95;mime](catalog/rubygems/mini_mime.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [ansi-regex](catalog/npm/ansi-regex.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [go.uber.org/zap](catalog/go/go.uber.org/zap.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [go.uber.org/zap](catalog/go/go.uber.org/zap.md) | ➖ | ➖ | ➖ | The package formats and writes log records to caller-select… |
 | [balanced-match](catalog/npm/balanced-match.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [net-smtp](catalog/rubygems/net-smtp.md) | ❓ | ❓ | ❓ | SMTP client that opens connections; STARTTLS/SMTPS via Ruby… |
 | [loofah](catalog/rubygems/loofah.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |

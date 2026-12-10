@@ -7,9 +7,9 @@ latest_known_version_source: https://proxy.golang.org/github.com/json-iterator/g
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The package encodes and decodes caller-supplied JSON.
 aliases: []
 registry: go/github.com/json-iterator/go
 dependencies:
@@ -46,29 +46,39 @@ vendor: "json-iterator"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://github.com/json-iterator/go"
-      title: "json-iterator/go repository description"
+    - url: https://github.com/json-iterator/go
+      title: json-iterator/go repository description
       published: null
-      accessed: "2026-12-03"
-      quote: "A high-performance 100% compatible drop-in replacement of \"encoding/json\""
+      accessed: 2026-12-03
+      quote: A high-performance 100% compatible drop-in replacement of "encoding/json"
+    - url: https://pkg.go.dev/github.com/json-iterator/go@v1.1.12
+      title: Go module v1.1.12 documentation
+      published: null
+      accessed: 2026-12-10
+      quote: jsoniter.Iterator provides a different set of interfaces
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://github.com/json-iterator/go"
-      title: "json-iterator/go repository description"
+    - url: https://github.com/json-iterator/go
+      title: json-iterator/go repository description
       published: null
-      accessed: "2026-12-03"
-      quote: "A high-performance 100% compatible drop-in replacement of \"encoding/json\""
+      accessed: 2026-12-03
+      quote: A high-performance 100% compatible drop-in replacement of "encoding/json"
+    - url: https://pkg.go.dev/github.com/json-iterator/go@v1.1.12
+      title: Go module v1.1.12 documentation
+      published: null
+      accessed: 2026-12-10
+      quote: jsoniter.Iterator provides a different set of interfaces
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 

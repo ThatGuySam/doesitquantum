@@ -7,9 +7,9 @@ latest_known_version_source: https://proxy.golang.org/github.com/charmbracelet/l
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The package formats and lays out text for terminals.
 aliases: []
 registry: go/github.com/charmbracelet/lipgloss
 dependencies:
@@ -51,29 +51,39 @@ vendor: "charmbracelet"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://github.com/charmbracelet/lipgloss"
-      title: "charmbracelet/lipgloss repository description"
+    - url: https://github.com/charmbracelet/lipgloss
+      title: charmbracelet/lipgloss repository description
       published: null
-      accessed: "2026-12-03"
-      quote: "Style definitions for nice terminal layouts 👄"
+      accessed: 2026-12-03
+      quote: Style definitions for nice terminal layouts 👄
+    - url: https://pkg.go.dev/github.com/charmbracelet/lipgloss@v1.1.1
+      title: Go module publisher documentation
+      published: null
+      accessed: 2026-12-10
+      quote: Style definitions for nice terminal layouts.
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://github.com/charmbracelet/lipgloss"
-      title: "charmbracelet/lipgloss repository description"
+    - url: https://github.com/charmbracelet/lipgloss
+      title: charmbracelet/lipgloss repository description
       published: null
-      accessed: "2026-12-03"
-      quote: "Style definitions for nice terminal layouts 👄"
+      accessed: 2026-12-03
+      quote: Style definitions for nice terminal layouts 👄
+    - url: https://pkg.go.dev/github.com/charmbracelet/lipgloss@v1.1.1
+      title: Go module publisher documentation
+      published: null
+      accessed: 2026-12-10
+      quote: Style definitions for nice terminal layouts.
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 

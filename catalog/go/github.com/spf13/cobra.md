@@ -7,9 +7,9 @@ latest_known_version_source: https://proxy.golang.org/github.com/spf13/cobra/@la
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The package parses arguments and defines command trees for applications.
 aliases: []
 registry: go/github.com/spf13/cobra
 dependencies:
@@ -41,29 +41,39 @@ vendor: "spf13"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://github.com/spf13/cobra"
-      title: "spf13/cobra repository description"
+    - url: https://github.com/spf13/cobra
+      title: spf13/cobra repository description
       published: null
-      accessed: "2026-12-03"
-      quote: "A Commander for modern Go CLI interactions"
+      accessed: 2026-12-03
+      quote: A Commander for modern Go CLI interactions
+    - url: https://pkg.go.dev/github.com/spf13/cobra@v1.10.2
+      title: Go module v1.10.2 documentation
+      published: null
+      accessed: 2026-12-10
+      quote: Package cobra is a commander providing a simple interface to create powerful modern CLI interfaces.
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://github.com/spf13/cobra"
-      title: "spf13/cobra repository description"
+    - url: https://github.com/spf13/cobra
+      title: spf13/cobra repository description
       published: null
-      accessed: "2026-12-03"
-      quote: "A Commander for modern Go CLI interactions"
+      accessed: 2026-12-03
+      quote: A Commander for modern Go CLI interactions
+    - url: https://pkg.go.dev/github.com/spf13/cobra@v1.10.2
+      title: Go module v1.10.2 documentation
+      published: null
+      accessed: 2026-12-10
+      quote: Package cobra is a commander providing a simple interface to create powerful modern CLI interfaces.
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 

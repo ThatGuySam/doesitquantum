@@ -7,9 +7,9 @@ latest_known_version_source: https://proxy.golang.org/github.com/stretchr/testif
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The package supplies test assertions and mocks.
 aliases: []
 registry: go/github.com/stretchr/testify
 dependencies:
@@ -31,29 +31,39 @@ vendor: "stretchr"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://github.com/stretchr/testify"
-      title: "stretchr/testify repository description"
+    - url: https://github.com/stretchr/testify
+      title: stretchr/testify repository description
       published: null
-      accessed: "2026-12-03"
-      quote: "A toolkit with common assertions and mocks that plays nicely with the standard library"
+      accessed: 2026-12-03
+      quote: A toolkit with common assertions and mocks that plays nicely with the standard library
+    - url: https://pkg.go.dev/github.com/stretchr/testify@v1.12.1
+      title: Go module publisher documentation
+      published: null
+      accessed: 2026-12-10
+      quote: Module testify is a set of packages that provide many tools for testifying that your code will behave as you intend.
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://github.com/stretchr/testify"
-      title: "stretchr/testify repository description"
+    - url: https://github.com/stretchr/testify
+      title: stretchr/testify repository description
       published: null
-      accessed: "2026-12-03"
-      quote: "A toolkit with common assertions and mocks that plays nicely with the standard library"
+      accessed: 2026-12-03
+      quote: A toolkit with common assertions and mocks that plays nicely with the standard library
+    - url: https://pkg.go.dev/github.com/stretchr/testify@v1.12.1
+      title: Go module publisher documentation
+      published: null
+      accessed: 2026-12-10
+      quote: Module testify is a set of packages that provide many tools for testifying that your code will behave as you intend.
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-05"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 

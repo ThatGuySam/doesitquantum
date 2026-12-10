@@ -7,9 +7,9 @@ latest_known_version_source: https://proxy.golang.org/gopkg.in/yaml.v3/@latest
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The package encodes and decodes YAML data in memory.
 aliases:
   - go/gopkg.in/yaml.v2
   - go/gopkg.in/yaml.v3
@@ -38,6 +38,11 @@ key_exchange:
       published: null
       accessed: 2026-12-03
       quote: YAML support for the Go language.
+    - url: https://pkg.go.dev/gopkg.in/yaml@v3.0.1
+      title: Go module publisher documentation
+      published: null
+      accessed: 2026-12-10
+      quote: Package yaml implements YAML support for the Go language.
 signatures:
   status: not-applicable
   since_version: null
@@ -49,8 +54,13 @@ signatures:
       published: null
       accessed: 2026-12-03
       quote: YAML support for the Go language.
+    - url: https://pkg.go.dev/gopkg.in/yaml@v3.0.1
+      title: Go module publisher documentation
+      published: null
+      accessed: 2026-12-10
+      quote: Package yaml implements YAML support for the Go language.
 summary: No public-key cryptography in the package’s documented role.
-last_verified: 2026-12-03
+last_verified: 2026-12-10
 confidence: primary
 versions:
   - version: v2.4.0

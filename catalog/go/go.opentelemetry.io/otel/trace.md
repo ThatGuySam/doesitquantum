@@ -7,9 +7,9 @@ latest_known_version_source: https://proxy.golang.org/go.opentelemetry.io/otel/t
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The package defines tracing interfaces for caller-selected implementations and exporters.
 aliases: []
 registry: go/go.opentelemetry.io/otel/trace
 dependencies:
@@ -36,29 +36,39 @@ vendor: "open-telemetry"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://github.com/open-telemetry/opentelemetry-go"
-      title: "open-telemetry/opentelemetry-go repository description"
+    - url: https://github.com/open-telemetry/opentelemetry-go
+      title: open-telemetry/opentelemetry-go repository description
       published: null
-      accessed: "2026-12-03"
-      quote: "OpenTelemetry Go API and SDK"
+      accessed: 2026-12-03
+      quote: OpenTelemetry Go API and SDK
+    - url: https://pkg.go.dev/go.opentelemetry.io/otel/trace@v1.48.0
+      title: Go module publisher documentation
+      published: null
+      accessed: 2026-12-10
+      quote: Package trace provides an implementation of the tracing part of the OpenTelemetry API.
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://github.com/open-telemetry/opentelemetry-go"
-      title: "open-telemetry/opentelemetry-go repository description"
+    - url: https://github.com/open-telemetry/opentelemetry-go
+      title: open-telemetry/opentelemetry-go repository description
       published: null
-      accessed: "2026-12-03"
-      quote: "OpenTelemetry Go API and SDK"
+      accessed: 2026-12-03
+      quote: OpenTelemetry Go API and SDK
+    - url: https://pkg.go.dev/go.opentelemetry.io/otel/trace@v1.48.0
+      title: Go module publisher documentation
+      published: null
+      accessed: 2026-12-10
+      quote: Package trace provides an implementation of the tracing part of the OpenTelemetry API.
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 
