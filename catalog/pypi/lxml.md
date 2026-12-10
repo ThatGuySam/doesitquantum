@@ -65,6 +65,73 @@ signatures:
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-08"
 confidence: "primary"
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/lxml/lxml/lxml-6.2.1/buildlibxml.py
+    title: lxml 6.2.1 source build HTTPS downloads
+    published: null
+    accessed: 2026-12-10
+    quote: LIBXML2_LOCATION = 'https://download.gnome.org/sources/libxml2/'
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: No public-key cryptography in the package’s documented role.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: HTTPS archive downloads in a static source build
+    operation: tls
+    plane: data
+    applies_when: A CPython build uses STATIC_DEPS and downloads XML library dependencies from their HTTPS source locations.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: runtime/python
+        version_constraint: lxml 6.2.1 static source build
+        applies_when: A CPython build uses STATIC_DEPS and downloads XML library dependencies from their HTTPS source locations.
+        feature: HTTPS archive downloads in a static source build
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: runtime/python
+        version_constraint: lxml 6.2.1 static source build
+        applies_when: A CPython build uses STATIC_DEPS and downloads XML library dependencies from their HTTPS source locations.
+        feature: HTTPS archive downloads in a static source build
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 No public-key cryptography in the package’s documented role.
