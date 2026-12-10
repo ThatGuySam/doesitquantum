@@ -27,7 +27,7 @@ key_exchange:
 signatures:
   status: pq-opt-in
   algorithm: SLH-DSA-SHA2-128s (application-layer verification); Ed25519 validator keys
-  note: Arc exposes SLH-DSA verification to contracts. Native wallet transaction signing is a future milestone. The status applies to application-layer authorization chosen by a contract, while the validator key path uses Ed25519.
+  note: Arc exposes SLH-DSA verification to contracts. Native wallet transaction signing is a future milestone. The status applies to application-layer authorization chosen by a contract, while the validator key path uses Ed25519. For application-layer authorization, the contract must call Arc’s PQ Signature Verify precompile.
   since_version: null
   sources:
     - url: https://docs.arc.network/arc/concepts/post-quantum-security
@@ -40,6 +40,8 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: Admission policy for Ed25519 public keys.
+  requires:
+    - api-call
 summary: Arc exposes SLH-DSA verification to contracts. Native wallet transaction signing is a future milestone. The status applies to application-layer authorization chosen by a contract, while the validator key path uses Ed25519. The effective validator and client transport key-agreement schemes were unresolved. Mainnet contracts can use SLH-DSA verification. Native wallet signing is a future milestone.
 last_verified: 2026-12-10
 confidence: primary

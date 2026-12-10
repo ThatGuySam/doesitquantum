@@ -37,7 +37,7 @@ key_exchange:
 signatures:
   status: pq-opt-in
   algorithm: ML-DSA-65, Falcon-512 and Falcon-1024; ordinary accounts use sr25519, Ed25519 or ECDSA
-  note: Native transaction authorization supports optional post-quantum accounts. The ordinary account types remain available.
+  note: Native transaction authorization supports optional post-quantum accounts. The ordinary account types remain available. Use a post-quantum account and compatible signing tools. Rotating accounts also require on-chain registration with a deposit.
   since_version: v488
   sources:
     - url: https://bittensor.ai/learn/staking/post-quantum-accounts
@@ -60,6 +60,8 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: Falcon-512 and Falcon-1024
+  requires:
+    - client-upgrade-config
 summary: Native transaction authorization supports optional post-quantum accounts. The ordinary account types remain available. The tagged dependency lock includes libp2p Noise. The effective configured peer transports were unresolved. The runtime 488 account types are live on mainnet, with fixed and rotating post-quantum authorization.
 last_verified: 2026-12-10
 confidence: primary

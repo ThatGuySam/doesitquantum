@@ -75,15 +75,21 @@ scope_sources:
   - url: https://www.erlang.org/blog/highlights-otp-29/
     title: Erlang/OTP 29 Highlights
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: by default the most preferred key exchange algorithm is now a hybrid quantum-resistant algorithm combining ML-KEM-768 with X25519.
     id: key-exchange-1
   - url: https://www.erlang.org/downloads/29
     title: Erlang/OTP 29 release
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: ML-DSA and SLH-DSA the most preferred signature algorithms where such a certificate is configured.
     id: signatures-1
+  - url: https://github.com/erlang/otp/releases/tag/OTP-29.2
+    title: Erlang/OTP 29.2 release notes
+    published: null
+    accessed: 2026-12-09
+    quote: The two methods are enabled by default and placed last in the key exchange list
+    id: ssh-29-2-key-exchange
 scopes:
   - id: tls
     label: OTP 29 TLS through ssl
@@ -103,7 +109,7 @@ scopes:
         status: pq-default
         note: Use a crypto backend that supports the hybrid group. OTP can negotiate a classical exchange with an older peer.
         basis: primary
-        since_version: '29.0'
+        since_version: "29.0"
         algorithm: ML-KEM-768 + X25519
         source_refs:
           - key-exchange-1
@@ -112,7 +118,7 @@ scopes:
         status: pq-opt-in
         note: TLS can use these signatures when the operator provisions a suitable certificate and the peer supports it. The signature rating applies to TLS.
         basis: primary
-        since_version: '29.0'
+        since_version: "29.0"
         algorithm: ML-DSA or SLH-DSA (TLS)
         source_refs:
           - signatures-1
@@ -121,7 +127,7 @@ scopes:
         status: pq-default
         note: Use a crypto backend that supports the hybrid group. OTP can negotiate a classical exchange with an older peer.
         basis: primary
-        since_version: '29.0'
+        since_version: "29.0"
         algorithm: ML-KEM-768 + X25519
         source_refs:
           - key-exchange-1
@@ -130,7 +136,7 @@ scopes:
         status: pq-opt-in
         note: TLS can use these signatures when the operator provisions a suitable certificate and the peer supports it. The signature rating applies to TLS.
         basis: primary
-        since_version: '29.0'
+        since_version: "29.0"
         algorithm: ML-DSA or SLH-DSA (TLS)
         source_refs:
           - signatures-1
@@ -142,7 +148,7 @@ scopes:
     label: OTP 29 SSH transport
     operation: ssh
     plane: data
-    applies_when: OTP 29 using stock SSH key exchange and a peer that accepts the preferred hybrid group.
+    applies_when: OTP 29 stock SSH key exchange with an ML-KEM-capable crypto backend and a peer that negotiates a supported hybrid.
     roles:
       - client
       - server
@@ -150,25 +156,28 @@ scopes:
     role_source_refs:
       - key-exchange-1
       - signatures-1
+      - ssh-29-2-key-exchange
     claims:
       - role: client
         capability: key_exchange
         status: pq-default
-        note: Use a crypto backend that supports the hybrid group. OTP can negotiate a classical exchange with an older peer.
+        note: A crypto backend with ML-KEM support is required. OTP 29.0 prefers ML-KEM-768 with X25519. OTP 29.2 also offers mlkem768nistp256-sha256 and mlkem1024nistp384-sha384 by default at the end of the SSH key exchange list. The negotiated group depends on the peer.
         basis: primary
-        since_version: '29.0'
+        since_version: "29.0"
         algorithm: ML-KEM-768 + X25519
         source_refs:
           - key-exchange-1
+          - ssh-29-2-key-exchange
       - role: server
         capability: key_exchange
         status: pq-default
-        note: Use a crypto backend that supports the hybrid group. OTP can negotiate a classical exchange with an older peer.
+        note: A crypto backend with ML-KEM support is required. OTP 29.0 prefers ML-KEM-768 with X25519. OTP 29.2 also offers mlkem768nistp256-sha256 and mlkem1024nistp384-sha384 by default at the end of the SSH key exchange list. The negotiated group depends on the peer.
         basis: primary
-        since_version: '29.0'
+        since_version: "29.0"
         algorithm: ML-KEM-768 + X25519
         source_refs:
           - key-exchange-1
+          - ssh-29-2-key-exchange
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

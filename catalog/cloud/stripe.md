@@ -22,7 +22,7 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: API Tracker recorded a fallback TLS 1.3 handshake with X25519 at api.stripe.com after its December 5, 2026 hybrid-group probes. Support for hybrid key exchange and the default for compatible clients remain unverified.
+  note: API Tracker recorded a fallback TLS 1.3 handshake with X25519 at api.stripe.com after its December 5, 2026 hybrid-group probes. Support for hybrid key exchange and the default for compatible clients remain unverified. On 2026-12-09 (US Central), the preference probe at api.stripe.com:443 received a TLS 1.3 HelloRetryRequest for X25519 when it offered X25519MLKEM768 first. The post-quantum-only probe received a handshake_failure alert. Hybrid availability and default negotiation remain unverified.
   sources:
     - url: https://docs.stripe.com/api
       title: Stripe API reference
@@ -143,6 +143,10 @@ scopes:
 ---
 
 A December 5 sample used classical X25519. Stripe expects to support post-quantum key exchange for compatible clients by December 31, 2026.
+
+## TLS observation
+
+On 2026-12-09 (US Central), the preference probe at api.stripe.com:443 received a TLS 1.3 HelloRetryRequest for X25519 when it offered X25519MLKEM768 first. The post-quantum-only probe received a handshake_failure alert. Hybrid availability and default negotiation remain unverified. The classical-only control also received a HelloRetryRequest for X25519. The three probes ran from one vantage on 2026-12-10 at 03:40:46.730–03:40:50.940 UTC. [Raw TLS observations](https://github.com/ThatGuySam/doesitquantum/blob/b03a2ba3fed4e131c15af5e3b632b3ffae889020/observations/tls/api.stripe.com.jsonl)
 
 ## List credits
 

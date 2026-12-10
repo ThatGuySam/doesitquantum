@@ -12,7 +12,7 @@ applicability:
   reason: The product has documented network or public-key operations.
 aliases: []
 id: "aws-s3"
-name: "S3 regional, S3 Tables and S3 Express One Zone"
+name: Amazon S3
 kind: "cloud-service"
 ecosystem: "cloud"
 vendor: "Amazon Web Services"
@@ -45,7 +45,7 @@ signatures:
   algorithm: null
   note: "No verified post-quantum signing status for this scope."
   sources: []
-summary: "Upgrade the client used for data uploads and downloads on these endpoints."
+summary: Amazon S3 negotiates hybrid ML-KEM with compatible clients on regional S3, S3 Tables, S3 Express One Zone, S3 Vectors, and AWS PrivateLink for Amazon S3 interface endpoints.
 last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
@@ -69,46 +69,54 @@ headline_scope: tls
 scope_sources:
   - url: https://aws.amazon.com/about-aws/whats-new/2025/11/s3-post-quantum-tls-key-exchange-endpoints/
     title: Amazon S3 now supports post-quantum TLS key exchange on S3 endpoints - AWS
-    published: '2025-11-19'
-    accessed: '2026-12-03'
+    published: 2025-11-19
+    accessed: 2026-12-03
     quote: available for all clients configured to use the ML-KEM key exchange algorithm
     id: key-exchange-1
   - url: https://docs.aws.amazon.com/general/latest/gr/s3.html
     title: Amazon S3 endpoints and quotas
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: s3tables.us-east-2.amazonaws.com
     id: key-exchange-2
+  - url: https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-post-quantum-tls-key-exchange-support/
+    title: Amazon S3 adds post-quantum TLS key exchange support to additional S3 endpoints - AWS
+    published: 2026-11-17
+    accessed: 2026-12-09
+    quote: Amazon S3 adds post-quantum TLS (PQ-TLS) key exchange support to S3 Vectors and AWS PrivateLink for Amazon S3 interface endpoints.
+    id: s3-vectors-privatelink
 scopes:
   - id: tls
     label: S3 endpoint HTTPS
     operation: tls
     plane: data
-    applies_when: The documented S3 public endpoint set, when a client offers the hybrid group.
+    applies_when: HTTPS to regional S3, S3 Tables, S3 Express One Zone, S3 Vectors, or AWS PrivateLink for Amazon S3 interface endpoints when the client offers a compatible ML-KEM hybrid group.
     roles:
       - server
     role_coverage: complete
     role_source_refs:
       - key-exchange-1
       - key-exchange-2
+      - s3-vectors-privatelink
     claims:
       - role: server
         capability: key_exchange
         status: pq-default
-        note: The documented S3 public endpoint set, when a client offers the hybrid group.
+        note: Hybrid ML-KEM is on by default on the listed endpoints for compatible clients. S3 Vectors and PrivateLink for S3 support began on 2026-11-17.
         basis: primary
-        since_version: '2025-11-19'
+        since_version: 2025-11-19
         algorithm: Hybrid ML-KEM
         source_refs:
           - key-exchange-1
           - key-exchange-2
+          - s3-vectors-privatelink
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
 ---
 
-Upgrade the client used for data uploads and downloads on these endpoints.
+Amazon S3 negotiates hybrid ML-KEM with compatible clients on regional S3, S3 Tables, S3 Express One Zone, S3 Vectors, and AWS PrivateLink for Amazon S3 interface endpoints.
 
 ## Official statements
 
