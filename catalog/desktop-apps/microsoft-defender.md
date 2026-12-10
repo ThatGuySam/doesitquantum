@@ -41,6 +41,13 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9P6PMZTM93LR?hl=en-US&gl=US
 priority: high
+dependencies:
+  - target: tool/schannel
+    basis: inferred
+    phase: runtime
+    usage: possible
+    constraint: Store 102.2602.23002.0, Microsoft Defender consumer app HTTPS requests when using native Windows APIs
+    source: https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9P6PMZTM93LR&market=US&languages=en-us
 ---
 
 Not reviewed yet.

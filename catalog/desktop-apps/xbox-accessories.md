@@ -41,6 +41,13 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9NBLGGH30XJ3?hl=en-US&gl=US
 priority: high
+dependencies:
+  - target: tool/schannel
+    basis: inferred
+    phase: runtime
+    usage: possible
+    constraint: Store 2026.1116.1714.0, Windows HTTPS firmware downloads when using native Windows APIs
+    source: https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9NBLGGH30XJ3&market=US&languages=en-us
 ---
 
 Not reviewed yet.

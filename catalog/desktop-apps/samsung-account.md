@@ -41,6 +41,13 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9P98T77876KZ?hl=en-US&gl=US
 priority: high
+dependencies:
+  - target: tool/schannel
+    basis: inferred
+    phase: runtime
+    usage: possible
+    constraint: Store 1.26.11200.0, Windows HTTPS account requests when using native Windows APIs
+    source: https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9P98T77876KZ&market=US&languages=en-us
 ---
 
 Not reviewed yet.

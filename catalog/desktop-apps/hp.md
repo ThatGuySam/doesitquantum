@@ -41,6 +41,13 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9N9PHDT62W94?hl=en-US&gl=US
 priority: high
+dependencies:
+  - target: tool/schannel
+    basis: inferred
+    phase: runtime
+    usage: possible
+    constraint: Store 2026.1120.2342.0, Windows HTTPS connections to HP services when using native Windows APIs
+    source: https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9N9PHDT62W94&market=US&languages=en-us
 ---
 
 First-party sources checked 2026-12-10.

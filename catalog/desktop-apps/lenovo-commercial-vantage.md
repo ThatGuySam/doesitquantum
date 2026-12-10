@@ -41,6 +41,13 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9NR5B8GVVM13?hl=en-US&gl=US
 priority: high
+dependencies:
+  - target: tool/schannel
+    basis: inferred
+    phase: runtime
+    usage: possible
+    constraint: Store 20.2608.13.0, Windows HTTPS system update checks when using native Windows APIs
+    source: https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9NR5B8GVVM13&market=US&languages=en-us
 ---
 
 Not reviewed yet.

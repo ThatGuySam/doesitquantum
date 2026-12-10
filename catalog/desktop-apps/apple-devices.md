@@ -41,6 +41,13 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9NP83LWLPZ9K?hl=en-US&gl=US
 priority: high
+dependencies:
+  - target: tool/schannel
+    basis: inferred
+    phase: runtime
+    usage: possible
+    constraint: Store 1.1792.39682.0, Apple software update downloads made with Windows HTTPS APIs
+    source: https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9NP83LWLPZ9K&market=US&languages=en-us
 ---
 
 First-party sources checked 2026-12-10.
