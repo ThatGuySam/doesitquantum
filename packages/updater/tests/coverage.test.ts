@@ -18,7 +18,7 @@ test("reports each command and counts each catalog entry once", () => {
       latest_known_version_source: "https://api.github.com/repos/curl/curl/releases/latest" }),
     item({ id: "openssl", ecosystem: "tool", registry: undefined,
       latest_known_version_source: "https://openssl-library.org/source/" }),
-    item({ id: "com.fireapps.marquis.yapexperience", ecosystem: "ios-apps", registry: "ios-apps/6753807741" }),
+    item({ id: "com.fireapps.marquis.yapexperience", ecosystem: "ios-apps", registry: "app-store/6753807741", distributions: [{ platform: "ios", store: "app-store", id: "6753807741", url: "https://apps.apple.com/app/id6753807741" }] }),
     item({ id: "crypto/tls", ecosystem: "go", registry: "go/crypto/tls" }),
     item({ id: "unsupported", ecosystem: "tool", registry: undefined }),
   ]

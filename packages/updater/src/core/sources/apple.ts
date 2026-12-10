@@ -3,7 +3,7 @@ import type { HttpClient, SourceResult } from "../http"
 import type { SourceError } from "../types"
 import { record } from "./release"
 
-export const APP_STORES = ["ios", "mac"] as const
+export const APP_STORES = ["ios", "mas", "mac"] as const
 export type AppStore = typeof APP_STORES[number]
 
 export interface ChartApp {
@@ -84,7 +84,7 @@ export async function readAppChart(client: HttpClient, store: AppStore, country:
   return { chart: null, errors }
 }
 
-export function lookupApps(client: HttpClient, ids: string[], country: string): Promise<SourceResult<AppleApp[]>> {
+export function lookupApps(client: HttpClient, ids: string[], country: string, store?: AppStore): Promise<SourceResult<AppleApp[]>> {
   if (!ids.length || ids.length > 100 || !ids.every((id) => APP_STORE_ID.test(id)) || !/^[a-z]{2}$/.test(country)) {
     throw new Error("Apple Lookup needs 1–100 valid IDs and a two-letter country code")
   }
@@ -93,7 +93,8 @@ export function lookupApps(client: HttpClient, ids: string[], country: string): 
   return client.get(url, (body) => list(record(JSON.parse(body)).results, "Apple Lookup results").flatMap((raw) => {
     const row = record(raw)
     const trackId = String(row.trackId)
-    if (!requested.has(trackId) || !nonEmpty(row.bundleId) || !["software", "mac-software"].includes(String(row.kind))) return []
+    if (!requested.has(trackId) || !nonEmpty(row.bundleId) || !["software", "mac-software"].includes(String(row.kind)) ||
+      (store === "ios" && row.kind !== "software")) return []
     return [{
       trackId, bundleId: row.bundleId, seller: nonEmpty(row.sellerName) ? row.sellerName.trim() : null,
       version: nonEmpty(row.version) ? row.version.trim() : null, genre: nonEmpty(row.primaryGenreName) ? row.primaryGenreName.trim() : null,

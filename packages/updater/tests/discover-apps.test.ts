@@ -81,7 +81,7 @@ test("keeps Mac and iOS versions and chart memberships separate", async () => {
   const catalog: CatalogInput[] = entries(ios).map(({ entry }) => ({
     entry, key: entryKey(entry), path: entryFile(entry), text: "",
   }))
-  const mac = await discoverApps({ catalog, date, options: { store: "mac" } }, replay("mac"))
+  const mac = await discoverApps({ catalog, date, options: { store: "mas" } }, replay("mac"))
   expect(mac.errors).toEqual([])
   expect(entries(mac)).toHaveLength(2)
   const iosWhatsApp = entries(ios).find(({ entry }) => entry.registry === `app-store/${whatsapp}`)!
@@ -89,18 +89,20 @@ test("keeps Mac and iOS versions and chart memberships separate", async () => {
   const word = entries(mac).find(({ entry }) => entry.registry === "mac-app-store/462054704")!
   expect(iosWhatsApp.entry.latest_known_version).toBe(fixtures.lookups[whatsapp].body.version)
   expect(macWhatsApp.entry.latest_known_version).toBeNull()
+  expect(macWhatsApp.key).toBe("desktop-apps/whatsapp")
+  expect(word.key).toBe("desktop-apps/microsoft-word")
   expect(word.entry.latest_known_version).toBe(fixtures.lookups["462054704"].body.version)
   expect(duplicateMatches([iosWhatsApp, macWhatsApp])).toEqual([])
   expect(duplicateMatches([macWhatsApp, { ...macWhatsApp, entry: { ...macWhatsApp.entry, id: "whatsapp",
     ecosystem: "tool", registry: undefined } }]).length).toBeGreaterThan(0)
   const again = await discoverApps({ catalog: [...catalog, ...entries(mac).map((change) => ({ ...change, text: "" }))],
-    date, options: { store: "mac" } }, replay("mac"))
+    date, options: { store: "mas" } }, replay("mac"))
   expect(entries(again)).toEqual([])
   expect(again.skipped.map(({ key }) => key)).toEqual([macWhatsApp.key, word.key])
 })
 
 test("reports missing Mac feeds without throwing or trying Lookup", async () => {
-  const result = await discoverApps({ catalog: [], date, options: { store: "mac" } }, {
+  const result = await discoverApps({ catalog: [], date, options: { store: "mas" } }, {
     wait: async () => {},
     fetch: async (url) => {
       expect(String(url)).not.toContain("/lookup")
@@ -110,4 +112,22 @@ test("reports missing Mac feeds without throwing or trying Lookup", async () => 
   expect(result.changes).toEqual([])
   expect(result.errors.map(({ status }) => status)).toEqual([404, 404, 404])
   expect(result.sources_succeeded).toBe(0)
+})
+
+test("paces Apple chart and Lookup requests across hosts and backs off on throttling", async () => {
+  const recorded = replay("ios")
+  let now = recorded.now()
+  const calls: { at: number; url: string }[] = []
+  const result = await discoverApps({ catalog: [], date, options: { store: "ios" } }, {
+    now: () => now,
+    wait: async (ms) => { now += ms },
+    fetch: async (url) => {
+      calls.push({ at: now, url: String(url) })
+      if (calls.length === 2 || calls.length === 3) return new Response(null, { status: 403 })
+      return recorded.fetch(url)
+    },
+  })
+  expect(entries(result)).toHaveLength(3)
+  expect(calls.map(({ at }) => at - calls[0]!.at)).toEqual([0, 5000, 10000, 20000])
+  expect(calls[1]?.url).toContain("/lookup")
 })

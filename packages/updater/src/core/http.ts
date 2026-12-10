@@ -8,12 +8,14 @@ const GAPS: Record<string, number> = {
   "registry.npmjs.org": 100, "index.crates.io": 100, "crates.io": 1000,
   "pypi.org": 250, "rubygems.org": 150, "proxy.golang.org": 100,
   "packages.ecosyste.ms": 1000, "github.com": 1000, "api.github.com": 1000,
-  "formulae.brew.sh": 250, "itunes.apple.com": 3000, "rss.marketingtools.apple.com": 3000,
+  "formulae.brew.sh": 250, "itunes.apple.com": 5000, "rss.marketingtools.apple.com": 5000,
 }
 
 export type SourceResult<T> =
   | { value: T; evidence: Evidence; relatedEvidence?: Evidence[] }
   | { error: SourceError }
+
+const appleHost = (host: string) => host === "itunes.apple.com" || host === "rss.marketingtools.apple.com"
 
 type HostState = { tail: Promise<unknown>; nextAt: number; failures: number }
 type BodyReader<T> = (body: string, response: { status: number; contentType: string }) => T
@@ -77,7 +79,7 @@ export class HttpClient {
     if (url.protocol !== "https:" || url.username || url.password || url.port) {
       throw new Error("Source requests require a plain HTTPS URL")
     }
-    const host = url.hostname
+    const host = appleHost(url.hostname) ? "app-store" : url.hostname
     const state = this.hosts.get(host) ?? { tail: Promise.resolve(), nextAt: 0, failures: 0 }
     const result = state.tail.then(() => this.request(url, state, read, accept, headers, limit))
     state.tail = result.catch(() => {})
@@ -99,6 +101,7 @@ export class HttpClient {
       return { status: response.status, retryAfter: response.headers.get("Retry-After"),
         contentType: response.headers.get("Content-Type") ?? "", body }
     } finally {
+      if (appleHost(url.hostname)) state.nextAt = this.now() + 5000
       const next = this.waiting.shift()
       if (next) next()
       else this.active--
@@ -127,9 +130,9 @@ export class HttpClient {
         contentType = response.contentType
         if (!body) {
           message = `HTTP ${status}`
-          if (status === 429 || status === 503) {
+          if (status === 429 || status === 503 || (status === 403 && appleHost(host))) {
             const delay = retryDelay(response.retryAfter, this.now())
-            state.nextAt = Math.max(state.nextAt, this.now() + (delay || 500 * 2 ** attempt))
+            state.nextAt = Math.max(state.nextAt, this.now() + (delay || (appleHost(host) ? 5000 : 500) * 2 ** attempt))
             if (delay > MAX_INLINE_RETRY_MS) {
               message += " (host deferred by Retry-After)"
               break

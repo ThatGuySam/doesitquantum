@@ -12,8 +12,7 @@ export function catalogCoverage(catalog: CatalogInput[]) {
     const available: Command[] = []
     if (versionTarget(entry)) available.push("update versions")
     if (dependencyTarget(entry, key)) available.push("update dependencies")
-    if (entry.distributions?.length || (["ios-apps", "mac-apps"].includes(entry.ecosystem) && entry.registry &&
-      new RegExp(`^${entry.ecosystem}/[1-9]\\d{0,15}$`).test(entry.registry))) available.push("discover apps")
+    if (entry.distributions?.length) available.push("discover apps")
     const ecosystem = ecosystems.get(entry.ecosystem) ?? { entries: 0, automated: 0, agent: 0 }
     ecosystems.set(entry.ecosystem, ecosystem)
     ecosystem.entries++

@@ -22,7 +22,7 @@ Usage
   diq-update update versions [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
   diq-update update dependencies [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
   diq-update discover packages --registry E [--count N] [--limit N] [--cursor RANK] [--out FILE] [--date YYYY-MM-DD]
-  diq-update discover apps --store ios|mac [--count N] [--country CC] [--out FILE] [--date YYYY-MM-DD]`
+  diq-update discover apps --store ios|mas [--count N] [--country CC] [--out FILE] [--date YYYY-MM-DD]`
 
 async function writeResult(result: RunResult, out?: string): Promise<number> {
   const { changes, ...report } = result
@@ -122,7 +122,7 @@ async function main(args: string[]): Promise<number> {
   }
   if (command === "discover" && file === "apps") {
     const store = APP_STORES.find((value) => value === values.store)
-    if (!store) throw new Error("Use --store ios|mac")
+    if (!store) throw new Error("Use --store ios|mas")
     const count = positiveNumber(values.count, "count")
     return writeResult(await discoverApps({ catalog: readCatalog(root), date, options: { store, count, country: values.country } }, { fetch }), out)
   }

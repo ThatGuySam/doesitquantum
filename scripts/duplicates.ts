@@ -33,8 +33,7 @@ export function duplicateMatches(items: CatalogItem[]): Match[] {
   const matches = new Map<string, Match>()
   function add(a: CatalogItem, b: CatalogItem, rule: string) {
     if (rule !== "registry coordinate" && rule !== "distribution identifier" && a.entry.ecosystem !== b.entry.ecosystem &&
-      (isAppEcosystem(a.entry.ecosystem) || a.entry.ecosystem === "mac-apps") &&
-      (isAppEcosystem(b.entry.ecosystem) || b.entry.ecosystem === "mac-apps")) return
+      isAppEcosystem(a.entry.ecosystem) && isAppEcosystem(b.entry.ecosystem)) return
     const one = entryKey(a.entry)
     const two = entryKey(b.entry)
     const keys: [string, string] = one <= two ? [one, two] : [two, one]

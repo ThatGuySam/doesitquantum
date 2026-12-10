@@ -342,7 +342,7 @@ test("splits 1,700 entries into linked ecosystem pages with the same rows", () =
   const entries = Array.from({ length: 1700 }, (_, index): Entry => ({
     ...entry,
     id: `fixture-${index}`,
-    ecosystem: ["npm", "ios-apps", "mac-apps"][index % 3]!,
+    ecosystem: ["npm", "ios-apps", "desktop-apps"][index % 3]!,
     description: "A fixture with enough descriptive text to make the original single file exceed its limit.",
   }))
   const items = [entry, ...entries.slice(1)].map((entry) => ({ entry, path: entryFile(entry) }))
@@ -350,7 +350,7 @@ test("splits 1,700 entries into linked ecosystem pages with the same rows", () =
   const docs = generateCatalogDocs(readme, items)
   expect(docs.size).toBe(4)
   expect(docs.get("README.md")).toContain("[iPhone and iPad apps](docs/catalog/ios-apps.md)")
-  expect(docs.get("README.md")).toContain("[Mac App Store apps](docs/catalog/mac-apps.md)")
+  expect(docs.get("README.md")).toContain("[Desktop apps](docs/catalog/desktop-apps.md)")
   expect(docs.get("README.md")).toContain("**1700 counted entries across 3 ecosystems.**")
   const original = renderRows([entry]).find((line) => line.includes("**[Test Product]"))!
   expect(docs.get("docs/catalog/npm.md")?.split("\n")).toContain(original.replace("[Entry](", "[Entry](../../"))
