@@ -17,3 +17,7 @@ export function isCatalogId(id: unknown, ecosystem: unknown): id is string {
   }
   return segments.every((segment) => matchesSegment(segment, ecosystem === "go" ? GO_SEGMENT : SLUG))
 }
+
+export function isAppStoreEcosystem(ecosystem: string): boolean {
+  return ecosystem === "ios-apps" || ecosystem === "mac-apps"
+}

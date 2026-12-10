@@ -2,8 +2,9 @@
 import { join } from "node:path"
 import { parseArgs } from "node:util"
 import { calendarDate } from "../../../scripts/schema"
-import { discoverPackages, encodeChanges, updateDependencies, updateVersions, type RunResult } from "./core"
+import { discoverApps, discoverPackages, encodeChanges, updateDependencies, updateVersions, type RunResult } from "./core"
 import { isPackageEcosystem } from "./core/map"
+import { APP_STORES } from "./core/sources/apple"
 import { CITED_ECOSYSTEMS } from "./core/sources/cited"
 import { applyJsonl, readCatalog } from "./local"
 
@@ -14,7 +15,8 @@ Usage
   diq-update apply <changes.jsonl> [--dry-run] [--date YYYY-MM-DD]
   diq-update update versions [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
   diq-update update dependencies [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
-  diq-update discover packages --registry E [--count N] [--limit N] [--cursor RANK] [--out FILE] [--date YYYY-MM-DD]`
+  diq-update discover packages --registry E [--count N] [--limit N] [--cursor RANK] [--out FILE] [--date YYYY-MM-DD]
+  diq-update discover apps --store ios|mac [--count N] [--country CC] [--out FILE] [--date YYYY-MM-DD]`
 
 async function writeResult(result: RunResult, out?: string): Promise<number> {
   const { changes, ...report } = result
@@ -37,7 +39,8 @@ async function main(args: string[]): Promise<number> {
     args, allowPositionals: true,
     options: {
       "dry-run": { type: "boolean" }, date: { type: "string" }, help: { type: "boolean", short: "h" },
-      ecosystem: { type: "string" }, registry: { type: "string" }, count: { type: "string" }, limit: { type: "string" }, cursor: { type: "string" }, out: { type: "string" },
+      ecosystem: { type: "string" }, registry: { type: "string" }, store: { type: "string" }, country: { type: "string" },
+      count: { type: "string" }, limit: { type: "string" }, cursor: { type: "string" }, out: { type: "string" },
     },
   })
   const [command, file] = positionals
@@ -76,6 +79,12 @@ async function main(args: string[]): Promise<number> {
     if (!isPackageEcosystem(registry)) throw new Error("Use --registry npm|crates|pypi|rubygems|go")
     const count = positiveNumber(values.count, "count")
     return writeResult(await discoverPackages({ catalog: readCatalog(root), date, limit, cursor, options: { registry, count } }, { fetch }), out)
+  }
+  if (command === "discover" && file === "apps") {
+    const store = APP_STORES.find((value) => value === values.store)
+    if (!store) throw new Error("Use --store ios|mac")
+    const count = positiveNumber(values.count, "count")
+    return writeResult(await discoverApps({ catalog: readCatalog(root), date, options: { store, count, country: values.country } }, { fetch }), out)
   }
   throw new Error(HELP)
 }

@@ -1,3 +1,4 @@
+import { isAppStoreEcosystem } from "./identity"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { type CatalogItem, entryKey } from "./markdown"
@@ -34,6 +35,8 @@ type Match = { keys: [string, string]; rules: string[] }
 export function duplicateMatches(items: CatalogItem[]): Match[] {
   const matches = new Map<string, Match>()
   function add(a: CatalogItem, b: CatalogItem, rule: string) {
+    if (rule !== "registry coordinate" && a.entry.ecosystem !== b.entry.ecosystem &&
+      isAppStoreEcosystem(a.entry.ecosystem) && isAppStoreEcosystem(b.entry.ecosystem)) return
     const one = entryKey(a.entry)
     const two = entryKey(b.entry)
     const keys: [string, string] = one <= two ? [one, two] : [two, one]

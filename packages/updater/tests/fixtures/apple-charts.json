@@ -1,0 +1,139 @@
+{
+  "ios": {
+    "url": "https://rss.applemarketingtools.com/api/v2/us/apps/top-free/100/apps.json",
+    "final_url": "https://rss.marketingtools.apple.com/api/v2/us/apps/top-free/100/apps.json",
+    "retrieved_at": "2026-12-10T01:37:11.222Z",
+    "sha256": "75a6a39c53f3001af05ef1f7a2e3e84cf49efc1a254791030bc66194fa087b0a",
+    "body": {
+      "feed": {
+        "results": [
+          {
+            "id": "6753807741",
+            "name": "frenzy - friends only",
+            "url": "https://apps.apple.com/us/app/frenzy-friends-only/id6753807741"
+          },
+          {
+            "id": "6760173601",
+            "name": "Muse from Meta",
+            "url": "https://apps.apple.com/us/app/muse-from-meta/id6760173601"
+          },
+          {
+            "id": "310633997",
+            "name": "WhatsApp",
+            "url": "https://apps.apple.com/us/app/whatsapp/id310633997"
+          }
+        ]
+      }
+    }
+  },
+  "mac": {
+    "url": "https://itunes.apple.com/us/rss/topfreemacapps/limit=100/json",
+    "final_url": "https://itunes.apple.com/us/rss/topfreemacapps/limit=100/json",
+    "retrieved_at": "2026-12-10T01:37:10.509Z",
+    "sha256": "962838a9c2ba0cb297cbf3bd7a706101d07b9abb57545b7e956e60681672e246",
+    "body": {
+      "feed": {
+        "entry": [
+          {
+            "id": {
+              "label": "https://apps.apple.com/us/app/whatsapp/id310633997?uo=2",
+              "attributes": {
+                "im:id": "310633997",
+                "im:bundleId": "net.whatsapp.WhatsApp"
+              }
+            },
+            "im:name": {
+              "label": "WhatsApp"
+            }
+          },
+          {
+            "id": {
+              "label": "https://apps.apple.com/us/app/microsoft-word/id462054704?mt=12&uo=2",
+              "attributes": {
+                "im:id": "462054704",
+                "im:bundleId": "com.microsoft.Word"
+              }
+            },
+            "im:name": {
+              "label": "Microsoft Word"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "lookups": {
+    "6753807741": {
+      "url": "https://itunes.apple.com/lookup?country=us&id=6753807741,6760173601,6741796873,6448311069,632064380,686449807,6767364919,6473753684,1223471316,6477489729,6754134922,6760536822,983156458,1500855883,284815942,6446901002,422689480,835599320,1641486558,310633997",
+      "final_url": "https://itunes.apple.com/lookup?country=us&id=6753807741,6760173601,6741796873,6448311069,632064380,686449807,6767364919,6473753684,1223471316,6477489729,6754134922,6760536822,983156458,1500855883,284815942,6446901002,422689480,835599320,1641486558,310633997",
+      "retrieved_at": "2026-12-10T01:37:11.796Z",
+      "sha256": "b808668a304af76a720ab1ff2c3aad46367bdcaf9ecf8be1267562c0e6c62d24",
+      "body": {
+        "trackId": 6753807741,
+        "kind": "software",
+        "bundleId": "com.fireapps.marquis.YapExperience",
+        "sellerName": "Fire Apps Ltd",
+        "primaryGenreName": "Utilities",
+        "version": "1.112.0",
+        "trackViewUrl": "https://apps.apple.com/us/app/frenzy-friends-only/id6753807741?uo=4",
+        "minimumOsVersion": "18.0",
+        "sellerUrl": "https://yap.app",
+        "trackName": "frenzy - friends only"
+      }
+    },
+    "6760173601": {
+      "url": "https://itunes.apple.com/lookup?country=us&id=6753807741,6760173601,6741796873,6448311069,632064380,686449807,6767364919,6473753684,1223471316,6477489729,6754134922,6760536822,983156458,1500855883,284815942,6446901002,422689480,835599320,1641486558,310633997",
+      "final_url": "https://itunes.apple.com/lookup?country=us&id=6753807741,6760173601,6741796873,6448311069,632064380,686449807,6767364919,6473753684,1223471316,6477489729,6754134922,6760536822,983156458,1500855883,284815942,6446901002,422689480,835599320,1641486558,310633997",
+      "retrieved_at": "2026-12-10T01:37:11.796Z",
+      "sha256": "b808668a304af76a720ab1ff2c3aad46367bdcaf9ecf8be1267562c0e6c62d24",
+      "body": {
+        "trackId": 6760173601,
+        "kind": "software",
+        "bundleId": "com.facebook.hatch",
+        "sellerName": "Meta Platforms, Inc.",
+        "primaryGenreName": "Productivity",
+        "version": "19.1",
+        "trackViewUrl": "https://apps.apple.com/us/app/muse-from-meta/id6760173601?uo=4",
+        "minimumOsVersion": "18.0",
+        "sellerUrl": "https://muse.ai",
+        "trackName": "Muse from Meta"
+      }
+    },
+    "310633997": {
+      "url": "https://itunes.apple.com/lookup?country=us&id=6753807741,6760173601,6741796873,6448311069,632064380,686449807,6767364919,6473753684,1223471316,6477489729,6754134922,6760536822,983156458,1500855883,284815942,6446901002,422689480,835599320,1641486558,310633997",
+      "final_url": "https://itunes.apple.com/lookup?country=us&id=6753807741,6760173601,6741796873,6448311069,632064380,686449807,6767364919,6473753684,1223471316,6477489729,6754134922,6760536822,983156458,1500855883,284815942,6446901002,422689480,835599320,1641486558,310633997",
+      "retrieved_at": "2026-12-10T01:37:11.796Z",
+      "sha256": "b808668a304af76a720ab1ff2c3aad46367bdcaf9ecf8be1267562c0e6c62d24",
+      "body": {
+        "trackId": 310633997,
+        "kind": "software",
+        "bundleId": "net.whatsapp.WhatsApp",
+        "sellerName": "WhatsApp Inc.",
+        "primaryGenreName": "Social Networking",
+        "version": "26.48.74",
+        "trackViewUrl": "https://apps.apple.com/us/app/whatsapp/id310633997?uo=4",
+        "minimumOsVersion": "15.5",
+        "sellerUrl": "http://www.whatsapp.com/",
+        "trackName": "WhatsApp"
+      }
+    },
+    "462054704": {
+      "url": "https://itunes.apple.com/lookup?country=us&id=462054704,462062816,462058435,985367838,1477110326,497799835,1474276998,6753711999,1509453185,1295203466,747648890,823766827,302584613,803453959,6473649042,490179405,1543803459,1462114288,6444276264,1451544217",
+      "final_url": "https://itunes.apple.com/lookup?country=us&id=462054704,462062816,462058435,985367838,1477110326,497799835,1474276998,6753711999,1509453185,1295203466,747648890,823766827,302584613,803453959,6473649042,490179405,1543803459,1462114288,6444276264,1451544217",
+      "retrieved_at": "2026-12-10T01:37:14.740Z",
+      "sha256": "bb2ca2aff92259f379d6702d42f1e78f0b9a7fcbf16ee18250de53eed873317d",
+      "body": {
+        "trackId": 462054704,
+        "kind": "mac-software",
+        "bundleId": "com.microsoft.Word",
+        "sellerName": "Microsoft Corporation",
+        "primaryGenreName": "Productivity",
+        "version": "16.115.3",
+        "trackViewUrl": "https://apps.apple.com/us/app/microsoft-word/id462054704?mt=12&uo=4",
+        "minimumOsVersion": "15.0",
+        "sellerUrl": "http://products.office.com/",
+        "trackName": "Microsoft Word"
+      }
+    }
+  }
+}

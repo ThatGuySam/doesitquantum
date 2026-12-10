@@ -1,0 +1,99 @@
+import { expect, test } from "bun:test"
+import { duplicateMatches } from "../../../scripts/duplicates"
+import { entryFile, entryKey } from "../../../scripts/entry-text"
+import { discoverApps } from "../src/core/commands/discover-apps"
+import { encodeChanges, type AddEntryChange, type CatalogInput, type RunResult } from "../src/core/types"
+import fixtures from "./fixtures/apple-charts.json"
+
+const date = "2026-12-09"
+const whatsapp = "310633997"
+const first = "6753807741"
+const second = "6760173601"
+
+function entries(result: RunResult): AddEntryChange[] {
+  return result.changes.filter((change) => change.op === "add-entry")
+}
+
+function replay(chart: "ios" | "mac", collision = false) {
+  const fixture = fixtures[chart]
+  return {
+    now: () => Date.parse(fixture.retrieved_at),
+    wait: async () => {},
+    fetch: async (url: URL | Request | string) => {
+      const request = new URL(String(url))
+      if (String(request) === fixture.final_url) return Response.json(fixture.body)
+      expect(request.origin + request.pathname).toBe("https://itunes.apple.com/lookup")
+      expect(request.searchParams.get("country")).toBe("us")
+      const ids = request.searchParams.get("id")?.split(",") ?? []
+      return Response.json({ results: ids.map((id) => {
+        const source = fixtures.lookups[id as keyof typeof fixtures.lookups].body
+        return collision && id === second ? { ...source, bundleId: fixtures.lookups[first].body.bundleId.toUpperCase() } : source
+      }) })
+    },
+  }
+}
+
+test("uses batched Lookup to propose sourced iOS entries and a feed snapshot", async () => {
+  const input = { catalog: [], date, options: { store: "ios" as const, country: "US" } }
+  const result = await discoverApps(input, replay("ios"))
+  expect(result.errors).toEqual([])
+  expect(result.skipped).toEqual([])
+  expect(entries(result)).toHaveLength(3)
+  const app = entries(result).find(({ entry }) => entry.registry === `ios-apps/${first}`)
+  expect(app).toMatchObject({ key: "ios-apps/com.fireapps.marquis.yapexperience", entry: {
+    latest_known_version: fixtures.lookups[first].body.version,
+    upstream_url: fixtures.lookups[first].body.trackViewUrl.split("?")[0],
+    key_exchange: { status: "unknown", sources: [] },
+    dependencies: [{ target: "tool/network-framework", basis: "inferred", usage: "possible", constraint: "system",
+      source: "https://support.apple.com/en-us/122756" }],
+  } })
+  expect(app?.evidence).toHaveLength(3)
+  const snapshot = result.changes.find((change) => change.op === "write-file")
+  expect(snapshot?.path).toBe("lists/app-store/ios-top-free-us/2026-12-09.json")
+  const rows = JSON.parse(snapshot!.content)
+  expect(rows).toMatchObject({ feed_url: fixtures.ios.final_url, sha256: snapshot?.evidence[0]?.sha256 })
+  expect(rows.items[0]).toMatchObject({ rank: 1, track_id: first, catalog_key: app?.key })
+  expect(encodeChanges((await discoverApps(input, replay("ios"))).changes)).toBe(encodeChanges(result.changes))
+})
+
+test("suffixes a case-only bundle collision with the track ID", async () => {
+  const result = await discoverApps({ catalog: [], date, options: { store: "ios" } }, replay("ios", true))
+  expect(entries(result).map(({ key }) => key)).toContain(`ios-apps/com.fireapps.marquis.yapexperience-${second}`)
+  expect(new Set(entries(result).map(({ key }) => key)).size).toBe(3)
+})
+
+test("keeps Mac and iOS versions and chart memberships separate", async () => {
+  const ios = await discoverApps({ catalog: [], date, options: { store: "ios" } }, replay("ios"))
+  const catalog: CatalogInput[] = entries(ios).map(({ entry }) => ({
+    entry, key: entryKey(entry), path: entryFile(entry), text: "",
+  }))
+  const mac = await discoverApps({ catalog, date, options: { store: "mac" } }, replay("mac"))
+  expect(mac.errors).toEqual([])
+  expect(entries(mac)).toHaveLength(2)
+  const iosWhatsApp = entries(ios).find(({ entry }) => entry.registry === `ios-apps/${whatsapp}`)!
+  const macWhatsApp = entries(mac).find(({ entry }) => entry.registry === `mac-apps/${whatsapp}`)!
+  const word = entries(mac).find(({ entry }) => entry.registry === "mac-apps/462054704")!
+  expect(iosWhatsApp.entry.latest_known_version).toBe(fixtures.lookups[whatsapp].body.version)
+  expect(macWhatsApp.entry.latest_known_version).toBeNull()
+  expect(word.entry.latest_known_version).toBe(fixtures.lookups["462054704"].body.version)
+  expect(duplicateMatches([iosWhatsApp, macWhatsApp])).toEqual([])
+  expect(duplicateMatches([macWhatsApp, { ...macWhatsApp, entry: { ...macWhatsApp.entry, id: "whatsapp",
+    ecosystem: "tool", registry: undefined } }]).length).toBeGreaterThan(0)
+  const again = await discoverApps({ catalog: [...catalog, ...entries(mac).map((change) => ({ ...change, text: "" }))],
+    date, options: { store: "mac" } }, replay("mac"))
+  expect(entries(again)).toEqual([])
+  expect(again.skipped.map(({ key }) => key)).toEqual([macWhatsApp.key, word.key])
+})
+
+test("reports missing Mac feeds without throwing or trying Lookup", async () => {
+  const result = await discoverApps({ catalog: [], date, options: { store: "mac" } }, {
+    wait: async () => {},
+    fetch: async (url) => {
+      expect(String(url)).not.toContain("/lookup")
+      return new Response(null, { status: 404 })
+    },
+  })
+  expect(result.changes).toEqual([])
+  expect(result.errors.map(({ status }) => status)).toEqual([404, 404, 404])
+  expect(result.sources_succeeded).toBe(0)
+})
