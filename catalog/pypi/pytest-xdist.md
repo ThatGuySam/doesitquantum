@@ -61,6 +61,81 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/pytest-xdist/3.8.0/json
     basis: declared
+scope_sources:
+  - id: trace-provider-1
+    url: https://pytest-xdist.readthedocs.io/en/latest/remote.html
+    title: Pytest remote worker SSH
+    published: null
+    accessed: 2026-12-10
+    quote: SSH and socket server are not planned for removal
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: ssh
+    plane: data
+    applies_when: Distributes tests through execnet, which supports ssh and socket remote gateways in addition to local subprocesses.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        source_refs: []
+      - role: client
+        capability: signatures
+        status: unknown
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Pytest remote worker SSH
+    operation: ssh
+    plane: data
+    applies_when: Test workers reached by an execnet SSH gateway.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: pypi/execnet
+        version_constraint: Installed execnet and the selected SSH client
+        applies_when: Test workers reached by an execnet SSH gateway.
+        feature: Pytest remote worker SSH
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: pypi/execnet
+        version_constraint: Installed execnet and the selected SSH client
+        applies_when: Test workers reached by an execnet SSH gateway.
+        feature: Pytest remote worker SSH
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 Distributes tests through execnet, which supports ssh and socket remote gateways in addition to local subprocesses.

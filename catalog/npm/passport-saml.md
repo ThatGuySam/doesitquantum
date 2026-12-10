@@ -49,15 +49,21 @@ scope_sources:
   - url: https://registry.npmjs.org/passport-saml/latest
     title: npm publisher metadata for passport-saml
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: SAML 2.0 authentication strategy for Passport
     id: key-exchange-1
   - url: https://registry.npmjs.org/passport-saml/latest
     title: npm publisher metadata for passport-saml
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: SAML 2.0 authentication strategy for Passport
     id: signatures-1
+  - id: trace-provider-3
+    url: https://registry.npmjs.org/passport-saml/3.2.4
+    title: Passport SAML XML signature provider
+    published: null
+    accessed: 2026-12-10
+    quote: xml-crypto
 scopes:
   - id: assertion-signing
     label: Passport SAML assertion handling
@@ -75,6 +81,35 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Passport SAML XML signature provider
+    operation: saml
+    plane: data
+    applies_when: Validating or creating SAML XML signatures through the xml-crypto 2.x dependency.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: signatures
+        group: transport
+        target: npm/xml-crypto
+        version_constraint: xml-crypto ^2.1.3
+        applies_when: Validating or creating SAML XML signatures through the xml-crypto 2.x dependency.
+        feature: Passport SAML XML signature provider
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: npm/@xmldom/xmldom
     constraint: ^0.7.6

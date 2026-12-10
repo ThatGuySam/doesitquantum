@@ -49,15 +49,21 @@ scope_sources:
   - url: https://registry.npmjs.org/@sigstore%2Fsign/latest
     title: npm publisher metadata for @sigstore/sign
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Sigstore signing library
     id: key-exchange-1
   - url: https://raw.githubusercontent.com/sigstore/sigstore-js/main/packages/sign/README.md
     title: Sigstore JavaScript signing package README
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Every `BundleBuilder` must be instantiated with a `Signer` implementation.
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/sigstore/sigstore-js/main/packages/sign/src/external/fetch.ts
+    title: Sigstore signing service requests
+    published: null
+    accessed: 2026-12-10
+    quote: make-fetch-happen
 scopes:
   - id: code-signing
     label: Sigstore artifact signing
@@ -75,6 +81,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Sigstore signing service requests
+    operation: tls
+    plane: data
+    applies_when: Signing operations that make HTTPS requests using the package’s external-service fetch helper.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: npm/make-fetch-happen
+        version_constraint: make-fetch-happen dependency and default HTTPS transport
+        applies_when: Signing operations that make HTTPS requests using the package’s external-service fetch helper.
+        feature: Sigstore signing service requests
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: npm/make-fetch-happen
+        version_constraint: make-fetch-happen dependency and default HTTPS transport
+        applies_when: Signing operations that make HTTPS requests using the package’s external-service fetch helper.
+        feature: Sigstore signing service requests
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: npm/@gar/promise-retry
     constraint: ^1.0.2

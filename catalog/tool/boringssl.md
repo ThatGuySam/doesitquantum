@@ -40,16 +40,26 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "kDefaultSupportedGroupIds[] = { SSL_GROUP_X25519_MLKEM768,"
 signatures:
-  status: "pq-opt-in"
+  status: pq-opt-in
   since_version: null
-  algorithm: "ML-DSA"
-  note: "Explicit API for signing."
+  algorithm: ML-DSA
+  note: The explicit ML-DSA API is available. In BoringSSL 0.20261208.0 the TLS peer-verification default lists ECDSA and RSA; the signing default also lists ML-DSA and Ed25519. Embedders can set their own preferences.
   sources:
-    - url: "https://raw.githubusercontent.com/google/boringssl/main/include/openssl/mldsa.h"
-      title: "raw.githubusercontent.com/google/boringssl/main/include/openssl/mldsa.h"
+    - url: https://raw.githubusercontent.com/google/boringssl/main/include/openssl/mldsa.h
+      title: raw.githubusercontent.com/google/boringssl/main/include/openssl/mldsa.h
       published: null
-      accessed: "2026-12-03"
-      quote: "OPENSSL_EXPORT int MLDSA65_sign("
+      accessed: 2026-12-03
+      quote: OPENSSL_EXPORT int MLDSA65_sign(
+    - url: https://raw.githubusercontent.com/google/boringssl/0.20261208.0/ssl/extensions.cc
+      title: BoringSSL pinned TLS verification defaults
+      published: null
+      accessed: 2026-12-10
+      quote: kVerifySignatureAlgorithms[]
+    - url: https://raw.githubusercontent.com/google/boringssl/0.20261208.0/ssl/extensions.cc
+      title: BoringSSL pinned TLS signing defaults
+      published: null
+      accessed: 2026-12-10
+      quote: kSignSignatureAlgorithms[]
 summary: "Identify the application’s pinned BoringSSL revision and group preferences."
 last_verified: "2026-12-09"
 confidence: "primary"

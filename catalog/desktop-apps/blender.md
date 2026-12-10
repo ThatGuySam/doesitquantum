@@ -49,6 +49,81 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9PP3C07GTVRH?hl=en-US&gl=US
 priority: high
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/blender/blender/main/scripts/addons_core/bl_pkg/cli/blender_ext.py
+    title: Blender remote extensions
+    published: null
+    accessed: 2026-12-10
+    quote: from urllib.request import urlopen
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: Not reviewed yet.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        source_refs: []
+      - role: client
+        capability: signatures
+        status: unknown
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Blender remote extensions
+    operation: tls
+    plane: data
+    applies_when: HTTPS requests to extension repositories using Blender’s built-in Python downloader.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: runtime/python
+        version_constraint: Bundled CPython urllib and ssl
+        applies_when: HTTPS requests to extension repositories using Blender’s built-in Python downloader.
+        feature: Blender remote extensions
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: runtime/python
+        version_constraint: Bundled CPython urllib and ssl
+        applies_when: HTTPS requests to extension repositories using Blender’s built-in Python downloader.
+        feature: Blender remote extensions
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 The Blender project publishes one source tree and a Buildbot process for the Windows Store MSIX. Blender distributes macOS builds directly and publishes the Linux Snap.
