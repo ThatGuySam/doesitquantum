@@ -1,11 +1,11 @@
-import { readFileSync, writeFileSync } from "node:fs"
-import { join } from "node:path"
+import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs"
+import { dirname, join } from "node:path"
 import { publicEntry } from "./as-of"
 import { duplicateMatches, duplicateProblems } from "./duplicates"
 import { checkChangelog } from "./changelog"
 import { mergeProducts } from "./merge"
 import { loadMarkdownCatalog } from "./markdown"
-import { generateReadme } from "./readme"
+import { generateCatalogDocs, GENERATED_CATALOG_PAGE } from "./readme"
 
 const root = join(import.meta.dir, "..")
 const [command, ...args] = process.argv.slice(2)
@@ -35,12 +35,32 @@ try {
     if (duplicates.length) throw new Error(duplicates.join("\n"))
     checkChangelog(root, items, process.env.CATALOG_BASE_SHA)
     if (command !== "validate") {
-      const path = join(root, "README.md")
-      const readme = readFileSync(path, "utf8")
-      const expected = generateReadme(readme, items)
-      if (command === "readme:apply" && readme !== expected) writeFileSync(path, expected)
-      if (command === "readme:check" && readme !== expected) {
-        throw new Error("README is out of date. Run bun run readme:apply.")
+      const readme = readFileSync(join(root, "README.md"), "utf8")
+      const expected = generateCatalogDocs(readme, items)
+      const directory = "docs/catalog"
+      const outdated: string[] = []
+      for (const [path, content] of expected) {
+        const fullPath = join(root, path)
+        if (existsSync(fullPath) && readFileSync(fullPath, "utf8") === content) continue
+        outdated.push(path)
+        if (command === "readme:apply") {
+          mkdirSync(dirname(fullPath), { recursive: true })
+          writeFileSync(fullPath, content)
+        }
+      }
+      const fullDirectory = join(root, directory)
+      if (existsSync(fullDirectory)) {
+        for (const file of readdirSync(fullDirectory, { withFileTypes: true })) {
+          const path = `${directory}/${file.name}`
+          if (!file.isFile() || !file.name.endsWith(".md") || expected.has(path)) continue
+          const fullPath = join(root, path)
+          if (!readFileSync(fullPath, "utf8").startsWith(GENERATED_CATALOG_PAGE)) continue
+          outdated.push(path)
+          if (command === "readme:apply") unlinkSync(fullPath)
+        }
+      }
+      if (command === "readme:check" && outdated.length) {
+        throw new Error(`Generated catalog files are out of date (${outdated.join(", ")}). Run bun run readme:apply.`)
       }
     }
     console.log(`Validated ${items.length} catalog entries.`)

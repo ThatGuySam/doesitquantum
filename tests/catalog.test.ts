@@ -5,7 +5,7 @@ import { applyDependencyAssessments } from "../scripts/dependencies"
 import { duplicateMatches } from "../scripts/duplicates"
 import { checkStatusChanges } from "../scripts/changelog"
 import { entryFile, loadMarkdownCatalog, parseEntry, validateRelationships } from "../scripts/markdown"
-import { generateReadme } from "../scripts/readme"
+import { generateCatalogDocs, generateReadme } from "../scripts/readme"
 import type { Entry } from "../scripts/schema"
 
 const entry: Entry = {
@@ -255,6 +255,29 @@ test("algorithm entries use their own status wording and have quoted first-party
 test("keeps the generated README within GitHub's UTF-8 byte limit", () => {
   const tooBig = `<!-- BEGIN GENERATED CATALOG --><!-- END GENERATED CATALOG -->${"😀".repeat(128 * 1024)}`
   expect(() => generateReadme(tooBig, [])).toThrow("500 KiB")
+})
+
+test("splits 1,700 entries into linked ecosystem pages with the same rows", () => {
+  const readme = "<!-- BEGIN GENERATED CATALOG --><!-- END GENERATED CATALOG -->"
+  const entries = Array.from({ length: 1700 }, (_, index): Entry => ({
+    ...entry,
+    id: `fixture-${index}`,
+    ecosystem: ["npm", "ios-apps", "mac-apps"][index % 3]!,
+    description: "A fixture with enough descriptive text to make the original single file exceed its limit.",
+  }))
+  const items = [entry, ...entries.slice(1)].map((entry) => ({ entry, path: entryFile(entry) }))
+  expect(() => generateReadme(readme, items)).toThrow("500 KiB")
+  const docs = generateCatalogDocs(readme, items)
+  expect(docs.size).toBe(4)
+  expect(docs.get("README.md")).toContain("[iPhone and iPad apps](docs/catalog/ios-apps.md)")
+  expect(docs.get("README.md")).toContain("[Mac App Store apps](docs/catalog/mac-apps.md)")
+  expect(docs.get("README.md")).toContain("**1700 counted entries across 3 ecosystems.**")
+  const original = renderRows([entry]).find((line) => line.includes("**[Test Product]"))!
+  expect(docs.get("docs/catalog/npm.md")?.split("\n")).toContain(original.replace("[Entry](", "[Entry](../../"))
+  expect(() => generateCatalogDocs(readme, items.map(({ entry }) => {
+    const sameEcosystem = { ...entry, ecosystem: "npm" }
+    return { entry: sameEcosystem, path: entryFile(sameEcosystem) }
+  }))).toThrow("docs/catalog/npm.md exceeds")
 })
 
 function source(url: string, title: string, published: string | null) {
