@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: Creates gateways to remote Python interpreters over sockets and ssh (via the external ssh binary).
-last_verified: 2026-12-09
+last_verified: 2026-12-10
 confidence: unverified
 dependencies:
   - target: pypi/hatch
