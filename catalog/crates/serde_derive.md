@@ -2,9 +2,9 @@
 schema_version: 3
 description: "Macros 1.1 implementation of #[derive(Serialize, Deserialize)]."
 description_source: https://crates.io/api/v1/crates/serde_derive
-latest_known_version: 1.0.229
-latest_known_version_source: https://crates.io/api/v1/crates/serde_derive
-latest_known_version_checked: 2026-12-04
+latest_known_version: 1.0.230
+latest_known_version_source: https://index.crates.io/se/rd/serde_derive
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

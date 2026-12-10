@@ -2,9 +2,9 @@
 schema_version: 3
 description: Google Authentication Library.
 description_source: https://pypi.org/pypi/google-auth/json
-latest_known_version: 2.63.3
+latest_known_version: 2.63.4
 latest_known_version_source: https://pypi.org/pypi/google-auth/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

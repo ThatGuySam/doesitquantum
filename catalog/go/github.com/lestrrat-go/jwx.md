@@ -2,9 +2,9 @@
 schema_version: 3
 description: Package jwx contains tools that deal with the various JWx (JOSE) technologies such as JWT, JWS, JWE, etc in Go.
 description_source: https://pkg.go.dev/github.com/lestrrat-go/jwx/v4
-latest_known_version: v4.7.1
+latest_known_version: v4.7.2
 latest_known_version_source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

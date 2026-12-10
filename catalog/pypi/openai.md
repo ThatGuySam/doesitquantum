@@ -2,9 +2,9 @@
 schema_version: 3
 description: The official Python library for the openai API.
 description_source: https://pypi.org/pypi/openai/json
-latest_known_version: 3.63.0
+latest_known_version: 3.66.0
 latest_known_version_source: https://pypi.org/pypi/openai/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

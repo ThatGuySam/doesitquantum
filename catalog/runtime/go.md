@@ -2,9 +2,9 @@
 schema_version: 3
 description: Go is a programming language with a compiler, runtime, and standard library.
 description_source: https://go.dev/doc/
-latest_known_version: 1.27.4
+latest_known_version: 1.27.5
 latest_known_version_source: https://go.dev/dl/?mode=json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -107,8 +107,7 @@ scopes:
     label: Go crypto/tls with default groups
     operation: tls
     plane: data
-    applies_when: Go 1.24 or later with nil CurvePreferences and the hybrid group enabled, using a compatible peer. TLS ML-DSA requires a supporting Go
-      release and matching credentials.
+    applies_when: Go 1.24 or later with nil CurvePreferences and the hybrid group enabled, using a compatible peer. TLS ML-DSA requires a supporting Go release and matching credentials.
     roles:
       - client
       - server

@@ -2,9 +2,9 @@
 schema_version: 3
 description: FIDO2/WebAuthn library for implementing clients and servers.
 description_source: https://pypi.org/pypi/fido2/json
-latest_known_version: 2.2.1
+latest_known_version: 2.3.0
 latest_known_version_source: https://pypi.org/pypi/fido2/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -81,8 +81,7 @@ scopes:
       - role: server
         capability: signatures
         status: pq-default
-        note: The supported COSE algorithm list includes these with a compatible cryptography provider. The authenticator still chooses a supported credential
-          type.
+        note: The supported COSE algorithm list includes these with a compatible cryptography provider. The authenticator still chooses a supported credential type.
         basis: primary
         since_version: 2.2.1
         algorithm: ML-DSA-44, ML-DSA-65 and ML-DSA-87

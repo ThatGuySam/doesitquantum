@@ -2,9 +2,9 @@
 schema_version: 3
 description: PostgreSQL database adapter for Python.
 description_source: https://pypi.org/pypi/psycopg/json
-latest_known_version: 3.3.9
+latest_known_version: 3.3.10
 latest_known_version_source: https://pypi.org/pypi/psycopg/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

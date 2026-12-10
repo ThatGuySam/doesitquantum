@@ -2,9 +2,9 @@
 schema_version: 3
 description: Implements simple authorization for accessing Google APIs, and provides support for Application Default Credentials.
 description_source: https://rubygems.org/api/v1/gems/googleauth.json
-latest_known_version: 1.17.9
+latest_known_version: 1.17.10
 latest_known_version_source: https://rubygems.org/api/v1/gems/googleauth.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

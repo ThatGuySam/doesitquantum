@@ -2,9 +2,9 @@
 schema_version: 3
 description: curl is a command-line tool and library for transferring data using URLs.
 description_source: https://github.com/curl/curl
-latest_known_version: curl-8_23_0
-latest_known_version_source: https://api.github.com/repos/curl/curl/releases/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version: curl-8_24_0
+latest_known_version_source: https://github.com/curl/curl/releases.atom
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

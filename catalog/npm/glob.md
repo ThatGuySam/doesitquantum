@@ -2,9 +2,9 @@
 schema_version: 3
 description: The correct fast glob implementation in JavaScript.
 description_source: https://registry.npmjs.org/glob/latest
-latest_known_version: 15.0.0
+latest_known_version: 15.0.3
 latest_known_version_source: https://registry.npmjs.org/glob/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-04
 applicability:
   value: applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: Erlang/OTP provides the Erlang runtime and libraries for concurrent and distributed programs.
 description_source: https://github.com/erlang/otp
-latest_known_version: OTP-29.1.3
-latest_known_version_source: https://api.github.com/repos/erlang/otp/releases?per_page=50
-latest_known_version_checked: 2026-12-04
+latest_known_version: OTP-29.2
+latest_known_version_source: https://github.com/erlang/otp/releases.atom
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -100,8 +100,7 @@ scopes:
       - role: client
         capability: signatures
         status: pq-opt-in
-        note: TLS can use these signatures when the operator provisions a suitable certificate and the peer supports it. The signature rating applies to
-          TLS.
+        note: TLS can use these signatures when the operator provisions a suitable certificate and the peer supports it. The signature rating applies to TLS.
         basis: primary
         since_version: '29.0'
         algorithm: ML-DSA or SLH-DSA (TLS)
@@ -119,8 +118,7 @@ scopes:
       - role: server
         capability: signatures
         status: pq-opt-in
-        note: TLS can use these signatures when the operator provisions a suitable certificate and the peer supports it. The signature rating applies to
-          TLS.
+        note: TLS can use these signatures when the operator provisions a suitable certificate and the peer supports it. The signature rating applies to TLS.
         basis: primary
         since_version: '29.0'
         algorithm: ML-DSA or SLH-DSA (TLS)

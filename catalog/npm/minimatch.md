@@ -2,9 +2,9 @@
 schema_version: 3
 description: A glob matcher in javascript.
 description_source: https://registry.npmjs.org/minimatch/latest
-latest_known_version: 11.0.10
+latest_known_version: 11.0.12
 latest_known_version_source: https://registry.npmjs.org/minimatch/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-04
 applicability:
   value: applicable

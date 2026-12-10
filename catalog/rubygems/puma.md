@@ -2,9 +2,9 @@
 schema_version: 3
 description: Puma is a simple, fast, multi-threaded, and highly parallel HTTP 1.1 server for Ruby/Rack applications.
 description_source: https://rubygems.org/api/v1/gems/puma.json
-latest_known_version: 8.1.4
+latest_known_version: 8.2.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/puma.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

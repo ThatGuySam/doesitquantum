@@ -2,9 +2,9 @@
 schema_version: 3
 description: OpenPGP data types and associated machinery.
 description_source: https://crates.io/api/v1/crates/sequoia-openpgp
-latest_known_version: 2.5.1
-latest_known_version_source: https://crates.io/api/v1/crates/sequoia-openpgp
-latest_known_version_checked: 2026-12-04
+latest_known_version: 2.6.0
+latest_known_version_source: https://index.crates.io/se/qu/sequoia-openpgp
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

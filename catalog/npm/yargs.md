@@ -2,9 +2,9 @@
 schema_version: 3
 description: Yargs the modern, pirate-themed, successor to optimist.
 description_source: https://registry.npmjs.org/yargs/latest
-latest_known_version: 18.2.0
+latest_known_version: 18.2.1
 latest_known_version_source: https://registry.npmjs.org/yargs/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-04
 applicability:
   value: applicable

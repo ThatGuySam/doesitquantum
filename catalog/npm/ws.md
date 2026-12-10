@@ -2,9 +2,9 @@
 schema_version: 3
 description: ws provides a WebSocket client and server for Node.js.
 description_source: https://registry.npmjs.org/ws/latest
-latest_known_version: 8.23.1
+latest_known_version: 8.23.2
 latest_known_version_source: https://registry.npmjs.org/ws/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

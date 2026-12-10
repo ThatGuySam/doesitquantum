@@ -2,9 +2,9 @@
 schema_version: 3
 description: nginx is a web server, reverse proxy, and traffic load balancer.
 description_source: https://nginx.org/en/
-latest_known_version: 1.31.10
+latest_known_version: 1.31.11
 latest_known_version_source: https://nginx.org/en/download.html
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

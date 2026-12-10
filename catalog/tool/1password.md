@@ -2,9 +2,9 @@
 schema_version: 3
 description: 1Password is a password manager for storing credentials and other secrets.
 description_source: https://1password.com/password-manager/
-latest_known_version: 8.12.48 (macOS)
+latest_known_version: 8.12.50-18 (macOS)
 latest_known_version_source: https://releases.1password.com/mac/
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

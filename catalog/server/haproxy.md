@@ -2,9 +2,9 @@
 schema_version: 3
 description: HAProxy distributes TCP and HTTP traffic across backend servers.
 description_source: https://www.haproxy.org/
-latest_known_version: 3.4.9
+latest_known_version: 3.5.0
 latest_known_version_source: https://www.haproxy.org/
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -56,15 +56,13 @@ statements:
 headline_scope: tls
 scope_sources:
   - url: https://www.haproxy.com/blog/how-to-enable-post-quantum-cryptography-and-tls-termination-with-haproxy
-    title: How to enable post-quantum cryptography & TLS termination with HAProxy Email HAProxy TechologiesHAProxy Techologies on FacebookHAProxy Techologies
-      on GitHubHAProxy Techologies on LinkedInHAProxy Techologies on YouTubeHAProxy Techologies on Slack
+    title: How to enable post-quantum cryptography & TLS termination with HAProxy Email HAProxy TechologiesHAProxy Techologies on FacebookHAProxy Techologies on GitHubHAProxy Techologies on LinkedInHAProxy Techologies on YouTubeHAProxy Techologies on Slack
     published: null
     accessed: '2026-12-03'
     quote: HAProxy Enterprise 3.2+ and HAProxy Community 3.3+ support hybrid post-quantum cryptography natively.
     id: key-exchange-1
   - url: https://www.haproxy.com/blog/how-to-enable-post-quantum-cryptography-and-tls-termination-with-haproxy
-    title: How to enable post-quantum cryptography & TLS termination with HAProxy Email HAProxy TechologiesHAProxy Techologies on FacebookHAProxy Techologies
-      on GitHubHAProxy Techologies on LinkedInHAProxy Techologies on YouTubeHAProxy Techologies on Slack
+    title: How to enable post-quantum cryptography & TLS termination with HAProxy Email HAProxy TechologiesHAProxy Techologies on FacebookHAProxy Techologies on GitHubHAProxy Techologies on LinkedInHAProxy Techologies on YouTubeHAProxy Techologies on Slack
     published: null
     accessed: '2026-12-03'
     quote: ssl-default-bind-curves X25519MLKEM768:SecP256r1MLKEM768:X25519:P-384:P-256

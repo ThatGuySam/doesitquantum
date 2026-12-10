@@ -2,9 +2,9 @@
 schema_version: 3
 description: Apache Tomcat is a server for Java web applications.
 description_source: https://tomcat.apache.org/
-latest_known_version: 11.0.29
+latest_known_version: 11.0.30
 latest_known_version_source: https://tomcat.apache.org/download-11.cgi
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -40,7 +40,7 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares."
     - url: "https://www.oracle.com/java/technologies/javase/25-0-5-relnotes.html"
-      title: "Java\u2122 SE Development Kit 25, 25.0.5 Release Notes"
+      title: "Java™ SE Development Kit 25, 25.0.5 Release Notes"
       published: null
       accessed: "2026-12-03"
       quote: "The X25519MLKEM768 group is enabled by default and is the most preferred group."

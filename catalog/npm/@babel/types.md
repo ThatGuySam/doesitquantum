@@ -2,9 +2,9 @@
 schema_version: 3
 description: Babel Types is a Lodash-esque utility library for AST nodes.
 description_source: https://registry.npmjs.org/@babel%2Ftypes/latest
-latest_known_version: 8.1.5
-latest_known_version_source: https://registry.npmjs.org/@babel%2Ftypes/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version: 8.1.6
+latest_known_version_source: https://registry.npmjs.org/%40babel%2Ftypes/latest
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

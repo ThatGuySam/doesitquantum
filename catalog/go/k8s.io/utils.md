@@ -2,9 +2,9 @@
 schema_version: 3
 description: A set of Go libraries that provide low-level, kubernetes-independent packages supplementing the Go standard libs.
 description_source: https://pkg.go.dev/k8s.io/utils
-latest_known_version: v0.0.0-20261203222508-229abab9d2c4
+latest_known_version: v0.0.0-20261209134722-0fdc4ec4e9cd
 latest_known_version_source: https://proxy.golang.org/k8s.io/utils/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

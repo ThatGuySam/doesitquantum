@@ -2,9 +2,9 @@
 schema_version: 3
 description: IMPORTANT This repository is currently experimental.
 description_source: https://pkg.go.dev/google.golang.org/genproto
-latest_known_version: v0.0.0-20261202194610-22e8acf14972
+latest_known_version: v0.0.0-20261208174415-ec42e8b014cb
 latest_known_version_source: https://proxy.golang.org/google.golang.org/genproto/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-04
 applicability:
   value: applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: Hyper is a Rust library for building HTTP clients and servers.
 description_source: https://crates.io/api/v1/crates/hyper
-latest_known_version: 1.13.0
-latest_known_version_source: https://crates.io/api/v1/crates/hyper
-latest_known_version_checked: 2026-12-04
+latest_known_version: 1.13.1
+latest_known_version_source: https://index.crates.io/hy/pe/hyper
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-04
 applicability:
   value: applicable

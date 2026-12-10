@@ -2,9 +2,9 @@
 schema_version: 3
 description: The Node.js HTTP module provides HTTP clients and servers.
 description_source: https://nodejs.org/api/http.html
-latest_known_version: v26.14.0
+latest_known_version: v26.15.0
 latest_known_version_source: https://nodejs.org/dist/index.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-04
 applicability:
   value: applicable

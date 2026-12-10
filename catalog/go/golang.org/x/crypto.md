@@ -2,9 +2,9 @@
 schema_version: 3
 description: This module provides Go packages for common cryptographic operations.
 description_source: https://pkg.go.dev/golang.org/x/crypto
-latest_known_version: v0.60.0
+latest_known_version: v0.61.0
 latest_known_version_source: https://proxy.golang.org/golang.org/x/crypto/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -94,8 +94,7 @@ scopes:
       - role: client
         capability: signatures
         status: pq-opt-in
-        note: The SSH subpackage supports ML-DSA with explicitly provisioned credentials on Go 1.27 or later. The default preferences put classical keys
-          first.
+        note: The SSH subpackage supports ML-DSA with explicitly provisioned credentials on Go 1.27 or later. The default preferences put classical keys first.
         basis: primary
         since_version: v0.58.0
         algorithm: ssh-mldsa-44, ssh-mldsa-65 and ssh-mldsa-87
@@ -113,8 +112,7 @@ scopes:
       - role: server
         capability: signatures
         status: pq-opt-in
-        note: The SSH subpackage supports ML-DSA with explicitly provisioned credentials on Go 1.27 or later. The default preferences put classical keys
-          first.
+        note: The SSH subpackage supports ML-DSA with explicitly provisioned credentials on Go 1.27 or later. The default preferences put classical keys first.
         basis: primary
         since_version: v0.58.0
         algorithm: ssh-mldsa-44, ssh-mldsa-65 and ssh-mldsa-87

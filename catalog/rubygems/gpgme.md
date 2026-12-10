@@ -2,9 +2,9 @@
 schema_version: 3
 description: Ruby-GPGME is a Ruby language binding of GPGME (GnuPG Made Easy).
 description_source: https://rubygems.org/api/v1/gems/gpgme.json
-latest_known_version: 2.1.1
+latest_known_version: 2.1.2
 latest_known_version_source: https://rubygems.org/api/v1/gems/gpgme.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

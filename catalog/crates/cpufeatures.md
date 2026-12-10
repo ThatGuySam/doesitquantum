@@ -2,9 +2,9 @@
 schema_version: 3
 description: Lightweight runtime CPU feature detection for aarch64, loongarch64.
 description_source: https://crates.io/api/v1/crates/cpufeatures
-latest_known_version: 0.3.1
-latest_known_version_source: https://crates.io/api/v1/crates/cpufeatures
-latest_known_version_checked: 2026-12-04
+latest_known_version: 0.3.2
+latest_known_version_source: https://index.crates.io/cp/uf/cpufeatures
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-04
 applicability:
   value: applicable

@@ -2,8 +2,8 @@
 schema_version: 3
 description: AWS SDK for JavaScript S3 Client for Node.js, Browser and React Native.
 description_source: https://registry.npmjs.org/@aws-sdk%2Fclient-s3/latest
-latest_known_version: 3.1187.0
-latest_known_version_source: https://registry.npmjs.org/@aws-sdk%2Fclient-s3/latest
+latest_known_version: 3.1188.0
+latest_known_version_source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/latest
 latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
@@ -79,8 +79,7 @@ scopes:
       - role: client
         capability: key_exchange
         status: unknown
-        note: The client uses Fetch in browsers and HTTPS in Node.js. Its transport-level key exchange and certificate authentication depend on the selected
-          runtime and peer.
+        note: The client uses Fetch in browsers and HTTPS in Node.js. Its transport-level key exchange and certificate authentication depend on the selected runtime and peer.
         source_refs:
           - key-exchange-1
     dependency_review:

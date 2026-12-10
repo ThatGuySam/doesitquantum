@@ -2,9 +2,9 @@
 schema_version: 3
 description: This Go module defines the data types used by the Kubernetes API.
 description_source: https://github.com/kubernetes/api
-latest_known_version: v0.37.3
+latest_known_version: v0.37.4
 latest_known_version_source: https://proxy.golang.org/k8s.io/api/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-04
 applicability:
   value: applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: Curb provides Ruby bindings for libcurl.
 description_source: https://rubygems.org/api/v1/gems/curb.json
-latest_known_version: 1.5.1
+latest_known_version: 1.6.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/curb.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -50,15 +50,13 @@ scope_sources:
     title: RubyGems publisher metadata for curb
     published: null
     accessed: '2026-12-03'
-    quote: Curb (probably CUrl-RuBy or something) provides Ruby-language bindings for the libcurl(3), a fully-featured client-side URL transfer library.
-      cURL and libcurl live at
+    quote: Curb (probably CUrl-RuBy or something) provides Ruby-language bindings for the libcurl(3), a fully-featured client-side URL transfer library. cURL and libcurl live at
     id: key-exchange-1
   - url: https://rubygems.org/api/v1/gems/curb.json
     title: RubyGems publisher metadata for curb
     published: null
     accessed: '2026-12-03'
-    quote: Curb (probably CUrl-RuBy or something) provides Ruby-language bindings for the libcurl(3), a fully-featured client-side URL transfer library.
-      cURL and libcurl live at
+    quote: Curb (probably CUrl-RuBy or something) provides Ruby-language bindings for the libcurl(3), a fully-featured client-side URL transfer library. cURL and libcurl live at
     id: signatures-1
 scopes:
   - id: tls

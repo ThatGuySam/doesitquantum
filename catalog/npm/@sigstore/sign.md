@@ -2,9 +2,9 @@
 schema_version: 3
 description: Sigstore signing library.
 description_source: https://registry.npmjs.org/@sigstore%2Fsign/latest
-latest_known_version: 5.1.1
-latest_known_version_source: https://registry.npmjs.org/@sigstore%2Fsign/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version: 5.1.2
+latest_known_version_source: https://registry.npmjs.org/%40sigstore%2Fsign/latest
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: This Rust crate searches for bytes or substrings in a byte sequence.
 description_source: https://crates.io/api/v1/crates/memchr
-latest_known_version: 2.8.3
-latest_known_version_source: https://crates.io/api/v1/crates/memchr
-latest_known_version_checked: 2026-12-04
+latest_known_version: 2.8.4
+latest_known_version_source: https://index.crates.io/me/mc/memchr
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-04
 applicability:
   value: applicable

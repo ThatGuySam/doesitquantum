@@ -2,9 +2,9 @@
 schema_version: 3
 description: Dropbear provides a lightweight SSH client and server.
 description_source: https://github.com/mkj/dropbear
-latest_known_version: DROPBEAR_2026.94
-latest_known_version_source: https://api.github.com/repos/mkj/dropbear/releases/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version: DROPBEAR_2026.95
+latest_known_version_source: https://github.com/mkj/dropbear/releases.atom
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -117,8 +117,7 @@ scopes:
       - role: server
         capability: signatures
         status: not-pq
-        note: The stock Dropbear SSH key utility documents classical private-key formats for the server and client. This rating covers SSH authentication
-          in the documented build.
+        note: The stock Dropbear SSH key utility documents classical private-key formats for the server and client. This rating covers SSH authentication in the documented build.
         source_refs:
           - signature-evidence-1
         basis: primary

@@ -2,9 +2,9 @@
 schema_version: 3
 description: Package ssh implements an SSH client and server.
 description_source: https://pkg.go.dev/golang.org/x/crypto/ssh
-latest_known_version: v0.60.0
+latest_known_version: v0.61.0
 latest_known_version_source: https://proxy.golang.org/golang.org/x/crypto/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

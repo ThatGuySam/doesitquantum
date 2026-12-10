@@ -2,9 +2,9 @@
 schema_version: 3
 description: This repository holds supplementary Go packages for text processing, many involving Unicode.
 description_source: https://pkg.go.dev/golang.org/x/text
-latest_known_version: v0.44.0
+latest_known_version: v0.45.0
 latest_known_version_source: https://proxy.golang.org/golang.org/x/text/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-04
 applicability:
   value: applicable

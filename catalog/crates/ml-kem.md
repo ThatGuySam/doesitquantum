@@ -2,9 +2,9 @@
 schema_version: 3
 description: This Rust crate implements the ML-KEM key encapsulation mechanism defined in FIPS 203.
 description_source: https://crates.io/api/v1/crates/ml-kem
-latest_known_version: 0.3.4
-latest_known_version_source: https://crates.io/api/v1/crates/ml-kem
-latest_known_version_checked: 2026-12-04
+latest_known_version: 0.3.7
+latest_known_version_source: https://index.crates.io/ml/-k/ml-kem
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

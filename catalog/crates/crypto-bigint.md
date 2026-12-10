@@ -2,9 +2,9 @@
 schema_version: 3
 description: This Rust library provides arbitrary-precision integer arithmetic for cryptographic software.
 description_source: https://crates.io/api/v1/crates/crypto-bigint
-latest_known_version: 0.7.11
-latest_known_version_source: https://crates.io/api/v1/crates/crypto-bigint
-latest_known_version_checked: 2026-12-04
+latest_known_version: 0.7.12
+latest_known_version_source: https://index.crates.io/cr/yp/crypto-bigint
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-04
 applicability:
   value: applicable

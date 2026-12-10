@@ -2,9 +2,9 @@
 schema_version: 3
 description: This repository holds supplementary Go image packages.
 description_source: https://pkg.go.dev/golang.org/x/image
-latest_known_version: v0.48.0
+latest_known_version: v0.49.0
 latest_known_version_source: https://proxy.golang.org/golang.org/x/image/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-04
 applicability:
   value: applicable

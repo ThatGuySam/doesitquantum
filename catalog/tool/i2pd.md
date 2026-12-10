@@ -2,9 +2,9 @@
 schema_version: 3
 description: i2pd is a C++ implementation of an I2P network router.
 description_source: https://github.com/PurpleI2P/i2pd/releases/tag/2.58.0
-latest_known_version: 3.0.0
-latest_known_version_source: https://api.github.com/repos/PurpleI2P/i2pd/releases/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version: 3.0.0.1
+latest_known_version_source: https://github.com/PurpleI2P/i2pd/releases.atom
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -73,8 +73,7 @@ scopes:
       - role: peer
         capability: key_exchange
         status: pq-default
-        note: The tunnel configuration includes both hybrid and classical destination encryption types. The peer and local crypto backend determine which
-          can be used.
+        note: The tunnel configuration includes both hybrid and classical destination encryption types. The peer and local crypto backend determine which can be used.
         basis: primary
         since_version: 2.58.0
         algorithm: ML-KEM-768 + X25519

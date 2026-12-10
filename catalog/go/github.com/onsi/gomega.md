@@ -2,9 +2,9 @@
 schema_version: 3
 description: Gomega is the Ginkgo BDD-style testing framework's preferred matcher library.
 description_source: https://pkg.go.dev/github.com/onsi/gomega
-latest_known_version: v1.44.0
+latest_known_version: v1.45.0
 latest_known_version_source: https://proxy.golang.org/github.com/onsi/gomega/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-04
 applicability:
   value: applicable

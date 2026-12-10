@@ -2,9 +2,9 @@
 schema_version: 3
 description: Firefox is Mozilla's web browser.
 description_source: https://firefox-admin-docs.mozilla.org/reference/policies/postquantumkeyagreementenabled/
-latest_known_version: 161.0.1
+latest_known_version: "162.0"
 latest_known_version_source: https://product-details.mozilla.org/1.0/firefox_versions.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

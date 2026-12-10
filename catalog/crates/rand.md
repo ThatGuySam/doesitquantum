@@ -2,9 +2,9 @@
 schema_version: 3
 description: Random number generators and other randomness functionality.
 description_source: https://crates.io/api/v1/crates/rand
-latest_known_version: 0.10.4
-latest_known_version_source: https://crates.io/api/v1/crates/rand
-latest_known_version_checked: 2026-12-04
+latest_known_version: 0.10.5
+latest_known_version_source: https://index.crates.io/ra/nd/rand
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-04
 applicability:
   value: applicable

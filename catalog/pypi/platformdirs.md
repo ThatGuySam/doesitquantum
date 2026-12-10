@@ -2,9 +2,9 @@
 schema_version: 3
 description: A small Python package for determining appropriate platform-specific dirs, e.g. a user data dir.
 description_source: https://pypi.org/pypi/platformdirs/json
-latest_known_version: 4.14.9
+latest_known_version: 4.14.10
 latest_known_version_source: https://pypi.org/pypi/platformdirs/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

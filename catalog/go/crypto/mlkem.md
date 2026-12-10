@@ -2,9 +2,9 @@
 schema_version: 3
 description: The Go standard library's crypto/mlkem package implements key encapsulation defined in FIPS 203.
 description_source: https://pkg.go.dev/crypto/mlkem
-latest_known_version: 1.27.4
+latest_known_version: 1.27.5
 latest_known_version_source: https://go.dev/dl/?mode=json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

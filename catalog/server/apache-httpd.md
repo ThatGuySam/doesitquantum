@@ -2,9 +2,9 @@
 schema_version: 3
 description: Apache HTTP Server serves websites and applications over HTTP.
 description_source: https://httpd.apache.org/
-latest_known_version: 2.4.71
+latest_known_version: 2.4.72
 latest_known_version_source: https://httpd.apache.org/download.cgi
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

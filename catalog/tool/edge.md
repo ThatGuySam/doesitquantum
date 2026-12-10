@@ -2,9 +2,9 @@
 schema_version: 3
 description: Microsoft Edge is a web browser.
 description_source: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-archive-stable-channel
-latest_known_version: 158.0.4370.33
+latest_known_version: 158.0.4370.61
 latest_known_version_source: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

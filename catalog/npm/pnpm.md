@@ -2,9 +2,9 @@
 schema_version: 3
 description: Fast, disk space efficient package manager.
 description_source: https://registry.npmjs.org/pnpm/latest
-latest_known_version: 12.26.0
+latest_known_version: 12.28.0
 latest_known_version_source: https://registry.npmjs.org/pnpm/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

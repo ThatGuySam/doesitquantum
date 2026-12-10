@@ -2,9 +2,9 @@
 schema_version: 3
 description: It also contains the golang.org/x/tools/gopls module, whose root package is a language-server protocol.
 description_source: https://pkg.go.dev/golang.org/x/tools
-latest_known_version: v0.53.0
+latest_known_version: v0.54.0
 latest_known_version_source: https://proxy.golang.org/golang.org/x/tools/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-04
 applicability:
   value: applicable

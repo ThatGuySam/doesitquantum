@@ -2,9 +2,9 @@
 schema_version: 3
 description: A small cross-platform library for retrieving random data from system source.
 description_source: https://crates.io/api/v1/crates/getrandom
-latest_known_version: 0.4.3
-latest_known_version_source: https://crates.io/api/v1/crates/getrandom
-latest_known_version_checked: 2026-12-04
+latest_known_version: 0.4.4
+latest_known_version_source: https://index.crates.io/ge/tr/getrandom
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-04
 applicability:
   value: applicable

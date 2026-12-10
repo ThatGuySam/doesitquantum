@@ -2,9 +2,9 @@
 schema_version: 3
 description: A pure Ruby implementation of the SFTP client protocol.
 description_source: https://rubygems.org/api/v1/gems/net-sftp.json
-latest_known_version: 4.2.0
+latest_known_version: 4.2.1
 latest_known_version_source: https://rubygems.org/api/v1/gems/net-sftp.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

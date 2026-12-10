@@ -2,9 +2,9 @@
 schema_version: 3
 description: "Warning: Packages here are experimental and unreliable."
 description_source: https://pkg.go.dev/golang.org/x/exp
-latest_known_version: v0.0.0-20261204195416-b0c589a68986
+latest_known_version: v0.0.0-20261206190424-7640f1e0f9bf
 latest_known_version_source: https://proxy.golang.org/golang.org/x/exp/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-04
 applicability:
   value: applicable

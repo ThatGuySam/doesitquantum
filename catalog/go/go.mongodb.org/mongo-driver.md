@@ -2,9 +2,9 @@
 schema_version: 3
 description: The MongoDB supported driver for Go.
 description_source: https://pkg.go.dev/go.mongodb.org/mongo-driver/v2
-latest_known_version: v2.10.1
+latest_known_version: v2.10.2
 latest_known_version_source: https://proxy.golang.org/go.mongodb.org/mongo-driver/v2/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

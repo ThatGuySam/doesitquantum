@@ -2,9 +2,9 @@
 schema_version: 3
 description: This repository holds supplemental Go packages for low-level interactions with the operating system.
 description_source: https://pkg.go.dev/golang.org/x/sys
-latest_known_version: v0.50.0
+latest_known_version: v0.51.0
 latest_known_version_source: https://proxy.golang.org/golang.org/x/sys/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

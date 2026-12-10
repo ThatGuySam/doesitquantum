@@ -2,9 +2,9 @@
 schema_version: 3
 description: Brace expansion as known from sh/bash.
 description_source: https://registry.npmjs.org/brace-expansion/latest
-latest_known_version: 5.1.2
+latest_known_version: 5.1.4
 latest_known_version_source: https://registry.npmjs.org/brace-expansion/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

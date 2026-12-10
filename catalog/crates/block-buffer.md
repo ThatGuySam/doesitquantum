@@ -2,9 +2,9 @@
 schema_version: 3
 description: Buffer types for block processing of data.
 description_source: https://crates.io/api/v1/crates/block-buffer
-latest_known_version: 0.12.1
-latest_known_version_source: https://crates.io/api/v1/crates/block-buffer
-latest_known_version_checked: 2026-12-04
+latest_known_version: 0.12.2
+latest_known_version_source: https://index.crates.io/bl/oc/block-buffer
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-04
 applicability:
   value: applicable

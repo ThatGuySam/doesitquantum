@@ -2,9 +2,9 @@
 schema_version: 3
 description: liboqs is a C library of cryptographic algorithms for key exchange and signatures.
 description_source: https://github.com/open-quantum-safe/liboqs
-latest_known_version: 0.16.0
-latest_known_version_source: https://api.github.com/repos/open-quantum-safe/liboqs/releases/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version: 0.17.0
+latest_known_version_source: https://github.com/open-quantum-safe/liboqs/releases.atom
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

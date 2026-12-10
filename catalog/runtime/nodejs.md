@@ -2,9 +2,9 @@
 schema_version: 3
 description: Node.js is a runtime for running JavaScript outside the browser.
 description_source: https://github.com/nodejs/node
-latest_known_version: v26.14.0
+latest_known_version: v26.15.0
 latest_known_version_source: https://nodejs.org/dist/index.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

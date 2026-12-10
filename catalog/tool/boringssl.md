@@ -2,9 +2,9 @@
 schema_version: 3
 description: BoringSSL is Google's fork of OpenSSL for use in its software.
 description_source: https://boringssl.googlesource.com/boringssl/
-latest_known_version: 0.20261105.0
-latest_known_version_source: https://api.github.com/repos/google/boringssl/releases/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version: 0.20261208.0
+latest_known_version_source: https://github.com/google/boringssl/releases.atom
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: applicable

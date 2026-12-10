@@ -2,9 +2,9 @@
 schema_version: 3
 description: Mime-types-data provides a registry for information about MIME media type definitions.
 description_source: https://rubygems.org/api/v1/gems/mime-types-data.json
-latest_known_version: 3.2026.1202
+latest_known_version: 3.2026.1209
 latest_known_version_source: https://rubygems.org/api/v1/gems/mime-types-data.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

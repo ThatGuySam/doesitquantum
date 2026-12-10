@@ -2,9 +2,9 @@
 schema_version: 3
 description: The godoc documentation outlines Ginkgo's API.
 description_source: https://pkg.go.dev/github.com/onsi/ginkgo/v2
-latest_known_version: v2.35.0
+latest_known_version: v2.36.0
 latest_known_version_source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-04
 applicability:
   value: applicable

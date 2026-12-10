@@ -2,9 +2,9 @@
 schema_version: 3
 description: Implements JMESPath for Ruby.
 description_source: https://rubygems.org/api/v1/gems/jmespath.json
-latest_known_version: 1.6.2
+latest_known_version: 1.7.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/jmespath.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-03
 applicability:
   value: not-applicable
