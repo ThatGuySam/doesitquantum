@@ -1,0 +1,7 @@
+[
+  {"key":"crates/reqwest","tier":0.5,"reason":"Rust HTTP client that delegates TLS to a selected backend."},
+  {"key":"go/crypto/tls","tier":0.5,"reason":"Go standard-library TLS implementation used by clients and servers."},
+  {"key":"npm/axios","tier":0.5,"reason":"JavaScript HTTP client used by browser and server applications."},
+  {"key":"pypi/requests","tier":0.5,"reason":"Python HTTP client used by scripts and applications."},
+  {"key":"rubygems/net-http","tier":0.5,"reason":"Ruby HTTP client and HTTPS integration point."}
+]
