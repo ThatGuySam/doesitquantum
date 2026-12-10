@@ -14,13 +14,29 @@ export function goModuleUrl(name: string) {
   return `https://proxy.golang.org/${name.split("/").map(goEscape).join("/")}`
 }
 
-export const goLatest: ReleaseSource = (client, name) => client.get(
-  `${goModuleUrl(name)}/@latest`,
-  (body) => {
-    const row = record(JSON.parse(body))
-    return release(row.Version, sourceMetadata(undefined, undefined, isRecord(row.Origin) ? row.Origin.URL : undefined))
-  },
-)
+export const goLatest: ReleaseSource = async (client, name) => {
+  const latest = await client.get(
+    `${goModuleUrl(name)}/@latest`,
+    (body) => {
+      const row = record(JSON.parse(body))
+      return release(row.Version, sourceMetadata(undefined, undefined, isRecord(row.Origin) ? row.Origin.URL : undefined))
+    },
+  )
+  if ("error" in latest || latest.value.skipped) return latest
+  const manifest = await client.get(manifestUrl(name, latest.value.version), (body) => checkModule(body, name), "text/plain")
+  if ("error" in manifest) return manifest
+  return { ...latest, relatedEvidence: [manifest.evidence] }
+}
+
+function manifestUrl(name: string, version: string): string {
+  return `${goModuleUrl(name)}/@v/${encodeURIComponent(goEscape(version))}.mod`
+}
+
+function checkModule(body: string, name: string) {
+  const module = /^module[ \t]+(?:"([^"\n]+)"|([^\s"]+))/m.exec(body)
+  if (!matchesModule(module?.[1] ?? module?.[2], name)) throw new Error("Manifest does not match the requested Go module")
+  return body
+}
 
 function matchesModule(declared: string | undefined, requested: string): boolean {
   if (declared === requested) return true
@@ -33,10 +49,9 @@ function matchesModule(declared: string | undefined, requested: string): boolean
 }
 
 export const goDependencies: DependencySource = (client, name, version) => {
-  const url = `${goModuleUrl(name)}/@v/${encodeURIComponent(goEscape(version))}.mod`
+  const url = manifestUrl(name, version)
   return client.get(url, (body) => {
-    const module = /^module[ \t]+(?:"([^"\n]+)"|([^\s"]+))/m.exec(body)
-    if (!matchesModule(module?.[1] ?? module?.[2], name)) throw new Error("Manifest does not match the requested Go module")
+    checkModule(body, name)
     const requirements = [
       ...[...body.matchAll(/^require[ \t]+\([^\S\r\n]*\r?\n([\s\S]*?)^[ \t]*\)/gm)].flatMap((block) => (block[1] ?? "").split(/\r?\n/)),
       ...[...body.matchAll(/^require[ \t]+(?![ \t]*\()([^\r\n]+)$/gm)].map((line) => line[1] ?? ""),

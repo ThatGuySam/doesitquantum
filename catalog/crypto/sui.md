@@ -99,4 +99,4 @@ scopes:
 
 # Sui
 
-Sui's ordinary transaction authorization includes Ed25519, secp256k1 and secp256r1.
+Sui mainnet accepts optional ML-DSA-65 account signatures from protocol version 145. Ed25519 and ECDSA remain available for ordinary accounts.

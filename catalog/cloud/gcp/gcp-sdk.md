@@ -44,13 +44,13 @@ docs_title: "Post-quantum cryptography (PQC) support | Rust | Google Cloud Docum
 how_to_check: "Keep the default rustls aws-lc-rs provider or verify the replacement."
 effective: "standard releases from 2026-01-28"
 statements:
-  - url: "https://docs.cloud.google.com/rust/docs/post-quantum-cryptography"
-    title: "Post-quantum cryptography (PQC) support | Rust | Google Cloud Documentation"
-    publisher: "Google Cloud"
+  - url: https://docs.cloud.google.com/rust/docs/post-quantum-cryptography
+    title: Post-quantum cryptography (PQC) support | Rust | Google Cloud Documentation
+    publisher: Google Cloud
     published: null
-    accessed: "2026-12-04"
-    kind: "documentation"
-    quote: "The underlying TLS engine ( rustls with the default aws-lc-rs provider) automatically negotiates post-quantum key exchange when connecting to supported Google Cloud services."
+    accessed: 2026-12-09
+    kind: documentation
+    quote: automatically negotiates post-quantum key exchange when connecting to supported Google Cloud services.
 headline_scope: tls
 scope_sources:
   - url: https://docs.cloud.google.com/rust/docs/post-quantum-cryptography
@@ -111,4 +111,4 @@ Keep the default rustls aws-lc-rs provider or verify the replacement.
 
 ## Official statements
 
-- [Post-quantum cryptography &#40;PQC&#41; support &#124; Rust &#124; Google Cloud Documentation](<https://docs.cloud.google.com/rust/docs/post-quantum-cryptography>) · read 2026-12-04
+- [Post-quantum cryptography &#40;PQC&#41; support &#124; Rust &#124; Google Cloud Documentation](<https://docs.cloud.google.com/rust/docs/post-quantum-cryptography>) · read 2026-12-09

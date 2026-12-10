@@ -1,4 +1,4 @@
-import { isAppStoreEcosystem } from "./identity"
+import { isAppStoreEcosystem, normalizeProductName as normalize } from "./identity"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { type CatalogItem, entryKey } from "./markdown"
@@ -9,10 +9,6 @@ const RELEASE = /(?:\s+|[-_])(?:v(?:ersion\s*)?)?\d+(?:[.\-]\d+)*(?:\s+\d{2}H[12
 export function releaseName(name: string) {
   const match = RELEASE.exec(name)
   return match ? name.slice(0, match.index) : name
-}
-
-function normalize(name: string) {
-  return name.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()
 }
 
 export function registryCoordinate(ecosystem: string, id: string): string | null {

@@ -173,4 +173,4 @@ scopes:
     requirements: []
 ---
 
-Inspect the TLS context on each listener and upstream cluster.
+Envoy 1.40.0 and later offer X25519MLKEM768 hybrid key exchange by default on downstream and upstream TLS; PQ signatures remain unverified.

@@ -3,7 +3,7 @@ import type { Evidence, RunDeps, SourceError } from "./types"
 const USER_AGENT = "DoesItQuantum-updater/1.0 (+https://doesitquantum.com)"
 const TIMEOUT_MS = 15_000
 const MAX_INLINE_RETRY_MS = 30_000
-const MAX_BODY_BYTES = 20_000_000
+const MAX_BODY_BYTES = 4_000_000
 const GAPS: Record<string, number> = {
   "registry.npmjs.org": 100, "index.crates.io": 100, "crates.io": 1000,
   "pypi.org": 250, "rubygems.org": 150, "proxy.golang.org": 100,
@@ -12,7 +12,7 @@ const GAPS: Record<string, number> = {
 }
 
 export type SourceResult<T> =
-  | { value: T; evidence: Evidence }
+  | { value: T; evidence: Evidence; relatedEvidence?: Evidence[] }
   | { error: SourceError }
 
 type HostState = { tail: Promise<unknown>; nextAt: number; failures: number }
@@ -28,7 +28,9 @@ export async function sha256(body: Uint8Array<ArrayBuffer>): Promise<string> {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("")
 }
 
-async function readBytes(response: Response): Promise<Uint8Array<ArrayBuffer>> {
+class BodyLimitError extends Error {}
+
+async function readBytes(response: Response, limit: number): Promise<Uint8Array<ArrayBuffer>> {
   if (!response.body) throw new Error("Response has no body")
   const reader = response.body.getReader()
   try {
@@ -38,9 +40,9 @@ async function readBytes(response: Response): Promise<Uint8Array<ArrayBuffer>> {
       const { value, done } = await reader.read()
       if (done) break
       length += value.byteLength
-      if (length > MAX_BODY_BYTES) {
-        await reader.cancel()
-        throw new Error(`Response exceeds ${MAX_BODY_BYTES} bytes`)
+      if (length > limit) {
+        await reader.cancel().catch(() => {})
+        throw new BodyLimitError(`Response exceeds ${limit} bytes`)
       }
       chunks.push(value)
     }
@@ -68,20 +70,21 @@ export class HttpClient {
     this.wait = deps.wait ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms)))
   }
 
-  get<T>(input: string, read: (body: string) => T, accept = "application/json", headers?: Record<string, string>): Promise<SourceResult<T>> {
+  get<T>(input: string, read: (body: string) => T, accept = "application/json", headers?: Record<string, string>,
+    limit = MAX_BODY_BYTES): Promise<SourceResult<T>> {
     const url = new URL(input)
     if (url.protocol !== "https:" || url.username || url.password || url.port) {
       throw new Error("Source requests require a plain HTTPS URL")
     }
     const host = url.hostname
     const state = this.hosts.get(host) ?? { tail: Promise.resolve(), nextAt: 0, failures: 0 }
-    const result = state.tail.then(() => this.request(url, state, read, accept, headers))
+    const result = state.tail.then(() => this.request(url, state, read, accept, headers, limit))
     state.tail = result.catch(() => {})
     this.hosts.set(host, state)
     return result
   }
 
-  private async fetchBody(url: URL, accept: string, state: HostState, headers?: Record<string, string>) {
+  private async fetchBody(url: URL, accept: string, state: HostState, headers: Record<string, string> | undefined, limit: number) {
     if (this.active >= 4) await new Promise<void>((resolve) => this.waiting.push(resolve))
     else this.active++
     try {
@@ -90,8 +93,8 @@ export class HttpClient {
         headers: { Accept: accept, "User-Agent": USER_AGENT, ...headers },
         redirect: "error", signal: AbortSignal.timeout(TIMEOUT_MS),
       })
-      const body = response.ok ? await readBytes(response) : undefined
-      if (!response.ok) await response.body?.cancel()
+      const body = response.ok ? await readBytes(response, limit) : undefined
+      if (!response.ok) await response.body?.cancel().catch(() => {})
       return { status: response.status, retryAfter: response.headers.get("Retry-After"), body }
     } finally {
       const next = this.waiting.shift()
@@ -100,7 +103,8 @@ export class HttpClient {
     }
   }
 
-  private async request<T>(url: URL, state: HostState, read: (body: string) => T, accept: string, headers?: Record<string, string>): Promise<SourceResult<T>> {
+  private async request<T>(url: URL, state: HostState, read: (body: string) => T, accept: string,
+    headers: Record<string, string> | undefined, limit: number): Promise<SourceResult<T>> {
     const host = url.hostname
     const failure = (status: number | null, message: string) => ({ error: { host, url: url.href, status, message } })
     if (state.failures >= 5) return failure(null, "Host circuit open after five consecutive failures")
@@ -114,7 +118,7 @@ export class HttpClient {
       status = null
       let body: Awaited<ReturnType<HttpClient["fetchBody"]>>["body"]
       try {
-        const response = await this.fetchBody(url, accept, state, headers)
+        const response = await this.fetchBody(url, accept, state, headers, limit)
         status = response.status
         body = response.body
         if (!body) {
@@ -130,6 +134,10 @@ export class HttpClient {
         }
       } catch (error) {
         message = error instanceof Error ? error.message : String(error)
+        if (error instanceof BodyLimitError) {
+          state.failures = 0
+          return failure(200, message)
+        }
       }
       if (!body) continue
       try {
@@ -142,7 +150,8 @@ export class HttpClient {
         break
       }
     }
-    state.failures++
+    if (status === null || status === 429 || status >= 500) state.failures++
+    else state.failures = 0
     return failure(status, message)
   }
 }

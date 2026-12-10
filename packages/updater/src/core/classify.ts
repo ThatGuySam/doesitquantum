@@ -23,7 +23,7 @@ export function classifyPackage({ name, description, keywords, dependencies }: {
   if (name.startsWith("@types/") || TYPES.test(text)) {
     return inapplicable("types-or-data-only", "Registry metadata identifies type declarations or stubs.")
   }
-  if (BUILD.test(identity) && !/^@babel\/runtime(?:-|$)/.test(name)) {
+  if (BUILD.test(name) && !/^@babel\/runtime(?:-|$)/.test(name)) {
     return inapplicable("build-time-only", "Registry metadata identifies a build or testing tool.")
   }
   if (DIRECT.test(identity)) return {

@@ -158,9 +158,13 @@ export function renderStatements(statements: NonNullable<Entry["statements"]>): 
 }
 
 /** Renders one entry with the same Markdown sections checked by the catalog loader. */
-export function renderEntry(entry: Entry, body = entry.summary): string {
+export function generatedEntrySections(entry: Entry): string {
   const credits = entry.list_credits ? `\n\n${renderListCredits(entry.list_credits)}` : ""
   const statements = entry.statements?.length ? `\n\n${renderStatements(entry.statements)}` : ""
+  return credits + statements
+}
+
+export function renderEntry(entry: Entry, body = entry.summary): string {
   const yaml = stringify(entry, { aliasDuplicateObjects: false, lineWidth: 0 })
-  return `---\n${yaml}---\n\n${body.trimEnd()}${credits}${statements}\n`
+  return `---\n${yaml}---\n\n${body.trimEnd()}${generatedEntrySections(entry)}\n`
 }

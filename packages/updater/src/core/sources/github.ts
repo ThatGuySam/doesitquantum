@@ -42,10 +42,12 @@ function atomTags(body: string): string[] {
   const feed = body.replace(/^\s*<\?xml[^?]*\?>\s*/, "").trim()
   if (!/^<feed(?:\s[^>]+)?>[\s\S]*<\/feed>$/.test(feed)) throw new Error("Expected a GitHub Atom feed")
   const entries = [...feed.matchAll(/<entry(?:\s[^>]*)?>([\s\S]*?)<\/entry>/g)]
-  return entries.map(([, content]) => {
-    const tag = /<id>tag:github\.com,2008:Repository\/\d+\/([^<]+)<\/id>/.exec(content ?? "")?.[1]
+  return entries.flatMap(([, content = ""]) => {
+    const title = /<title(?:\s[^>]*)?>([\s\S]*?)<\/title>/.exec(content)?.[1] ?? ""
+    if (/\b(?:nightly|canary|alpha|beta|dev(?:eloper)? channel|preview|pre[- ]?release|release candidate|rc\d*)\b/i.test(title)) return []
+    const tag = /<id>tag:github\.com,2008:Repository\/\d+\/([^<]+)<\/id>/.exec(content)?.[1]
     if (!tag) throw new Error("GitHub Atom entry is missing a release tag")
-    return decodeURIComponent(tag)
+    return [decodeURIComponent(tag)]
   })
 }
 

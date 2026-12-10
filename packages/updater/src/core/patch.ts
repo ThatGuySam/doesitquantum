@@ -1,5 +1,5 @@
-import { parseDocument } from "yaml"
-import { entryFile, entryKey, parseEntryFields } from "../../../../scripts/entry-text"
+import { isMap, isScalar, parseDocument, stringify } from "yaml"
+import { entryFile, entryKey, generatedEntrySections, parseEntryFields } from "../../../../scripts/entry-text"
 import { catalogKey } from "../../../../scripts/product"
 import { calendarDate, entryProblems, httpsUrl, isEntry, isRecord, isStatus, nonEmpty, type Entry } from "../../../../scripts/schema"
 import { renderNewEntry } from "./template"
@@ -44,9 +44,10 @@ export function readChange(line: string): Change {
   if (method.startsWith("agent:") && !isAgent(method)) throw new Error("Agent methods need a description")
   const base = { key, path, method, evidence }
   const changelog = readNote(value.changelog)
-  if (value.op === "set" && isRecord(value.fields) && Object.keys(value.fields).length &&
+  if (value.op === "set" && isRecord(value.fields) && (Object.keys(value.fields).length || typeof value.body === "string") &&
+    (value.body === undefined || typeof value.body === "string") &&
     (value.expect == null || isRecord(value.expect)) && changelog?.type !== "added") {
-    return { ...base, op: "set", expect: value.expect, fields: value.fields, changelog }
+    return { ...base, op: "set", expect: value.expect, fields: value.fields, body: value.body, changelog }
   }
   if (value.op === "add-entry" && changelog?.type === "added" &&
     (value.body == null || typeof value.body === "string")) {
@@ -83,8 +84,32 @@ function validateEntry(text: string, change: Change): Entry {
   return entry
 }
 
+function patchYaml(yaml: string, document: ReturnType<typeof parseDocument>, fields: [string, unknown][], newline: string): string {
+  const options = { lineWidth: 0, aliasDuplicateObjects: false }
+  const mapping = document.contents
+  if (!isMap(mapping) || mapping.flow) {
+    for (const [key, value] of fields) document.setIn([key], value)
+    return document.toString(options).replaceAll("\n", newline)
+  }
+  const edits = fields.map(([key, value]) => {
+    const pair = mapping.items.find(({ key: node }) => isScalar(node) && node.value === key)
+    const start = isScalar(pair?.key) ? pair.key.range?.[0] : undefined
+    const end = pair?.value && typeof pair.value === "object" && "range" in pair.value && Array.isArray(pair.value.range)
+      ? Number(pair.value.range[1]) : undefined
+    const rendered = stringify({ [key]: value }, options).replaceAll("\n", newline)
+    if (start === undefined || end === undefined) return { start: yaml.length, end: yaml.length, rendered }
+    const lineEnd = yaml[end - 1] === "\n" ? end : yaml.indexOf("\n", end) + 1 || yaml.length
+    return { start, end: lineEnd, rendered }
+  })
+  for (const { start, end, rendered } of edits.reverse().sort((a, b) => b.start - a.start)) {
+    yaml = yaml.slice(0, start) + rendered + yaml.slice(end)
+  }
+  return yaml
+}
+
 function patchEntry(text: string, change: SetChange): PatchResult {
   const before = validateEntry(text, change)
+  if (change.body !== undefined && !isAgent(change.method)) throw new Error("Markdown body edits require an agent method")
   for (const key of Object.keys(change.fields)) {
     if (["__proto__", "prototype", "constructor", "<<"].includes(key) ||
       (!isAgent(change.method) && !AUTOMATED_FIELDS.has(key))) throw new Error(`Field is not editable by ${change.method}: ${key}`)
@@ -95,14 +120,24 @@ function patchEntry(text: string, change: SetChange): PatchResult {
   const current: unknown = document.toJS({ maxAliasCount: 0 })
   if (!isRecord(current)) throw new Error("Expected YAML mapping")
   const fields = Object.entries(change.fields).filter(([key, value]) => !sameValue(current[key], value))
-  if (!fields.length) return { state: "unchanged" }
-  if (Object.entries(change.expect ?? {}).some(([key, value]) =>
-    !sameValue(key === "dependencies" ? current[key] ?? null : current[key], value))) return { state: "stale" }
-  for (const [key, value] of fields) document.setIn([key], value)
   const newline = text.startsWith("---\r\n") ? "\r\n" : "\n"
-  const yaml = document.toString({ lineWidth: 0 }).replaceAll("\n", newline)
-  const next = `---${newline}${yaml}${front[0].slice(3 + newline.length + front[1].length)}${text.slice(front[0].length)}`
+  const yaml = fields.length ? patchYaml(front[1], document, fields, newline) : front[1]
+  const prefix = front[0].replace(front[1], () => yaml)
+  const previousBody = text.slice(front[0].length)
+  let next = prefix + previousBody
   const entry = validateEntry(next, change)
+  const oldSections = generatedEntrySections(before)
+  const newSections = generatedEntrySections(entry)
+  if (change.body !== undefined || oldSections !== newSections) {
+    const body = previousBody.replaceAll("\r\n", "\n").trimEnd()
+    const prose = body.endsWith(oldSections) && oldSections ? body.slice(0, -oldSections.length) : body
+    const rendered = `\n${(change.body ?? prose).replaceAll("\r\n", "\n").trim()}${newSections}\n`
+    next = prefix + rendered.replaceAll("\n", newline)
+  }
+  if (next === text) return { state: "unchanged" }
+  if (Object.entries(change.expect ?? {}).some(([key, value]) =>
+    !sameValue(Object.hasOwn(current, key) ? current[key] : null, value))) return { state: "stale" }
+  if (new TextEncoder().encode(next).byteLength > 256 * 1024) throw new Error("Entry exceeds 256 KiB")
   const note = change.changelog
   for (const capability of ["key_exchange", "signatures"] as const) {
     const from = before[capability].status

@@ -21,3 +21,7 @@ export function isCatalogId(id: unknown, ecosystem: unknown): id is string {
 export function isAppStoreEcosystem(ecosystem: string): boolean {
   return ecosystem === "ios-apps" || ecosystem === "mac-apps"
 }
+
+export function normalizeProductName(name: string): string {
+  return name.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()
+}

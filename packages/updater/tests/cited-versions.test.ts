@@ -3,6 +3,7 @@ import { entryFile, entryKey, parseEntryFields } from "../../../scripts/entry-te
 import { updateVersions, versionTarget } from "../src/core/commands/versions"
 import { encodeChanges, type CatalogInput } from "../src/core/types"
 import fixtures from "./fixtures/cited-versions.json"
+import qa from "./fixtures/qa-releases.json"
 
 const date = "2026-12-09"
 const base = parseEntryFields(await Bun.file(new URL("./fixtures/catalog/npm/axios.md", import.meta.url)).text()).entry
@@ -67,6 +68,16 @@ test("uses GitHub releases API after an Atom error only with an explicit token",
   expect(authenticated.changes).toMatchObject([{
     method: "github-releases-api", fields: { latest_known_version: "OTP-29.2", latest_known_version_source: fixture.url },
   }])
+})
+
+test("reads Brave stable releases even when Nightly and Beta tags have higher version numbers", async () => {
+  const { url, body, retrieved_at } = qa.brave
+  const result = await updateVersions({ date, catalog: [item("brave", "tool", "v1.100.62", url)] }, {
+    now: () => Date.parse(retrieved_at),
+    fetch: async () => new Response(body),
+  })
+  expect(result.errors).toEqual([])
+  expect(result.changes).toMatchObject([{ fields: { latest_known_version: "v1.101.64" } }])
 })
 
 test.each([

@@ -51,13 +51,13 @@ how_to_check: "Check that cloudflared is 2026.5.0 or later if it may use HTTP/2,
 docs_url: "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/"
 docs_title: "Tunnel run parameters · Cloudflare One docs"
 statements:
-  - url: "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/"
-    title: "Tunnel run parameters · Cloudflare One docs"
-    publisher: "Cloudflare"
+  - url: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/
+    title: Tunnel run parameters · Cloudflare One docs
+    publisher: Cloudflare
     published: null
-    accessed: "2026-12-03"
-    kind: "documentation"
-    quote: "By default, Cloudflare Tunnel connections over quic are encrypted using post-quantum cryptography (PQC) but will fall back to non-PQ if there are issues connecting."
+    accessed: 2026-12-09
+    kind: documentation
+    quote: By default, Cloudflare Tunnel connections are encrypted using post-quantum cryptography (PQC) but will fall back to non-PQ if there are issues connecting.
 headline_scope: quic
 scope_sources:
   - url: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/
@@ -170,8 +170,8 @@ scopes:
     requirements: []
 ---
 
-Use QUIC and set --post-quantum if classical fallback is unacceptable.
+PQ key agreement is the default over QUIC, and over HTTP/2 from cloudflared 2026.5.0. Set --post-quantum if classical fallback is unacceptable.
 
 ## Official statements
 
-- [Tunnel run parameters · Cloudflare One docs](<https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/>) · read 2026-12-03
+- [Tunnel run parameters · Cloudflare One docs](<https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/>) · read 2026-12-09

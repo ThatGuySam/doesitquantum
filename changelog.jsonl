@@ -2454,3 +2454,9 @@
 {"date":"2026-12-09","type":"added","ecosystem":"go","id":"k8s.io/code-generator","summary":"Add from the Shape of Go dependents ranking."}
 {"date":"2026-12-09","type":"added","ecosystem":"go","id":"k8s.io/component-base","summary":"Add from the Shape of Go dependents ranking."}
 {"date":"2026-12-09","type":"added","ecosystem":"go","id":"k8s.io/kube-openapi","summary":"Add from the Shape of Go dependents ranking."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"cloudflare-tunnel","summary":"Sync entry prose and the published record with reviewed evidence."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"gcp-sdk","summary":"Sync entry prose and the published record with reviewed evidence."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"cloud","id":"vercel","summary":"Sync entry prose and the published record with reviewed evidence."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"crypto","id":"sui","summary":"Sync entry prose and the published record with reviewed evidence."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"server","id":"envoy","summary":"Sync entry prose and the published record with reviewed evidence."}
+{"date":"2026-12-09","type":"corrected","ecosystem":"vpn","id":"strongswan","summary":"Sync entry prose and the published record with reviewed evidence."}

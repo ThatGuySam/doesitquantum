@@ -16,8 +16,13 @@ type CitedTarget =
 
 export function citedTarget(entry: Entry): CitedTarget | null {
   if (!CITED_ECOSYSTEMS.some((ecosystem) => ecosystem === entry.ecosystem)) return null
-  const url = URL.parse(entry.latest_known_version_source ?? "")
-  if (!url || url.protocol !== "https:" || url.username || url.password || url.port) return null
+  let url: URL
+  try {
+    url = new URL(entry.latest_known_version_source ?? "")
+  } catch {
+    return null
+  }
+  if (url.protocol !== "https:" || url.username || url.password || url.port) return null
 
   const repo = githubRepo(url)
   if (repo) {

@@ -1,7 +1,9 @@
 import { entryFile } from "../../../../../scripts/entry-text"
+import { normalizeProductName } from "../../../../../scripts/identity"
 import { catalogKey, plainSentence } from "../../../../../scripts/product"
 import { calendarDate, entryProblems, type Capability, type Entry } from "../../../../../scripts/schema"
 import { HttpClient } from "../http"
+import { normalizeKey } from "../map"
 import { APP_STORES, lookupApps, readAppChart, type AppleApp, type AppStore, type ChartApp } from "../sources/apple"
 import { compareText, type Evidence, type RunDeps, type RunInput, type RunResult } from "../types"
 
@@ -69,8 +71,11 @@ export async function discoverApps(input: RunInput<{ store: AppStore; country?: 
 
   const ecosystem = `${store}-apps`
   const existing = input.catalog.filter(({ entry }) => entry.ecosystem === ecosystem)
-  const occupied = new Set(existing.map(({ key }) => key))
+  const byKey = new Set(existing.map(({ key }) => key))
+  const occupied = new Set(byKey)
   const byTrack = new Map(existing.map(({ entry, key }) => [entry.registry, key]))
+  const byAlias = new Map(input.catalog.flatMap(({ entry, key }) => (entry.aliases ?? []).map((alias) => [normalizeKey(alias), key] as const)))
+  const byName = new Map(existing.map(({ entry, key }) => [normalizeProductName(entry.name), key]))
   const byBundle = new Map<string, string>()
   const method = "apple-app-store-chart"
   const items = chart.value.map((app) => {
@@ -78,7 +83,10 @@ export async function discoverApps(input: RunInput<{ store: AppStore; country?: 
     const observation = details.get(app.trackId)
     const bundle = app.bundleId ?? observation?.app.bundleId ?? null
     const row = { rank: app.rank, track_id: app.trackId, bundle_id: bundle, name: app.name, catalog_key: null as string | null }
-    const registered = byTrack.get(registry)
+    const bundleKey = bundle ? `${ecosystem}/${bundle.toLowerCase()}` : null
+    const registered = byTrack.get(registry) ?? byAlias.get(registry) ??
+      (bundleKey ? byAlias.get(bundleKey) ?? (byKey.has(bundleKey) ? bundleKey : null) : null) ??
+      byName.get(normalizeProductName(app.name))
     if (registered) {
       row.catalog_key = registered
       skipped.push({ key: registered, reason: "already cataloged" })
@@ -88,7 +96,7 @@ export async function discoverApps(input: RunInput<{ store: AppStore; country?: 
       skipped.push({ key: registry, reason: observation ? "Lookup disagrees with the chart bundle ID" : "Lookup did not return app metadata" })
       return row
     }
-    const known = byBundle.get(bundle)
+    const known = byBundle.get(bundle) ?? byName.get(normalizeProductName(app.name))
     if (known) {
       row.catalog_key = known
       skipped.push({ key: registry, reason: "bundle already proposed" })
@@ -112,6 +120,7 @@ export async function discoverApps(input: RunInput<{ store: AppStore; country?: 
       evidence: [chart.evidence, observation.evidence, APPLE_TLS_GUIDE] })
     occupied.add(key)
     byBundle.set(bundle, key)
+    byName.set(normalizeProductName(app.name), key)
     row.catalog_key = key
     return row
   })

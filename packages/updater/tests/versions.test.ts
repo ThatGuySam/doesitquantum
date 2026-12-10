@@ -4,6 +4,10 @@ import { updateVersions } from "../src/core/commands/versions"
 import { PACKAGE_ECOSYSTEMS, type PackageEcosystem } from "../src/core/map"
 import { encodeChanges, type CatalogInput } from "../src/core/types"
 import entries from "./fixtures/registry-versions.json"
+import manifests from "./fixtures/declared-dependencies.json"
+import qa from "./fixtures/qa-releases.json"
+
+const goManifest = Object.values(manifests).find(({ url }) => url.includes("/!proton!mail/go-crypto/"))!
 
 const date = "2026-12-09"
 const base = parseEntryFields(await Bun.file(new URL("./fixtures/catalog/npm/axios.md", import.meta.url)).text()).entry
@@ -20,10 +24,17 @@ test.each(PACKAGE_ECOSYSTEMS)("checks %s with recorded stable and prerelease met
   const preview = entries[`${ecosystem}-preview`]
   const version = versions[ecosystem]
   const target = item(ecosystem, recorded.name, "0.0.0")
+  let now = Date.parse(recorded.retrieved_at)
   const deps = {
-    now: () => Date.parse(recorded.retrieved_at),
+    now: () => now,
+    wait: async (ms: number) => { now += ms },
     fetch: async (url: URL | Request | string) => {
+      if (ecosystem === "go" && String(url) === goManifest.url) {
+        now = Date.parse(recorded.retrieved_at)
+        return new Response(goManifest.body)
+      }
       expect(String(url)).toBe(recorded.url)
+      now = Date.parse(recorded.retrieved_at)
       return new Response(recorded.body)
     },
   }
@@ -31,7 +42,8 @@ test.each(PACKAGE_ECOSYSTEMS)("checks %s with recorded stable and prerelease met
   expect(first.changes).toMatchObject([{
     key: target.key, op: "set", expect: { latest_known_version: "0.0.0" },
     fields: { latest_known_version: version, latest_known_version_source: recorded.url },
-    evidence: [{ url: recorded.url, retrieved_at: recorded.retrieved_at }],
+    evidence: [{ url: recorded.url, retrieved_at: recorded.retrieved_at },
+      ...(ecosystem === "go" ? [{ url: goManifest.url, retrieved_at: recorded.retrieved_at }] : [])],
   }])
   expect(first.changes[0]?.evidence[0]?.sha256).toMatch(/^[a-f0-9]{64}$/)
   expect(encodeChanges((await updateVersions({ catalog: [target], date }, deps)).changes)).toBe(encodeChanges(first.changes))
@@ -57,13 +69,14 @@ test.each(PACKAGE_ECOSYSTEMS)("retries a %s rate limit and respects Retry-After"
   const result = await updateVersions({ catalog: [item(ecosystem, recorded.name, "0.0.0")], date }, {
     now: () => now,
     wait: async (ms) => { delays.push(ms); now += ms },
-    fetch: async (_url, init) => {
+    fetch: async (url, init) => {
       expect(new Headers(init?.headers).get("User-Agent")).toContain("DoesItQuantum-updater/1.0")
+      if (ecosystem === "go" && String(url) === goManifest.url) return new Response(goManifest.body)
       attempts++
       return attempts === 1 ? new Response(null, { status: 429, headers: { "Retry-After": "2" } }) : new Response(recorded.body)
     },
   })
-  expect(delays).toEqual([2000])
+  expect(delays).toEqual(ecosystem === "go" ? [2000, 100] : [2000])
   expect(attempts).toBe(2)
   expect(result.changes).toHaveLength(1)
   expect(result.errors).toEqual([])
@@ -83,7 +96,7 @@ test("stops requesting a failed host while the other registries produce changes"
         attempts++
         throw new Error("Host unreachable")
       }
-      const fixture = Object.values(entries).find((entry) => entry.url === String(url))
+      const fixture = [...Object.values(entries), goManifest].find((entry) => entry.url === String(url))
       if (!fixture) throw new Error(`Unexpected fixture URL ${String(url)}`)
       return new Response(fixture.body)
     },
@@ -99,7 +112,7 @@ test("resumes a limited version run after its catalog key cursor", async () => {
   const deps = {
     now: () => Date.parse(entries.go.retrieved_at),
     fetch: async (url: URL | Request | string) => {
-      const fixture = Object.values(entries).find((entry) => entry.url === String(url))
+      const fixture = [...Object.values(entries), goManifest].find((entry) => entry.url === String(url))
       if (!fixture) throw new Error(`Unexpected fixture URL ${String(url)}`)
       return new Response(fixture.body)
     },
@@ -111,4 +124,32 @@ test("resumes a limited version run after its catalog key cursor", async () => {
   expect(next.changes).toHaveLength(2)
   expect(next.cursor).toBeNull()
   expect([...first.changes, ...next.changes].map(({ key }) => key)).toEqual(catalog.map(({ key }) => key).sort())
+})
+
+test("skips absent registry versions and can still read a scoped npm coordinate on the same host", async () => {
+  const { url, body, retrieved_at } = qa.scoped
+  const scoped = JSON.parse(body)
+  const missing = Array.from({ length: 6 }, (_, index) => item("npm", `@sample/missing-${index}`, "0.0.0"))
+  const result = await updateVersions({ catalog: [...missing, item("npm", scoped.name, "0.0.0")], date }, {
+    now: () => Date.parse(retrieved_at),
+    wait: async () => {},
+    fetch: async (request) => String(request) === url ? new Response(body) : new Response(null, { status: 404 }),
+  })
+  expect(result.skipped).toEqual(missing.map(({ key }) => ({ key, reason: "HTTP 404" })))
+  expect(result.changes).toMatchObject([{ key: `npm/${scoped.name}`, fields: { latest_known_version: scoped.version } }])
+})
+
+test("rejects @latest when the versioned Go manifest declares a successor module", async () => {
+  const { name, url, body, manifest, mod, retrieved_at } = qa["renamed-go"]
+  const result = await updateVersions({ catalog: [item("go", name, "v0.4.1")], date }, {
+    now: () => Date.parse(retrieved_at),
+    wait: async () => {},
+    fetch: async (request) => {
+      if (String(request) === url) return new Response(body)
+      expect(String(request)).toBe(manifest)
+      return new Response(mod)
+    },
+  })
+  expect(result.changes).toEqual([])
+  expect(result.errors).toMatchObject([{ url: manifest, message: "Manifest does not match the requested Go module" }])
 })

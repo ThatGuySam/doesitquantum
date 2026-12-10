@@ -27,6 +27,7 @@ export interface SetChange extends ChangeBase {
   op: "set"
   expect?: Record<string, unknown> | null
   fields: Record<string, unknown>
+  body?: string
   changelog?: ChangelogNote | null
 }
 

@@ -57,13 +57,16 @@ export async function updateVersions(input: RunInput<{ ecosystem?: string }>, de
       const { observation, errors } = target.kind === "registry"
         ? { observation: await registryLatest[target.ecosystem](client, target.name), errors: [] }
         : await citedLatest(client, target, item.entry.latest_known_version ?? null, deps.githubToken)
-      if ("error" in observation) return { errors: [...errors, observation.error] }
+      if ("error" in observation) return observation.error.status === 404
+        ? { skipped: { key: item.key, reason: "HTTP 404" }, errors: [...errors, observation.error] }
+        : { errors: [...errors, observation.error] }
       const { value, evidence } = observation
       const method = target.kind === "registry" ? METHODS[target.ecosystem]
         : target.kind === "github" && new URL(evidence.url).hostname === "api.github.com" ? "github-releases-api"
         : target.kind === "github" ? "github-releases-atom" : `${target.kind}-cited-release`
       const result = value.skipped ?? versionChange(item, value.version, input.date, method, evidence,
         target.kind === "github" ? githubVersionNumber : undefined)
+      if (typeof result !== "string" && observation.relatedEvidence) result.evidence.push(...observation.relatedEvidence)
       return typeof result === "string"
         ? { success: true, skipped: { key: item.key, reason: result }, errors }
         : { success: true, change: result, errors }

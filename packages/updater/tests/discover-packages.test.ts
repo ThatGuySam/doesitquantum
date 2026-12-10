@@ -74,6 +74,9 @@ test.each([
 })
 
 test("keeps a package eligible for review without a declaration or with an applicable runtime dependency", () => {
+  expect(classifyPackage({ name: "ky", description: "Tiny and elegant HTTP client",
+    keywords: ["fetch", "typescript", "http"], dependencies: [] }, new Set()).applicability.reason_code).toBe("unreviewed")
+  expect(classifyPackage({ name: "zod", keywords: ["typescript"] }, new Set()).applicability.reason_code).toBe("unreviewed")
   expect(classifyPackage({ name: "local-package" }, new Set()).applicability.reason_code).toBe("unreviewed")
   expect(classifyPackage({ name: "local-package", dependencies: [{
     target: "npm/axios", constraint: "1.22.0", usage: "runtime", source: "https://registry.npmjs.org/axios/1.22.0",

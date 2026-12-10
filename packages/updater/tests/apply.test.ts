@@ -59,6 +59,31 @@ test("keeps an independent change when a proposed entry introduces a duplicate",
   expect(result.files).not.toContain("catalog/pypi/other-axios.md")
 }))
 
+test("matches missing expect fields against null and preserves unrelated YAML bytes", () => withCatalog((root) => {
+  const original = legacy.replace(/^summary:.*$/m, "summary: >-\n  This paragraph has deliberately\n  wrapped lines.")
+  writeFileSync(join(root, path), original)
+  const change = { op: "set", key: "npm/axios", path, method: "fixture", evidence,
+    expect: { missing_key: null }, fields: { latest_known_version: "1.22.1" } }
+  const result = applyJsonl(root, JSON.stringify(change), { date, dryRun: false })
+  expect(result.results[0]?.status).toBe("applied")
+  const saved = readFileSync(join(root, path), "utf8")
+  expect(saved).toBe(original.replace(/^latest_known_version: 1\.22\.0$/m, "latest_known_version: 1.22.1"))
+}))
+
+test("updates agent prose and regenerates official statements idempotently", () => withCatalog((root) => {
+  const statement = { url: evidence[0]!.url, title: "Release announcement", publisher: "Axios",
+    kind: "release-notes", quote: "A recorded release announcement.", accessed: date, published: date }
+  const change = { op: "set", key: "npm/axios", path, method: "agent:review entry", evidence,
+    body: "Updated Markdown.", fields: { statements: [statement], statement_hosts: ["registry.npmjs.org"] } }
+  const before = applyJsonl(root, JSON.stringify({ ...change, method: "fixture" }), { date, dryRun: true })
+  expect(before.results[0]?.reason).toContain("agent method")
+  const report = applyJsonl(root, JSON.stringify(change), { date, dryRun: false })
+  expect(report.results[0]).toMatchObject({ status: "applied" })
+  const content = readFileSync(join(root, path), "utf8")
+  expect(content).toContain("Updated Markdown.\n\n## Official statements\n\n- [Release announcement]")
+  expect(applyJsonl(root, JSON.stringify(change), { date, dryRun: false }).files).toEqual([])
+}))
+
 test("applies a new entry once and de-duplicates sorted log rows", () => withCatalog((root) => {
   const original = parseEntryFields(legacy).entry
   const entry = { ...original, id: "new-fixture", name: "Distinct fixture", registry: "npm/new-fixture" }

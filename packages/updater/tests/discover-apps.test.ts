@@ -62,6 +62,19 @@ test("suffixes a case-only bundle collision with the track ID", async () => {
   expect(new Set(entries(result).map(({ key }) => key)).size).toBe(3)
 })
 
+test("links app ranks to entries recognized by alias, normalized name and bundle ID", async () => {
+  const input = { catalog: [], date, options: { store: "ios" as const } }
+  const [one, two, three] = entries(await discoverApps(input, replay("ios"))).map(({ entry }) => entry)
+  const catalog = [
+    { ...one!, id: "first-app", aliases: [entryKey(one!)], registry: undefined, name: "Existing app" },
+    { ...two!, id: "second-app", registry: undefined, name: `  ${two!.name.toUpperCase()}!  ` },
+    { ...three!, registry: undefined, name: "Old display name" },
+  ].map((entry) => ({ entry, key: entryKey(entry), path: entryFile(entry), text: "" }))
+  const result = await discoverApps({ ...input, catalog }, replay("ios"))
+  expect(entries(result)).toEqual([])
+  expect(result.skipped.map(({ key }) => key).sort()).toEqual(catalog.map(({ key }) => key).sort())
+})
+
 test("keeps Mac and iOS versions and chart memberships separate", async () => {
   const ios = await discoverApps({ catalog: [], date, options: { store: "ios" } }, replay("ios"))
   const catalog: CatalogInput[] = entries(ios).map(({ entry }) => ({
