@@ -40,6 +40,7 @@ summary: Not reviewed yet.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://play.google.com/store/apps/details?id=com.vizio.vue.launcher&hl=en_US&gl=US
+priority: high
 ---
 
 Not reviewed yet.

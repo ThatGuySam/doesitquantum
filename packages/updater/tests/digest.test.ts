@@ -90,3 +90,15 @@ test("recognizes legacy version-only notes and keeps declaration corrections dis
   ]) })
   expect(result.counts).toMatchObject({ versions: 2, corrections: 1 })
 })
+
+test("skips low-priority apps and obsolete app links while reporting removals", () => {
+  const result = generateDigest({ ...input, catalog: [{ key: "ios-apps/low", path: "catalog/ios-apps/low.md",
+    entry: { name: "Low priority", priority: "low" } as Entry }], changelog: jsonl([
+    { ...base, ecosystem: "ios-apps", id: "low", type: "added", summary: "Add low-priority app" },
+    { ...base, ecosystem: "ios-apps", id: "obsolete", type: "added", summary: "Add obsolete app" },
+    { ...base, ecosystem: "ios-apps", id: "obsolete", type: "removed", summary: "Retire obsolete app" },
+  ]) })
+  expect(result.counts).toMatchObject({ added: 0, removed: 1 })
+  expect(result.markdown).toContain("Retire obsolete app")
+  expect(result.markdown).not.toContain("https://doesitquantum.com/ios-apps/obsolete/")
+})

@@ -48,6 +48,7 @@ summary: Not reviewed yet.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9NZTWSQNTD0S?hl=en-US&gl=US
+priority: high
 ---
 
 The Telegram Desktop repository and official download page connect one source tree to Windows, Telegram Lite for Mac and Linux. Telegram for macOS and Unigram are distinct products.

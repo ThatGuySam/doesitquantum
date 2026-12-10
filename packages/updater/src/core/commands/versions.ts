@@ -35,6 +35,7 @@ export function versionChange(item: CatalogInput, version: string, date: string,
 }
 
 export function versionTarget(entry: Entry) {
+  if (entry.priority === "low") return null
   if (isPackageEcosystem(entry.ecosystem)) {
     const coordinate = packageCoordinate(entry)
     return coordinate ? { kind: "registry" as const, ...coordinate } : null

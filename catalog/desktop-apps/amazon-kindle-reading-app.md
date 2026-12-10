@@ -46,6 +46,7 @@ dependencies:
     usage: possible
     basis: inferred
     source: https://support.apple.com/en-us/122756
+priority: low
 ---
 
 Mac App Store distribution. The shared Apple ID returned iOS metadata, so the Mac build version requires its own source.

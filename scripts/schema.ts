@@ -1,5 +1,5 @@
 import { checkPlatformEvidence, checkSourcePlatforms, type Platform, type PlatformEvidence } from "./platforms"
-import { isCatalogId, matchesSegment, SLUG } from "./identity"
+import { isAppEcosystem, isCatalogId, matchesSegment, SLUG } from "./identity"
 import { checkScopes, type Scope } from "./assessment"
 import { checkApplicability, checkProduct, checkRegistryMetadata, type DependencyAssessment, type ProductFields } from "./product"
 
@@ -111,6 +111,7 @@ interface ListCredit {
 
 export interface Entry extends Partial<ProductFields> {
   schema_version?: 3
+  priority?: "high" | "low"
   dependency_assessment?: DependencyAssessment
   id: string
   name: string
@@ -470,6 +471,10 @@ export function entryProblems(value: unknown, { allowPendingSetup = false } = {}
   const kind = value.kind
   if (typeof kind !== "string" || !(KINDS as readonly string[]).includes(kind)) {
     problems.push(`kind: must be one of ${KINDS.join(", ")}`)
+  }
+  if (value.priority !== undefined && ((value.priority !== "high" && value.priority !== "low") ||
+    typeof value.ecosystem !== "string" || !isAppEcosystem(value.ecosystem) || kind !== "app")) {
+    problems.push("priority: expected high or low on an app entry")
   }
   if (value.vendor !== null && typeof value.vendor !== "string") problems.push("vendor: string or null")
   if (value.parent !== null && !isCatalogId(value.parent, value.ecosystem)) {

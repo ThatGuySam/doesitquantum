@@ -8,6 +8,7 @@ const ENTRY_KEYS = [
   "id",
   "name",
   "kind",
+  "priority",
   "ecosystem",
   "vendor",
   "parent",

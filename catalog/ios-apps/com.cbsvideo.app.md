@@ -46,6 +46,7 @@ dependencies:
     usage: possible
     basis: inferred
     source: https://support.apple.com/en-us/122756
+priority: low
 ---
 
 Not reviewed yet.

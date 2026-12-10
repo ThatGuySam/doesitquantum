@@ -40,6 +40,7 @@ summary: Not reviewed yet.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://play.google.com/store/apps/details?id=tv.pluto.android&hl=en_US&gl=US
+priority: low
 ---
 
 Not reviewed yet.

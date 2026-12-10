@@ -1,5 +1,6 @@
 import { parseChangelog } from "../../../../scripts/changes"
 import { parseFlags } from "../../../../scripts/flags"
+import { isAppEcosystem } from "../../../../scripts/identity"
 import { catalogKey } from "../../../../scripts/product"
 import { calendarDate, utcTimestamp } from "../../../../scripts/schema"
 import { readObservations } from "./observations"
@@ -83,6 +84,8 @@ export function generateDigest(input: DigestInputs) {
     !new Date(start).toJSON() || !new Date(end).toJSON()) throw new Error("Expected a valid digest range")
   const within = (time: number) => start < time && time <= end
   const byKey = new Map(catalog.map((item) => [item.key, item]))
+  const include = (key: string) => !isAppEcosystem(key.split("/", 1)[0] ?? "") ||
+    (byKey.has(key) && byKey.get(key)?.entry.priority !== "low")
   const named = (key: string): Inline => ({ label: byKey.get(key)?.entry.name ?? key, href: entryUrl(key) })
   const retainedLines = (text: string) => text.trimEnd().split("\n").map((line) => line.trimEnd())
   let dateOnly = false
@@ -97,7 +100,7 @@ export function generateDigest(input: DigestInputs) {
   const logLines = retainedLines(input.changelog)
   const changes = input.changelog.trim() ? parseChangelog(input.changelog).map((change, index) => ({
     ...change, key: `${change.ecosystem}/${change.id}`, time: timeFor(change.recorded_at, logLines[index]!, change.date),
-  })).filter(({ time }) => within(time)).sort((a, b) =>
+  })).filter(({ key, time, type }) => within(time) && (type === "removed" || include(key))).sort((a, b) =>
     b.time - a.time || compareText(a.key, b.key) || compareText(String(a.capability), String(b.capability)) ||
     compareText(a.summary, b.summary)) : []
   const lookup = (key: string, source?: string, capability?: unknown) => {
@@ -120,7 +123,7 @@ export function generateDigest(input: DigestInputs) {
     if (seenFlags.has(flag.id)) return []
     seenFlags.add(flag.id)
     const time = timeFor(flag.opened_at, flagLines[index]!, flag.opened)
-    return within(time) ? [{ ...flag, time }] : []
+    return within(time) && include(flag.key) ? [{ ...flag, time }] : []
   }).sort((a, b) => b.time - a.time || compareText(a.key, b.key) || compareText(a.id, b.id))
   const observations = input.observations.flatMap((log) => readObservations(log).filter((row) => within(Date.parse(row.observed_at))))
     .sort((a, b) => compareText(a.host, b.host) || compareText(a.observed_at, b.observed_at) || compareText(a.probe, b.probe))
@@ -163,7 +166,7 @@ export function generateDigest(input: DigestInputs) {
   ]] })
   if (observations.length) sections.push({ title: `TLS observations (${byHost.size} hostnames)`, rows: [...byHost].map(([host, rows]) => {
     const samples = rows.map(({ probe, outcome }) => `${probe} ${outcome}`).join(", ")
-    const keys = [...new Set(rows.flatMap(({ entries }) => entries))].sort(compareText)
+    const keys = [...new Set(rows.flatMap(({ entries }) => entries))].filter(include).sort(compareText)
     const row: Inline[] = [`${host} · ${samples}`]
     if (keys.length) row.push(" · ", ...keys.flatMap((key, index) => index ? [", ", named(key)] : [named(key)]))
     return row

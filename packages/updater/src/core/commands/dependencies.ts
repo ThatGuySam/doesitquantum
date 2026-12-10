@@ -8,6 +8,7 @@ import { registryDependencies } from "../sources/registries"
 import { compareText, type Evidence, type RunDeps, type RunInput, type RunResult, type SetChange } from "../types"
 
 export function dependencyTarget(entry: Entry, key: string) {
+  if (entry.priority === "low") return null
   const version = entry.latest_known_version
   const coordinate = entry.registry ? packageCoordinate(entry) : null
   if (coordinate && version) return { kind: "registry" as const, ...coordinate, version }

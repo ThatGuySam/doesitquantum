@@ -5,7 +5,7 @@ import { compareText } from "./types"
 const ENTRY_ORDER = [
   "schema_version", "description", "description_source", "latest_known_version",
   "latest_known_version_source", "latest_known_version_checked", "status_changed", "applicability",
-  "aliases", "registry", "distributions", "id", "name", "kind", "ecosystem", "vendor", "parent", "uses_public_key_crypto",
+  "aliases", "registry", "distributions", "id", "name", "kind", "priority", "ecosystem", "vendor", "parent", "uses_public_key_crypto",
   "key_exchange", "signatures", "summary", "last_verified", "confidence", "upstream_url",
   "headline_scope", "scope_sources", "scopes", "versions", "dependencies",
 ] as const satisfies readonly (keyof Entry)[]

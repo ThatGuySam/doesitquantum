@@ -268,12 +268,12 @@ function renderCurated(readme: string, items: CatalogItem[], flags?: OpenFlagInd
     const catalog = provider ? "[See products](docs/catalog/cloud.md)" : ""
     return `| ${name} | ${EMOJI[provider?.status ?? headline]} | ${catalog || EMOJI[keyExchange.status]} | ${catalog || EMOJI[signatures.status]} | ${concise(reason)} |`
   }
-  const apps = byScore.filter(({ entry }) => entry.kind === "app").sort((a, b) =>
+  const apps = byScore.filter(({ entry }) => entry.priority === "high").sort((a, b) =>
     scores.get(entryKey(b.entry))!.pop - scores.get(entryKey(a.entry))!.pop)
   const recent = (input.changes ?? []).toReversed().filter(({ type }) => type === "status")
     .sort((a, b) => String(b.date).localeCompare(String(a.date), "en")).flatMap((change) => {
       const item = byKey.get(`${change.ecosystem}/${change.id}`)
-      if (!item || !isStatus(change.from) || !isStatus(change.to)) return []
+      if (!item || item.entry.priority === "low" || !isStatus(change.from) || !isStatus(change.to)) return []
       const capability = change.capability === "key_exchange" ? "Key exchange" : "Signatures"
       return [`| ${change.date} | [${text(item.entry.name)}](${urlPath(item.path)}) | ${capability} | ${EMOJI[change.from]} → ${EMOJI[change.to]} | ${concise(String(change.summary), 100)} |`]
     }).slice(0, 15)
@@ -284,7 +284,7 @@ function renderCurated(readme: string, items: CatalogItem[], flags?: OpenFlagInd
     recent: fitRows(recent, README_BUDGETS.recent, "| Date | Entry | Capability | Change | Evidence update |\n| --- | --- | --- | --- | --- |"),
     algorithms: fitRows(byScore.filter(({ entry }) => ["standard", "protocol"].includes(entry.ecosystem)).map(row), README_BUDGETS.algorithms, TABLE_HEAD),
     apps: fitRows(apps.slice(0, 20).map(row), README_BUDGETS.apps, TABLE_HEAD),
-    infrastructure: fitRows(byScore.filter(({ entry }) => scores.get(entryKey(entry))!.crit > 0).map(row), README_BUDGETS.infrastructure, TABLE_HEAD),
+    infrastructure: fitRows(byScore.filter(({ entry }) => entry.priority !== "low" && scores.get(entryKey(entry))!.crit > 0).map(row), README_BUDGETS.infrastructure, TABLE_HEAD),
     packages: fitRows(byScore.filter(({ entry }) => chosen.has(entryKey(entry))).map(row), README_BUDGETS.packages, TABLE_HEAD),
     sitemap: fitRows(sitemap, README_BUDGETS.sitemap),
   }

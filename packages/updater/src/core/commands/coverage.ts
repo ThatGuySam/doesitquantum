@@ -5,10 +5,11 @@ import { versionTarget } from "./versions"
 type Command = "update versions" | "update dependencies" | "discover apps"
 
 export function catalogCoverage(catalog: CatalogInput[]) {
-  const counts = { entries: catalog.length, automated: 0, agent: 0 }
+  const eligible = catalog.filter(({ entry }) => entry.priority !== "low")
+  const counts = { entries: eligible.length, automated: 0, agent: 0 }
   const commands: Record<Command, number> = { "update versions": 0, "update dependencies": 0, "discover apps": 0 }
   const ecosystems = new Map<string, { entries: number; automated: number; agent: number }>()
-  const entries = catalog.toSorted((a, b) => compareText(a.key, b.key)).map(({ entry, key }) => {
+  const entries = eligible.sort((a, b) => compareText(a.key, b.key)).map(({ entry, key }) => {
     const available: Command[] = []
     if (versionTarget(entry)) available.push("update versions")
     if (dependencyTarget(entry, key)) available.push("update dependencies")

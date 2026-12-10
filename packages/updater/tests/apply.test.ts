@@ -113,8 +113,11 @@ test("guards removal and applies it only when surviving entries drop their depen
   const consumerKey = "npm/fixture-consumer"
   const consumerPath = `catalog/${consumerKey}.md`
   const original = parseEntryFields(legacy).entry
+  const dependencies = [{ target: "npm/axios", constraint: "^1.22.0", source: evidence[0]!.url, usage: "runtime" as const }]
+  const archived = { version: "1.0.0", released: null, source: evidence[0]!.url, key_exchange: original.key_exchange,
+    signatures: original.signatures, summary: "An older version of the fixture.", dependencies }
   const entry = { ...original, id: "fixture-consumer", name: "Fixture consumer", registry: consumerKey,
-    dependencies: [{ target: "npm/axios", constraint: "^1.22.0", source: evidence[0]!.url, usage: "runtime" as const }] }
+    dependencies, versions: [archived] }
   const add = encodeChanges([{ op: "add-entry", key: consumerKey, path: consumerPath, entry, method: "fixture", evidence,
     changelog: { type: "added", summary: "Add dependency fixture." } }])
   expect(applyJsonl(root, add, { date, dryRun: false }).results[0]?.status).toBe("applied")
@@ -127,8 +130,12 @@ test("guards removal and applies it only when surviving entries drop their depen
   const mismatched = { ...remove, key: consumerKey, expect: { key: consumerKey } }
   expect(applyJsonl(root, JSON.stringify(mismatched), { date, dryRun: false }).results[0]?.reason).toBe("stale")
   expect(applyJsonl(root, JSON.stringify(remove), { date, dryRun: false }).results[0]?.reason).toContain("fixture-consumer depends on npm/axios")
-  const batch = encodeChanges([remove, { op: "set", key: consumerKey, path: consumerPath,
-    fields: { dependencies: [] }, method: "fixture", evidence }])
+  const clearCurrent = { op: "set", key: consumerKey, path: consumerPath,
+    fields: { dependencies: [] }, method: "agent:review fixtures", evidence } as const
+  const stillReferenced = applyJsonl(root, encodeChanges([remove, clearCurrent]), { date, dryRun: true })
+  expect(stillReferenced.results[0]?.reason).toContain("fixture-consumer depends on npm/axios")
+  const batch = encodeChanges([remove, { ...clearCurrent,
+    fields: { dependencies: [], versions: [{ ...archived, dependencies: [] }] } }])
   const preview = applyJsonl(root, batch, { date, dryRun: true })
   expect(preview.results.map(({ status }) => status)).toEqual(["applied", "applied"])
   expect(readFileSync(join(root, path), "utf8")).toBe(legacy)

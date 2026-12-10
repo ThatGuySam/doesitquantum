@@ -42,7 +42,9 @@ function removedDependency(items: Iterable<CatalogInput>, removed: Iterable<Entr
   const targets = dependencyIndex([...removed])
   if (!targets.size) return
   for (const { entry, key } of items) {
-    const edge = entry.dependencies?.find(({ target }) => targets.has(target))
+    const edge = [entry, ...(entry.versions ?? [])]
+      .flatMap(({ dependencies }) => dependencies ?? [])
+      .find(({ target }) => targets.has(target))
     if (edge) return `${key} depends on ${edge.target}`
   }
 }

@@ -46,6 +46,7 @@ dependencies:
     usage: possible
     basis: inferred
     source: https://support.apple.com/en-us/122756
+priority: high
 ---
 
 This title appears on the Mac App Store chart. Apple Lookup returned iOS metadata for the chart ID. No Mac build version is recorded.

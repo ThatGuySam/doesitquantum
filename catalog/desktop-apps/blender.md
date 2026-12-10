@@ -48,6 +48,7 @@ summary: Not reviewed yet.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9PP3C07GTVRH?hl=en-US&gl=US
+priority: high
 ---
 
 The Blender project publishes one source tree and a Buildbot process for the Windows Store MSIX. Blender distributes macOS builds directly and publishes the Linux Snap.

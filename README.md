@@ -77,24 +77,24 @@ Find out which software, packages, operating systems, and cloud services use pos
 | --- | --- | --- | --- | --- |
 | [Muse from Meta](catalog/android-apps/com.facebook.aura.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 | [ChatGPT](catalog/desktop-apps/chatgpt.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [frenzy - friends only](catalog/ios-apps/com.fireapps.marquis.yapexperience.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Settings Home](catalog/android-apps/com.eet.settings.launcher.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 | [Claude](catalog/desktop-apps/claude.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 | [Muse from Meta](catalog/ios-apps/com.facebook.hatch.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 | [ChatGPT](catalog/android-apps/com.openai.chatgpt.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 | [WhatsApp &#40;Windows&#41;](catalog/desktop-apps/whatsapp-inc-whatsapp.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [TikTok Pro - Events](catalog/ios-apps/com.ss.iphone.ugc.tiktok.pro.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [TikTok Pro - Events](catalog/android-apps/com.ss.android.ugc.tiktok.pro.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Spotify](catalog/desktop-apps/spotify.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 | [ChatGPT](catalog/ios-apps/com.openai.chat.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 | [T-Life](catalog/android-apps/com.tmobile.tuesdays.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [TikTok](catalog/desktop-apps/tiktok.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Vinted: Pre-loved marketplace](catalog/ios-apps/lt.manodrabuziai.fr.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 | [Trump Accounts: Official App](catalog/android-apps/gov.trumpaccounts.goldeneagle.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Instagram](catalog/desktop-apps/instagram.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 | [Telegram Messenger](catalog/ios-apps/ph.telegra.telegraph.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 | [WhatsApp &#40;Android&#41;](catalog/android-apps/com.whatsapp.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Facebook](catalog/desktop-apps/facebook.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Trump Accounts: Official App](catalog/ios-apps/gov.trumpaccounts.release.goldeneagle.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [مبادرة وطن](catalog/android-apps/iq.gov.ur.mubadarat.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Windows Scan](catalog/desktop-apps/windows-scan.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Claude by Anthropic](catalog/ios-apps/com.anthropic.claude.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Apple Devices](catalog/desktop-apps/apple-devices.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Shop: Track, Pay, Discover](catalog/ios-apps/com.jadedlabs.arrive.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [HP](catalog/desktop-apps/hp.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Google Gemini](catalog/ios-apps/com.google.gemini.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Health100](catalog/ios-apps/com.health100.h100.app.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 
 <!-- END GENERATED: apps -->
 
@@ -143,10 +143,10 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [psycopg-binary](catalog/pypi/psycopg-binary.md) | ❓ | ❓ | ❓ | C optimisation package for psycopg 3 bundling libpq, which … |
 | [byebug](catalog/rubygems/byebug.md) | ❓ | ❓ | ❓ | Debugger that also offers a remote debugging server/client … |
 | [rubygems-update](catalog/rubygems/rubygems-update.md) | ❓ | ❓ | 🔶 | Check the recorded algorithm, minimum version and provider … |
-| [Network.framework / URLSession](catalog/tool/network-framework.md) | ✅ | ✅ | ❓ | Use Apple’s system networking APIs on the 26 releases. |
 | [net-ssh](catalog/rubygems/net-ssh.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [hf-xet](catalog/pypi/hf-xet.md) | ❓ | ❓ | ❓ | The package uploads and downloads data from Hugging Face Xe… |
 | [github.com/dgrijalva/jwt-go](catalog/go/github.com/dgrijalva/jwt-go.md) | ❌ | ➖ | ❌ | Check JWT signature algorithm selection where this dependen… |
+| [Network.framework / URLSession](catalog/tool/network-framework.md) | ✅ | ✅ | ❓ | Use Apple’s system networking APIs on the 26 releases. |
 | [oauthlib](catalog/pypi/oauthlib.md) | ❓ | ❓ | ❓ | The library implements OAuth protocol logic and request sig… |
 | [scikit-learn](catalog/pypi/scikit-learn.md) | ❓ | ❓ | ❓ | The dataset utilities can download data over HTTPS. |
 | [nix](catalog/crates/nix.md) | ❓ | ❓ | ❓ | The crate exposes POSIX socket operations, including connec… |
@@ -666,13 +666,13 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 <!-- BEGIN GENERATED: sitemap -->
 
 - [Algorithms and standards](docs/catalog/standard.md) · 21
-- [Android apps](docs/catalog/android-apps.md) · 100
+- [Android apps](docs/catalog/android-apps.md) · 64
 - [Cloud](docs/catalog/cloud.md) · 98
 - [Cryptocurrency](docs/catalog/crypto.md) · 84
-- [Desktop apps](docs/catalog/desktop-apps.md) · 169
+- [Desktop apps](docs/catalog/desktop-apps.md) · 94
 - [Docker Official Images](docs/catalog/docker-images.md) · 70
 - [Go](docs/catalog/go.md) · 289
-- [iPhone and iPad apps](docs/catalog/ios-apps.md) · 123
+- [iPhone and iPad apps](docs/catalog/ios-apps.md) · 98
 - [Messaging](docs/catalog/messaging.md) · 7
 - [npm](docs/catalog/npm.md) · 241
 - [Operating systems](docs/catalog/os.md) · 16

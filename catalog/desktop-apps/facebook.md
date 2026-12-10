@@ -40,6 +40,7 @@ summary: Not reviewed yet.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9WZDNCRFJ2WL?hl=en-US&gl=US
+priority: low
 ---
 
 Not reviewed yet.
