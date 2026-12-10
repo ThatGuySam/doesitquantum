@@ -5,11 +5,11 @@ description_source: https://pkg.go.dev/github.com/aws/aws-lambda-go
 latest_known_version: v1.55.1
 latest_known_version_source: https://proxy.golang.org/github.com/aws/aws-lambda-go/@latest
 latest_known_version_checked: 2026-12-09
-status_changed: 2026-12-09
+status_changed: 2026-12-10
 applicability:
-  value: applicable
-  reason_code: dependency
-  reason: Lambda runtime polls the local Lambda Runtime API over plain HTTP via net/http.
+  value: not-applicable
+  reason_code: local-only
+  reason: The Go Lambda runtime polls its local Runtime API over plain HTTP within the execution environment.
 aliases: []
 registry: go/github.com/aws/aws-lambda-go
 id: github.com/aws/aws-lambda-go
@@ -20,20 +20,30 @@ vendor: null
 parent: null
 uses_public_key_crypto: no
 key_exchange:
-  status: unknown
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
-  sources: []
+  sources:
+    - url: https://docs.aws.amazon.com/lambda/latest/dg/runtimes-api.html
+      title: go/github.com/aws/aws-lambda-go · upstream operation
+      published: null
+      accessed: 2026-12-10
+      quote: send response data back within the Lambda execution environment
 signatures:
-  status: unknown
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
-  sources: []
+  sources:
+    - url: https://docs.aws.amazon.com/lambda/latest/dg/runtimes-api.html
+      title: go/github.com/aws/aws-lambda-go · upstream operation
+      published: null
+      accessed: 2026-12-10
+      quote: send response data back within the Lambda execution environment
 summary: Lambda runtime polls the local Lambda Runtime API over plain HTTP via net/http.
-last_verified: 2026-12-09
-confidence: unverified
+last_verified: 2026-12-10
+confidence: primary
 upstream_url: https://github.com/aws/aws-lambda-go
 dependencies:
   - target: go/github.com/stretchr/testify

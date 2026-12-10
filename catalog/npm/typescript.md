@@ -145,6 +145,73 @@ signatures:
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-03"
 confidence: "primary"
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/microsoft/typescript-go/typescript/v7.0.2/internal/project/ata/ata.go
+    title: npm/typescript · upstream transport selection
+    published: null
+    accessed: 2026-12-10
+    quote: ti.host.NpmInstall(ti.typingsLocation, npmArgs)
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: No public-key cryptography in the package’s documented role.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Language-server automatic type acquisition
+    operation: tls
+    plane: data
+    applies_when: When TypeScript 7 language-server automatic type acquisition invokes npm to install typings and npm uses an HTTPS registry. The tsc compile command has a separate local scope.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: tool/npm
+        version_constraint: Documented conditional transport
+        applies_when: When TypeScript 7 language-server automatic type acquisition invokes npm to install typings and npm uses an HTTPS registry. The tsc compile command has a separate local scope.
+        feature: Language-server automatic type acquisition
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: tool/npm
+        version_constraint: Documented conditional transport
+        applies_when: When TypeScript 7 language-server automatic type acquisition invokes npm to install typings and npm uses an HTTPS registry. The tsc compile command has a separate local scope.
+        feature: Language-server automatic type acquisition
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 No public-key cryptography in the package’s documented role.

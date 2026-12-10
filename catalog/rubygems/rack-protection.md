@@ -7,9 +7,9 @@ latest_known_version_source: https://rubygems.org/api/v1/gems/rack-protection.js
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The Rack middleware checks requests and responses handed to it by the host application.
 aliases: []
 registry: rubygems/rack-protection
 dependencies:
@@ -36,29 +36,39 @@ vendor: "sinatra"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://rubygems.org/api/v1/gems/rack-protection.json"
-      title: "RubyGems publisher metadata for rack-protection"
+    - url: https://rubygems.org/api/v1/gems/rack-protection.json
+      title: RubyGems publisher metadata for rack-protection
       published: null
-      accessed: "2026-12-03"
-      quote: "Protect against typical web attacks, works with all Rack apps, including Rails"
+      accessed: 2026-12-03
+      quote: Protect against typical web attacks, works with all Rack apps, including Rails
+    - url: https://raw.githubusercontent.com/sinatra/sinatra/v4.2.2/rack-protection/README.md
+      title: rubygems/rack-protection · upstream operation
+      published: null
+      accessed: 2026-12-10
+      quote: This gem protects against typical web attacks.
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://rubygems.org/api/v1/gems/rack-protection.json"
-      title: "RubyGems publisher metadata for rack-protection"
+    - url: https://rubygems.org/api/v1/gems/rack-protection.json
+      title: RubyGems publisher metadata for rack-protection
       published: null
-      accessed: "2026-12-03"
-      quote: "Protect against typical web attacks, works with all Rack apps, including Rails"
+      accessed: 2026-12-03
+      quote: Protect against typical web attacks, works with all Rack apps, including Rails
+    - url: https://raw.githubusercontent.com/sinatra/sinatra/v4.2.2/rack-protection/README.md
+      title: rubygems/rack-protection · upstream operation
+      published: null
+      accessed: 2026-12-10
+      quote: This gem protects against typical web attacks.
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 

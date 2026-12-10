@@ -7,9 +7,9 @@ latest_known_version_source: https://proxy.golang.org/github.com/gorilla/handler
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The package wraps a caller’s HTTP handler with middleware and relies on the host server for connections.
 aliases: []
 registry: go/github.com/gorilla/handlers
 dependencies:
@@ -26,29 +26,39 @@ vendor: "gorilla"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://github.com/gorilla/handlers"
-      title: "gorilla/handlers repository description"
+    - url: https://github.com/gorilla/handlers
+      title: gorilla/handlers repository description
       published: null
-      accessed: "2026-12-03"
-      quote: "Package gorilla/handlers is a collection of useful middleware for Go HTTP services & web applications 🛃"
+      accessed: 2026-12-03
+      quote: Package gorilla/handlers is a collection of useful middleware for Go HTTP services & web applications 🛃
+    - url: https://raw.githubusercontent.com/gorilla/handlers/v1.5.2/README.md
+      title: go/github.com/gorilla/handlers · upstream operation
+      published: null
+      accessed: 2026-12-10
+      quote: Package handlers is a collection of handlers (aka "HTTP middleware")
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://github.com/gorilla/handlers"
-      title: "gorilla/handlers repository description"
+    - url: https://github.com/gorilla/handlers
+      title: gorilla/handlers repository description
       published: null
-      accessed: "2026-12-03"
-      quote: "Package gorilla/handlers is a collection of useful middleware for Go HTTP services & web applications 🛃"
+      accessed: 2026-12-03
+      quote: Package gorilla/handlers is a collection of useful middleware for Go HTTP services & web applications 🛃
+    - url: https://raw.githubusercontent.com/gorilla/handlers/v1.5.2/README.md
+      title: go/github.com/gorilla/handlers · upstream operation
+      published: null
+      accessed: 2026-12-10
+      quote: Package handlers is a collection of handlers (aka "HTTP middleware")
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 

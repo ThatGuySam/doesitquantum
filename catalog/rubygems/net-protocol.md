@@ -41,6 +41,81 @@ dependencies:
     usage: runtime
     source: https://rubygems.org/api/v2/rubygems/net-protocol/versions/0.4.0.json
     basis: declared
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/ruby/net-http/v0.10.0/lib/net/http.rb
+    title: rubygems/net-protocol · upstream transport selection
+    published: null
+    accessed: 2026-12-10
+    quote: s = OpenSSL::SSL::SSLSocket.new(s, @ssl_context)
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: The package supplies shared socket I/O and TLS helpers to network clients.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        source_refs: []
+      - role: client
+        capability: signatures
+        status: unknown
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: TLS socket passed by Net::HTTP
+    operation: tls
+    plane: data
+    applies_when: When Net::HTTP passes an OpenSSL SSL socket to the net-protocol connection helper. The installed OpenSSL version determines negotiation.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: rubygems/openssl
+        version_constraint: Documented conditional transport
+        applies_when: When Net::HTTP passes an OpenSSL SSL socket to the net-protocol connection helper. The installed OpenSSL version determines negotiation.
+        feature: TLS socket passed by Net::HTTP
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: rubygems/openssl
+        version_constraint: Documented conditional transport
+        applies_when: When Net::HTTP passes an OpenSSL SSL socket to the net-protocol connection helper. The installed OpenSSL version determines negotiation.
+        feature: TLS socket passed by Net::HTTP
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 The package supplies shared socket I/O and TLS helpers to network clients.

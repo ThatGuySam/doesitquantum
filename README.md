@@ -21,6 +21,12 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 | [h2 &#40;Python&#41;](catalog/pypi/h2.md) | Signatures | ❓ → ➖ | The package implements HTTP/2 frames and protocol state in memory for an embedding application. |
+| 2026-12-10 | [h2 &#40;Python&#41;](catalog/pypi/h2.md) | Key exchange | ❓ → ➖ | The package implements HTTP/2 frames and protocol state in memory for an embedding application. |
+| 2026-12-10 | [github.com/emicklei/go-restful/v3](catalog/go/github.com/emicklei/go-restful/v3.md) | Signatures | ❓ → ➖ | The container dispatches requests passed to it through the hosting application’s HTTP handler. |
+| 2026-12-10 | [github.com/emicklei/go-restful/v3](catalog/go/github.com/emicklei/go-restful/v3.md) | Key exchange | ❓ → ➖ | The container dispatches requests passed to it through the hosting application’s HTTP handler. |
+| 2026-12-10 | [github.com/aws/aws-lambda-go](catalog/go/github.com/aws/aws-lambda-go.md) | Signatures | ❓ → ➖ | The Go Lambda runtime polls its local Runtime API over plain HTTP within the execution environment. |
+| 2026-12-10 | [github.com/aws/aws-lambda-go](catalog/go/github.com/aws/aws-lambda-go.md) | Key exchange | ❓ → ➖ | The Go Lambda runtime polls its local Runtime API over plain HTTP within the execution environment. |
 | 2026-12-10 | [xmldsig](catalog/rubygems/xmldsig.md) | Signatures | ❓ → ❌ | xmldsig 0.7.0 documents RSA with SHA-256 for signing and verifying XML with a caller-supplied RSA k… |
 | 2026-12-10 | [Secure Transport](catalog/tool/secure-transport.md) | Signatures | ❓ → ❌ | Apple’s legacy Secure Transport implementation lists ECDHE suites using ECDSA or RSA authentication… |
 | 2026-12-10 | [pycryptodomex](catalog/pypi/pycryptodomex.md) | Signatures | ❓ → ❌ | The library exposes PKCS&#35;1 RSA, ECDSA and EdDSA signature APIs. Applications select the algorithm a… |
@@ -30,12 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-10 | [drb](catalog/rubygems/drb.md) | Key exchange | ❓ → 🔶 | DRb 2.3.0 documents configuring X25519MLKEM768 through a supplied OpenSSL context. |
 | 2026-12-10 | [Litecoin](catalog/crypto/litecoin.md) | Key exchange | ❓ → ➖ | Document the mainnet node transport or wallet-to-node handshake. |
 | 2026-12-10 | [Dogecoin](catalog/crypto/dogecoin.md) | Key exchange | ❓ → ➖ | Document the mainnet node transport or wallet-to-node handshake. |
-| 2026-12-10 | [Cardano](catalog/crypto/cardano.md) | Key exchange | ❓ → ➖ | Document the mainnet node transport or wallet-to-node handshake. |
-| 2026-12-10 | [Bitcoin Cash](catalog/crypto/bitcoin-cash.md) | Key exchange | ❓ → ➖ | Document the mainnet node transport or wallet-to-node handshake. |
-| 2026-12-10 | [Base](catalog/crypto/base.md) | Key exchange | ❓ → ❌ | Document the mainnet node transport or wallet-to-node handshake. |
-| 2026-12-10 | [Avalanche](catalog/crypto/avalanche.md) | Key exchange | ❓ → 🟠 | Document the mainnet node transport or wallet-to-node handshake. |
-| 2026-12-10 | [Mozilla Firefox](catalog/tool/firefox.md) | Signatures | ❓ → 🔶 | Mozilla documents post-quantum TLS authentication for deployments with private trust infrastructure. |
-| 2026-12-10 | [Telegram Messenger](catalog/ios-apps/ph.telegra.telegraph.md) | Key exchange | ❓ → ❌ | Telegram documents classical Diffie–Hellman for MTProto client-to-server authorization. |
 
 <!-- END GENERATED: recent -->
 
@@ -122,7 +122,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [google-auth](catalog/pypi/google-auth.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [dnspython](catalog/pypi/dnspython.md) | ❓ | ❓ | 🔶 | The package makes DNS queries over UDP, TCP, TLS, HTTPS and… |
 | [distlib](catalog/pypi/distlib.md) | 🟠 | 🟠 | ❓ | The package queries package indexes and can upload distribu… |
-| [h2 &#40;Python&#41;](catalog/pypi/h2.md) | ❓ | ❓ | ❓ | The package implements HTTP/2 using a transport provided by… |
 | [rustls-webpki](catalog/crates/rustls-webpki.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [github.com/go-sql-driver/mysql](catalog/go/github.com/go-sql-driver/mysql.md) | ❌ | ❌ | ❓ | Review the package’s key exchange and signature paths where… |
 | [ring](catalog/crates/ring.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
@@ -397,6 +396,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [bitcoinjs-lib](catalog/crypto/bitcoinjs-lib.md) | ❌ | ➖ | ❌ | The reviewed PSBT paths accept classical Bitcoin signatures… |
 | [ethers.js](catalog/crypto/ethers-js.md) | ❌ | ❌ | ❌ | The SigningKey and BaseWallet software signing paths. The l… |
 | [libsecp256k1](catalog/crypto/libsecp256k1.md) | ❌ | ❌ | ❌ | libsecp256k1 implements secp256k1 ECDSA and offers modules … |
+| [OpenZeppelin Contracts](catalog/crypto/openzep-contracts.md) | ❌ | ➖ | ❌ | The named verification helpers use classical schemes. Signa… |
 
 <!-- END GENERATED: infrastructure -->
 
@@ -474,7 +474,6 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [pycparser](catalog/pypi/pycparser.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [minitest](catalog/rubygems/minitest.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [filelock](catalog/pypi/filelock.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [h2 &#40;Python&#41;](catalog/pypi/h2.md) | ❓ | ❓ | ❓ | The package implements HTTP/2 using a transport provided by… |
 | [python-dateutil](catalog/pypi/python-dateutil.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [hashbrown](catalog/crates/hashbrown.md) | ➖ | ➖ | ➖ | The crate implements an in-memory hash table. |
 | [google.golang.org/grpc](catalog/go/google.golang.org/grpc.md) | 🔶 | 🔶 | ❓ | Check Go crypto/tls or configured transport credentials for… |
@@ -560,7 +559,8 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [cpufeatures](catalog/crates/cpufeatures.md) | ➖ | ➖ | ➖ | The crate queries CPU instruction-set features on the host. |
 | [bigdecimal](catalog/rubygems/bigdecimal.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [aws-sdk-core](catalog/rubygems/aws-sdk-core.md) | ❓ | ❓ | ❓ | Check Net::HTTP and Ruby OpenSSL for the effective algorith… |
-| [github.com/sirupsen/logrus](catalog/go/github.com/sirupsen/logrus.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [github.com/sirupsen/logrus](catalog/go/github.com/sirupsen/logrus.md) | ➖ | ➖ | ➖ | Logrus formats logs and passes them to a caller-selected wr… |
+| [multidict](catalog/pypi/multidict.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [debug](catalog/npm/debug.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [addressable](catalog/rubygems/addressable.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [aws-partitions](catalog/rubygems/aws-partitions.md) | ➖ | ➖ | ➖ | This product supplies types, interfaces or data for other s… |

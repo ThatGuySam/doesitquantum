@@ -7,9 +7,9 @@ latest_known_version_source: https://proxy.golang.org/github.com/awnumar/memguar
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: dependency
-  reason: A documented dependency provides network or public-key operations.
+  value: not-applicable
+  reason_code: symmetric-or-hash-only
+  reason: The enclave uses symmetric authenticated encryption for sensitive data held in memory.
 aliases: []
 registry: go/github.com/awnumar/memguard
 dependencies:
@@ -41,29 +41,39 @@ vendor: "awnumar"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://github.com/awnumar/memguard"
-      title: "awnumar/memguard repository description"
+    - url: https://github.com/awnumar/memguard
+      title: awnumar/memguard repository description
       published: null
-      accessed: "2026-12-03"
-      quote: "Software sandbox for storage of sensitive information in memory."
+      accessed: 2026-12-03
+      quote: Software sandbox for storage of sensitive information in memory.
+    - url: https://raw.githubusercontent.com/awnumar/memguard/v0.23.0/README.md
+      title: go/github.com/awnumar/memguard · upstream operation
+      published: null
+      accessed: 2026-12-10
+      quote: Sensitive data is encrypted and authenticated in memory with XSalsa20Poly1305.
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://github.com/awnumar/memguard"
-      title: "awnumar/memguard repository description"
+    - url: https://github.com/awnumar/memguard
+      title: awnumar/memguard repository description
       published: null
-      accessed: "2026-12-03"
-      quote: "Software sandbox for storage of sensitive information in memory."
+      accessed: 2026-12-03
+      quote: Software sandbox for storage of sensitive information in memory.
+    - url: https://raw.githubusercontent.com/awnumar/memguard/v0.23.0/README.md
+      title: go/github.com/awnumar/memguard · upstream operation
+      published: null
+      accessed: 2026-12-10
+      quote: Sensitive data is encrypted and authenticated in memory with XSalsa20Poly1305.
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 

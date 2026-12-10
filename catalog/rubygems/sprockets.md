@@ -7,9 +7,9 @@ latest_known_version_source: https://rubygems.org/api/v1/gems/sprockets.json
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The package compiles assets and exposes a Rack application for serving them through a separate server.
 aliases: []
 registry: rubygems/sprockets
 dependencies:
@@ -36,29 +36,39 @@ vendor: "rails"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://rubygems.org/api/v1/gems/sprockets.json"
-      title: "RubyGems publisher metadata for sprockets"
+    - url: https://rubygems.org/api/v1/gems/sprockets.json
+      title: RubyGems publisher metadata for sprockets
       published: null
-      accessed: "2026-12-03"
-      quote: "Sprockets is a Rack-based asset packaging system that concatenates and serves JavaScript, CoffeeScript, CSS, Sass, and SCSS."
+      accessed: 2026-12-03
+      quote: Sprockets is a Rack-based asset packaging system that concatenates and serves JavaScript, CoffeeScript, CSS, Sass, and SCSS.
+    - url: https://raw.githubusercontent.com/rails/sprockets/v4.4.1/README.md
+      title: rubygems/sprockets · upstream operation
+      published: null
+      accessed: 2026-12-10
+      quote: Sprockets is a Ruby library for compiling and serving web assets.
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://rubygems.org/api/v1/gems/sprockets.json"
-      title: "RubyGems publisher metadata for sprockets"
+    - url: https://rubygems.org/api/v1/gems/sprockets.json
+      title: RubyGems publisher metadata for sprockets
       published: null
-      accessed: "2026-12-03"
-      quote: "Sprockets is a Rack-based asset packaging system that concatenates and serves JavaScript, CoffeeScript, CSS, Sass, and SCSS."
+      accessed: 2026-12-03
+      quote: Sprockets is a Rack-based asset packaging system that concatenates and serves JavaScript, CoffeeScript, CSS, Sass, and SCSS.
+    - url: https://raw.githubusercontent.com/rails/sprockets/v4.4.1/README.md
+      title: rubygems/sprockets · upstream operation
+      published: null
+      accessed: 2026-12-10
+      quote: Sprockets is a Ruby library for compiling and serving web assets.
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 
