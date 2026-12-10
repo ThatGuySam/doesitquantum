@@ -70,7 +70,8 @@ export function dockerClient(deps: RunDeps): HttpClient {
     if (location.protocol !== "https:" || location.username || location.password || location.port ||
       !["production.cloudflare.docker.com", "docker-images-prod.6aa30f8b08e16409b46e0173d6de2f56.r2.cloudflarestorage.com",
         "production.cloudfront.docker.com"].includes(location.hostname)) throw new Error("Unrecognized Docker blob redirect")
-    return deps.fetch(location, { signal: init?.signal, redirect: "error" })
+    // One allowlisted hop only. A further redirect is returned as a non-ok response and refused.
+    return deps.fetch(location, { signal: init?.signal, redirect: "manual" })
   } })
 }
 

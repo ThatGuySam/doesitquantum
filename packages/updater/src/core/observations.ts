@@ -27,6 +27,8 @@ export interface TlsObservation {
 }
 
 export const DAY_MS = 86_400_000
+/** A scheduled run may start slightly before its slot, so a row can precede its run date by this much. */
+export const EARLY_START_MS = 5 * 60_000
 export const PROFILE_ORDER: readonly TlsProfile[] = ["pq-only", "classical-only", "preference"]
 
 export function probeHostname(host: unknown): host is string {
@@ -67,7 +69,7 @@ export function isObservation(value: unknown): value is TlsObservation {
     typeof value.observed_at !== "string" || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(value.observed_at) ||
     !Number.isFinite(Date.parse(value.observed_at)) || new Date(value.observed_at).toISOString() !== value.observed_at ||
     (value.run_date !== undefined && (!calendarDate(value.run_date) ||
-      value.run_date > value.observed_at.slice(0, 10) ||
+      Date.parse(value.observed_at) < Date.parse(value.run_date) - EARLY_START_MS ||
       Date.parse(value.observed_at) - Date.parse(value.run_date) >= 2 * DAY_MS)) ||
     (value.failure_stage !== undefined && (typeof value.failure_stage !== "string" ||
       !["resolve", "connect", "hello"].includes(value.failure_stage) ||

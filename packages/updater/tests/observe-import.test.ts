@@ -346,3 +346,12 @@ test("reads the observer with a redirect mode the Workers runtime accepts and re
   }
   expect((await run([], {}, workerd)).changes.map(({ op }) => op)).toEqual(["write-file"])
 })
+
+test("accepts a 00:00 slot that started up to five minutes early and refuses rows earlier than that", async () => {
+  const early = workerRun(10).map((row, index) => ({ ...row, run_date: day(10), observed_at: `${day(9)}T23:59:${30 + index * 2}.000Z` }))
+  const result = await run(early)
+  const append = result.changes.find((change) => change.op === "append-observations")
+  expect(append?.op === "append-observations" && append.observations.map(({ run_date }) => run_date)).toEqual([day(10), day(10), day(10)])
+  await expect(run(workerRun(10).map((row) => ({ ...row, run_date: day(10), observed_at: `${day(9)}T23:50:00.000Z` }))))
+    .rejects.toThrow()
+})

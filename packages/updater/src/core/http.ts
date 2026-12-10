@@ -110,7 +110,8 @@ export class HttpClient {
         headers: { Accept: accept, "User-Agent": USER_AGENT,
           ...(options.json ? { "Content-Type": "application/json" } : {}), ...headers },
         ...(options.json ? { method: "POST", body: JSON.stringify(options.json) } : {}),
-        redirect: "error", signal: AbortSignal.timeout(TIMEOUT_MS),
+        // Workers reject the "error" redirect mode. With "manual", a 3xx is not ok and fails like any other refusal.
+        redirect: "manual", signal: AbortSignal.timeout(TIMEOUT_MS),
       })
       const observe = options.observeStatus && (response.status === 200 || response.status === 404)
       const body = observe ? new Uint8Array(0) : response.ok ? await readBytes(response, limit) : undefined

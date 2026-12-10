@@ -1,5 +1,5 @@
 import { isRecord } from "../../../../../scripts/schema"
-import { DAY_MS, copyObservation, isObservation, isOptedOut, newObservations, observationPath, type TlsObservation } from "../observations"
+import { DAY_MS, EARLY_START_MS, copyObservation, isObservation, isOptedOut, newObservations, observationPath, type TlsObservation } from "../observations"
 import { PROBE_PORT } from "../probe-address"
 import { capStatusChanges, linkedEntries, seriesFlags, seriesStatusChanges } from "../tls-promotion"
 import {
@@ -96,7 +96,7 @@ export function vetImportedRow(row: unknown, reviewed: ReadonlySet<string>, now:
   if (time > now + IMPORT_LIMITS.futureMs) throw new Error("Imported row timestamp is in the future")
   const day = runDay(row)
   const sinceDay = time - Date.parse(day)
-  if (sinceDay < 0 || sinceDay >= DAY_MS + IMPORT_LIMITS.afterMidnightMs) {
+  if (sinceDay < -EARLY_START_MS || sinceDay >= DAY_MS + IMPORT_LIMITS.afterMidnightMs) {
     throw new Error("Imported row does not fall inside its claimed UTC day")
   }
   if (time < now - IMPORT_LIMITS.pastMs) return "stale"

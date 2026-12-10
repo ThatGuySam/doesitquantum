@@ -108,7 +108,7 @@ unknown keys or oversized values fail the run. It must name a reviewed host on
 port 443, come from a `cf-worker:XXX` vantage with a pinned 40-character
 updater revision, carry no catalog entries and no `completed_authenticated`
 kind, be no more than five minutes ahead, and fall inside its claimed UTC day
-(up to two hours past midnight). One host has at most six Worker rows per day,
+(from five minutes before it to two hours past midnight). One host has at most six Worker rows per day,
 within ten minutes. A run accepts at most 2,000 rows and opens at most 20 flags;
 the excess flags are summarized in one. Rows older than 45 days are skipped
 while the cursor advances. Rows for opted-out hosts are skipped. Appends are
@@ -124,7 +124,10 @@ CONTRIBUTING.md for the full rule.
 A Workflow can import `updateSignals`, `observeTls`, `parseObserveConfig`, `dohResolver` and
 `workerTlsConnect` from the updater. Pass `workerTlsConnect(connect, dohResolver(fetch), reviewedHosts)`
 with `connect` from `cloudflare:sockets` inside the scheduled handler. It refuses unreviewed names,
-ports other than 443 and any host with a non-public DNS answer, then dials the vetted address. Give the hourly TLS step the trigger's timestamp as
+ports other than 443 and any host with a non-public DNS answer, then dials the vetted address.
+Every core fetch uses `redirect: "manual"`, which the Workers runtime accepts, and treats a
+redirect response as a failure. The Docker blob source follows one hop to an allowlisted storage
+host. Give the hourly TLS step the trigger's timestamp as
 `scheduledAt` so queue delays use the intended UTC slot. Use a durable, atomic claim
 keyed by hostname and UTC date across retries and runners, and keep signal state in
 durable storage. Apply the emitted changes through the normal validation gates.
