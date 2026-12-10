@@ -1,0 +1,1814 @@
+{
+  "feed_url": "https://hugovk.dev/top-pypi-packages/top-pypi-packages-30-days.min.json",
+  "retrieved_at": "2026-12-10T02:02:13.492Z",
+  "sha256": "5090a5a79bba15ac545fa839446d021e968e69f9f6205dff5d4061df89793519",
+  "sources": [
+    {
+      "url": "https://hugovk.dev/top-pypi-packages/top-pypi-packages-30-days.min.json",
+      "retrieved_at": "2026-12-10T02:02:13.492Z",
+      "sha256": "d502e930718526669932733ad284d921e2bcd6b315148c810382a9d20113c9e0"
+    }
+  ],
+  "items": [
+    {
+      "rank": 1,
+      "name": "boto3",
+      "metric": "downloads_last_30_days",
+      "value": 2441414355
+    },
+    {
+      "rank": 2,
+      "name": "packaging",
+      "metric": "downloads_last_30_days",
+      "value": 1960895939
+    },
+    {
+      "rank": 3,
+      "name": "typing-extensions",
+      "metric": "downloads_last_30_days",
+      "value": 1796281977
+    },
+    {
+      "rank": 4,
+      "name": "certifi",
+      "metric": "downloads_last_30_days",
+      "value": 1718791262
+    },
+    {
+      "rank": 5,
+      "name": "idna",
+      "metric": "downloads_last_30_days",
+      "value": 1693170010
+    },
+    {
+      "rank": 6,
+      "name": "urllib3",
+      "metric": "downloads_last_30_days",
+      "value": 1580136593
+    },
+    {
+      "rank": 7,
+      "name": "charset-normalizer",
+      "metric": "downloads_last_30_days",
+      "value": 1527784869
+    },
+    {
+      "rank": 8,
+      "name": "requests",
+      "metric": "downloads_last_30_days",
+      "value": 1475670244
+    },
+    {
+      "rank": 9,
+      "name": "cryptography",
+      "metric": "downloads_last_30_days",
+      "value": 1361212430
+    },
+    {
+      "rank": 10,
+      "name": "pyyaml",
+      "metric": "downloads_last_30_days",
+      "value": 1324717329
+    },
+    {
+      "rank": 11,
+      "name": "pluggy",
+      "metric": "downloads_last_30_days",
+      "value": 1322867461
+    },
+    {
+      "rank": 12,
+      "name": "cffi",
+      "metric": "downloads_last_30_days",
+      "value": 1273720277
+    },
+    {
+      "rank": 13,
+      "name": "python-dateutil",
+      "metric": "downloads_last_30_days",
+      "value": 1225542934
+    },
+    {
+      "rank": 14,
+      "name": "pycparser",
+      "metric": "downloads_last_30_days",
+      "value": 1209975803
+    },
+    {
+      "rank": 15,
+      "name": "pygments",
+      "metric": "downloads_last_30_days",
+      "value": 1205463114
+    },
+    {
+      "rank": 16,
+      "name": "pydantic",
+      "metric": "downloads_last_30_days",
+      "value": 1203961519
+    },
+    {
+      "rank": 17,
+      "name": "pydantic-core",
+      "metric": "downloads_last_30_days",
+      "value": 1182786342
+    },
+    {
+      "rank": 18,
+      "name": "numpy",
+      "metric": "downloads_last_30_days",
+      "value": 1152163457
+    },
+    {
+      "rank": 19,
+      "name": "click",
+      "metric": "downloads_last_30_days",
+      "value": 1135332681
+    },
+    {
+      "rank": 20,
+      "name": "setuptools",
+      "metric": "downloads_last_30_days",
+      "value": 1098034254
+    },
+    {
+      "rank": 21,
+      "name": "anyio",
+      "metric": "downloads_last_30_days",
+      "value": 1093549692
+    },
+    {
+      "rank": 22,
+      "name": "typing-inspection",
+      "metric": "downloads_last_30_days",
+      "value": 1051475552
+    },
+    {
+      "rank": 23,
+      "name": "annotated-types",
+      "metric": "downloads_last_30_days",
+      "value": 1044575753
+    },
+    {
+      "rank": 24,
+      "name": "pytest",
+      "metric": "downloads_last_30_days",
+      "value": 1007568887
+    },
+    {
+      "rank": 25,
+      "name": "h11",
+      "metric": "downloads_last_30_days",
+      "value": 1001503910
+    },
+    {
+      "rank": 26,
+      "name": "iniconfig",
+      "metric": "downloads_last_30_days",
+      "value": 981149321
+    },
+    {
+      "rank": 27,
+      "name": "botocore",
+      "metric": "downloads_last_30_days",
+      "value": 973554306
+    },
+    {
+      "rank": 28,
+      "name": "six",
+      "metric": "downloads_last_30_days",
+      "value": 969905103
+    },
+    {
+      "rank": 29,
+      "name": "attrs",
+      "metric": "downloads_last_30_days",
+      "value": 928806237
+    },
+    {
+      "rank": 30,
+      "name": "markupsafe",
+      "metric": "downloads_last_30_days",
+      "value": 844835786
+    },
+    {
+      "rank": 31,
+      "name": "httpx",
+      "metric": "downloads_last_30_days",
+      "value": 836336898
+    },
+    {
+      "rank": 32,
+      "name": "httpcore",
+      "metric": "downloads_last_30_days",
+      "value": 823069265
+    },
+    {
+      "rank": 33,
+      "name": "protobuf",
+      "metric": "downloads_last_30_days",
+      "value": 787934693
+    },
+    {
+      "rank": 34,
+      "name": "python-dotenv",
+      "metric": "downloads_last_30_days",
+      "value": 768887110
+    },
+    {
+      "rank": 35,
+      "name": "pyjwt",
+      "metric": "downloads_last_30_days",
+      "value": 752328611
+    },
+    {
+      "rank": 36,
+      "name": "s3transfer",
+      "metric": "downloads_last_30_days",
+      "value": 747685283
+    },
+    {
+      "rank": 37,
+      "name": "opentelemetry-api",
+      "metric": "downloads_last_30_days",
+      "value": 735312907
+    },
+    {
+      "rank": 38,
+      "name": "tzdata",
+      "metric": "downloads_last_30_days",
+      "value": 733952532
+    },
+    {
+      "rank": 39,
+      "name": "starlette",
+      "metric": "downloads_last_30_days",
+      "value": 721341273
+    },
+    {
+      "rank": 40,
+      "name": "pandas",
+      "metric": "downloads_last_30_days",
+      "value": 714859920
+    },
+    {
+      "rank": 41,
+      "name": "pillow",
+      "metric": "downloads_last_30_days",
+      "value": 714619152
+    },
+    {
+      "rank": 42,
+      "name": "jinja2",
+      "metric": "downloads_last_30_days",
+      "value": 702414073
+    },
+    {
+      "rank": 43,
+      "name": "uvicorn",
+      "metric": "downloads_last_30_days",
+      "value": 698214538
+    },
+    {
+      "rank": 44,
+      "name": "rpds-py",
+      "metric": "downloads_last_30_days",
+      "value": 689485580
+    },
+    {
+      "rank": 45,
+      "name": "jsonschema",
+      "metric": "downloads_last_30_days",
+      "value": 678388946
+    },
+    {
+      "rank": 46,
+      "name": "platformdirs",
+      "metric": "downloads_last_30_days",
+      "value": 670447798
+    },
+    {
+      "rank": 47,
+      "name": "referencing",
+      "metric": "downloads_last_30_days",
+      "value": 649095064
+    },
+    {
+      "rank": 48,
+      "name": "jsonschema-specifications",
+      "metric": "downloads_last_30_days",
+      "value": 645716738
+    },
+    {
+      "rank": 49,
+      "name": "pathspec",
+      "metric": "downloads_last_30_days",
+      "value": 634532780
+    },
+    {
+      "rank": 50,
+      "name": "filelock",
+      "metric": "downloads_last_30_days",
+      "value": 628533301
+    },
+    {
+      "rank": 51,
+      "name": "jmespath",
+      "metric": "downloads_last_30_days",
+      "value": 623778879
+    },
+    {
+      "rank": 52,
+      "name": "markdown-it-py",
+      "metric": "downloads_last_30_days",
+      "value": 613819926
+    },
+    {
+      "rank": 53,
+      "name": "pip",
+      "metric": "downloads_last_30_days",
+      "value": 607360230
+    },
+    {
+      "rank": 54,
+      "name": "tomlkit",
+      "metric": "downloads_last_30_days",
+      "value": 603687589
+    },
+    {
+      "rank": 55,
+      "name": "rich",
+      "metric": "downloads_last_30_days",
+      "value": 588377806
+    },
+    {
+      "rank": 56,
+      "name": "fsspec",
+      "metric": "downloads_last_30_days",
+      "value": 584531966
+    },
+    {
+      "rank": 57,
+      "name": "mdurl",
+      "metric": "downloads_last_30_days",
+      "value": 578333381
+    },
+    {
+      "rank": 58,
+      "name": "annotated-doc",
+      "metric": "downloads_last_30_days",
+      "value": 575954238
+    },
+    {
+      "rank": 59,
+      "name": "multidict",
+      "metric": "downloads_last_30_days",
+      "value": 574869389
+    },
+    {
+      "rank": 60,
+      "name": "aiobotocore",
+      "metric": "downloads_last_30_days",
+      "value": 564155414
+    },
+    {
+      "rank": 61,
+      "name": "yarl",
+      "metric": "downloads_last_30_days",
+      "value": 562947119
+    },
+    {
+      "rank": 62,
+      "name": "aiohttp",
+      "metric": "downloads_last_30_days",
+      "value": 560918969
+    },
+    {
+      "rank": 63,
+      "name": "fastapi",
+      "metric": "downloads_last_30_days",
+      "value": 556012846
+    },
+    {
+      "rank": 64,
+      "name": "websockets",
+      "metric": "downloads_last_30_days",
+      "value": 550779062
+    },
+    {
+      "rank": 65,
+      "name": "propcache",
+      "metric": "downloads_last_30_days",
+      "value": 548635556
+    },
+    {
+      "rank": 66,
+      "name": "python-multipart",
+      "metric": "downloads_last_30_days",
+      "value": 525885524
+    },
+    {
+      "rank": 67,
+      "name": "frozenlist",
+      "metric": "downloads_last_30_days",
+      "value": 522254263
+    },
+    {
+      "rank": 68,
+      "name": "sniffio",
+      "metric": "downloads_last_30_days",
+      "value": 519182005
+    },
+    {
+      "rank": 69,
+      "name": "pydantic-settings",
+      "metric": "downloads_last_30_days",
+      "value": 514223013
+    },
+    {
+      "rank": 70,
+      "name": "aiosignal",
+      "metric": "downloads_last_30_days",
+      "value": 510744863
+    },
+    {
+      "rank": 71,
+      "name": "aiohappyeyeballs",
+      "metric": "downloads_last_30_days",
+      "value": 507843736
+    },
+    {
+      "rank": 72,
+      "name": "googleapis-common-protos",
+      "metric": "downloads_last_30_days",
+      "value": 507816098
+    },
+    {
+      "rank": 73,
+      "name": "tqdm",
+      "metric": "downloads_last_30_days",
+      "value": 502089808
+    },
+    {
+      "rank": 74,
+      "name": "pyasn1",
+      "metric": "downloads_last_30_days",
+      "value": 487017553
+    },
+    {
+      "rank": 75,
+      "name": "pytz",
+      "metric": "downloads_last_30_days",
+      "value": 478481339
+    },
+    {
+      "rank": 76,
+      "name": "httpx2",
+      "metric": "downloads_last_30_days",
+      "value": 478149676
+    },
+    {
+      "rank": 77,
+      "name": "truststore",
+      "metric": "downloads_last_30_days",
+      "value": 478129387
+    },
+    {
+      "rank": 78,
+      "name": "httpcore2",
+      "metric": "downloads_last_30_days",
+      "value": 477373346
+    },
+    {
+      "rank": 79,
+      "name": "wrapt",
+      "metric": "downloads_last_30_days",
+      "value": 470999393
+    },
+    {
+      "rank": 80,
+      "name": "ruff",
+      "metric": "downloads_last_30_days",
+      "value": 439391056
+    },
+    {
+      "rank": 81,
+      "name": "google-auth",
+      "metric": "downloads_last_30_days",
+      "value": 438178965
+    },
+    {
+      "rank": 82,
+      "name": "lxml",
+      "metric": "downloads_last_30_days",
+      "value": 437957203
+    },
+    {
+      "rank": 83,
+      "name": "trove-classifiers",
+      "metric": "downloads_last_30_days",
+      "value": 437865540
+    },
+    {
+      "rank": 84,
+      "name": "jiter",
+      "metric": "downloads_last_30_days",
+      "value": 437225292
+    },
+    {
+      "rank": 85,
+      "name": "sqlalchemy",
+      "metric": "downloads_last_30_days",
+      "value": 429137760
+    },
+    {
+      "rank": 86,
+      "name": "scipy",
+      "metric": "downloads_last_30_days",
+      "value": 427814466
+    },
+    {
+      "rank": 87,
+      "name": "tenacity",
+      "metric": "downloads_last_30_days",
+      "value": 423650343
+    },
+    {
+      "rank": 88,
+      "name": "hatchling",
+      "metric": "downloads_last_30_days",
+      "value": 415966957
+    },
+    {
+      "rank": 89,
+      "name": "pyarrow",
+      "metric": "downloads_last_30_days",
+      "value": 415344057
+    },
+    {
+      "rank": 90,
+      "name": "greenlet",
+      "metric": "downloads_last_30_days",
+      "value": 412634806
+    },
+    {
+      "rank": 91,
+      "name": "regex",
+      "metric": "downloads_last_30_days",
+      "value": 409671632
+    },
+    {
+      "rank": 92,
+      "name": "pyparsing",
+      "metric": "downloads_last_30_days",
+      "value": 406902657
+    },
+    {
+      "rank": 93,
+      "name": "psutil",
+      "metric": "downloads_last_30_days",
+      "value": 404620242
+    },
+    {
+      "rank": 94,
+      "name": "pyasn1-modules",
+      "metric": "downloads_last_30_days",
+      "value": 403218717
+    },
+    {
+      "rank": 95,
+      "name": "zipp",
+      "metric": "downloads_last_30_days",
+      "value": 393877414
+    },
+    {
+      "rank": 96,
+      "name": "openai",
+      "metric": "downloads_last_30_days",
+      "value": 388245457
+    },
+    {
+      "rank": 97,
+      "name": "watchfiles",
+      "metric": "downloads_last_30_days",
+      "value": 387353775
+    },
+    {
+      "rank": 98,
+      "name": "grpcio-status",
+      "metric": "downloads_last_30_days",
+      "value": 386097778
+    },
+    {
+      "rank": 99,
+      "name": "importlib-metadata",
+      "metric": "downloads_last_30_days",
+      "value": 382466548
+    },
+    {
+      "rank": 100,
+      "name": "grpcio",
+      "metric": "downloads_last_30_days",
+      "value": 379956884
+    },
+    {
+      "rank": 101,
+      "name": "openpyxl",
+      "metric": "downloads_last_30_days",
+      "value": 374304656
+    },
+    {
+      "rank": 102,
+      "name": "et-xmlfile",
+      "metric": "downloads_last_30_days",
+      "value": 369263433
+    },
+    {
+      "rank": 103,
+      "name": "wheel",
+      "metric": "downloads_last_30_days",
+      "value": 365995204
+    },
+    {
+      "rank": 104,
+      "name": "soupsieve",
+      "metric": "downloads_last_30_days",
+      "value": 359923305
+    },
+    {
+      "rank": 105,
+      "name": "sse-starlette",
+      "metric": "downloads_last_30_days",
+      "value": 359869833
+    },
+    {
+      "rank": 106,
+      "name": "opentelemetry-semantic-conventions",
+      "metric": "downloads_last_30_days",
+      "value": 352589678
+    },
+    {
+      "rank": 107,
+      "name": "coverage",
+      "metric": "downloads_last_30_days",
+      "value": 348426204
+    },
+    {
+      "rank": 108,
+      "name": "opentelemetry-sdk",
+      "metric": "downloads_last_30_days",
+      "value": 345323337
+    },
+    {
+      "rank": 109,
+      "name": "google-api-core",
+      "metric": "downloads_last_30_days",
+      "value": 343159096
+    },
+    {
+      "rank": 110,
+      "name": "mcp",
+      "metric": "downloads_last_30_days",
+      "value": 343133208
+    },
+    {
+      "rank": 111,
+      "name": "distro",
+      "metric": "downloads_last_30_days",
+      "value": 335838404
+    },
+    {
+      "rank": 112,
+      "name": "beautifulsoup4",
+      "metric": "downloads_last_30_days",
+      "value": 323350250
+    },
+    {
+      "rank": 113,
+      "name": "shellingham",
+      "metric": "downloads_last_30_days",
+      "value": 319860344
+    },
+    {
+      "rank": 114,
+      "name": "mypy-extensions",
+      "metric": "downloads_last_30_days",
+      "value": 313373005
+    },
+    {
+      "rank": 115,
+      "name": "typer",
+      "metric": "downloads_last_30_days",
+      "value": 310502266
+    },
+    {
+      "rank": 116,
+      "name": "docstring-parser",
+      "metric": "downloads_last_30_days",
+      "value": 309230066
+    },
+    {
+      "rank": 117,
+      "name": "dnspython",
+      "metric": "downloads_last_30_days",
+      "value": 305454786
+    },
+    {
+      "rank": 118,
+      "name": "huggingface-hub",
+      "metric": "downloads_last_30_days",
+      "value": 300113619
+    },
+    {
+      "rank": 119,
+      "name": "wcwidth",
+      "metric": "downloads_last_30_days",
+      "value": 298042273
+    },
+    {
+      "rank": 120,
+      "name": "defusedxml",
+      "metric": "downloads_last_30_days",
+      "value": 296092837
+    },
+    {
+      "rank": 121,
+      "name": "editables",
+      "metric": "downloads_last_30_days",
+      "value": 295369637
+    },
+    {
+      "rank": 122,
+      "name": "networkx",
+      "metric": "downloads_last_30_days",
+      "value": 294195813
+    },
+    {
+      "rank": 123,
+      "name": "colorama",
+      "metric": "downloads_last_30_days",
+      "value": 293063818
+    },
+    {
+      "rank": 124,
+      "name": "uvloop",
+      "metric": "downloads_last_30_days",
+      "value": 292668995
+    },
+    {
+      "rank": 125,
+      "name": "cachetools",
+      "metric": "downloads_last_30_days",
+      "value": 292297968
+    },
+    {
+      "rank": 126,
+      "name": "opentelemetry-proto",
+      "metric": "downloads_last_30_days",
+      "value": 288041098
+    },
+    {
+      "rank": 127,
+      "name": "pytest-asyncio",
+      "metric": "downloads_last_30_days",
+      "value": 287567215
+    },
+    {
+      "rank": 128,
+      "name": "proto-plus",
+      "metric": "downloads_last_30_days",
+      "value": 284027257
+    },
+    {
+      "rank": 129,
+      "name": "httptools",
+      "metric": "downloads_last_30_days",
+      "value": 282252082
+    },
+    {
+      "rank": 130,
+      "name": "fonttools",
+      "metric": "downloads_last_30_days",
+      "value": 276851112
+    },
+    {
+      "rank": 131,
+      "name": "requests-oauthlib",
+      "metric": "downloads_last_30_days",
+      "value": 266299456
+    },
+    {
+      "rank": 132,
+      "name": "oauthlib",
+      "metric": "downloads_last_30_days",
+      "value": 263276049
+    },
+    {
+      "rank": 133,
+      "name": "opentelemetry-exporter-otlp-proto-common",
+      "metric": "downloads_last_30_days",
+      "value": 262241832
+    },
+    {
+      "rank": 134,
+      "name": "more-itertools",
+      "metric": "downloads_last_30_days",
+      "value": 257969509
+    },
+    {
+      "rank": 135,
+      "name": "pytest-cov",
+      "metric": "downloads_last_30_days",
+      "value": 257244383
+    },
+    {
+      "rank": 136,
+      "name": "tomli",
+      "metric": "downloads_last_30_days",
+      "value": 256037660
+    },
+    {
+      "rank": 137,
+      "name": "werkzeug",
+      "metric": "downloads_last_30_days",
+      "value": 254319644
+    },
+    {
+      "rank": 138,
+      "name": "redis",
+      "metric": "downloads_last_30_days",
+      "value": 252908664
+    },
+    {
+      "rank": 139,
+      "name": "hf-xet",
+      "metric": "downloads_last_30_days",
+      "value": 252498019
+    },
+    {
+      "rank": 140,
+      "name": "virtualenv",
+      "metric": "downloads_last_30_days",
+      "value": 251777125
+    },
+    {
+      "rank": 141,
+      "name": "sortedcontainers",
+      "metric": "downloads_last_30_days",
+      "value": 250314938
+    },
+    {
+      "rank": 142,
+      "name": "s3fs",
+      "metric": "downloads_last_30_days",
+      "value": 248304292
+    },
+    {
+      "rank": 143,
+      "name": "exceptiongroup",
+      "metric": "downloads_last_30_days",
+      "value": 242305465
+    },
+    {
+      "rank": 144,
+      "name": "mako",
+      "metric": "downloads_last_30_days",
+      "value": 240518767
+    },
+    {
+      "rank": 145,
+      "name": "alembic",
+      "metric": "downloads_last_30_days",
+      "value": 238325124
+    },
+    {
+      "rank": 146,
+      "name": "msgpack",
+      "metric": "downloads_last_30_days",
+      "value": 234833285
+    },
+    {
+      "rank": 147,
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "metric": "downloads_last_30_days",
+      "value": 234245259
+    },
+    {
+      "rank": 148,
+      "name": "psycopg2-binary",
+      "metric": "downloads_last_30_days",
+      "value": 234117762
+    },
+    {
+      "rank": 149,
+      "name": "cloudpickle",
+      "metric": "downloads_last_30_days",
+      "value": 233520225
+    },
+    {
+      "rank": 150,
+      "name": "distlib",
+      "metric": "downloads_last_30_days",
+      "value": 233358530
+    },
+    {
+      "rank": 151,
+      "name": "psycopg",
+      "metric": "downloads_last_30_days",
+      "value": 230248498
+    },
+    {
+      "rank": 152,
+      "name": "tiktoken",
+      "metric": "downloads_last_30_days",
+      "value": 230045351
+    },
+    {
+      "rank": 153,
+      "name": "threadpoolctl",
+      "metric": "downloads_last_30_days",
+      "value": 229482833
+    },
+    {
+      "rank": 154,
+      "name": "tabulate",
+      "metric": "downloads_last_30_days",
+      "value": 226642063
+    },
+    {
+      "rank": 155,
+      "name": "orjson",
+      "metric": "downloads_last_30_days",
+      "value": 226405124
+    },
+    {
+      "rank": 156,
+      "name": "tokenizers",
+      "metric": "downloads_last_30_days",
+      "value": 226031914
+    },
+    {
+      "rank": 157,
+      "name": "psycopg-binary",
+      "metric": "downloads_last_30_days",
+      "value": 225801099
+    },
+    {
+      "rank": 158,
+      "name": "scikit-learn",
+      "metric": "downloads_last_30_days",
+      "value": 225320105
+    },
+    {
+      "rank": 159,
+      "name": "execnet",
+      "metric": "downloads_last_30_days",
+      "value": 224790932
+    },
+    {
+      "rank": 160,
+      "name": "pytest-xdist",
+      "metric": "downloads_last_30_days",
+      "value": 224112554
+    },
+    {
+      "rank": 161,
+      "name": "prompt-toolkit",
+      "metric": "downloads_last_30_days",
+      "value": 222445006
+    },
+    {
+      "rank": 162,
+      "name": "pypdf",
+      "metric": "downloads_last_30_days",
+      "value": 221012293
+    },
+    {
+      "rank": 163,
+      "name": "itsdangerous",
+      "metric": "downloads_last_30_days",
+      "value": 220995926
+    },
+    {
+      "rank": 164,
+      "name": "email-validator",
+      "metric": "downloads_last_30_days",
+      "value": 220545461
+    },
+    {
+      "rank": 165,
+      "name": "requests-toolbelt",
+      "metric": "downloads_last_30_days",
+      "value": 219693500
+    },
+    {
+      "rank": 166,
+      "name": "anthropic",
+      "metric": "downloads_last_30_days",
+      "value": 211979123
+    },
+    {
+      "rank": 167,
+      "name": "joblib",
+      "metric": "downloads_last_30_days",
+      "value": 208929635
+    },
+    {
+      "rank": 168,
+      "name": "httpx-sse",
+      "metric": "downloads_last_30_days",
+      "value": 208295878
+    },
+    {
+      "rank": 169,
+      "name": "uv",
+      "metric": "downloads_last_30_days",
+      "value": 208136387
+    },
+    {
+      "rank": 170,
+      "name": "matplotlib",
+      "metric": "downloads_last_30_days",
+      "value": 205245838
+    },
+    {
+      "rank": 171,
+      "name": "mypy",
+      "metric": "downloads_last_30_days",
+      "value": 203866367
+    },
+    {
+      "rank": 172,
+      "name": "hpack",
+      "metric": "downloads_last_30_days",
+      "value": 201146811
+    },
+    {
+      "rank": 173,
+      "name": "h2",
+      "metric": "downloads_last_30_days",
+      "value": 201138653
+    },
+    {
+      "rank": 174,
+      "name": "isodate",
+      "metric": "downloads_last_30_days",
+      "value": 201049159
+    },
+    {
+      "rank": 175,
+      "name": "hyperframe",
+      "metric": "downloads_last_30_days",
+      "value": 199768502
+    },
+    {
+      "rank": 176,
+      "name": "python-discovery",
+      "metric": "downloads_last_30_days",
+      "value": 196140521
+    },
+    {
+      "rank": 177,
+      "name": "zstandard",
+      "metric": "downloads_last_30_days",
+      "value": 193684489
+    },
+    {
+      "rank": 178,
+      "name": "kiwisolver",
+      "metric": "downloads_last_30_days",
+      "value": 193601025
+    },
+    {
+      "rank": 179,
+      "name": "nodeenv",
+      "metric": "downloads_last_30_days",
+      "value": 193339248
+    },
+    {
+      "rank": 180,
+      "name": "tzlocal",
+      "metric": "downloads_last_30_days",
+      "value": 189049471
+    },
+    {
+      "rank": 181,
+      "name": "pymupdf",
+      "metric": "downloads_last_30_days",
+      "value": 188113291
+    },
+    {
+      "rank": 182,
+      "name": "xlsxwriter",
+      "metric": "downloads_last_30_days",
+      "value": 187066437
+    },
+    {
+      "rank": 183,
+      "name": "rsa",
+      "metric": "downloads_last_30_days",
+      "value": 186401483
+    },
+    {
+      "rank": 184,
+      "name": "contourpy",
+      "metric": "downloads_last_30_days",
+      "value": 185766672
+    },
+    {
+      "rank": 185,
+      "name": "azure-core",
+      "metric": "downloads_last_30_days",
+      "value": 185553378
+    },
+    {
+      "rank": 186,
+      "name": "flask",
+      "metric": "downloads_last_30_days",
+      "value": 185312815
+    },
+    {
+      "rank": 187,
+      "name": "opentelemetry-instrumentation",
+      "metric": "downloads_last_30_days",
+      "value": 183385018
+    },
+    {
+      "rank": 188,
+      "name": "google-cloud-core",
+      "metric": "downloads_last_30_days",
+      "value": 181115131
+    },
+    {
+      "rank": 189,
+      "name": "cycler",
+      "metric": "downloads_last_30_days",
+      "value": 180364649
+    },
+    {
+      "rank": 190,
+      "name": "ruamel-yaml",
+      "metric": "downloads_last_30_days",
+      "value": 179636282
+    },
+    {
+      "rank": 191,
+      "name": "pyopenssl",
+      "metric": "downloads_last_30_days",
+      "value": 179413563
+    },
+    {
+      "rank": 192,
+      "name": "blinker",
+      "metric": "downloads_last_30_days",
+      "value": 179088915
+    },
+    {
+      "rank": 193,
+      "name": "sympy",
+      "metric": "downloads_last_30_days",
+      "value": 178228076
+    },
+    {
+      "rank": 194,
+      "name": "websocket-client",
+      "metric": "downloads_last_30_days",
+      "value": 176695438
+    },
+    {
+      "rank": 195,
+      "name": "msal",
+      "metric": "downloads_last_30_days",
+      "value": 175082431
+    },
+    {
+      "rank": 196,
+      "name": "mpmath",
+      "metric": "downloads_last_30_days",
+      "value": 174469210
+    },
+    {
+      "rank": 197,
+      "name": "prometheus-client",
+      "metric": "downloads_last_30_days",
+      "value": 174235745
+    },
+    {
+      "rank": 198,
+      "name": "librt",
+      "metric": "downloads_last_30_days",
+      "value": 171537491
+    },
+    {
+      "rank": 199,
+      "name": "bcrypt",
+      "metric": "downloads_last_30_days",
+      "value": 170939471
+    },
+    {
+      "rank": 200,
+      "name": "google-crc32c",
+      "metric": "downloads_last_30_days",
+      "value": 168449492
+    },
+    {
+      "rank": 201,
+      "name": "pynacl",
+      "metric": "downloads_last_30_days",
+      "value": 167453764
+    },
+    {
+      "rank": 202,
+      "name": "jsonpointer",
+      "metric": "downloads_last_30_days",
+      "value": 166278090
+    },
+    {
+      "rank": 203,
+      "name": "google-genai",
+      "metric": "downloads_last_30_days",
+      "value": 165621844
+    },
+    {
+      "rank": 204,
+      "name": "google-cloud-storage",
+      "metric": "downloads_last_30_days",
+      "value": 164242357
+    },
+    {
+      "rank": 205,
+      "name": "narwhals",
+      "metric": "downloads_last_30_days",
+      "value": 163531294
+    },
+    {
+      "rank": 206,
+      "name": "chardet",
+      "metric": "downloads_last_30_days",
+      "value": 162162142
+    },
+    {
+      "rank": 207,
+      "name": "google-cloud-bigquery",
+      "metric": "downloads_last_30_days",
+      "value": 161910343
+    },
+    {
+      "rank": 208,
+      "name": "jaraco-functools",
+      "metric": "downloads_last_30_days",
+      "value": 161401653
+    },
+    {
+      "rank": 209,
+      "name": "google-resumable-media",
+      "metric": "downloads_last_30_days",
+      "value": 159964680
+    },
+    {
+      "rank": 210,
+      "name": "keyring",
+      "metric": "downloads_last_30_days",
+      "value": 159712254
+    },
+    {
+      "rank": 211,
+      "name": "onnxruntime",
+      "metric": "downloads_last_30_days",
+      "value": 159097686
+    },
+    {
+      "rank": 212,
+      "name": "xxhash",
+      "metric": "downloads_last_30_days",
+      "value": 159059337
+    },
+    {
+      "rank": 213,
+      "name": "flatbuffers",
+      "metric": "downloads_last_30_days",
+      "value": 158679753
+    },
+    {
+      "rank": 214,
+      "name": "langchain-core",
+      "metric": "downloads_last_30_days",
+      "value": 158033718
+    },
+    {
+      "rank": 215,
+      "name": "jaraco-classes",
+      "metric": "downloads_last_30_days",
+      "value": 156361877
+    },
+    {
+      "rank": 216,
+      "name": "langchain",
+      "metric": "downloads_last_30_days",
+      "value": 155895844
+    },
+    {
+      "rank": 217,
+      "name": "docker",
+      "metric": "downloads_last_30_days",
+      "value": 155184148
+    },
+    {
+      "rank": 218,
+      "name": "authlib",
+      "metric": "downloads_last_30_days",
+      "value": 154510346
+    },
+    {
+      "rank": 219,
+      "name": "jeepney",
+      "metric": "downloads_last_30_days",
+      "value": 154470975
+    },
+    {
+      "rank": 220,
+      "name": "asgiref",
+      "metric": "downloads_last_30_days",
+      "value": 153704939
+    },
+    {
+      "rank": 221,
+      "name": "dill",
+      "metric": "downloads_last_30_days",
+      "value": 153513648
+    },
+    {
+      "rank": 222,
+      "name": "identify",
+      "metric": "downloads_last_30_days",
+      "value": 153020510
+    },
+    {
+      "rank": 223,
+      "name": "decorator",
+      "metric": "downloads_last_30_days",
+      "value": 152887383
+    },
+    {
+      "rank": 224,
+      "name": "secretstorage",
+      "metric": "downloads_last_30_days",
+      "value": 152022366
+    },
+    {
+      "rank": 225,
+      "name": "jaraco-context",
+      "metric": "downloads_last_30_days",
+      "value": 151940754
+    },
+    {
+      "rank": 226,
+      "name": "pre-commit",
+      "metric": "downloads_last_30_days",
+      "value": 151825088
+    },
+    {
+      "rank": 227,
+      "name": "sentry-sdk",
+      "metric": "downloads_last_30_days",
+      "value": 151807263
+    },
+    {
+      "rank": 228,
+      "name": "asyncpg",
+      "metric": "downloads_last_30_days",
+      "value": 149864487
+    },
+    {
+      "rank": 229,
+      "name": "grpcio-tools",
+      "metric": "downloads_last_30_days",
+      "value": 149766579
+    },
+    {
+      "rank": 230,
+      "name": "cfgv",
+      "metric": "downloads_last_30_days",
+      "value": 149628249
+    },
+    {
+      "rank": 231,
+      "name": "mcp-types",
+      "metric": "downloads_last_30_days",
+      "value": 148857144
+    },
+    {
+      "rank": 232,
+      "name": "webencodings",
+      "metric": "downloads_last_30_days",
+      "value": 146604070
+    },
+    {
+      "rank": 233,
+      "name": "deprecated",
+      "metric": "downloads_last_30_days",
+      "value": 146603305
+    },
+    {
+      "rank": 234,
+      "name": "joserfc",
+      "metric": "downloads_last_30_days",
+      "value": 146456163
+    },
+    {
+      "rank": 235,
+      "name": "python-docx",
+      "metric": "downloads_last_30_days",
+      "value": 145758460
+    },
+    {
+      "rank": 236,
+      "name": "traitlets",
+      "metric": "downloads_last_30_days",
+      "value": 145444073
+    },
+    {
+      "rank": 237,
+      "name": "toml",
+      "metric": "downloads_last_30_days",
+      "value": 143608887
+    },
+    {
+      "rank": 238,
+      "name": "backoff",
+      "metric": "downloads_last_30_days",
+      "value": 143544992
+    },
+    {
+      "rank": 239,
+      "name": "opentelemetry-util-http",
+      "metric": "downloads_last_30_days",
+      "value": 142676112
+    },
+    {
+      "rank": 240,
+      "name": "gitpython",
+      "metric": "downloads_last_30_days",
+      "value": 142481778
+    },
+    {
+      "rank": 241,
+      "name": "azure-identity",
+      "metric": "downloads_last_30_days",
+      "value": 141903263
+    },
+    {
+      "rank": 242,
+      "name": "rapidfuzz",
+      "metric": "downloads_last_30_days",
+      "value": 141832528
+    },
+    {
+      "rank": 243,
+      "name": "ptyprocess",
+      "metric": "downloads_last_30_days",
+      "value": 140447616
+    },
+    {
+      "rank": 244,
+      "name": "playwright",
+      "metric": "downloads_last_30_days",
+      "value": 140386176
+    },
+    {
+      "rank": 245,
+      "name": "docutils",
+      "metric": "downloads_last_30_days",
+      "value": 139367128
+    },
+    {
+      "rank": 246,
+      "name": "uritemplate",
+      "metric": "downloads_last_30_days",
+      "value": 138900503
+    },
+    {
+      "rank": 247,
+      "name": "asn1crypto",
+      "metric": "downloads_last_30_days",
+      "value": 138828313
+    },
+    {
+      "rank": 248,
+      "name": "jsonpatch",
+      "metric": "downloads_last_30_days",
+      "value": 138305984
+    },
+    {
+      "rank": 249,
+      "name": "smmap",
+      "metric": "downloads_last_30_days",
+      "value": 136262434
+    },
+    {
+      "rank": 250,
+      "name": "msal-extensions",
+      "metric": "downloads_last_30_days",
+      "value": 135632793
+    },
+    {
+      "rank": 251,
+      "name": "aiofiles",
+      "metric": "downloads_last_30_days",
+      "value": 135029999
+    },
+    {
+      "rank": 252,
+      "name": "gitdb",
+      "metric": "downloads_last_30_days",
+      "value": 134908724
+    },
+    {
+      "rank": 253,
+      "name": "pexpect",
+      "metric": "downloads_last_30_days",
+      "value": 134358576
+    },
+    {
+      "rank": 254,
+      "name": "pypdfium2",
+      "metric": "downloads_last_30_days",
+      "value": 134231773
+    },
+    {
+      "rank": 255,
+      "name": "pytest-timeout",
+      "metric": "downloads_last_30_days",
+      "value": 134221060
+    },
+    {
+      "rank": 256,
+      "name": "opentelemetry-exporter-otlp-common",
+      "metric": "downloads_last_30_days",
+      "value": 131973557
+    },
+    {
+      "rank": 257,
+      "name": "python-pptx",
+      "metric": "downloads_last_30_days",
+      "value": 131384227
+    },
+    {
+      "rank": 258,
+      "name": "google-api-python-client",
+      "metric": "downloads_last_30_days",
+      "value": 129594710
+    },
+    {
+      "rank": 259,
+      "name": "structlog",
+      "metric": "downloads_last_30_days",
+      "value": 129514259
+    },
+    {
+      "rank": 260,
+      "name": "executing",
+      "metric": "downloads_last_30_days",
+      "value": 128321949
+    },
+    {
+      "rank": 261,
+      "name": "sqlparse",
+      "metric": "downloads_last_30_days",
+      "value": 126930096
+    },
+    {
+      "rank": 262,
+      "name": "httplib2",
+      "metric": "downloads_last_30_days",
+      "value": 126866444
+    },
+    {
+      "rank": 263,
+      "name": "fastjsonschema",
+      "metric": "downloads_last_30_days",
+      "value": 126295350
+    },
+    {
+      "rank": 264,
+      "name": "gunicorn",
+      "metric": "downloads_last_30_days",
+      "value": 125018879
+    },
+    {
+      "rank": 265,
+      "name": "google-auth-httplib2",
+      "metric": "downloads_last_30_days",
+      "value": 124455461
+    },
+    {
+      "rank": 266,
+      "name": "babel",
+      "metric": "downloads_last_30_days",
+      "value": 124355485
+    },
+    {
+      "rank": 267,
+      "name": "tornado",
+      "metric": "downloads_last_30_days",
+      "value": 124047778
+    },
+    {
+      "rank": 268,
+      "name": "markdown",
+      "metric": "downloads_last_30_days",
+      "value": 123546233
+    },
+    {
+      "rank": 269,
+      "name": "griffelib",
+      "metric": "downloads_last_30_days",
+      "value": 122973382
+    },
+    {
+      "rank": 270,
+      "name": "opentelemetry-exporter-otlp-proto-grpc",
+      "metric": "downloads_last_30_days",
+      "value": 122457522
+    },
+    {
+      "rank": 271,
+      "name": "brotli",
+      "metric": "downloads_last_30_days",
+      "value": 122228063
+    },
+    {
+      "rank": 272,
+      "name": "pytest-json-ctrf",
+      "metric": "downloads_last_30_days",
+      "value": 122054118
+    },
+    {
+      "rank": 273,
+      "name": "tinycss2",
+      "metric": "downloads_last_30_days",
+      "value": 121045994
+    },
+    {
+      "rank": 274,
+      "name": "pyzmq",
+      "metric": "downloads_last_30_days",
+      "value": 120713701
+    },
+    {
+      "rank": 275,
+      "name": "grpc-google-iam-v1",
+      "metric": "downloads_last_30_days",
+      "value": 119640067
+    },
+    {
+      "rank": 276,
+      "name": "transformers",
+      "metric": "downloads_last_30_days",
+      "value": 119171867
+    },
+    {
+      "rank": 277,
+      "name": "google-auth-oauthlib",
+      "metric": "downloads_last_30_days",
+      "value": 117902492
+    },
+    {
+      "rank": 278,
+      "name": "ipython",
+      "metric": "downloads_last_30_days",
+      "value": 117710774
+    },
+    {
+      "rank": 279,
+      "name": "jedi",
+      "metric": "downloads_last_30_days",
+      "value": 117221897
+    },
+    {
+      "rank": 280,
+      "name": "parso",
+      "metric": "downloads_last_30_days",
+      "value": 116405319
+    },
+    {
+      "rank": 281,
+      "name": "opentelemetry-exporter-http-transport",
+      "metric": "downloads_last_30_days",
+      "value": 115639582
+    },
+    {
+      "rank": 282,
+      "name": "xmltodict",
+      "metric": "downloads_last_30_days",
+      "value": 115064134
+    },
+    {
+      "rank": 283,
+      "name": "asttokens",
+      "metric": "downloads_last_30_days",
+      "value": 114777429
+    },
+    {
+      "rank": 284,
+      "name": "async-timeout",
+      "metric": "downloads_last_30_days",
+      "value": 113518703
+    },
+    {
+      "rank": 285,
+      "name": "ast-serialize",
+      "metric": "downloads_last_30_days",
+      "value": 113330161
+    },
+    {
+      "rank": 286,
+      "name": "matplotlib-inline",
+      "metric": "downloads_last_30_days",
+      "value": 110561215
+    },
+    {
+      "rank": 287,
+      "name": "paramiko",
+      "metric": "downloads_last_30_days",
+      "value": 110115319
+    },
+    {
+      "rank": 288,
+      "name": "black",
+      "metric": "downloads_last_30_days",
+      "value": 109985700
+    },
+    {
+      "rank": 289,
+      "name": "watchdog",
+      "metric": "downloads_last_30_days",
+      "value": 109614266
+    },
+    {
+      "rank": 290,
+      "name": "azure-storage-blob",
+      "metric": "downloads_last_30_days",
+      "value": 109565015
+    },
+    {
+      "rank": 291,
+      "name": "pure-eval",
+      "metric": "downloads_last_30_days",
+      "value": 108967815
+    },
+    {
+      "rank": 292,
+      "name": "reportlab",
+      "metric": "downloads_last_30_days",
+      "value": 108285331
+    },
+    {
+      "rank": 293,
+      "name": "snowflake-connector-python",
+      "metric": "downloads_last_30_days",
+      "value": 107436544
+    },
+    {
+      "rank": 294,
+      "name": "litellm",
+      "metric": "downloads_last_30_days",
+      "value": 106681449
+    },
+    {
+      "rank": 295,
+      "name": "cachecontrol",
+      "metric": "downloads_last_30_days",
+      "value": 106410074
+    },
+    {
+      "rank": 296,
+      "name": "stack-data",
+      "metric": "downloads_last_30_days",
+      "value": 106036377
+    },
+    {
+      "rank": 297,
+      "name": "beartype",
+      "metric": "downloads_last_30_days",
+      "value": 106033598
+    },
+    {
+      "rank": 298,
+      "name": "aioitertools",
+      "metric": "downloads_last_30_days",
+      "value": 105439928
+    },
+    {
+      "rank": 299,
+      "name": "pyee",
+      "metric": "downloads_last_30_days",
+      "value": 104037714
+    },
+    {
+      "rank": 300,
+      "name": "python-json-logger",
+      "metric": "downloads_last_30_days",
+      "value": 103742214
+    }
+  ]
+}
