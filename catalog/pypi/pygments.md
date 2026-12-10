@@ -7,9 +7,9 @@ latest_known_version_source: https://pypi.org/pypi/pygments/json
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The package lexes and highlights text supplied by the caller.
 aliases: []
 registry: pypi/pygments
 dependencies:
@@ -26,29 +26,39 @@ vendor: "pygments"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://pypi.org/pypi/pygments/json"
-      title: "PyPI publisher metadata for pygments"
+    - url: https://pypi.org/pypi/pygments/json
+      title: PyPI publisher metadata for pygments
       published: null
-      accessed: "2026-12-03"
-      quote: "Pygments is a syntax highlighting package written in Python."
+      accessed: 2026-12-03
+      quote: Pygments is a syntax highlighting package written in Python.
+    - url: https://pypi.org/pypi/pygments/2.21.0/json
+      title: Python package publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: Pygments is a syntax highlighting package written in Python.
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://pypi.org/pypi/pygments/json"
-      title: "PyPI publisher metadata for pygments"
+    - url: https://pypi.org/pypi/pygments/json
+      title: PyPI publisher metadata for pygments
       published: null
-      accessed: "2026-12-03"
-      quote: "Pygments is a syntax highlighting package written in Python."
+      accessed: 2026-12-03
+      quote: Pygments is a syntax highlighting package written in Python.
+    - url: https://pypi.org/pypi/pygments/2.21.0/json
+      title: Python package publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: Pygments is a syntax highlighting package written in Python.
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 

@@ -7,9 +7,9 @@ latest_known_version_source: https://pypi.org/pypi/rich/json
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: dependency
-  reason: A documented dependency provides network or public-key operations.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The package formats text and structured values for terminal output.
 aliases: []
 registry: pypi/rich
 dependencies:
@@ -36,27 +36,37 @@ vendor: "Will McGugan"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://pypi.org/pypi/rich/json"
-      title: "PyPI publisher metadata for rich"
+    - url: https://pypi.org/pypi/rich/json
+      title: PyPI publisher metadata for rich
       published: null
-      accessed: "2026-12-03"
-      quote: "Render rich text, tables, progress bars, syntax highlighting, markdown and more to the terminal"
+      accessed: 2026-12-03
+      quote: Render rich text, tables, progress bars, syntax highlighting, markdown and more to the terminal
+    - url: https://pypi.org/pypi/rich/15.0.0/json
+      title: Python package publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: Render rich text, tables, progress bars, syntax highlighting, markdown and more to the terminal
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://pypi.org/pypi/rich/json"
-      title: "PyPI publisher metadata for rich"
+    - url: https://pypi.org/pypi/rich/json
+      title: PyPI publisher metadata for rich
       published: null
-      accessed: "2026-12-03"
-      quote: "Render rich text, tables, progress bars, syntax highlighting, markdown and more to the terminal"
+      accessed: 2026-12-03
+      quote: Render rich text, tables, progress bars, syntax highlighting, markdown and more to the terminal
+    - url: https://pypi.org/pypi/rich/15.0.0/json
+      title: Python package publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: Render rich text, tables, progress bars, syntax highlighting, markdown and more to the terminal
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-10"
 confidence: "primary"

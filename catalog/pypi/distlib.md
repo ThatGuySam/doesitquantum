@@ -40,7 +40,13 @@ summary: The package queries package indexes and can upload distributions over H
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://github.com/pypa/distlib
-dependencies: []
+dependencies:
+  - target: runtime/python
+    basis: inferred
+    phase: runtime
+    usage: possible
+    constraint: distlib 0.4.5 package-index requests to an HTTPS URL under CPython
+    source: https://raw.githubusercontent.com/pypa/distlib/0.4.5/distlib/index.py
 ---
 
 The package queries package indexes and can upload distributions over HTTPS.

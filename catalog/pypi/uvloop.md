@@ -96,6 +96,12 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/uvloop/0.24.0/json
     basis: declared
+  - target: runtime/python
+    constraint: uvloop 0.24.0 with a CPython ssl.SSLContext
+    basis: inferred
+    phase: runtime
+    usage: possible
+    source: https://raw.githubusercontent.com/MagicStack/uvloop/v0.24.0/uvloop/sslproto.pyx
 ---
 
 The event loop implements TCP and UDP transports using libuv.

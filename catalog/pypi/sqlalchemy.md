@@ -210,6 +210,73 @@ signatures:
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-03"
 confidence: "primary"
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/sqlalchemy/sqlalchemy/rel_2_1_10/lib/sqlalchemy/dialects/postgresql/psycopg.py
+    title: SQLAlchemy 2.1.10 Psycopg dialect
+    published: null
+    accessed: 2026-12-10
+    quote: ".. dialect:: postgresql+psycopg"
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: No public-key cryptography in the package’s documented role.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: PostgreSQL connections using Psycopg
+    operation: tls
+    plane: data
+    applies_when: The application selects the postgresql+psycopg dialect and enables TLS.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: pypi/psycopg
+        version_constraint: SQLAlchemy 2.1.10 postgresql+psycopg
+        applies_when: The application selects the postgresql+psycopg dialect and enables TLS.
+        feature: PostgreSQL connections using Psycopg
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: pypi/psycopg
+        version_constraint: SQLAlchemy 2.1.10 postgresql+psycopg
+        applies_when: The application selects the postgresql+psycopg dialect and enables TLS.
+        feature: PostgreSQL connections using Psycopg
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 No public-key cryptography in the package’s documented role.

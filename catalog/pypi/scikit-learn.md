@@ -61,6 +61,12 @@ dependencies:
     usage: runtime
     source: https://pypi.org/pypi/scikit-learn/1.10.0/json
     basis: declared
+  - target: runtime/python
+    constraint: 1.10.0 dataset downloads with an HTTPS URL under CPython
+    basis: inferred
+    phase: runtime
+    usage: possible
+    source: https://raw.githubusercontent.com/scikit-learn/scikit-learn/1.10.0/sklearn/datasets/_base.py
 ---
 
 The dataset utilities can download data over HTTPS.

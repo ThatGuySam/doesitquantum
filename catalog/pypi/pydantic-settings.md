@@ -95,6 +95,73 @@ signatures:
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-03"
 confidence: "primary"
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/pydantic/pydantic-settings/v2.16.4/pydantic_settings/sources/providers/aws.py
+    title: pydantic-settings 2.16.4 AWS providers
+    published: null
+    accessed: 2026-12-10
+    quote: self._secretsmanager_client = boto3_client(
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: No public-key cryptography in the package’s documented role.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: AWS Secrets Manager settings
+    operation: tls
+    plane: data
+    applies_when: The application selects the AWS Secrets Manager source and uses the default HTTPS service endpoint.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: pypi/boto3
+        version_constraint: pydantic-settings 2.16.4 with the aws-secrets-manager extra
+        applies_when: The application selects the AWS Secrets Manager source and uses the default HTTPS service endpoint.
+        feature: AWS Secrets Manager settings
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: pypi/boto3
+        version_constraint: pydantic-settings 2.16.4 with the aws-secrets-manager extra
+        applies_when: The application selects the AWS Secrets Manager source and uses the default HTTPS service endpoint.
+        feature: AWS Secrets Manager settings
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 No public-key cryptography in the package’s documented role.

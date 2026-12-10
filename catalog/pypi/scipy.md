@@ -245,6 +245,73 @@ signatures:
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-03"
 confidence: "primary"
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/datasets/_fetchers.py
+    title: SciPy 1.18.1 dataset downloader
+    published: null
+    accessed: 2026-12-10
+    quote: data_fetcher = pooch.create(
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: No public-key cryptography in the package’s documented role.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Optional dataset downloads
+    operation: tls
+    plane: data
+    applies_when: An application invokes scipy.datasets to fetch a dataset over HTTPS with Pooch installed.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: pypi/pooch
+        version_constraint: SciPy 1.18.1 with Pooch installed
+        applies_when: An application invokes scipy.datasets to fetch a dataset over HTTPS with Pooch installed.
+        feature: Optional dataset downloads
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: pypi/pooch
+        version_constraint: SciPy 1.18.1 with Pooch installed
+        applies_when: An application invokes scipy.datasets to fetch a dataset over HTTPS with Pooch installed.
+        feature: Optional dataset downloads
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 No public-key cryptography in the package’s documented role.

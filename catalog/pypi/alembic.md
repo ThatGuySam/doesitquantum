@@ -61,6 +61,81 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/alembic/1.20.1/json
     basis: declared
+scope_sources:
+  - id: trace-provider-1
+    url: https://raw.githubusercontent.com/sqlalchemy/alembic/rel_1_20_1/alembic/templates/generic/env.py
+    title: Alembic 1.20.1 online migration template
+    published: null
+    accessed: 2026-12-10
+    quote: connectable = engine_from_config(
+scopes:
+  - id: catalog-assessment
+    label: Existing catalog assessment
+    operation: tls
+    plane: data
+    applies_when: The tool connects to databases through SQLAlchemy and its database drivers.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        source_refs: []
+      - role: client
+        capability: signatures
+        status: unknown
+        source_refs: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
+  - id: trace-1
+    label: Online migrations over a TLS-enabled database engine
+    operation: tls
+    plane: data
+    applies_when: An online migration uses a configured SQLAlchemy PostgreSQL engine and Psycopg with TLS.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: pypi/sqlalchemy
+        version_constraint: Alembic 1.20.1 online default template
+        applies_when: An online migration uses a configured SQLAlchemy PostgreSQL engine and Psycopg with TLS.
+        feature: Online migrations over a TLS-enabled database engine
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: pypi/sqlalchemy
+        version_constraint: Alembic 1.20.1 online default template
+        applies_when: An online migration uses a configured SQLAlchemy PostgreSQL engine and Psycopg with TLS.
+        feature: Online migrations over a TLS-enabled database engine
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+headline_scope: catalog-assessment
 ---
 
 The tool connects to databases through SQLAlchemy and its database drivers.

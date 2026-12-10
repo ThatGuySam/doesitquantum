@@ -7,9 +7,9 @@ latest_known_version_source: https://pypi.org/pypi/googleapis-common-protos/json
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: dependency
-  reason: A documented dependency provides network or public-key operations.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The package distributes generated protocol buffer message definitions for Google APIs.
 aliases: []
 registry: pypi/googleapis-common-protos
 dependencies:
@@ -31,29 +31,39 @@ vendor: "googleapis"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://pypi.org/pypi/googleapis-common-protos/json"
-      title: "PyPI publisher metadata for googleapis-common-protos"
+    - url: https://pypi.org/pypi/googleapis-common-protos/json
+      title: PyPI publisher metadata for googleapis-common-protos
       published: null
-      accessed: "2026-12-03"
-      quote: "Common protobufs used in Google APIs"
+      accessed: 2026-12-03
+      quote: Common protobufs used in Google APIs
+    - url: https://pypi.org/pypi/googleapis-common-protos/1.76.0/json
+      title: Python package publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: Common protobufs used in Google APIs
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://pypi.org/pypi/googleapis-common-protos/json"
-      title: "PyPI publisher metadata for googleapis-common-protos"
+    - url: https://pypi.org/pypi/googleapis-common-protos/json
+      title: PyPI publisher metadata for googleapis-common-protos
       published: null
-      accessed: "2026-12-03"
-      quote: "Common protobufs used in Google APIs"
+      accessed: 2026-12-03
+      quote: Common protobufs used in Google APIs
+    - url: https://pypi.org/pypi/googleapis-common-protos/1.76.0/json
+      title: Python package publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: Common protobufs used in Google APIs
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 
