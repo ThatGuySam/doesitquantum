@@ -7,9 +7,9 @@ latest_known_version_source: https://index.crates.io/ge/tr/getrandom
 latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The crate obtains random bytes from a system source for use by callers.
 aliases: []
 registry: crates/getrandom
 dependencies:
@@ -56,29 +56,39 @@ vendor: "rust-random"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
-      title: "crates.io publisher metadata for getrandom"
+    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+      title: crates.io publisher metadata for getrandom
       published: null
-      accessed: "2026-12-03"
-      quote: "A small cross-platform library for retrieving random data from system source"
+      accessed: 2026-12-03
+      quote: A small cross-platform library for retrieving random data from system source
+    - url: https://docs.rs/crate/getrandom/0.4.4
+      title: getrandom 0.4.4 · publisher documentation
+      published: null
+      accessed: 2026-12-10
+      quote: retrieving random data from system source
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
-      title: "crates.io publisher metadata for getrandom"
+    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+      title: crates.io publisher metadata for getrandom
       published: null
-      accessed: "2026-12-03"
-      quote: "A small cross-platform library for retrieving random data from system source"
+      accessed: 2026-12-03
+      quote: A small cross-platform library for retrieving random data from system source
+    - url: https://docs.rs/crate/getrandom/0.4.4
+      title: getrandom 0.4.4 · publisher documentation
+      published: null
+      accessed: 2026-12-10
+      quote: retrieving random data from system source
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-05"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 
