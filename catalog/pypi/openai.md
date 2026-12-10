@@ -49,13 +49,13 @@ scope_sources:
   - url: https://pypi.org/pypi/openai/json
     title: PyPI publisher metadata for openai
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: The official Python library for the openai API
     id: key-exchange-1
   - url: https://pypi.org/pypi/openai/json
     title: PyPI publisher metadata for openai
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: The official Python library for the openai API
     id: signatures-1
   - id: registry-1
@@ -63,7 +63,13 @@ scope_sources:
     title: openai 3.63.0 registry dependency declaration
     quote: httpx2<3,>=2.12.0
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
+  - id: trace-provider-4
+    url: https://raw.githubusercontent.com/openai/openai-python/main/README.md
+    title: OpenAI Python HTTP clients
+    published: null
+    accessed: 2026-12-10
+    quote: HTTPX2 is the default HTTP client.
 scopes:
   - id: tls
     label: OpenAI Python SDK HTTPX2 transport
@@ -102,6 +108,49 @@ scopes:
         evaluation:
           status: unresolved
           note: The 3.63.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+  - id: trace-2
+    label: OpenAI Python HTTP clients
+    operation: tls
+    plane: data
+    applies_when: HTTPS using the upstream SDK’s default synchronous or asynchronous HTTP client.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-4
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: pypi/httpx2
+        version_constraint: HTTPX2 selected by the SDK
+        applies_when: HTTPS using the upstream SDK’s default synchronous or asynchronous HTTP client.
+        feature: OpenAI Python HTTP clients
+        source_refs:
+          - trace-provider-4
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: pypi/httpx2
+        version_constraint: HTTPX2 selected by the SDK
+        applies_when: HTTPS using the upstream SDK’s default synchronous or asynchronous HTTP client.
+        feature: OpenAI Python HTTP clients
+        source_refs:
+          - trace-provider-4
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: pypi/aiohttp
     constraint: '>=3.14.4; extra == "aiohttp"'

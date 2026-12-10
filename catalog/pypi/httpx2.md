@@ -49,13 +49,13 @@ scope_sources:
   - url: https://pypi.org/pypi/httpx2/json
     title: PyPI publisher metadata for httpx2
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: The next generation HTTP client.
     id: key-exchange-1
   - url: https://pypi.org/pypi/httpx2/json
     title: PyPI publisher metadata for httpx2
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: The next generation HTTP client.
     id: signatures-1
   - id: registry-1
@@ -63,7 +63,13 @@ scope_sources:
     title: httpx2 2.18.0 registry dependency declaration
     quote: httpcore2==2.18.0
     published: null
-    accessed: '2026-12-06'
+    accessed: 2026-12-06
+  - id: trace-provider-4
+    url: https://pypi.org/pypi/httpx2/2.18.1/json
+    title: HTTPX2 native HTTP transport
+    published: null
+    accessed: 2026-12-10
+    quote: httpcore2==2.18.1
 scopes:
   - id: tls
     label: HTTPX2 outbound HTTPS
@@ -102,6 +108,49 @@ scopes:
         evaluation:
           status: unresolved
           note: The 2.18.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+  - id: trace-2
+    label: HTTPX2 native HTTP transport
+    operation: tls
+    plane: data
+    applies_when: HTTPS using HTTPX2 2.18.1 default transport outside Emscripten.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-4
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: pypi/httpcore2
+        version_constraint: httpcore2==2.18.1
+        applies_when: HTTPS using HTTPX2 2.18.1 default transport outside Emscripten.
+        feature: HTTPX2 native HTTP transport
+        source_refs:
+          - trace-provider-4
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: pypi/httpcore2
+        version_constraint: httpcore2==2.18.1
+        applies_when: HTTPS using HTTPX2 2.18.1 default transport outside Emscripten.
+        feature: HTTPX2 native HTTP transport
+        source_refs:
+          - trace-provider-4
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: pypi/anyio
     constraint: '>=4.10; sys_platform != "emscripten"'

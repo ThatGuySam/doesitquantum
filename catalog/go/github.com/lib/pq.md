@@ -49,15 +49,21 @@ scope_sources:
   - url: https://github.com/lib/pq
     title: lib/pq repository description
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Go PostgreSQL driver for database/sql
     id: key-exchange-1
   - url: https://github.com/lib/pq
     title: lib/pq repository description
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Go PostgreSQL driver for database/sql
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/lib/pq/v1.12.3/ssl.go
+    title: lib/pq TLS transport
+    published: null
+    accessed: 2026-12-10
+    quote: tls.Client
 scopes:
   - id: tls
     label: TLS database client connection
@@ -81,6 +87,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: lib/pq TLS transport
+    operation: tls
+    plane: data
+    applies_when: PostgreSQL connection with an sslmode that enables TLS.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: go/crypto/tls
+        version_constraint: Go crypto/tls from the selected toolchain
+        applies_when: PostgreSQL connection with an sslmode that enables TLS.
+        feature: lib/pq TLS transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: go/crypto/tls
+        version_constraint: Go crypto/tls from the selected toolchain
+        applies_when: PostgreSQL connection with an sslmode that enables TLS.
+        feature: lib/pq TLS transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies: []
 ---
 

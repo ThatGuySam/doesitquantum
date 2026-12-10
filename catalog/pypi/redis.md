@@ -49,15 +49,21 @@ scope_sources:
   - url: https://redis.readthedocs.io/en/stable/_modules/redis/asyncio/connection.html
     title: redis-py async connection source
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: context = ssl.create_default_context()
     id: key-exchange-1
   - url: https://redis.readthedocs.io/en/stable/_modules/redis/asyncio/connection.html
     title: redis-py async connection source
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: context = ssl.create_default_context()
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/redis/redis-py/v8.2.0/redis/asyncio/connection.py
+    title: redis-py asyncio SSL context
+    published: null
+    accessed: 2026-12-10
+    quote: ssl.create_default_context
 scopes:
   - id: tls
     label: MQTT or database client TLS
@@ -81,6 +87,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: redis-py asyncio SSL context
+    operation: tls
+    plane: data
+    applies_when: Async Redis connection configured to use TLS.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: runtime/python
+        version_constraint: CPython ssl with the linked OpenSSL
+        applies_when: Async Redis connection configured to use TLS.
+        feature: redis-py asyncio SSL context
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: runtime/python
+        version_constraint: CPython ssl with the linked OpenSSL
+        applies_when: Async Redis connection configured to use TLS.
+        feature: redis-py asyncio SSL context
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: pypi/async-timeout
     constraint: '>=4.0.3; python_full_version < "3.11.3"'

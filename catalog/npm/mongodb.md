@@ -49,15 +49,21 @@ scope_sources:
   - url: https://registry.npmjs.org/mongodb/latest
     title: npm publisher metadata for mongodb
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: The official MongoDB driver for Node.js
     id: key-exchange-1
   - url: https://registry.npmjs.org/mongodb/latest
     title: npm publisher metadata for mongodb
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: The official MongoDB driver for Node.js
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/mongodb/node-mongodb-native/v7.10.0/src/cmap/connect.ts
+    title: MongoDB driver TLS transport
+    published: null
+    accessed: 2026-12-10
+    quote: tls.connect
 scopes:
   - id: tls
     label: Database client TLS
@@ -81,6 +87,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: MongoDB driver TLS transport
+    operation: tls
+    plane: data
+    applies_when: MongoDB socket with TLS enabled.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: runtime/nodejs
+        version_constraint: Node.js tls.connect
+        applies_when: MongoDB socket with TLS enabled.
+        feature: MongoDB driver TLS transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: runtime/nodejs
+        version_constraint: Node.js tls.connect
+        applies_when: MongoDB socket with TLS enabled.
+        feature: MongoDB driver TLS transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: npm/@aws-sdk/credential-providers
     constraint: ^3.806.0

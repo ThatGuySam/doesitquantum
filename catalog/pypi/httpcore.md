@@ -49,20 +49,26 @@ scope_sources:
   - url: https://pypi.org/pypi/httpcore/json
     title: PyPI publisher metadata for httpcore
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: A minimal low-level HTTP client.
     id: key-exchange-1
   - url: https://pypi.org/pypi/httpcore/json
     title: PyPI publisher metadata for httpcore
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: A minimal low-level HTTP client.
     id: signatures-1
   - id: provider-evidence
     url: https://raw.githubusercontent.com/encode/httpcore/master/httpcore/_ssl.py
     title: HTTPCore default SSL context
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
+    quote: context = ssl.create_default_context()
+  - id: trace-provider-4
+    url: https://raw.githubusercontent.com/encode/httpcore/1.0.9/httpcore/_ssl.py
+    title: HTTP Core system SSL context
+    published: null
+    accessed: 2026-12-10
     quote: context = ssl.create_default_context()
 scopes:
   - id: tls
@@ -104,6 +110,49 @@ scopes:
         evaluation:
           status: unresolved
           note: The named provider is Python ssl. Verify the linked OpenSSL version and the chosen SSLContext.
+  - id: trace-2
+    label: HTTP Core system SSL context
+    operation: tls
+    plane: data
+    applies_when: HTTP Core 1.0.9 HTTPS with its default SSL context.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-4
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: runtime/python
+        version_constraint: CPython ssl with the linked OpenSSL
+        applies_when: HTTP Core 1.0.9 HTTPS with its default SSL context.
+        feature: HTTP Core system SSL context
+        source_refs:
+          - trace-provider-4
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: runtime/python
+        version_constraint: CPython ssl with the linked OpenSSL
+        applies_when: HTTP Core 1.0.9 HTTPS with its default SSL context.
+        feature: HTTP Core system SSL context
+        source_refs:
+          - trace-provider-4
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: pypi/anyio
     constraint: <5.0,>=4.0; extra == "asyncio"

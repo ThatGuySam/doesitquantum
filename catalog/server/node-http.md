@@ -48,15 +48,21 @@ scope_sources:
   - url: https://nodejs.org/api/https.html
     title: HTTPS | Node.js v26.14.0 Documentation
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: HTTPS is the HTTP protocol over TLS/SSL. In Node.js this is implemented as a separate module.
     id: key-exchange-1
   - url: https://nodejs.org/api/https.html
     title: HTTPS | Node.js v26.14.0 Documentation
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: HTTPS is the HTTP protocol over TLS/SSL. In Node.js this is implemented as a separate module.
     id: signatures-1
+  - id: trace-provider-3
+    url: https://nodejs.org/download/release/v26.15.0/docs/api/https.html
+    title: Node HTTPS server
+    published: null
+    accessed: 2026-12-10
+    quote: "Extends: <tls.Server>"
 scopes:
   - id: http
     label: Node.js plaintext HTTP listener
@@ -96,6 +102,49 @@ scopes:
         source_refs:
           - key-exchange-1
     requirements: []
+  - id: trace-2
+    label: Node HTTPS server
+    operation: tls
+    plane: data
+    applies_when: Connections accepted by node:https Server.
+    roles:
+      - server
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: server
+        capability: key_exchange
+        group: transport
+        target: runtime/nodejs
+        version_constraint: Node.js v26.15.0 node:tls
+        applies_when: Connections accepted by node:https Server.
+        feature: Node HTTPS server
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: server
+        capability: signatures
+        group: transport
+        target: runtime/nodejs
+        version_constraint: Node.js v26.15.0 node:tls
+        applies_when: Connections accepted by node:https Server.
+        feature: Node HTTPS server
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 ---
 
 Use node:https or inspect the proxy that terminates TLS.

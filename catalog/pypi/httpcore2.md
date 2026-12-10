@@ -49,13 +49,13 @@ scope_sources:
   - url: https://pypi.org/pypi/httpcore2/json
     title: PyPI publisher metadata for httpcore2
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: A minimal low-level HTTP client.
     id: key-exchange-1
   - url: https://pypi.org/pypi/httpcore2/json
     title: PyPI publisher metadata for httpcore2
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: A minimal low-level HTTP client.
     id: signatures-1
   - id: registry-1
@@ -63,7 +63,13 @@ scope_sources:
     title: httpcore2 2.17.1 registry dependency declaration
     quote: truststore>=0.10
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
+  - id: trace-provider-4
+    url: https://raw.githubusercontent.com/pydantic/httpx2/main/src/httpcore2/httpcore2/_ssl.py
+    title: HTTP Core 2 system SSL context
+    published: null
+    accessed: 2026-12-10
+    quote: ssl.create_default_context
 scopes:
   - id: tls
     label: HTTPCore2 outbound HTTPS
@@ -102,6 +108,49 @@ scopes:
         evaluation:
           status: unresolved
           note: The 2.17.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
+  - id: trace-2
+    label: HTTP Core 2 system SSL context
+    operation: tls
+    plane: data
+    applies_when: HTTPS on the upstream HTTP Core 2 Python ssl context branch.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-4
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: runtime/python
+        version_constraint: CPython ssl with the linked OpenSSL
+        applies_when: HTTPS on the upstream HTTP Core 2 Python ssl context branch.
+        feature: HTTP Core 2 system SSL context
+        source_refs:
+          - trace-provider-4
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: runtime/python
+        version_constraint: CPython ssl with the linked OpenSSL
+        applies_when: HTTPS on the upstream HTTP Core 2 Python ssl context branch.
+        feature: HTTP Core 2 system SSL context
+        source_refs:
+          - trace-provider-4
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: pypi/anyio
     constraint: <5.0,>=4.5.0; extra == "asyncio"

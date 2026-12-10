@@ -49,15 +49,21 @@ scope_sources:
   - url: https://pypi.org/pypi/websockets/json
     title: PyPI publisher metadata for websockets
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: An implementation of the WebSocket Protocol (RFC 6455 & 7692)
     id: key-exchange-1
   - url: https://pypi.org/pypi/websockets/json
     title: PyPI publisher metadata for websockets
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: An implementation of the WebSocket Protocol (RFC 6455 & 7692)
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/python-websockets/websockets/17.4/src/websockets/asyncio/client.py
+    title: websockets asyncio TLS client
+    published: null
+    accessed: 2026-12-10
+    quote: create_default_context
 scopes:
   - id: tls
     label: Secure WebSocket endpoint
@@ -88,6 +94,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: websockets asyncio TLS client
+    operation: tls
+    plane: data
+    applies_when: Default asyncio TLS context for a wss URI.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: runtime/python
+        version_constraint: CPython ssl with the linked OpenSSL
+        applies_when: Default asyncio TLS context for a wss URI.
+        feature: websockets asyncio TLS client
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: runtime/python
+        version_constraint: CPython ssl with the linked OpenSSL
+        applies_when: Default asyncio TLS context for a wss URI.
+        feature: websockets asyncio TLS client
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies: []
 ---
 

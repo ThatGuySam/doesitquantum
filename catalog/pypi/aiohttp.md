@@ -49,13 +49,13 @@ scope_sources:
   - url: https://docs.aiohttp.org/en/stable/client_advanced.html
     title: aiohttp advanced client documentation
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: When supplying a custom ssl.SSLContext instance
     id: key-exchange-1
   - url: https://docs.aiohttp.org/en/stable/client_advanced.html
     title: aiohttp advanced client documentation
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: When supplying a custom ssl.SSLContext instance
     id: signatures-1
   - id: aiohttp-ssl
@@ -63,7 +63,13 @@ scope_sources:
     title: aiohttp ClientSession TLS options
     quote: ssl.create_default_context()
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
+  - id: trace-provider-4
+    url: https://raw.githubusercontent.com/aio-libs/aiohttp/v3.14.5/aiohttp/connector.py
+    title: aiohttp system SSL context
+    published: null
+    accessed: 2026-12-10
+    quote: ssl.create_default_context()
 scopes:
   - id: tls
     label: aiohttp client HTTPS
@@ -102,6 +108,49 @@ scopes:
         evaluation:
           status: unresolved
           note: Check the OpenSSL version loaded by the Python interpreter and the effective SSLContext.
+  - id: trace-2
+    label: aiohttp system SSL context
+    operation: tls
+    plane: data
+    applies_when: HTTPS using aiohttp 3.14.5 with the default verified SSL context.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-4
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: runtime/python
+        version_constraint: CPython ssl with the linked OpenSSL
+        applies_when: HTTPS using aiohttp 3.14.5 with the default verified SSL context.
+        feature: aiohttp system SSL context
+        source_refs:
+          - trace-provider-4
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: runtime/python
+        version_constraint: CPython ssl with the linked OpenSSL
+        applies_when: HTTPS using aiohttp 3.14.5 with the default verified SSL context.
+        feature: aiohttp system SSL context
+        source_refs:
+          - trace-provider-4
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: pypi/aiodns
     constraint: '>=3.3.0; (sys_platform != "android" and sys_platform != "ios") and extra == "speedups"'

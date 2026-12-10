@@ -49,15 +49,21 @@ scope_sources:
   - url: https://raw.githubusercontent.com/node-fetch/node-fetch/v3.3.2/src/index.js
     title: node-fetch v3.3.2 request source
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: import https from 'node:https';
     id: key-exchange-1
   - url: https://raw.githubusercontent.com/node-fetch/node-fetch/v3.3.2/src/index.js
     title: node-fetch v3.3.2 request source
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: import https from 'node:https';
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/node-fetch/node-fetch/v3.3.2/src/index.js
+    title: node-fetch HTTPS transport
+    published: null
+    accessed: 2026-12-10
+    quote: "(parsedURL.protocol === 'https:' ? https : http).request"
 scopes:
   - id: tls
     label: Outbound HTTPS client
@@ -81,6 +87,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: node-fetch HTTPS transport
+    operation: tls
+    plane: data
+    applies_when: HTTPS URLs through the default Node transport.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: runtime/nodejs
+        version_constraint: Node.js HTTPS implementation in node-fetch 3.3.2
+        applies_when: HTTPS URLs through the default Node transport.
+        feature: node-fetch HTTPS transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: runtime/nodejs
+        version_constraint: Node.js HTTPS implementation in node-fetch 3.3.2
+        applies_when: HTTPS URLs through the default Node transport.
+        feature: node-fetch HTTPS transport
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: npm/data-uri-to-buffer
     constraint: ^4.0.0

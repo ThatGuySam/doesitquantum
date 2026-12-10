@@ -134,6 +134,13 @@ scopes:
         evaluation:
           status: unresolved
           note: The required TLS feature is supplied by OpenSSL on this path. Check the loaded library and group policy.
+dependencies:
+  - target: rubygems/openssl
+    constraint: Ruby TLS via the OpenSSL gem where installed
+    basis: declared
+    usage: possible
+    phase: runtime
+    source: https://raw.githubusercontent.com/ruby/openssl/v4.0.2/README.md
 ---
 
 Check the Ruby/OpenSSL gem and the loaded SSL library.

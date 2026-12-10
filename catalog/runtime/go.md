@@ -159,6 +159,13 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: go/crypto/tls
+    constraint: Go standard library with groups and signatures for the installed toolchain
+    basis: declared
+    usage: possible
+    phase: runtime
+    source: https://pkg.go.dev/crypto/tls
 ---
 
 Read the toolchain version in the running Go binary.

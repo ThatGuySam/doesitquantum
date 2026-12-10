@@ -49,13 +49,13 @@ scope_sources:
   - url: https://pypi.org/pypi/fsspec/json
     title: PyPI publisher metadata for fsspec
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: File-system specification
     id: key-exchange-1
   - url: https://pypi.org/pypi/fsspec/json
     title: PyPI publisher metadata for fsspec
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: File-system specification
     id: signatures-1
   - id: registry-1
@@ -63,7 +63,13 @@ scope_sources:
     title: fsspec 2026.9.0 registry dependency declaration
     quote: aiohttp!=4.0.0a0,!=4.0.0a1
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
+  - id: trace-provider-4
+    url: https://raw.githubusercontent.com/fsspec/filesystem_spec/2026.9.0/fsspec/implementations/http.py
+    title: fsspec HTTP filesystem
+    published: null
+    accessed: 2026-12-10
+    quote: aiohttp.ClientSession
 scopes:
   - id: tls
     label: fsspec HTTP filesystem transport
@@ -102,6 +108,49 @@ scopes:
         evaluation:
           status: unresolved
           note: The 2026.9.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+  - id: trace-2
+    label: fsspec HTTP filesystem
+    operation: tls
+    plane: data
+    applies_when: HTTPS access through the HTTP filesystem implementation.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-4
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: pypi/aiohttp
+        version_constraint: aiohttp used by the HTTP filesystem
+        applies_when: HTTPS access through the HTTP filesystem implementation.
+        feature: fsspec HTTP filesystem
+        source_refs:
+          - trace-provider-4
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: pypi/aiohttp
+        version_constraint: aiohttp used by the HTTP filesystem
+        applies_when: HTTPS access through the HTTP filesystem implementation.
+        feature: fsspec HTTP filesystem
+        source_refs:
+          - trace-provider-4
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: pypi/adlfs
     constraint: ; extra == "abfs"

@@ -175,6 +175,19 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: tool/schannel
+    constraint: Windows SslStream
+    basis: inferred
+    usage: possible
+    phase: runtime
+    source: https://learn.microsoft.com/en-us/dotnet/core/extensions/sslstream-troubleshooting
+  - target: tool/openssl
+    constraint: Linux SslStream with the system OpenSSL
+    basis: inferred
+    usage: possible
+    phase: runtime
+    source: https://learn.microsoft.com/en-us/dotnet/core/extensions/sslstream-troubleshooting
 ---
 
 Check both the OS TLS provider and the PQ API’s IsSupported property.

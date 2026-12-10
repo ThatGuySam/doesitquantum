@@ -49,15 +49,21 @@ scope_sources:
   - url: https://pypi.org/pypi/paho-mqtt/json
     title: PyPI publisher metadata for paho-mqtt
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: MQTT version 5.0/3.1.1 client class
     id: key-exchange-1
   - url: https://pypi.org/pypi/paho-mqtt/json
     title: PyPI publisher metadata for paho-mqtt
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: MQTT version 5.0/3.1.1 client class
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/eclipse-paho/paho.mqtt.python/v2.2.0/src/paho/mqtt/client.py
+    title: Paho MQTT TLS client
+    published: null
+    accessed: 2026-12-10
+    quote: ssl.SSLContext
 scopes:
   - id: tls
     label: MQTT or database client TLS
@@ -81,6 +87,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Paho MQTT TLS client
+    operation: tls
+    plane: data
+    applies_when: MQTT client configured for TLS using the Python SSL context.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: runtime/python
+        version_constraint: CPython ssl with the linked OpenSSL
+        applies_when: MQTT client configured for TLS using the Python SSL context.
+        feature: Paho MQTT TLS client
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: runtime/python
+        version_constraint: CPython ssl with the linked OpenSSL
+        applies_when: MQTT client configured for TLS using the Python SSL context.
+        feature: Paho MQTT TLS client
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: pypi/pysocks
     constraint: ; extra == "proxy"

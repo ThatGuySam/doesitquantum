@@ -49,15 +49,21 @@ scope_sources:
   - url: https://github.com/aws/aws-sdk-go
     title: aws/aws-sdk-go repository description
     published: null
-    accessed: '2026-12-03'
-    quote: 'This SDK has reached end-of-support. The AWS SDK for Go v2 is available here: https://github.com/aws/aws-sdk-go-v2'
+    accessed: 2026-12-03
+    quote: "This SDK has reached end-of-support. The AWS SDK for Go v2 is available here: https://github.com/aws/aws-sdk-go-v2"
     id: key-exchange-1
   - url: https://github.com/aws/aws-sdk-go
     title: aws/aws-sdk-go repository description
     published: null
-    accessed: '2026-12-03'
-    quote: 'This SDK has reached end-of-support. The AWS SDK for Go v2 is available here: https://github.com/aws/aws-sdk-go-v2'
+    accessed: 2026-12-03
+    quote: "This SDK has reached end-of-support. The AWS SDK for Go v2 is available here: https://github.com/aws/aws-sdk-go-v2"
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/aws/aws-sdk-go/v1.55.8/aws/defaults/defaults.go
+    title: AWS SDK for Go v1 HTTP client
+    published: null
+    accessed: 2026-12-10
+    quote: http.DefaultClient
 scopes:
   - id: tls
     label: Outbound HTTPS client
@@ -81,6 +87,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: AWS SDK for Go v1 HTTP client
+    operation: tls
+    plane: data
+    applies_when: HTTPS requests using the v1 SDK default HTTP client.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: runtime/go
+        version_constraint: Go net/http from the selected toolchain
+        applies_when: HTTPS requests using the v1 SDK default HTTP client.
+        feature: AWS SDK for Go v1 HTTP client
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: runtime/go
+        version_constraint: Go net/http from the selected toolchain
+        applies_when: HTTPS requests using the v1 SDK default HTTP client.
+        feature: AWS SDK for Go v1 HTTP client
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: go/github.com/jmespath/go-jmespath
     constraint: v0.4.0

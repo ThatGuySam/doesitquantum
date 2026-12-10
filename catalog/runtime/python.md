@@ -351,6 +351,13 @@ scopes:
             - key-exchange-2
             - key-exchange-7
             - tool/openssl#mlkem-since
+dependencies:
+  - target: tool/openssl
+    constraint: CPython with the optional ssl module and its linked OpenSSL
+    basis: declared
+    usage: possible
+    phase: runtime
+    source: https://docs.python.org/3/library/ssl.html
 ---
 
 Read ssl.OPENSSL_VERSION in the exact Python interpreter serving the connection.

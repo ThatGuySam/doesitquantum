@@ -49,15 +49,21 @@ scope_sources:
   - url: https://github.com/gorilla/websocket
     title: gorilla/websocket repository description
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Package gorilla/websocket is a fast, well-tested and widely used WebSocket implementation for Go.
     id: key-exchange-1
   - url: https://github.com/gorilla/websocket
     title: gorilla/websocket repository description
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Package gorilla/websocket is a fast, well-tested and widely used WebSocket implementation for Go.
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/gorilla/websocket/v1.5.3/client.go
+    title: Gorilla WebSocket TLS client
+    published: null
+    accessed: 2026-12-10
+    quote: tls.Client
 scopes:
   - id: tls
     label: HTTP/2 or WebSocket TLS endpoints
@@ -88,6 +94,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Gorilla WebSocket TLS client
+    operation: tls
+    plane: data
+    applies_when: wss connections using the default TLS dialer.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: go/crypto/tls
+        version_constraint: Go crypto/tls from the selected toolchain
+        applies_when: wss connections using the default TLS dialer.
+        feature: Gorilla WebSocket TLS client
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: go/crypto/tls
+        version_constraint: Go crypto/tls from the selected toolchain
+        applies_when: wss connections using the default TLS dialer.
+        feature: Gorilla WebSocket TLS client
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies: []
 ---
 

@@ -49,13 +49,13 @@ scope_sources:
   - url: https://docs.rs/native-tls/latest/native_tls/
     title: native_tls - Rust
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Secure Transport on OSX (via the security-framework crate), and OpenSSL (via the openssl crate) on all other platforms
     id: key-exchange-1
   - url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/NEWS.md
     title: OpenSSL 3.5 release notes
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: The default TLS keyshares have been changed to offer X25519MLKEM768
     id: key-exchange-2
   - id: registry-1
@@ -63,13 +63,19 @@ scope_sources:
     title: Rust native-tls 0.2.18 registry dependency declaration
     quote: '"name":"openssl","req":"^0.10.75"'
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
   - id: windows-schannel
     url: https://docs.rs/native-tls/0.2.18/native_tls/
     title: native-tls platform providers
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: This crate uses SChannel on Windows
+  - id: trace-provider-5
+    url: https://docs.rs/native-tls/0.2.18/native_tls/
+    title: Rust native-tls OpenSSL backend
+    published: null
+    accessed: 2026-12-10
+    quote: OpenSSL (via the
 scopes:
   - id: tls
     label: Rust native TLS on supported platforms
@@ -152,6 +158,49 @@ scopes:
         evaluation:
           status: unresolved
           note: The 0.2.18 registry record declares this package. Check the installed version and selected configuration for the named operation.
+  - id: trace-2
+    label: Rust native-tls OpenSSL backend
+    operation: tls
+    plane: data
+    applies_when: Targets other than Windows and Apple platforms on the OpenSSL backend.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-5
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: tool/openssl
+        version_constraint: native-tls 0.2.18 linked to OpenSSL
+        applies_when: Targets other than Windows and Apple platforms on the OpenSSL backend.
+        feature: Rust native-tls OpenSSL backend
+        source_refs:
+          - trace-provider-5
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: tool/openssl
+        version_constraint: native-tls 0.2.18 linked to OpenSSL
+        applies_when: Targets other than Windows and Apple platforms on the OpenSSL backend.
+        feature: Rust native-tls OpenSSL backend
+        source_refs:
+          - trace-provider-5
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: crates/libc
     constraint: ^0.2.170

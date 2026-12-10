@@ -231,6 +231,13 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: tool/openssl
+    constraint: Node.js v26.15.0 node:tls with its linked OpenSSL
+    basis: declared
+    usage: possible
+    phase: runtime
+    source: https://nodejs.org/download/release/v26.15.0/docs/api/tls.html
 ---
 
 Check process.versions.openssl for the node:tls and node:https paths.

@@ -49,15 +49,21 @@ scope_sources:
   - url: https://raw.githubusercontent.com/grpc/grpc-node/master/packages/grpc-js/src/channel-credentials.ts
     title: gRPC-JS TLS credentials source
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: const secureContext = createSecureContext({
     id: key-exchange-1
   - url: https://raw.githubusercontent.com/grpc/grpc-node/master/packages/grpc-js/src/channel-credentials.ts
     title: gRPC-JS TLS credentials source
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: const secureContext = createSecureContext({
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/grpc/grpc-node/@grpc/grpc-js@1.14.7/packages/grpc-js/src/channel-credentials.ts
+    title: gRPC Node secure channel
+    published: null
+    accessed: 2026-12-10
+    quote: createSecureContext
 scopes:
   - id: tls
     label: gRPC TLS transport
@@ -88,6 +94,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: gRPC Node secure channel
+    operation: tls
+    plane: data
+    applies_when: Channel configured with grpc-js TLS credentials.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: runtime/nodejs
+        version_constraint: Node.js TLS implementation
+        applies_when: Channel configured with grpc-js TLS credentials.
+        feature: gRPC Node secure channel
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: runtime/nodejs
+        version_constraint: Node.js TLS implementation
+        applies_when: Channel configured with grpc-js TLS credentials.
+        feature: gRPC Node secure channel
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: npm/@grpc/proto-loader
     constraint: ^0.8.0

@@ -200,6 +200,12 @@ dependencies:
     usage: runtime
     source: https://rubygems.org/api/v2/rubygems/openssl/versions/4.0.2.json
     basis: declared
+  - target: tool/openssl
+    constraint: Ruby OpenSSL 4.0.2 linked to OpenSSL
+    basis: declared
+    usage: possible
+    phase: runtime
+    source: https://raw.githubusercontent.com/ruby/openssl/v4.0.2/README.md
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.
