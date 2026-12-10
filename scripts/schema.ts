@@ -1,7 +1,7 @@
 import { checkPlatformEvidence, checkSourcePlatforms, type Platform, type PlatformEvidence } from "./platforms"
 import { isCatalogId, matchesSegment, SLUG } from "./identity"
 import { checkScopes, type Scope } from "./assessment"
-import { checkProduct, checkRegistryMetadata, type DependencyAssessment, type ProductFields } from "./product"
+import { checkApplicability, checkProduct, checkRegistryMetadata, type DependencyAssessment, type ProductFields } from "./product"
 
 /** Status wording for the public catalog and generated README.
  * @public
@@ -504,6 +504,7 @@ export function entryProblems(value: unknown, { allowPendingSetup = false } = {}
           checkCapability(`${at}.key_exchange`, version.key_exchange, problems)
           checkCapability(`${at}.signatures`, version.signatures, problems)
           checkRegistryMetadata(version, problems, `${at}.`)
+          if (version.applicability !== undefined) checkApplicability(version, problems, `${at}.`)
           checkPlatformEvidence({ ...version, ecosystem: value.ecosystem }, problems, `${at}.`)
           checkScopes(version, problems)
           checkStatements({ ...value, ...version, statements: version.statements }, problems)

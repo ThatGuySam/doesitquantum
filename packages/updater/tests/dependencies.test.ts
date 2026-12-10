@@ -54,6 +54,13 @@ test.each(PACKAGE_ECOSYSTEMS)("reads %s dependencies for the exact release and p
     expect(declared.some(({ usage }) => usage === "possible")).toBe(true)
   }
   if (ecosystem === "go") expect(declared.some(({ target }) => target === "go/golang.org/x/sys")).toBe(false)
+  if (ecosystem === "crates") {
+    expect(declared).toEqual(expect.arrayContaining([
+      expect.objectContaining({ target: "crates/base64", phase: "runtime", usage: "runtime" }),
+      expect.objectContaining({ target: "crates/doc-comment", phase: "build", usage: "possible" }),
+      expect.objectContaining({ target: "crates/tokio", phase: "both", usage: "possible" }),
+    ]))
+  }
   const applied = applyChange(target.text, change)
   if (applied.state !== "changed" || !applied.entry) throw new Error("Expected applied dependency change")
   const again = await updateDependencies({ date, catalog: [{ ...target, entry: applied.entry, text: applied.text }] }, replay(fixture))

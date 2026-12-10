@@ -9,6 +9,7 @@ export interface Metadata {
   description?: string
   keywords?: string[]
   upstream?: string
+  installScript?: boolean
   dependencies?: DirectDependency[]
 }
 
@@ -35,7 +36,10 @@ export function sortedDependencies(edges: DirectDependency[]): DirectDependency[
   const unique = new Map<string, DirectDependency>()
   for (const edge of edges) {
     const key = `${edge.target}\n${edge.constraint}`
-    if (unique.get(key)?.usage !== "runtime") unique.set(key, edge)
+    const previous = unique.get(key)
+    const preferred = previous?.usage === "runtime" ? previous : edge
+    const phase = previous?.phase && edge.phase && previous.phase !== edge.phase ? "both" : preferred.phase
+    unique.set(key, phase ? { ...preferred, phase } : preferred)
   }
   return [...unique.values()].sort((a, b) => compareText(a.target, b.target) || compareText(a.constraint, b.constraint))
 }

@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test"
 import { entryFile, entryKey, parseEntryFields } from "../../../scripts/entry-text"
+import type { DirectDependency } from "../../../scripts/product"
 import { classifyPackage } from "../src/core/classify"
 import { discoverPackages } from "../src/core/commands/discover-packages"
 import { HttpClient, sha256 } from "../src/core/http"
@@ -81,6 +82,15 @@ test("keeps a package eligible for review without a declaration or with an appli
   expect(classifyPackage({ name: "local-package", dependencies: [{
     target: "npm/axios", constraint: "1.22.0", usage: "runtime", source: "https://registry.npmjs.org/axios/1.22.0",
   }] }, new Set(["npm/axios"])).applicability.reason_code).toBe("unreviewed")
+})
+
+test("keeps installers and applicable build dependencies in scope for network review", () => {
+  const build: DirectDependency = { target: "npm/axios", constraint: "1.22.0", phase: "build", usage: "possible",
+    source: "https://registry.npmjs.org/axios/1.22.0" }
+  expect(classifyPackage({ name: "css-loader", installScript: true, dependencies: [] }, new Set()).applicability.value)
+    .toBe("applicable")
+  expect(classifyPackage({ name: "css-loader", dependencies: [build] }, new Set([build.target])).applicability.value)
+    .toBe("applicable")
 })
 
 test.each([

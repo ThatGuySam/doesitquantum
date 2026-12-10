@@ -20,6 +20,7 @@ interface PackageMetadata {
   description?: string
   keywords?: string[]
   dependencies?: DirectDependency[]
+  installScript?: boolean
 }
 
 export function isNetworkDevTool(name: string): boolean {
@@ -30,19 +31,20 @@ function isBuildTool(name: string): boolean {
   return BUILD.test(name) && !/^@babel\/runtime(?:-|$)/.test(name)
 }
 
-export function classifyPackage({ name, description, keywords, dependencies }: PackageMetadata,
+export function classifyPackage({ name, description, keywords, dependencies, installScript }: PackageMetadata,
   applicableKeys: ReadonlySet<string>): Classification {
   const identity = [name, ...(keywords ?? [])].join(" ")
   const text = `${identity} ${description ?? ""}`
   if (isNetworkDevTool(name)) return { uses_public_key_crypto: "indirect", applicability: UNREVIEWED }
-  if (name.startsWith("@types/") || TYPES.test(text)) {
+  if (!installScript && (name.startsWith("@types/") || TYPES.test(text))) {
     return inapplicable("types-or-data-only", "Registry metadata identifies type declarations or stubs.")
   }
   if (DIRECT.test(identity)) return {
     uses_public_key_crypto: "yes",
     applicability: { value: "applicable", reason_code: "direct", reason: "Registry metadata identifies a cryptography or TLS component." },
   }
-  if (dependencies && !dependencies.some((edge) => edge.usage === "runtime" && applicableKeys.has(normalizeKey(edge.target))) &&
+  if (!installScript && dependencies && !dependencies.some((edge) => (edge.usage === "runtime" || edge.phase === "build" || edge.phase === "both") &&
+      applicableKeys.has(normalizeKey(edge.target))) &&
     !DIRECT.test(text) && !NETWORK.test(text) && !/^ws$/i.test(name)) {
     return isBuildTool(name)
       ? inapplicable("build-time-only", "Registry metadata indicates a build tool without network or public-key operations.")

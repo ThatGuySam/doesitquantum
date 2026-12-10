@@ -3,6 +3,7 @@ import { compareVersions } from "../packages/cli/src/version"
 import { dependencySummary } from "./dependencies"
 import { entryKey } from "./entry-text"
 import type { OpenFlagIndex } from "./flags"
+import { dependencyPhase, type DirectDependency } from "./product"
 import type { Entry } from "./schema"
 
 export type AsOf =
@@ -41,9 +42,18 @@ export function as_of(entry: Entry): AsOf {
     : { version: null, basis: "unknown" }
 }
 
+function exportDependency(edge: DirectDependency): DirectDependency {
+  const phase = dependencyPhase(edge)
+  return phase ? { ...edge, phase } : edge
+}
+
 export function publicEntry(entry: Entry, byKey: ReadonlyMap<string, Entry>, flags?: OpenFlagIndex) {
   return {
     ...entry,
+    ...(entry.dependencies ? { dependencies: entry.dependencies.map(exportDependency) } : {}),
+    ...(entry.versions ? { versions: entry.versions.map((version) => ({
+      ...version, ...(version.dependencies ? { dependencies: version.dependencies.map(exportDependency) } : {}),
+    })) } : {}),
     as_of: as_of(entry),
     overall_status: assessEntry(entry).overallStatus,
     dependency_summary: dependencySummary(entry, byKey),

@@ -78,7 +78,7 @@ export async function discoverPackages(input: RunInput<{ registry: PackageEcosys
       ...(upstream_url ? { upstream_url } : {}), ...(dependencies ? { dependencies } : {}),
       ...classifyPackage({
         name: row.name, description: latest.value.description ?? row.description,
-        keywords: [...row.keywords ?? [], ...keywords ?? []], dependencies,
+        keywords: [...row.keywords ?? [], ...keywords ?? []], dependencies, installScript: latest.value.installScript,
       }, applicable),
     })
     const problems = entryProblems(entry)

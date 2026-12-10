@@ -9,9 +9,17 @@ export const INAPPLICABLE_REASONS = [
   "platform-binary-of-parent", "symmetric-or-hash-only", "local-only",
 ] as const
 
+export const NETWORK_PHASES = ["runtime", "build", "both"] as const
+export type NetworkPhase = (typeof NETWORK_PHASES)[number]
+export const NETWORK_PHASE_LABEL: Record<NetworkPhase, string> = {
+  runtime: "Runtime", build: "Build, install or development", both: "Build time and runtime",
+}
+function isNetworkPhase(value: unknown): value is NetworkPhase {
+  return NETWORK_PHASES.some((phase) => value === phase)
+}
 type Reason<Codes extends readonly string[]> = { reason_code: Codes[number]; reason: string }
 export type Applicability =
-  | ({ value: "applicable" } & Reason<typeof APPLICABLE_REASONS>)
+  | ({ value: "applicable"; phase?: NetworkPhase } & Reason<typeof APPLICABLE_REASONS>)
   | ({ value: "not-applicable" } & Reason<typeof INAPPLICABLE_REASONS>)
 
 const DEPENDENCY_BASES = ["declared", "bundled-observed", "fingerprint-matched", "inferred"] as const
@@ -20,8 +28,13 @@ export interface DirectDependency {
   target: string
   constraint: string
   usage: "runtime" | "possible"
+  phase?: NetworkPhase
   source: string
   basis?: typeof DEPENDENCY_BASES[number]
+}
+
+export function dependencyPhase(edge: DirectDependency): NetworkPhase | undefined {
+  return edge.phase ?? (edge.usage === "runtime" ? "runtime" : undefined)
 }
 
 export interface VersionNote {
@@ -62,7 +75,7 @@ export interface ProductFields {
 export interface DependencyAssessment {
   status: Status
   note: string
-  waiting_on: { target: string; constraint: string; version: string | null; status: Status; source: string; url: string }[]
+  waiting_on: { target: string; constraint: string; version: string | null; status: Status; source: string; url: string; phase?: NetworkPhase }[]
 }
 
 export const PRODUCT_KEYS = [
@@ -92,7 +105,7 @@ export function plainSentence(value: unknown): value is string {
 
 export function checkProduct(value: Record<string, unknown>, problems: string[]) {
   const { description, description_source, latest_known_version, latest_known_version_source,
-    latest_known_version_checked, status_changed, applicability, aliases } = value
+    latest_known_version_checked, status_changed, aliases } = value
   if (description === null ? description_source !== null :
     !plainSentence(description) || /\b(?:post[- ]quantum|quantum[- ]safe|not applicable|needs (?:setup|info))\b/i.test(description) ||
     !httpsUrl(description_source)) {
@@ -108,23 +121,7 @@ export function checkProduct(value: Record<string, unknown>, problems: string[])
     problems.push("latest_known_version: include both source and check date for a completed lookup, or leave both null")
   }
   if (!calendarDate(status_changed)) problems.push("status_changed: must be YYYY-MM-DD")
-  const allowedReasons = isRecord(applicability) && applicability.value === "applicable"
-    ? APPLICABLE_REASONS : INAPPLICABLE_REASONS
-  if (!isRecord(applicability) || !["applicable", "not-applicable"].includes(String(applicability.value)) ||
-    !allowedReasons.some((code) => code === applicability.reason_code) || !plainSentence(applicability.reason)) {
-    problems.push("applicability: expected a valid reason code and one plain sentence")
-  } else if (applicability.value === "not-applicable" &&
-    [value.key_exchange, value.signatures].some((capability) => isRecord(capability) && capability.status !== "not-applicable")) {
-    problems.push("applicability: both capabilities must be not-applicable for an inapplicable product")
-  }
-  if (isRecord(applicability) && applicability.reason_code === "local-only") {
-    const sources = [value.key_exchange, value.signatures].flatMap((capability) =>
-      isRecord(capability) && Array.isArray(capability.sources) ? capability.sources : [])
-      .concat(Array.isArray(value.scope_sources) ? value.scope_sources : [])
-    if (!sources.some((source) => isRecord(source) && httpsUrl(source.url) && nonEmpty(source.quote))) {
-      problems.push("applicability.local-only: cite a source with a quote showing the local-only scope")
-    }
-  }
+  checkApplicability(value, problems)
   if (!Array.isArray(aliases) || !aliases.every(catalogKey) || new Set(aliases).size !== aliases.length) {
     problems.push("aliases: expected unique former ecosystem/id paths")
   }
@@ -142,6 +139,31 @@ export function checkProduct(value: Record<string, unknown>, problems: string[])
   checkRegistryMetadata(value, problems)
 }
 
+export function checkApplicability(value: Record<string, unknown>, problems: string[], prefix = "") {
+  const { applicability } = value
+  const allowedReasons = isRecord(applicability) && applicability.value === "applicable"
+    ? APPLICABLE_REASONS : INAPPLICABLE_REASONS
+  if (!isRecord(applicability) || !["applicable", "not-applicable"].includes(String(applicability.value)) ||
+    !allowedReasons.some((code) => code === applicability.reason_code) || !plainSentence(applicability.reason)) {
+    problems.push(`${prefix}applicability: expected a valid reason code and one plain sentence`)
+  } else if (applicability.value === "not-applicable" &&
+    [value.key_exchange, value.signatures].some((capability) => isRecord(capability) && capability.status !== "not-applicable")) {
+    problems.push(`${prefix}applicability: both capabilities must be not-applicable for an inapplicable product`)
+  }
+  if (isRecord(applicability) && applicability.phase !== undefined &&
+    (applicability.value !== "applicable" || !isNetworkPhase(applicability.phase))) {
+    problems.push(`${prefix}applicability.phase: expected runtime, build or both on an applicable entry`)
+  }
+  if (isRecord(applicability) && applicability.reason_code === "local-only") {
+    const sources = [value.key_exchange, value.signatures].flatMap((capability) =>
+      isRecord(capability) && Array.isArray(capability.sources) ? capability.sources : [])
+      .concat(Array.isArray(value.scope_sources) ? value.scope_sources : [])
+    if (!sources.some((source) => isRecord(source) && httpsUrl(source.url) && nonEmpty(source.quote))) {
+      problems.push(`${prefix}applicability.local-only: cite a source with a quote showing the local-only scope`)
+    }
+  }
+}
+
 export function checkRegistryMetadata(value: Record<string, unknown>, problems: string[], prefix = "") {
   const { dependencies } = value
   if (value.registry !== undefined && !catalogKey(value.registry) && !isStoreCoordinate(value.registry)) {
@@ -154,6 +176,9 @@ export function checkRegistryMetadata(value: Record<string, unknown>, problems: 
   }
   if (Array.isArray(dependencies)) {
     dependencies.forEach((dep: unknown, index) => {
+      if (isRecord(dep) && dep.phase !== undefined && !isNetworkPhase(dep.phase)) {
+        problems.push(`${prefix}dependencies[${index}].phase: expected runtime, build or both`)
+      }
       if (isRecord(dep) && dep.basis !== undefined && !DEPENDENCY_BASES.some((basis) => basis === dep.basis)) {
         problems.push(`${prefix}dependencies[${index}].basis: expected ${DEPENDENCY_BASES.join(", ")}`)
       }

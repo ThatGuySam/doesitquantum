@@ -9,8 +9,11 @@ export const npmLatest: ReleaseSource = (client, name) => client.get(
   (body) => {
     const row = record(JSON.parse(body))
     matchPackage("npm", name, row.name)
-    return release(row.version, sourceMetadata(row.description, row.keywords,
-      isRecord(row.repository) ? row.repository.url : row.repository))
+    const scripts = isRecord(row.scripts) ? row.scripts : {}
+    const installScript = row.hasInstallScript === true ||
+      ["preinstall", "install", "postinstall"].some((key) => typeof scripts[key] === "string" && scripts[key].trim())
+    return release(row.version, { ...sourceMetadata(row.description, row.keywords,
+      isRecord(row.repository) ? row.repository.url : row.repository), installScript })
   },
 )
 

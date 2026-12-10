@@ -9,7 +9,7 @@ import { describe as describeEntry } from "../packages/cli/src/cli"
 import { openFlags, type FlagRecord } from "../scripts/flags"
 import { entryFile, loadMarkdownCatalog, parseEntry, validateRelationships } from "../scripts/markdown"
 import { generateCatalogDocs, generateReadme, README_BUDGETS } from "../scripts/readme"
-import { checkRegistryMetadata, type DirectDependency } from "../scripts/product"
+import { checkApplicability, checkRegistryMetadata, type DirectDependency } from "../scripts/product"
 import type { Entry } from "../scripts/schema"
 
 const entry: Entry = {
@@ -574,6 +574,36 @@ test("listed-only targets and aliases do not appear in scoped or inherited waiti
   }
   applyDependencyAssessments([inherited, buildOnly])
   expect(inherited.dependency_assessment).toMatchObject({ status: "needs-info", waiting_on: [] })
+})
+
+test("shows and exports build dependencies without affecting a consumer's runtime result", () => {
+  const source = "https://example.com/manifest/3.0"
+  const na = { ...entry.signatures, status: "not-applicable" as const }
+  const runtime = { ...entry, id: "runtime", registry: "npm/runtime", latest_known_version: "3.0" }
+  const installer: Entry = { ...entry, id: "installer", registry: "npm/installer",
+    key_exchange: { ...entry.key_exchange, status: "not-pq" }, latest_known_version: "3.0" }
+  const build: DirectDependency = { target: "npm/installer", constraint: "3.0", usage: "runtime", phase: "build", source }
+  const consumer: Entry = {
+    ...entry, id: "consumer", key_exchange: na, signatures: na,
+    applicability: { value: "applicable", reason_code: "dependency", reason: "Uses a runtime and build dependency.", phase: "both" },
+    dependencies: [build, { target: "npm/runtime", constraint: "3.0", usage: "runtime", source }],
+  }
+  const byKey = dependencyIndex([consumer, runtime, installer])
+  applyDependencyAssessments([consumer, runtime, installer])
+  expect(consumer.dependency_assessment?.status).toBe("pq-default")
+  expect(publicEntry(consumer, byKey)).toMatchObject({
+    applicability: { phase: "both" },
+    dependencies: [{ phase: "build" }, { phase: "runtime" }],
+  })
+  expect(describeEntry(consumer, byKey)).toContain(`Build, install or development\n      - npm/installer 3.0 · ${source}`)
+  const problems: string[] = []
+  checkRegistryMetadata({ dependencies: [{ ...build, phase: "install" }] }, problems)
+  checkApplicability({ applicability: { value: "not-applicable", reason_code: "no-network-no-public-key",
+    reason: "Uses local data.", phase: "build" } }, problems)
+  expect(problems).toEqual([
+    "dependencies[0].phase: expected runtime, build or both",
+    "applicability.phase: expected runtime, build or both on an applicable entry",
+  ])
 })
 
 test("dependency keys resolve exact ecosystems and evidence and reject cycles", () => {

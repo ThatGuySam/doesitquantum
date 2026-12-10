@@ -6,6 +6,7 @@ import { as_of, publicEntry } from "../../../scripts/as-of"
 import { dependencyIndex, dependencySummary } from "../../../scripts/dependencies"
 import { entryKey } from "../../../scripts/entry-text"
 import type { OpenFlagIndex } from "../../../scripts/flags"
+import { dependencyPhase, NETWORK_PHASE_LABEL, NETWORK_PHASES } from "../../../scripts/product"
 import { loadEntries } from "./data"
 import { runObserve } from "./observe"
 import { probeSsh } from "./probe-ssh"
@@ -69,9 +70,19 @@ export function describe(entry: Entry, byKey: ReadonlyMap<string, Entry>, flags?
   for (const { kind, severity, opened, summary } of flags?.get(entryKey(entry)) ?? []) {
     lines.push(`  ⚑ ${severity} · ${kind} · ${opened} — ${summary}`)
   }
-  if (entry.dependency_assessment) {
-    lines.push(`  Dependencies: ${entry.dependency_assessment.note}`)
-    for (const item of entry.dependency_assessment.waiting_on) lines.push(`    - ${item.target} ${item.constraint} (${item.status}) · ${item.url}`)
+  const phase = entry.applicability?.value === "applicable" ? entry.applicability.phase : undefined
+  const edges = entry.dependencies ?? []
+  if (entry.dependency_assessment || phase || edges.length) {
+    const assessment = entry.dependency_assessment
+    lines.push(assessment ? `  Dependencies: ${assessment.note}` : "  Dependencies")
+    if (phase) lines.push(`    Network phase: ${NETWORK_PHASE_LABEL[phase]}. ${entry.applicability?.reason}`)
+    for (const kind of [...NETWORK_PHASES, undefined]) {
+      const group = edges.filter((edge) => dependencyPhase(edge) === kind)
+      if (!group.length) continue
+      lines.push(`    ${kind ? NETWORK_PHASE_LABEL[kind] : "Phase unreviewed"}`)
+      for (const { target, constraint, source } of group) lines.push(`      - ${target} ${constraint} · ${source}`)
+    }
+    for (const item of assessment?.waiting_on ?? []) lines.push(`    - ${item.target} ${item.constraint} (${item.status}) · ${item.url}`)
   }
   if (fullyPostQuantum && !algorithmEntry) lines.push(`  ${FULLY_LABEL}`)
   for (const [label, capability, assessment] of [

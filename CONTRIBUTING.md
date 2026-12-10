@@ -103,6 +103,11 @@ A product is applicable if it opens network connections, performs public-key
 cryptography, or relies on a dependency that does. Use `direct` for its own
 operations, `dependency` for inherited operations, and `unreviewed` when
 the evidence leaves the operation or dependency use unresolved.
+Include build, install and development requests in this decision, including
+downloads, registry lookups, update checks and telemetry. Record
+`applicability.phase` as `runtime`, `build` or `both` when the evidence identifies
+the affected phases. Keep a package manager's ordinary download on the
+manager's entry. Attribute a delegated request to the product that invokes it.
 
 The closed list of reasons for inapplicable products is:
 
@@ -127,6 +132,10 @@ Use `basis` on a dependency edge to record where it came from. Omitted
 `fingerprint-matched` for a version, symbol or hash match, and `inferred`
 for a platform default or documentation without direct observation. Set
 `usage: possible` on fingerprint-matched and inferred edges.
+Use `phase` on edges where the registry or reviewed source identifies when the
+consumer uses the dependency. `build` covers build, install and development.
+Leave the phase unset if the source does not identify it. A build-only edge
+has its own listing in Dependencies and stays out of the consumer's runtime verdict.
 
 The converter and `doesitquantum show` compute a dependency summary from
 the catalog. A declared empty list counts as checked. An omitted list or a

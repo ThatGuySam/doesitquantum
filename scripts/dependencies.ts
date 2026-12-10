@@ -1,5 +1,5 @@
 import { assessCapability } from "../packages/cli/src/evidence"
-import type { DependencyAssessment, DirectDependency } from "./product"
+import { dependencyPhase, type DependencyAssessment, type DirectDependency } from "./product"
 import { assessEntry, statusAtVersion } from "../packages/cli/src/verdict"
 import type { Entry, Status } from "./schema"
 
@@ -105,7 +105,7 @@ function registryFinding(edge: DirectDependency, target: Entry | undefined): Wai
   return {
     target: target ? `${target.ecosystem}/${target.id}` : edge.target,
     constraint: edge.constraint, version: bound, status, source: edge.source,
-    url: target ? catalogLink(target) : registryLink(edge.target, edge.source),
+    url: target ? catalogLink(target) : registryLink(edge.target, edge.source), phase: dependencyPhase(edge),
   }
 }
 
@@ -125,13 +125,16 @@ export function applyDependencyAssessments(entries: Entry[]) {
     for (const entry of inherited) {
       const requirements = entry.scopes?.flatMap(({ requirements }) => requirements) ?? []
       const findings = new Map<string, WaitingOn>()
+      const buildOnly = entry.applicability?.value === "applicable" && entry.applicability.phase === "build"
       for (const edge of entry.dependencies ?? []) {
+        const phase = dependencyPhase(edge)
+        if (buildOnly ? phase === "runtime" : phase === "build") continue
         const target = byCoordinate.get(edge.target) ?? byKey.get(edge.target)
         if (target?.applicability?.value === "not-applicable") continue
         findings.set(`${edge.target} ${edge.constraint}`, registryFinding(edge, target))
       }
       const documented = new Map<string, WaitingOn>()
-      for (const requirement of requirements) {
+      for (const requirement of buildOnly ? [] : requirements) {
         if (requirement.selection === "eligible") continue
         const evaluation = requirement.evaluation
         const target = "target" in requirement ? requirement.target : requirement.external.name
@@ -159,11 +162,12 @@ export function applyDependencyAssessments(entries: Entry[]) {
         rank[a.status] - rank[b.status] || a.target.localeCompare(b.target))
       const status = dependencies[0]?.status ?? "needs-info"
       changed ||= entry.dependency_assessment?.status !== status
+      const phaseLabel = buildOnly ? "build-time" : "runtime"
       entry.dependency_assessment = {
         status,
         note: status === "needs-info" || status === "unknown"
-          ? "The runtime dependency or the status of its selected version needs review."
-          : "The result follows the weakest applicable runtime dependency.",
+          ? `The ${phaseLabel} dependency or the status of its selected version needs review.`
+          : `The result follows the weakest applicable ${phaseLabel} dependency.`,
         waiting_on: dependencies.filter((dependency) => dependency.status !== "pq-default"),
       }
     }

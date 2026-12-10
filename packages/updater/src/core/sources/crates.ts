@@ -20,8 +20,13 @@ function indexRows(name: string, body: string) {
 
 function crateEdges(row: Record<string, unknown>, url: string) {
   if (!Array.isArray(row.deps)) throw new Error("Sparse index is missing dependencies")
-  return sortedDependencies(row.deps.map(record).filter((dep) => dep.kind === null || dep.kind === "normal").map((dep) =>
-    dependency("crates", dep.package ?? dep.name, dep.req, url, dep.optional === true || Boolean(dep.target))))
+  return sortedDependencies(row.deps.map(record).flatMap((dep) => {
+    const runtime = dep.kind === null || dep.kind === "normal"
+    if (!runtime && dep.kind !== "build" && dep.kind !== "dev") return []
+    const edge = dependency("crates", dep.package ?? dep.name, dep.req, url,
+      !runtime || dep.optional === true || Boolean(dep.target))
+    return [{ ...edge, phase: runtime ? "runtime" : "build" }]
+  }))
 }
 
 export const cratesLatest: ReleaseSource = (client, name, withDependencies) => {
