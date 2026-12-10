@@ -20,11 +20,31 @@ vendor: null
 parent: null
 uses_public_key_crypto: indirect
 key_exchange:
-  status: unknown
+  status: needs-info
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: The documented Bookworm Ruby build uses the OpenSSL 3.0 library family when the Ruby SSL extension is used. The effective group depends on the CI job, selected runtime and peer.
+  sources:
+    - url: https://raw.githubusercontent.com/docker-library/ruby/5331b92f3bb60480a551b28b325e5c312d5ee794/3.1/bookworm/Dockerfile
+      title: Ruby 3.1.7 official Docker image build recipe
+      published: null
+      accessed: 2026-12-10
+      quote: FROM buildpack-deps:bookworm
+    - url: https://raw.githubusercontent.com/docker-library/buildpack-deps/master/debian/bookworm/Dockerfile
+      title: Debian Bookworm buildpack-deps Docker recipe
+      published: null
+      accessed: 2026-12-10
+      quote: libssl-dev
+    - url: https://packages.debian.org/bookworm/libssl3
+      title: Debian Bookworm OpenSSL shared library
+      published: null
+      accessed: 2026-12-10
+      quote: Secure Sockets Layer toolkit - shared libraries
+    - url: https://raw.githubusercontent.com/ruby/ruby/v3_1_7/ext/openssl/extconf.rb
+      title: Ruby 3.1.7 OpenSSL extension build configuration
+      published: null
+      accessed: 2026-12-10
+      quote: pkg_config("openssl")
 signatures:
   status: unknown
   since_version: null
@@ -46,11 +66,12 @@ dependencies:
     usage: possible
     basis: declared
     source: https://registry-1.docker.io/v2/library/ruby/blobs/sha256:9981df1d883b246c27c62f8ccb9b57d3e07d14cee8092299e102b4a69c35ea61
-  - target: tool/openssl
-    constraint: "*"
+  - target: tool/openssl-3-0
+    constraint: Debian Bookworm libssl3 for CI workloads that use its built-in Ruby OpenSSL extension
     usage: possible
     basis: inferred
-    source: https://github.com/ruby/openssl
+    phase: runtime
+    source: https://raw.githubusercontent.com/ruby/ruby/v3_1_7/ext/openssl/extconf.rb
 ---
 
 GitLab GitLab.com hosted Linux CI. GitLab.com hosted Linux Docker runners use this image if a job supplies no image. A self-managed Docker executor uses its runner configuration. Default post-quantum TLS is undetermined for the workload.

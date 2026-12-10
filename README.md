@@ -21,6 +21,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 | [GitLab GitLab.com hosted Linux CI &#40;Docker image&#41;](catalog/docker-images/gitlab-ci-ruby-3-1.md) | Key exchange | ❓ → 🟠 | The documented Bookworm Ruby build uses the OpenSSL 3.0 library family when the Ruby SSL extension … |
 | 2026-12-10 | [agent-base](catalog/npm/agent-base.md) | Signatures | ❓ → ➖ | The base class delegates socket creation to a subclass or caller-supplied connection function. |
 | 2026-12-10 | [agent-base](catalog/npm/agent-base.md) | Key exchange | ❓ → ➖ | The base class delegates socket creation to a subclass or caller-supplied connection function. |
 | 2026-12-10 | [cloud.google.com/go/compute/metadata](catalog/go/cloud.google.com/go/compute/metadata.md) | Signatures | ❓ → ➖ | The package sends plain HTTP to the instance metadata service in its documented configuration. |
@@ -35,7 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-10 | [Secure Transport](catalog/tool/secure-transport.md) | Signatures | ❓ → ❌ | Apple’s legacy Secure Transport implementation lists ECDHE suites using ECDSA or RSA authentication… |
 | 2026-12-10 | [pycryptodomex](catalog/pypi/pycryptodomex.md) | Signatures | ❓ → ❌ | The library exposes PKCS&#35;1 RSA, ECDSA and EdDSA signature APIs. Applications select the algorithm a… |
 | 2026-12-10 | [oauthlib](catalog/pypi/oauthlib.md) | Signatures | ❓ → ❌ | OAuthlib implements OAuth 1 RSA request signing via PKCS&#35;1 v1.5. The application chooses the OAuth … |
-| 2026-12-10 | [xmlsec](catalog/pypi/xmlsec.md) | Signatures | ❓ → ❌ | Python xmlsec exposes RSA-SHA256 and ECDSA-SHA256 XML signature transforms. The linked XML Security… |
 
 <!-- END GENERATED: recent -->
 
@@ -328,7 +328,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Google Cloud Cloud Run functions ruby34 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-ruby34.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions ruby34. Google&#39;s default s… |
 | [Google Cloud Cloud Run functions ruby40 &#40;Docker image&#41;](catalog/docker-images/gcp-functions-ruby40.md) | ❓ | ❓ | ❓ | Google Cloud Cloud Run functions ruby40. Google&#39;s default s… |
 | [GitHub Codespaces default dev container &#40;Docker image&#41;](catalog/docker-images/github-codespaces-universal.md) | ❓ | ❓ | ❓ | GitHub Codespaces default dev container. Codespaces selects… |
-| [GitLab GitLab.com hosted Linux CI &#40;Docker image&#41;](catalog/docker-images/gitlab-ci-ruby-3-1.md) | ❓ | ❓ | ❓ | GitLab GitLab.com hosted Linux CI. GitLab.com hosted Linux … |
+| [GitLab GitLab.com hosted Linux CI &#40;Docker image&#41;](catalog/docker-images/gitlab-ci-ruby-3-1.md) | 🟠 | 🟠 | ❓ | GitLab GitLab.com hosted Linux CI. GitLab.com hosted Linux … |
 | [Heroku 24 run base &#40;Docker image&#41;](catalog/docker-images/heroku-24.md) | ❓ | ❓ | ❓ | Heroku 24 run base. New Cedar buildpack apps use heroku-24.… |
 | [Heroku 24 build base &#40;Docker image&#41;](catalog/docker-images/heroku-24-build.md) | ❓ | ❓ | ❓ | Heroku 24 build base. Selected with the default Heroku-24 b… |
 | [Heroku 24 CNB builder &#40;Docker image&#41;](catalog/docker-images/heroku-24-cnb-builder.md) | ❓ | ❓ | ❓ | Heroku 24 CNB builder. Selected with the default Heroku-24 … |
@@ -356,6 +356,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [ruby-saml](catalog/rubygems/ruby-saml.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [Bun](catalog/runtime/bun.md) | ✅ | ✅ | ❓ | Check the TLS handshake independently of Bun’s WebCrypto me… |
 | [GnuTLS](catalog/tool/gnutls.md) | 🔶 | 🔶 | 🔶 | Check the distribution build and effective priority string. |
+| [OpenSSL 3.0 TLS](catalog/tool/openssl-3-0.md) | ❌ | ❌ | ❌ | OpenSSL 3.0 offers X25519, P-256, X448, P-521, P-384 and fi… |
 | [github.com/streadway/amqp](catalog/go/github.com/streadway/amqp.md) | ❓ | ❓ | ❓ | AMQP 0.9.1 client; AMQPS TLS via crypto/tls. |
 | [Fedora Linux](catalog/os/fedora.md) | ✅ | ✅ | 🔶 | The stable package index pairs OpenSSL 4.0.3-1.fc45 with Op… |
 | [Microsoft Edge WebView2 Runtime](catalog/tool/edge-webview2.md) | ❓ | ❓ | ❓ | The WebView2 Runtime embeds the Microsoft Edge web platform… |
@@ -395,7 +396,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [rustls-post-quantum](catalog/crates/rustls-post-quantum.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [s2n-tls](catalog/crates/s2n-tls.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [sequoia-openpgp](catalog/crates/sequoia-openpgp.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
-| [bitcoinj](catalog/crypto/bitcoinj.md) | ❓ | ❓ | ❌ | The ECKey signing path uses the Bitcoin curve and ECDSA. Th… |
 
 <!-- END GENERATED: infrastructure -->
 
@@ -511,8 +511,8 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [github.com/mattn/go-isatty](catalog/go/github.com/mattn/go-isatty.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [uvloop](catalog/pypi/uvloop.md) | ❓ | ❓ | ❓ | The event loop implements TCP and UDP transports using libu… |
 | [psycopg2-binary](catalog/pypi/psycopg2-binary.md) | ❓ | ❓ | ❓ | PostgreSQL adapter whose bundled libpq connects to servers;… |
-| [github.com/json-iterator/go](catalog/go/github.com/json-iterator/go.md) | ➖ | ➖ | ➖ | The package encodes and decodes caller-supplied JSON. |
 | [base64](catalog/rubygems/base64.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [github.com/json-iterator/go](catalog/go/github.com/json-iterator/go.md) | ➖ | ➖ | ➖ | The package encodes and decodes caller-supplied JSON. |
 | [pillow](catalog/pypi/pillow.md) | ➖ | ➖ | ➖ | The package decodes and transforms images from files and ca… |
 | [lxml](catalog/pypi/lxml.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [github.com/pmezard/go-difflib](catalog/go/github.com/pmezard/go-difflib.md) | ➖ | ➖ | ➖ | The package computes and formats local sequence diffs. |
@@ -521,8 +521,8 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [digest](catalog/crates/digest.md) | ➖ | ➖ | ➖ | The crate defines traits and wrappers for hash and message … |
 | [golang.org/x/mod](catalog/go/golang.org/x/mod.md) | ➖ | ➖ | ➖ | The module provides local Go module tooling and can verify … |
 | [serde&#95;core](catalog/crates/serde_core.md) | ➖ | ➖ | ➖ | Serde serialization traits only; pure computation. |
-| [itoa](catalog/crates/itoa.md) | ➖ | ➖ | ➖ | The crate formats integers as text. |
 | [racc](catalog/rubygems/racc.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [itoa](catalog/crates/itoa.md) | ➖ | ➖ | ➖ | The crate formats integers as text. |
 | [python-dotenv](catalog/pypi/python-dotenv.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [pydantic](catalog/pypi/pydantic.md) | ➖ | ➖ | ➖ | The package validates and parses Python data using type ann… |
 | [pydantic-core](catalog/pypi/pydantic-core.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
@@ -554,10 +554,10 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [public&#95;suffix](catalog/rubygems/public_suffix.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [faraday-net&#95;http](catalog/rubygems/faraday-net_http.md) | ❓ | ❓ | ❓ | Check net-http and Ruby OpenSSL for the effective algorithm… |
 | [botocore](catalog/pypi/botocore.md) | ❓ | ❓ | ❓ | Check urllib3 and Python ssl or a CRT-backed path for the e… |
-| [aws-sdk-core](catalog/rubygems/aws-sdk-core.md) | ❓ | ❓ | ❓ | Check Net::HTTP and Ruby OpenSSL for the effective algorith… |
 | [cpufeatures](catalog/crates/cpufeatures.md) | ➖ | ➖ | ➖ | The crate queries CPU instruction-set features on the host. |
-| [github.com/sirupsen/logrus](catalog/go/github.com/sirupsen/logrus.md) | ➖ | ➖ | ➖ | Logrus formats logs and passes them to a caller-selected wr… |
+| [aws-sdk-core](catalog/rubygems/aws-sdk-core.md) | ❓ | ❓ | ❓ | Check Net::HTTP and Ruby OpenSSL for the effective algorith… |
 | [bigdecimal](catalog/rubygems/bigdecimal.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [github.com/sirupsen/logrus](catalog/go/github.com/sirupsen/logrus.md) | ➖ | ➖ | ➖ | Logrus formats logs and passes them to a caller-selected wr… |
 | [multidict](catalog/pypi/multidict.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [debug](catalog/npm/debug.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [addressable](catalog/rubygems/addressable.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
@@ -652,7 +652,7 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 - [Runtimes](docs/catalog/runtime.md) · 11
 - [Rust &#40;crates.io&#41;](docs/catalog/crates.md) · 241
 - [Servers](docs/catalog/server.md) · 16
-- [Tools and libraries](docs/catalog/tool.md) · 59
+- [Tools and libraries](docs/catalog/tool.md) · 60
 - [VPNs](docs/catalog/vpn.md) · 12
 - [Websites](docs/catalog/web.md) · 1
 
