@@ -147,8 +147,8 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [rubygems-update](catalog/rubygems/rubygems-update.md) | ❓ | ❓ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [net-ssh](catalog/rubygems/net-ssh.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [hf-xet](catalog/pypi/hf-xet.md) | ❓ | ❓ | ❓ | The package uploads and downloads data from Hugging Face Xe… |
-| [github.com/dgrijalva/jwt-go](catalog/go/github.com/dgrijalva/jwt-go.md) | ❌ | ➖ | ❌ | Check JWT signature algorithm selection where this dependen… |
 | [Network.framework / URLSession](catalog/tool/network-framework.md) | ✅ | ✅ | ❓ | Use Apple’s system networking APIs on the 26 releases. |
+| [github.com/dgrijalva/jwt-go](catalog/go/github.com/dgrijalva/jwt-go.md) | ❌ | ➖ | ❌ | Check JWT signature algorithm selection where this dependen… |
 | [oauthlib](catalog/pypi/oauthlib.md) | ❓ | ❓ | ❓ | The library implements OAuth protocol logic and request sig… |
 | [scikit-learn](catalog/pypi/scikit-learn.md) | ❓ | ❓ | ❓ | The dataset utilities can download data over HTTPS. |
 | [nix](catalog/crates/nix.md) | ❓ | ❓ | ❓ | The crate exposes POSIX socket operations, including connec… |
@@ -171,6 +171,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [github.com/Azure/go-autorest](catalog/go/github.com/Azure/go-autorest.md) | ❓ | ❓ | ❓ | The client sends requests for Azure SDKs using Go HTTP tran… |
 | [Node.js](catalog/runtime/nodejs.md) | ✅ | ✅ | 🔶 | Check process.versions.openssl for the node:tls and node:ht… |
 | [prompt-toolkit](catalog/pypi/prompt-toolkit.md) | ❓ | ❓ | ❓ | The package can serve terminal applications over Telnet or … |
+| [Android Conscrypt](catalog/tool/conscrypt.md) | ❌ | ❌ | ❌ | Conscrypt uses a platform build of BoringSSL to provide And… |
 | [debian &#40;Docker image&#41;](catalog/docker-images/debian.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [pymysql](catalog/pypi/pymysql.md) | ❌ | ❌ | ❓ | Review the package’s key exchange and signature paths where… |
 | [authlib](catalog/pypi/authlib.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
@@ -391,7 +392,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [AWS Lambda dotnet 10 base &#40;Docker image&#41;](catalog/docker-images/aws-lambda-dotnet-10.md) | ❓ | ❓ | ❓ | AWS Lambda dotnet 10 base. AWS-published runtime base for c… |
 | [AWS Lambda java 11 base &#40;Docker image&#41;](catalog/docker-images/aws-lambda-java-11.md) | ❓ | ❓ | ❓ | AWS Lambda java 11 base. AWS-published runtime base for con… |
 | [AWS Lambda java 11.al2023 base &#40;Docker image&#41;](catalog/docker-images/aws-lambda-java-11-al2023.md) | ❓ | ❓ | ❓ | AWS Lambda java 11.al2023 base. AWS-published runtime base … |
-| [AWS Lambda java 17 base &#40;Docker image&#41;](catalog/docker-images/aws-lambda-java-17.md) | ❓ | ❓ | ❓ | AWS Lambda java 17 base. AWS-published runtime base for con… |
 
 <!-- END GENERATED: infrastructure -->
 
@@ -648,7 +648,7 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 - [Runtimes](docs/catalog/runtime.md) · 11
 - [Rust &#40;crates.io&#41;](docs/catalog/crates.md) · 241
 - [Servers](docs/catalog/server.md) · 16
-- [Tools and libraries](docs/catalog/tool.md) · 47
+- [Tools and libraries](docs/catalog/tool.md) · 48
 - [VPNs](docs/catalog/vpn.md) · 12
 - [Websites](docs/catalog/web.md) · 1
 

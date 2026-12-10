@@ -41,6 +41,13 @@ summary: TradingView provides market charts, alerts and trading tools.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://www.tradingview.com/support/solutions/43000506667-where-can-i-download-the-app/
+dependencies:
+  - target: tool/conscrypt
+    constraint: Possible outbound TLS when the app uses the Android system provider. App transport, Android release and module configuration vary.
+    basis: inferred
+    usage: possible
+    phase: runtime
+    source: https://github.com/google/conscrypt
 ---
 
 TradingView provides market charts, alerts and trading tools.

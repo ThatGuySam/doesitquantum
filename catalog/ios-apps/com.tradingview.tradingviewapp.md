@@ -41,6 +41,13 @@ summary: TradingView provides market charts, alerts and trading tools.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://www.tradingview.com/support/solutions/43000506667-where-can-i-download-the-app/
+dependencies:
+  - target: tool/network-framework
+    constraint: Possible outbound TLS through iOS URLSession or Network.framework. The installed OS and active transport configuration determine the TLS offer.
+    basis: inferred
+    usage: possible
+    phase: runtime
+    source: https://developer.apple.com/tutorials/data/documentation/network.json
 ---
 
 TradingView provides market charts, alerts and trading tools.

@@ -41,6 +41,13 @@ summary: Google Meet provides video meetings and calls.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://support.google.com/meet/answer/12387350
+dependencies:
+  - target: tool/conscrypt
+    constraint: Possible outbound TLS when the app uses the Android system provider. App transport, Android release and module configuration vary.
+    basis: inferred
+    usage: possible
+    phase: runtime
+    source: https://github.com/google/conscrypt
 ---
 
 Google Meet provides video meetings and calls.

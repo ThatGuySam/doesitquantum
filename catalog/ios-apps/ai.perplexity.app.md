@@ -41,6 +41,13 @@ summary: Perplexity provides AI-assisted search and research.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://www.perplexity.ai/mobile
+dependencies:
+  - target: tool/network-framework
+    constraint: Possible outbound TLS through iOS URLSession or Network.framework. The installed OS and active transport configuration determine the TLS offer.
+    basis: inferred
+    usage: possible
+    phase: runtime
+    source: https://developer.apple.com/tutorials/data/documentation/network.json
 ---
 
 Perplexity provides AI-assisted search and research.

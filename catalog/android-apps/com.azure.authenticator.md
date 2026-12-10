@@ -59,6 +59,13 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://play.google.com/store/apps/details?id=com.azure.authenticator&hl=en_US&gl=US
 priority: high
+dependencies:
+  - target: tool/conscrypt
+    constraint: Possible outbound TLS when the app uses the Android system provider. App transport, Android release and module configuration vary.
+    basis: inferred
+    usage: possible
+    phase: runtime
+    source: https://github.com/google/conscrypt
 ---
 
 First-party sources checked 2026-12-10.

@@ -49,6 +49,13 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://www.perplexity.ai/personal-computer-setup
 priority: high
+dependencies:
+  - target: tool/network-framework
+    constraint: Possible outbound TLS in the macOS app when it uses URLSession or Network.framework. Other builds and networking libraries have their own TLS configuration.
+    basis: inferred
+    usage: possible
+    phase: runtime
+    source: https://developer.apple.com/tutorials/data/documentation/network.json
 ---
 
 Perplexity offers desktop apps for Windows and macOS and Portable Computer for supported Linux systems.

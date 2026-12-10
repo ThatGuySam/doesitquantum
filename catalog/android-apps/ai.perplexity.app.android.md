@@ -41,6 +41,13 @@ summary: Perplexity provides AI-assisted search and research.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://www.perplexity.ai/mobile
+dependencies:
+  - target: tool/conscrypt
+    constraint: Possible outbound TLS when the app uses the Android system provider. App transport, Android release and module configuration vary.
+    basis: inferred
+    usage: possible
+    phase: runtime
+    source: https://github.com/google/conscrypt
 ---
 
 Perplexity provides AI-assisted search and research.

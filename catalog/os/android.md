@@ -464,6 +464,13 @@ versions:
         accessed: 2026-12-03
         quote: "case SSL_GROUP_X25519_MLKEM768:"
         id: key-exchange-3
+dependencies:
+  - target: tool/conscrypt
+    constraint: Android system TLS via the platform Conscrypt module
+    basis: declared
+    usage: possible
+    phase: runtime
+    source: https://source.android.com/docs/core/ota/modular-system/conscrypt
 ---
 
 Check the installed Conscrypt module and the TLS provider the application uses.

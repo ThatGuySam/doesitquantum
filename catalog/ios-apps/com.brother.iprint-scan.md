@@ -41,6 +41,13 @@ summary: Brother iPrint&Scan sends print and scan jobs to supported Brother devi
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://support.brother.com/g/s/hf/information/supportcenter/PromotionPage/en.html
+dependencies:
+  - target: tool/network-framework
+    constraint: Possible outbound TLS through iOS URLSession or Network.framework. The installed OS and active transport configuration determine the TLS offer.
+    basis: inferred
+    usage: possible
+    phase: runtime
+    source: https://developer.apple.com/tutorials/data/documentation/network.json
 ---
 
 Brother iPrint&Scan sends print and scan jobs to supported Brother devices.
