@@ -83,6 +83,42 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Akamai edge viewer TLS
+    operation: tls
+    plane: data
+    applies_when: Inbound TLS at an eligible Enhanced TLS or Standard TLS hostname.
+    roles:
+      - server
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: supplier-1
+        role: server
+        capability: key_exchange
+        group: transport
+        target: cloud/akamai-edge
+        version_constraint: Akamai viewer edge configuration
+        applies_when: Inbound TLS at an eligible Enhanced TLS or Standard TLS hostname.
+        feature: Akamai edge viewer TLS
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+scope_sources:
+  - id: trace-provider-1
+    url: https://techdocs.akamai.com/property-mgr/docs/pqc-client-to-edge
+    title: Akamai edge viewer TLS
+    published: null
+    accessed: 2026-12-10
+    quote: enabled by default for all Enhanced TLS and Standard TLS hostnames.
 ---
 
 Akamai defaults to hybrid key exchange at eligible viewer endpoints. Enable the origin behavior separately.

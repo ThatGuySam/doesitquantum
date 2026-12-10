@@ -86,6 +86,35 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Amazon S3 regional endpoint TLS
+    operation: tls
+    plane: data
+    applies_when: Inbound TLS 1.3 to S3 endpoints that support hybrid TLS.
+    roles:
+      - server
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: supplier-1
+        role: server
+        capability: key_exchange
+        group: transport
+        target: cloud/aws-s3
+        version_constraint: Amazon S3 API endpoints in the documented rollout
+        applies_when: Inbound TLS 1.3 to S3 endpoints that support hybrid TLS.
+        feature: Amazon S3 regional endpoint TLS
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: docker-images/aws-app-runner-nodejs22-build
     constraint: App Runner nodejs22 build image
@@ -165,6 +194,13 @@ dependencies:
     phase: build
     source: https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-available.html
     basis: declared
+scope_sources:
+  - id: trace-provider-1
+    url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.PQ-TLS.html
+    title: Amazon S3 regional endpoint TLS
+    published: null
+    accessed: 2026-12-10
+    quote: Hybrid post-quantum TLS is supported for all S3 endpoints except for Multi-Region Access Points.
 ---
 
 AWS is not fully post-quantum because RDS Proxy lacks hybrid key exchange and ACM public certificates use classical keys.

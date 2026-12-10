@@ -19,16 +19,21 @@ vendor: "Microsoft Azure"
 parent: "azure"
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "not-pq"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "Microsoft scopes its current rollout to the client-facing segment."
+  algorithm: ECDH
+  note: Microsoft documents ECDHE suites for compatible TLS 1.2 origins. The selected origin policy and peer determine negotiation.
   sources:
-    - url: "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/azure-front-door-now-supports-post-quantum-resilient-hybrid-tls-1-3/4571081"
-      title: "Azure Front Door now Supports Post-Quantum Resilient Hybrid TLS 1.3"
-      published: "2026-11-06"
-      accessed: "2026-12-03"
-      quote: "extending it to Azure service connections is the next engineering phase."
+    - url: https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/azure-front-door-now-supports-post-quantum-resilient-hybrid-tls-1-3/4571081
+      title: Azure Front Door now Supports Post-Quantum Resilient Hybrid TLS 1.3
+      published: 2026-11-06
+      accessed: 2026-12-03
+      quote: extending it to Azure service connections is the next engineering phase.
+    - url: https://learn.microsoft.com/en-us/azure/frontdoor/diffie-hellman-ciphers
+      title: Azure Front Door origin cipher guidance
+      published: null
+      accessed: 2026-12-10
+      quote: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 signatures:
   status: "unknown"
   since_version: null

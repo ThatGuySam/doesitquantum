@@ -109,6 +109,13 @@ scopes:
         source_refs:
           - key-exchange-1
     requirements: []
+dependencies:
+  - target: standard/aes-gcm
+    constraint: AES-GCM link encryption on an eligible Direct Connect connection when MACsec is enabled
+    basis: declared
+    usage: possible
+    phase: runtime
+    source: https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html
 ---
 
 Check the circuit encryption separately from the Direct Connect management API.

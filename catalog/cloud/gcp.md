@@ -81,6 +81,35 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Google Cloud load-balancer frontend TLS
+    operation: tls
+    plane: data
+    applies_when: Inbound TLS to the supported Google Cloud load-balancer frontend.
+    roles:
+      - server
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: supplier-1
+        role: server
+        capability: key_exchange
+        group: transport
+        target: cloud/gcp-lb
+        version_constraint: Google Cloud load balancer and its SSL policy
+        applies_when: Inbound TLS to the supported Google Cloud load-balancer frontend.
+        feature: Google Cloud load-balancer frontend TLS
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: docker-images/gcp-buildpacks-google-24-builder
     constraint: gcr.io/buildpacks/builder:google-24
@@ -250,6 +279,13 @@ dependencies:
     phase: runtime
     source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
     basis: declared
+scope_sources:
+  - id: trace-provider-1
+    url: https://docs.cloud.google.com/load-balancing/docs/post-quantum-tls
+    title: Google Cloud load-balancer frontend TLS
+    published: null
+    accessed: 2026-12-10
+    quote: Post-quantum key exchange is supported only for frontend TLS connections
 ---
 
 Google Cloud is not fully post-quantum because the load-balancer rollout covers frontends and CA Service still lists RSA and ECDSA.

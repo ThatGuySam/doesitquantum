@@ -84,7 +84,43 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Cloudflare visitor-facing TLS
+    operation: tls
+    plane: data
+    applies_when: Inbound TLS 1.3 at the Cloudflare edge.
+    roles:
+      - server
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: supplier-1
+        role: server
+        capability: key_exchange
+        group: transport
+        target: cloud/cloudflare-edge
+        version_constraint: Cloudflare edge endpoint
+        applies_when: Inbound TLS 1.3 at the Cloudflare edge.
+        feature: Cloudflare visitor-facing TLS
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 how_to_check: For Containers, inspect the image or Dockerfile specified by the deployment configuration.
+scope_sources:
+  - id: trace-provider-1
+    url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
+    title: Cloudflare visitor-facing TLS
+    published: null
+    accessed: 2026-12-10
+    quote: Inbound TLS 1.3 (including QUIC) from end-user clients to Cloudflare
 ---
 
 Cloudflare is not fully post-quantum because public edge authentication and part of its internal key exchange migration remain unfinished.

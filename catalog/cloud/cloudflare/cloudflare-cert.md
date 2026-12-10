@@ -30,16 +30,21 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "Universal SSL"
 signatures:
-  status: "not-pq"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: ""
+  algorithm: ECDSA, RSA
+  note: Universal SSL can issue classical certificates. The applicable certificate and its key type depend on the Cloudflare certificate offering and configuration.
   sources:
-    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
-      title: "PQC in Cloudflare products · Cloudflare SSL/TLS docs"
+    - url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
+      title: PQC in Cloudflare products · Cloudflare SSL/TLS docs
       published: null
-      accessed: "2026-12-03"
-      quote: "Signatures 📝 Planned via Merkle Tree Certificates"
+      accessed: 2026-12-03
+      quote: Signatures 📝 Planned via Merkle Tree Certificates
+    - url: https://developers.cloudflare.com/ssl/reference/browser-compatibility/
+      title: Cloudflare Universal SSL
+      published: null
+      accessed: 2026-12-10
+      quote: ECDSA
 summary: "Continue using the public edge certificate and track the Merkle Tree Certificate rollout."
 last_verified: "2026-12-09"
 confidence: "primary"

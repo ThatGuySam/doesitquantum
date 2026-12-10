@@ -100,6 +100,13 @@ scopes:
         source_refs:
           - key-exchange-1
     requirements: []
+dependencies:
+  - target: standard/aes-gcm
+    constraint: AES-GCM link encryption on ExpressRoute Direct ports with MACsec enabled
+    basis: declared
+    usage: possible
+    phase: runtime
+    source: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-about-encryption
 ---
 
 Configure MACsec where appropriate and verify any overlaid IPsec or application TLS separately.

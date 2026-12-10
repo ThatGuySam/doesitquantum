@@ -76,6 +76,64 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: GitHub SSH access
+    operation: ssh
+    plane: data
+    applies_when: SSH sessions on github.com and supported Enterprise Cloud with Data Residency regions.
+    roles:
+      - server
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: supplier-1
+        role: server
+        capability: key_exchange
+        group: transport
+        target: cloud/github-ssh
+        version_constraint: The GitHub SSH endpoint and client configuration
+        applies_when: SSH sessions on github.com and supported Enterprise Cloud with Data Residency regions.
+        feature: GitHub SSH access
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+  - id: trace-3
+    label: GitHub Actions OIDC token signing
+    operation: oidc
+    plane: data
+    applies_when: JWTs signed by the GitHub Actions OIDC issuer.
+    roles:
+      - server
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-2
+    claims: []
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: server
+        capability: signatures
+        group: transport
+        target: cloud/github-oidc
+        version_constraint: GitHub Actions OIDC issuer signing policy
+        applies_when: JWTs signed by the GitHub Actions OIDC issuer.
+        feature: GitHub Actions OIDC token signing
+        source_refs:
+          - trace-provider-2
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: docker-images/github-codespaces-universal
     constraint: mcr.microsoft.com/devcontainers/universal:linux
@@ -83,6 +141,19 @@ dependencies:
     phase: both
     source: https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers
     basis: declared
+scope_sources:
+  - id: trace-provider-1
+    url: https://blog.github.com/changelog/2026-09-22-security-improvements-for-ssh/
+    title: GitHub SSH access
+    published: null
+    accessed: 2026-12-10
+    quote: mlkem768x25519-sha256 for SSH sessions on github.com
+  - id: trace-provider-2
+    url: https://token.actions.githubusercontent.com/.well-known/openid-configuration
+    title: GitHub Actions OIDC token signing
+    published: null
+    accessed: 2026-12-10
+    quote: RS256
 ---
 
 No. GitHub SSH supports hybrid key exchange and Actions OIDC still advertises RS256.

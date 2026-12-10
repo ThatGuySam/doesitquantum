@@ -136,6 +136,13 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: standard/x25519mlkem768
+    constraint: Cloudflare internal paths already migrated to X25519MLKEM768
+    basis: declared
+    usage: possible
+    phase: runtime
+    source: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
 ---
 
 Ask for the specific internal path if the workload requires end-to-end evidence.

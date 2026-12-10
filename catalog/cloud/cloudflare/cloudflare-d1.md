@@ -64,21 +64,27 @@ scope_sources:
   - url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
     title: PQC in Cloudflare products
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: When a Worker fetches data from a backend storage service (D1, KV, Durable Objects, R2, Workers AI, Hyperdrive, and similar), that connection is governed by the Cloudflare internal network section.
     id: key-exchange-1
   - url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/#cloudflare-internal-network
     title: Cloudflare internal network
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: A long tail of services is still in the process of being upgraded.
     id: key-exchange-2
   - url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/#cloudflare-internal-network
     title: Cloudflare internal network
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Signatures Not yet
     id: signatures-1
+  - id: trace-provider-4
+    url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
+    title: Worker-to-D1 binding transport
+    published: null
+    accessed: 2026-12-10
+    quote: that connection is governed by the Cloudflare internal network section.
 scopes:
   - id: internal-transport
     label: Worker-to-D1 managed connection
@@ -118,6 +124,35 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Worker-to-D1 binding transport
+    operation: tls
+    plane: data
+    applies_when: Worker requests to D1 traverse the Cloudflare internal network. Hybrid key exchange applies where that specific path has been migrated.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-4
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: cloud/cloudflare-internal
+        version_constraint: Cloudflare internal TLS rollout
+        applies_when: Worker requests to D1 traverse the Cloudflare internal network. Hybrid key exchange applies where that specific path has been migrated.
+        feature: Worker-to-D1 binding transport
+        source_refs:
+          - trace-provider-4
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 ---
 
 Use the binding and ask for D1-specific evidence before making a database transport claim.

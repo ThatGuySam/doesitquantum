@@ -76,6 +76,35 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: Azure Front Door viewer TLS
+    operation: tls
+    plane: data
+    applies_when: Inbound TLS to an Azure Front Door domain using the applicable key exchange policy.
+    roles:
+      - server
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-1
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: unreviewed
+    requirements:
+      - id: supplier-1
+        role: server
+        capability: key_exchange
+        group: transport
+        target: cloud/azure-front-door
+        version_constraint: Azure Front Door viewer configuration
+        applies_when: Inbound TLS to an Azure Front Door domain using the applicable key exchange policy.
+        feature: Azure Front Door viewer TLS
+        source_refs:
+          - trace-provider-1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: docker-images/azure-container-apps-oryx-builder-bullseye
     constraint: mcr.microsoft.com/oryx/builder:debian-bullseye-20240124.1
@@ -95,6 +124,13 @@ dependencies:
     phase: build
     source: https://raw.githubusercontent.com/Azure/container-apps-deploy-action/main/README.md
     basis: declared
+scope_sources:
+  - id: trace-provider-1
+    url: https://learn.microsoft.com/en-us/azure/frontdoor/secure-front-door
+    title: Azure Front Door viewer TLS
+    published: null
+    accessed: 2026-12-10
+    quote: Configure a custom domain's key exchange policy separately
 ---
 
 Azure is not fully post-quantum because Front Door’s hybrid viewer TLS stops at the edge and Key Vault certificate keys remain classical.

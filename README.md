@@ -48,10 +48,12 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [ML-KEM](catalog/standard/ml-kem.md) | ✅ | ✅ | ➖ | Post-quantum algorithm |
 | [ECDH](catalog/standard/ecdh.md) | ❌ | ❌ | ➖ | This algorithm does not support post-quantum encryption. |
 | [X25519](catalog/standard/x25519.md) | ❌ | ❌ | ➖ | This algorithm does not support post-quantum encryption. |
+| [AES-GCM](catalog/standard/aes-gcm.md) | ➖ | ➖ | ➖ | AES-GCM is a symmetric authenticated-encryption mode for th… |
 | [ML-DSA](catalog/standard/ml-dsa.md) | ✅ | ➖ | ✅ | Post-quantum algorithm |
 | [ECDSA](catalog/standard/ecdsa.md) | ❌ | ➖ | ❌ | This algorithm does not support post-quantum signatures. |
 | [Ed25519](catalog/standard/ed25519.md) | ❌ | ➖ | ❌ | This algorithm does not support post-quantum signatures. |
 | [sntrup761](catalog/standard/sntrup761.md) | ✅ | ✅ | ➖ | Post-quantum algorithm |
+| [X25519MLKEM768](catalog/standard/x25519mlkem768.md) | ✅ | ✅ | ➖ | Hybrid: post-quantum combined with a classical algorithm |
 | [Finite-field Diffie–Hellman](catalog/standard/ffdhe.md) | ❌ | ❌ | ➖ | This algorithm does not support post-quantum encryption. |
 | [FN-DSA &#40;Falcon&#41;](catalog/standard/fn-dsa.md) | ✅ | ➖ | ✅ | Post-quantum algorithm |
 | [HQC](catalog/standard/hqc.md) | ✅ | ✅ | ➖ | Post-quantum algorithm |
@@ -65,7 +67,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [sntrup761x25519-sha512](catalog/standard/sntrup761x25519-sha512.md) | ✅ | ✅ | ➖ | Hybrid: post-quantum combined with a classical algorithm |
 | [ssh-mldsa44-ed25519](catalog/standard/ssh-mldsa44-ed25519.md) | ✅ | ➖ | ✅ | Hybrid: post-quantum combined with a classical algorithm |
 | [ssh-mldsa87-p384](catalog/standard/ssh-mldsa87-p384.md) | ✅ | ➖ | ✅ | Hybrid: post-quantum combined with a classical algorithm |
-| [X25519MLKEM768](catalog/standard/x25519mlkem768.md) | ✅ | ✅ | ➖ | Hybrid: post-quantum combined with a classical algorithm |
 
 <!-- END GENERATED: algorithms -->
 
@@ -634,7 +635,7 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 
 <!-- BEGIN GENERATED: sitemap -->
 
-- [Algorithms and standards](docs/catalog/standard.md) · 21
+- [Algorithms and standards](docs/catalog/standard.md) · 22
 - [Android apps](docs/catalog/android-apps.md) · 70
 - [Cloud](docs/catalog/cloud.md) · 100
 - [Cryptocurrency](docs/catalog/crypto.md) · 90
