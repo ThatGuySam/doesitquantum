@@ -2,7 +2,7 @@
 import { join } from "node:path"
 import { parseArgs } from "node:util"
 import { calendarDate } from "../../../scripts/schema"
-import { discoverPackages, encodeChanges, updateVersions, type RunResult } from "./core"
+import { discoverPackages, encodeChanges, updateDependencies, updateVersions, type RunResult } from "./core"
 import { isPackageEcosystem } from "./core/map"
 import { applyJsonl, readCatalog } from "./local"
 
@@ -12,6 +12,7 @@ const HELP = `Does It Quantum catalog updater
 Usage
   diq-update apply <changes.jsonl> [--dry-run] [--date YYYY-MM-DD]
   diq-update update versions [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
+  diq-update update dependencies [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
   diq-update discover packages --registry E [--count N] [--limit N] [--cursor RANK] [--out FILE] [--date YYYY-MM-DD]`
 
 async function writeResult(result: RunResult, out?: string): Promise<number> {
@@ -58,6 +59,13 @@ async function main(args: string[]): Promise<number> {
     const { ecosystem } = values
     if (ecosystem !== undefined && !isPackageEcosystem(ecosystem)) throw new Error("Use --ecosystem npm|crates|pypi|rubygems|go")
     return writeResult(await updateVersions({ catalog: readCatalog(root), date, limit, cursor, options: { ecosystem } }, { fetch }), out)
+  }
+  if (command === "update" && file === "dependencies") {
+    const { ecosystem } = values
+    if (ecosystem !== undefined && !isPackageEcosystem(ecosystem) && ecosystem !== "tool") {
+      throw new Error("Use --ecosystem npm|crates|pypi|rubygems|go|tool")
+    }
+    return writeResult(await updateDependencies({ catalog: readCatalog(root), date, limit, cursor, options: { ecosystem } }, { fetch }), out)
   }
   if (command === "discover" && file === "packages") {
     const { registry } = values

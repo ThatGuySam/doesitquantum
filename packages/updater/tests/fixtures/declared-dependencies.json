@@ -1,0 +1,116 @@
+{
+  "npm": {
+    "name": "ws",
+    "version": "8.23.1",
+    "url": "https://registry.npmjs.org/ws/8.23.1",
+    "retrieved_at": "2026-12-10T02:04:05.182Z",
+    "sha256": "c436621b81b4bcfc1c8a2f652e7ff5e52c74b07c91ca49c84b4a636e9e067fd5",
+    "body": {
+      "name": "ws",
+      "version": "8.23.1",
+      "peerDependencies": {
+        "bufferutil": "^4.0.1",
+        "utf-8-validate": ">=5.0.2"
+      }
+    }
+  },
+  "pypi": {
+    "name": "httpx",
+    "version": "0.29.0",
+    "url": "https://pypi.org/pypi/httpx/0.29.0/json",
+    "retrieved_at": "2026-12-10T02:04:05.256Z",
+    "sha256": "46de13fee15f4b35077382828b8a1f4eda038946f703ee0b4615679f3ce197ef",
+    "body": {
+      "info": {
+        "name": "httpx",
+        "version": "0.29.0",
+        "requires_dist": [
+          "anyio",
+          "certifi",
+          "httpcore==1.*",
+          "idna",
+          "brotli; platform_python_implementation == \"CPython\" and extra == \"brotli\"",
+          "brotlicffi; platform_python_implementation != \"CPython\" and extra == \"brotli\"",
+          "click==8.*; extra == \"cli\"",
+          "pygments==2.*; extra == \"cli\"",
+          "rich<15,>=10; extra == \"cli\"",
+          "h2<5,>=3; extra == \"http2\"",
+          "socksio==1.*; extra == \"socks\"",
+          "zstandard>=0.18.0; extra == \"zstd\""
+        ]
+      }
+    }
+  },
+  "crates": {
+    "name": "reqwest",
+    "version": "0.13.5",
+    "url": "https://index.crates.io/re/qw/reqwest",
+    "retrieved_at": "2026-12-10T02:04:05.617Z",
+    "sha256": "e390240bb0ed491361b485c39b5b9c1cae9598f3b296afae6194d72244abc511",
+    "body": "{\"name\":\"reqwest\",\"vers\":\"0.13.5\",\"deps\":[{\"name\":\"base64\",\"req\":\"^0.23\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"normal\"},{\"name\":\"brotli_crate\",\"req\":\"^8\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"dev\",\"package\":\"brotli\"},{\"name\":\"bytes\",\"req\":\"^1.2\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"normal\"},{\"name\":\"cookie_crate\",\"req\":\"^0.18.0\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\",\"package\":\"cookie\"},{\"name\":\"cookie_store\",\"req\":\"^0.22.0\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"doc-comment\",\"req\":\"^0.3\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"dev\"},{\"name\":\"encoding_rs\",\"req\":\"^0.8\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"env_logger\",\"req\":\"^0.10\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"dev\"},{\"name\":\"flate2\",\"req\":\"^1.0.13\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"dev\"},{\"name\":\"futures-channel\",\"req\":\"^0.3\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"futures-core\",\"req\":\"^0.3.28\",\"features\":[],\"optional\":false,\"default_features\":false,\"target\":null,\"kind\":\"normal\"},{\"name\":\"futures-util\",\"req\":\"^0.3.28\",\"features\":[],\"optional\":true,\"default_features\":false,\"target\":null,\"kind\":\"normal\"},{\"name\":\"futures-util\",\"req\":\"^0.3.28\",\"features\":[\"std\",\"alloc\"],\"optional\":false,\"default_features\":false,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"dev\"},{\"name\":\"h2\",\"req\":\"^0.4\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"h3\",\"req\":\"^0.0.8\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"h3-quinn\",\"req\":\"^0.0.10\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"hickory-resolver\",\"req\":\"^0.26\",\"features\":[\"tokio\"],\"optional\":true,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"http\",\"req\":\"^1.1\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"normal\"},{\"name\":\"http-body\",\"req\":\"^1\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"http-body-util\",\"req\":\"^0.1.2\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"hyper\",\"req\":\"^1.1\",\"features\":[\"http1\",\"client\"],\"optional\":false,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"hyper\",\"req\":\"^1.1.0\",\"features\":[\"http1\",\"http2\",\"client\",\"server\"],\"optional\":false,\"default_features\":false,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"dev\"},{\"name\":\"hyper-rustls\",\"req\":\"^0.27.0\",\"features\":[\"http1\",\"tls12\"],\"optional\":true,\"default_features\":false,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"hyper-tls\",\"req\":\"^0.6\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"hyper-util\",\"req\":\"^0.1.12\",\"features\":[\"http1\",\"client\",\"client-legacy\",\"client-proxy\",\"tokio\"],\"optional\":false,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"hyper-util\",\"req\":\"^0.1.12\",\"features\":[\"http1\",\"http2\",\"client\",\"client-legacy\",\"server-auto\",\"server-graceful\",\"tokio\"],\"optional\":false,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"dev\"},{\"name\":\"js-sys\",\"req\":\"^0.3.77\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":\"cfg(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\")))\",\"kind\":\"normal\"},{\"name\":\"libc\",\"req\":\"^0\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"log\",\"req\":\"^0.4.17\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"mime\",\"req\":\"^0.3.16\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"mime_guess\",\"req\":\"^2.0\",\"features\":[],\"optional\":true,\"default_features\":false,\"target\":null,\"kind\":\"normal\"},{\"name\":\"native-tls-crate\",\"req\":\"^0.2.16\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\",\"package\":\"native-tls\"},{\"name\":\"num_cpus\",\"req\":\"^1.0\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"once_cell\",\"req\":\"^1.18\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"percent-encoding\",\"req\":\"^2.3\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"pin-project-lite\",\"req\":\"^0.2.11\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"quinn\",\"req\":\"^0.11.1\",\"features\":[\"runtime-tokio\"],\"optional\":true,\"default_features\":false,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"rustls\",\"req\":\"^0.23.4\",\"features\":[\"std\",\"tls12\"],\"optional\":true,\"default_features\":false,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"rustls-pki-types\",\"req\":\"^1.9.0\",\"features\":[\"std\"],\"optional\":true,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"rustls-platform-verifier\",\"req\":\">=0.6.0, <0.8.0\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"serde\",\"req\":\"^1.0\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":null,\"kind\":\"normal\"},{\"name\":\"serde\",\"req\":\"^1.0\",\"features\":[\"derive\"],\"optional\":false,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"dev\"},{\"name\":\"serde_json\",\"req\":\"^1.0\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":null,\"kind\":\"normal\"},{\"name\":\"serde_urlencoded\",\"req\":\"^0.7.1\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":null,\"kind\":\"normal\"},{\"name\":\"sync_wrapper\",\"req\":\"^1.0\",\"features\":[\"futures\"],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"normal\"},{\"name\":\"tokio\",\"req\":\"^1.0\",\"features\":[\"net\",\"time\"],\"optional\":false,\"default_features\":false,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"tokio\",\"req\":\"^1.0\",\"features\":[\"macros\",\"rt-multi-thread\"],\"optional\":false,\"default_features\":false,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"dev\"},{\"name\":\"tokio-native-tls\",\"req\":\"^0.3.0\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"tokio-rustls\",\"req\":\"^0.26\",\"features\":[\"tls12\"],\"optional\":true,\"default_features\":false,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"tokio-util\",\"req\":\"^0.7.9\",\"features\":[\"io\"],\"optional\":true,\"default_features\":false,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"tower\",\"req\":\"^0.5.2\",\"features\":[\"retry\",\"timeout\",\"util\"],\"optional\":false,\"default_features\":false,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"tower\",\"req\":\"^0.5.2\",\"features\":[\"limit\"],\"optional\":false,\"default_features\":false,\"target\":null,\"kind\":\"dev\"},{\"name\":\"tower-http\",\"req\":\"^0.6.8\",\"features\":[\"follow-redirect\"],\"optional\":false,\"default_features\":false,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"tower-service\",\"req\":\"^0.3\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"normal\"},{\"name\":\"url\",\"req\":\"^2.4\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"normal\"},{\"name\":\"wasm-bindgen\",\"req\":\"^0.2.89\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":\"cfg(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\")))\",\"kind\":\"normal\"},{\"name\":\"wasm-bindgen\",\"req\":\"^0.2.89\",\"features\":[\"serde-serialize\"],\"optional\":false,\"default_features\":true,\"target\":\"cfg(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\")))\",\"kind\":\"dev\"},{\"name\":\"wasm-bindgen-futures\",\"req\":\"^0.4.18\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":\"cfg(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\")))\",\"kind\":\"normal\"},{\"name\":\"wasm-bindgen-test\",\"req\":\"^0.3\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":\"cfg(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\")))\",\"kind\":\"dev\"},{\"name\":\"wasm-streams\",\"req\":\"^0.5\",\"features\":[],\"optional\":true,\"default_features\":true,\"target\":\"cfg(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\")))\",\"kind\":\"normal\"},{\"name\":\"web-sys\",\"req\":\"^0.3.28\",\"features\":[\"AbortController\",\"AbortSignal\",\"Headers\",\"Request\",\"RequestInit\",\"RequestMode\",\"Response\",\"Window\",\"FormData\",\"Blob\",\"BlobPropertyBag\",\"ServiceWorkerGlobalScope\",\"RequestCredentials\",\"File\",\"ReadableStream\",\"ReferrerPolicy\",\"RequestCache\"],\"optional\":false,\"default_features\":true,\"target\":\"cfg(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\")))\",\"kind\":\"normal\"},{\"name\":\"zstd_crate\",\"req\":\"^0.13\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":\"cfg(not(all(target_arch = \\\"wasm32\\\", any(target_os = \\\"unknown\\\", target_os = \\\"none\\\"))))\",\"kind\":\"dev\",\"package\":\"zstd\"}],\"yanked\":false}\n"
+  },
+  "rubygems": {
+    "name": "faraday",
+    "version": "2.15.1",
+    "url": "https://rubygems.org/api/v2/rubygems/faraday/versions/2.15.1.json",
+    "retrieved_at": "2026-12-10T02:04:05.922Z",
+    "sha256": "f06a8ce7c1a8c63dc580a5420d9f14fc9c2b0872426cf8307be8a1184e9307ce",
+    "body": {
+      "name": "faraday",
+      "version": "2.15.1",
+      "dependencies": {
+        "development": [],
+        "runtime": [
+          {
+            "name": "faraday-net_http",
+            "requirements": ">= 2.0, < 3.6"
+          },
+          {
+            "name": "json",
+            "requirements": ">= 0"
+          },
+          {
+            "name": "logger",
+            "requirements": ">= 0"
+          }
+        ]
+      }
+    }
+  },
+  "go": {
+    "name": "github.com/ProtonMail/go-crypto",
+    "version": "v1.5.2",
+    "url": "https://proxy.golang.org/github.com/!proton!mail/go-crypto/@v/v1.5.2.mod",
+    "retrieved_at": "2026-12-10T02:04:06.033Z",
+    "sha256": "ed1f85c71a923884ce7d473567633be6029daa68cc80f277ff15278756943635",
+    "body": "module github.com/ProtonMail/go-crypto\n\ngo 1.23.0\n\nrequire (\n\tgithub.com/cloudflare/circl v1.6.3\n\tgolang.org/x/crypto v0.41.0\n)\n\nrequire golang.org/x/sys v0.35.0 // indirect\n"
+  },
+  "homebrew": {
+    "url": "https://formulae.brew.sh/api/formula/curl.json",
+    "retrieved_at": "2026-12-10T02:02:48.818Z",
+    "sha256": "675850ab638bb353d58f1b0c4ce6789fd18de67f797685964995dd50e4d79a7c",
+    "body": {
+      "name": "curl",
+      "homepage": "https://curl.se",
+      "versions": {
+        "stable": "8.23.0",
+        "head": "HEAD",
+        "bottle": true
+      },
+      "dependencies": [
+        "brotli",
+        "libnghttp2",
+        "libnghttp3",
+        "libngtcp2",
+        "libpsl",
+        "libssh2",
+        "openssl@4",
+        "zstd"
+      ],
+      "build_dependencies": [
+        "pkgconf"
+      ],
+      "optional_dependencies": []
+    }
+  }
+}

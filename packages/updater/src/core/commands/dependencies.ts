@@ -1,0 +1,67 @@
+import type { DirectDependency } from "../../../../../scripts/product"
+import { calendarDate, type Entry } from "../../../../../scripts/schema"
+import { HttpClient } from "../http"
+import { packageCoordinate } from "../map"
+import { sameValue } from "../patch"
+import { homebrewDependencies, homebrewFormula, isHomebrewFormulaEvidence } from "../sources/homebrew"
+import { registryDependencies } from "../sources/registries"
+import { compareText, type Evidence, type RunDeps, type RunInput, type RunResult, type SetChange } from "../types"
+
+export function dependencyTarget(entry: Entry, key: string) {
+  const version = entry.latest_known_version
+  const coordinate = entry.registry ? packageCoordinate(entry) : null
+  if (coordinate && version) return { kind: "registry" as const, ...coordinate, version }
+  const formula = entry.ecosystem === "tool" ? homebrewFormula(key) : undefined
+  return formula ? { kind: "homebrew" as const, formula } : null
+}
+
+export async function updateDependencies(input: RunInput<{ ecosystem?: string }>, deps: RunDeps): Promise<RunResult> {
+  if (!calendarDate(input.date)) throw new Error("Expected a run date in YYYY-MM-DD format")
+  const client = new HttpClient(deps)
+  const entries = input.catalog.flatMap((item) => {
+    if ((input.options?.ecosystem && item.entry.ecosystem !== input.options.ecosystem) ||
+      (input.cursor !== undefined && item.key <= input.cursor)) return []
+    const target = dependencyTarget(item.entry, item.key)
+    return target ? [{ ...item, target }] : []
+  }).sort((a, b) => compareText(a.key, b.key))
+  const batch = entries.slice(0, input.limit ?? entries.length)
+  const results = await Promise.all(batch.map(async ({ key, entry, path, target }) => {
+    const skipped = (reason: string) => ({ key, reason })
+    function propose(declared: DirectDependency[], version: string, method: string, source: Evidence) {
+      const retained = (entry.dependencies ?? []).filter((edge) =>
+        (edge.basis && edge.basis !== "declared") ||
+        (target.kind === "homebrew" && !isHomebrewFormulaEvidence(edge.source)))
+      const dependencies = [...retained, ...declared].sort((a, b) =>
+        compareText(a.target, b.target) || compareText(a.constraint, b.constraint))
+      if (sameValue(dependencies, entry.dependencies)) return { success: true, skipped: skipped("same dependencies") }
+      const expect: SetChange["expect"] = { dependencies: entry.dependencies ?? null }
+      if (target.kind === "registry") {
+        expect.registry = entry.registry
+        expect.latest_known_version = version
+      }
+      const taggedVersion = version.startsWith("v") ? version : `v${version}`
+      const change: SetChange = { op: "set", key, path, expect, fields: { dependencies }, method, evidence: [source],
+        changelog: { type: "corrected", summary: `Record declared dependencies for ${taggedVersion}.` } }
+      return { success: true, change }
+    }
+    try {
+      if (target.kind === "homebrew") {
+        const result = await homebrewDependencies(client, target.formula)
+        if ("error" in result) return { error: result.error }
+        return propose(result.value.dependencies, result.value.version, "homebrew-formula-dependencies", result.evidence)
+      }
+      const result = await registryDependencies[target.ecosystem](client, target.name, target.version)
+      if ("error" in result) return { error: result.error }
+      return propose(result.value, target.version, `${target.ecosystem}-declared-dependencies`, result.evidence)
+    } catch (error) {
+      return { skipped: skipped(error instanceof Error ? error.message : String(error)) }
+    }
+  }))
+  return {
+    changes: results.flatMap(({ change }) => change ? [change] : []).sort((a, b) => compareText(a.path, b.path)),
+    errors: results.flatMap(({ error }) => error ? [error] : []),
+    skipped: results.flatMap(({ skipped }) => skipped ? [skipped] : []),
+    sources_succeeded: results.filter(({ success }) => success).length,
+    cursor: batch.length < entries.length ? batch.at(-1)?.key ?? null : null,
+  }
+}

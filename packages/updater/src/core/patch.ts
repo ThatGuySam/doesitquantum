@@ -66,7 +66,7 @@ function canonical(value: unknown): unknown {
   return value
 }
 
-function equal(a: unknown, b: unknown): boolean {
+export function sameValue(a: unknown, b: unknown): boolean {
   return JSON.stringify(canonical(a)) === JSON.stringify(canonical(b))
 }
 
@@ -94,9 +94,10 @@ function patchEntry(text: string, change: SetChange): PatchResult {
   const document = parseDocument(front[1], { schema: "core", uniqueKeys: true })
   const current: unknown = document.toJS({ maxAliasCount: 0 })
   if (!isRecord(current)) throw new Error("Expected YAML mapping")
-  const fields = Object.entries(change.fields).filter(([key, value]) => !equal(current[key], value))
+  const fields = Object.entries(change.fields).filter(([key, value]) => !sameValue(current[key], value))
   if (!fields.length) return { state: "unchanged" }
-  if (Object.entries(change.expect ?? {}).some(([key, value]) => !equal(current[key], value))) return { state: "stale" }
+  if (Object.entries(change.expect ?? {}).some(([key, value]) =>
+    !sameValue(key === "dependencies" ? current[key] ?? null : current[key], value))) return { state: "stale" }
   for (const [key, value] of fields) document.setIn([key], value)
   const newline = text.startsWith("---\r\n") ? "\r\n" : "\n"
   const yaml = document.toString({ lineWidth: 0 }).replaceAll("\n", newline)
