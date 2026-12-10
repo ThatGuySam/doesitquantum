@@ -51,26 +51,33 @@ signatures:
       accessed: "2026-12-03"
       quote: "Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s"
 summary: "A securely provisioned 256-bit PSK supplements the stock Curve25519 handshake."
-last_verified: "2026-12-09"
+last_verified: 2026-12-10
 confidence: "primary"
 statement_hosts:
   - "git.zx2c4.com"
   - "www.wireguard.com"
 statements:
-  - url: "https://git.zx2c4.com/wireguard-tools/refs/"
-    title: "WireGuard tools release tags"
-    publisher: "WireGuard"
+  - url: https://git.zx2c4.com/wireguard-tools/refs/
+    title: WireGuard tools release tags
+    publisher: WireGuard
     published: null
-    accessed: "2026-12-08"
-    kind: "release-notes"
-    quote: "v1.0.20260223"
-  - url: "https://www.wireguard.com/protocol/"
-    title: "Protocol & Cryptography - WireGuard"
-    publisher: "WireGuard"
+    accessed: 2026-12-08
+    kind: release-notes
+    quote: v1.0.20260223
+  - url: https://www.wireguard.com/protocol/
+    title: Protocol & Cryptography - WireGuard
+    publisher: WireGuard
     published: null
-    accessed: "2026-12-03"
-    kind: "documentation"
-    quote: "If an additional layer of symmetric-key crypto is required (for, say, post-quantum resistance), WireGuard also supports an optional pre-shared key that is mixed into the public key cryptography."
+    accessed: 2026-12-03
+    kind: documentation
+    quote: If an additional layer of symmetric-key crypto is required (for, say, post-quantum resistance), WireGuard also supports an optional pre-shared key that is mixed into the public key cryptography.
+  - url: https://www.wireguard.com/known-limitations/
+    title: Known Limitations
+    published: null
+    quote: WireGuard is not, by default, post-quantum secure. However, the pre-shared key parameter can be used to add a layer of post-quantum secrecy.
+    accessed: 2026-12-10
+    kind: documentation
+    publisher: WireGuard
 headline_scope: stock-peer-tunnel
 scope_sources:
   - id: stock-ecdh
@@ -118,3 +125,4 @@ A securely provisioned 256-bit PSK supplements the stock Curve25519 handshake.
 
 - [WireGuard tools release tags](<https://git.zx2c4.com/wireguard-tools/refs/>) · read 2026-12-08
 - [Protocol &#38; Cryptography - WireGuard](<https://www.wireguard.com/protocol/>) · read 2026-12-03
+- [Known Limitations](<https://www.wireguard.com/known-limitations/>) · read 2026-12-10

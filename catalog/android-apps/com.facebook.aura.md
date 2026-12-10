@@ -28,19 +28,37 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: Meta reports internal post-quantum deployment. The Muse client-to-service key exchange remains unverified. Google documents Conscrypt as the Android TLS provider. A first-party Android release that enables hybrid ML-KEM by default in Conscrypt was not established.
+  sources:
+    - id: meta-2024
+      url: https://engineering.fb.com/2024/05/22/security/post-quantum-readiness-tls-pqr-meta/
+      title: Post-quantum readiness for TLS at Meta
+      published: 2024-05-22
+      quote: For our deployment, we have chosen Kyber with X25519 in a hybrid setting.
+      accessed: 2026-12-10
+    - id: meta-2026
+      url: https://engineering.fb.com/2026/04/16/security/post-quantum-cryptography-migration-at-meta-framework-lessons-and-takeaways/
+      title: Post-Quantum Cryptography Migration at Meta
+      published: 2026-04-16
+      quote: we have already begun deploying and rolling out post-quantum encryption across our internal infrastructure
+      accessed: 2026-12-10
+    - id: android-conscrypt
+      url: https://source.android.com/docs/core/ota/modular-system/conscrypt?hl=en
+      title: Conscrypt Android module
+      published: null
+      quote: provide the Android TLS implementation
+      accessed: 2026-12-10
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Meta reports internal post-quantum deployment.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://play.google.com/store/apps/details?id=com.facebook.aura&hl=en_US&gl=US
 priority: high
 ---
 
-Not reviewed yet.
+Meta reports internal post-quantum deployment.

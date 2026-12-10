@@ -36,15 +36,47 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: First-party sources checked 2026-12-10. The build’s default post-quantum key exchange remains unverified. Apple documents automatic X25519MLKEM768 in system TLS from iOS, iPadOS and macOS 26 when compatible endpoints use URLSession or Network.framework. This build’s use and negotiation are unverified.
+  sources:
+    - id: microsoft-2026
+      url: https://www.microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts/
+      title: Accelerating the quantum-safe timeline
+      published: 2026-06-30
+      quote: we are acting on this shift by bringing our quantum-safe timeline forward
+      accessed: 2026-12-10
+    - id: microsoft-2025
+      url: https://www.microsoft.com/en-us/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/
+      title: "Quantum-safe security: Progress towards next-generation cryptography"
+      published: 2025-08-20
+      quote: we previewed PQC capabilities for Windows Insiders and Linux
+      accessed: 2026-12-10
+    - id: apple-tls
+      url: https://support.apple.com/en-us/122756
+      title: Prepare your network for quantum-secure encryption in TLS
+      published: 2026-06-18
+      quote: TLS-protected connections will automatically advertise support for hybrid, quantum-secure key exchange in TLS 1.3.
+      accessed: 2026-12-10
+  platform_evidence:
+    - platform: linux
+      status: unknown
+      note: The build’s default network group was not established.
+      source_refs: []
+    - platform: macos
+      status: unknown
+      note: System TLS hybrid offer from macOS 26 if the app uses the documented APIs and a compatible server.
+      source_refs:
+        - apple-tls
+    - platform: windows
+      status: unknown
+      note: The build’s default network group was not established.
+      source_refs: []
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: First-party sources checked 2026-12-10.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9MZ1SNWT0N5D?hl=en-US&gl=US

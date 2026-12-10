@@ -36,8 +36,20 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: Anthropic and OpenAI announced an accelerated systems migration. Claude native traffic remains unverified.
+  sources:
+    - id: anthropic-roadmap
+      url: https://www.anthropic.com/news/joint-statement-cryptography
+      title: Joint statement on recent advances in cryptography
+      published: 2026-12-05
+      quote: Anthropic and OpenAI are aggressively bringing forward the migration of our own systems
+      accessed: 2026-12-10
+    - id: multi-vendor
+      url: https://openai.com/index/joint-statement-post-quantum-cryptography/
+      title: Joint statement on transition to post-quantum cryptography
+      published: 2026-12-02
+      quote: We are working to support organizations and governments in implementing this change across the internet.
+      accessed: 2026-12-10
 signatures:
   status: unknown
   since_version: null
@@ -52,3 +64,5 @@ priority: high
 ---
 
 Claude’s desktop app is available on Windows and macOS, with a beta for Ubuntu and Debian.
+
+Anthropic and OpenAI announced an accelerated migration for their systems. The desktop app’s effective TLS key exchange remains unverified.

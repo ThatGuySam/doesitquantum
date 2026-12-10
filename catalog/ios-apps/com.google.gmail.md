@@ -28,16 +28,34 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: Google reports post-quantum Gmail SMTP transport. Evidence for the installed Gmail app-to-service connection is still missing. Apple documents automatic X25519MLKEM768 in system TLS from iOS, iPadOS and macOS 26 when compatible endpoints use URLSession or Network.framework. This build’s use and negotiation are unverified.
+  sources:
+    - id: google-traffic
+      url: https://cloud.google.com/blog/products/identity-security/moving-to-post-quantum-cryptography-how-enterprises-can-prepare-now
+      title: "Moving to post-quantum cryptography: How enterprises can prepare now"
+      published: 2026-12-04
+      quote: Google protects data in transit with post-quantum cryptography across the full journey for users and customers
+      accessed: 2026-12-10
+    - id: google-gmail-experiment
+      url: https://security.googleblog.com/2024/08/post-quantum-cryptography-standards.html?m=1
+      title: Post-quantum cryptography standards
+      published: 2024-08-13
+      quote: such as Cloud Console or Gmail, are already experimentally protected with post-quantum key exchange
+      accessed: 2026-12-10
+    - id: apple-tls
+      url: https://support.apple.com/en-us/122756
+      title: Prepare your network for quantum-secure encryption in TLS
+      published: 2026-06-18
+      quote: TLS-protected connections will automatically advertise support for hybrid, quantum-secure key exchange in TLS 1.3.
+      accessed: 2026-12-10
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
-last_verified: 2026-12-09
+summary: Google reports post-quantum Gmail SMTP transport.
+last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.apple.com/us/app/gmail-email-by-google/id422689480
 dependencies:
@@ -47,6 +65,20 @@ dependencies:
     basis: inferred
     source: https://support.apple.com/en-us/122756
 priority: high
+statements:
+  - url: https://security.googleblog.com/2024/08/post-quantum-cryptography-standards.html?m=1
+    title: Post-quantum cryptography standards
+    published: 2024-08-13
+    quote: such as Cloud Console or Gmail, are already experimentally protected with post-quantum key exchange
+    accessed: 2026-12-10
+    kind: announcement
+    publisher: Google
+statement_hosts:
+  - security.googleblog.com
 ---
 
-Not reviewed yet.
+Google reports post-quantum Gmail SMTP transport.
+
+## Official statements
+
+- [Post-quantum cryptography standards](<https://security.googleblog.com/2024/08/post-quantum-cryptography-standards.html?m=1>) · 2024-08-13

@@ -28,7 +28,7 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
+  note: First-party sources checked 2026-12-10. The build’s default post-quantum key exchange remains unverified.
   sources: []
 signatures:
   status: unknown
@@ -36,11 +36,11 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: First-party sources checked 2026-12-10.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9PMK584KQVC2?hl=en-US&gl=US
 priority: high
 ---
 
-Not reviewed yet.
+First-party sources checked 2026-12-10.

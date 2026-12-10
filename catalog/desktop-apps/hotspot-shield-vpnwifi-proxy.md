@@ -28,16 +28,34 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: Hotspot Shield documents classical Hydra on Windows. The Mac App Store build’s effective default protocol and key exchange remain unverified. Apple documents automatic X25519MLKEM768 in system TLS from iOS, iPadOS and macOS 26 when compatible endpoints use URLSession or Network.framework. This build’s use and negotiation are unverified.
+  sources:
+    - id: hotspot-hydra
+      url: https://support.hotspotshield.com/en/windows-hotspot-shield/security-and-privacy/does-hotspot-shield-allow-the-hydra-code-to-be-audited-by-third-party-experts
+      title: Does Hotspot Shield allow the Hydra code to be audited by third-party experts?
+      published: null
+      quote: It uses RSA certificates with 2048 bit key for server authentication and Elliptic Curve Diffie-Hellman algorithm (ECDHE) for Ephemeral Key Exchange.
+      accessed: 2026-12-10
+    - id: hotspot-modes
+      url: https://support.hotspotshield.com/en/general/announcements/which-vpn-protocol-should-i-choose
+      title: Which VPN protocol should I choose?
+      published: null
+      quote: We recommend using Hydra or Automatic whenever possible
+      accessed: 2026-12-10
+    - id: apple-tls
+      url: https://support.apple.com/en-us/122756
+      title: Prepare your network for quantum-secure encryption in TLS
+      published: 2026-06-18
+      quote: TLS-protected connections will automatically advertise support for hybrid, quantum-secure key exchange in TLS 1.3.
+      accessed: 2026-12-10
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
-last_verified: 2026-12-09
+summary: Hotspot Shield documents classical Hydra on Windows.
+last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.apple.com/us/app/hotspot-shield-vpn-wifi-proxy/id771076721
 dependencies:
@@ -47,6 +65,28 @@ dependencies:
     basis: inferred
     source: https://support.apple.com/en-us/122756
 priority: high
+statements:
+  - url: https://support.hotspotshield.com/en/windows-hotspot-shield/security-and-privacy/does-hotspot-shield-allow-the-hydra-code-to-be-audited-by-third-party-experts
+    title: Does Hotspot Shield allow the Hydra code to be audited by third-party experts?
+    published: null
+    quote: It uses RSA certificates with 2048 bit key for server authentication and Elliptic Curve Diffie-Hellman algorithm (ECDHE) for Ephemeral Key Exchange.
+    accessed: 2026-12-10
+    kind: documentation
+    publisher: Hotspot Shield
+  - url: https://support.hotspotshield.com/en/general/announcements/which-vpn-protocol-should-i-choose
+    title: Which VPN protocol should I choose?
+    published: null
+    quote: We recommend using Hydra or Automatic whenever possible
+    accessed: 2026-12-10
+    kind: documentation
+    publisher: Hotspot Shield
+statement_hosts:
+  - support.hotspotshield.com
 ---
 
-Not reviewed yet.
+Hotspot Shield documents classical Hydra on Windows.
+
+## Official statements
+
+- [Does Hotspot Shield allow the Hydra code to be audited by third-party experts?](<https://support.hotspotshield.com/en/windows-hotspot-shield/security-and-privacy/does-hotspot-shield-allow-the-hydra-code-to-be-audited-by-third-party-experts>) · read 2026-12-10
+- [Which VPN protocol should I choose?](<https://support.hotspotshield.com/en/general/announcements/which-vpn-protocol-should-i-choose>) · read 2026-12-10

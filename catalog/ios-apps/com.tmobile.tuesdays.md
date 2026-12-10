@@ -28,16 +28,28 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: T-Mobile’s cybersecurity report describes preparation for post-quantum standards. T-Life network behavior is unverified. Apple documents automatic X25519MLKEM768 in system TLS from iOS, iPadOS and macOS 26 when compatible endpoints use URLSession or Network.framework. This build’s use and negotiation are unverified.
+  sources:
+    - id: t-mobile-roadmap
+      url: https://www.t-mobile.com/news/_admin/uploads/2026/11/Advancing-Cybersecurity-at-TMobile.pdf#page=14
+      title: Advancing Cybersecurity at T-Mobile, p. 14
+      published: 2026-11-02
+      quote: preparation for post-quantum encryption standards designed to withstand future advances in computing
+      accessed: 2026-12-10
+    - id: apple-tls
+      url: https://support.apple.com/en-us/122756
+      title: Prepare your network for quantum-secure encryption in TLS
+      published: 2026-06-18
+      quote: TLS-protected connections will automatically advertise support for hybrid, quantum-secure key exchange in TLS 1.3.
+      accessed: 2026-12-10
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
-last_verified: 2026-12-09
+summary: T-Mobile’s cybersecurity report describes preparation for post-quantum standards.
+last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.apple.com/us/app/t-life/id1111876388
 dependencies:
@@ -49,4 +61,4 @@ dependencies:
 priority: high
 ---
 
-Not reviewed yet.
+T-Mobile’s cybersecurity report describes preparation for post-quantum standards.

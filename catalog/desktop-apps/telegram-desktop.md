@@ -33,22 +33,64 @@ vendor: Telegram Messenger LLP
 parent: null
 uses_public_key_crypto: indirect
 key_exchange:
-  status: unknown
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: ""
-  sources: []
+  algorithm: Finite-field Diffie–Hellman
+  note: Telegram documents classical Diffie–Hellman for MTProto client-to-server authorization.
+  sources:
+    - id: telegram-auth
+      url: https://core.telegram.org/mtproto/auth_key
+      title: MTProto Creating an Authorization Key
+      published: null
+      quote: This starts a round of Diffie-Hellman key exchanges.
+      accessed: 2026-12-10
+    - id: telegram-builds
+      url: https://telegram.org/apps
+      title: Telegram Applications
+      published: null
+      quote: Unigram, a client optimized for Windows
+      accessed: 2026-12-10
+  platform_evidence:
+    - platform: linux
+      status: not-pq
+      note: Telegram documents classical Diffie–Hellman for MTProto client-to-server authorization.
+      source_refs:
+        - telegram-auth
+    - platform: macos
+      status: not-pq
+      note: Telegram documents classical Diffie–Hellman for MTProto client-to-server authorization.
+      source_refs:
+        - telegram-auth
+    - platform: windows
+      status: not-pq
+      note: Telegram documents classical Diffie–Hellman for MTProto client-to-server authorization.
+      source_refs:
+        - telegram-auth
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Telegram documents classical Diffie–Hellman for MTProto client-to-server authorization.
 last_verified: 2026-12-10
-confidence: unverified
+confidence: primary
 upstream_url: https://apps.microsoft.com/detail/9NZTWSQNTD0S?hl=en-US&gl=US
 priority: high
+statements:
+  - url: https://core.telegram.org/mtproto/auth_key
+    title: MTProto Creating an Authorization Key
+    published: null
+    quote: This starts a round of Diffie-Hellman key exchanges.
+    accessed: 2026-12-10
+    kind: documentation
+    publisher: Telegram
+statement_hosts:
+  - core.telegram.org
 ---
 
 The Telegram Desktop repository and official download page connect one source tree to Windows, Telegram Lite for Mac and Linux. Telegram for macOS and Unigram are distinct products.
+
+## Official statements
+
+- [MTProto Creating an Authorization Key](<https://core.telegram.org/mtproto/auth_key>) · read 2026-12-10

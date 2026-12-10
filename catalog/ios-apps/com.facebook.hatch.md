@@ -28,16 +28,34 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: Meta reports internal post-quantum deployment. The Muse client-to-service key exchange remains unverified. Apple documents automatic X25519MLKEM768 in system TLS from iOS, iPadOS and macOS 26 when compatible endpoints use URLSession or Network.framework. This build’s use and negotiation are unverified.
+  sources:
+    - id: meta-2024
+      url: https://engineering.fb.com/2024/05/22/security/post-quantum-readiness-tls-pqr-meta/
+      title: Post-quantum readiness for TLS at Meta
+      published: 2024-05-22
+      quote: For our deployment, we have chosen Kyber with X25519 in a hybrid setting.
+      accessed: 2026-12-10
+    - id: meta-2026
+      url: https://engineering.fb.com/2026/04/16/security/post-quantum-cryptography-migration-at-meta-framework-lessons-and-takeaways/
+      title: Post-Quantum Cryptography Migration at Meta
+      published: 2026-04-16
+      quote: we have already begun deploying and rolling out post-quantum encryption across our internal infrastructure
+      accessed: 2026-12-10
+    - id: apple-tls
+      url: https://support.apple.com/en-us/122756
+      title: Prepare your network for quantum-secure encryption in TLS
+      published: 2026-06-18
+      quote: TLS-protected connections will automatically advertise support for hybrid, quantum-secure key exchange in TLS 1.3.
+      accessed: 2026-12-10
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
-last_verified: 2026-12-09
+summary: Meta reports internal post-quantum deployment.
+last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.apple.com/us/app/muse-from-meta/id6760173601
 dependencies:
@@ -49,4 +67,4 @@ dependencies:
 priority: high
 ---
 
-Not reviewed yet.
+Meta reports internal post-quantum deployment.

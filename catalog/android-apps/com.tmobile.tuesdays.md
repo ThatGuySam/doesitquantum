@@ -28,19 +28,31 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: T-Mobile’s cybersecurity report describes preparation for post-quantum standards. T-Life network behavior is unverified. Google documents Conscrypt as the Android TLS provider. A first-party Android release that enables hybrid ML-KEM by default in Conscrypt was not established.
+  sources:
+    - id: t-mobile-roadmap
+      url: https://www.t-mobile.com/news/_admin/uploads/2026/11/Advancing-Cybersecurity-at-TMobile.pdf#page=14
+      title: Advancing Cybersecurity at T-Mobile, p. 14
+      published: 2026-11-02
+      quote: preparation for post-quantum encryption standards designed to withstand future advances in computing
+      accessed: 2026-12-10
+    - id: android-conscrypt
+      url: https://source.android.com/docs/core/ota/modular-system/conscrypt?hl=en
+      title: Conscrypt Android module
+      published: null
+      quote: provide the Android TLS implementation
+      accessed: 2026-12-10
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: T-Mobile’s cybersecurity report describes preparation for post-quantum standards.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://play.google.com/store/apps/details?id=com.tmobile.tuesdays&hl=en_US&gl=US
 priority: high
 ---
 
-Not reviewed yet.
+T-Mobile’s cybersecurity report describes preparation for post-quantum standards.

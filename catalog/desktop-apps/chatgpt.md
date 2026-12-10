@@ -32,19 +32,31 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: OpenAI and Anthropic announced an accelerated systems migration. ChatGPT native traffic remains unverified.
+  sources:
+    - id: openai-roadmap
+      url: https://openai.com/index/joint-statement-recent-advances-cryptography/
+      title: Joint statement on recent advances in cryptography
+      published: 2026-12-05
+      quote: OpenAI and Anthropic are aggressively bringing forward the migration of our own systems
+      accessed: 2026-12-10
+    - id: multi-vendor
+      url: https://openai.com/index/joint-statement-post-quantum-cryptography/
+      title: Joint statement on transition to post-quantum cryptography
+      published: 2026-12-02
+      quote: We are working to support organizations and governments in implementing this change across the internet.
+      accessed: 2026-12-10
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: OpenAI and Anthropic announced an accelerated systems migration.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://chatgpt.com/download/
 priority: high
 ---
 
-Not reviewed yet.
+OpenAI and Anthropic announced an accelerated systems migration.

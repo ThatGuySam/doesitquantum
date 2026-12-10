@@ -28,19 +28,37 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: Anthropic and OpenAI announced an accelerated systems migration. Claude native traffic remains unverified. Google documents Conscrypt as the Android TLS provider. A first-party Android release that enables hybrid ML-KEM by default in Conscrypt was not established.
+  sources:
+    - id: anthropic-roadmap
+      url: https://www.anthropic.com/news/joint-statement-cryptography
+      title: Joint statement on recent advances in cryptography
+      published: 2026-12-05
+      quote: Anthropic and OpenAI are aggressively bringing forward the migration of our own systems
+      accessed: 2026-12-10
+    - id: multi-vendor
+      url: https://openai.com/index/joint-statement-post-quantum-cryptography/
+      title: Joint statement on transition to post-quantum cryptography
+      published: 2026-12-02
+      quote: We are working to support organizations and governments in implementing this change across the internet.
+      accessed: 2026-12-10
+    - id: android-conscrypt
+      url: https://source.android.com/docs/core/ota/modular-system/conscrypt?hl=en
+      title: Conscrypt Android module
+      published: null
+      quote: provide the Android TLS implementation
+      accessed: 2026-12-10
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Anthropic and OpenAI announced an accelerated systems migration.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://play.google.com/store/apps/details?id=com.anthropic.claude&hl=en_US&gl=US
 priority: high
 ---
 
-Not reviewed yet.
+Anthropic and OpenAI announced an accelerated systems migration.

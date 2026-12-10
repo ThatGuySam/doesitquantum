@@ -25,22 +25,56 @@ vendor: Meta Platforms, Inc.
 parent: null
 uses_public_key_crypto: indirect
 key_exchange:
-  status: unknown
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: ""
-  sources: []
+  algorithm: Curve25519 ECDH
+  note: Meta documents classical ECDH for Messenger message setup. Labyrinth 1.1 adds partial post-quantum confidentiality for encrypted backups.
+  sources:
+    - id: messenger-session
+      url: https://engineering.fb.com/wp-content/uploads/2023/12/MessengerEnd-to-EndEncryptionOverview_12-6-2023.pdf
+      title: Messenger End-to-End Encryption Overview
+      published: 2023-12-06
+      quote: an ephemeral Curve25519 key pair
+      accessed: 2026-12-10
+    - id: messenger-backup
+      url: https://engineering.fb.com/wp-content/uploads/2026/05/Minos-Updates-2026-Encrypted-Backups-White-Paper.pdf
+      title: The Labyrinth Encrypted Message Storage Protocol, pp. 47–48
+      published: 2026-05-11
+      quote: Labyrinth 1.1 uses a hybrid post-quantum public-key encryption scheme for MEK encryption, but it continues to use a classical PKE scheme for epoch entropy distribution.
+      accessed: 2026-12-10
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Meta documents classical ECDH for Messenger message setup.
 last_verified: 2026-12-10
-confidence: unverified
+confidence: primary
 upstream_url: https://play.google.com/store/apps/details?id=com.facebook.orca&hl=en_US&gl=US
 priority: high
+statements:
+  - url: https://engineering.fb.com/wp-content/uploads/2026/05/Minos-Updates-2026-Encrypted-Backups-White-Paper.pdf
+    title: The Labyrinth Encrypted Message Storage Protocol, pp. 47–48
+    published: 2026-05-11
+    quote: Labyrinth 1.1 uses a hybrid post-quantum public-key encryption scheme for MEK encryption, but it continues to use a classical PKE scheme for epoch entropy distribution.
+    accessed: 2026-12-10
+    kind: documentation
+    publisher: Meta
+  - url: https://engineering.fb.com/wp-content/uploads/2023/12/MessengerEnd-to-EndEncryptionOverview_12-6-2023.pdf
+    title: Messenger End-to-End Encryption Overview
+    published: 2023-12-06
+    quote: an ephemeral Curve25519 key pair
+    accessed: 2026-12-10
+    kind: documentation
+    publisher: Meta
+statement_hosts:
+  - engineering.fb.com
 ---
 
-Not reviewed yet.
+Meta documents classical ECDH for Messenger message setup.
+
+## Official statements
+
+- [The Labyrinth Encrypted Message Storage Protocol, pp. 47–48](<https://engineering.fb.com/wp-content/uploads/2026/05/Minos-Updates-2026-Encrypted-Backups-White-Paper.pdf>) · 2026-05-11
+- [Messenger End-to-End Encryption Overview](<https://engineering.fb.com/wp-content/uploads/2023/12/MessengerEnd-to-EndEncryptionOverview_12-6-2023.pdf>) · 2023-12-06

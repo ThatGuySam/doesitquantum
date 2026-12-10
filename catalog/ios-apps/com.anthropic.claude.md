@@ -28,16 +28,34 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: Anthropic and OpenAI announced an accelerated systems migration. Claude native traffic remains unverified. Apple documents automatic X25519MLKEM768 in system TLS from iOS, iPadOS and macOS 26 when compatible endpoints use URLSession or Network.framework. This build’s use and negotiation are unverified.
+  sources:
+    - id: anthropic-roadmap
+      url: https://www.anthropic.com/news/joint-statement-cryptography
+      title: Joint statement on recent advances in cryptography
+      published: 2026-12-05
+      quote: Anthropic and OpenAI are aggressively bringing forward the migration of our own systems
+      accessed: 2026-12-10
+    - id: multi-vendor
+      url: https://openai.com/index/joint-statement-post-quantum-cryptography/
+      title: Joint statement on transition to post-quantum cryptography
+      published: 2026-12-02
+      quote: We are working to support organizations and governments in implementing this change across the internet.
+      accessed: 2026-12-10
+    - id: apple-tls
+      url: https://support.apple.com/en-us/122756
+      title: Prepare your network for quantum-secure encryption in TLS
+      published: 2026-06-18
+      quote: TLS-protected connections will automatically advertise support for hybrid, quantum-secure key exchange in TLS 1.3.
+      accessed: 2026-12-10
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
-last_verified: 2026-12-09
+summary: Anthropic and OpenAI announced an accelerated systems migration.
+last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.apple.com/us/app/claude-by-anthropic/id6473753684
 dependencies:
@@ -49,4 +67,4 @@ dependencies:
 priority: high
 ---
 
-Not reviewed yet.
+Anthropic and OpenAI announced an accelerated systems migration.

@@ -32,16 +32,33 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: First-party sources checked 2026-12-10. The build’s default post-quantum key exchange remains unverified. Apple documents automatic X25519MLKEM768 in system TLS from iOS, iPadOS and macOS 26 when compatible endpoints use URLSession or Network.framework. This build’s use and negotiation are unverified.
+  sources:
+    - id: apple-tls
+      url: https://support.apple.com/en-us/122756
+      title: Prepare your network for quantum-secure encryption in TLS
+      published: 2026-06-18
+      quote: TLS-protected connections will automatically advertise support for hybrid, quantum-secure key exchange in TLS 1.3.
+      accessed: 2026-12-10
+  platform_evidence:
+    - platform: ios
+      status: unknown
+      note: System TLS hybrid offer from iOS 26 if the app uses the documented APIs and a compatible server.
+      source_refs:
+        - apple-tls
+    - platform: macos
+      status: unknown
+      note: System TLS hybrid offer from macOS 26 if the app uses the documented APIs and a compatible server.
+      source_refs:
+        - apple-tls
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
-last_verified: 2026-12-09
+summary: First-party sources checked 2026-12-10.
+last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.apple.com/us/app/trump-accounts-official-app/id6767364919
 dependencies:
@@ -53,4 +70,4 @@ dependencies:
 priority: high
 ---
 
-Not reviewed yet.
+First-party sources checked 2026-12-10.

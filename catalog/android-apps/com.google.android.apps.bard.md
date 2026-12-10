@@ -28,19 +28,31 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: First-party sources checked 2026-12-10. The build’s default post-quantum key exchange remains unverified. Google documents Conscrypt as the Android TLS provider. A first-party Android release that enables hybrid ML-KEM by default in Conscrypt was not established.
+  sources:
+    - id: google-traffic
+      url: https://cloud.google.com/blog/products/identity-security/moving-to-post-quantum-cryptography-how-enterprises-can-prepare-now
+      title: "Moving to post-quantum cryptography: How enterprises can prepare now"
+      published: 2026-12-04
+      quote: Google protects data in transit with post-quantum cryptography across the full journey for users and customers
+      accessed: 2026-12-10
+    - id: android-conscrypt
+      url: https://source.android.com/docs/core/ota/modular-system/conscrypt?hl=en
+      title: Conscrypt Android module
+      published: null
+      quote: provide the Android TLS implementation
+      accessed: 2026-12-10
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: First-party sources checked 2026-12-10.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://play.google.com/store/apps/details?id=com.google.android.apps.bard&hl=en_US&gl=US
 priority: high
 ---
 
-Not reviewed yet.
+First-party sources checked 2026-12-10.

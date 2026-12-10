@@ -25,22 +25,56 @@ vendor: Pango Inc.
 parent: null
 uses_public_key_crypto: indirect
 key_exchange:
-  status: unknown
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: ""
-  sources: []
+  algorithm: ECDHE
+  note: Hotspot Shield documents classical TLS 1.2 ECDHE for the Windows Hydra VPN tunnel. Automatic can select a different protocol.
+  sources:
+    - id: hotspot-hydra
+      url: https://support.hotspotshield.com/en/windows-hotspot-shield/security-and-privacy/does-hotspot-shield-allow-the-hydra-code-to-be-audited-by-third-party-experts
+      title: Does Hotspot Shield allow the Hydra code to be audited by third-party experts?
+      published: null
+      quote: It uses RSA certificates with 2048 bit key for server authentication and Elliptic Curve Diffie-Hellman algorithm (ECDHE) for Ephemeral Key Exchange.
+      accessed: 2026-12-10
+    - id: hotspot-modes
+      url: https://support.hotspotshield.com/en/general/announcements/which-vpn-protocol-should-i-choose
+      title: Which VPN protocol should I choose?
+      published: null
+      quote: We recommend using Hydra or Automatic whenever possible
+      accessed: 2026-12-10
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Hotspot Shield documents classical TLS 1.2 ECDHE for the Windows Hydra VPN tunnel.
 last_verified: 2026-12-10
-confidence: unverified
+confidence: primary
 upstream_url: https://apps.microsoft.com/detail/9WZDNCRDFNG7?hl=en-US&gl=US
 priority: high
+statements:
+  - url: https://support.hotspotshield.com/en/windows-hotspot-shield/security-and-privacy/does-hotspot-shield-allow-the-hydra-code-to-be-audited-by-third-party-experts
+    title: Does Hotspot Shield allow the Hydra code to be audited by third-party experts?
+    published: null
+    quote: It uses RSA certificates with 2048 bit key for server authentication and Elliptic Curve Diffie-Hellman algorithm (ECDHE) for Ephemeral Key Exchange.
+    accessed: 2026-12-10
+    kind: documentation
+    publisher: Hotspot Shield
+  - url: https://support.hotspotshield.com/en/general/announcements/which-vpn-protocol-should-i-choose
+    title: Which VPN protocol should I choose?
+    published: null
+    quote: We recommend using Hydra or Automatic whenever possible
+    accessed: 2026-12-10
+    kind: documentation
+    publisher: Hotspot Shield
+statement_hosts:
+  - support.hotspotshield.com
 ---
 
-Not reviewed yet.
+Hotspot Shield documents classical TLS 1.2 ECDHE for the Windows Hydra VPN tunnel.
+
+## Official statements
+
+- [Does Hotspot Shield allow the Hydra code to be audited by third-party experts?](<https://support.hotspotshield.com/en/windows-hotspot-shield/security-and-privacy/does-hotspot-shield-allow-the-hydra-code-to-be-audited-by-third-party-experts>) · read 2026-12-10
+- [Which VPN protocol should I choose?](<https://support.hotspotshield.com/en/general/announcements/which-vpn-protocol-should-i-choose>) · read 2026-12-10

@@ -21,21 +21,21 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
-| 2026-12-10 | [Zoom Workplace](catalog/ios-apps/us.zoom.videomeetings.md) | Key exchange | ❓ → 🔶 | Zoom Workplace uses post-quantum key exchange in meetings with end-to-end encryption enabled and co… |
-| 2026-12-10 | [Discord - Talk, Play, Hang Out](catalog/ios-apps/com.hammerandchisel.discord.md) | Signatures | ❓ → ❌ | Discord’s documented DAVE v1 voice and video encryption uses classical P-256 key exchange and signa… |
-| 2026-12-10 | [Discord - Talk, Play, Hang Out](catalog/ios-apps/com.hammerandchisel.discord.md) | Key exchange | ❓ → ❌ | Discord’s documented DAVE v1 voice and video encryption uses classical P-256 key exchange and signa… |
-| 2026-12-10 | [Zoom Workplace](catalog/android-apps/us.zoom.videomeetings.md) | Key exchange | ❓ → 🔶 | Zoom Workplace uses post-quantum key exchange in meetings with end-to-end encryption enabled and co… |
-| 2026-12-10 | [Discord - Talk, Play, Hang Out](catalog/android-apps/com.discord.md) | Signatures | ❓ → ❌ | Discord’s documented DAVE v1 voice and video encryption uses classical P-256 key exchange and signa… |
-| 2026-12-10 | [Discord - Talk, Play, Hang Out](catalog/android-apps/com.discord.md) | Key exchange | ❓ → ❌ | Discord’s documented DAVE v1 voice and video encryption uses classical P-256 key exchange and signa… |
-| 2026-12-10 | [nokogiri](catalog/rubygems/nokogiri.md) | Signatures | ➖ → ❓ | Open authentication review for the documented network path. |
-| 2026-12-10 | [nokogiri](catalog/rubygems/nokogiri.md) | Key exchange | ➖ → ❓ | A Nokogiri source build can fetch libxml2 and libxslt through MiniPortile when source archives are … |
-| 2026-12-10 | [mini&#95;portile2](catalog/rubygems/mini_portile2.md) | Signatures | ➖ → ❓ | Open authentication review for the documented network path. |
-| 2026-12-10 | [mini&#95;portile2](catalog/rubygems/mini_portile2.md) | Key exchange | ➖ → ❓ | During a build, MiniPortile downloads configured source archives when they are missing locally. |
-| 2026-12-10 | [pymupdf](catalog/pypi/pymupdf.md) | Signatures | ➖ → ❓ | Open authentication review for the documented network path. |
-| 2026-12-10 | [pymupdf](catalog/pypi/pymupdf.md) | Key exchange | ➖ → ❓ | A PyMuPDF source build downloads the MuPDF source archive when a local or system copy is unavailabl… |
-| 2026-12-10 | [pyarrow](catalog/pypi/pyarrow.md) | Signatures | ➖ → ❓ | Open authentication review for the documented network path. |
-| 2026-12-10 | [pyarrow](catalog/pypi/pyarrow.md) | Key exchange | ➖ → ❓ | A PyArrow source build can fetch Arrow C&#43;&#43; dependencies, and its runtime filesystem APIs can contac… |
-| 2026-12-10 | [mypy](catalog/pypi/mypy.md) | Signatures | ➖ → ❓ | Open authentication review for the documented network path. |
+| 2026-12-10 | [Mozilla Firefox](catalog/tool/firefox.md) | Signatures | ❓ → 🔶 | Mozilla documents post-quantum TLS authentication for deployments with private trust infrastructure. |
+| 2026-12-10 | [Telegram Messenger](catalog/ios-apps/ph.telegra.telegraph.md) | Key exchange | ❓ → ❌ | Telegram documents classical Diffie–Hellman for MTProto client-to-server authorization. |
+| 2026-12-10 | [WhatsApp &#40;iOS&#41;](catalog/ios-apps/net.whatsapp.whatsapp.md) | Key exchange | ❓ → ❌ | WhatsApp’s October 2026 specification uses Curve25519 for chat session setup and the long-running c… |
+| 2026-12-10 | [WhatsApp &#40;iOS&#41;](catalog/ios-apps/net.whatsapp.whatsapp.md) | Signatures | ❓ → ❌ | WhatsApp documents classical Curve25519 signatures for linking companion devices. |
+| 2026-12-10 | [X-VPN: Fast VPN &#38; Secure Proxy](catalog/desktop-apps/x-vpn-fast-vpn-secure-proxy.md) | Key exchange | ❓ → ❌ | X-VPN says its Windows post-quantum tunnel is exclusive to the website download. |
+| 2026-12-10 | [WhatsApp &#40;Windows&#41;](catalog/desktop-apps/whatsapp-inc-whatsapp.md) | Key exchange | ❓ → ❌ | WhatsApp’s October 2026 specification uses Curve25519 for chat session setup and the long-running c… |
+| 2026-12-10 | [WhatsApp &#40;Windows&#41;](catalog/desktop-apps/whatsapp-inc-whatsapp.md) | Signatures | ❓ → ❌ | WhatsApp documents classical Curve25519 signatures for linking companion devices. |
+| 2026-12-10 | [WhatsApp &#40;Mac&#41;](catalog/desktop-apps/whatsapp.md) | Key exchange | ❓ → ❌ | WhatsApp’s October 2026 specification uses Curve25519 for chat session setup and the long-running c… |
+| 2026-12-10 | [WhatsApp &#40;Mac&#41;](catalog/desktop-apps/whatsapp.md) | Signatures | ❓ → ❌ | WhatsApp documents classical Curve25519 signatures for linking companion devices. |
+| 2026-12-10 | [Telegram Desktop](catalog/desktop-apps/telegram-desktop.md) | Key exchange | ❓ → ❌ | Telegram documents classical Diffie–Hellman for MTProto client-to-server authorization. |
+| 2026-12-10 | [Telegram](catalog/desktop-apps/telegram.md) | Key exchange | ❓ → ❌ | Telegram documents classical Diffie–Hellman for MTProto client-to-server authorization. |
+| 2026-12-10 | [Okta Verify](catalog/desktop-apps/okta-verify.md) | Signatures | ❓ → ❌ | Okta’s FastPass whitepaper lists ES256 for macOS challenge signatures. |
+| 2026-12-10 | [NordVPN: VPN Fast &#38; Secure](catalog/desktop-apps/nordvpn-vpn-fast-secure.md) | Key exchange | ❓ → 🔶 | Enable the post-quantum setting and use NordLynx. |
+| 2026-12-10 | [Hotspot Shield VPN - Wifi Proxy &#40;Windows&#41;](catalog/desktop-apps/hotspot-shield-vpn-wifi-proxy.md) | Key exchange | ❓ → ❌ | Hotspot Shield documents classical TLS 1.2 ECDHE for the Windows Hydra VPN tunnel. |
+| 2026-12-10 | [Telegram](catalog/android-apps/org.telegram.messenger.md) | Key exchange | ❓ → ❌ | Telegram documents classical Diffie–Hellman for MTProto client-to-server authorization. |
 
 <!-- END GENERATED: recent -->
 
@@ -75,26 +75,26 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Name | Status | Key exchange | Signatures | Reason |
 | --- | --- | --- | --- | --- |
-| [Muse from Meta](catalog/android-apps/com.facebook.aura.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [ChatGPT](catalog/desktop-apps/chatgpt.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Claude](catalog/desktop-apps/claude.md) | ❓ | ❓ | ❓ | Claude’s desktop app is available on Windows and macOS, wit… |
-| [Muse from Meta](catalog/ios-apps/com.facebook.hatch.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [ChatGPT](catalog/android-apps/com.openai.chatgpt.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [WhatsApp &#40;Windows&#41;](catalog/desktop-apps/whatsapp-inc-whatsapp.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [ChatGPT](catalog/ios-apps/com.openai.chat.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [T-Life](catalog/android-apps/com.tmobile.tuesdays.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Trump Accounts: Official App](catalog/android-apps/gov.trumpaccounts.goldeneagle.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Telegram Messenger](catalog/ios-apps/ph.telegra.telegraph.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [WhatsApp &#40;Android&#41;](catalog/android-apps/com.whatsapp.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Trump Accounts: Official App](catalog/ios-apps/gov.trumpaccounts.release.goldeneagle.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [مبادرة وطن](catalog/android-apps/iq.gov.ur.mubadarat.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Windows Scan](catalog/desktop-apps/windows-scan.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Claude by Anthropic](catalog/ios-apps/com.anthropic.claude.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Apple Devices](catalog/desktop-apps/apple-devices.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Shop: Track, Pay, Discover](catalog/ios-apps/com.jadedlabs.arrive.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [HP](catalog/desktop-apps/hp.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Google Gemini](catalog/ios-apps/com.google.gemini.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Health100](catalog/ios-apps/com.health100.h100.app.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Muse from Meta](catalog/android-apps/com.facebook.aura.md) | 🟠 | 🟠 | ❓ | Meta reports internal post-quantum deployment. |
+| [ChatGPT](catalog/desktop-apps/chatgpt.md) | 🟠 | 🟠 | ❓ | OpenAI and Anthropic announced an accelerated systems migra… |
+| [Claude](catalog/desktop-apps/claude.md) | 🟠 | 🟠 | ❓ | Claude’s desktop app is available on Windows and macOS, wit… |
+| [Muse from Meta](catalog/ios-apps/com.facebook.hatch.md) | 🟠 | 🟠 | ❓ | Meta reports internal post-quantum deployment. |
+| [ChatGPT](catalog/android-apps/com.openai.chatgpt.md) | 🟠 | 🟠 | ❓ | OpenAI and Anthropic announced an accelerated systems migra… |
+| [WhatsApp &#40;Windows&#41;](catalog/desktop-apps/whatsapp-inc-whatsapp.md) | ❌ | ❌ | ❌ | WhatsApp’s October 2026 specification uses Curve25519 for c… |
+| [ChatGPT](catalog/ios-apps/com.openai.chat.md) | 🟠 | 🟠 | ❓ | OpenAI and Anthropic announced an accelerated systems migra… |
+| [T-Life](catalog/android-apps/com.tmobile.tuesdays.md) | 🟠 | 🟠 | ❓ | T-Mobile’s cybersecurity report describes preparation for p… |
+| [Trump Accounts: Official App](catalog/android-apps/gov.trumpaccounts.goldeneagle.md) | 🟠 | 🟠 | ❓ | First-party sources checked 2026-12-10. |
+| [Telegram Messenger](catalog/ios-apps/ph.telegra.telegraph.md) | ❌ | ❌ | ❓ | Telegram documents classical Diffie–Hellman for MTProto cli… |
+| [WhatsApp &#40;Android&#41;](catalog/android-apps/com.whatsapp.md) | ❌ | ❌ | ❌ | WhatsApp’s October 2026 specification uses Curve25519 for c… |
+| [Trump Accounts: Official App](catalog/ios-apps/gov.trumpaccounts.release.goldeneagle.md) | ❓ | 🟠 | ❓ | First-party sources checked 2026-12-10. |
+| [مبادرة وطن](catalog/android-apps/iq.gov.ur.mubadarat.md) | 🟠 | 🟠 | ❓ | First-party sources checked 2026-12-10. |
+| [Windows Scan](catalog/desktop-apps/windows-scan.md) | ❓ | ❓ | ❓ | First-party sources checked 2026-12-10. |
+| [Claude by Anthropic](catalog/ios-apps/com.anthropic.claude.md) | 🟠 | 🟠 | ❓ | Anthropic and OpenAI announced an accelerated systems migra… |
+| [Apple Devices](catalog/desktop-apps/apple-devices.md) | ❓ | ❓ | ❓ | First-party sources checked 2026-12-10. |
+| [Shop: Track, Pay, Discover](catalog/ios-apps/com.jadedlabs.arrive.md) | 🟠 | 🟠 | ❓ | First-party sources checked 2026-12-10. |
+| [HP](catalog/desktop-apps/hp.md) | ❓ | ❓ | ❓ | First-party sources checked 2026-12-10. |
+| [Google Gemini](catalog/ios-apps/com.google.gemini.md) | 🟠 | 🟠 | ❓ | First-party sources checked 2026-12-10. |
+| [Health100](catalog/ios-apps/com.health100.h100.app.md) | 🟠 | 🟠 | ❓ | First-party sources checked 2026-12-10. |
 
 <!-- END GENERATED: apps -->
 
@@ -132,7 +132,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [psycopg2-binary](catalog/pypi/psycopg2-binary.md) | ❓ | ❓ | ❓ | PostgreSQL adapter whose bundled libpq connects to servers;… |
 | [h2](catalog/crates/h2.md) | ❓ | ❓ | ❓ | The crate implements HTTP/2 over a transport supplied by it… |
 | [net-imap](catalog/rubygems/net-imap.md) | ❓ | ❓ | ❓ | IMAP client that opens connections; TLS via Ruby&#39;s openssl … |
-| [Mozilla Firefox](catalog/tool/firefox.md) | ✅ | ✅ | ❓ | Check the Firefox version, platform and transport. |
+| [Mozilla Firefox](catalog/tool/firefox.md) | ✅ | ✅ | 🔶 | Check the Firefox version, platform and transport. |
 | [mcp](catalog/pypi/mcp.md) | ❓ | ❓ | ❓ | The MCP SDK supports network connections over streamable HT… |
 | [signet](catalog/rubygems/signet.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [net-protocol](catalog/rubygems/net-protocol.md) | ❓ | ❓ | ❓ | The package supplies shared socket I/O and TLS helpers to n… |

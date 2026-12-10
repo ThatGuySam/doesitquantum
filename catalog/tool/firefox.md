@@ -5,7 +5,7 @@ description_source: https://firefox-admin-docs.mozilla.org/reference/policies/po
 latest_known_version: "162.0"
 latest_known_version_source: https://product-details.mozilla.org/1.0/firefox_versions.json
 latest_known_version_checked: 2026-12-09
-status_changed: 2026-12-03
+status_changed: 2026-12-10
 applicability:
   value: applicable
   reason_code: dependency
@@ -50,40 +50,69 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "value: @IS_NIGHTLY_BUILD@"
 signatures:
-  status: "unknown"
-  since_version: null
-  algorithm: null
-  note: "The release’s TLS signature selection and matching credentials were not established."
-  sources: []
+  status: pq-opt-in
+  since_version: "162"
+  algorithm: ML-DSA
+  note: Mozilla documents post-quantum TLS authentication for deployments with private trust infrastructure. The public Web PKI remains a separate migration.
+  sources:
+    - id: firefox-private
+      url: https://blog.mozilla.org/en/mozilla/post-quantum-transition/
+      title: Accelerating our post-quantum transition
+      published: 2026-12-03
+      quote: Support for post-quantum authentication in TLS landed in Firefox last month and is usable by organizations running private certificate infrastructures.
+      accessed: 2026-12-10
+    - id: firefox-162
+      url: https://bugzilla.mozilla.org/show_bug.cgi?id=2092696
+      title: Support ML-DSA certificates (Bug 2092696)
+      published: null
+      quote: Support ML-DSA certificates
+      accessed: 2026-12-10
+  requires:
+    - private-pki
 summary: "Check the Firefox version, platform and transport."
-last_verified: "2026-12-09"
+last_verified: 2026-12-10
 confidence: "primary"
 statement_hosts:
-  - "www.mozilla.org"
-  - "www.firefox.com"
-  - "firefox-admin-docs.mozilla.org"
+  - blog.mozilla.org
+  - firefox-admin-docs.mozilla.org
+  - www.firefox.com
+  - www.mozilla.org
 statements:
-  - url: "https://firefox-admin-docs.mozilla.org/reference/policies/postquantumkeyagreementenabled/"
-    title: "Firefox policy: PostQuantumKeyAgreementEnabled"
-    published: "2026-12-01"
-    accessed: "2026-12-03"
-    quote: "Firefox offers hybrid X25519 + ML-KEM-768 key agreement by default, so most deployments do not need this policy."
-    publisher: "Mozilla"
-    kind: "policy"
-  - url: "https://firefox-admin-docs.mozilla.org/reference/policies/cnsa2keyagreementenabled/"
+  - url: https://blog.mozilla.org/en/mozilla/post-quantum-transition/
+    title: Accelerating our post-quantum transition
+    published: 2026-12-03
+    quote: Support for post-quantum authentication in TLS landed in Firefox last month and is usable by organizations running private certificate infrastructures.
+    accessed: 2026-12-10
+    kind: announcement
+    publisher: Mozilla
+  - url: https://firefox-admin-docs.mozilla.org/reference/policies/cnsa2keyagreementenabled/
     title: "Firefox policy: CNSA2KeyAgreementEnabled"
-    published: "2026-12-01"
-    accessed: "2026-12-03"
-    quote: "ML-KEM-1024 is not offered by default."
-    publisher: "Mozilla"
-    kind: "policy"
-  - url: "https://www.firefox.com/en-US/firefox/132.0/releasenotes/"
-    title: "Firefox 132.0 Release Notes"
-    publisher: "Mozilla"
-    published: "2024-10-29"
-    accessed: "2026-12-03"
-    kind: "release-notes"
-    quote: "Added support for a post-quantum key exchange mechanism for TLS 1.3 (mlkem768x25519) which secures communications against advanced / long-term threats."
+    published: 2026-12-01
+    accessed: 2026-12-03
+    quote: ML-KEM-1024 is not offered by default.
+    publisher: Mozilla
+    kind: policy
+  - url: https://www.firefox.com/en-US/firefox/132.0/releasenotes/
+    title: Firefox 132.0 Release Notes
+    publisher: Mozilla
+    published: 2024-10-29
+    accessed: 2026-12-03
+    kind: release-notes
+    quote: Added support for a post-quantum key exchange mechanism for TLS 1.3 (mlkem768x25519) which secures communications against advanced / long-term threats.
+  - url: https://www.mozilla.org/en-US/firefox/132.0/releasenotes/
+    title: Firefox 132.0 release notes
+    published: 2024-10-29
+    quote: Added support for a post-quantum key exchange mechanism for TLS 1.3 (mlkem768x25519)
+    accessed: 2026-12-10
+    kind: release-notes
+    publisher: Mozilla
+  - url: https://firefox-admin-docs.mozilla.org/reference/policies/postquantumkeyagreementenabled/
+    title: PostQuantumKeyAgreementEnabled
+    published: null
+    quote: Firefox offers hybrid X25519 + ML-KEM-768 key agreement by default, so most deployments do not need this policy.
+    accessed: 2026-12-10
+    kind: policy
+    publisher: Mozilla
 headline_scope: outbound-https
 scope_sources:
   - id: firefox-132-release
@@ -165,6 +194,8 @@ Check the Firefox version, platform and transport.
 
 ## Official statements
 
-- [Firefox policy: PostQuantumKeyAgreementEnabled](<https://firefox-admin-docs.mozilla.org/reference/policies/postquantumkeyagreementenabled/>) · 2026-12-01
+- [Accelerating our post-quantum transition](<https://blog.mozilla.org/en/mozilla/post-quantum-transition/>) · 2026-12-03
 - [Firefox policy: CNSA2KeyAgreementEnabled](<https://firefox-admin-docs.mozilla.org/reference/policies/cnsa2keyagreementenabled/>) · 2026-12-01
 - [Firefox 132.0 Release Notes](<https://www.firefox.com/en-US/firefox/132.0/releasenotes/>) · 2024-10-29
+- [Firefox 132.0 release notes](<https://www.mozilla.org/en-US/firefox/132.0/releasenotes/>) · 2024-10-29
+- [PostQuantumKeyAgreementEnabled](<https://firefox-admin-docs.mozilla.org/reference/policies/postquantumkeyagreementenabled/>) · read 2026-12-10

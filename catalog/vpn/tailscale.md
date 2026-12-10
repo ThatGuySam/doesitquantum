@@ -46,25 +46,32 @@ signatures:
       accessed: "2026-12-03"
       quote: "TLKs are Ed25519 keys, which are used to sign new node keys (used for WireGuard sessions) and changes to Tailnet Lock configuration."
 summary: "Tailscale reports that v1.106.3 uses ML-KEM-768 by default for WireGuard key exchange when both peers support it."
-last_verified: "2026-12-09"
+last_verified: 2026-12-10
 confidence: "primary"
 statement_hosts:
   - "tailscale.com"
 statements:
-  - url: "https://tailscale.com/changelog#2026-12-02"
-    title: "Tailscale"
-    publisher: "Tailscale"
-    published: "2026-12-02"
-    accessed: "2026-12-03"
-    kind: "release-notes"
-    quote: "WireGuard handshakes between peers on Tailscale v1.106 or later include ML-KEM-768 (Noise IKhfs)"
-  - url: "https://tailscale.com/docs/concepts/tailnet-lock-whitepaper"
-    title: "Tailnet Lock white paper"
+  - url: https://tailscale.com/blog/pqc-key-exchange
+    title: Post-quantum key exchange in Tailscale v1.106
+    published: 2026-12-03
+    quote: Two devices that run version 1.106 or later automatically use a hybrid handshake when establishing a tunnel between them.
+    accessed: 2026-12-10
+    kind: announcement
+    publisher: Tailscale
+  - url: https://tailscale.com/changelog#2026-12-02
+    title: Tailscale
+    publisher: Tailscale
+    published: 2026-12-02
+    accessed: 2026-12-03
+    kind: release-notes
+    quote: WireGuard handshakes between peers on Tailscale v1.106 or later include ML-KEM-768 (Noise IKhfs)
+  - url: https://tailscale.com/docs/concepts/tailnet-lock-whitepaper
+    title: Tailnet Lock white paper
     published: null
-    accessed: "2026-12-03"
-    quote: "TLKs are Ed25519 keys, which are used to sign new node keys (used for WireGuard sessions) and changes to Tailnet Lock configuration."
-    publisher: "Tailscale"
-    kind: "documentation"
+    accessed: 2026-12-03
+    quote: TLKs are Ed25519 keys, which are used to sign new node keys (used for WireGuard sessions) and changes to Tailnet Lock configuration.
+    publisher: Tailscale
+    kind: documentation
 headline_scope: peer-tunnel
 scope_sources:
   - id: release-handshake
@@ -140,5 +147,6 @@ Tailscale reports that v1.106.3 uses ML-KEM-768 by default for WireGuard key exc
 
 ## Official statements
 
+- [Post-quantum key exchange in Tailscale v1.106](<https://tailscale.com/blog/pqc-key-exchange>) · 2026-12-03
 - [Tailscale](<https://tailscale.com/changelog#2026-12-02>) · 2026-12-02
 - [Tailnet Lock white paper](<https://tailscale.com/docs/concepts/tailnet-lock-whitepaper>) · read 2026-12-03

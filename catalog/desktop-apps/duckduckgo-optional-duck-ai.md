@@ -28,16 +28,28 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: DuckDuckGo documents a separate optional VPN. The Mac browser’s default TLS and the VPN’s negotiated key exchange remain unverified. Apple documents automatic X25519MLKEM768 in system TLS from iOS, iPadOS and macOS 26 when compatible endpoints use URLSession or Network.framework. This build’s use and negotiation are unverified.
+  sources:
+    - id: duck-vpn
+      url: https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/vpn/what-is-vpn
+      title: What is DuckDuckGo VPN?
+      published: null
+      quote: VPN Protocols and WireGuard
+      accessed: 2026-12-10
+    - id: apple-tls
+      url: https://support.apple.com/en-us/122756
+      title: Prepare your network for quantum-secure encryption in TLS
+      published: 2026-06-18
+      quote: TLS-protected connections will automatically advertise support for hybrid, quantum-secure key exchange in TLS 1.3.
+      accessed: 2026-12-10
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
-last_verified: 2026-12-09
+summary: DuckDuckGo documents a separate optional VPN.
+last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.apple.com/us/app/duckduckgo-optional-duck-ai/id663592361
 dependencies:
@@ -47,6 +59,20 @@ dependencies:
     basis: inferred
     source: https://support.apple.com/en-us/122756
 priority: high
+statements:
+  - url: https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/vpn/what-is-vpn
+    title: What is DuckDuckGo VPN?
+    published: null
+    quote: VPN Protocols and WireGuard
+    accessed: 2026-12-10
+    kind: documentation
+    publisher: DuckDuckGo
+statement_hosts:
+  - duckduckgo.com
 ---
 
 Mac App Store distribution. The shared Apple ID returned iOS metadata, so the Mac build version requires its own source.
+
+## Official statements
+
+- [What is DuckDuckGo VPN?](<https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/vpn/what-is-vpn>) · read 2026-12-10

@@ -30,7 +30,7 @@ key_exchange:
   algorithm: Hybrid ML-KEM or Kyber with classical ECDH
   requires:
     - setting
-  note: Allow and use end-to-end encryption for the meeting. All participants need Zoom Workplace 6.0.10+ or Zoom Rooms 6.1.0+.
+  note: Allow and use end-to-end encryption for the meeting. All participants need Zoom Workplace 6.0.10+ or Zoom Rooms 6.1.0+. Older E2EE clients can fall back to classical encryption.
   sources:
     - url: https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0065408
       title: Using end-to-end encryption (E2EE) in Zoom meetings
@@ -42,6 +42,12 @@ key_exchange:
       quote: requires ML-KEM (768 or 1024) to be combined with ECDH or X25519
       accessed: 2026-12-10
       published: null
+    - id: zoom-pq
+      url: https://www.zoom.com/en/blog/post-quantum-encryption-zoom-meetings/
+      title: How to turn on post-quantum end-to-end encryption in Zoom Meetings
+      published: 2026-12-04
+      quote: Zoom Meetings uses post-quantum cryptography automatically when end-to-end encryption (E2EE) is on, and every participant joins on a supported Zoom app
+      accessed: 2026-12-10
 signatures:
   status: unknown
   since_version: null
@@ -59,6 +65,20 @@ dependencies:
     basis: inferred
     source: https://support.apple.com/en-us/122756
 priority: high
+statements:
+  - url: https://www.zoom.com/en/blog/post-quantum-encryption-zoom-meetings/
+    title: How to turn on post-quantum end-to-end encryption in Zoom Meetings
+    published: 2026-12-04
+    quote: Zoom Meetings uses post-quantum cryptography automatically when end-to-end encryption (E2EE) is on, and every participant joins on a supported Zoom app
+    accessed: 2026-12-10
+    kind: documentation
+    publisher: Zoom
+statement_hosts:
+  - www.zoom.com
 ---
 
 Zoom Workplace uses post-quantum key exchange in meetings with end-to-end encryption enabled and compatible clients for all participants.
+
+## Official statements
+
+- [How to turn on post-quantum end-to-end encryption in Zoom Meetings](<https://www.zoom.com/en/blog/post-quantum-encryption-zoom-meetings/>) · 2026-12-04
