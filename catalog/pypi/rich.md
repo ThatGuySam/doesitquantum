@@ -58,7 +58,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Render rich text, tables, progress bars, syntax highlighting, markdown and more to the terminal"
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: "2026-12-10"
 confidence: "primary"
 ---
 
