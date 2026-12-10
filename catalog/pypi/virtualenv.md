@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: The tool can download updated seed wheels from PyPI.
-last_verified: 2026-12-09
+last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://github.com/pypa/virtualenv
 dependencies:
