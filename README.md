@@ -451,7 +451,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [google.golang.org/protobuf](catalog/go/google.golang.org/protobuf.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [rand&#95;core](catalog/crates/rand_core.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [getrandom](catalog/crates/getrandom.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [cfg-if](catalog/crates/cfg-if.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [cfg-if](catalog/crates/cfg-if.md) | ➖ | ➖ | ➖ | The crate expands conditional compilation macros. |
 | [execnet](catalog/pypi/execnet.md) | ❓ | ❓ | ❓ | Creates gateways to remote Python interpreters over sockets… |
 | [github.com/google/uuid](catalog/go/github.com/google/uuid.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [concurrent-ruby](catalog/rubygems/concurrent-ruby.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
@@ -477,9 +477,9 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [h2 &#40;Python&#41;](catalog/pypi/h2.md) | ❓ | ❓ | ❓ | The package implements HTTP/2 using a transport provided by… |
 | [python-dateutil](catalog/pypi/python-dateutil.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [google.golang.org/grpc](catalog/go/google.golang.org/grpc.md) | 🔶 | 🔶 | ❓ | Check Go crypto/tls or configured transport credentials for… |
-| [hashbrown](catalog/crates/hashbrown.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [hashbrown](catalog/crates/hashbrown.md) | ➖ | ➖ | ➖ | The crate implements an in-memory hash table. |
 | [github.com/go-logr/logr](catalog/go/github.com/go-logr/logr.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [memchr](catalog/crates/memchr.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [memchr](catalog/crates/memchr.md) | ➖ | ➖ | ➖ | The crate searches caller-supplied byte slices. |
 | [nokogiri](catalog/rubygems/nokogiri.md) | ❓ | ❓ | ❓ | A Nokogiri source build can fetch libxml2 and libxslt throu… |
 | [tzdata](catalog/pypi/tzdata.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [github.com/go-sql-driver/mysql](catalog/go/github.com/go-sql-driver/mysql.md) | ❌ | ❌ | ❓ | Review the package’s key exchange and signature paths where… |
@@ -496,10 +496,10 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [drb](catalog/rubygems/drb.md) | 🔶 | 🔶 | ❓ | Distributed Ruby objects over TCP/UNIX sockets, with drb/ss… |
 | [hyper](catalog/crates/hyper.md) | 🟠 | 🟠 | ➖ | No public-key cryptography in the package’s documented role. |
 | [rake](catalog/rubygems/rake.md) | ➖ | ➖ | ➖ | This tool helps compile or package software during a build. |
-| [bitflags](catalog/crates/bitflags.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [bitflags](catalog/crates/bitflags.md) | ➖ | ➖ | ➖ | The crate expands macros that define bit flag types. |
 | [h11](catalog/pypi/h11.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [github.com/stretchr/objx](catalog/go/github.com/stretchr/objx.md) | ➖ | ➖ | ➖ | The package accesses and transforms nested maps and JSON da… |
-| [indexmap](catalog/crates/indexmap.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [indexmap](catalog/crates/indexmap.md) | ➖ | ➖ | ➖ | The crate implements insertion-ordered maps and sets in mem… |
 | [ring](catalog/crates/ring.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [golang.org/x/time](catalog/go/golang.org/x/time.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [rand](catalog/crates/rand.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
@@ -520,13 +520,13 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [pillow](catalog/pypi/pillow.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [github.com/klauspost/compress](catalog/go/github.com/klauspost/compress.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [github.com/pmezard/go-difflib](catalog/go/github.com/pmezard/go-difflib.md) | ➖ | ➖ | ➖ | The package computes and formats local sequence diffs. |
-| [block-buffer](catalog/crates/block-buffer.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [block-buffer](catalog/crates/block-buffer.md) | ➖ | ➖ | ➖ | The crate buffers caller-supplied blocks for use by other a… |
 | [serde&#95;core](catalog/crates/serde_core.md) | ➖ | ➖ | ➖ | Serde serialization traits only; pure computation. |
 | [golang.org/x/mod](catalog/go/golang.org/x/mod.md) | ➖ | ➖ | ➖ | The module provides local Go module tooling and can verify … |
 | [digest](catalog/crates/digest.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [racc](catalog/rubygems/racc.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [python-dotenv](catalog/pypi/python-dotenv.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [itoa](catalog/crates/itoa.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [itoa](catalog/crates/itoa.md) | ➖ | ➖ | ➖ | The crate formats integers as text. |
 | [pydantic](catalog/pypi/pydantic.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [pydantic-core](catalog/pypi/pydantic-core.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [github.com/modern-go/reflect2](catalog/go/github.com/modern-go/reflect2.md) | ➖ | ➖ | ➖ | The package provides in-process reflection helpers. |
@@ -558,7 +558,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [public&#95;suffix](catalog/rubygems/public_suffix.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [bigdecimal](catalog/rubygems/bigdecimal.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [botocore](catalog/pypi/botocore.md) | ❓ | ❓ | ❓ | Check urllib3 and Python ssl or a CRT-backed path for the e… |
-| [cpufeatures](catalog/crates/cpufeatures.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [cpufeatures](catalog/crates/cpufeatures.md) | ➖ | ➖ | ➖ | The crate queries CPU instruction-set features on the host. |
 | [github.com/sirupsen/logrus](catalog/go/github.com/sirupsen/logrus.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [aws-sdk-core](catalog/rubygems/aws-sdk-core.md) | ❓ | ❓ | ❓ | Check Net::HTTP and Ruby OpenSSL for the effective algorith… |
 | [addressable](catalog/rubygems/addressable.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
@@ -567,16 +567,16 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [signet](catalog/rubygems/signet.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [google.golang.org/genproto](catalog/go/google.golang.org/genproto.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [actionview](catalog/rubygems/actionview.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [crypto-common](catalog/crates/crypto-common.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [crypto-common](catalog/crates/crypto-common.md) | ➖ | ➖ | ➖ | The crate defines shared traits and types for cryptographic… |
 | [thor](catalog/rubygems/thor.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [jmespath](catalog/rubygems/jmespath.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [net-protocol](catalog/rubygems/net-protocol.md) | ❓ | ❓ | ❓ | The package supplies shared socket I/O and TLS helpers to n… |
 | [github.com/gorilla/websocket](catalog/go/github.com/gorilla/websocket.md) | ❓ | ❓ | ❓ | Check Go net/http and crypto/tls for WSS for the effective … |
-| [bytes](catalog/crates/bytes.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [bytes](catalog/crates/bytes.md) | ➖ | ➖ | ➖ | The crate provides byte buffers and interfaces for manipula… |
 | [sha2](catalog/crates/sha2.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [rexml](catalog/rubygems/rexml.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [brace-expansion](catalog/npm/brace-expansion.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [lock&#95;api](catalog/crates/lock_api.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [lock&#95;api](catalog/crates/lock_api.md) | ➖ | ➖ | ➖ | The crate defines lock interfaces and wrappers around calle… |
 | [github.com/prometheus/common](catalog/go/github.com/prometheus/common.md) | ❓ | ❓ | ❓ | Check Go net/http and crypto/tls for the effective algorith… |
 | [parking&#95;lot](catalog/crates/parking_lot.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [num-traits](catalog/crates/num-traits.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |

@@ -7,9 +7,9 @@ latest_known_version_source: https://crates.io/api/v1/crates/either
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The crate provides the Either sum type and its adapters.
 aliases: []
 registry: crates/either
 dependencies:
@@ -26,29 +26,39 @@ vendor: "rayon-rs"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
-      title: "crates.io publisher metadata for either"
+    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+      title: crates.io publisher metadata for either
       published: null
-      accessed: "2026-12-03"
-      quote: "The enum `Either` with variants `Left` and `Right` is a general purpose sum type with two cases."
+      accessed: 2026-12-03
+      quote: The enum `Either` with variants `Left` and `Right` is a general purpose sum type with two cases.
+    - url: https://docs.rs/crate/either/1.19.0
+      title: Crate publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: The enum `Either` with variants `Left` and `Right` is a general purpose sum type with two cases.
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
-      title: "crates.io publisher metadata for either"
+    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+      title: crates.io publisher metadata for either
       published: null
-      accessed: "2026-12-03"
-      quote: "The enum `Either` with variants `Left` and `Right` is a general purpose sum type with two cases."
+      accessed: 2026-12-03
+      quote: The enum `Either` with variants `Left` and `Right` is a general purpose sum type with two cases.
+    - url: https://docs.rs/crate/either/1.19.0
+      title: Crate publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: The enum `Either` with variants `Left` and `Right` is a general purpose sum type with two cases.
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 
