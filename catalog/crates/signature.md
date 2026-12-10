@@ -7,9 +7,9 @@ latest_known_version_source: https://crates.io/api/v1/crates/signature
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The crate defines interfaces for caller-supplied implementations of digital signatures.
 aliases: []
 registry: crates/signature
 dependencies:
@@ -31,29 +31,39 @@ vendor: "RustCrypto"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates/signature"
-      title: "crates.io publisher metadata for signature"
+    - url: https://crates.io/api/v1/crates/signature
+      title: crates.io publisher metadata for signature
       published: null
-      accessed: "2026-12-03"
-      quote: "Traits for cryptographic signature algorithms (e.g. ECDSA, Ed25519)"
+      accessed: 2026-12-03
+      quote: Traits for cryptographic signature algorithms (e.g. ECDSA, Ed25519)
+    - url: https://docs.rs/crate/signature/3.0.0
+      title: Crate publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: Traits for cryptographic signature algorithms (e.g. ECDSA, Ed25519)
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates/signature"
-      title: "crates.io publisher metadata for signature"
+    - url: https://crates.io/api/v1/crates/signature
+      title: crates.io publisher metadata for signature
       published: null
-      accessed: "2026-12-03"
-      quote: "Traits for cryptographic signature algorithms (e.g. ECDSA, Ed25519)"
+      accessed: 2026-12-03
+      quote: Traits for cryptographic signature algorithms (e.g. ECDSA, Ed25519)
+    - url: https://docs.rs/crate/signature/3.0.0
+      title: Crate publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: Traits for cryptographic signature algorithms (e.g. ECDSA, Ed25519)
 summary: "Defines signature traits for separately selected implementations."
-last_verified: "2026-12-03"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 

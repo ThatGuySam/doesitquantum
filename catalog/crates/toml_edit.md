@@ -7,9 +7,9 @@ latest_known_version_source: https://crates.io/api/v1/crates/toml_edit
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The crate parses and edits TOML documents while retaining formatting.
 aliases: []
 registry: crates/toml_edit
 dependencies:
@@ -66,29 +66,39 @@ vendor: "toml-rs"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
-      title: "crates.io publisher metadata for toml_edit"
+    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+      title: crates.io publisher metadata for toml_edit
       published: null
-      accessed: "2026-12-03"
-      quote: "Yet another format-preserving TOML parser."
+      accessed: 2026-12-03
+      quote: Yet another format-preserving TOML parser.
+    - url: https://docs.rs/crate/toml_edit/0.25.21%2Bspec-1.1.0
+      title: Crate publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: Yet another format-preserving TOML parser.
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
-      title: "crates.io publisher metadata for toml_edit"
+    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+      title: crates.io publisher metadata for toml_edit
       published: null
-      accessed: "2026-12-03"
-      quote: "Yet another format-preserving TOML parser."
+      accessed: 2026-12-03
+      quote: Yet another format-preserving TOML parser.
+    - url: https://docs.rs/crate/toml_edit/0.25.21%2Bspec-1.1.0
+      title: Crate publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: Yet another format-preserving TOML parser.
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 

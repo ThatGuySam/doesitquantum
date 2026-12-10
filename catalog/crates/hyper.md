@@ -98,6 +98,12 @@ dependencies:
     usage: possible
     source: https://index.crates.io/hy/pe/hyper
     basis: declared
+  - target: crates/hyper-rustls
+    basis: inferred
+    phase: runtime
+    usage: possible
+    constraint: Caller builds HTTPS requests using the hyper-rustls 0.27.10 connector
+    source: https://docs.rs/hyper-rustls/0.27.10/hyper_rustls/
 id: "hyper"
 name: "hyper"
 kind: "package"

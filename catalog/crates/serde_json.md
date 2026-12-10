@@ -7,9 +7,9 @@ latest_known_version_source: https://crates.io/api/v1/crates/serde_json
 latest_known_version_checked: 2026-12-08
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The crate converts caller-supplied data between Rust values and JSON.
 aliases: []
 registry: crates/serde_json
 dependencies:
@@ -56,34 +56,44 @@ vendor: "serde-rs"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates/serde_json"
-      title: "crates.io publisher metadata for serde_json"
+    - url: https://crates.io/api/v1/crates/serde_json
+      title: crates.io publisher metadata for serde_json
       published: null
-      accessed: "2026-12-08"
-      quote: "A JSON serialization file format"
+      accessed: 2026-12-08
+      quote: A JSON serialization file format
+    - url: https://docs.rs/crate/serde_json/1.0.157
+      title: Crate publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: A JSON serialization file format
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates/serde_json"
-      title: "crates.io publisher metadata for serde_json"
+    - url: https://crates.io/api/v1/crates/serde_json
+      title: crates.io publisher metadata for serde_json
       published: null
-      accessed: "2026-12-08"
-      quote: "A JSON serialization file format"
-    - url: "https://github.com/serde-rs/json/releases/tag/v1.0.157"
-      title: "serde_json v1.0.157 release"
+      accessed: 2026-12-08
+      quote: A JSON serialization file format
+    - url: https://github.com/serde-rs/json/releases/tag/v1.0.157
+      title: serde_json v1.0.157 release
       published: null
-      accessed: "2026-12-08"
-      quote: "v1.0.157"
+      accessed: 2026-12-08
+      quote: v1.0.157
+    - url: https://docs.rs/crate/serde_json/1.0.157
+      title: Crate publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: A JSON serialization file format
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-08"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 

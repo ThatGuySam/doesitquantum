@@ -7,9 +7,9 @@ latest_known_version_source: https://crates.io/api/v1/crates/toml
 latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
-  value: applicable
-  reason_code: unreviewed
-  reason: The available metadata leaves runtime network or public-key use unresolved.
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: The crate decodes and encodes TOML documents.
 aliases: []
 registry: crates/toml
 dependencies:
@@ -71,29 +71,45 @@ vendor: "toml-rs"
 parent: null
 uses_public_key_crypto: "no"
 key_exchange:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
-      title: "crates.io publisher metadata for toml"
+    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+      title: crates.io publisher metadata for toml
       published: null
-      accessed: "2026-12-03"
-      quote: "A native Rust encoder and decoder of TOML-formatted files and streams. Provides implementations of the standard Serialize/Deserialize traits for TOML data to"
+      accessed: 2026-12-03
+      quote: A native Rust encoder and decoder of TOML-formatted files and streams. Provides implementations of the standard Serialize/Deserialize traits for TOML data to
+    - url: https://docs.rs/crate/toml/1.2.3%2Bspec-1.1.0
+      title: Crate publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: |-
+        A native Rust encoder and decoder of TOML-formatted files and streams. Provides
+        implementations of the standard Serialize/Deserialize traits for TOML data to
+        facilitate deserializing and serializing Rust structures.
 signatures:
-  status: "not-applicable"
+  status: not-applicable
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
-      title: "crates.io publisher metadata for toml"
+    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+      title: crates.io publisher metadata for toml
       published: null
-      accessed: "2026-12-03"
-      quote: "A native Rust encoder and decoder of TOML-formatted files and streams. Provides implementations of the standard Serialize/Deserialize traits for TOML data to"
+      accessed: 2026-12-03
+      quote: A native Rust encoder and decoder of TOML-formatted files and streams. Provides implementations of the standard Serialize/Deserialize traits for TOML data to
+    - url: https://docs.rs/crate/toml/1.2.3%2Bspec-1.1.0
+      title: Crate publisher metadata
+      published: null
+      accessed: 2026-12-10
+      quote: |-
+        A native Rust encoder and decoder of TOML-formatted files and streams. Provides
+        implementations of the standard Serialize/Deserialize traits for TOML data to
+        facilitate deserializing and serializing Rust structures.
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: 2026-12-10
 confidence: "primary"
 ---
 
