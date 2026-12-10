@@ -21,6 +21,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-10 | [xmldsig](catalog/rubygems/xmldsig.md) | Signatures | ❓ → ❌ | xmldsig 0.7.0 documents RSA with SHA-256 for signing and verifying XML with a caller-supplied RSA k… |
 | 2026-12-10 | [Secure Transport](catalog/tool/secure-transport.md) | Signatures | ❓ → ❌ | Apple’s legacy Secure Transport implementation lists ECDHE suites using ECDSA or RSA authentication… |
 | 2026-12-10 | [pycryptodomex](catalog/pypi/pycryptodomex.md) | Signatures | ❓ → ❌ | The library exposes PKCS&#35;1 RSA, ECDSA and EdDSA signature APIs. Applications select the algorithm a… |
 | 2026-12-10 | [oauthlib](catalog/pypi/oauthlib.md) | Signatures | ❓ → ❌ | OAuthlib implements OAuth 1 RSA request signing via PKCS&#35;1 v1.5. The application chooses the OAuth … |
@@ -35,7 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-10 | [Avalanche](catalog/crypto/avalanche.md) | Key exchange | ❓ → 🟠 | Document the mainnet node transport or wallet-to-node handshake. |
 | 2026-12-10 | [Mozilla Firefox](catalog/tool/firefox.md) | Signatures | ❓ → 🔶 | Mozilla documents post-quantum TLS authentication for deployments with private trust infrastructure. |
 | 2026-12-10 | [Telegram Messenger](catalog/ios-apps/ph.telegra.telegraph.md) | Key exchange | ❓ → ❌ | Telegram documents classical Diffie–Hellman for MTProto client-to-server authorization. |
-| 2026-12-10 | [WhatsApp &#40;iOS&#41;](catalog/ios-apps/net.whatsapp.whatsapp.md) | Key exchange | ❓ → ❌ | WhatsApp’s October 2026 specification uses Curve25519 for chat session setup and the long-running c… |
 
 <!-- END GENERATED: recent -->
 
@@ -157,6 +157,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [nix](catalog/crates/nix.md) | ❓ | ❓ | ❓ | The crate exposes POSIX socket operations, including connec… |
 | [webrick](catalog/rubygems/webrick.md) | ❓ | ❓ | ❓ | The web server listens for HTTP and HTTPS requests and can … |
 | [github.com/docker/go-connections](catalog/go/github.com/docker/go-connections.md) | ❓ | ❓ | ❓ | Socket, proxy and TLS-configuration helpers for Docker clie… |
+| [eventmachine](catalog/rubygems/eventmachine.md) | ❓ | ❓ | ❓ | Event-driven network engine; its start&#95;tls integrates OpenS… |
 | [aws-sdk-resources](catalog/rubygems/aws-sdk-resources.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
 | [github.com/decred/dcrd/dcrec/secp256k1/v4](catalog/go/github.com/decred/dcrd/dcrec/secp256k1/v4.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [Ubuntu](catalog/os/ubuntu.md) | ✅ | ✅ | 🔶 | The release pocket pairs OpenSSL 4.0.3-1ubuntu1 with OpenSS… |
@@ -181,7 +182,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [pymysql](catalog/pypi/pymysql.md) | ❌ | ❌ | ❓ | Review the package’s key exchange and signature paths where… |
 | [openssl](catalog/rubygems/openssl.md) | ✅ | ✅ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [Java &#40;OpenJDK / SunJSSE&#41;](catalog/runtime/java.md) | ✅ | ✅ | 🔶 | Check the JSSE provider, named groups and JDK update line. |
-| [eventmachine](catalog/rubygems/eventmachine.md) | ❓ | ❓ | ❓ | Event-driven network engine; its start&#95;tls integrates OpenS… |
 | [joserfc](catalog/pypi/joserfc.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [paramiko](catalog/pypi/paramiko.md) | ✅ | ✅ | ❌ | Check the recorded algorithm, minimum version and provider … |
 | [uv](catalog/pypi/uv.md) | ❓ | ❓ | ❓ | The package manager downloads packages and Python builds fr… |
@@ -346,6 +346,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [fido2](catalog/pypi/fido2.md) | ❌ | ❌ | ✅ | Check the recorded algorithm, minimum version and provider … |
 | [python-jose](catalog/pypi/python-jose.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [ed25519](catalog/rubygems/ed25519.md) | ❌ | ➖ | ❌ | Check Ed25519 where this dependency is used. |
+| [EventMachine HTTP request client](catalog/rubygems/em-http-request.md) | ❓ | ❓ | ❓ | The em-http-request gem uses EventMachine to start TLS for … |
 | [gpgme](catalog/rubygems/gpgme.md) | ❓ | ❓ | ❓ | Review the package’s key exchange and signature paths where… |
 | [Ruby IO Endpoint](catalog/rubygems/io-endpoint.md) | ❓ | ❓ | ❓ | The io-endpoint Ruby gem uses Ruby OpenSSL for its SSL endp… |
 | [rbsecp256k1](catalog/rubygems/rbsecp256k1.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
@@ -396,7 +397,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [ethers.js](catalog/crypto/ethers-js.md) | ❌ | ❌ | ❌ | The SigningKey and BaseWallet software signing paths. The l… |
 | [libsecp256k1](catalog/crypto/libsecp256k1.md) | ❌ | ❌ | ❌ | libsecp256k1 implements secp256k1 ECDSA and offers modules … |
 | [OpenZeppelin Contracts](catalog/crypto/openzep-contracts.md) | ❌ | ➖ | ❌ | The named verification helpers use classical schemes. Signa… |
-| [viem](catalog/crypto/viem.md) | ❓ | ❓ | ❌ | The reviewed native private-key account signer uses secp256… |
 
 <!-- END GENERATED: infrastructure -->
 
@@ -649,11 +649,11 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 - [npm](docs/catalog/npm.md) · 245
 - [Operating systems](docs/catalog/os.md) · 16
 - [Python &#40;PyPI&#41;](docs/catalog/pypi.md) · 235
-- [RubyGems](docs/catalog/rubygems.md) · 242
+- [RubyGems](docs/catalog/rubygems.md) · 243
 - [Runtimes](docs/catalog/runtime.md) · 11
 - [Rust &#40;crates.io&#41;](docs/catalog/crates.md) · 241
 - [Servers](docs/catalog/server.md) · 16
-- [Tools and libraries](docs/catalog/tool.md) · 56
+- [Tools and libraries](docs/catalog/tool.md) · 57
 - [VPNs](docs/catalog/vpn.md) · 12
 - [Websites](docs/catalog/web.md) · 1
 

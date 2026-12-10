@@ -5,7 +5,7 @@ description_source: https://rubygems.org/api/v1/gems/xmldsig.json
 latest_known_version: 0.7.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/xmldsig.json
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-10
 applicability:
   value: applicable
   reason_code: direct
@@ -37,16 +37,26 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "This gem is a (partial) implementation of the XMLDsig specification"
 signatures:
-  status: "unknown"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "Check XML digital signatures."
+  algorithm: RSA
+  note: xmldsig 0.7.0 documents RSA with SHA-256 for signing and verifying XML with a caller-supplied RSA key or certificate. Callers can also provide a signing block.
   sources:
-    - url: "https://rubygems.org/api/v1/gems/xmldsig.json"
-      title: "RubyGems publisher metadata for xmldsig"
+    - url: https://rubygems.org/api/v1/gems/xmldsig.json
+      title: RubyGems publisher metadata for xmldsig
       published: null
-      accessed: "2026-12-03"
-      quote: "This gem is a (partial) implementation of the XMLDsig specification"
+      accessed: 2026-12-03
+      quote: This gem is a (partial) implementation of the XMLDsig specification
+    - url: https://raw.githubusercontent.com/benoist/xmldsig/v0.7.0/README.md
+      title: xmldsig 0.7.0 signature algorithm
+      published: null
+      accessed: 2026-12-10
+      quote: xmldsig-more#rsa-sha256
+    - url: https://raw.githubusercontent.com/benoist/xmldsig/v0.7.0/README.md
+      title: xmldsig 0.7.0 RSA example
+      published: null
+      accessed: 2026-12-10
+      quote: OpenSSL::PKey::RSA.new
 summary: "Check XML digital signatures where this dependency is used."
 last_verified: "2026-12-03"
 confidence: "primary"

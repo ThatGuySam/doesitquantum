@@ -37,16 +37,26 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "Amazon Web Services Signature Version 4 signing library. Generates sigv4 signature for HTTP requests."
 signatures:
-  status: "not-pq"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "SigV4 is HMAC and SigV4a uses classical ECDSA P-256."
+  algorithm: ECDSA
+  note: The signer uses HMAC-SHA-256 for the default SigV4 mode. Selecting SigV4a uses ECDSA on P-256 with SHA-256 for request authentication.
   sources:
-    - url: "https://raw.githubusercontent.com/aws/aws-sdk-ruby/version-3/gems/aws-sigv4/lib/aws-sigv4/signer.rb"
-      title: "raw.githubusercontent.com · signer.rb"
+    - url: https://raw.githubusercontent.com/aws/aws-sdk-ruby/version-3/gems/aws-sigv4/lib/aws-sigv4/signer.rb
+      title: raw.githubusercontent.com · signer.rb
       published: null
-      accessed: "2026-12-03"
-      quote: "AWS4-ECDSA-P256-SHA256"
+      accessed: 2026-12-03
+      quote: AWS4-ECDSA-P256-SHA256
+    - url: https://raw.githubusercontent.com/aws/aws-sdk-ruby/version-3/gems/aws-sigv4/lib/aws-sigv4/signer.rb
+      title: AWS Ruby signer default
+      published: null
+      accessed: 2026-12-10
+      quote: options.fetch(:signing_algorithm, :sigv4)
+    - url: https://raw.githubusercontent.com/aws/aws-sdk-ruby/version-3/gems/aws-sigv4/lib/aws-sigv4/signer.rb
+      title: AWS Ruby signer SigV4a algorithm
+      published: null
+      accessed: 2026-12-10
+      quote: AWS4-ECDSA-P256-SHA256
 summary: "Check SigV4 HMAC and SigV4a ECDSA where this dependency is used."
 last_verified: "2026-12-03"
 confidence: "primary"

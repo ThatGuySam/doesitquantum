@@ -49,15 +49,21 @@ scope_sources:
   - url: https://rubygems.org/api/v1/gems/mysql2.json
     title: RubyGems publisher metadata for mysql2
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: A simple, fast Mysql library for Ruby, binding to libmysql
     id: key-exchange-1
   - url: https://rubygems.org/api/v1/gems/mysql2.json
     title: RubyGems publisher metadata for mysql2
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: A simple, fast Mysql library for Ruby, binding to libmysql
     id: signatures-1
+  - id: trace-provider-3
+    url: https://raw.githubusercontent.com/brianmario/mysql2/0.5.7/README.md
+    title: mysql2 TLS through MySQL native client
+    published: null
+    accessed: 2026-12-10
+    quote: For MySQL versions 5.7.11 and higher
 scopes:
   - id: tls
     label: Database client TLS
@@ -81,6 +87,49 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: trace-2
+    label: mysql2 TLS through MySQL native client
+    operation: tls
+    plane: data
+    applies_when: TLS connections when mysql2 is linked against Oracle’s OpenSSL-backed libmysqlclient.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - trace-provider-3
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: supplier-1
+        role: client
+        capability: key_exchange
+        group: transport
+        target: tool/libmysqlclient
+        version_constraint: OpenSSL-based Oracle MySQL libmysqlclient
+        applies_when: TLS connections when mysql2 is linked against Oracle’s OpenSSL-backed libmysqlclient.
+        feature: mysql2 TLS through MySQL native client
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+      - id: supplier-2
+        role: client
+        capability: signatures
+        group: transport
+        target: tool/libmysqlclient
+        version_constraint: OpenSSL-based Oracle MySQL libmysqlclient
+        applies_when: TLS connections when mysql2 is linked against Oracle’s OpenSSL-backed libmysqlclient.
+        feature: mysql2 TLS through MySQL native client
+        source_refs:
+          - trace-provider-3
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: rubygems/bigdecimal
     constraint: ">= 0"
