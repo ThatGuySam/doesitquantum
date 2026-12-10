@@ -272,7 +272,13 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [rustls-post-quantum](catalog/crates/rustls-post-quantum.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [s2n-tls](catalog/crates/s2n-tls.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [sequoia-openpgp](catalog/crates/sequoia-openpgp.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
+| [bitcoinj](catalog/crypto/bitcoinj.md) | ❓ | ❓ | ❌ | The ECKey signing path uses the Bitcoin curve and ECDSA. Th… |
+| [bitcoinjs-lib](catalog/crypto/bitcoinjs-lib.md) | ❌ | ➖ | ❌ | The reviewed PSBT paths accept classical Bitcoin signatures… |
+| [ethers.js](catalog/crypto/ethers-js.md) | ❌ | ❌ | ❌ | The SigningKey and BaseWallet software signing paths. The l… |
 | [libsecp256k1](catalog/crypto/libsecp256k1.md) | ❌ | ❌ | ❌ | libsecp256k1 implements secp256k1 ECDSA and offers modules … |
+| [OpenZeppelin Contracts](catalog/crypto/openzep-contracts.md) | ❌ | ➖ | ❌ | The named verification helpers use classical schemes. Signa… |
+| [viem](catalog/crypto/viem.md) | ❓ | ❓ | ❌ | The reviewed native private-key account signer uses secp256… |
+| [web3.py](catalog/crypto/web3-py.md) | ❓ | ❓ | ❌ | The local-account signing middleware delegates standard Eth… |
 | [adminer &#40;Docker image&#41;](catalog/docker-images/adminer.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [almalinux &#40;Docker image&#41;](catalog/docker-images/almalinux.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [amazoncorretto &#40;Docker image&#41;](catalog/docker-images/amazoncorretto.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
@@ -419,12 +425,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Apache HTTP Server](catalog/server/apache-httpd.md) | ✅ | ✅ | 🔶 | Check the OpenSSL linked to mod&#95;ssl and any SSLOpenSSLConfC… |
 | [Caddy](catalog/server/caddy.md) | ✅ | ✅ | ❓ | Use the stock curve list and check the Go version in custom… |
 | [Dovecot](catalog/server/dovecot.md) | ✅ | ✅ | 🔶 | Check the library and the effective ssl&#95;curve&#95;list for IMAP… |
-| [Dropbear SSH](catalog/server/dropbear.md) | ✅ | ✅ | ❌ | Verify that the embedded vendor kept the upstream build opt… |
-| [Envoy](catalog/server/envoy.md) | ✅ | ✅ | ❓ | Envoy 1.40.0 and later offer X25519MLKEM768 hybrid key exch… |
-| [FrankenPHP](catalog/server/frankenphp.md) | ✅ | ✅ | ❓ | When FrankenPHP terminates HTTPS itself, its bundled Caddy … |
-| [HAProxy](catalog/server/haproxy.md) | 🔶 | 🔶 | ❓ | Verify the package flavor and both frontend and backend TLS… |
-| [IIS](catalog/server/iis.md) | 🔶 | 🔶 | 🔶 | Check the Windows build, Schannel policy and HTTP.sys certi… |
-| [lighttpd](catalog/server/lighttpd.md) | ✅ | ✅ | 🔶 | Determine which lighttpd TLS module handles the connection. |
 
 <!-- END GENERATED: infrastructure -->
 
@@ -668,7 +668,7 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 - [Algorithms and standards](docs/catalog/standard.md) · 21
 - [Android apps](docs/catalog/android-apps.md) · 100
 - [Cloud](docs/catalog/cloud.md) · 98
-- [Cryptocurrency](docs/catalog/crypto.md) · 34
+- [Cryptocurrency](docs/catalog/crypto.md) · 84
 - [Desktop apps](docs/catalog/desktop-apps.md) · 169
 - [Docker Official Images](docs/catalog/docker-images.md) · 70
 - [Go](docs/catalog/go.md) · 289
