@@ -8,6 +8,7 @@ import { checkChangelog } from "./changelog"
 import { openFlags } from "./flags"
 import { mergeProducts } from "./merge"
 import { loadMarkdownCatalog } from "./markdown"
+import { readReadmeInput } from "./readme-input"
 import { generateCatalogDocs, GENERATED_CATALOG_PAGE } from "./readme"
 
 const root = join(import.meta.dir, "..")
@@ -42,7 +43,7 @@ try {
     checkChangelog(root, items, process.env.CATALOG_BASE_SHA)
     if (command !== "validate") {
       const readme = readFileSync(join(root, "README.md"), "utf8")
-      const expected = generateCatalogDocs(readme, items, flags)
+      const expected = generateCatalogDocs(readme, items, flags, readReadmeInput(root))
       const directory = "docs/catalog"
       const outdated: string[] = []
       for (const [path, content] of expected) {

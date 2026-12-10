@@ -3,11 +3,12 @@ import { assessCells, assessAdditionalScopes, type Scope } from "../scripts/asse
 import { as_of, publicEntry } from "../scripts/as-of"
 import { applyDependencyAssessments, dependencyIndex, dependencySummary } from "../scripts/dependencies"
 import { duplicateMatches } from "../scripts/duplicates"
+import { PACKAGE_ECOSYSTEMS, scoreImportance } from "../scripts/importance"
 import { checkStatusChanges } from "../scripts/changelog"
 import { describe as describeEntry } from "../packages/cli/src/cli"
 import { openFlags, type FlagRecord } from "../scripts/flags"
 import { entryFile, loadMarkdownCatalog, parseEntry, validateRelationships } from "../scripts/markdown"
-import { generateCatalogDocs, generateReadme } from "../scripts/readme"
+import { generateCatalogDocs, generateReadme, README_BUDGETS } from "../scripts/readme"
 import { checkRegistryMetadata, type DirectDependency } from "../scripts/product"
 import type { Entry } from "../scripts/schema"
 
@@ -652,4 +653,56 @@ test("finds version duplicates, normalized registry coordinates and repeated pro
       { keys: ["os/alpine-3-20", "os/alpine-3-24"], rules: ["normalized product name"] },
       { keys: ["pypi/test-name", "pypi/test_name"], rules: ["registry coordinate"] },
     ])
+})
+
+test("bounds curated sections on a 5,000-entry catalog without snapshots", () => {
+  const sections = Object.keys(README_BUDGETS)
+  const template = sections.map((section) => `## ${section}\n\n<!-- BEGIN GENERATED: ${section} -->\n<!-- END GENERATED: ${section} -->\n`).join("\n")
+  const items = Array.from({ length: 5_000 }, (_value, i) => {
+    const item: Entry = { ...entry, ecosystem: PACKAGE_ECOSYSTEMS[i % 5]!, id: `package-${i}`,
+      name: `Packâge ${i}`, summary: "é".repeat(100) }
+    return { entry: item, path: entryFile(item) }
+  })
+  const rendered = generateReadme(template, items)
+  const bytes = (value: string) => new TextEncoder().encode(value).byteLength
+  expect(bytes(rendered)).toBeLessThanOrEqual(200_000)
+  expect(generateReadme(rendered, items.toReversed())).toBe(rendered)
+  const positions = sections.map((section) => rendered.indexOf(`## ${section}`))
+  expect(positions).toEqual(positions.toSorted((a, b) => a - b))
+  for (const [section, budget] of Object.entries(README_BUDGETS)) {
+    const content = rendered.split(`<!-- BEGIN GENERATED: ${section} -->`)[1]!.split(`<!-- END GENERATED: ${section} -->`)[0]!
+    expect(bytes(content.trim())).toBeLessThanOrEqual(budget)
+  }
+  const packages = rendered.split("<!-- BEGIN GENERATED: packages -->")[1]!.split("<!-- END GENERATED: packages -->")[0]!
+  const paths = [...packages.matchAll(/\]\((catalog\/[^)]+)\)/g)].map((match) => match[1]!)
+  expect(paths).toHaveLength(200)
+  const known = new Set(items.map(({ path }) => path))
+  expect(paths.every((path) => known.has(path))).toBe(true)
+  for (const ecosystem of PACKAGE_ECOSYSTEMS) {
+    const count = paths.filter((path) => path.startsWith(`catalog/${ecosystem}/`)).length
+    expect(count).toBeGreaterThanOrEqual(20)
+    expect(count).toBeLessThanOrEqual(60)
+  }
+})
+
+test("uses the latest ranking snapshot and weights distinct reverse dependencies within three edges", () => {
+  const items: Entry[] = ["base", "one", "two", "three", "four", "inferred"].map((id) => ({ ...entry, id }))
+  const link = (from: number, to: number, basis: DirectDependency["basis"]) => {
+    items[from]!.dependencies = [{ target: `npm/${items[to]!.id}`, constraint: "*", usage: "runtime",
+      source: "https://example.com/manifest.json", basis }]
+  }
+  link(1, 0, "declared")
+  link(2, 1, "bundled-observed")
+  link(3, 2, "declared")
+  link(4, 3, "declared")
+  link(5, 0, "inferred")
+  const snapshots = [
+    { path: "registries/npm/2026-12-08.json", items: [{ rank: 1, name: "one" }] },
+    { path: "registries/npm/2026-12-09.json", items: [{ rank: 1, name: "base" }, { rank: 2, name: "one" }] },
+  ]
+  const scores = scoreImportance(items, { snapshots, criticality: [{ key: "npm/one", tier: 0.5, reason: "Taken in review." }] })
+  expect(scores.get("npm/base")).toEqual({ pop: 1, deps: 1, crit: 0, score: 0.8 })
+  const deps = Math.log2(4) / Math.log2(4.5)
+  expect(scores.get("npm/one")).toEqual({ pop: 0.5, deps, crit: 0.5, score: 0.45 * 0.5 + 0.35 * deps + 0.20 * 0.5 })
+  expect(scoreImportance(items, { snapshots: snapshots.toReversed() }).get("npm/base")).toEqual(scores.get("npm/base"))
 })

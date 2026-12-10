@@ -17,6 +17,7 @@ Usage
   diq-update coverage [--out FILE]
   diq-update flags [--open] [--out FILE]
   diq-update apply <changes.jsonl> [--dry-run] [--date YYYY-MM-DD]
+  diq-update apply --generated-docs
   diq-update update versions [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
   diq-update update dependencies [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
   diq-update discover packages --registry E [--count N] [--limit N] [--cursor RANK] [--out FILE] [--date YYYY-MM-DD]
@@ -42,6 +43,7 @@ async function main(args: string[]): Promise<number> {
   const { values, positionals } = parseArgs({
     args, allowPositionals: true,
     options: {
+      "generated-docs": { type: "boolean" },
       "dry-run": { type: "boolean" }, date: { type: "string" }, help: { type: "boolean", short: "h" },
       open: { type: "boolean" },
       ecosystem: { type: "string" }, registry: { type: "string" }, store: { type: "string" }, country: { type: "string" },
@@ -52,6 +54,11 @@ async function main(args: string[]): Promise<number> {
   if (values.help || positionals.length === 0) {
     console.log(HELP)
     return 0
+  }
+  if (command === "apply" && values["generated-docs"]) {
+    if (positionals.length !== 1 || Object.keys(values).length !== 1) throw new Error(HELP)
+    return Bun.spawnSync([process.execPath, join(root, "scripts/catalog.ts"), "readme:apply"],
+      { stdin: "inherit", stdout: "inherit", stderr: "inherit" }).exitCode
   }
   const selection: Record<string, string[]> = {
     coverage: ["out"],
