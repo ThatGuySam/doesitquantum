@@ -53,11 +53,26 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.apple.com/us/app/duckduckgo-optional-duck-ai/id663592361
 dependencies:
-  - target: tool/network-framework
-    constraint: system
+  - basis: bundled-observed
+    constraint: v0.6.0
+    source: https://staticcdn.duckduckgo.com/macos-desktop-browser/duckduckgo-1.219.0.895.dmg
+    target: go/golang.org/x/crypto
     usage: possible
-    basis: inferred
+  - basis: bundled-observed
+    constraint: v0.6.0
+    source: https://staticcdn.duckduckgo.com/macos-desktop-browser/duckduckgo-1.219.0.895.dmg
+    target: go/golang.org/x/net
+    usage: possible
+  - basis: bundled-observed
+    constraint: v0.5.0
+    source: https://staticcdn.duckduckgo.com/macos-desktop-browser/duckduckgo-1.219.0.895.dmg
+    target: go/golang.org/x/sys
+    usage: possible
+  - basis: inferred
+    constraint: system
     source: https://support.apple.com/en-us/122756
+    target: tool/network-framework
+    usage: possible
 priority: high
 statements:
   - url: https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/vpn/what-is-vpn

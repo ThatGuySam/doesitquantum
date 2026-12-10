@@ -101,6 +101,17 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - basis: bundled-observed
+    constraint: 24.22.1
+    source: https://downloads.1password.com/mac/1Password-8.12.48-aarch64.zip
+    target: runtime/nodejs
+    usage: possible
+  - basis: bundled-observed
+    constraint: "*"
+    source: https://downloads.1password.com/mac/1Password-8.12.48-aarch64.zip
+    target: tool/boringssl
+    usage: possible
 ---
 
 Treat web transport and the stored vault as separate encryption layers.

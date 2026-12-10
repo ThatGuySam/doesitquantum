@@ -69,11 +69,21 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.apple.com/us/app/slack-for-desktop/id803453959
 dependencies:
-  - target: tool/network-framework
-    constraint: system
+  - basis: bundled-observed
+    constraint: 24.23.0
+    source: https://downloads.slack-edge.com/desktop-releases/mac/arm64/4.53.304/Slack-4.53.304-macOS.dmg
+    target: runtime/nodejs
     usage: possible
-    basis: inferred
+  - basis: bundled-observed
+    constraint: "*"
+    source: https://downloads.slack-edge.com/desktop-releases/mac/arm64/4.53.304/Slack-4.53.304-macOS.dmg
+    target: tool/boringssl
+    usage: possible
+  - basis: inferred
+    constraint: system
     source: https://support.apple.com/en-us/122756
+    target: tool/network-framework
+    usage: possible
 priority: high
 ---
 

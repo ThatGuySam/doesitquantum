@@ -47,11 +47,156 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.apple.com/us/app/happ-proxy-utility/id6504287215
 dependencies:
-  - target: tool/network-framework
-    constraint: system
+  - basis: bundled-observed
+    constraint: "*"
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/github.com/andybalholm/brotli
     usage: possible
-    basis: inferred
+  - basis: bundled-observed
+    constraint: v1.7.0
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/github.com/fsnotify/fsnotify
+    usage: possible
+  - basis: bundled-observed
+    constraint: v1.0.1-0.20220118164431-d8423dcdf344
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/github.com/ghodss/yaml
+    usage: possible
+  - basis: bundled-observed
+    constraint: v5.2.2
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/github.com/go-chi/chi/v5
+    usage: possible
+  - basis: bundled-observed
+    constraint: v1.1.3
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/github.com/google/btree
+    usage: possible
+  - basis: bundled-observed
+    constraint: v1.6.0
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/github.com/google/uuid
+    usage: possible
+  - basis: bundled-observed
+    constraint: v1.5.3
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/github.com/gorilla/websocket
+    usage: possible
+  - basis: bundled-observed
+    constraint: "*"
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/github.com/klauspost/compress
+    usage: possible
+  - basis: bundled-observed
+    constraint: "*"
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/github.com/klauspost/cpuid/v2
+    usage: possible
+  - basis: bundled-observed
+    constraint: "*"
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/github.com/miekg/dns
+    usage: possible
+  - basis: bundled-observed
+    constraint: v1.9.5
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/github.com/pelletier/go-toml
+    usage: possible
+  - basis: bundled-observed
+    constraint: v1.8.3-0.20260301010127-aa6edf4b11af
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/github.com/refraction-networking/utls
+    usage: possible
+  - basis: bundled-observed
+    constraint: v3.0.1
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/github.com/robfig/cron/v3
+    usage: possible
+  - basis: bundled-observed
+    constraint: v1.9.1
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/github.com/spf13/cobra
+    usage: possible
+  - basis: bundled-observed
+    constraint: v1.0.6
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/github.com/spf13/pflag
+    usage: possible
+  - basis: bundled-observed
+    constraint: v1.11.0
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/go.uber.org/multierr
+    usage: possible
+  - basis: bundled-observed
+    constraint: v1.27.0
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/go.uber.org/zap
+    usage: possible
+  - basis: bundled-observed
+    constraint: "*"
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/golang.org/x/crypto
+    usage: possible
+  - basis: bundled-observed
+    constraint: "*"
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/golang.org/x/exp
+    usage: possible
+  - basis: bundled-observed
+    constraint: v0.27.0
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/golang.org/x/mod
+    usage: possible
+  - basis: bundled-observed
+    constraint: "*"
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/golang.org/x/net
+    usage: possible
+  - basis: bundled-observed
+    constraint: "*"
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/golang.org/x/sync
+    usage: possible
+  - basis: bundled-observed
+    constraint: "*"
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/golang.org/x/sys
+    usage: possible
+  - basis: bundled-observed
+    constraint: v0.34.0
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/golang.org/x/term
+    usage: possible
+  - basis: bundled-observed
+    constraint: "*"
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/golang.org/x/text
+    usage: possible
+  - basis: bundled-observed
+    constraint: v0.9.0
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/golang.org/x/time
+    usage: possible
+  - basis: bundled-observed
+    constraint: v1.84.0
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/google.golang.org/grpc
+    usage: possible
+  - basis: bundled-observed
+    constraint: v1.36.12
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/google.golang.org/protobuf
+    usage: possible
+  - basis: bundled-observed
+    constraint: v2.4.0
+    source: https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.macOS.universal.dmg
+    target: go/gopkg.in/yaml
+    usage: possible
+  - basis: inferred
+    constraint: system
     source: https://support.apple.com/en-us/122756
+    target: tool/network-framework
+    usage: possible
 priority: high
 ---
 

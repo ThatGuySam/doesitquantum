@@ -55,11 +55,126 @@ last_verified: 2026-12-10
 confidence: primary
 upstream_url: https://apps.apple.com/us/app/nordvpn-vpn-fast-secure/id905953485
 dependencies:
-  - target: tool/network-framework
-    constraint: system
+  - basis: bundled-observed
+    constraint: v1.2.1
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/github.com/PuerkitoBio/purell
     usage: possible
-    basis: inferred
+  - basis: bundled-observed
+    constraint: v1.2.1
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/github.com/andybalholm/brotli
+    usage: possible
+  - basis: bundled-observed
+    constraint: v1.1.1
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/github.com/davecgh/go-spew
+    usage: possible
+  - basis: bundled-observed
+    constraint: v1.19.0
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/github.com/fatih/color
+    usage: possible
+  - basis: bundled-observed
+    constraint: v1.4.13
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/github.com/gabriel-vasile/mimetype
+    usage: possible
+  - basis: bundled-observed
+    constraint: v0.14.1
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/github.com/go-playground/locales
+    usage: possible
+  - basis: bundled-observed
+    constraint: v0.18.1
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/github.com/go-playground/universal-translator
+    usage: possible
+  - basis: bundled-observed
+    constraint: v10.30.2
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/github.com/go-playground/validator/v10
+    usage: possible
+  - basis: bundled-observed
+    constraint: v1.20.3
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/github.com/klauspost/compress
+    usage: possible
+  - basis: bundled-observed
+    constraint: v1.4.0
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/github.com/leodido/go-urn
+    usage: possible
+  - basis: bundled-observed
+    constraint: v0.1.14
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/github.com/mattn/go-colorable
+    usage: possible
+  - basis: bundled-observed
+    constraint: v0.0.22
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/github.com/mattn/go-isatty
+    usage: possible
+  - basis: bundled-observed
+    constraint: v1.14.44
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/github.com/mattn/go-sqlite3
+    usage: possible
+  - basis: bundled-observed
+    constraint: v0.9.1
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/github.com/pkg/errors
+    usage: possible
+  - basis: bundled-observed
+    constraint: v1.0.0
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/github.com/pmezard/go-difflib
+    usage: possible
+  - basis: bundled-observed
+    constraint: v0.5.3
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/github.com/stretchr/objx
+    usage: possible
+  - basis: bundled-observed
+    constraint: v1.11.1
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/github.com/stretchr/testify
+    usage: possible
+  - basis: bundled-observed
+    constraint: v0.58.0
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/golang.org/x/crypto
+    usage: possible
+  - basis: bundled-observed
+    constraint: v0.61.0
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/golang.org/x/net
+    usage: possible
+  - basis: bundled-observed
+    constraint: v0.24.0
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/golang.org/x/sync
+    usage: possible
+  - basis: bundled-observed
+    constraint: v0.49.0
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/golang.org/x/sys
+    usage: possible
+  - basis: bundled-observed
+    constraint: v0.43.0
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/golang.org/x/text
+    usage: possible
+  - basis: bundled-observed
+    constraint: v3.0.1
+    source: https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/10.17.1/NordVPN.pkg
+    target: go/gopkg.in/yaml
+    usage: possible
+  - basis: inferred
+    constraint: system
     source: https://support.apple.com/en-us/122756
+    target: tool/network-framework
+    usage: possible
 priority: high
 statements:
   - url: https://support.nordvpn.com/hc/en-us/articles/30046321712529-What-is-NordVPN-post-quantum-encryption

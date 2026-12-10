@@ -41,11 +41,21 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://apps.apple.com/us/app/todoist-to-do-list-calendar/id585829637
 dependencies:
-  - target: tool/network-framework
-    constraint: system
+  - basis: bundled-observed
+    constraint: 24.22.3
+    source: https://electron-dl.todoist.com/mac/Todoist-darwin-9.37.0-arm64-latest.dmg
+    target: runtime/nodejs
     usage: possible
-    basis: inferred
+  - basis: bundled-observed
+    constraint: "*"
+    source: https://electron-dl.todoist.com/mac/Todoist-darwin-9.37.0-arm64-latest.dmg
+    target: tool/boringssl
+    usage: possible
+  - basis: inferred
+    constraint: system
     source: https://support.apple.com/en-us/122756
+    target: tool/network-framework
+    usage: possible
 priority: high
 ---
 

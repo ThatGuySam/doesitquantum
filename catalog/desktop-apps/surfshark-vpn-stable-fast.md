@@ -41,11 +41,46 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://apps.apple.com/us/app/surfshark-vpn-stable-fast/id1437809329
 dependencies:
-  - target: tool/network-framework
-    constraint: system
+  - basis: bundled-observed
+    constraint: v1.6.3
+    source: https://downloads.surfshark.com/macOS/stable/4.31.1/4707/Surfshark.dmg
+    target: go/github.com/cloudflare/circl
     usage: possible
-    basis: inferred
+  - basis: bundled-observed
+    constraint: v1.6.0
+    source: https://downloads.surfshark.com/macOS/stable/4.31.1/4707/Surfshark.dmg
+    target: go/github.com/google/uuid
+    usage: possible
+  - basis: bundled-observed
+    constraint: "*"
+    source: https://downloads.surfshark.com/macOS/stable/4.31.1/4707/Surfshark.dmg
+    target: go/golang.org/x/crypto
+    usage: possible
+  - basis: bundled-observed
+    constraint: "*"
+    source: https://downloads.surfshark.com/macOS/stable/4.31.1/4707/Surfshark.dmg
+    target: go/golang.org/x/net
+    usage: possible
+  - basis: bundled-observed
+    constraint: v0.47.0
+    source: https://downloads.surfshark.com/macOS/stable/4.31.1/4707/Surfshark.dmg
+    target: go/golang.org/x/sys
+    usage: possible
+  - basis: bundled-observed
+    constraint: "*"
+    source: https://downloads.surfshark.com/macOS/stable/4.31.1/4707/Surfshark.dmg
+    target: go/golang.org/x/text
+    usage: possible
+  - basis: bundled-observed
+    constraint: v2.4.0
+    source: https://downloads.surfshark.com/macOS/stable/4.31.1/4707/Surfshark.dmg
+    target: go/gopkg.in/yaml
+    usage: possible
+  - basis: inferred
+    constraint: system
     source: https://support.apple.com/en-us/122756
+    target: tool/network-framework
+    usage: possible
 priority: high
 ---
 

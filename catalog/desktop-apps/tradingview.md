@@ -49,6 +49,17 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://www.tradingview.com/desktop/
 priority: high
+dependencies:
+  - basis: bundled-observed
+    constraint: 24.22.1
+    source: https://tvd-packages.tradingview.com/stable/3.5.1/darwin/TradingView.dmg
+    target: runtime/nodejs
+    usage: possible
+  - basis: bundled-observed
+    constraint: "*"
+    source: https://tvd-packages.tradingview.com/stable/3.5.1/darwin/TradingView.dmg
+    target: tool/boringssl
+    usage: possible
 ---
 
 Not reviewed yet.

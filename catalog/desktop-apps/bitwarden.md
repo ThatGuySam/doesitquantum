@@ -109,6 +109,17 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - basis: bundled-observed
+    constraint: 24.22.1
+    source: https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.0/bit-Bitwarden-2026.11.0-universal.dmg
+    target: runtime/nodejs
+    usage: possible
+  - basis: bundled-observed
+    constraint: "*"
+    source: https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.0/bit-Bitwarden-2026.11.0-universal.dmg
+    target: tool/boringssl
+    usage: possible
 ---
 
 Check the account encryption version when evaluating vault signing and sharing.

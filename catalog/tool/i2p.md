@@ -86,6 +86,17 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - basis: declared
+    constraint: "*"
+    source: https://formulae.brew.sh/api/formula/i2p.json
+    target: homebrew/java-service-wrapper
+    usage: runtime
+  - basis: declared
+    constraint: "*"
+    source: https://formulae.brew.sh/api/formula/i2p.json
+    target: runtime/java
+    usage: runtime
 ---
 
 I2P enables post-quantum key agreement for compatible destination-to-destination sessions at the ratchet layer.

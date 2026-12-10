@@ -41,6 +41,17 @@ last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9PFGJ25JL6X3?hl=en-US&gl=US
 priority: high
+dependencies:
+  - basis: bundled-observed
+    constraint: 24.15.0
+    source: https://downloads.scratch.mit.edu/desktop/Scratch%203.32.1.dmg
+    target: runtime/nodejs
+    usage: possible
+  - basis: bundled-observed
+    constraint: "*"
+    source: https://downloads.scratch.mit.edu/desktop/Scratch%203.32.1.dmg
+    target: tool/boringssl
+    usage: possible
 ---
 
 Not reviewed yet.
