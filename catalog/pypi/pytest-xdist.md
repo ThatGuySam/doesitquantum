@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: Distributes tests through execnet, which supports ssh and socket remote gateways in addition to local subprocesses.
-last_verified: 2026-12-09
+last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://github.com/pytest-dev/pytest-xdist
 dependencies:
