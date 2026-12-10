@@ -1,0 +1,41 @@
+---
+schema_version: 3
+description: Mustermann is your personal string matching expert.
+description_source: https://rubygems.org/api/v1/gems/mustermann.json
+latest_known_version: 4.0.1
+latest_known_version_source: https://rubygems.org/api/v1/gems/mustermann.json
+latest_known_version_checked: 2026-12-09
+status_changed: 2026-12-09
+applicability:
+  value: not-applicable
+  reason_code: no-network-no-public-key
+  reason: String pattern matching; pure computation.
+aliases: []
+registry: rubygems/mustermann
+id: mustermann
+name: mustermann
+kind: package
+ecosystem: rubygems
+vendor: null
+parent: null
+uses_public_key_crypto: no
+key_exchange:
+  status: not-applicable
+  since_version: null
+  algorithm: null
+  note: ""
+  sources: []
+signatures:
+  status: not-applicable
+  since_version: null
+  algorithm: null
+  note: ""
+  sources: []
+summary: String pattern matching; pure computation.
+last_verified: 2026-12-09
+confidence: unverified
+upstream_url: https://github.com/sinatra/mustermann/tree/main/mustermann
+dependencies: []
+---
+
+String pattern matching; pure computation.

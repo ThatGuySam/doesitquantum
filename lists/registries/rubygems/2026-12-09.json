@@ -1,0 +1,1824 @@
+{
+  "feed_url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=downloads&order=desc&per_page=100&page=1",
+  "retrieved_at": "2026-12-10T02:03:07.334Z",
+  "sha256": "578bcbe7b10d30379079d2c8e2bfc5f7d980baa86420873f6bb065b0d6382c18",
+  "sources": [
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=downloads&order=desc&per_page=100&page=1",
+      "retrieved_at": "2026-12-10T02:03:05.504Z",
+      "sha256": "096b572036420eb361d33b95220fbb99b03034d452c856b2029ca2b83ad9d192"
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=downloads&order=desc&per_page=100&page=2",
+      "retrieved_at": "2026-12-10T02:03:06.355Z",
+      "sha256": "edff1565b058e38c8dd7ce04f14daf16f603e38e16a2cd0acee60370db1635ec"
+    },
+    {
+      "url": "https://packages.ecosyste.ms/api/v1/registries/rubygems.org/packages?sort=downloads&order=desc&per_page=100&page=3",
+      "retrieved_at": "2026-12-10T02:03:07.334Z",
+      "sha256": "c58d1dc5953d6f9af8900e9fbdf890edfc74ada15bc0cfa8692181f8ecf33db0"
+    }
+  ],
+  "items": [
+    {
+      "rank": 1,
+      "name": "bundler",
+      "metric": "downloads_all_time",
+      "value": 4054202067
+    },
+    {
+      "rank": 2,
+      "name": "aws-sdk-core",
+      "metric": "downloads_all_time",
+      "value": 1812441265
+    },
+    {
+      "rank": 3,
+      "name": "aws-sigv4",
+      "metric": "downloads_all_time",
+      "value": 1607194853
+    },
+    {
+      "rank": 4,
+      "name": "aws-partitions",
+      "metric": "downloads_all_time",
+      "value": 1577944171
+    },
+    {
+      "rank": 5,
+      "name": "i18n",
+      "metric": "downloads_all_time",
+      "value": 1502930931
+    },
+    {
+      "rank": 6,
+      "name": "activesupport",
+      "metric": "downloads_all_time",
+      "value": 1501943686
+    },
+    {
+      "rank": 7,
+      "name": "rake",
+      "metric": "downloads_all_time",
+      "value": 1488565991
+    },
+    {
+      "rank": 8,
+      "name": "jmespath",
+      "metric": "downloads_all_time",
+      "value": 1482227928
+    },
+    {
+      "rank": 9,
+      "name": "json",
+      "metric": "downloads_all_time",
+      "value": 1461024928
+    },
+    {
+      "rank": 10,
+      "name": "concurrent-ruby",
+      "metric": "downloads_all_time",
+      "value": 1446806670
+    },
+    {
+      "rank": 11,
+      "name": "aws-eventstream",
+      "metric": "downloads_all_time",
+      "value": 1413819595
+    },
+    {
+      "rank": 12,
+      "name": "rack",
+      "metric": "downloads_all_time",
+      "value": 1410445297
+    },
+    {
+      "rank": 13,
+      "name": "tzinfo",
+      "metric": "downloads_all_time",
+      "value": 1379865617
+    },
+    {
+      "rank": 14,
+      "name": "minitest",
+      "metric": "downloads_all_time",
+      "value": 1367336761
+    },
+    {
+      "rank": 15,
+      "name": "addressable",
+      "metric": "downloads_all_time",
+      "value": 1331383415
+    },
+    {
+      "rank": 16,
+      "name": "faraday",
+      "metric": "downloads_all_time",
+      "value": 1318997033
+    },
+    {
+      "rank": 17,
+      "name": "nokogiri",
+      "metric": "downloads_all_time",
+      "value": 1318966448
+    },
+    {
+      "rank": 18,
+      "name": "public_suffix",
+      "metric": "downloads_all_time",
+      "value": 1302183049
+    },
+    {
+      "rank": 19,
+      "name": "diff-lcs",
+      "metric": "downloads_all_time",
+      "value": 1276264801
+    },
+    {
+      "rank": 20,
+      "name": "rspec-core",
+      "metric": "downloads_all_time",
+      "value": 1243356001
+    },
+    {
+      "rank": 21,
+      "name": "rspec-expectations",
+      "metric": "downloads_all_time",
+      "value": 1242471181
+    },
+    {
+      "rank": 22,
+      "name": "rspec-mocks",
+      "metric": "downloads_all_time",
+      "value": 1237295052
+    },
+    {
+      "rank": 23,
+      "name": "rspec-support",
+      "metric": "downloads_all_time",
+      "value": 1230386918
+    },
+    {
+      "rank": 24,
+      "name": "multi_json",
+      "metric": "downloads_all_time",
+      "value": 1208506459
+    },
+    {
+      "rank": 25,
+      "name": "thor",
+      "metric": "downloads_all_time",
+      "value": 1205981372
+    },
+    {
+      "rank": 26,
+      "name": "aws-sdk-s3",
+      "metric": "downloads_all_time",
+      "value": 1155069047
+    },
+    {
+      "rank": 27,
+      "name": "ffi",
+      "metric": "downloads_all_time",
+      "value": 1145977566
+    },
+    {
+      "rank": 28,
+      "name": "aws-sdk-kms",
+      "metric": "downloads_all_time",
+      "value": 1118362437
+    },
+    {
+      "rank": 29,
+      "name": "rspec",
+      "metric": "downloads_all_time",
+      "value": 1052152377
+    },
+    {
+      "rank": 30,
+      "name": "unicode-display_width",
+      "metric": "downloads_all_time",
+      "value": 1045375572
+    },
+    {
+      "rank": 31,
+      "name": "builder",
+      "metric": "downloads_all_time",
+      "value": 973014274
+    },
+    {
+      "rank": 32,
+      "name": "multipart-post",
+      "metric": "downloads_all_time",
+      "value": 958296749
+    },
+    {
+      "rank": 33,
+      "name": "mime-types",
+      "metric": "downloads_all_time",
+      "value": 952860757
+    },
+    {
+      "rank": 34,
+      "name": "activemodel",
+      "metric": "downloads_all_time",
+      "value": 938738264
+    },
+    {
+      "rank": 35,
+      "name": "mini_mime",
+      "metric": "downloads_all_time",
+      "value": 936426511
+    },
+    {
+      "rank": 36,
+      "name": "parser",
+      "metric": "downloads_all_time",
+      "value": 891603533
+    },
+    {
+      "rank": 37,
+      "name": "activerecord",
+      "metric": "downloads_all_time",
+      "value": 881889366
+    },
+    {
+      "rank": 38,
+      "name": "rexml",
+      "metric": "downloads_all_time",
+      "value": 880512246
+    },
+    {
+      "rank": 39,
+      "name": "parallel",
+      "metric": "downloads_all_time",
+      "value": 874226910
+    },
+    {
+      "rank": 40,
+      "name": "actionpack",
+      "metric": "downloads_all_time",
+      "value": 870188844
+    },
+    {
+      "rank": 41,
+      "name": "jwt",
+      "metric": "downloads_all_time",
+      "value": 856437395
+    },
+    {
+      "rank": 42,
+      "name": "rack-test",
+      "metric": "downloads_all_time",
+      "value": 852667440
+    },
+    {
+      "rank": 43,
+      "name": "ast",
+      "metric": "downloads_all_time",
+      "value": 845164602
+    },
+    {
+      "rank": 44,
+      "name": "railties",
+      "metric": "downloads_all_time",
+      "value": 830214390
+    },
+    {
+      "rank": 45,
+      "name": "rubyzip",
+      "metric": "downloads_all_time",
+      "value": 830026274
+    },
+    {
+      "rank": 46,
+      "name": "rails",
+      "metric": "downloads_all_time",
+      "value": 829700811
+    },
+    {
+      "rank": 47,
+      "name": "tilt",
+      "metric": "downloads_all_time",
+      "value": 821603733
+    },
+    {
+      "rank": 48,
+      "name": "actionview",
+      "metric": "downloads_all_time",
+      "value": 821394991
+    },
+    {
+      "rank": 49,
+      "name": "actionmailer",
+      "metric": "downloads_all_time",
+      "value": 814590143
+    },
+    {
+      "rank": 50,
+      "name": "mail",
+      "metric": "downloads_all_time",
+      "value": 804428676
+    },
+    {
+      "rank": 51,
+      "name": "faraday-net_http",
+      "metric": "downloads_all_time",
+      "value": 803609145
+    },
+    {
+      "rank": 52,
+      "name": "method_source",
+      "metric": "downloads_all_time",
+      "value": 802655777
+    },
+    {
+      "rank": 53,
+      "name": "rainbow",
+      "metric": "downloads_all_time",
+      "value": 796007585
+    },
+    {
+      "rank": 54,
+      "name": "rubocop",
+      "metric": "downloads_all_time",
+      "value": 791792418
+    },
+    {
+      "rank": 55,
+      "name": "ruby-progressbar",
+      "metric": "downloads_all_time",
+      "value": 791745753
+    },
+    {
+      "rank": 56,
+      "name": "loofah",
+      "metric": "downloads_all_time",
+      "value": 788710935
+    },
+    {
+      "rank": 57,
+      "name": "connection_pool",
+      "metric": "downloads_all_time",
+      "value": 787523412
+    },
+    {
+      "rank": 58,
+      "name": "racc",
+      "metric": "downloads_all_time",
+      "value": 782255245
+    },
+    {
+      "rank": 59,
+      "name": "mime-types-data",
+      "metric": "downloads_all_time",
+      "value": 767888618
+    },
+    {
+      "rank": 60,
+      "name": "rails-html-sanitizer",
+      "metric": "downloads_all_time",
+      "value": 747941995
+    },
+    {
+      "rank": 61,
+      "name": "zeitwerk",
+      "metric": "downloads_all_time",
+      "value": 747901495
+    },
+    {
+      "rank": 62,
+      "name": "activejob",
+      "metric": "downloads_all_time",
+      "value": 746880945
+    },
+    {
+      "rank": 63,
+      "name": "nio4r",
+      "metric": "downloads_all_time",
+      "value": 734252401
+    },
+    {
+      "rank": 64,
+      "name": "excon",
+      "metric": "downloads_all_time",
+      "value": 733451565
+    },
+    {
+      "rank": 65,
+      "name": "rails-dom-testing",
+      "metric": "downloads_all_time",
+      "value": 719489826
+    },
+    {
+      "rank": 66,
+      "name": "http-cookie",
+      "metric": "downloads_all_time",
+      "value": 716278785
+    },
+    {
+      "rank": 67,
+      "name": "regexp_parser",
+      "metric": "downloads_all_time",
+      "value": 713663759
+    },
+    {
+      "rank": 68,
+      "name": "domain_name",
+      "metric": "downloads_all_time",
+      "value": 705697230
+    },
+    {
+      "rank": 69,
+      "name": "globalid",
+      "metric": "downloads_all_time",
+      "value": 703732702
+    },
+    {
+      "rank": 70,
+      "name": "websocket-driver",
+      "metric": "downloads_all_time",
+      "value": 680984988
+    },
+    {
+      "rank": 71,
+      "name": "erubi",
+      "metric": "downloads_all_time",
+      "value": 668876957
+    },
+    {
+      "rank": 72,
+      "name": "coderay",
+      "metric": "downloads_all_time",
+      "value": 663989691
+    },
+    {
+      "rank": 73,
+      "name": "pry",
+      "metric": "downloads_all_time",
+      "value": 658109504
+    },
+    {
+      "rank": 74,
+      "name": "crass",
+      "metric": "downloads_all_time",
+      "value": 657899470
+    },
+    {
+      "rank": 75,
+      "name": "actioncable",
+      "metric": "downloads_all_time",
+      "value": 643447473
+    },
+    {
+      "rank": 76,
+      "name": "puma",
+      "metric": "downloads_all_time",
+      "value": 643208378
+    },
+    {
+      "rank": 77,
+      "name": "sprockets",
+      "metric": "downloads_all_time",
+      "value": 641530497
+    },
+    {
+      "rank": 78,
+      "name": "rubygems-update",
+      "metric": "downloads_all_time",
+      "value": 638963514
+    },
+    {
+      "rank": 79,
+      "name": "multi_xml",
+      "metric": "downloads_all_time",
+      "value": 629696316
+    },
+    {
+      "rank": 80,
+      "name": "websocket-extensions",
+      "metric": "downloads_all_time",
+      "value": 627510248
+    },
+    {
+      "rank": 81,
+      "name": "mini_portile2",
+      "metric": "downloads_all_time",
+      "value": 626119444
+    },
+    {
+      "rank": 82,
+      "name": "thread_safe",
+      "metric": "downloads_all_time",
+      "value": 620132365
+    },
+    {
+      "rank": 83,
+      "name": "redis",
+      "metric": "downloads_all_time",
+      "value": 606511331
+    },
+    {
+      "rank": 84,
+      "name": "rubocop-ast",
+      "metric": "downloads_all_time",
+      "value": 605178899
+    },
+    {
+      "rank": 85,
+      "name": "base64",
+      "metric": "downloads_all_time",
+      "value": 588669133
+    },
+    {
+      "rank": 86,
+      "name": "dotenv",
+      "metric": "downloads_all_time",
+      "value": 582913917
+    },
+    {
+      "rank": 87,
+      "name": "sprockets-rails",
+      "metric": "downloads_all_time",
+      "value": 580628194
+    },
+    {
+      "rank": 88,
+      "name": "activestorage",
+      "metric": "downloads_all_time",
+      "value": 579642750
+    },
+    {
+      "rank": 89,
+      "name": "netrc",
+      "metric": "downloads_all_time",
+      "value": 578486283
+    },
+    {
+      "rank": 90,
+      "name": "bigdecimal",
+      "metric": "downloads_all_time",
+      "value": 573107660
+    },
+    {
+      "rank": 91,
+      "name": "httpclient",
+      "metric": "downloads_all_time",
+      "value": 560497664
+    },
+    {
+      "rank": 92,
+      "name": "msgpack",
+      "metric": "downloads_all_time",
+      "value": 553799137
+    },
+    {
+      "rank": 93,
+      "name": "unf_ext",
+      "metric": "downloads_all_time",
+      "value": 545641995
+    },
+    {
+      "rank": 94,
+      "name": "rack-protection",
+      "metric": "downloads_all_time",
+      "value": 540082606
+    },
+    {
+      "rank": 95,
+      "name": "googleauth",
+      "metric": "downloads_all_time",
+      "value": 539458879
+    },
+    {
+      "rank": 96,
+      "name": "rb-fsevent",
+      "metric": "downloads_all_time",
+      "value": 531803781
+    },
+    {
+      "rank": 97,
+      "name": "simplecov",
+      "metric": "downloads_all_time",
+      "value": 529501922
+    },
+    {
+      "rank": 98,
+      "name": "signet",
+      "metric": "downloads_all_time",
+      "value": 527652257
+    },
+    {
+      "rank": 99,
+      "name": "docile",
+      "metric": "downloads_all_time",
+      "value": 520397757
+    },
+    {
+      "rank": 100,
+      "name": "marcel",
+      "metric": "downloads_all_time",
+      "value": 519153961
+    },
+    {
+      "rank": 101,
+      "name": "unf",
+      "metric": "downloads_all_time",
+      "value": 516171523
+    },
+    {
+      "rank": 102,
+      "name": "ruby2_keywords",
+      "metric": "downloads_all_time",
+      "value": 511374090
+    },
+    {
+      "rank": 103,
+      "name": "simplecov-html",
+      "metric": "downloads_all_time",
+      "value": 510870382
+    },
+    {
+      "rank": 104,
+      "name": "hashie",
+      "metric": "downloads_all_time",
+      "value": 510454997
+    },
+    {
+      "rank": 105,
+      "name": "rb-inotify",
+      "metric": "downloads_all_time",
+      "value": 510341027
+    },
+    {
+      "rank": 106,
+      "name": "httparty",
+      "metric": "downloads_all_time",
+      "value": 501611083
+    },
+    {
+      "rank": 107,
+      "name": "webrick",
+      "metric": "downloads_all_time",
+      "value": 501369801
+    },
+    {
+      "rank": 108,
+      "name": "pg",
+      "metric": "downloads_all_time",
+      "value": 498008283
+    },
+    {
+      "rank": 109,
+      "name": "rest-client",
+      "metric": "downloads_all_time",
+      "value": 497778141
+    },
+    {
+      "rank": 110,
+      "name": "byebug",
+      "metric": "downloads_all_time",
+      "value": 497158427
+    },
+    {
+      "rank": 111,
+      "name": "os",
+      "metric": "downloads_all_time",
+      "value": 494476118
+    },
+    {
+      "rank": 112,
+      "name": "logger",
+      "metric": "downloads_all_time",
+      "value": 487567446
+    },
+    {
+      "rank": 113,
+      "name": "actiontext",
+      "metric": "downloads_all_time",
+      "value": 484050053
+    },
+    {
+      "rank": 114,
+      "name": "actionmailbox",
+      "metric": "downloads_all_time",
+      "value": 483922284
+    },
+    {
+      "rank": 115,
+      "name": "faraday_middleware",
+      "metric": "downloads_all_time",
+      "value": 474794773
+    },
+    {
+      "rank": 116,
+      "name": "google-protobuf",
+      "metric": "downloads_all_time",
+      "value": 474691770
+    },
+    {
+      "rank": 117,
+      "name": "hashdiff",
+      "metric": "downloads_all_time",
+      "value": 450779656
+    },
+    {
+      "rank": 118,
+      "name": "webmock",
+      "metric": "downloads_all_time",
+      "value": 446931348
+    },
+    {
+      "rank": 119,
+      "name": "terminal-table",
+      "metric": "downloads_all_time",
+      "value": 443097638
+    },
+    {
+      "rank": 120,
+      "name": "faraday-retry",
+      "metric": "downloads_all_time",
+      "value": 441290041
+    },
+    {
+      "rank": 121,
+      "name": "bcrypt",
+      "metric": "downloads_all_time",
+      "value": 437680951
+    },
+    {
+      "rank": 122,
+      "name": "crack",
+      "metric": "downloads_all_time",
+      "value": 436044060
+    },
+    {
+      "rank": 123,
+      "name": "retriable",
+      "metric": "downloads_all_time",
+      "value": 430290002
+    },
+    {
+      "rank": 124,
+      "name": "rspec-rails",
+      "metric": "downloads_all_time",
+      "value": 428371865
+    },
+    {
+      "rank": 125,
+      "name": "faraday-multipart",
+      "metric": "downloads_all_time",
+      "value": 426517926
+    },
+    {
+      "rank": 126,
+      "name": "execjs",
+      "metric": "downloads_all_time",
+      "value": 426266444
+    },
+    {
+      "rank": 127,
+      "name": "listen",
+      "metric": "downloads_all_time",
+      "value": 418939346
+    },
+    {
+      "rank": 128,
+      "name": "net-imap",
+      "metric": "downloads_all_time",
+      "value": 417851451
+    },
+    {
+      "rank": 129,
+      "name": "sawyer",
+      "metric": "downloads_all_time",
+      "value": 416332144
+    },
+    {
+      "rank": 130,
+      "name": "faraday-excon",
+      "metric": "downloads_all_time",
+      "value": 413064925
+    },
+    {
+      "rank": 131,
+      "name": "faraday-net_http_persistent",
+      "metric": "downloads_all_time",
+      "value": 411264024
+    },
+    {
+      "rank": 132,
+      "name": "knapsack",
+      "metric": "downloads_all_time",
+      "value": 409986263
+    },
+    {
+      "rank": 133,
+      "name": "octokit",
+      "metric": "downloads_all_time",
+      "value": 408544133
+    },
+    {
+      "rank": 134,
+      "name": "mini_magick",
+      "metric": "downloads_all_time",
+      "value": 405910906
+    },
+    {
+      "rank": 135,
+      "name": "net-ssh",
+      "metric": "downloads_all_time",
+      "value": 405462742
+    },
+    {
+      "rank": 136,
+      "name": "timeout",
+      "metric": "downloads_all_time",
+      "value": 404219712
+    },
+    {
+      "rank": 137,
+      "name": "bootsnap",
+      "metric": "downloads_all_time",
+      "value": 403677479
+    },
+    {
+      "rank": 138,
+      "name": "representable",
+      "metric": "downloads_all_time",
+      "value": 403065764
+    },
+    {
+      "rank": 139,
+      "name": "uber",
+      "metric": "downloads_all_time",
+      "value": 394853286
+    },
+    {
+      "rank": 140,
+      "name": "rdoc",
+      "metric": "downloads_all_time",
+      "value": 390070013
+    },
+    {
+      "rank": 141,
+      "name": "declarative",
+      "metric": "downloads_all_time",
+      "value": 386825492
+    },
+    {
+      "rank": 142,
+      "name": "aws-sdk",
+      "metric": "downloads_all_time",
+      "value": 386697308
+    },
+    {
+      "rank": 143,
+      "name": "capybara",
+      "metric": "downloads_all_time",
+      "value": 375029001
+    },
+    {
+      "rank": 144,
+      "name": "faraday-em_synchrony",
+      "metric": "downloads_all_time",
+      "value": 374836804
+    },
+    {
+      "rank": 145,
+      "name": "factory_bot",
+      "metric": "downloads_all_time",
+      "value": 374454465
+    },
+    {
+      "rank": 146,
+      "name": "selenium-webdriver",
+      "metric": "downloads_all_time",
+      "value": 371827824
+    },
+    {
+      "rank": 147,
+      "name": "sass",
+      "metric": "downloads_all_time",
+      "value": 371561035
+    },
+    {
+      "rank": 148,
+      "name": "request_store",
+      "metric": "downloads_all_time",
+      "value": 371286679
+    },
+    {
+      "rank": 149,
+      "name": "aws-sdk-resources",
+      "metric": "downloads_all_time",
+      "value": 369691145
+    },
+    {
+      "rank": 150,
+      "name": "sinatra",
+      "metric": "downloads_all_time",
+      "value": 367859518
+    },
+    {
+      "rank": 151,
+      "name": "faraday-em_http",
+      "metric": "downloads_all_time",
+      "value": 362368823
+    },
+    {
+      "rank": 152,
+      "name": "google-cloud-env",
+      "metric": "downloads_all_time",
+      "value": 362325172
+    },
+    {
+      "rank": 153,
+      "name": "net-smtp",
+      "metric": "downloads_all_time",
+      "value": 360402101
+    },
+    {
+      "rank": 154,
+      "name": "faker",
+      "metric": "downloads_all_time",
+      "value": 359265357
+    },
+    {
+      "rank": 155,
+      "name": "highline",
+      "metric": "downloads_all_time",
+      "value": 358490193
+    },
+    {
+      "rank": 156,
+      "name": "aws-sdk-sqs",
+      "metric": "downloads_all_time",
+      "value": 357402860
+    },
+    {
+      "rank": 157,
+      "name": "xpath",
+      "metric": "downloads_all_time",
+      "value": 356524890
+    },
+    {
+      "rank": 158,
+      "name": "rubocop-performance",
+      "metric": "downloads_all_time",
+      "value": 356034633
+    },
+    {
+      "rank": 159,
+      "name": "sidekiq",
+      "metric": "downloads_all_time",
+      "value": 353961604
+    },
+    {
+      "rank": 160,
+      "name": "responders",
+      "metric": "downloads_all_time",
+      "value": 350905043
+    },
+    {
+      "rank": 161,
+      "name": "faraday-httpclient",
+      "metric": "downloads_all_time",
+      "value": 350735638
+    },
+    {
+      "rank": 162,
+      "name": "rouge",
+      "metric": "downloads_all_time",
+      "value": 347151319
+    },
+    {
+      "rank": 163,
+      "name": "faraday-patron",
+      "metric": "downloads_all_time",
+      "value": 346561304
+    },
+    {
+      "rank": 164,
+      "name": "net-protocol",
+      "metric": "downloads_all_time",
+      "value": 344198978
+    },
+    {
+      "rank": 165,
+      "name": "date",
+      "metric": "downloads_all_time",
+      "value": 343618862
+    },
+    {
+      "rank": 166,
+      "name": "faraday-rack",
+      "metric": "downloads_all_time",
+      "value": 340306717
+    },
+    {
+      "rank": 167,
+      "name": "eventmachine",
+      "metric": "downloads_all_time",
+      "value": 339940390
+    },
+    {
+      "rank": 168,
+      "name": "language_server-protocol",
+      "metric": "downloads_all_time",
+      "value": 336084550
+    },
+    {
+      "rank": 169,
+      "name": "rubocop-rails",
+      "metric": "downloads_all_time",
+      "value": 332881144
+    },
+    {
+      "rank": 170,
+      "name": "arel",
+      "metric": "downloads_all_time",
+      "value": 332304418
+    },
+    {
+      "rank": 171,
+      "name": "jbuilder",
+      "metric": "downloads_all_time",
+      "value": 327854824
+    },
+    {
+      "rank": 172,
+      "name": "digest-crc",
+      "metric": "downloads_all_time",
+      "value": 326683202
+    },
+    {
+      "rank": 173,
+      "name": "memoist",
+      "metric": "downloads_all_time",
+      "value": 325315039
+    },
+    {
+      "rank": 174,
+      "name": "daemons",
+      "metric": "downloads_all_time",
+      "value": 320497864
+    },
+    {
+      "rank": 175,
+      "name": "oj",
+      "metric": "downloads_all_time",
+      "value": 320443479
+    },
+    {
+      "rank": 176,
+      "name": "warden",
+      "metric": "downloads_all_time",
+      "value": 320315517
+    },
+    {
+      "rank": 177,
+      "name": "jquery-rails",
+      "metric": "downloads_all_time",
+      "value": 320089433
+    },
+    {
+      "rank": 178,
+      "name": "childprocess",
+      "metric": "downloads_all_time",
+      "value": 319864586
+    },
+    {
+      "rank": 179,
+      "name": "drb",
+      "metric": "downloads_all_time",
+      "value": 316023858
+    },
+    {
+      "rank": 180,
+      "name": "rubocop-rspec",
+      "metric": "downloads_all_time",
+      "value": 314979327
+    },
+    {
+      "rank": 181,
+      "name": "ethon",
+      "metric": "downloads_all_time",
+      "value": 312830027
+    },
+    {
+      "rank": 182,
+      "name": "launchy",
+      "metric": "downloads_all_time",
+      "value": 311987882
+    },
+    {
+      "rank": 183,
+      "name": "factory_bot_rails",
+      "metric": "downloads_all_time",
+      "value": 311524766
+    },
+    {
+      "rank": 184,
+      "name": "devise",
+      "metric": "downloads_all_time",
+      "value": 309872178
+    },
+    {
+      "rank": 185,
+      "name": "google-apis-core",
+      "metric": "downloads_all_time",
+      "value": 308008695
+    },
+    {
+      "rank": 186,
+      "name": "mustermann",
+      "metric": "downloads_all_time",
+      "value": 307720600
+    },
+    {
+      "rank": 187,
+      "name": "erubis",
+      "metric": "downloads_all_time",
+      "value": 305810417
+    },
+    {
+      "rank": 188,
+      "name": "typhoeus",
+      "metric": "downloads_all_time",
+      "value": 304666361
+    },
+    {
+      "rank": 189,
+      "name": "uri",
+      "metric": "downloads_all_time",
+      "value": 302305458
+    },
+    {
+      "rank": 190,
+      "name": "sass-rails",
+      "metric": "downloads_all_time",
+      "value": 301020911
+    },
+    {
+      "rank": 191,
+      "name": "orm_adapter",
+      "metric": "downloads_all_time",
+      "value": 300330695
+    },
+    {
+      "rank": 192,
+      "name": "uglifier",
+      "metric": "downloads_all_time",
+      "value": 299714079
+    },
+    {
+      "rank": 193,
+      "name": "google-cloud-core",
+      "metric": "downloads_all_time",
+      "value": 299501023
+    },
+    {
+      "rank": 194,
+      "name": "reline",
+      "metric": "downloads_all_time",
+      "value": 298912241
+    },
+    {
+      "rank": 195,
+      "name": "pry-byebug",
+      "metric": "downloads_all_time",
+      "value": 297824135
+    },
+    {
+      "rank": 196,
+      "name": "awesome_print",
+      "metric": "downloads_all_time",
+      "value": 294682455
+    },
+    {
+      "rank": 197,
+      "name": "formatador",
+      "metric": "downloads_all_time",
+      "value": 291865707
+    },
+    {
+      "rank": 198,
+      "name": "oauth2",
+      "metric": "downloads_all_time",
+      "value": 290782386
+    },
+    {
+      "rank": 199,
+      "name": "rack-cors",
+      "metric": "downloads_all_time",
+      "value": 290459724
+    },
+    {
+      "rank": 200,
+      "name": "aws-sdk-ssm",
+      "metric": "downloads_all_time",
+      "value": 288548744
+    },
+    {
+      "rank": 201,
+      "name": "http-accept",
+      "metric": "downloads_all_time",
+      "value": 288092270
+    },
+    {
+      "rank": 202,
+      "name": "google-cloud-errors",
+      "metric": "downloads_all_time",
+      "value": 287215607
+    },
+    {
+      "rank": 203,
+      "name": "shoulda-matchers",
+      "metric": "downloads_all_time",
+      "value": 286984534
+    },
+    {
+      "rank": 204,
+      "name": "simplecov_json_formatter",
+      "metric": "downloads_all_time",
+      "value": 286708164
+    },
+    {
+      "rank": 205,
+      "name": "rspec_junit_formatter",
+      "metric": "downloads_all_time",
+      "value": 285653170
+    },
+    {
+      "rank": 206,
+      "name": "irb",
+      "metric": "downloads_all_time",
+      "value": 285625583
+    },
+    {
+      "rank": 207,
+      "name": "io-console",
+      "metric": "downloads_all_time",
+      "value": 285422489
+    },
+    {
+      "rank": 208,
+      "name": "kaminari",
+      "metric": "downloads_all_time",
+      "value": 285155992
+    },
+    {
+      "rank": 209,
+      "name": "timecop",
+      "metric": "downloads_all_time",
+      "value": 283335910
+    },
+    {
+      "rank": 210,
+      "name": "CFPropertyList",
+      "metric": "downloads_all_time",
+      "value": 282563361
+    },
+    {
+      "rank": 211,
+      "name": "securerandom",
+      "metric": "downloads_all_time",
+      "value": 278272329
+    },
+    {
+      "rank": 212,
+      "name": "aws-sdk-ec2",
+      "metric": "downloads_all_time",
+      "value": 273338794
+    },
+    {
+      "rank": 213,
+      "name": "coffee-script-source",
+      "metric": "downloads_all_time",
+      "value": 271168941
+    },
+    {
+      "rank": 214,
+      "name": "trailblazer-option",
+      "metric": "downloads_all_time",
+      "value": 269730534
+    },
+    {
+      "rank": 215,
+      "name": "spring",
+      "metric": "downloads_all_time",
+      "value": 268168400
+    },
+    {
+      "rank": 216,
+      "name": "net-pop",
+      "metric": "downloads_all_time",
+      "value": 267314733
+    },
+    {
+      "rank": 217,
+      "name": "claide",
+      "metric": "downloads_all_time",
+      "value": 266792275
+    },
+    {
+      "rank": 218,
+      "name": "benchmark",
+      "metric": "downloads_all_time",
+      "value": 266217709
+    },
+    {
+      "rank": 219,
+      "name": "psych",
+      "metric": "downloads_all_time",
+      "value": 265672193
+    },
+    {
+      "rank": 220,
+      "name": "kramdown",
+      "metric": "downloads_all_time",
+      "value": 265170197
+    },
+    {
+      "rank": 221,
+      "name": "temple",
+      "metric": "downloads_all_time",
+      "value": 264429337
+    },
+    {
+      "rank": 222,
+      "name": "coffee-script",
+      "metric": "downloads_all_time",
+      "value": 262146128
+    },
+    {
+      "rank": 223,
+      "name": "colored2",
+      "metric": "downloads_all_time",
+      "value": 260426530
+    },
+    {
+      "rank": 224,
+      "name": "dry-core",
+      "metric": "downloads_all_time",
+      "value": 256978443
+    },
+    {
+      "rank": 225,
+      "name": "brakeman",
+      "metric": "downloads_all_time",
+      "value": 255758571
+    },
+    {
+      "rank": 226,
+      "name": "tty-screen",
+      "metric": "downloads_all_time",
+      "value": 254929438
+    },
+    {
+      "rank": 227,
+      "name": "htmlentities",
+      "metric": "downloads_all_time",
+      "value": 254459540
+    },
+    {
+      "rank": 228,
+      "name": "google-cloud-storage",
+      "metric": "downloads_all_time",
+      "value": 254224619
+    },
+    {
+      "rank": 229,
+      "name": "prism",
+      "metric": "downloads_all_time",
+      "value": 253726960
+    },
+    {
+      "rank": 230,
+      "name": "kaminari-core",
+      "metric": "downloads_all_time",
+      "value": 253019219
+    },
+    {
+      "rank": 231,
+      "name": "mysql2",
+      "metric": "downloads_all_time",
+      "value": 249844741
+    },
+    {
+      "rank": 232,
+      "name": "net-ntp",
+      "metric": "downloads_all_time",
+      "value": 249428626
+    },
+    {
+      "rank": 233,
+      "name": "kaminari-activerecord",
+      "metric": "downloads_all_time",
+      "value": 248363481
+    },
+    {
+      "rank": 234,
+      "name": "kaminari-actionview",
+      "metric": "downloads_all_time",
+      "value": 247828147
+    },
+    {
+      "rank": 235,
+      "name": "yard",
+      "metric": "downloads_all_time",
+      "value": 246659434
+    },
+    {
+      "rank": 236,
+      "name": "et-orbi",
+      "metric": "downloads_all_time",
+      "value": 246357155
+    },
+    {
+      "rank": 237,
+      "name": "dry-inflector",
+      "metric": "downloads_all_time",
+      "value": 244437227
+    },
+    {
+      "rank": 238,
+      "name": "tty-cursor",
+      "metric": "downloads_all_time",
+      "value": 244380900
+    },
+    {
+      "rank": 239,
+      "name": "net-scp",
+      "metric": "downloads_all_time",
+      "value": 241324256
+    },
+    {
+      "rank": 240,
+      "name": "coffee-rails",
+      "metric": "downloads_all_time",
+      "value": 240609465
+    },
+    {
+      "rank": 241,
+      "name": "googleapis-common-protos-types",
+      "metric": "downloads_all_time",
+      "value": 239588026
+    },
+    {
+      "rank": 242,
+      "name": "pry-rails",
+      "metric": "downloads_all_time",
+      "value": 238724736
+    },
+    {
+      "rank": 243,
+      "name": "csv",
+      "metric": "downloads_all_time",
+      "value": 238342030
+    },
+    {
+      "rank": 244,
+      "name": "omniauth",
+      "metric": "downloads_all_time",
+      "value": 237546115
+    },
+    {
+      "rank": 245,
+      "name": "xcodeproj",
+      "metric": "downloads_all_time",
+      "value": 236378630
+    },
+    {
+      "rank": 246,
+      "name": "rack-session",
+      "metric": "downloads_all_time",
+      "value": 236047718
+    },
+    {
+      "rank": 247,
+      "name": "fugit",
+      "metric": "downloads_all_time",
+      "value": 234500589
+    },
+    {
+      "rank": 248,
+      "name": "net-http",
+      "metric": "downloads_all_time",
+      "value": 232104076
+    },
+    {
+      "rank": 249,
+      "name": "dry-types",
+      "metric": "downloads_all_time",
+      "value": 231708918
+    },
+    {
+      "rank": 250,
+      "name": "mutex_m",
+      "metric": "downloads_all_time",
+      "value": 231646546
+    },
+    {
+      "rank": 251,
+      "name": "dry-logic",
+      "metric": "downloads_all_time",
+      "value": 230619211
+    },
+    {
+      "rank": 252,
+      "name": "aws-sdk-kinesis",
+      "metric": "downloads_all_time",
+      "value": 230236807
+    },
+    {
+      "rank": 253,
+      "name": "fastimage",
+      "metric": "downloads_all_time",
+      "value": 226392309
+    },
+    {
+      "rank": 254,
+      "name": "raabro",
+      "metric": "downloads_all_time",
+      "value": 225877446
+    },
+    {
+      "rank": 255,
+      "name": "database_cleaner",
+      "metric": "downloads_all_time",
+      "value": 225352428
+    },
+    {
+      "rank": 256,
+      "name": "plist",
+      "metric": "downloads_all_time",
+      "value": 224832546
+    },
+    {
+      "rank": 257,
+      "name": "fastlane",
+      "metric": "downloads_all_time",
+      "value": 224657786
+    },
+    {
+      "rank": 258,
+      "name": "elasticsearch-api",
+      "metric": "downloads_all_time",
+      "value": 223552818
+    },
+    {
+      "rank": 259,
+      "name": "http",
+      "metric": "downloads_all_time",
+      "value": 223491970
+    },
+    {
+      "rank": 260,
+      "name": "elasticsearch",
+      "metric": "downloads_all_time",
+      "value": 222488857
+    },
+    {
+      "rank": 261,
+      "name": "google-apis-storage_v1",
+      "metric": "downloads_all_time",
+      "value": 222025378
+    },
+    {
+      "rank": 262,
+      "name": "aws-sdk-dynamodb",
+      "metric": "downloads_all_time",
+      "value": 221366505
+    },
+    {
+      "rank": 263,
+      "name": "sassc",
+      "metric": "downloads_all_time",
+      "value": 220131465
+    },
+    {
+      "rank": 264,
+      "name": "chunky_png",
+      "metric": "downloads_all_time",
+      "value": 219152107
+    },
+    {
+      "rank": 265,
+      "name": "websocket",
+      "metric": "downloads_all_time",
+      "value": 218606658
+    },
+    {
+      "rank": 266,
+      "name": "grpc",
+      "metric": "downloads_all_time",
+      "value": 218270509
+    },
+    {
+      "rank": 267,
+      "name": "net-http-persistent",
+      "metric": "downloads_all_time",
+      "value": 218200455
+    },
+    {
+      "rank": 268,
+      "name": "redis-namespace",
+      "metric": "downloads_all_time",
+      "value": 218028166
+    },
+    {
+      "rank": 269,
+      "name": "stringio",
+      "metric": "downloads_all_time",
+      "value": 217563577
+    },
+    {
+      "rank": 270,
+      "name": "git",
+      "metric": "downloads_all_time",
+      "value": 217526926
+    },
+    {
+      "rank": 271,
+      "name": "dotenv-rails",
+      "metric": "downloads_all_time",
+      "value": 217191107
+    },
+    {
+      "rank": 272,
+      "name": "safe_yaml",
+      "metric": "downloads_all_time",
+      "value": 216515773
+    },
+    {
+      "rank": 273,
+      "name": "ice_nine",
+      "metric": "downloads_all_time",
+      "value": 214627267
+    },
+    {
+      "rank": 274,
+      "name": "graphql",
+      "metric": "downloads_all_time",
+      "value": 213815501
+    },
+    {
+      "rank": 275,
+      "name": "http-form_data",
+      "metric": "downloads_all_time",
+      "value": 213603869
+    },
+    {
+      "rank": 276,
+      "name": "google-apis-iamcredentials_v1",
+      "metric": "downloads_all_time",
+      "value": 213297743
+    },
+    {
+      "rank": 277,
+      "name": "haml",
+      "metric": "downloads_all_time",
+      "value": 212762912
+    },
+    {
+      "rank": 278,
+      "name": "debug_inspector",
+      "metric": "downloads_all_time",
+      "value": 212740876
+    },
+    {
+      "rank": 279,
+      "name": "rackup",
+      "metric": "downloads_all_time",
+      "value": 212416602
+    },
+    {
+      "rank": 280,
+      "name": "lograge",
+      "metric": "downloads_all_time",
+      "value": 212350345
+    },
+    {
+      "rank": 281,
+      "name": "thin",
+      "metric": "downloads_all_time",
+      "value": 210851469
+    },
+    {
+      "rank": 282,
+      "name": "unicode-emoji",
+      "metric": "downloads_all_time",
+      "value": 210143424
+    },
+    {
+      "rank": 283,
+      "name": "rails-controller-testing",
+      "metric": "downloads_all_time",
+      "value": 207917583
+    },
+    {
+      "rank": 284,
+      "name": "json-schema",
+      "metric": "downloads_all_time",
+      "value": 207803803
+    },
+    {
+      "rank": 285,
+      "name": "binding_of_caller",
+      "metric": "downloads_all_time",
+      "value": 207601926
+    },
+    {
+      "rank": 286,
+      "name": "sqlite3",
+      "metric": "downloads_all_time",
+      "value": 205448293
+    },
+    {
+      "rank": 287,
+      "name": "timers",
+      "metric": "downloads_all_time",
+      "value": 205343680
+    },
+    {
+      "rank": 288,
+      "name": "dry-configurable",
+      "metric": "downloads_all_time",
+      "value": 202521231
+    },
+    {
+      "rank": 289,
+      "name": "fog-core",
+      "metric": "downloads_all_time",
+      "value": 200920941
+    },
+    {
+      "rank": 290,
+      "name": "omniauth-oauth2",
+      "metric": "downloads_all_time",
+      "value": 198492374
+    },
+    {
+      "rank": 291,
+      "name": "nap",
+      "metric": "downloads_all_time",
+      "value": 198401762
+    },
+    {
+      "rank": 292,
+      "name": "web-console",
+      "metric": "downloads_all_time",
+      "value": 197952633
+    },
+    {
+      "rank": 293,
+      "name": "matrix",
+      "metric": "downloads_all_time",
+      "value": 195746295
+    },
+    {
+      "rank": 294,
+      "name": "mimemagic",
+      "metric": "downloads_all_time",
+      "value": 195683862
+    },
+    {
+      "rank": 295,
+      "name": "net-sftp",
+      "metric": "downloads_all_time",
+      "value": 194963427
+    },
+    {
+      "rank": 296,
+      "name": "ostruct",
+      "metric": "downloads_all_time",
+      "value": 194454014
+    },
+    {
+      "rank": 297,
+      "name": "bullet",
+      "metric": "downloads_all_time",
+      "value": 192803468
+    },
+    {
+      "rank": 298,
+      "name": "uniform_notifier",
+      "metric": "downloads_all_time",
+      "value": 191704426
+    },
+    {
+      "rank": 299,
+      "name": "newrelic_rpm",
+      "metric": "downloads_all_time",
+      "value": 191335127
+    },
+    {
+      "rank": 300,
+      "name": "fog-json",
+      "metric": "downloads_all_time",
+      "value": 191278876
+    }
+  ]
+}
