@@ -1,0 +1,1824 @@
+{
+  "feed_url": "https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=1",
+  "retrieved_at": "2026-12-10T02:02:01.672Z",
+  "sha256": "629f9121a645701f37e0b2eceee45fc27d7e138f5cdbc064c4f5cf1b8ecebfca",
+  "sources": [
+    {
+      "url": "https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=1",
+      "retrieved_at": "2026-12-10T02:01:59.776Z",
+      "sha256": "e041734018d52f3c5c15f6ff0c79a48cb2e9cacb462e377128edb18ab390d8db"
+    },
+    {
+      "url": "https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2",
+      "retrieved_at": "2026-12-10T02:02:00.576Z",
+      "sha256": "c9e492193dbca0d57243ca34657a19e88e2f2a472105790c442241c583bd9f93"
+    },
+    {
+      "url": "https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=3",
+      "retrieved_at": "2026-12-10T02:02:01.672Z",
+      "sha256": "0fdc9eb14cdb818d284fccf6d48d7048686f4eeb6ac65fb8146d02e712d7fa02"
+    }
+  ],
+  "items": [
+    {
+      "rank": 1,
+      "name": "hashbrown",
+      "metric": "downloads_all_time",
+      "value": 3473828705
+    },
+    {
+      "rank": 2,
+      "name": "syn",
+      "metric": "downloads_all_time",
+      "value": 3435585906
+    },
+    {
+      "rank": 3,
+      "name": "getrandom",
+      "metric": "downloads_all_time",
+      "value": 2958158768
+    },
+    {
+      "rank": 4,
+      "name": "bitflags",
+      "metric": "downloads_all_time",
+      "value": 2512944297
+    },
+    {
+      "rank": 5,
+      "name": "rand_core",
+      "metric": "downloads_all_time",
+      "value": 2469601768
+    },
+    {
+      "rank": 6,
+      "name": "rand",
+      "metric": "downloads_all_time",
+      "value": 2446541483
+    },
+    {
+      "rank": 7,
+      "name": "base64",
+      "metric": "downloads_all_time",
+      "value": 2208715443
+    },
+    {
+      "rank": 8,
+      "name": "libc",
+      "metric": "downloads_all_time",
+      "value": 2182903915
+    },
+    {
+      "rank": 9,
+      "name": "quote",
+      "metric": "downloads_all_time",
+      "value": 2168855748
+    },
+    {
+      "rank": 10,
+      "name": "proc-macro2",
+      "metric": "downloads_all_time",
+      "value": 2156986712
+    },
+    {
+      "rank": 11,
+      "name": "windows-sys",
+      "metric": "downloads_all_time",
+      "value": 2124537083
+    },
+    {
+      "rank": 12,
+      "name": "indexmap",
+      "metric": "downloads_all_time",
+      "value": 2088969342
+    },
+    {
+      "rank": 13,
+      "name": "thiserror-impl",
+      "metric": "downloads_all_time",
+      "value": 2078466014
+    },
+    {
+      "rank": 14,
+      "name": "thiserror",
+      "metric": "downloads_all_time",
+      "value": 2078322355
+    },
+    {
+      "rank": 15,
+      "name": "itertools",
+      "metric": "downloads_all_time",
+      "value": 2029199245
+    },
+    {
+      "rank": 16,
+      "name": "cfg-if",
+      "metric": "downloads_all_time",
+      "value": 1958069284
+    },
+    {
+      "rank": 17,
+      "name": "memchr",
+      "metric": "downloads_all_time",
+      "value": 1936748793
+    },
+    {
+      "rank": 18,
+      "name": "unicode-ident",
+      "metric": "downloads_all_time",
+      "value": 1908026712
+    },
+    {
+      "rank": 19,
+      "name": "serde",
+      "metric": "downloads_all_time",
+      "value": 1890835722
+    },
+    {
+      "rank": 20,
+      "name": "regex-syntax",
+      "metric": "downloads_all_time",
+      "value": 1865542664
+    },
+    {
+      "rank": 21,
+      "name": "rand_chacha",
+      "metric": "downloads_all_time",
+      "value": 1833958564
+    },
+    {
+      "rank": 22,
+      "name": "itoa",
+      "metric": "downloads_all_time",
+      "value": 1833781598
+    },
+    {
+      "rank": 23,
+      "name": "serde_derive",
+      "metric": "downloads_all_time",
+      "value": 1800936929
+    },
+    {
+      "rank": 24,
+      "name": "serde_json",
+      "metric": "downloads_all_time",
+      "value": 1799243185
+    },
+    {
+      "rank": 25,
+      "name": "autocfg",
+      "metric": "downloads_all_time",
+      "value": 1717223467
+    },
+    {
+      "rank": 26,
+      "name": "heck",
+      "metric": "downloads_all_time",
+      "value": 1715950903
+    },
+    {
+      "rank": 27,
+      "name": "log",
+      "metric": "downloads_all_time",
+      "value": 1701513206
+    },
+    {
+      "rank": 28,
+      "name": "once_cell",
+      "metric": "downloads_all_time",
+      "value": 1696487627
+    },
+    {
+      "rank": 29,
+      "name": "cc",
+      "metric": "downloads_all_time",
+      "value": 1686320979
+    },
+    {
+      "rank": 30,
+      "name": "regex-automata",
+      "metric": "downloads_all_time",
+      "value": 1659899253
+    },
+    {
+      "rank": 31,
+      "name": "socket2",
+      "metric": "downloads_all_time",
+      "value": 1643197438
+    },
+    {
+      "rank": 32,
+      "name": "smallvec",
+      "metric": "downloads_all_time",
+      "value": 1626096504
+    },
+    {
+      "rank": 33,
+      "name": "digest",
+      "metric": "downloads_all_time",
+      "value": 1569369590
+    },
+    {
+      "rank": 34,
+      "name": "rustix",
+      "metric": "downloads_all_time",
+      "value": 1560232446
+    },
+    {
+      "rank": 35,
+      "name": "block-buffer",
+      "metric": "downloads_all_time",
+      "value": 1537291857
+    },
+    {
+      "rank": 36,
+      "name": "regex",
+      "metric": "downloads_all_time",
+      "value": 1531501346
+    },
+    {
+      "rank": 37,
+      "name": "aho-corasick",
+      "metric": "downloads_all_time",
+      "value": 1531476676
+    },
+    {
+      "rank": 38,
+      "name": "cpufeatures",
+      "metric": "downloads_all_time",
+      "value": 1497131619
+    },
+    {
+      "rank": 39,
+      "name": "linux-raw-sys",
+      "metric": "downloads_all_time",
+      "value": 1470153023
+    },
+    {
+      "rank": 40,
+      "name": "ryu",
+      "metric": "downloads_all_time",
+      "value": 1459789077
+    },
+    {
+      "rank": 41,
+      "name": "clap",
+      "metric": "downloads_all_time",
+      "value": 1450949873
+    },
+    {
+      "rank": 42,
+      "name": "parking_lot_core",
+      "metric": "downloads_all_time",
+      "value": 1433871433
+    },
+    {
+      "rank": 43,
+      "name": "bytes",
+      "metric": "downloads_all_time",
+      "value": 1420641421
+    },
+    {
+      "rank": 44,
+      "name": "windows_x86_64_msvc",
+      "metric": "downloads_all_time",
+      "value": 1405775303
+    },
+    {
+      "rank": 45,
+      "name": "sha2",
+      "metric": "downloads_all_time",
+      "value": 1403659272
+    },
+    {
+      "rank": 46,
+      "name": "pin-project-lite",
+      "metric": "downloads_all_time",
+      "value": 1402684010
+    },
+    {
+      "rank": 47,
+      "name": "parking_lot",
+      "metric": "downloads_all_time",
+      "value": 1399916181
+    },
+    {
+      "rank": 48,
+      "name": "mio",
+      "metric": "downloads_all_time",
+      "value": 1398750116
+    },
+    {
+      "rank": 49,
+      "name": "http",
+      "metric": "downloads_all_time",
+      "value": 1394890542
+    },
+    {
+      "rank": 50,
+      "name": "strsim",
+      "metric": "downloads_all_time",
+      "value": 1387953850
+    },
+    {
+      "rank": 51,
+      "name": "num-traits",
+      "metric": "downloads_all_time",
+      "value": 1374521215
+    },
+    {
+      "rank": 52,
+      "name": "version_check",
+      "metric": "downloads_all_time",
+      "value": 1369858763
+    },
+    {
+      "rank": 53,
+      "name": "either",
+      "metric": "downloads_all_time",
+      "value": 1359990863
+    },
+    {
+      "rank": 54,
+      "name": "crypto-common",
+      "metric": "downloads_all_time",
+      "value": 1356758699
+    },
+    {
+      "rank": 55,
+      "name": "windows_x86_64_gnu",
+      "metric": "downloads_all_time",
+      "value": 1354254484
+    },
+    {
+      "rank": 56,
+      "name": "windows-targets",
+      "metric": "downloads_all_time",
+      "value": 1348112304
+    },
+    {
+      "rank": 57,
+      "name": "windows_aarch64_msvc",
+      "metric": "downloads_all_time",
+      "value": 1345318576
+    },
+    {
+      "rank": 58,
+      "name": "windows_i686_msvc",
+      "metric": "downloads_all_time",
+      "value": 1342208046
+    },
+    {
+      "rank": 59,
+      "name": "windows_i686_gnu",
+      "metric": "downloads_all_time",
+      "value": 1340045142
+    },
+    {
+      "rank": 60,
+      "name": "winnow",
+      "metric": "downloads_all_time",
+      "value": 1332131298
+    },
+    {
+      "rank": 61,
+      "name": "semver",
+      "metric": "downloads_all_time",
+      "value": 1326577094
+    },
+    {
+      "rank": 62,
+      "name": "tokio",
+      "metric": "downloads_all_time",
+      "value": 1321684510
+    },
+    {
+      "rank": 63,
+      "name": "lock_api",
+      "metric": "downloads_all_time",
+      "value": 1310463936
+    },
+    {
+      "rank": 64,
+      "name": "anyhow",
+      "metric": "downloads_all_time",
+      "value": 1293983970
+    },
+    {
+      "rank": 65,
+      "name": "lazy_static",
+      "metric": "downloads_all_time",
+      "value": 1289085932
+    },
+    {
+      "rank": 66,
+      "name": "windows_aarch64_gnullvm",
+      "metric": "downloads_all_time",
+      "value": 1287915695
+    },
+    {
+      "rank": 67,
+      "name": "windows_x86_64_gnullvm",
+      "metric": "downloads_all_time",
+      "value": 1287790562
+    },
+    {
+      "rank": 68,
+      "name": "zerocopy",
+      "metric": "downloads_all_time",
+      "value": 1284552063
+    },
+    {
+      "rank": 69,
+      "name": "futures-core",
+      "metric": "downloads_all_time",
+      "value": 1283017113
+    },
+    {
+      "rank": 70,
+      "name": "toml",
+      "metric": "downloads_all_time",
+      "value": 1270698232
+    },
+    {
+      "rank": 71,
+      "name": "idna",
+      "metric": "downloads_all_time",
+      "value": 1270307333
+    },
+    {
+      "rank": 72,
+      "name": "futures-util",
+      "metric": "downloads_all_time",
+      "value": 1267265242
+    },
+    {
+      "rank": 73,
+      "name": "slab",
+      "metric": "downloads_all_time",
+      "value": 1264709115
+    },
+    {
+      "rank": 74,
+      "name": "futures-task",
+      "metric": "downloads_all_time",
+      "value": 1263998081
+    },
+    {
+      "rank": 75,
+      "name": "scopeguard",
+      "metric": "downloads_all_time",
+      "value": 1259142431
+    },
+    {
+      "rank": 76,
+      "name": "typenum",
+      "metric": "downloads_all_time",
+      "value": 1256978035
+    },
+    {
+      "rank": 77,
+      "name": "miniz_oxide",
+      "metric": "downloads_all_time",
+      "value": 1253816682
+    },
+    {
+      "rank": 78,
+      "name": "shlex",
+      "metric": "downloads_all_time",
+      "value": 1253663149
+    },
+    {
+      "rank": 79,
+      "name": "fastrand",
+      "metric": "downloads_all_time",
+      "value": 1249939064
+    },
+    {
+      "rank": 80,
+      "name": "hyper",
+      "metric": "downloads_all_time",
+      "value": 1248600009
+    },
+    {
+      "rank": 81,
+      "name": "rustls",
+      "metric": "downloads_all_time",
+      "value": 1239335126
+    },
+    {
+      "rank": 82,
+      "name": "crossbeam-utils",
+      "metric": "downloads_all_time",
+      "value": 1230631124
+    },
+    {
+      "rank": 83,
+      "name": "percent-encoding",
+      "metric": "downloads_all_time",
+      "value": 1228957792
+    },
+    {
+      "rank": 84,
+      "name": "generic-array",
+      "metric": "downloads_all_time",
+      "value": 1220599852
+    },
+    {
+      "rank": 85,
+      "name": "equivalent",
+      "metric": "downloads_all_time",
+      "value": 1207333094
+    },
+    {
+      "rank": 86,
+      "name": "http-body",
+      "metric": "downloads_all_time",
+      "value": 1201555504
+    },
+    {
+      "rank": 87,
+      "name": "futures-channel",
+      "metric": "downloads_all_time",
+      "value": 1194112070
+    },
+    {
+      "rank": 88,
+      "name": "futures-sink",
+      "metric": "downloads_all_time",
+      "value": 1193660231
+    },
+    {
+      "rank": 89,
+      "name": "errno",
+      "metric": "downloads_all_time",
+      "value": 1188224774
+    },
+    {
+      "rank": 90,
+      "name": "toml_datetime",
+      "metric": "downloads_all_time",
+      "value": 1186059422
+    },
+    {
+      "rank": 91,
+      "name": "url",
+      "metric": "downloads_all_time",
+      "value": 1184543325
+    },
+    {
+      "rank": 92,
+      "name": "time",
+      "metric": "downloads_all_time",
+      "value": 1180484650
+    },
+    {
+      "rank": 93,
+      "name": "tracing-core",
+      "metric": "downloads_all_time",
+      "value": 1179368246
+    },
+    {
+      "rank": 94,
+      "name": "ppv-lite86",
+      "metric": "downloads_all_time",
+      "value": 1174900105
+    },
+    {
+      "rank": 95,
+      "name": "tracing",
+      "metric": "downloads_all_time",
+      "value": 1169211204
+    },
+    {
+      "rank": 96,
+      "name": "clap_lex",
+      "metric": "downloads_all_time",
+      "value": 1158583607
+    },
+    {
+      "rank": 97,
+      "name": "rustc-hash",
+      "metric": "downloads_all_time",
+      "value": 1151610231
+    },
+    {
+      "rank": 98,
+      "name": "toml_edit",
+      "metric": "downloads_all_time",
+      "value": 1146171645
+    },
+    {
+      "rank": 99,
+      "name": "futures-io",
+      "metric": "downloads_all_time",
+      "value": 1132123206
+    },
+    {
+      "rank": 100,
+      "name": "tempfile",
+      "metric": "downloads_all_time",
+      "value": 1103997412
+    },
+    {
+      "rank": 101,
+      "name": "form_urlencoded",
+      "metric": "downloads_all_time",
+      "value": 1103523896
+    },
+    {
+      "rank": 102,
+      "name": "uuid",
+      "metric": "downloads_all_time",
+      "value": 1101116088
+    },
+    {
+      "rank": 103,
+      "name": "rustls-webpki",
+      "metric": "downloads_all_time",
+      "value": 1094504031
+    },
+    {
+      "rank": 104,
+      "name": "rustversion",
+      "metric": "downloads_all_time",
+      "value": 1087811259
+    },
+    {
+      "rank": 105,
+      "name": "tokio-macros",
+      "metric": "downloads_all_time",
+      "value": 1087451485
+    },
+    {
+      "rank": 106,
+      "name": "untrusted",
+      "metric": "downloads_all_time",
+      "value": 1085972282
+    },
+    {
+      "rank": 107,
+      "name": "nix",
+      "metric": "downloads_all_time",
+      "value": 1083528685
+    },
+    {
+      "rank": 108,
+      "name": "chrono",
+      "metric": "downloads_all_time",
+      "value": 1080305359
+    },
+    {
+      "rank": 109,
+      "name": "h2",
+      "metric": "downloads_all_time",
+      "value": 1067953997
+    },
+    {
+      "rank": 110,
+      "name": "unicode-width",
+      "metric": "downloads_all_time",
+      "value": 1066210077
+    },
+    {
+      "rank": 111,
+      "name": "futures-macro",
+      "metric": "downloads_all_time",
+      "value": 1066054738
+    },
+    {
+      "rank": 112,
+      "name": "fnv",
+      "metric": "downloads_all_time",
+      "value": 1063064762
+    },
+    {
+      "rank": 113,
+      "name": "pkg-config",
+      "metric": "downloads_all_time",
+      "value": 1058637989
+    },
+    {
+      "rank": 114,
+      "name": "tokio-util",
+      "metric": "downloads_all_time",
+      "value": 1056511940
+    },
+    {
+      "rank": 115,
+      "name": "synstructure",
+      "metric": "downloads_all_time",
+      "value": 1046341189
+    },
+    {
+      "rank": 116,
+      "name": "byteorder",
+      "metric": "downloads_all_time",
+      "value": 1044288728
+    },
+    {
+      "rank": 117,
+      "name": "tokio-rustls",
+      "metric": "downloads_all_time",
+      "value": 1043199657
+    },
+    {
+      "rank": 118,
+      "name": "webpki-roots",
+      "metric": "downloads_all_time",
+      "value": 1034452845
+    },
+    {
+      "rank": 119,
+      "name": "clap_builder",
+      "metric": "downloads_all_time",
+      "value": 1031193480
+    },
+    {
+      "rank": 120,
+      "name": "serde_core",
+      "metric": "downloads_all_time",
+      "value": 1027150415
+    },
+    {
+      "rank": 121,
+      "name": "darling_core",
+      "metric": "downloads_all_time",
+      "value": 1025752165
+    },
+    {
+      "rank": 122,
+      "name": "darling",
+      "metric": "downloads_all_time",
+      "value": 1025517869
+    },
+    {
+      "rank": 123,
+      "name": "darling_macro",
+      "metric": "downloads_all_time",
+      "value": 1025483560
+    },
+    {
+      "rank": 124,
+      "name": "futures",
+      "metric": "downloads_all_time",
+      "value": 1025017940
+    },
+    {
+      "rank": 125,
+      "name": "tracing-attributes",
+      "metric": "downloads_all_time",
+      "value": 1022076348
+    },
+    {
+      "rank": 126,
+      "name": "reqwest",
+      "metric": "downloads_all_time",
+      "value": 1020423195
+    },
+    {
+      "rank": 127,
+      "name": "anstyle",
+      "metric": "downloads_all_time",
+      "value": 1013051560
+    },
+    {
+      "rank": 128,
+      "name": "clap_derive",
+      "metric": "downloads_all_time",
+      "value": 1011760898
+    },
+    {
+      "rank": 129,
+      "name": "rustc_version",
+      "metric": "downloads_all_time",
+      "value": 1009345840
+    },
+    {
+      "rank": 130,
+      "name": "tinyvec",
+      "metric": "downloads_all_time",
+      "value": 1009278806
+    },
+    {
+      "rank": 131,
+      "name": "ring",
+      "metric": "downloads_all_time",
+      "value": 1006159107
+    },
+    {
+      "rank": 132,
+      "name": "signal-hook-registry",
+      "metric": "downloads_all_time",
+      "value": 1003065523
+    },
+    {
+      "rank": 133,
+      "name": "zeroize",
+      "metric": "downloads_all_time",
+      "value": 1002092213
+    },
+    {
+      "rank": 134,
+      "name": "httparse",
+      "metric": "downloads_all_time",
+      "value": 1001606710
+    },
+    {
+      "rank": 135,
+      "name": "futures-executor",
+      "metric": "downloads_all_time",
+      "value": 998082327
+    },
+    {
+      "rank": 136,
+      "name": "nom",
+      "metric": "downloads_all_time",
+      "value": 994383204
+    },
+    {
+      "rank": 137,
+      "name": "ahash",
+      "metric": "downloads_all_time",
+      "value": 991190667
+    },
+    {
+      "rank": 138,
+      "name": "foldhash",
+      "metric": "downloads_all_time",
+      "value": 982229814
+    },
+    {
+      "rank": 139,
+      "name": "subtle",
+      "metric": "downloads_all_time",
+      "value": 981664619
+    },
+    {
+      "rank": 140,
+      "name": "crc32fast",
+      "metric": "downloads_all_time",
+      "value": 979627290
+    },
+    {
+      "rank": 141,
+      "name": "wasi",
+      "metric": "downloads_all_time",
+      "value": 970927985
+    },
+    {
+      "rank": 142,
+      "name": "stable_deref_trait",
+      "metric": "downloads_all_time",
+      "value": 962903057
+    },
+    {
+      "rank": 143,
+      "name": "flate2",
+      "metric": "downloads_all_time",
+      "value": 955660720
+    },
+    {
+      "rank": 144,
+      "name": "num-integer",
+      "metric": "downloads_all_time",
+      "value": 943400012
+    },
+    {
+      "rank": 145,
+      "name": "tower",
+      "metric": "downloads_all_time",
+      "value": 942971411
+    },
+    {
+      "rank": 146,
+      "name": "redox_syscall",
+      "metric": "downloads_all_time",
+      "value": 938952844
+    },
+    {
+      "rank": 147,
+      "name": "time-macros",
+      "metric": "downloads_all_time",
+      "value": 937927512
+    },
+    {
+      "rank": 148,
+      "name": "anstream",
+      "metric": "downloads_all_time",
+      "value": 930152872
+    },
+    {
+      "rank": 149,
+      "name": "thread_local",
+      "metric": "downloads_all_time",
+      "value": 924950152
+    },
+    {
+      "rank": 150,
+      "name": "anstyle-parse",
+      "metric": "downloads_all_time",
+      "value": 914509402
+    },
+    {
+      "rank": 151,
+      "name": "memoffset",
+      "metric": "downloads_all_time",
+      "value": 908088503
+    },
+    {
+      "rank": 152,
+      "name": "time-core",
+      "metric": "downloads_all_time",
+      "value": 908065400
+    },
+    {
+      "rank": 153,
+      "name": "iana-time-zone",
+      "metric": "downloads_all_time",
+      "value": 907774813
+    },
+    {
+      "rank": 154,
+      "name": "async-trait",
+      "metric": "downloads_all_time",
+      "value": 905325298
+    },
+    {
+      "rank": 155,
+      "name": "crossbeam-epoch",
+      "metric": "downloads_all_time",
+      "value": 903223187
+    },
+    {
+      "rank": 156,
+      "name": "tinystr",
+      "metric": "downloads_all_time",
+      "value": 902498336
+    },
+    {
+      "rank": 157,
+      "name": "yoke",
+      "metric": "downloads_all_time",
+      "value": 901797121
+    },
+    {
+      "rank": 158,
+      "name": "sync_wrapper",
+      "metric": "downloads_all_time",
+      "value": 901191801
+    },
+    {
+      "rank": 159,
+      "name": "displaydoc",
+      "metric": "downloads_all_time",
+      "value": 900156657
+    },
+    {
+      "rank": 160,
+      "name": "hyper-rustls",
+      "metric": "downloads_all_time",
+      "value": 896976704
+    },
+    {
+      "rank": 161,
+      "name": "hex",
+      "metric": "downloads_all_time",
+      "value": 894133731
+    },
+    {
+      "rank": 162,
+      "name": "spin",
+      "metric": "downloads_all_time",
+      "value": 893922365
+    },
+    {
+      "rank": 163,
+      "name": "colorchoice",
+      "metric": "downloads_all_time",
+      "value": 892812749
+    },
+    {
+      "rank": 164,
+      "name": "yoke-derive",
+      "metric": "downloads_all_time",
+      "value": 891172476
+    },
+    {
+      "rank": 165,
+      "name": "anstyle-query",
+      "metric": "downloads_all_time",
+      "value": 890181509
+    },
+    {
+      "rank": 166,
+      "name": "zerovec",
+      "metric": "downloads_all_time",
+      "value": 889968655
+    },
+    {
+      "rank": 167,
+      "name": "litemap",
+      "metric": "downloads_all_time",
+      "value": 889689396
+    },
+    {
+      "rank": 168,
+      "name": "tower-service",
+      "metric": "downloads_all_time",
+      "value": 889189877
+    },
+    {
+      "rank": 169,
+      "name": "icu_properties_data",
+      "metric": "downloads_all_time",
+      "value": 886702274
+    },
+    {
+      "rank": 170,
+      "name": "icu_provider",
+      "metric": "downloads_all_time",
+      "value": 886542714
+    },
+    {
+      "rank": 171,
+      "name": "zerovec-derive",
+      "metric": "downloads_all_time",
+      "value": 883044574
+    },
+    {
+      "rank": 172,
+      "name": "icu_properties",
+      "metric": "downloads_all_time",
+      "value": 882975545
+    },
+    {
+      "rank": 173,
+      "name": "icu_collections",
+      "metric": "downloads_all_time",
+      "value": 882806474
+    },
+    {
+      "rank": 174,
+      "name": "writeable",
+      "metric": "downloads_all_time",
+      "value": 879325011
+    },
+    {
+      "rank": 175,
+      "name": "want",
+      "metric": "downloads_all_time",
+      "value": 877529256
+    },
+    {
+      "rank": 176,
+      "name": "phf_shared",
+      "metric": "downloads_all_time",
+      "value": 876274886
+    },
+    {
+      "rank": 177,
+      "name": "icu_normalizer_data",
+      "metric": "downloads_all_time",
+      "value": 873387061
+    },
+    {
+      "rank": 178,
+      "name": "icu_normalizer",
+      "metric": "downloads_all_time",
+      "value": 869828798
+    },
+    {
+      "rank": 179,
+      "name": "try-lock",
+      "metric": "downloads_all_time",
+      "value": 869752531
+    },
+    {
+      "rank": 180,
+      "name": "zerocopy-derive",
+      "metric": "downloads_all_time",
+      "value": 864211378
+    },
+    {
+      "rank": 181,
+      "name": "zerofrom",
+      "metric": "downloads_all_time",
+      "value": 863871360
+    },
+    {
+      "rank": 182,
+      "name": "serde_spanned",
+      "metric": "downloads_all_time",
+      "value": 862883377
+    },
+    {
+      "rank": 183,
+      "name": "walkdir",
+      "metric": "downloads_all_time",
+      "value": 862439955
+    },
+    {
+      "rank": 184,
+      "name": "strum_macros",
+      "metric": "downloads_all_time",
+      "value": 860190426
+    },
+    {
+      "rank": 185,
+      "name": "hmac",
+      "metric": "downloads_all_time",
+      "value": 859651134
+    },
+    {
+      "rank": 186,
+      "name": "zerofrom-derive",
+      "metric": "downloads_all_time",
+      "value": 859236992
+    },
+    {
+      "rank": 187,
+      "name": "deranged",
+      "metric": "downloads_all_time",
+      "value": 854988057
+    },
+    {
+      "rank": 188,
+      "name": "strum",
+      "metric": "downloads_all_time",
+      "value": 850526984
+    },
+    {
+      "rank": 189,
+      "name": "crossbeam-deque",
+      "metric": "downloads_all_time",
+      "value": 850275745
+    },
+    {
+      "rank": 190,
+      "name": "utf8parse",
+      "metric": "downloads_all_time",
+      "value": 849481612
+    },
+    {
+      "rank": 191,
+      "name": "num-bigint",
+      "metric": "downloads_all_time",
+      "value": 849300604
+    },
+    {
+      "rank": 192,
+      "name": "mime",
+      "metric": "downloads_all_time",
+      "value": 846893119
+    },
+    {
+      "rank": 193,
+      "name": "zmij",
+      "metric": "downloads_all_time",
+      "value": 841629614
+    },
+    {
+      "rank": 194,
+      "name": "same-file",
+      "metric": "downloads_all_time",
+      "value": 838131681
+    },
+    {
+      "rank": 195,
+      "name": "find-msvc-tools",
+      "metric": "downloads_all_time",
+      "value": 836106590
+    },
+    {
+      "rank": 196,
+      "name": "idna_adapter",
+      "metric": "downloads_all_time",
+      "value": 831628657
+    },
+    {
+      "rank": 197,
+      "name": "openssl-probe",
+      "metric": "downloads_all_time",
+      "value": 831021317
+    },
+    {
+      "rank": 198,
+      "name": "tracing-subscriber",
+      "metric": "downloads_all_time",
+      "value": 828577533
+    },
+    {
+      "rank": 199,
+      "name": "ipnet",
+      "metric": "downloads_all_time",
+      "value": 826979694
+    },
+    {
+      "rank": 200,
+      "name": "phf",
+      "metric": "downloads_all_time",
+      "value": 820784815
+    },
+    {
+      "rank": 201,
+      "name": "pin-utils",
+      "metric": "downloads_all_time",
+      "value": 818269792
+    },
+    {
+      "rank": 202,
+      "name": "bumpalo",
+      "metric": "downloads_all_time",
+      "value": 816452483
+    },
+    {
+      "rank": 203,
+      "name": "tinyvec_macros",
+      "metric": "downloads_all_time",
+      "value": 815324515
+    },
+    {
+      "rank": 204,
+      "name": "httpdate",
+      "metric": "downloads_all_time",
+      "value": 812769865
+    },
+    {
+      "rank": 205,
+      "name": "num-conv",
+      "metric": "downloads_all_time",
+      "value": 806002762
+    },
+    {
+      "rank": 206,
+      "name": "glob",
+      "metric": "downloads_all_time",
+      "value": 800040808
+    },
+    {
+      "rank": 207,
+      "name": "utf8_iter",
+      "metric": "downloads_all_time",
+      "value": 791746166
+    },
+    {
+      "rank": 208,
+      "name": "powerfmt",
+      "metric": "downloads_all_time",
+      "value": 787913333
+    },
+    {
+      "rank": 209,
+      "name": "rustls-pki-types",
+      "metric": "downloads_all_time",
+      "value": 786064146
+    },
+    {
+      "rank": 210,
+      "name": "sha1",
+      "metric": "downloads_all_time",
+      "value": 784083655
+    },
+    {
+      "rank": 211,
+      "name": "siphasher",
+      "metric": "downloads_all_time",
+      "value": 783788676
+    },
+    {
+      "rank": 212,
+      "name": "cfg_aliases",
+      "metric": "downloads_all_time",
+      "value": 782534131
+    },
+    {
+      "rank": 213,
+      "name": "object",
+      "metric": "downloads_all_time",
+      "value": 781043527
+    },
+    {
+      "rank": 214,
+      "name": "prost",
+      "metric": "downloads_all_time",
+      "value": 779782351
+    },
+    {
+      "rank": 215,
+      "name": "serde_urlencoded",
+      "metric": "downloads_all_time",
+      "value": 778337326
+    },
+    {
+      "rank": 216,
+      "name": "jobserver",
+      "metric": "downloads_all_time",
+      "value": 778150512
+    },
+    {
+      "rank": 217,
+      "name": "arrayvec",
+      "metric": "downloads_all_time",
+      "value": 775014809
+    },
+    {
+      "rank": 218,
+      "name": "adler2",
+      "metric": "downloads_all_time",
+      "value": 773991365
+    },
+    {
+      "rank": 219,
+      "name": "crossbeam-channel",
+      "metric": "downloads_all_time",
+      "value": 772295815
+    },
+    {
+      "rank": 220,
+      "name": "windows_i686_gnullvm",
+      "metric": "downloads_all_time",
+      "value": 766274522
+    },
+    {
+      "rank": 221,
+      "name": "rustls-native-certs",
+      "metric": "downloads_all_time",
+      "value": 765386275
+    },
+    {
+      "rank": 222,
+      "name": "prost-derive",
+      "metric": "downloads_all_time",
+      "value": 765141329
+    },
+    {
+      "rank": 223,
+      "name": "unicode-xid",
+      "metric": "downloads_all_time",
+      "value": 761672639
+    },
+    {
+      "rank": 224,
+      "name": "unicode-segmentation",
+      "metric": "downloads_all_time",
+      "value": 761533536
+    },
+    {
+      "rank": 225,
+      "name": "const-oid",
+      "metric": "downloads_all_time",
+      "value": 756866420
+    },
+    {
+      "rank": 226,
+      "name": "is_terminal_polyfill",
+      "metric": "downloads_all_time",
+      "value": 755410315
+    },
+    {
+      "rank": 227,
+      "name": "schemars",
+      "metric": "downloads_all_time",
+      "value": 754014031
+    },
+    {
+      "rank": 228,
+      "name": "tower-layer",
+      "metric": "downloads_all_time",
+      "value": 753771835
+    },
+    {
+      "rank": 229,
+      "name": "unicode-normalization",
+      "metric": "downloads_all_time",
+      "value": 750243393
+    },
+    {
+      "rank": 230,
+      "name": "sharded-slab",
+      "metric": "downloads_all_time",
+      "value": 749964929
+    },
+    {
+      "rank": 231,
+      "name": "pin-project-internal",
+      "metric": "downloads_all_time",
+      "value": 746317494
+    },
+    {
+      "rank": 232,
+      "name": "pin-project",
+      "metric": "downloads_all_time",
+      "value": 746122290
+    },
+    {
+      "rank": 233,
+      "name": "tracing-log",
+      "metric": "downloads_all_time",
+      "value": 738981750
+    },
+    {
+      "rank": 234,
+      "name": "rayon",
+      "metric": "downloads_all_time",
+      "value": 736616859
+    },
+    {
+      "rank": 235,
+      "name": "proc-macro-crate",
+      "metric": "downloads_all_time",
+      "value": 735836104
+    },
+    {
+      "rank": 236,
+      "name": "wasm-bindgen",
+      "metric": "downloads_all_time",
+      "value": 734505842
+    },
+    {
+      "rank": 237,
+      "name": "wasm-bindgen-macro-support",
+      "metric": "downloads_all_time",
+      "value": 733693037
+    },
+    {
+      "rank": 238,
+      "name": "wasm-bindgen-macro",
+      "metric": "downloads_all_time",
+      "value": 733500404
+    },
+    {
+      "rank": 239,
+      "name": "wasm-bindgen-shared",
+      "metric": "downloads_all_time",
+      "value": 733017478
+    },
+    {
+      "rank": 240,
+      "name": "hyper-util",
+      "metric": "downloads_all_time",
+      "value": 732004951
+    },
+    {
+      "rank": 241,
+      "name": "nu-ansi-term",
+      "metric": "downloads_all_time",
+      "value": 727028954
+    },
+    {
+      "rank": 242,
+      "name": "atomic-waker",
+      "metric": "downloads_all_time",
+      "value": 726450079
+    },
+    {
+      "rank": 243,
+      "name": "rayon-core",
+      "metric": "downloads_all_time",
+      "value": 722825084
+    },
+    {
+      "rank": 244,
+      "name": "num_cpus",
+      "metric": "downloads_all_time",
+      "value": 718009076
+    },
+    {
+      "rank": 245,
+      "name": "convert_case",
+      "metric": "downloads_all_time",
+      "value": 716980085
+    },
+    {
+      "rank": 246,
+      "name": "http-body-util",
+      "metric": "downloads_all_time",
+      "value": 715043991
+    },
+    {
+      "rank": 247,
+      "name": "tower-http",
+      "metric": "downloads_all_time",
+      "value": 714687300
+    },
+    {
+      "rank": 248,
+      "name": "encoding_rs",
+      "metric": "downloads_all_time",
+      "value": 709392677
+    },
+    {
+      "rank": 249,
+      "name": "event-listener",
+      "metric": "downloads_all_time",
+      "value": 708826125
+    },
+    {
+      "rank": 250,
+      "name": "libloading",
+      "metric": "downloads_all_time",
+      "value": 706254165
+    },
+    {
+      "rank": 251,
+      "name": "minimal-lexical",
+      "metric": "downloads_all_time",
+      "value": 704377585
+    },
+    {
+      "rank": 252,
+      "name": "allocator-api2",
+      "metric": "downloads_all_time",
+      "value": 691868276
+    },
+    {
+      "rank": 253,
+      "name": "zerotrie",
+      "metric": "downloads_all_time",
+      "value": 690484920
+    },
+    {
+      "rank": 254,
+      "name": "icu_locale_core",
+      "metric": "downloads_all_time",
+      "value": 689461697
+    },
+    {
+      "rank": 255,
+      "name": "gimli",
+      "metric": "downloads_all_time",
+      "value": 688348336
+    },
+    {
+      "rank": 256,
+      "name": "potential_utf",
+      "metric": "downloads_all_time",
+      "value": 686481500
+    },
+    {
+      "rank": 257,
+      "name": "rustc-demangle",
+      "metric": "downloads_all_time",
+      "value": 684361440
+    },
+    {
+      "rank": 258,
+      "name": "js-sys",
+      "metric": "downloads_all_time",
+      "value": 683129883
+    },
+    {
+      "rank": 259,
+      "name": "prettyplease",
+      "metric": "downloads_all_time",
+      "value": 673878645
+    },
+    {
+      "rank": 260,
+      "name": "petgraph",
+      "metric": "downloads_all_time",
+      "value": 673749940
+    },
+    {
+      "rank": 261,
+      "name": "bit-vec",
+      "metric": "downloads_all_time",
+      "value": 671687610
+    },
+    {
+      "rank": 262,
+      "name": "static_assertions",
+      "metric": "downloads_all_time",
+      "value": 671218176
+    },
+    {
+      "rank": 263,
+      "name": "portable-atomic",
+      "metric": "downloads_all_time",
+      "value": 670351396
+    },
+    {
+      "rank": 264,
+      "name": "libm",
+      "metric": "downloads_all_time",
+      "value": 669901022
+    },
+    {
+      "rank": 265,
+      "name": "matchers",
+      "metric": "downloads_all_time",
+      "value": 668761301
+    },
+    {
+      "rank": 266,
+      "name": "fixedbitset",
+      "metric": "downloads_all_time",
+      "value": 668520875
+    },
+    {
+      "rank": 267,
+      "name": "hermit-abi",
+      "metric": "downloads_all_time",
+      "value": 665076058
+    },
+    {
+      "rank": 268,
+      "name": "env_logger",
+      "metric": "downloads_all_time",
+      "value": 664539004
+    },
+    {
+      "rank": 269,
+      "name": "paste",
+      "metric": "downloads_all_time",
+      "value": 663768451
+    },
+    {
+      "rank": 270,
+      "name": "axum",
+      "metric": "downloads_all_time",
+      "value": 662729629
+    },
+    {
+      "rank": 271,
+      "name": "vcpkg",
+      "metric": "downloads_all_time",
+      "value": 661884324
+    },
+    {
+      "rank": 272,
+      "name": "derive_more",
+      "metric": "downloads_all_time",
+      "value": 659203528
+    },
+    {
+      "rank": 273,
+      "name": "der",
+      "metric": "downloads_all_time",
+      "value": 656673994
+    },
+    {
+      "rank": 274,
+      "name": "axum-core",
+      "metric": "downloads_all_time",
+      "value": 656646590
+    },
+    {
+      "rank": 275,
+      "name": "windows-link",
+      "metric": "downloads_all_time",
+      "value": 650531675
+    },
+    {
+      "rank": 276,
+      "name": "tokio-stream",
+      "metric": "downloads_all_time",
+      "value": 648986975
+    },
+    {
+      "rank": 277,
+      "name": "ident_case",
+      "metric": "downloads_all_time",
+      "value": 645316750
+    },
+    {
+      "rank": 278,
+      "name": "phf_generator",
+      "metric": "downloads_all_time",
+      "value": 640607932
+    },
+    {
+      "rank": 279,
+      "name": "half",
+      "metric": "downloads_all_time",
+      "value": 636021886
+    },
+    {
+      "rank": 280,
+      "name": "matchit",
+      "metric": "downloads_all_time",
+      "value": 634822373
+    },
+    {
+      "rank": 281,
+      "name": "unicode-bidi",
+      "metric": "downloads_all_time",
+      "value": 633110259
+    },
+    {
+      "rank": 282,
+      "name": "simd-adler32",
+      "metric": "downloads_all_time",
+      "value": 630585020
+    },
+    {
+      "rank": 283,
+      "name": "winapi",
+      "metric": "downloads_all_time",
+      "value": 626811494
+    },
+    {
+      "rank": 284,
+      "name": "rustls-pemfile",
+      "metric": "downloads_all_time",
+      "value": 625177810
+    },
+    {
+      "rank": 285,
+      "name": "quick-xml",
+      "metric": "downloads_all_time",
+      "value": 622789264
+    },
+    {
+      "rank": 286,
+      "name": "termcolor",
+      "metric": "downloads_all_time",
+      "value": 622716344
+    },
+    {
+      "rank": 287,
+      "name": "addr2line",
+      "metric": "downloads_all_time",
+      "value": 622046326
+    },
+    {
+      "rank": 288,
+      "name": "signature",
+      "metric": "downloads_all_time",
+      "value": 621316434
+    },
+    {
+      "rank": 289,
+      "name": "core-foundation",
+      "metric": "downloads_all_time",
+      "value": 620331958
+    },
+    {
+      "rank": 290,
+      "name": "windows-core",
+      "metric": "downloads_all_time",
+      "value": 612821570
+    },
+    {
+      "rank": 291,
+      "name": "r-efi",
+      "metric": "downloads_all_time",
+      "value": 606453214
+    },
+    {
+      "rank": 292,
+      "name": "bit-set",
+      "metric": "downloads_all_time",
+      "value": 601512022
+    },
+    {
+      "rank": 293,
+      "name": "ordered-float",
+      "metric": "downloads_all_time",
+      "value": 601281016
+    },
+    {
+      "rank": 294,
+      "name": "prost-types",
+      "metric": "downloads_all_time",
+      "value": 600377142
+    },
+    {
+      "rank": 295,
+      "name": "data-encoding",
+      "metric": "downloads_all_time",
+      "value": 597063083
+    },
+    {
+      "rank": 296,
+      "name": "spki",
+      "metric": "downloads_all_time",
+      "value": 596589648
+    },
+    {
+      "rank": 297,
+      "name": "backtrace",
+      "metric": "downloads_all_time",
+      "value": 583372080
+    },
+    {
+      "rank": 298,
+      "name": "base64ct",
+      "metric": "downloads_all_time",
+      "value": 567562905
+    },
+    {
+      "rank": 299,
+      "name": "pkcs8",
+      "metric": "downloads_all_time",
+      "value": 564320497
+    },
+    {
+      "rank": 300,
+      "name": "bstr",
+      "metric": "downloads_all_time",
+      "value": 562150216
+    }
+  ]
+}

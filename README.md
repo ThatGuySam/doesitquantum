@@ -16,7 +16,7 @@ verification date.
 
 <!-- BEGIN GENERATED CATALOG -->
 
-**704 counted entries across 15 ecosystems.** 343 listed but not counted.
+**708 counted entries across 15 ecosystems.** 439 listed but not counted.
 
 The first icon marks the headline answer. The answer follows key exchange, signatures for signing-only products, or runtime dependencies for products that inherit their status. Cloud provider headlines count applicable products that are post-quantum by default. 📋 See products for signature status.
 
@@ -30,7 +30,7 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 | 🔶 Available with setup | 87 | 62 | 105 |
 | ❌ Not post-quantum | 99 | 68 | 143 |
 | 🟠 Needs more info | 198 | 17 | 3 |
-| ❓ Unknown | 177 | 176 | 209 |
+| ❓ Unknown | 181 | 180 | 213 |
 | 🟡 Partly | 6 | — | — |
 
 - [Algorithms and standards](docs/catalog/standard.md) · 21
@@ -43,7 +43,7 @@ Scoped roles are listed in Client / Server / Dependencies order. The third resul
 - [Python &#40;PyPI&#41;](docs/catalog/pypi.md) · 133
 - [RubyGems](docs/catalog/rubygems.md) · 141
 - [Runtimes](docs/catalog/runtime.md) · 11
-- [Rust &#40;crates.io&#41;](docs/catalog/crates.md) · 141
+- [Rust &#40;crates.io&#41;](docs/catalog/crates.md) · 241
 - [Servers](docs/catalog/server.md) · 16
 - [Tools and libraries](docs/catalog/tool.md) · 48
 - [VPNs](docs/catalog/vpn.md) · 12
