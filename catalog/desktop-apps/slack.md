@@ -17,6 +17,14 @@ distributions:
     store: mac-app-store
     id: "803453959"
     url: https://apps.apple.com/us/app/slack-for-desktop/id803453959?platform=mac
+  - platform: windows
+    store: microsoft-store
+    id: 9WZDNCRDK3WP
+    url: https://apps.microsoft.com/detail/9WZDNCRDK3WP?hl=en-US&gl=US
+  - platform: linux
+    store: snap
+    id: slack
+    url: https://slack.com/intl/en-gb/help/articles/212924728-Download-Slack-for-Linux--beta-
 id: slack
 name: Slack for Desktop
 kind: app

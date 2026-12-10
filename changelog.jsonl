@@ -2661,3 +2661,204 @@
 {"date":"2026-12-09","type":"corrected","ecosystem":"tool","id":"bitwarden","summary":"Record the existing product's Mac App Store distribution."}
 {"date":"2026-12-09","type":"corrected","ecosystem":"vpn","id":"tailscale","summary":"Record the existing product's Mac App Store distribution."}
 {"date":"2026-12-09","type":"corrected","ecosystem":"vpn","id":"wireguard","summary":"Record the existing product's Mac App Store distribution."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.alibaba.aliexpresshd","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.amazon.avod.thirdpartyclient","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.amazon.mshop.android.shopping","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.anthropic.claude","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.azure.authenticator","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.basmo.biblechat","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.blink.drama.player","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.cbs.app","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.dd.doordash","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.dealseekorg.dealseek","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.depop","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.discord","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.disney.disneyplus","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.doordash.driverapp","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.drama.free","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.dramawave.app","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.ebay.mobile","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.eet.settings.launcher","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.einnovation.temu","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.enflick.android.textnow","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.facebook.aura","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.facebook.katana","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.facebook.orca","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.fetchrewards.fetchrewards.hop","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.flow.mobile","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.freecash.app2","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.freereels.app","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.google.android.apps.authenticator2","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.google.android.apps.bard","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.gowish.app","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.health100.launchers","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.identify.track.coinscope","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.indeed.android.jobsearch","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.instagram.android","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.instagram.barcelona","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.justplay.app","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.kalshi.mobile","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.konylabs.capitalone","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.kouponai","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.lemon.lvoverseas","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.life360.android.safetymapd","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.localaiapp.scoops","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.mcdonalds.app","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.microsoft.office.word","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.microsoft.teams","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.netflix.mediaclient","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.netshort.abroad","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.newleaf.app.android.victor","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.newreading.goodreels","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.newsbreak.crimeradar","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.offline.bible","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.onedebit.chime","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.onefinance.one","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.openai.chatgpt","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.paypal.android.p2pmobile","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.pdfreader.master.utgerful","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.peacocktv.peacockandroid","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.pinterest","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.plotta.app","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.reddit.frontpage","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.roku.remote","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.roku.web.trc","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.scatterlab.messenger","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.shopify.arrive","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.snapchat.android","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.spotify.music","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.squareup.cash","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.ss.android.ttmd.video","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.ss.android.ugc.tiktok.pro","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.storage.androidcleaner","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.storymatrix.drama","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.storymatrix.lite","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.therazgames.ninjastream","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.tiktok.lite.go","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.tmobile.tuesdays","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.tracerofficial","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.tubitv","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.twitter.android","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.ubercab","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.venmo","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.vizio.vue.launcher","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.wake.box.ryan","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.walmart.android","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.walmart.sparkdriver","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.whatnot_mobile","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.whatsapp","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.zhiliaoapp.musically","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.zyhwplatform.shortplay","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"com.zzkko","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"fr.vinted","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"gov.trumpaccounts.goldeneagle","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"io.playout","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"io.unlo","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"iq.gov.ur.mubadarat","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"link.socialai.app","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"me.lyft.android","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"org.telegram.messenger","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"sg.bigo.live","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"tv.pluto.android","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"android-apps","id":"us.zoom.videomeetings","summary":"Add from AppGoat's US Google Play top free chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"amzn-kindle-amazon-kindle-reading-app","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"apple-devices","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"apple-music","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"apple-tv","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"av1-video-extension","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"blender","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"camera","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"canon-print","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"chatgpt","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"chatgpt-beta","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"chatgpt-classic","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"claude","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"codaapp-studio-mail","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"company-portal","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"crunchyroll","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"disney","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"doc-scan-pdf-scanner","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"dolby-access","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"duckduckgo-duck-ai-vpn","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"epson-print-and-scan","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"ez-apk-app-installer","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"facebook","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"forza-horizon-6-official-theme","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"g-app-launcher","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"hermes-agent","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"hotspot-shield-vpn-wifi-proxy","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"hp","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"hp-smart-printer-add-printer","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"hulu","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"ibis-paint","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"icloud","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"instagram","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"itunes","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"lenovo-commercial-vantage","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"lenovo-vantage","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"linkedin","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"lively-wallpaper","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"mail","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"microsoft-clipchamp","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"microsoft-corp-windows-app","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"microsoft-defender","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"microsoft-pc-manager","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"minecraft-education","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"mpeg-2-video-extension","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"netflix","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"nvidia-control-panel","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"nyan-cat-holiday-theme","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"outlook-for-windows","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"paint","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"paramount","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"pdf-reader-view-and-edit-pdf","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"pdf-x-pdf-editor-pdf-reader","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"perplexity","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"pinterest","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"power-bi-desktop","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"powershell","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"prime-video-for-windows","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"python-3-13","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"python-install-manager","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"quick-share","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"record-screen-video-audio-recorder","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"rufus","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"samsung-account","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"scratch-3","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"screen-recorder","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"screen-recorder-screen-record-screen-capture","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"snapchat","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"snipping-tool","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"snowy-mountains","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"spotify","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"telegram-desktop","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"telegram-for-windows-unigram","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"tiktok","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"tradingview","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"translucenttb-taskbar-customization-tool","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"tubi-free-movies-and-tv","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"v2rayn","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"video-meetings-for-zoom-teams-and-gmeet","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"vlc-uwp","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"vpn-proxy-fast-unlimited","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"vpn-unlimited","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"warm-winter-nights","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"whatsapp-beta","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"whatsapp-inc-whatsapp","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"windbg","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"windows-hdr-calibration","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"windows-notepad","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"windows-photo-viewer","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"windows-scan","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"winter-holiday-glow","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"wps-office-pdf-word-excel-ppt-viewer-editor-uwp","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"x-vpn-fast-vpn-secure-proxy","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"xbox","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"xbox-accessories","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"xlsx","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"xlsx-spreadsheet","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"yourmusic-ad-free-player-for-yt-music","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"added","ecosystem":"desktop-apps","id":"zip-rar-7z","summary":"Add from the US Microsoft Store top free PC apps chart."}
+{"date":"2026-12-10","type":"corrected","ecosystem":"desktop-apps","id":"localsend","summary":"Record LocalSend's shared Windows and Linux distributions."}
+{"date":"2026-12-10","type":"corrected","ecosystem":"desktop-apps","id":"slack","summary":"Record reviewed distributions of the same desktop build."}
+{"date":"2026-12-10","type":"corrected","ecosystem":"tool","id":"firefox","summary":"Record reviewed distributions of the same desktop build."}

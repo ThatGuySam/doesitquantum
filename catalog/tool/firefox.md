@@ -145,6 +145,20 @@ scopes:
         evaluation:
           status: unresolved
           note: Firefox routes TLS via NSS. Firefox’s release preferences and bundled NSS build determine the offer.
+distributions:
+  - platform: windows
+    store: microsoft-store
+    id: 9NZVDKPMR9RD
+    url: https://apps.microsoft.com/detail/9NZVDKPMR9RD?hl=en-US&gl=US
+  - platform: macos
+    store: direct
+    id: firefox-macos
+    url: https://www.firefox.com/en-US/download/all/
+  - platform: linux
+    store: direct
+    id: firefox-linux
+    url: https://www.firefox.com/en-US/download/all/
+registry: microsoft-store/9NZVDKPMR9RD
 ---
 
 Check the Firefox version, platform and transport.

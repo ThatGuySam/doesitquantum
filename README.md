@@ -75,26 +75,26 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Name | Status | Key exchange | Signatures | Reason |
 | --- | --- | --- | --- | --- |
+| [Muse from Meta](catalog/android-apps/com.facebook.aura.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [ChatGPT](catalog/desktop-apps/chatgpt.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 | [frenzy - friends only](catalog/ios-apps/com.fireapps.marquis.yapexperience.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Settings Home](catalog/android-apps/com.eet.settings.launcher.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Claude](catalog/desktop-apps/claude.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 | [Muse from Meta](catalog/ios-apps/com.facebook.hatch.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [ChatGPT](catalog/android-apps/com.openai.chatgpt.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [WhatsApp &#40;Windows&#41;](catalog/desktop-apps/whatsapp-inc-whatsapp.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 | [TikTok Pro - Events](catalog/ios-apps/com.ss.iphone.ugc.tiktok.pro.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [TikTok Pro - Events](catalog/android-apps/com.ss.android.ugc.tiktok.pro.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Spotify](catalog/desktop-apps/spotify.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 | [ChatGPT](catalog/ios-apps/com.openai.chat.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [T-Life](catalog/android-apps/com.tmobile.tuesdays.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [TikTok](catalog/desktop-apps/tiktok.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 | [Vinted: Pre-loved marketplace](catalog/ios-apps/lt.manodrabuziai.fr.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Trump Accounts: Official App](catalog/android-apps/gov.trumpaccounts.goldeneagle.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Instagram](catalog/desktop-apps/instagram.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 | [Telegram Messenger](catalog/ios-apps/ph.telegra.telegraph.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Trump Accounts: Official App](catalog/ios-apps/gov.trumpaccounts.release.goldeneagle.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Claude by Anthropic](catalog/ios-apps/com.anthropic.claude.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Shop: Track, Pay, Discover](catalog/ios-apps/com.jadedlabs.arrive.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Google Gemini](catalog/ios-apps/com.google.gemini.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [PineDrama - Short Dramas](catalog/ios-apps/com.ss.iphone.ttmd.video.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Health100](catalog/ios-apps/com.health100.h100.app.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Microsoft Authenticator](catalog/ios-apps/com.microsoft.azureauthenticator.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Google](catalog/ios-apps/com.google.googlemobile.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [CapCut: Video &#38; Photo Editor](catalog/ios-apps/com.lemon.lvoverseas.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Threads](catalog/ios-apps/com.burbn.barcelona.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Gmail - Email by Google](catalog/ios-apps/com.google.gmail.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [WhatsApp &#40;iOS&#41;](catalog/ios-apps/net.whatsapp.whatsapp.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [TikTok - Videos, Shop &#38; LIVE](catalog/ios-apps/com.zhiliaoapp.musically.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
-| [Whatnot: Shop, Sell, Connect](catalog/ios-apps/com.whatnot.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [WhatsApp &#40;Android&#41;](catalog/android-apps/com.whatsapp.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
+| [Facebook](catalog/desktop-apps/facebook.md) | ❓ | ❓ | ❓ | Not reviewed yet. |
 
 <!-- END GENERATED: apps -->
 
@@ -131,6 +131,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [uvloop](catalog/pypi/uvloop.md) | ❓ | ❓ | ❓ | The event loop implements TCP and UDP transports using libu… |
 | [h2](catalog/crates/h2.md) | ❓ | ❓ | ❓ | The crate implements HTTP/2 over a transport supplied by it… |
 | [net-imap](catalog/rubygems/net-imap.md) | ❓ | ❓ | ❓ | IMAP client that opens connections; TLS via Ruby&#39;s openssl … |
+| [Mozilla Firefox](catalog/tool/firefox.md) | ✅ | ✅ | ❓ | Check the Firefox version, platform and transport. |
 | [mcp](catalog/pypi/mcp.md) | ❓ | ❓ | ❓ | The MCP SDK supports network connections over streamable HT… |
 | [signet](catalog/rubygems/signet.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [net-protocol](catalog/rubygems/net-protocol.md) | ❓ | ❓ | ❓ | The package supplies shared socket I/O and TLS helpers to n… |
@@ -373,7 +374,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Does It Quantum CLI](catalog/tool/does-it-quantum-cli.md) | ❌ | ❌ | ➖ | The CLI scans local files and can observe the algorithms a … |
 | [Microsoft Edge](catalog/tool/edge.md) | ✅ | ✅ | ❓ | Check Edge policy and version independently of the Windows … |
 | [Ente Photos &#40;album casting&#41;](catalog/tool/ente-cast.md) | ✅ | ✅ | ❓ | When you cast an album, updated Ente software automatically… |
-| [Mozilla Firefox](catalog/tool/firefox.md) | ✅ | ✅ | ❓ | Check the Firefox version, platform and transport. |
 | [Git &#40;HTTPS transport&#41;](catalog/tool/git.md) | ❓ | ❓ | ❓ | Distinguish HTTPS from SSH remotes and commit signatures. |
 | [GnuPG](catalog/tool/gnupg.md) | 🔶 | 🔶 | 🔶 | Check the actual recipient subkey and OpenPGP profile. |
 | [I2P &#40;Java router&#41;](catalog/tool/i2p.md) | ✅ | ✅ | ❓ | I2P enables post-quantum key agreement for compatible desti… |
@@ -658,9 +658,10 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 <!-- BEGIN GENERATED: sitemap -->
 
 - [Algorithms and standards](docs/catalog/standard.md) · 21
+- [Android apps](docs/catalog/android-apps.md) · 100
 - [Cloud](docs/catalog/cloud.md) · 98
 - [Cryptocurrency](docs/catalog/crypto.md) · 34
-- [Desktop apps](docs/catalog/desktop-apps.md) · 71
+- [Desktop apps](docs/catalog/desktop-apps.md) · 169
 - [Go](docs/catalog/go.md) · 289
 - [iPhone and iPad apps](docs/catalog/ios-apps.md) · 123
 - [Messaging](docs/catalog/messaging.md) · 7

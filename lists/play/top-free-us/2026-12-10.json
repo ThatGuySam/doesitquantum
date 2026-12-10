@@ -1,0 +1,607 @@
+{
+  "feed_url": "https://appgoat.ai/tools/top-charts/google-play/us/all",
+  "retrieved_at": "2026-12-10T02:32:45.806990+00:00",
+  "sha256": "303631a6fd7aab25fc7dfa0fcb56d5f031aa19d5994ed1b8045a9efcf2b00885",
+  "items": [
+    {
+      "rank": 1,
+      "id": "com.facebook.aura",
+      "name": "Muse from Meta",
+      "catalog_key": "android-apps/com.facebook.aura"
+    },
+    {
+      "rank": 2,
+      "id": "com.eet.settings.launcher",
+      "name": "Settings Home",
+      "catalog_key": "android-apps/com.eet.settings.launcher"
+    },
+    {
+      "rank": 3,
+      "id": "com.openai.chatgpt",
+      "name": "ChatGPT",
+      "catalog_key": "android-apps/com.openai.chatgpt"
+    },
+    {
+      "rank": 4,
+      "id": "com.ss.android.ugc.tiktok.pro",
+      "name": "TikTok Pro - Events",
+      "catalog_key": "android-apps/com.ss.android.ugc.tiktok.pro"
+    },
+    {
+      "rank": 5,
+      "id": "com.tmobile.tuesdays",
+      "name": "T-Life",
+      "catalog_key": "android-apps/com.tmobile.tuesdays"
+    },
+    {
+      "rank": 6,
+      "id": "gov.trumpaccounts.goldeneagle",
+      "name": "Trump Accounts: Official App",
+      "catalog_key": "android-apps/gov.trumpaccounts.goldeneagle"
+    },
+    {
+      "rank": 7,
+      "id": "com.whatsapp",
+      "name": "WhatsApp",
+      "catalog_key": "android-apps/com.whatsapp"
+    },
+    {
+      "rank": 8,
+      "id": "iq.gov.ur.mubadarat",
+      "name": "مبادرة وطن",
+      "catalog_key": "android-apps/iq.gov.ur.mubadarat"
+    },
+    {
+      "rank": 9,
+      "id": "com.zhiliaoapp.musically",
+      "name": "TikTok - Videos, Shop & LIVE",
+      "catalog_key": "android-apps/com.zhiliaoapp.musically"
+    },
+    {
+      "rank": 10,
+      "id": "com.ss.android.ttmd.video",
+      "name": "PineDrama - Short Dramas",
+      "catalog_key": "android-apps/com.ss.android.ttmd.video"
+    },
+    {
+      "rank": 11,
+      "id": "com.drama.free",
+      "name": "FreeDrama: Short Drama & Reels",
+      "catalog_key": "android-apps/com.drama.free"
+    },
+    {
+      "rank": 12,
+      "id": "com.instagram.android",
+      "name": "Instagram",
+      "catalog_key": "android-apps/com.instagram.android"
+    },
+    {
+      "rank": 13,
+      "id": "com.shopify.arrive",
+      "name": "Shop: Track, Pay, Discover",
+      "catalog_key": "android-apps/com.shopify.arrive"
+    },
+    {
+      "rank": 14,
+      "id": "fr.vinted",
+      "name": "Vinted: Shop & sell pre-loved",
+      "catalog_key": "android-apps/fr.vinted"
+    },
+    {
+      "rank": 15,
+      "id": "com.facebook.katana",
+      "name": "Facebook",
+      "catalog_key": "android-apps/com.facebook.katana"
+    },
+    {
+      "rank": 16,
+      "id": "com.einnovation.temu",
+      "name": "Temu: Shop Like a Billionaire",
+      "catalog_key": "android-apps/com.einnovation.temu"
+    },
+    {
+      "rank": 17,
+      "id": "com.twitter.android",
+      "name": "X",
+      "catalog_key": "android-apps/com.twitter.android"
+    },
+    {
+      "rank": 18,
+      "id": "com.newleaf.app.android.victor",
+      "name": "ReelShort - Stream Drama & TV",
+      "catalog_key": "android-apps/com.newleaf.app.android.victor"
+    },
+    {
+      "rank": 19,
+      "id": "com.lemon.lvoverseas",
+      "name": "CapCut - Video Editor",
+      "catalog_key": "android-apps/com.lemon.lvoverseas"
+    },
+    {
+      "rank": 20,
+      "id": "io.playout",
+      "name": "Playout: Earn Money",
+      "catalog_key": "android-apps/io.playout"
+    },
+    {
+      "rank": 21,
+      "id": "com.squareup.cash",
+      "name": "Cash App",
+      "catalog_key": "android-apps/com.squareup.cash"
+    },
+    {
+      "rank": 22,
+      "id": "com.dealseekorg.dealseek",
+      "name": "DealSeek: Coupons & Discounts",
+      "catalog_key": "android-apps/com.dealseekorg.dealseek"
+    },
+    {
+      "rank": 23,
+      "id": "com.reddit.frontpage",
+      "name": "Reddit",
+      "catalog_key": "android-apps/com.reddit.frontpage"
+    },
+    {
+      "rank": 24,
+      "id": "com.anthropic.claude",
+      "name": "Claude by Anthropic",
+      "catalog_key": "android-apps/com.anthropic.claude"
+    },
+    {
+      "rank": 25,
+      "id": "com.kalshi.mobile",
+      "name": "Kalshi: Trade Sports & Events",
+      "catalog_key": "android-apps/com.kalshi.mobile"
+    },
+    {
+      "rank": 26,
+      "id": "com.snapchat.android",
+      "name": "Snapchat",
+      "catalog_key": "android-apps/com.snapchat.android"
+    },
+    {
+      "rank": 27,
+      "id": "com.enflick.android.TextNow",
+      "name": "TextNow: Call + Text Unlimited",
+      "catalog_key": "android-apps/com.enflick.android.textnow"
+    },
+    {
+      "rank": 28,
+      "id": "com.spotify.music",
+      "name": "Spotify: Music and Podcasts",
+      "catalog_key": "android-apps/com.spotify.music"
+    },
+    {
+      "rank": 29,
+      "id": "com.facebook.orca",
+      "name": "Messenger",
+      "catalog_key": "android-apps/com.facebook.orca"
+    },
+    {
+      "rank": 30,
+      "id": "org.telegram.messenger",
+      "name": "Telegram",
+      "catalog_key": "android-apps/org.telegram.messenger"
+    },
+    {
+      "rank": 31,
+      "id": "com.walmart.android",
+      "name": "Walmart: Shopping & Savings",
+      "catalog_key": "android-apps/com.walmart.android"
+    },
+    {
+      "rank": 32,
+      "id": "com.tiktok.lite.go",
+      "name": "TikTok Lite - Faster TikTok",
+      "catalog_key": "android-apps/com.tiktok.lite.go"
+    },
+    {
+      "rank": 33,
+      "id": "com.whatnot_mobile",
+      "name": "Whatnot: Shop, Sell, Connect",
+      "catalog_key": "android-apps/com.whatnot_mobile"
+    },
+    {
+      "rank": 34,
+      "id": "com.onefinance.one",
+      "name": "OnePay – Mobile Banking",
+      "catalog_key": "android-apps/com.onefinance.one"
+    },
+    {
+      "rank": 35,
+      "id": "com.therazgames.ninjastream",
+      "name": "Ninja Stream",
+      "catalog_key": "android-apps/com.therazgames.ninjastream"
+    },
+    {
+      "rank": 36,
+      "id": "com.identify.track.coinscope",
+      "name": "CoinScope: AI Identifier",
+      "catalog_key": "android-apps/com.identify.track.coinscope"
+    },
+    {
+      "rank": 37,
+      "id": "com.tubitv",
+      "name": "Tubi: Free Movies & Live TV",
+      "catalog_key": "android-apps/com.tubitv"
+    },
+    {
+      "rank": 38,
+      "id": "com.paypal.android.p2pmobile",
+      "name": "PayPal - Pay, Send, Save",
+      "catalog_key": "android-apps/com.paypal.android.p2pmobile"
+    },
+    {
+      "rank": 39,
+      "id": "com.freecash.app2",
+      "name": "Freecash: Get Rewarded",
+      "catalog_key": "android-apps/com.freecash.app2"
+    },
+    {
+      "rank": 40,
+      "id": "com.storymatrix.drama",
+      "name": "DramaBox - Stream Drama Shorts",
+      "catalog_key": "android-apps/com.storymatrix.drama"
+    },
+    {
+      "rank": 41,
+      "id": "com.alibaba.aliexpresshd",
+      "name": "AliExpress - Shopping App",
+      "catalog_key": "android-apps/com.alibaba.aliexpresshd"
+    },
+    {
+      "rank": 42,
+      "id": "com.wake.box.ryan",
+      "name": "WakeBox",
+      "catalog_key": "android-apps/com.wake.box.ryan"
+    },
+    {
+      "rank": 43,
+      "id": "com.storage.androidcleaner",
+      "name": "Cleanup: Phone Storage Cleaner",
+      "catalog_key": "android-apps/com.storage.androidcleaner"
+    },
+    {
+      "rank": 44,
+      "id": "com.blink.drama.player",
+      "name": "BlinkDrama - HD Short Dramas",
+      "catalog_key": "android-apps/com.blink.drama.player"
+    },
+    {
+      "rank": 45,
+      "id": "com.amazon.mShop.android.shopping",
+      "name": "Amazon Shopping",
+      "catalog_key": "android-apps/com.amazon.mshop.android.shopping"
+    },
+    {
+      "rank": 46,
+      "id": "com.discord",
+      "name": "Discord - Talk, Play, Hang Out",
+      "catalog_key": "android-apps/com.discord"
+    },
+    {
+      "rank": 47,
+      "id": "com.life360.android.safetymapd",
+      "name": "Life360: Family Safety & GPS",
+      "catalog_key": "android-apps/com.life360.android.safetymapd"
+    },
+    {
+      "rank": 48,
+      "id": "com.doordash.driverapp",
+      "name": "DoorDash - Dasher",
+      "catalog_key": "android-apps/com.doordash.driverapp"
+    },
+    {
+      "rank": 49,
+      "id": "com.azure.authenticator",
+      "name": "Microsoft Authenticator",
+      "catalog_key": "android-apps/com.azure.authenticator"
+    },
+    {
+      "rank": 50,
+      "id": "com.pinterest",
+      "name": "Pinterest",
+      "catalog_key": "android-apps/com.pinterest"
+    },
+    {
+      "rank": 51,
+      "id": "com.dd.doordash",
+      "name": "DoorDash: Food, Grocery, More",
+      "catalog_key": "android-apps/com.dd.doordash"
+    },
+    {
+      "rank": 52,
+      "id": "com.google.android.apps.bard",
+      "name": "Google Gemini",
+      "catalog_key": "android-apps/com.google.android.apps.bard"
+    },
+    {
+      "rank": 53,
+      "id": "io.unlo",
+      "name": "Unlocked: Get Paid",
+      "catalog_key": "android-apps/io.unlo"
+    },
+    {
+      "rank": 54,
+      "id": "link.socialai.app",
+      "name": "status - sims but social media",
+      "catalog_key": "android-apps/link.socialai.app"
+    },
+    {
+      "rank": 55,
+      "id": "com.health100.launchers",
+      "name": "Health100",
+      "catalog_key": "android-apps/com.health100.launchers"
+    },
+    {
+      "rank": 56,
+      "id": "com.gowish.app",
+      "name": "GoWish - Your Digital Wishlist",
+      "catalog_key": "android-apps/com.gowish.app"
+    },
+    {
+      "rank": 57,
+      "id": "com.netflix.mediaclient",
+      "name": "Netflix",
+      "catalog_key": "android-apps/com.netflix.mediaclient"
+    },
+    {
+      "rank": 58,
+      "id": "com.depop",
+      "name": "Depop - Buy & Sell Clothes",
+      "catalog_key": "android-apps/com.depop"
+    },
+    {
+      "rank": 59,
+      "id": "com.flow.mobile",
+      "name": "Emochi: Chat With Character",
+      "catalog_key": "android-apps/com.flow.mobile"
+    },
+    {
+      "rank": 60,
+      "id": "com.justplay.app",
+      "name": "JustPlay: Earn Money or Donate",
+      "catalog_key": "android-apps/com.justplay.app"
+    },
+    {
+      "rank": 61,
+      "id": "com.indeed.android.jobsearch",
+      "name": "Indeed Job Search",
+      "catalog_key": "android-apps/com.indeed.android.jobsearch"
+    },
+    {
+      "rank": 62,
+      "id": "com.amazon.avod.thirdpartyclient",
+      "name": "Prime Video",
+      "catalog_key": "android-apps/com.amazon.avod.thirdpartyclient"
+    },
+    {
+      "rank": 63,
+      "id": "com.venmo",
+      "name": "Venmo",
+      "catalog_key": "android-apps/com.venmo"
+    },
+    {
+      "rank": 64,
+      "id": "com.mcdonalds.app",
+      "name": "McDonald's",
+      "catalog_key": "android-apps/com.mcdonalds.app"
+    },
+    {
+      "rank": 65,
+      "id": "com.newreading.goodreels",
+      "name": "GoodShort - Short Dramas Hub",
+      "catalog_key": "android-apps/com.newreading.goodreels"
+    },
+    {
+      "rank": 66,
+      "id": "com.walmart.sparkdriver",
+      "name": "Spark Driver",
+      "catalog_key": "android-apps/com.walmart.sparkdriver"
+    },
+    {
+      "rank": 67,
+      "id": "com.localaiapp.scoops",
+      "name": "Scoopz: Real Life, Real Videos",
+      "catalog_key": "android-apps/com.localaiapp.scoops"
+    },
+    {
+      "rank": 68,
+      "id": "com.freereels.app",
+      "name": "FreeReels - Dramas & Reels",
+      "catalog_key": "android-apps/com.freereels.app"
+    },
+    {
+      "rank": 69,
+      "id": "com.ubercab",
+      "name": "Uber: Rides, eats, hotels",
+      "catalog_key": "android-apps/com.ubercab"
+    },
+    {
+      "rank": 70,
+      "id": "tv.pluto.android",
+      "name": "Pluto TV: Watch Free Movies/TV",
+      "catalog_key": "android-apps/tv.pluto.android"
+    },
+    {
+      "rank": 71,
+      "id": "com.tracerofficial",
+      "name": "AHEALTH: Get Healthy Get Paid",
+      "catalog_key": "android-apps/com.tracerofficial"
+    },
+    {
+      "rank": 72,
+      "id": "com.onedebit.chime",
+      "name": "Chime – Fee-Free Banking",
+      "catalog_key": "android-apps/com.onedebit.chime"
+    },
+    {
+      "rank": 73,
+      "id": "com.konylabs.capitalone",
+      "name": "Capital One Mobile",
+      "catalog_key": "android-apps/com.konylabs.capitalone"
+    },
+    {
+      "rank": 74,
+      "id": "com.netshort.abroad",
+      "name": "NetShort - Popular Dramas & TV",
+      "catalog_key": "android-apps/com.netshort.abroad"
+    },
+    {
+      "rank": 75,
+      "id": "com.microsoft.teams",
+      "name": "Microsoft Teams",
+      "catalog_key": "android-apps/com.microsoft.teams"
+    },
+    {
+      "rank": 76,
+      "id": "com.peacocktv.peacockandroid",
+      "name": "Peacock TV: Stream TV & Movies",
+      "catalog_key": "android-apps/com.peacocktv.peacockandroid"
+    },
+    {
+      "rank": 77,
+      "id": "com.microsoft.office.word",
+      "name": "Microsoft Word: Edit Documents",
+      "catalog_key": "android-apps/com.microsoft.office.word"
+    },
+    {
+      "rank": 78,
+      "id": "com.offline.bible",
+      "name": "Bible Offline-KJV Holy Bible",
+      "catalog_key": "android-apps/com.offline.bible"
+    },
+    {
+      "rank": 79,
+      "id": "com.disney.disneyplus",
+      "name": "Disney+",
+      "catalog_key": "android-apps/com.disney.disneyplus"
+    },
+    {
+      "rank": 80,
+      "id": "com.kouponai",
+      "name": "Koupon: Real Deals & Codes",
+      "catalog_key": "android-apps/com.kouponai"
+    },
+    {
+      "rank": 81,
+      "id": "com.pdfreader.master.utgerful",
+      "name": "PDF Reader: Documents Master",
+      "catalog_key": "android-apps/com.pdfreader.master.utgerful"
+    },
+    {
+      "rank": 82,
+      "id": "com.newsbreak.crimeradar",
+      "name": "CrimeRadar by TownTalk",
+      "catalog_key": "android-apps/com.newsbreak.crimeradar"
+    },
+    {
+      "rank": 83,
+      "id": "us.zoom.videomeetings",
+      "name": "Zoom Workplace",
+      "catalog_key": "android-apps/us.zoom.videomeetings"
+    },
+    {
+      "rank": 84,
+      "id": "com.ebay.mobile",
+      "name": "eBay online shopping & selling",
+      "catalog_key": "android-apps/com.ebay.mobile"
+    },
+    {
+      "rank": 85,
+      "id": "com.roku.web.trc",
+      "name": "Roku App (Official)",
+      "catalog_key": "android-apps/com.roku.web.trc"
+    },
+    {
+      "rank": 86,
+      "id": "com.scatterlab.messenger",
+      "name": "zeta: AI Chat, Story, Play",
+      "catalog_key": "android-apps/com.scatterlab.messenger"
+    },
+    {
+      "rank": 87,
+      "id": "com.vizio.vue.launcher",
+      "name": "VIZIO",
+      "catalog_key": "android-apps/com.vizio.vue.launcher"
+    },
+    {
+      "rank": 88,
+      "id": "com.roku.remote",
+      "name": "Roku Remote (Official)",
+      "catalog_key": "android-apps/com.roku.remote"
+    },
+    {
+      "rank": 89,
+      "id": "com.dramawave.app",
+      "name": "DramaWave - Dramas & Reels",
+      "catalog_key": "android-apps/com.dramawave.app"
+    },
+    {
+      "rank": 90,
+      "id": "com.cbs.app",
+      "name": "Paramount+",
+      "catalog_key": "android-apps/com.cbs.app"
+    },
+    {
+      "rank": 91,
+      "id": "com.zyhwplatform.shortplay",
+      "name": "FlickReels - Short Drama",
+      "catalog_key": "android-apps/com.zyhwplatform.shortplay"
+    },
+    {
+      "rank": 92,
+      "id": "com.google.android.apps.authenticator2",
+      "name": "Google Authenticator",
+      "catalog_key": "android-apps/com.google.android.apps.authenticator2"
+    },
+    {
+      "rank": 93,
+      "id": "com.fetchrewards.fetchrewards.hop",
+      "name": "Fetch: Earn Rewards Every Day",
+      "catalog_key": "android-apps/com.fetchrewards.fetchrewards.hop"
+    },
+    {
+      "rank": 94,
+      "id": "com.plotta.app",
+      "name": "Plotta: Chat in Comics",
+      "catalog_key": "android-apps/com.plotta.app"
+    },
+    {
+      "rank": 95,
+      "id": "sg.bigo.live",
+      "name": "Bigo Live - Live Streaming App",
+      "catalog_key": "android-apps/sg.bigo.live"
+    },
+    {
+      "rank": 96,
+      "id": "me.lyft.android",
+      "name": "Lyft",
+      "catalog_key": "android-apps/me.lyft.android"
+    },
+    {
+      "rank": 97,
+      "id": "com.basmo.BibleChat",
+      "name": "Bible Chat - Holy Bible Study",
+      "catalog_key": "android-apps/com.basmo.biblechat"
+    },
+    {
+      "rank": 98,
+      "id": "com.storymatrix.lite",
+      "name": "DramaBox Lite - Mini Drama TV",
+      "catalog_key": "android-apps/com.storymatrix.lite"
+    },
+    {
+      "rank": 99,
+      "id": "com.instagram.barcelona",
+      "name": "Threads",
+      "catalog_key": "android-apps/com.instagram.barcelona"
+    },
+    {
+      "rank": 100,
+      "id": "com.zzkko",
+      "name": "SHEIN-Shopping Online",
+      "catalog_key": "android-apps/com.zzkko"
+    }
+  ]
+}

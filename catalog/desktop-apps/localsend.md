@@ -17,6 +17,14 @@ distributions:
     store: mac-app-store
     id: "1661733229"
     url: https://apps.apple.com/us/app/localsend/id1661733229?platform=mac
+  - platform: windows
+    store: winget
+    id: LocalSend.LocalSend
+    url: https://github.com/localsend/localsend
+  - platform: linux
+    store: flathub
+    id: org.localsend.localsend_app
+    url: https://github.com/localsend/localsend
 id: localsend
 name: LocalSend
 kind: app

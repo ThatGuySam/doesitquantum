@@ -1,0 +1,707 @@
+{
+  "feed_url": "https://www.microsoft.com/en-us/store/top-free/apps/pc",
+  "retrieved_at": "2026-12-10T02:32:55.819857+00:00",
+  "sha256": "597b9a48dd07a5a7b5fc5a3bf0788c4dba038d51fcf323f2a5869aa3568ce3f7",
+  "items": [
+    {
+      "rank": 1,
+      "id": "9PLM9XGG6VKS",
+      "name": "ChatGPT",
+      "catalog_key": "desktop-apps/chatgpt",
+      "source_page_position": 1
+    },
+    {
+      "rank": 2,
+      "id": "9P6K58THS811",
+      "name": "Claude",
+      "catalog_key": "desktop-apps/claude",
+      "source_page_position": 2
+    },
+    {
+      "rank": 3,
+      "id": "9NKSQGP7F2NH",
+      "name": "WhatsApp",
+      "catalog_key": "desktop-apps/whatsapp-inc-whatsapp",
+      "source_page_position": 3
+    },
+    {
+      "rank": 4,
+      "id": "9NCBCSZSJRSB",
+      "name": "Spotify - Music and Podcasts",
+      "catalog_key": "desktop-apps/spotify",
+      "source_page_position": 4
+    },
+    {
+      "rank": 5,
+      "id": "9NH2GPH4JZS4",
+      "name": "TikTok",
+      "catalog_key": "desktop-apps/tiktok",
+      "source_page_position": 5
+    },
+    {
+      "rank": 6,
+      "id": "9NBLGGH5L9XT",
+      "name": "Instagram",
+      "catalog_key": "desktop-apps/instagram",
+      "source_page_position": 6
+    },
+    {
+      "rank": 7,
+      "id": "9WZDNCRFJ2WL",
+      "name": "Facebook",
+      "catalog_key": "desktop-apps/facebook",
+      "source_page_position": 7
+    },
+    {
+      "rank": 8,
+      "id": "9WZDNCRFJ3PV",
+      "name": "Windows Scan",
+      "catalog_key": "desktop-apps/windows-scan",
+      "source_page_position": 8
+    },
+    {
+      "rank": 9,
+      "id": "9NP83LWLPZ9K",
+      "name": "Apple Devices",
+      "catalog_key": "desktop-apps/apple-devices",
+      "source_page_position": 9
+    },
+    {
+      "rank": 10,
+      "id": "9N9PHDT62W94",
+      "name": "HP",
+      "catalog_key": "desktop-apps/hp",
+      "source_page_position": 10
+    },
+    {
+      "rank": 11,
+      "id": "9WZDNCRFJ3TJ",
+      "name": "Netflix",
+      "catalog_key": "desktop-apps/netflix",
+      "source_page_position": 11
+    },
+    {
+      "rank": 12,
+      "id": "9NBDXK71NK08",
+      "name": "WhatsApp Beta",
+      "catalog_key": "desktop-apps/whatsapp-beta",
+      "source_page_position": 12
+    },
+    {
+      "rank": 13,
+      "id": "9NZVDKPMR9RD",
+      "name": "Mozilla Firefox",
+      "catalog_key": "tool/firefox",
+      "source_page_position": 13
+    },
+    {
+      "rank": 14,
+      "id": "9PB2MZ1ZMB1S",
+      "name": "iTunes",
+      "catalog_key": "desktop-apps/itunes",
+      "source_page_position": 14
+    },
+    {
+      "rank": 15,
+      "id": "9NTM2QC6QWS7",
+      "name": "Lively Wallpaper",
+      "catalog_key": "desktop-apps/lively-wallpaper",
+      "source_page_position": 15
+    },
+    {
+      "rank": 16,
+      "id": "9PKTQ5699M62",
+      "name": "iCloud",
+      "catalog_key": "desktop-apps/icloud",
+      "source_page_position": 16
+    },
+    {
+      "rank": 17,
+      "id": "9P6RC76MSMMJ",
+      "name": "Prime Video for Windows",
+      "catalog_key": "desktop-apps/prime-video-for-windows",
+      "source_page_position": 17
+    },
+    {
+      "rank": 18,
+      "id": "9PFHDSF91B9R",
+      "name": "Pinterest",
+      "catalog_key": "desktop-apps/pinterest",
+      "source_page_position": 18
+    },
+    {
+      "rank": 19,
+      "id": "9PFHDD62MXS1",
+      "name": "Apple Music",
+      "catalog_key": "desktop-apps/apple-music",
+      "source_page_position": 19
+    },
+    {
+      "rank": 20,
+      "id": "9NR87D6JD37P",
+      "name": "G App Launcher",
+      "catalog_key": "desktop-apps/g-app-launcher",
+      "source_page_position": 20
+    },
+    {
+      "rank": 21,
+      "id": "9N1F85V9T8BN",
+      "name": "Windows App",
+      "catalog_key": "desktop-apps/microsoft-corp-windows-app",
+      "source_page_position": 21
+    },
+    {
+      "rank": 22,
+      "id": "9NSGM705MQWC",
+      "name": "WPS Office - PDF, Word, Excel, PPT Viewer & Editor (UWP)",
+      "catalog_key": "desktop-apps/wps-office-pdf-word-excel-ppt-viewer-editor-uwp",
+      "source_page_position": 22
+    },
+    {
+      "rank": 23,
+      "id": "9N97ZCKPD60Q",
+      "name": "Telegram for Windows (Unigram)",
+      "catalog_key": "desktop-apps/telegram-for-windows-unigram",
+      "source_page_position": 23
+    },
+    {
+      "rank": 24,
+      "id": "9WZDNCRFJ4MV",
+      "name": "Lenovo Vantage",
+      "catalog_key": "desktop-apps/lenovo-vantage",
+      "source_page_position": 24
+    },
+    {
+      "rank": 25,
+      "id": "9PF9RTKMMQ69",
+      "name": "Snapchat",
+      "catalog_key": "desktop-apps/snapchat",
+      "source_page_position": 25
+    },
+    {
+      "rank": 26,
+      "id": "9NSWT3NTD9L1",
+      "name": "Winter Holiday Glow",
+      "catalog_key": "desktop-apps/winter-holiday-glow",
+      "source_page_position": 26
+    },
+    {
+      "rank": 27,
+      "id": "9NZTWSQNTD0S",
+      "name": "Telegram Desktop",
+      "catalog_key": "desktop-apps/telegram-desktop",
+      "source_page_position": 27
+    },
+    {
+      "rank": 28,
+      "id": "9NT1R1C2HH7J",
+      "name": "ChatGPT Classic",
+      "catalog_key": "desktop-apps/chatgpt-classic",
+      "source_page_position": 28
+    },
+    {
+      "rank": 29,
+      "id": "9P3CP9G025RM",
+      "name": "PDF X: PDF Editor & PDF Reader",
+      "catalog_key": "desktop-apps/pdf-x-pdf-editor-pdf-reader",
+      "source_page_position": 29
+    },
+    {
+      "rank": 30,
+      "id": "9PMK584KQVC2",
+      "name": "Canon PRINT",
+      "catalog_key": "desktop-apps/canon-print",
+      "source_page_position": 30
+    },
+    {
+      "rank": 31,
+      "id": "9NF8H0H7WMLT",
+      "name": "NVIDIA Control Panel",
+      "catalog_key": "desktop-apps/nvidia-control-panel",
+      "source_page_position": 31
+    },
+    {
+      "rank": 32,
+      "id": "9PF4KZ2VN4W9",
+      "name": "TranslucentTB - Taskbar Customization Tool",
+      "catalog_key": "desktop-apps/translucenttb-taskbar-customization-tool",
+      "source_page_position": 32
+    },
+    {
+      "rank": 33,
+      "id": "9NXQXXLFST89",
+      "name": "Disney+",
+      "catalog_key": "desktop-apps/disney",
+      "source_page_position": 33
+    },
+    {
+      "rank": 34,
+      "id": "9MV0B5HZVK9Z",
+      "name": "XBOX",
+      "catalog_key": "desktop-apps/xbox",
+      "source_page_position": 34
+    },
+    {
+      "rank": 35,
+      "id": "9NTXR16HNW1T",
+      "name": "Power BI Desktop",
+      "catalog_key": "desktop-apps/power-bi-desktop",
+      "source_page_position": 35
+    },
+    {
+      "rank": 36,
+      "id": "9WZDNCRDFNG7",
+      "name": "Hotspot Shield VPN - Wifi Proxy",
+      "catalog_key": "desktop-apps/hotspot-shield-vpn-wifi-proxy",
+      "source_page_position": 36
+    },
+    {
+      "rank": 37,
+      "id": "9PM860492SZD",
+      "name": "Microsoft PC Manager",
+      "catalog_key": "desktop-apps/microsoft-pc-manager",
+      "source_page_position": 37
+    },
+    {
+      "rank": 38,
+      "id": "9NQ7512CXL7T",
+      "name": "Python Install Manager",
+      "catalog_key": "desktop-apps/python-install-manager",
+      "source_page_position": 38
+    },
+    {
+      "rank": 39,
+      "id": "9P1J8S7CCWWT",
+      "name": "Microsoft Clipchamp",
+      "catalog_key": "desktop-apps/microsoft-clipchamp",
+      "source_page_position": 39
+    },
+    {
+      "rank": 40,
+      "id": "9PNRBTZXMB4Z",
+      "name": "Python 3.13",
+      "catalog_key": "desktop-apps/python-3-13",
+      "source_page_position": 40
+    },
+    {
+      "rank": 41,
+      "id": "9PCTGDFXVZLJ",
+      "name": "Quick Share",
+      "catalog_key": "desktop-apps/quick-share",
+      "source_page_position": 41
+    },
+    {
+      "rank": 42,
+      "id": "9N7F2SM5D1LR",
+      "name": "Windows HDR Calibration",
+      "catalog_key": "desktop-apps/windows-hdr-calibration",
+      "source_page_position": 42
+    },
+    {
+      "rank": 43,
+      "id": "9MZ95KL8MR0L",
+      "name": "Snipping Tool",
+      "catalog_key": "desktop-apps/snipping-tool",
+      "source_page_position": 43
+    },
+    {
+      "rank": 44,
+      "id": "9NM4T8B9JQZ1",
+      "name": "Apple TV",
+      "catalog_key": "desktop-apps/apple-tv",
+      "source_page_position": 44
+    },
+    {
+      "rank": 45,
+      "id": "9N1SV6841F0B",
+      "name": "Tubi - Free Movies and TV",
+      "catalog_key": "desktop-apps/tubi-free-movies-and-tv",
+      "source_page_position": 45
+    },
+    {
+      "rank": 46,
+      "id": "9PKL3H9LWMB7",
+      "name": "X-VPN: Fast VPN & Secure Proxy",
+      "catalog_key": "desktop-apps/x-vpn-fast-vpn-secure-proxy",
+      "source_page_position": 46
+    },
+    {
+      "rank": 47,
+      "id": "9NRX63209R7B",
+      "name": "Outlook for Windows",
+      "catalog_key": "desktop-apps/outlook-for-windows",
+      "source_page_position": 47
+    },
+    {
+      "rank": 48,
+      "id": "9WZDNCRDK3WP",
+      "name": "Slack",
+      "catalog_key": "desktop-apps/slack",
+      "source_page_position": 48
+    },
+    {
+      "rank": 49,
+      "id": "9WZDNCRFJ3PZ",
+      "name": "Company Portal",
+      "catalog_key": "desktop-apps/company-portal",
+      "source_page_position": 49
+    },
+    {
+      "rank": 50,
+      "id": "9N4JH8NGJR9B",
+      "name": "XLSX Spreadsheet",
+      "catalog_key": "desktop-apps/xlsx-spreadsheet",
+      "source_page_position": 51
+    },
+    {
+      "rank": 51,
+      "id": "9NKRKS354G33",
+      "name": "Camera·",
+      "catalog_key": "desktop-apps/camera",
+      "source_page_position": 52
+    },
+    {
+      "rank": 52,
+      "id": "9PNTSCMCG01J",
+      "name": "VPN Proxy: Fast & Unlimited",
+      "catalog_key": "desktop-apps/vpn-proxy-fast-unlimited",
+      "source_page_position": 53
+    },
+    {
+      "rank": 53,
+      "id": "9P5TNM4TNGFV",
+      "name": "Warm Winter Nights",
+      "catalog_key": "desktop-apps/warm-winter-nights",
+      "source_page_position": 54
+    },
+    {
+      "rank": 54,
+      "id": "9WZDNCRFJ4Q7",
+      "name": "LinkedIn",
+      "catalog_key": "desktop-apps/linkedin",
+      "source_page_position": 55
+    },
+    {
+      "rank": 55,
+      "id": "9P6R413Q490K",
+      "name": "Paramount+",
+      "catalog_key": "desktop-apps/paramount",
+      "source_page_position": 56
+    },
+    {
+      "rank": 56,
+      "id": "9MSMLRH6LZF3",
+      "name": "Windows Notepad",
+      "catalog_key": "desktop-apps/windows-notepad",
+      "source_page_position": 57
+    },
+    {
+      "rank": 57,
+      "id": "9NH145MPG9KP",
+      "name": "YourMusic - ad-free player for YT music",
+      "catalog_key": "desktop-apps/yourmusic-ad-free-player-for-yt-music",
+      "source_page_position": 58
+    },
+    {
+      "rank": 58,
+      "id": "9MX1JCND7WKM",
+      "name": "HP-Smart Printer: Add Printer",
+      "catalog_key": "desktop-apps/hp-smart-printer-add-printer",
+      "source_page_position": 59
+    },
+    {
+      "rank": 59,
+      "id": "9MZ1SNWT0N5D",
+      "name": "PowerShell",
+      "catalog_key": "desktop-apps/powershell",
+      "source_page_position": 60
+    },
+    {
+      "rank": 60,
+      "id": "9NC3260BPBJ0",
+      "name": "Forza Horizon 6 Official Theme",
+      "catalog_key": "desktop-apps/forza-horizon-6-official-theme",
+      "source_page_position": 61
+    },
+    {
+      "rank": 61,
+      "id": "9WZDNCRFJ3L1",
+      "name": "Hulu",
+      "catalog_key": "desktop-apps/hulu",
+      "source_page_position": 62
+    },
+    {
+      "rank": 62,
+      "id": "9WZDNCRFJ41Q",
+      "name": "Mail",
+      "catalog_key": "desktop-apps/mail",
+      "source_page_position": 63
+    },
+    {
+      "rank": 63,
+      "id": "9WZDNCRFJ4P8",
+      "name": "Epson Print and Scan",
+      "catalog_key": "desktop-apps/epson-print-and-scan",
+      "source_page_position": 64
+    },
+    {
+      "rank": 64,
+      "id": "9P6PMZTM93LR",
+      "name": "Microsoft Defender",
+      "catalog_key": "desktop-apps/microsoft-defender",
+      "source_page_position": 65
+    },
+    {
+      "rank": 65,
+      "id": "9NBLGGH4VVNH",
+      "name": "VLC UWP",
+      "catalog_key": "desktop-apps/vlc-uwp",
+      "source_page_position": 66
+    },
+    {
+      "rank": 66,
+      "id": "9WZDNCRFJ15T",
+      "name": "Crunchyroll",
+      "catalog_key": "desktop-apps/crunchyroll",
+      "source_page_position": 67
+    },
+    {
+      "rank": 67,
+      "id": "9NDJWKSTBT25",
+      "name": "TradingView",
+      "catalog_key": "desktop-apps/tradingview",
+      "source_page_position": 68
+    },
+    {
+      "rank": 68,
+      "id": "9PP3C07GTVRH",
+      "name": "Blender",
+      "catalog_key": "desktop-apps/blender",
+      "source_page_position": 69
+    },
+    {
+      "rank": 69,
+      "id": "9WZDNCRFJBH4",
+      "name": "Windows Photo Viewer",
+      "catalog_key": "desktop-apps/windows-photo-viewer",
+      "source_page_position": 70
+    },
+    {
+      "rank": 70,
+      "id": "9NBLGGH67WLK",
+      "name": "PDF Reader - View and Edit PDF",
+      "catalog_key": "desktop-apps/pdf-reader-view-and-edit-pdf",
+      "source_page_position": 71
+    },
+    {
+      "rank": 71,
+      "id": "9P9XG917PWCJ",
+      "name": "Perplexity",
+      "catalog_key": "desktop-apps/perplexity",
+      "source_page_position": 72
+    },
+    {
+      "rank": 72,
+      "id": "9N74NHXCH1N6",
+      "name": "DuckDuckGo, Duck.ai, & VPN",
+      "catalog_key": "desktop-apps/duckduckgo-duck-ai-vpn",
+      "source_page_position": 73
+    },
+    {
+      "rank": 73,
+      "id": "9N8CJ4W95TBZ",
+      "name": "ChatGPT (Beta)",
+      "catalog_key": "desktop-apps/chatgpt-beta",
+      "source_page_position": 74
+    },
+    {
+      "rank": 74,
+      "id": "9MVZQVXJBQ9V",
+      "name": "AV1 Video Extension",
+      "catalog_key": "desktop-apps/av1-video-extension",
+      "source_page_position": 75
+    },
+    {
+      "rank": 75,
+      "id": "9NBLGGH4R2R6",
+      "name": "Minecraft Education",
+      "catalog_key": "desktop-apps/minecraft-education",
+      "source_page_position": 76
+    },
+    {
+      "rank": 76,
+      "id": "9P8JQ0JJSTLL",
+      "name": "Amazon Kindle: Reading App",
+      "catalog_key": "desktop-apps/amzn-kindle-amazon-kindle-reading-app",
+      "source_page_position": 77
+    },
+    {
+      "rank": 77,
+      "id": "9NQXVPNH8400",
+      "name": "EZ APK App Installer",
+      "catalog_key": "desktop-apps/ez-apk-app-installer",
+      "source_page_position": 78
+    },
+    {
+      "rank": 78,
+      "id": "9N95Q1ZZPMH4",
+      "name": "MPEG-2 Video Extension",
+      "catalog_key": "desktop-apps/mpeg-2-video-extension",
+      "source_page_position": 79
+    },
+    {
+      "rank": 79,
+      "id": "9PC3H3V7Q9CH",
+      "name": "Rufus",
+      "catalog_key": "desktop-apps/rufus",
+      "source_page_position": 80
+    },
+    {
+      "rank": 80,
+      "id": "9NBLGGH30XJ3",
+      "name": "Xbox Accessories",
+      "catalog_key": "desktop-apps/xbox-accessories",
+      "source_page_position": 81
+    },
+    {
+      "rank": 81,
+      "id": "9PJMTJ0WTCTZ",
+      "name": "Screen recorder - Screen record & Screen capture",
+      "catalog_key": "desktop-apps/screen-recorder-screen-record-screen-capture",
+      "source_page_position": 82
+    },
+    {
+      "rank": 82,
+      "id": "9PFDF2ZD4Z4N",
+      "name": "ibis Paint",
+      "catalog_key": "desktop-apps/ibis-paint",
+      "source_page_position": 83
+    },
+    {
+      "rank": 83,
+      "id": "9P03BZ82L9F2",
+      "name": "Screen Recorder‘",
+      "catalog_key": "desktop-apps/screen-recorder",
+      "source_page_position": 84
+    },
+    {
+      "rank": 84,
+      "id": "9NCC12H4QBNV",
+      "name": "Snowy Mountains",
+      "catalog_key": "desktop-apps/snowy-mountains",
+      "source_page_position": 85
+    },
+    {
+      "rank": 85,
+      "id": "9NRQBLR605RG",
+      "name": "VPN Unlimited®",
+      "catalog_key": "desktop-apps/vpn-unlimited",
+      "source_page_position": 86
+    },
+    {
+      "rank": 86,
+      "id": "9P98T77876KZ",
+      "name": "Samsung account",
+      "catalog_key": "desktop-apps/samsung-account",
+      "source_page_position": 87
+    },
+    {
+      "rank": 87,
+      "id": "9PB13JL37ZV4",
+      "name": "ZIP RAR & 7Z",
+      "catalog_key": "desktop-apps/zip-rar-7z",
+      "source_page_position": 88
+    },
+    {
+      "rank": 88,
+      "id": "9NGH46HL4GSS",
+      "name": "Nyan Cat Holiday Theme",
+      "catalog_key": "desktop-apps/nyan-cat-holiday-theme",
+      "source_page_position": 89
+    },
+    {
+      "rank": 89,
+      "id": "9P16ZMFHKMCG",
+      "name": "Video Meetings for Zoom - Teams and GMeet",
+      "catalog_key": "desktop-apps/video-meetings-for-zoom-teams-and-gmeet",
+      "source_page_position": 90
+    },
+    {
+      "rank": 90,
+      "id": "9PCFS5B6T72H",
+      "name": "Paint",
+      "catalog_key": "desktop-apps/paint",
+      "source_page_position": 91
+    },
+    {
+      "rank": 91,
+      "id": "9N0866FS04W8",
+      "name": "Dolby Access",
+      "catalog_key": "desktop-apps/dolby-access",
+      "source_page_position": 92
+    },
+    {
+      "rank": 92,
+      "id": "9PFGJ25JL6X3",
+      "name": "Scratch 3",
+      "catalog_key": "desktop-apps/scratch-3",
+      "source_page_position": 93
+    },
+    {
+      "rank": 93,
+      "id": "9NR5B8GVVM13",
+      "name": "Lenovo Commercial Vantage",
+      "catalog_key": "desktop-apps/lenovo-commercial-vantage",
+      "source_page_position": 94
+    },
+    {
+      "rank": 94,
+      "id": "9PGJGD53TN86",
+      "name": "WinDbg",
+      "catalog_key": "desktop-apps/windbg",
+      "source_page_position": 95
+    },
+    {
+      "rank": 95,
+      "id": "9PD0CD1VSZNG",
+      "name": "Doc Scan PDF Scanner",
+      "catalog_key": "desktop-apps/doc-scan-pdf-scanner",
+      "source_page_position": 96
+    },
+    {
+      "rank": 96,
+      "id": "9PMXK8CZC7KR",
+      "name": "Hermes Agent",
+      "catalog_key": "desktop-apps/hermes-agent",
+      "source_page_position": 97
+    },
+    {
+      "rank": 97,
+      "id": "9N84P5R9V32W",
+      "name": "Mail‘",
+      "catalog_key": "desktop-apps/codaapp-studio-mail",
+      "source_page_position": 98
+    },
+    {
+      "rank": 98,
+      "id": "9PD9N7GXC2B7",
+      "name": "XLSX",
+      "catalog_key": "desktop-apps/xlsx",
+      "source_page_position": 99
+    },
+    {
+      "rank": 99,
+      "id": "9PG6VWGV9454",
+      "name": "v2rayN",
+      "catalog_key": "desktop-apps/v2rayn",
+      "source_page_position": 100
+    },
+    {
+      "rank": 100,
+      "id": "9NZJNDTLVKR1",
+      "name": "Record Screen - Video & Audio Recorder",
+      "catalog_key": "desktop-apps/record-screen-video-audio-recorder",
+      "source_page_position": 101
+    }
+  ]
+}
