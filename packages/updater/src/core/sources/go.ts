@@ -1,4 +1,4 @@
-import { isCatalogId } from "../../../../../scripts/identity"
+import { isGoModulePath } from "../map"
 import { isRecord } from "../../../../../scripts/schema"
 import { dependency, sortedDependencies, sourceMetadata, type DependencySource } from "./metadata"
 import { record, release, type ReleaseSource } from "./release"
@@ -8,7 +8,7 @@ function goEscape(part: string) {
 }
 
 export function goModuleUrl(name: string) {
-  if (!isCatalogId(name, "go") || !/^[a-z0-9.-]+\.[a-z0-9-]+\//i.test(name)) {
+  if (!isGoModulePath(name)) {
     throw new Error(`Invalid Go module path: ${name}`)
   }
   return `https://proxy.golang.org/${name.split("/").map(goEscape).join("/")}`

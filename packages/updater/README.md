@@ -1,0 +1,38 @@
+# Catalog updater
+
+Run `bun run update` from the catalog checkout. The `diq-update` executable exposes the same commands.
+
+| Command after `bun run update` | Result |
+| --- | --- |
+| `update versions [--ecosystem E]` | Proposes version changes and refreshes check dates older than 30 days. |
+| `update dependencies [--ecosystem E]` | Proposes fresh registry declarations for the stored package version and Homebrew declarations for mapped tools. |
+| `discover packages --registry E [--count N]` | Proposes up to 100 new packages by default and a snapshot of up to 300 ranks. |
+| `discover apps --store ios\|mac [--country CC] [--count N]` | Proposes entries and a chart snapshot for up to 100 free apps in one store. The default country is `us`. |
+| `coverage [--out FILE]` | Returns the commands available for each catalog entry and counts by command and ecosystem. |
+| `apply changes.jsonl [--dry-run]` | Validates each proposal against the current checkout and reports the result. With `--dry-run`, `applied` means the proposal can be applied. |
+
+The package registries are `npm`, `crates`, `pypi`, `rubygems`, and `go`. Version checks also accept `tool`, `server`, and `runtime` and use their existing citations to select machine endpoints. GitHub checks read Atom first. Set `DIQ_GITHUB_TOKEN` to enable the API fallback. Dependency checks accept `tool` for mapped Homebrew formulae.
+
+Update and discovery commands write proposal JSONL to stdout and a run report to stderr. Use `--out FILE` to save the JSONL to a file. These commands accept `--dry-run` and always leave the catalog untouched. `--date YYYY-MM-DD` sets the run date and defaults to the current UTC date. Source retrieval timestamps use UTC. Version and dependency checks accept `--limit N` and `--cursor KEY`. Package discovery takes a rank as its cursor. Pass the cursor returned in the run report to resume.
+
+`counts.automated` and `counts.agent` sum to `counts.entries`. Command counts overlap when an entry supports multiple commands. `discover apps` can record an existing track ID in a chart snapshot. Package discovery selects new entries. Entries listed as `agent` need manual research for updates. Capability and applicability reviews also need an agent or a human.
+
+## Proposal format
+
+Each JSONL line contains one change with `op`, `key`, `path`, `method`, and `evidence`. Evidence records a source URL, its UTC retrieval timestamp, and the SHA-256 of the response when available.
+
+| `op` | Fields |
+| --- | --- |
+| `set` | `fields` contains the proposed entry fields. `expect` holds the values the change was based on. `changelog` records a correction or status change when applicable. |
+| `add-entry` | `entry` contains the full front matter. `body` can supply Markdown. `changelog` records the addition. |
+| `write-file` | `content` contains the JSON for a dated snapshot under `lists/`. |
+
+Agents can submit the same format with `method` starting with `agent:`. Use a short description after the colon. `apply` flags agent changes for review. The following proposal records a verified curl release tag.
+
+```json
+{"op":"set","key":"tool/curl","path":"catalog/tool/curl.md","expect":{"latest_known_version":"curl-8_23_0"},"fields":{"latest_known_version":"curl-8_24_0","latest_known_version_source":"https://github.com/curl/curl/releases.atom","latest_known_version_checked":"2026-12-09"},"changelog":{"type":"corrected","summary":"Record curl-8_24_0."},"method":"agent:verify curl release tag","evidence":[{"url":"https://github.com/curl/curl/releases.atom","retrieved_at":"2026-12-10T02:09:53.781Z","sha256":"84a2ca8d657d65455d4cef1cb806212329f43c1ad79ff8d317d52f17033f0b9e"}]}
+```
+
+Use `--dry-run` to check the proposal before applying it. The report identifies stale expectations, existing entries, duplicate candidates, validation failures, and agent edits. Repeating a proposal reports matching entries as `unchanged` and avoids duplicate changelog lines. A successful application that adds entries or changes generated rows needs `bun run readme:apply` before `bun run verify`.
+
+Usage errors exit with status `2`. Update and discovery commands exit with status `3` if every requested source fails. Read the report for partial failures and shortfalls.

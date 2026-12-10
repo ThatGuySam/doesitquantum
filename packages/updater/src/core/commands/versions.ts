@@ -37,10 +37,7 @@ export function versionChange(item: CatalogInput, version: string, date: string,
 export function versionTarget(entry: Entry) {
   if (isPackageEcosystem(entry.ecosystem)) {
     const coordinate = packageCoordinate(entry)
-    if (coordinate && !(coordinate.ecosystem === "go" && !/^[a-z0-9.-]+\.[a-z0-9-]+\//i.test(coordinate.name))) {
-      return { kind: "registry" as const, ...coordinate }
-    }
-    return null
+    return coordinate ? { kind: "registry" as const, ...coordinate } : null
   }
   return citedTarget(entry)
 }

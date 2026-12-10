@@ -2,7 +2,7 @@
 import { join } from "node:path"
 import { parseArgs } from "node:util"
 import { calendarDate } from "../../../scripts/schema"
-import { discoverApps, discoverPackages, encodeChanges, updateDependencies, updateVersions, type RunResult } from "./core"
+import { catalogCoverage, discoverApps, discoverPackages, encodeChanges, updateDependencies, updateVersions, type RunResult } from "./core"
 import { isPackageEcosystem } from "./core/map"
 import { APP_STORES } from "./core/sources/apple"
 import { CITED_ECOSYSTEMS } from "./core/sources/cited"
@@ -12,6 +12,7 @@ const root = join(import.meta.dir, "../../..")
 const HELP = `Does It Quantum catalog updater
 
 Usage
+  diq-update coverage [--out FILE]
   diq-update apply <changes.jsonl> [--dry-run] [--date YYYY-MM-DD]
   diq-update update versions [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
   diq-update update dependencies [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
@@ -48,11 +49,28 @@ async function main(args: string[]): Promise<number> {
     console.log(HELP)
     return 0
   }
+  const selection: Record<string, string[]> = {
+    coverage: ["out"],
+    apply: ["date", "dry-run"],
+    "update versions": ["date", "dry-run", "ecosystem", "cursor", "limit", "out"],
+    "update dependencies": ["date", "dry-run", "ecosystem", "cursor", "limit", "out"],
+    "discover packages": ["date", "dry-run", "registry", "count", "cursor", "limit", "out"],
+    "discover apps": ["date", "dry-run", "store", "country", "count", "out"],
+  }
+  const route = command === "apply" ? "apply" : positionals.join(" ")
+  const accepted = selection[route]
+  if (!accepted || positionals.length !== (route === "coverage" ? 1 : 2) ||
+    Object.keys(values).some((key) => !accepted.includes(key))) throw new Error(HELP)
+  if (route === "coverage") {
+    const result = `${JSON.stringify(catalogCoverage(readCatalog(root)), null, 2)}\n`
+    if (values.out) await Bun.write(values.out, result)
+    else process.stdout.write(result)
+    return 0
+  }
+
   const date = values.date ?? new Date().toISOString().slice(0, 10)
   if (!calendarDate(date)) throw new Error("Use --date YYYY-MM-DD")
-  if (positionals.length !== 2) throw new Error(HELP)
   if (command === "apply" && file) {
-    if (Object.keys(values).some((key) => !["dry-run", "date"].includes(key))) throw new Error(HELP)
     const text = await Bun.file(file).text()
     console.log(JSON.stringify(applyJsonl(root, text, { date, dryRun: values["dry-run"] ?? false }), null, 2))
     return 0

@@ -1,3 +1,4 @@
+import { isCatalogId } from "../../../../scripts/identity"
 import { entryKey } from "../../../../scripts/entry-text"
 import type { Entry } from "../../../../scripts/schema"
 
@@ -15,11 +16,17 @@ export function normalizeName(ecosystem: string, name: string): string {
   return folded
 }
 
+export function isGoModulePath(name: string): boolean {
+  return isCatalogId(name, "go") && /^[a-z0-9.-]+\.[a-z0-9-]+\//i.test(name)
+}
+
 export function packageCoordinate(entry: Entry): { ecosystem: PackageEcosystem; name: string } | null {
-  if (!isPackageEcosystem(entry.ecosystem)) return null
-  if (!entry.registry) return { ecosystem: entry.ecosystem, name: entry.id }
-  const prefix = `${entry.ecosystem}/`
-  return entry.registry.startsWith(prefix) ? { ecosystem: entry.ecosystem, name: entry.registry.slice(prefix.length) } : null
+  const { ecosystem } = entry
+  if (!isPackageEcosystem(ecosystem)) return null
+  const prefix = `${ecosystem}/`
+  if (entry.registry && !entry.registry.startsWith(prefix)) return null
+  const name = entry.registry ? entry.registry.slice(prefix.length) : entry.id
+  return ecosystem === "go" && !isGoModulePath(name) ? null : { ecosystem, name }
 }
 
 export function normalizeKey(key: string): string {
