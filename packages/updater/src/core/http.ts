@@ -68,26 +68,26 @@ export class HttpClient {
     this.wait = deps.wait ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms)))
   }
 
-  get<T>(input: string, read: (body: string) => T, accept = "application/json"): Promise<SourceResult<T>> {
+  get<T>(input: string, read: (body: string) => T, accept = "application/json", headers?: Record<string, string>): Promise<SourceResult<T>> {
     const url = new URL(input)
     if (url.protocol !== "https:" || url.username || url.password || url.port) {
       throw new Error("Source requests require a plain HTTPS URL")
     }
     const host = url.hostname
     const state = this.hosts.get(host) ?? { tail: Promise.resolve(), nextAt: 0, failures: 0 }
-    const result = state.tail.then(() => this.request(url, state, read, accept))
+    const result = state.tail.then(() => this.request(url, state, read, accept, headers))
     state.tail = result.catch(() => {})
     this.hosts.set(host, state)
     return result
   }
 
-  private async fetchBody(url: URL, accept: string, state: HostState) {
+  private async fetchBody(url: URL, accept: string, state: HostState, headers?: Record<string, string>) {
     if (this.active >= 4) await new Promise<void>((resolve) => this.waiting.push(resolve))
     else this.active++
     try {
       state.nextAt = this.now() + (GAPS[url.hostname] ?? 250)
       const response = await this.deps.fetch(url, {
-        headers: { Accept: accept, "User-Agent": USER_AGENT },
+        headers: { Accept: accept, "User-Agent": USER_AGENT, ...headers },
         redirect: "error", signal: AbortSignal.timeout(TIMEOUT_MS),
       })
       const body = response.ok ? await readBytes(response) : undefined
@@ -100,7 +100,7 @@ export class HttpClient {
     }
   }
 
-  private async request<T>(url: URL, state: HostState, read: (body: string) => T, accept: string): Promise<SourceResult<T>> {
+  private async request<T>(url: URL, state: HostState, read: (body: string) => T, accept: string, headers?: Record<string, string>): Promise<SourceResult<T>> {
     const host = url.hostname
     const failure = (status: number | null, message: string) => ({ error: { host, url: url.href, status, message } })
     if (state.failures >= 5) return failure(null, "Host circuit open after five consecutive failures")
@@ -114,7 +114,7 @@ export class HttpClient {
       status = null
       let body: Awaited<ReturnType<HttpClient["fetchBody"]>>["body"]
       try {
-        const response = await this.fetchBody(url, accept, state)
+        const response = await this.fetchBody(url, accept, state, headers)
         status = response.status
         body = response.body
         if (!body) {

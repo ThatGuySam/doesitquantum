@@ -2,7 +2,7 @@ import { catalogKey, type DirectDependency } from "../../../../../scripts/produc
 import type { HttpClient } from "../http"
 import homebrewMap from "./homebrew-map.json"
 import { sortedDependencies } from "./metadata"
-import { record } from "./release"
+import { record, release } from "./release"
 
 const HOST = "https://formulae.brew.sh"
 const tokens = /^[a-z\d][a-z\d@._+-]*$/i
@@ -38,4 +38,14 @@ export function homebrewDependencies(client: HttpClient, formula: string) {
 
 export function isHomebrewFormulaEvidence(source: string): boolean {
   return source.startsWith(`${HOST}/api/formula/`)
+}
+
+export function homebrewLatest(client: HttpClient, kind: "formula" | "cask", token: string) {
+  return client.get(homebrewUrl(kind, token), (body) => {
+    const row = record(JSON.parse(body))
+    if ((kind === "formula" ? row.name : row.token) !== token) throw new Error("Homebrew metadata does not match the requested token")
+    const value = kind === "formula" ? record(row.versions).stable : row.version
+    const version = kind === "cask" && typeof value === "string" ? value.split(",", 1)[0] : value
+    return release(version)
+  })
 }

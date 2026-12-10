@@ -1,6 +1,8 @@
-import { calendarDate } from "../../../../../scripts/schema"
+import { calendarDate, type Entry } from "../../../../../scripts/schema"
 import { HttpClient } from "../http"
 import { isPackageEcosystem, packageCoordinate, type PackageEcosystem } from "../map"
+import { citedLatest, citedTarget } from "../sources/cited"
+import { githubVersionNumber } from "../sources/github"
 import { registryLatest } from "../sources/registries"
 import { compareText, type CatalogInput, type ChangelogNote, type Evidence, type RunDeps, type RunInput, type RunResult, type SetChange } from "../types"
 import { compareVersions } from "../version"
@@ -11,11 +13,11 @@ const METHODS: Record<PackageEcosystem, string> = {
   rubygems: "rubygems-gem-json", go: "go-proxy-latest",
 }
 
-export function versionChange(item: CatalogInput, version: string, date: string, method: string, evidence: Evidence): SetChange | string {
+export function versionChange(item: CatalogInput, version: string, date: string, method: string, evidence: Evidence, normalize = (value: string) => value): SetChange | string {
   const { entry, key, path } = item
   const current = entry.latest_known_version ?? null
   const checked = entry.latest_known_version_checked ?? null
-  const order = current === null ? 1 : compareVersions(version, current)
+  const order = current === null ? 1 : compareVersions(normalize(version), normalize(current))
   if (order === null) return "incomparable version"
   if (order < 0) return "downgrade"
   const expect = { latest_known_version: current, latest_known_version_checked: checked,
@@ -24,7 +26,7 @@ export function versionChange(item: CatalogInput, version: string, date: string,
     if (checked && Date.parse(date) - Date.parse(checked) <= THIRTY_DAYS) return "same version"
     return { op: "set", key, path, expect, fields: { latest_known_version_checked: date }, method, evidence: [evidence] }
   }
-  const changelog: ChangelogNote = { type: "corrected", summary: `Record ${version.startsWith("v") ? version : `v${version}`}.` }
+  const changelog: ChangelogNote = { type: "corrected", summary: `Record ${/^\d/.test(version) ? `v${version}` : version}.` }
   return {
     op: "set", key, path, expect,
     fields: { latest_known_version: version, latest_known_version_source: evidence.url, latest_known_version_checked: date },
@@ -32,35 +34,51 @@ export function versionChange(item: CatalogInput, version: string, date: string,
   }
 }
 
+export function versionTarget(entry: Entry) {
+  if (isPackageEcosystem(entry.ecosystem)) {
+    const coordinate = packageCoordinate(entry)
+    if (coordinate && !(coordinate.ecosystem === "go" && !/^[a-z0-9.-]+\.[a-z0-9-]+\//i.test(coordinate.name))) {
+      return { kind: "registry" as const, ...coordinate }
+    }
+    return null
+  }
+  return citedTarget(entry)
+}
+
 export async function updateVersions(input: RunInput<{ ecosystem?: string }>, deps: RunDeps): Promise<RunResult> {
   if (!calendarDate(input.date)) throw new Error("Expected a run date in YYYY-MM-DD format")
   const client = new HttpClient(deps)
   const ecosystem = input.options?.ecosystem
-  const entries = input.catalog.filter(({ entry, key }) => isPackageEcosystem(entry.ecosystem) &&
-    (!ecosystem || entry.ecosystem === ecosystem) && (input.cursor === undefined || key > input.cursor))
-    .toSorted((a, b) => compareText(a.key, b.key))
+  const entries = input.catalog.flatMap((item) => {
+    if ((ecosystem && item.entry.ecosystem !== ecosystem) || (input.cursor !== undefined && item.key <= input.cursor)) return []
+    const target = versionTarget(item.entry)
+    return target ? [{ item, target }] : []
+  }).sort((a, b) => compareText(a.item.key, b.item.key))
   const batch = entries.slice(0, input.limit ?? entries.length)
-  const results = await Promise.all(batch.map(async (item) => {
-    const coordinate = packageCoordinate(item.entry)
-    if (!coordinate) return { skipped: { key: item.key, reason: "registry coordinate does not match the ecosystem" } }
-    const { name, ecosystem } = coordinate
+  const results = await Promise.all(batch.map(async ({ item, target }) => {
     try {
-      const observation = await registryLatest[ecosystem](client, name)
-      if ("error" in observation) return { error: observation.error }
+      const { observation, errors } = target.kind === "registry"
+        ? { observation: await registryLatest[target.ecosystem](client, target.name), errors: [] }
+        : await citedLatest(client, target, item.entry.latest_known_version ?? null, deps.githubToken)
+      if ("error" in observation) return { errors: [...errors, observation.error] }
       const { value, evidence } = observation
-      const result = value.skipped ?? versionChange(item, value.version, input.date, METHODS[ecosystem], evidence)
+      const method = target.kind === "registry" ? METHODS[target.ecosystem]
+        : target.kind === "github" && new URL(evidence.url).hostname === "api.github.com" ? "github-releases-api"
+        : target.kind === "github" ? "github-releases-atom" : `${target.kind}-cited-release`
+      const result = value.skipped ?? versionChange(item, value.version, input.date, method, evidence,
+        target.kind === "github" ? githubVersionNumber : undefined)
       return typeof result === "string"
-        ? { success: true, skipped: { key: item.key, reason: result } }
-        : { success: true, change: result }
+        ? { success: true, skipped: { key: item.key, reason: result }, errors }
+        : { success: true, change: result, errors }
     } catch (error) {
-      return { skipped: { key: item.key, reason: error instanceof Error ? error.message : String(error) } }
+      return { skipped: { key: item.key, reason: error instanceof Error ? error.message : String(error) }, errors: [] }
     }
   }))
   return {
     changes: results.flatMap(({ change }) => change ? [change] : []).sort((a, b) => compareText(a.path, b.path)),
     skipped: results.flatMap(({ skipped }) => skipped ? [skipped] : []),
-    errors: results.flatMap(({ error }) => error ? [error] : []),
-    cursor: batch.length < entries.length ? batch.at(-1)?.key ?? null : null,
+    errors: results.flatMap(({ errors }) => errors),
+    cursor: batch.length < entries.length ? batch.at(-1)?.item.key ?? null : null,
     sources_succeeded: results.filter(({ success }) => success).length,
   }
 }

@@ -4,6 +4,7 @@ import { parseArgs } from "node:util"
 import { calendarDate } from "../../../scripts/schema"
 import { discoverPackages, encodeChanges, updateDependencies, updateVersions, type RunResult } from "./core"
 import { isPackageEcosystem } from "./core/map"
+import { CITED_ECOSYSTEMS } from "./core/sources/cited"
 import { applyJsonl, readCatalog } from "./local"
 
 const root = join(import.meta.dir, "../../..")
@@ -57,8 +58,11 @@ async function main(args: string[]): Promise<number> {
   const limit = positiveNumber(values.limit, "limit")
   if (command === "update" && file === "versions") {
     const { ecosystem } = values
-    if (ecosystem !== undefined && !isPackageEcosystem(ecosystem)) throw new Error("Use --ecosystem npm|crates|pypi|rubygems|go")
-    return writeResult(await updateVersions({ catalog: readCatalog(root), date, limit, cursor, options: { ecosystem } }, { fetch }), out)
+    if (ecosystem !== undefined && !isPackageEcosystem(ecosystem) && !CITED_ECOSYSTEMS.some((value) => value === ecosystem)) {
+      throw new Error("Use --ecosystem npm|crates|pypi|rubygems|go|tool|server|runtime")
+    }
+    return writeResult(await updateVersions({ catalog: readCatalog(root), date, limit, cursor, options: { ecosystem } },
+      { fetch, githubToken: process.env.DIQ_GITHUB_TOKEN }), out)
   }
   if (command === "update" && file === "dependencies") {
     const { ecosystem } = values

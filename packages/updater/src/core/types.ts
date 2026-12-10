@@ -60,6 +60,7 @@ export interface RunInput<Options = object> {
 }
 
 export interface RunDeps {
+  githubToken?: string
   fetch: (input: string | URL | Request, init?: RequestInit) => Promise<Response>
   now?: () => number
   wait?: (ms: number) => Promise<void>

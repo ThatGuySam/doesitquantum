@@ -1,0 +1,359 @@
+{
+  "atom": {
+    "url": "https://github.com/curl/curl/releases.atom",
+    "final_url": "https://github.com/curl/curl/releases.atom",
+    "retrieved_at": "2026-12-10T02:06:43.890Z",
+    "sha256": "23ad8aa6727518c6252efe9376939c3c5b820284d1919e3280d662679a359862",
+    "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:media=\"http://search.yahoo.com/mrss/\" xml:lang=\"en-US\">\n  <id>tag:github.com,2008:https://github.com/curl/curl/releases</id>\n  <link type=\"text/html\" rel=\"alternate\" href=\"https://github.com/curl/curl/releases\"/>\n  <link type=\"application/atom+xml\" rel=\"self\" href=\"https://github.com/curl/curl/releases.atom\"/>\n  <title>Release notes from curl</title>\n  <updated>2026-12-09T06:46:02Z</updated>\n  <entry>\n    <id>tag:github.com,2008:Repository/569041/curl-8_24_0</id>\n    <updated>2026-12-09T07:01:46Z</updated>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://github.com/curl/curl/releases/tag/curl-8_24_0\"/>\n    <title>8.24.0</title>\n    \n    \n    <media:thumbnail height=\"30\" width=\"30\" url=\"https://avatars.githubusercontent.com/u/177011?s=60&amp;v=4\"/>\n  </entry>\n  <entry>\n    <id>tag:github.com,2008:Repository/569041/rc-8_24_0-3</id>\n    <updated>2026-12-02T10:05:40Z</updated>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://github.com/curl/curl/releases/tag/rc-8_24_0-3\"/>\n    <title>rc-8_24_0-3</title>\n    \n    \n    <media:thumbnail height=\"30\" width=\"30\" url=\"https://avatars.githubusercontent.com/u/177011?s=60&amp;v=4\"/>\n  </entry>\n  <entry>\n    <id>tag:github.com,2008:Repository/569041/rc-8_24_0-2</id>\n    <updated>2026-11-23T06:58:59Z</updated>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://github.com/curl/curl/releases/tag/rc-8_24_0-2\"/>\n    <title>rc-8_24_0-2</title>\n    \n    \n    <media:thumbnail height=\"30\" width=\"30\" url=\"https://avatars.githubusercontent.com/u/177011?s=60&amp;v=4\"/>\n  </entry>\n  <entry>\n    <id>tag:github.com,2008:Repository/569041/rc-8_24_0-1</id>\n    <updated>2026-11-16T14:03:17Z</updated>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://github.com/curl/curl/releases/tag/rc-8_24_0-1\"/>\n    <title>rc-8_24_0-1</title>\n    \n    \n    <media:thumbnail height=\"30\" width=\"30\" url=\"https://avatars.githubusercontent.com/u/177011?s=60&amp;v=4\"/>\n  </entry>\n  <entry>\n    <id>tag:github.com,2008:Repository/569041/curl-8_23_0</id>\n    <updated>2026-10-14T06:06:16Z</updated>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://github.com/curl/curl/releases/tag/curl-8_23_0\"/>\n    <title>8.23.0</title>\n    \n    \n    <media:thumbnail height=\"30\" width=\"30\" url=\"https://avatars.githubusercontent.com/u/177011?s=60&amp;v=4\"/>\n  </entry>\n  <entry>\n    <id>tag:github.com,2008:Repository/569041/curl-8_22_0</id>\n    <updated>2026-09-02T05:59:35Z</updated>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://github.com/curl/curl/releases/tag/curl-8_22_0\"/>\n    <title>8.22.0</title>\n    \n    \n    <media:thumbnail height=\"30\" width=\"30\" url=\"https://avatars.githubusercontent.com/u/177011?s=60&amp;v=4\"/>\n  </entry>\n  <entry>\n    <id>tag:github.com,2008:Repository/569041/curl-8_21_0</id>\n    <updated>2026-06-24T06:03:04Z</updated>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://github.com/curl/curl/releases/tag/curl-8_21_0\"/>\n    <title>8.21.0</title>\n    \n    \n    <media:thumbnail height=\"30\" width=\"30\" url=\"https://avatars.githubusercontent.com/u/177011?s=60&amp;v=4\"/>\n  </entry>\n  <entry>\n    <id>tag:github.com,2008:Repository/569041/curl-8_20_0</id>\n    <updated>2026-09-25T11:42:58Z</updated>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://github.com/curl/curl/releases/tag/curl-8_20_0\"/>\n    <title>8.20.0</title>\n    \n    \n    <media:thumbnail height=\"30\" width=\"30\" url=\"https://avatars.githubusercontent.com/u/177011?s=60&amp;v=4\"/>\n  </entry>\n  <entry>\n    <id>tag:github.com,2008:Repository/569041/curl-8_19_0</id>\n    <updated>2026-03-11T07:03:41Z</updated>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://github.com/curl/curl/releases/tag/curl-8_19_0\"/>\n    <title>8.19.0</title>\n    \n    \n    <media:thumbnail height=\"30\" width=\"30\" url=\"https://avatars.githubusercontent.com/u/177011?s=60&amp;v=4\"/>\n  </entry>\n  <entry>\n    <id>tag:github.com,2008:Repository/569041/curl-8_18_0</id>\n    <updated>2026-01-07T07:36:11Z</updated>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://github.com/curl/curl/releases/tag/curl-8_18_0\"/>\n    <title>8.18.0</title>\n    \n    \n    <media:thumbnail height=\"30\" width=\"30\" url=\"https://avatars.githubusercontent.com/u/177011?s=60&amp;v=4\"/>\n  </entry>\n</feed>\n"
+  },
+  "github": {
+    "url": "https://api.github.com/repos/erlang/otp/releases?per_page=30",
+    "final_url": "https://api.github.com/repos/erlang/otp/releases?per_page=30",
+    "retrieved_at": "2026-12-10T02:06:44.979Z",
+    "sha256": "e2d29e474ffcba534d9fd6ee4cd9432bba40ed99e9767756119df44ebc5b686b",
+    "body": [
+      {
+        "tag_name": "OTP-29.2",
+        "draft": false,
+        "prerelease": false
+      },
+      {
+        "tag_name": "OTP-28.5.0.10",
+        "draft": false,
+        "prerelease": false
+      },
+      {
+        "tag_name": "OTP-27.3.4.21",
+        "draft": false,
+        "prerelease": false
+      },
+      {
+        "tag_name": "OTP-29.1.3",
+        "draft": false,
+        "prerelease": false
+      },
+      {
+        "tag_name": "OTP-28.5.0.9",
+        "draft": false,
+        "prerelease": false
+      },
+      {
+        "tag_name": "OTP-27.3.4.20",
+        "draft": false,
+        "prerelease": false
+      },
+      {
+        "tag_name": "OTP-29.1.2",
+        "draft": false,
+        "prerelease": false
+      },
+      {
+        "tag_name": "OTP-28.5.0.8",
+        "draft": false,
+        "prerelease": false
+      },
+      {
+        "tag_name": "OTP-27.3.4.19",
+        "draft": false,
+        "prerelease": false
+      },
+      {
+        "tag_name": "OTP-29.1.1",
+        "draft": false,
+        "prerelease": false
+      },
+      {
+        "tag_name": "OTP-28.5.0.7",
+        "draft": false,
+        "prerelease": false
+      },
+      {
+        "tag_name": "OTP-27.3.4.18",
+        "draft": false,
+        "prerelease": false
+      },
+      {
+        "tag_name": "OTP-29.1",
+        "draft": false,
+        "prerelease": false
+      },
+      {
+        "tag_name": "OTP-29.0.6",
+        "draft": false,
+        "prerelease": false
+      },
+      {
+        "tag_name": "OTP-28.5.0.6",
+        "draft": false,
+        "prerelease": false
+      }
+    ]
+  },
+  "chrome": {
+    "url": "https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json",
+    "final_url": "https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json",
+    "retrieved_at": "2026-12-10T02:06:45.093Z",
+    "sha256": "b4ffc9d8ea8c5d665b5ee650ef45c96f3d669b76209fb4639b72c866d3360cec",
+    "body": {
+      "timestamp": "2026-12-09T22:13:24.484Z",
+      "channels": {
+        "Stable": {
+          "channel": "Stable",
+          "version": "160.0.8195.19",
+          "revision": "1758256"
+        },
+        "Beta": {
+          "channel": "Beta",
+          "version": "160.0.8195.19",
+          "revision": "1758256"
+        },
+        "Dev": {
+          "channel": "Dev",
+          "version": "161.0.8198.0",
+          "revision": "1760933"
+        },
+        "Canary": {
+          "channel": "Canary",
+          "version": "161.0.8211.0",
+          "revision": "1767072"
+        }
+      }
+    }
+  },
+  "go": {
+    "url": "https://go.dev/dl/?mode=json",
+    "final_url": "https://go.dev/dl/?mode=json",
+    "retrieved_at": "2026-12-10T02:06:45.794Z",
+    "sha256": "0f0446ed18ef65dcd404c0ffcbfcec0d9bdd24b9dd32d18b1a75265afdd8dfe5",
+    "body": [
+      {
+        "version": "go1.27.5",
+        "stable": true
+      },
+      {
+        "version": "go1.26.12",
+        "stable": true
+      }
+    ]
+  },
+  "node": {
+    "url": "https://nodejs.org/dist/index.json",
+    "final_url": "https://nodejs.org/dist/index.json",
+    "retrieved_at": "2026-12-10T02:06:45.990Z",
+    "sha256": "14a06218ecd5f75a27d942c72f45d890b6db4dc8fc28308bbb1b015ee5bbd178",
+    "body": [
+      {
+        "version": "v27.0.0-alpha.0.3.0"
+      },
+      {
+        "version": "v27.0.0-alpha.0.2.0"
+      },
+      {
+        "version": "v27.0.0-alpha.0.1.1"
+      },
+      {
+        "version": "v27.0.0-alpha.0.1.0"
+      },
+      {
+        "version": "v27.0.0-alpha.0.0.0"
+      },
+      {
+        "version": "v26.15.0"
+      },
+      {
+        "version": "v26.14.0"
+      },
+      {
+        "version": "v26.13.1"
+      }
+    ]
+  },
+  "eol-legacy": {
+    "url": "https://endoflife.date/api/nodejs.json",
+    "final_url": "https://endoflife.date/api/nodejs.json",
+    "retrieved_at": "2026-12-10T02:06:46.202Z",
+    "sha256": "8dc3b77ccb39277d133a5f46457a4918ec8cb3941260d93401535947d8de02ef",
+    "body": [
+      {
+        "cycle": "26",
+        "latest": "26.15.0"
+      },
+      {
+        "cycle": "25",
+        "latest": "25.9.0"
+      },
+      {
+        "cycle": "24",
+        "latest": "24.24.0"
+      },
+      {
+        "cycle": "23",
+        "latest": "23.11.1"
+      },
+      {
+        "cycle": "22",
+        "latest": "22.24.0"
+      },
+      {
+        "cycle": "21",
+        "latest": "21.7.3"
+      },
+      {
+        "cycle": "20",
+        "latest": "20.20.2"
+      },
+      {
+        "cycle": "19",
+        "latest": "19.9.0"
+      }
+    ]
+  },
+  "eol-v1": {
+    "url": "https://endoflife.date/api/v1/products/nodejs/",
+    "final_url": "https://endoflife.date/api/v1/products/nodejs/",
+    "retrieved_at": "2026-12-10T02:06:46.414Z",
+    "sha256": "31819daf634c1d121fbc5e73db823446064d1eeb2dfa1efdc863686d7def5519",
+    "body": {
+      "result": {
+        "name": "nodejs",
+        "releases": [
+          {
+            "name": "26",
+            "isMaintained": true,
+            "latest": {
+              "name": "26.15.0",
+              "date": "2026-12-09",
+              "link": "https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V26.md#26.15.0"
+            },
+            "isEol": false
+          },
+          {
+            "name": "25",
+            "isMaintained": false,
+            "latest": {
+              "name": "25.9.0",
+              "date": "2026-04-01",
+              "link": "https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V25.md#25.9.0"
+            },
+            "isEol": true
+          },
+          {
+            "name": "24",
+            "isMaintained": true,
+            "latest": {
+              "name": "24.24.0",
+              "date": "2026-12-09",
+              "link": "https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V24.md#24.24.0"
+            },
+            "isEol": false
+          },
+          {
+            "name": "23",
+            "isMaintained": false,
+            "latest": {
+              "name": "23.11.1",
+              "date": "2025-05-14",
+              "link": "https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V23.md#23.11.1"
+            },
+            "isEol": true
+          },
+          {
+            "name": "22",
+            "isMaintained": true,
+            "latest": {
+              "name": "22.24.0",
+              "date": "2026-12-09",
+              "link": "https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V22.md#22.24.0"
+            },
+            "isEol": false
+          },
+          {
+            "name": "21",
+            "isMaintained": false,
+            "latest": {
+              "name": "21.7.3",
+              "date": "2024-04-10",
+              "link": "https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V21.md#21.7.3"
+            },
+            "isEol": true
+          },
+          {
+            "name": "20",
+            "isMaintained": true,
+            "latest": {
+              "name": "20.20.2",
+              "date": "2026-03-24",
+              "link": "https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V20.md#20.20.2"
+            },
+            "isEol": true
+          },
+          {
+            "name": "19",
+            "isMaintained": false,
+            "latest": {
+              "name": "19.9.0",
+              "date": "2023-04-10",
+              "link": "https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V19.md#19.9.0"
+            },
+            "isEol": true
+          }
+        ]
+      }
+    }
+  },
+  "eol-cycle": {
+    "url": "https://endoflife.date/api/v1/products/nodejs/releases/22/",
+    "final_url": "https://endoflife.date/api/v1/products/nodejs/releases/22/",
+    "retrieved_at": "2026-12-10T02:06:46.703Z",
+    "sha256": "ca022686fce2f97bd3ccf0142bce624ded3671a141142c6e2da1ae4b33216172",
+    "body": {
+      "result": {
+        "name": "22",
+        "latest": {
+          "name": "22.24.0",
+          "date": "2026-12-09",
+          "link": "https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V22.md#22.24.0"
+        },
+        "isEol": false
+      }
+    }
+  },
+  "cask": {
+    "url": "https://formulae.brew.sh/api/cask/google-chrome.json",
+    "final_url": "https://formulae.brew.sh/api/cask/google-chrome.json",
+    "retrieved_at": "2026-12-10T02:06:46.781Z",
+    "sha256": "e3cfb94b5e7ef150f3520a912206138d2e289de54806e1524e6d73e7954de7da",
+    "body": {
+      "token": "google-chrome",
+      "version": "159.0.8154.59"
+    }
+  },
+  "homebrew": {
+    "url": "https://formulae.brew.sh/api/formula/curl.json",
+    "retrieved_at": "2026-12-10T02:02:48.818Z",
+    "sha256": "675850ab638bb353d58f1b0c4ce6789fd18de67f797685964995dd50e4d79a7c",
+    "body": {
+      "name": "curl",
+      "homepage": "https://curl.se",
+      "versions": {
+        "stable": "8.23.0",
+        "head": "HEAD",
+        "bottle": true
+      },
+      "dependencies": [
+        "brotli",
+        "libnghttp2",
+        "libnghttp3",
+        "libngtcp2",
+        "libpsl",
+        "libssh2",
+        "openssl@4",
+        "zstd"
+      ],
+      "build_dependencies": [
+        "pkgconf"
+      ],
+      "optional_dependencies": []
+    }
+  }
+}
