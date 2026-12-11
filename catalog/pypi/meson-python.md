@@ -43,7 +43,7 @@ signatures:
       accessed: 2026-12-10
       quote: meson>=1.2.3
 summary: The meson-python build backend invokes Meson to configure Python package builds.
-last_verified: 2026-12-10
+last_verified: 2026-12-11
 confidence: primary
 upstream_url: https://mesonbuild.com/meson-python/
 dependencies:
