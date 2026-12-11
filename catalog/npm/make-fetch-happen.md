@@ -2,9 +2,9 @@
 schema_version: 3
 description: The make-fetch-happen library uses Minipass fetch for remote requests.
 description_source: https://raw.githubusercontent.com/npm/make-fetch-happen/main/lib/remote.js
-latest_known_version: null
-latest_known_version_source: null
-latest_known_version_checked: null
+latest_known_version: "16.0.2"
+latest_known_version_source: https://registry.npmjs.org/make-fetch-happen/latest
+latest_known_version_checked: 2026-12-11
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -30,6 +30,11 @@ key_exchange:
       published: null
       accessed: 2026-12-10
       quote: const fetch = require('minipass-fetch')
+    - url: https://registry.npmjs.org/make-fetch-happen/16.0.2
+      title: "make-fetch-happen 16.0.2 registry record"
+      published: null
+      accessed: "2026-12-11"
+      quote: "\"version\":\"16.0.2\""
 signatures:
   status: unknown
   algorithm: null
@@ -42,7 +47,7 @@ signatures:
       accessed: 2026-12-10
       quote: const fetch = require('minipass-fetch')
 summary: The make-fetch-happen library uses Minipass fetch for remote requests.
-last_verified: 2026-12-10
+last_verified: 2026-12-11
 confidence: primary
 dependencies:
   - target: npm/minipass-fetch
