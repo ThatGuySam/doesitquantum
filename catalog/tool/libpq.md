@@ -2,9 +2,9 @@
 schema_version: 3
 description: PostgreSQL libpq uses OpenSSL for TLS when built with TLS support.
 description_source: https://www.postgresql.org/docs/18/libpq-ssl.html
-latest_known_version: null
-latest_known_version_source: null
-latest_known_version_checked: null
+latest_known_version: "19.0"
+latest_known_version_source: https://www.postgresql.org/support/versioning/
+latest_known_version_checked: 2026-12-11
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -29,6 +29,11 @@ key_exchange:
       published: null
       accessed: 2026-12-10
       quote: libpq reads the system-wide OpenSSL configuration file.
+    - url: https://www.postgresql.org/docs/19/libpq-ssl.html
+      title: "PostgreSQL 19 libpq TLS documentation"
+      published: null
+      accessed: "2026-12-11"
+      quote: "libpq reads the system-wide OpenSSL configuration file."
 signatures:
   status: unknown
   algorithm: null
@@ -41,7 +46,7 @@ signatures:
       accessed: 2026-12-10
       quote: libpq reads the system-wide OpenSSL configuration file.
 summary: PostgreSQL libpq uses OpenSSL for TLS when built with TLS support.
-last_verified: 2026-12-10
+last_verified: 2026-12-11
 confidence: primary
 dependencies:
   - target: tool/openssl
