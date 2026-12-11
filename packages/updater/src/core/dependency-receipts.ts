@@ -5,8 +5,7 @@ const webRtcBaseline = "https://www.rfc-editor.org/rfc/rfc8827.html#section-6.5"
 const duckDuckGoProtocols = "https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/vpn/protocols"
 const wireGuardProtocol = "https://www.wireguard.com/protocol/"
 
-/** One receipt per reviewed default path. Platform availability by itself does
- * not identify an app's main transport, even for an inferred binding. */
+/** Reviewed runtime paths take precedence over the platform TLS assumption. */
 export const dependencyReceipts: readonly DependencyReceipt[] = [
   {
     key: "android-apps/com.google.android.apps.tachyon", capability: "key_exchange",

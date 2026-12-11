@@ -5,7 +5,7 @@ description_source: null
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null
-status_changed: 2026-12-10
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: unreviewed
@@ -25,10 +25,10 @@ vendor: Health100
 parent: null
 uses_public_key_crypto: indirect
 key_exchange:
-  status: unknown
+  status: not-pq
   since_version: null
   algorithm: null
-  note: First-party sources checked 2026-12-10. The build’s default post-quantum key exchange remains unverified. Google documents Conscrypt as the Android TLS provider. A first-party Android release that enables hybrid ML-KEM by default in Conscrypt was not established.
+  note: Inferred from Android Conscrypt. AOSP android-17.0.0_r2 initializes TLS with X25519, P-256 and P-384. The same source recognizes X25519MLKEM768 and MLKEM1024 as explicit group choices. Applies to outbound TLS when the app uses the android system provider. Vendor evidence will replace this.
   sources:
     - id: android-conscrypt
       url: https://source.android.com/docs/core/ota/modular-system/conscrypt?hl=en
@@ -36,6 +36,19 @@ key_exchange:
       published: null
       quote: provide the Android TLS implementation
       accessed: 2026-12-10
+    - url: https://android.googlesource.com/platform/external/conscrypt/+/refs/tags/android-17.0.0_r2/common/src/main/java/org/conscrypt/NativeSsl.java?format=TEXT
+      title: AOSP Android 17 Conscrypt default TLS groups
+      published: null
+      accessed: 2026-12-10
+      quote: toBoringSslGroups(new String[] {"X25519", "P-256", "P-384"});
+  inference:
+    basis: inferred-from-dependency
+    confidence: inferred
+    replaceable: true
+    target: tool/conscrypt
+    supplier: Android Conscrypt
+    scope: outbound TLS when the app uses the android system provider
+    binding: AOSP Android 17 Conscrypt default TLS groups
 signatures:
   status: unknown
   since_version: null

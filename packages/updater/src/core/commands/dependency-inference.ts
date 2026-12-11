@@ -6,6 +6,7 @@ import type { Platform } from "../../../../../scripts/platforms"
 import { dependencyPhase, type DirectDependency } from "../../../../../scripts/product"
 import { calendarDate, canonical, isCapability, isDependencyInference, isRecord, sameValue, type Capability, type DependencyInference, type Entry, type Source } from "../../../../../scripts/schema"
 import { compareText, type CatalogInput, type Change, type Evidence, type FlagChange, type RunResult } from "../types"
+import { isPlatformTlsBackground, platformTlsReceipt } from "../platform-tls"
 
 type Feature = FlagRecord["capability"]
 type Scope = NonNullable<Entry["scopes"]>[number]
@@ -25,7 +26,7 @@ export interface DependencyReceipt {
   capability: Feature
   target: string
   edge: Pick<DirectDependency, "target" | "source" | "constraint">
-  selection: "main-runtime-network" | "selected-default" | "mandatory-runtime" | "eligible-default"
+  selection: "main-runtime-network" | "selected-default" | "mandatory-runtime" | "eligible-default" | "platform-tls"
   consumerVersion: string | null
   supplierBinding: { kind: "protocol"; revision: string } | { kind: "release"; version: string }
   scope: string
@@ -79,6 +80,16 @@ function sameOperation(scope: Scope, { name, plane, role }: Operation) {
   return scope.operation === name && scope.plane === plane && scope.roles.includes(role)
 }
 
+function observationMatches(observation: AcceptedDependencyObservation, receipt: DependencyReceipt) {
+  if (observation.key !== receipt.key || observation.capability !== receipt.capability ||
+    observation.version !== receipt.consumerVersion) return false
+  if (receipt.selection !== "platform-tls") return sameValue(observation.operation, receipt.operation)
+  const { name, plane, role, platform } = observation.operation
+  const operation = receipt.operation
+  return name === operation.name && plane === operation.plane && role === operation.role &&
+    (!platform || platform === operation.platform)
+}
+
 function appliesToPlatform(source: Source, platform: Platform | undefined) {
   return !platform || !source.platforms?.length || source.platforms.includes(platform)
 }
@@ -87,10 +98,12 @@ function directEvidence(entry: Entry, prior: Capability, receipt: DependencyRece
   const { capability, operation } = receipt
   const currentRelease = (entry.versions ?? []).filter(({ version }) => version === receipt.consumerVersion)
   const evidenceSubjects = [entry, ...currentRelease]
-  if (prior.sources.some((source) => appliesToPlatform(source, operation.platform)) ||
+  const statusSource = (source: Source) => appliesToPlatform(source, operation.platform) &&
+    (receipt.selection !== "platform-tls" || !isPlatformTlsBackground(source))
+  if (prior.sources.some(statusSource) ||
     prior.platform_evidence?.some(({ platform }) => !operation.platform || operation.platform === platform)) return true
   return evidenceSubjects.some((subject) => {
-    if (subject !== entry && (subject[capability].sources.some((source) => appliesToPlatform(source, operation.platform)) ||
+    if (subject !== entry && (subject[capability].sources.some(statusSource) ||
       subject[capability].platform_evidence?.some(({ platform }) => !operation.platform || operation.platform === platform))) return true
     const claims = (subject.scopes ?? []).filter((scope) => sameOperation(scope, operation)).flatMap(({ claims }) => claims)
     if (claims.some((claim) => claim.capability === capability && claim.role === operation.role && "status" in claim &&
@@ -106,7 +119,8 @@ function directEvidence(entry: Entry, prior: Capability, receipt: DependencyRece
 function eligibleConsumer(entry: Entry, receipt: DependencyReceipt) {
   if (entry.schema_version !== 3 || entry.uses_public_key_crypto === "no" || entry.applicability?.value !== "applicable" ||
     entry.applicability.phase === "build" || (entry.latest_known_version ?? null) !== receipt.consumerVersion) return false
-  if (receipt.operation.platform && !entry.distributions?.some(({ platform }) => platform === receipt.operation.platform)) return false
+  if (receipt.selection !== "platform-tls" && receipt.operation.platform &&
+    !entry.distributions?.some(({ platform }) => platform === receipt.operation.platform)) return false
   if (entry.headline_scope !== receipt.consumerScope) return false
   if (receipt.consumerScope) {
     const scope = entry.scopes?.find(({ id }) => id === receipt.consumerScope)
@@ -148,22 +162,23 @@ function proposalFor(item: CatalogInput, capability: Feature, prior: Capability,
   input: Input, routes: ReadonlyMap<string, Entry>) {
   const { entry, key } = item
   if (!(prior.status === "unknown" || prior.status === "needs-info")) return
-  const qualified = candidates.flatMap((receipt) => {
+  const platformTls = capability === "key_exchange" && !candidates.length ? platformTlsReceipt(entry, routes, prior.sources) : undefined
+  const bindings = platformTls ? [platformTls.receipt] : candidates
+  const qualified = bindings.flatMap((receipt) => {
     if (!eligibleConsumer(entry, receipt) || directEvidence(entry, prior, receipt) ||
-      input.observations.some((observation) => observation.key === key && observation.capability === capability &&
-        observation.version === receipt.consumerVersion && sameValue(observation.operation, receipt.operation))) return []
+      input.observations.some((observation) => observationMatches(observation, receipt))) return []
     const supplier = routes.get(receipt.edge.target)
     if (!supplier || supplier === entry || entry.parent === supplier.id || entryKey(supplier) !== receipt.target ||
       input.excluded?.has(`${key}|${receipt.target}`) || !eligibleSupplier(supplier, receipt)) return []
     if (supplier.registry !== receipt.edge.target && supplier.versions?.some(({ registry, version }) =>
       registry === receipt.edge.target && version !== supplier.latest_known_version)) return []
-    const edge = entry.dependencies?.find((edge) => {
+    const edge = platformTls ? platformTls.edge : entry.dependencies?.find((edge) => {
       const phase = dependencyPhase(edge)
       return !edge.relationship && (phase === "runtime" || phase === "both") && edge.basis !== undefined &&
         (receipt.selection === "main-runtime-network" || (edge.basis !== "inferred" && edge.usage !== "possible")) &&
         sameValue({ target: edge.target, source: edge.source, constraint: edge.constraint }, receipt.edge)
     })
-    if (!edge) return []
+    if (!edge && !platformTls) return []
     return [{ receipt, supplier, edge }]
   }).sort((a, b) => compareText(a.receipt.target, b.receipt.target))
   const chosen = qualified.find(({ receipt }) => receipt.selection === "mandatory-runtime") ?? qualified[0]
@@ -181,7 +196,8 @@ function proposalFor(item: CatalogInput, capability: Feature, prior: Capability,
     accessed: receipt.selectionEvidence.retrieved_at.slice(0, 10), published: null, quote: receipt.selectionEvidence.value }
   const { id: _supplierSourceId, platforms: _supplierPlatforms, ...defaultSource } =
     supplier[capability].sources.find(({ url }) => url === receipt.defaultEvidence.url)!
-  const sources = [...prior.sources, selectionSource, { ...defaultSource, accessed: receipt.defaultEvidence.retrieved_at.slice(0, 10) }]
+  const sources = [...prior.sources, ...(platformTls ? [] : [selectionSource]),
+    { ...defaultSource, accessed: receipt.defaultEvidence.retrieved_at.slice(0, 10) }]
     .filter((source, index, all) => all.findIndex(({ url }) => url === source.url) === index)
   const written: Capability = { ...prior, status: "not-pq", note: summary, sources, inference }
   const evidence = [receipt.selectionEvidence, receipt.defaultEvidence]

@@ -21,21 +21,21 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
-| 2026-12-11 | [DuckDuckGo, Duck.ai, &#38; VPN](catalog/desktop-apps/duckduckgo-duck-ai-vpn.md) | Key exchange | ❓ → ❌ | Inferred from WireGuard. DuckDuckGo documents WireGuard for its VPN tunnel. Stock WireGuard uses cl… |
-| 2026-12-11 | [Google Meet for Android](catalog/android-apps/com.google.android.apps.tachyon.md) | Key exchange | ❓ → ❌ | Inferred from WebRTC DTLS-SRTP &#40;RFC 8827 baseline&#41;. Google documents DTLS/SRTP for meeting media. T… |
-| 2026-12-10 | [GitLab GitLab.com hosted Linux CI &#40;Docker image&#41;](catalog/docker-images/gitlab-ci-ruby-3-1.md) | Key exchange | ❓ → 🟠 | The documented Bookworm Ruby build uses the OpenSSL 3.0 library family when the Ruby SSL extension … |
-| 2026-12-10 | [agent-base](catalog/npm/agent-base.md) | Signatures | ❓ → ➖ | The base class delegates socket creation to a subclass or caller-supplied connection function. |
-| 2026-12-10 | [agent-base](catalog/npm/agent-base.md) | Key exchange | ❓ → ➖ | The base class delegates socket creation to a subclass or caller-supplied connection function. |
-| 2026-12-10 | [cloud.google.com/go/compute/metadata](catalog/go/cloud.google.com/go/compute/metadata.md) | Signatures | ❓ → ➖ | The package sends plain HTTP to the instance metadata service in its documented configuration. |
-| 2026-12-10 | [cloud.google.com/go/compute/metadata](catalog/go/cloud.google.com/go/compute/metadata.md) | Key exchange | ❓ → ➖ | The package sends plain HTTP to the instance metadata service in its documented configuration. |
-| 2026-12-10 | [h2 &#40;Python&#41;](catalog/pypi/h2.md) | Signatures | ❓ → ➖ | The package implements HTTP/2 frames and protocol state in memory for an embedding application. |
-| 2026-12-10 | [h2 &#40;Python&#41;](catalog/pypi/h2.md) | Key exchange | ❓ → ➖ | The package implements HTTP/2 frames and protocol state in memory for an embedding application. |
-| 2026-12-10 | [github.com/emicklei/go-restful/v3](catalog/go/github.com/emicklei/go-restful/v3.md) | Signatures | ❓ → ➖ | The container dispatches requests passed to it through the hosting application’s HTTP handler. |
-| 2026-12-10 | [github.com/emicklei/go-restful/v3](catalog/go/github.com/emicklei/go-restful/v3.md) | Key exchange | ❓ → ➖ | The container dispatches requests passed to it through the hosting application’s HTTP handler. |
-| 2026-12-10 | [github.com/aws/aws-lambda-go](catalog/go/github.com/aws/aws-lambda-go.md) | Signatures | ❓ → ➖ | The Go Lambda runtime polls its local Runtime API over plain HTTP within the execution environment. |
-| 2026-12-10 | [github.com/aws/aws-lambda-go](catalog/go/github.com/aws/aws-lambda-go.md) | Key exchange | ❓ → ➖ | The Go Lambda runtime polls its local Runtime API over plain HTTP within the execution environment. |
-| 2026-12-10 | [xmldsig](catalog/rubygems/xmldsig.md) | Signatures | ❓ → ❌ | xmldsig 0.7.0 documents RSA with SHA-256 for signing and verifying XML with a caller-supplied RSA k… |
-| 2026-12-10 | [Secure Transport](catalog/tool/secure-transport.md) | Signatures | ❓ → ❌ | Apple’s legacy Secure Transport implementation lists ECDHE suites using ECDSA or RSA authentication… |
+| 2026-12-11 | [مبادرة وطن](catalog/android-apps/iq.gov.ur.mubadarat.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
+| 2026-12-11 | [Trump Accounts for Android](catalog/android-apps/gov.trumpaccounts.goldeneagle.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
+| 2026-12-11 | [Spark Driver for Android](catalog/android-apps/com.walmart.sparkdriver.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
+| 2026-12-11 | [VIZIO](catalog/android-apps/com.vizio.vue.launcher.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
+| 2026-12-11 | [Venmo for Android](catalog/android-apps/com.venmo.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
+| 2026-12-11 | [TradingView for Android](catalog/android-apps/com.tradingview.tradingviewapp.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
+| 2026-12-11 | [T-Life for Android](catalog/android-apps/com.tmobile.tuesdays.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
+| 2026-12-11 | [Cash App for Android](catalog/android-apps/com.squareup.cash.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
+| 2026-12-11 | [Shop for Android](catalog/android-apps/com.shopify.arrive.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
+| 2026-12-11 | [Roku App &#40;Official&#41;](catalog/android-apps/com.roku.web.trc.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
+| 2026-12-11 | [Roku Remote &#40;Official&#41;](catalog/android-apps/com.roku.remote.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
+| 2026-12-11 | [PayPal for Android](catalog/android-apps/com.paypal.android.p2pmobile.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
+| 2026-12-11 | [ChatGPT for Android](catalog/android-apps/com.openai.chatgpt.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
+| 2026-12-11 | [OnePay for Android](catalog/android-apps/com.onefinance.one.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
+| 2026-12-11 | [Chime – Fee-Free Banking](catalog/android-apps/com.onedebit.chime.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
 
 <!-- END GENERATED: recent -->
 
@@ -79,19 +79,19 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Name | Status | Key exchange | Signatures | Reason |
 | --- | --- | --- | --- | --- |
-| [Muse from Meta for Android](catalog/android-apps/com.facebook.aura.md) | 🟠 | 🟠 | ❓ | Meta reports internal post-quantum deployment. |
+| [Muse from Meta for Android](catalog/android-apps/com.facebook.aura.md) | ❌ | ❌ | ❓ | Inferred from Android Conscrypt |
 | [ChatGPT for desktop](catalog/desktop-apps/chatgpt.md) | 🟠 | 🟠 | ❓ | OpenAI and Anthropic announced an accelerated systems migra… |
 | [Claude](catalog/desktop-apps/claude.md) | 🟠 | 🟠 | ❓ | Claude’s desktop app is available on Windows and macOS, wit… |
 | [Muse from Meta for iOS](catalog/ios-apps/com.facebook.hatch.md) | 🟠 | 🟠 | ❓ | Meta reports internal post-quantum deployment. |
-| [ChatGPT for Android](catalog/android-apps/com.openai.chatgpt.md) | 🟠 | 🟠 | ❓ | OpenAI and Anthropic announced an accelerated systems migra… |
+| [ChatGPT for Android](catalog/android-apps/com.openai.chatgpt.md) | ❌ | ❌ | ❓ | Inferred from Android Conscrypt |
 | [WhatsApp &#40;Windows&#41;](catalog/desktop-apps/whatsapp-inc-whatsapp.md) | ❌ | ❌ | ❌ | WhatsApp’s October 2026 specification uses Curve25519 for c… |
 | [ChatGPT for iOS](catalog/ios-apps/com.openai.chat.md) | 🟠 | 🟠 | ❓ | OpenAI and Anthropic announced an accelerated systems migra… |
-| [T-Life for Android](catalog/android-apps/com.tmobile.tuesdays.md) | 🟠 | 🟠 | ❓ | T-Mobile’s cybersecurity report describes preparation for p… |
-| [Trump Accounts for Android](catalog/android-apps/gov.trumpaccounts.goldeneagle.md) | 🟠 | 🟠 | ❓ | First-party sources checked 2026-12-10. |
+| [T-Life for Android](catalog/android-apps/com.tmobile.tuesdays.md) | ❌ | ❌ | ❓ | Inferred from Android Conscrypt |
+| [Trump Accounts for Android](catalog/android-apps/gov.trumpaccounts.goldeneagle.md) | ❌ | ❌ | ❓ | Inferred from Android Conscrypt |
 | [Telegram Messenger](catalog/ios-apps/ph.telegra.telegraph.md) | ❌ | ❌ | ❓ | Telegram documents classical Diffie–Hellman for MTProto cli… |
 | [WhatsApp &#40;Android&#41;](catalog/android-apps/com.whatsapp.md) | ❌ | ❌ | ❌ | WhatsApp’s October 2026 specification uses Curve25519 for c… |
 | [Trump Accounts for iOS](catalog/ios-apps/gov.trumpaccounts.release.goldeneagle.md) | ❓ | 🟠 | ❓ | First-party sources checked 2026-12-10. |
-| [مبادرة وطن](catalog/android-apps/iq.gov.ur.mubadarat.md) | 🟠 | 🟠 | ❓ | First-party sources checked 2026-12-10. |
+| [مبادرة وطن](catalog/android-apps/iq.gov.ur.mubadarat.md) | ❌ | ❌ | ❓ | Inferred from Android Conscrypt |
 | [Windows Scan](catalog/desktop-apps/windows-scan.md) | ❓ | ❓ | ❓ | First-party sources checked 2026-12-10. |
 | [Claude for iOS](catalog/ios-apps/com.anthropic.claude.md) | 🟠 | 🟠 | ❓ | Anthropic and OpenAI announced an accelerated systems migra… |
 | [Apple Devices](catalog/desktop-apps/apple-devices.md) | ❓ | ❓ | ❓ | First-party sources checked 2026-12-10. |

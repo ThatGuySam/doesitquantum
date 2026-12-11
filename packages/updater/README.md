@@ -46,10 +46,13 @@ bun run update apply dependency-inference.jsonl --date "$date"
 The command reads reviewed default-path receipts in
 `src/core/dependency-receipts.ts` and reports changed entry counts by ecosystem.
 Even a possible or inferred edge qualifies when the receipt identifies it as the
-main runtime network path. The supplier needs independent evidence for classical
-defaults in the same operation. Components, fallbacks and other scoped context
-are excluded. A changed binding or matching direct evidence retires the
-inference and restores the previous capability when the rule still owns it.
+main runtime network path. For an app's outbound TLS, a possible dependency on
+its operating system's default TLS provider can also qualify. Evidence that the
+app uses a bundled TLS stack for its main traffic takes precedence. The selected
+supplier needs an independently sourced `not-pq` verdict for the same operation.
+Components, fallbacks and dependencies scoped to other operations are excluded.
+A changed binding or matching direct evidence retires the inference and restores
+the previous capability when the rule still owns it.
 
 Apply the generated JSONL as a separate batch. The apply planner recomputes the
 batch against the current catalog and refuses stale, incomplete, or over-limit

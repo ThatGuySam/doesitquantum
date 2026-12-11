@@ -88,6 +88,68 @@ test("bundled-only and generic fingerprints need a reviewed main runtime selecti
   expect(plan({ excluded: new Set(["tool/consumer|tool/provider"]) })).toEqual([])
 })
 
+const platformEdge: DirectDependency = { ...edge, target: "tool/conscrypt", usage: "possible", basis: "inferred",
+  relationship: "context", scope: "Android platform JSSE provider. The app's selected transport is unverified." }
+const androidApp: Entry = { ...consumer, kind: "app", ecosystem: "android-apps", dependencies: [platformEdge],
+  distributions: [{ platform: "android", store: "play", id: "example.app", url: "https://example.com/app" }] }
+const androidTlsProvider = { ...provider, id: "conscrypt", name: "Android Conscrypt" }
+
+test("a possible Android platform TLS edge needs no app-specific receipt", () => {
+  for (const phase of ["runtime", "both", undefined] as const) {
+    const app = { ...androidApp, dependencies: [{ ...platformEdge, phase }] }
+    const changes = plan({ receipts: [], catalog: [item(app), item(androidTlsProvider)] })
+    expect(changes).toHaveLength(2)
+    expect(changes).toContainEqual(expect.objectContaining({ op: "set", fields: expect.objectContaining({
+      key_exchange: expect.objectContaining({ status: "not-pq", inference: expect.objectContaining({ supplier: "Android Conscrypt" }) }),
+    }) }))
+  }
+})
+
+test("a bundled Cronet dependency displaces the Android platform assumption", () => {
+  const cronetEdge: DirectDependency = { ...edge, target: "tool/cronet", basis: "bundled-observed",
+    constraint: "Bundled Cronet handles the app's main HTTPS traffic." }
+  const app = { ...androidApp, dependencies: [platformEdge, cronetEdge] }
+  const run = (supplier: Entry) => plan({ receipts: [], catalog: [item(app), item(androidTlsProvider), item(supplier)] })
+  const cronet = { ...provider, id: "cronet", name: "Cronet" }
+  expect(run({ ...cronet, key_exchange: noEvidence })).toEqual([])
+  expect(run({ ...cronet, key_exchange: { ...supplied, status: "pq-default" } })).toEqual([])
+  expect(run(cronet)).toContainEqual(expect.objectContaining({ op: "set", fields: expect.objectContaining({
+    key_exchange: expect.objectContaining({ status: "not-pq", inference: expect.objectContaining({ supplier: "Cronet" }) }),
+  }) }))
+  const quote = "The app uses Cronet for its main outbound TLS traffic."
+  const describedApp = { ...androidApp, key_exchange: { ...noEvidence, sources: [{ ...source, quote }] } }
+  expect(plan({ receipts: [], catalog: [item(describedApp), item(androidTlsProvider), item(cronet)] })).toContainEqual(
+    expect.objectContaining({ op: "set", fields: expect.objectContaining({
+      key_exchange: expect.objectContaining({ inference: expect.objectContaining({ supplier: "Cronet" }) }),
+    }) }))
+})
+
+test("platform TLS inference requires the matching OS, a runtime path, and no independent app verdict", () => {
+  const run = (app: Entry, supplier = androidTlsProvider, observations: Input["observations"] = []) =>
+    plan({ receipts: [], catalog: [item(app), item(supplier)], observations })
+  for (const dependency of [{ ...platformEdge, phase: "build" as const },
+    { ...platformEdge, relationship: "fallback" as const },
+    { ...platformEdge, scope: "Possible Android platform TLS provider for signaling only" }]) {
+    expect(run({ ...androidApp, dependencies: [dependency] })).toEqual([])
+  }
+  expect(run({ ...androidApp, ecosystem: "desktop-apps", distributions: [
+    { platform: "windows", store: "winget", id: "Example.App", url: "https://example.com/app" },
+  ] })).toEqual([])
+  expect(run({ ...androidApp, key_exchange: { ...noEvidence, sources: [source] } })).toEqual([])
+  expect(run(androidApp, androidTlsProvider, [{ key: entryKey(androidApp), capability: "key_exchange",
+    version: "2.0", operation }])).toEqual([])
+  for (const status of ["unknown", "pq-opt-in", "pq-default"] as const) {
+    expect(run(androidApp, { ...androidTlsProvider, key_exchange: { ...supplied, status } })).toEqual([])
+  }
+  const windows = { ...androidApp, ecosystem: "desktop-apps", distributions: undefined,
+    dependencies: [{ ...edge, target: "tool/schannel" }] } satisfies Entry
+  const schannel = { ...provider, id: "schannel" }
+  const windowsApp = { ...windows, distributions: [
+    { platform: "windows", store: "winget", id: "Example.App", url: "https://example.com/app" },
+  ] } satisfies Entry
+  expect(run(windowsApp, schannel)).toHaveLength(2)
+})
+
 test("requires independently sourced red for the same capability and release", () => {
   for (const next of [
     { ...provider, key_exchange: noEvidence, signatures: supplied },
