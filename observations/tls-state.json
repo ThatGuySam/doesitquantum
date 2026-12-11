@@ -2,8 +2,8 @@
   "version": 1,
   "source": "https://does-it-quantum-tls-observer.samcarlton.workers.dev/v1/observations",
   "generation": "5a228ddf300b0a9f71ca5968ce207e42",
-  "cursor": 3,
-  "updated": "2026-12-10",
+  "cursor": 21,
+  "updated": "2026-12-11",
   "hosts": {
     "api.cloudflare.com": {
       "cadence": "daily",
@@ -58,7 +58,7 @@
     "checkout.stripe.com": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-10",
+      "last_checked": "2026-12-11",
       "preference": "unconfirmed",
       "confirmed_since": null,
       "classical_since": null,
@@ -98,7 +98,7 @@
     "index.crates.io": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-10",
+      "last_checked": "2026-12-11",
       "preference": "unconfirmed",
       "confirmed_since": null,
       "classical_since": null,
@@ -177,7 +177,7 @@
     },
     "registry.npmjs.org": {
       "cadence": "daily",
-      "runner": "worker",
+      "runner": "local-runner",
       "last_checked": "2026-12-10",
       "preference": "unconfirmed",
       "confirmed_since": null,
