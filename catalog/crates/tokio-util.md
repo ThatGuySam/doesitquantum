@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: The crate provides framed network adapters that use Tokio for socket I/O.
-last_verified: 2026-12-09
+last_verified: 2026-12-11
 confidence: unverified
 upstream_url: https://github.com/tokio-rs/tokio
 dependencies:
