@@ -10,7 +10,7 @@ const rank: Record<Status, number> = {
 type WaitingOn = DependencyAssessment["waiting_on"][number]
 
 function hasObservedBasis(edge: DirectDependency): boolean {
-  return edge.basis === undefined || edge.basis === "declared" || edge.basis === "bundled-observed"
+  return !edge.relationship && (edge.basis === undefined || edge.basis === "declared" || edge.basis === "bundled-observed")
 }
 
 function dependencyRoutes(entries: Entry[]): Map<string, Entry> {
@@ -127,6 +127,7 @@ export function applyDependencyAssessments(entries: Entry[]) {
       const findings = new Map<string, WaitingOn>()
       const buildOnly = entry.applicability?.value === "applicable" && entry.applicability.phase === "build"
       for (const edge of entry.dependencies ?? []) {
+        if (edge.relationship) continue
         const phase = dependencyPhase(edge)
         if (buildOnly ? phase === "runtime" : phase === "build") continue
         const target = byCoordinate.get(edge.target) ?? byKey.get(edge.target)

@@ -23,6 +23,7 @@ export type Applicability =
   | ({ value: "not-applicable" } & Reason<typeof INAPPLICABLE_REASONS>)
 
 const DEPENDENCY_BASES = ["declared", "bundled-observed", "fingerprint-matched", "inferred"] as const
+const DEPENDENCY_RELATIONSHIPS = ["component", "fallback", "context"] as const
 
 export interface DirectDependency {
   target: string
@@ -31,6 +32,8 @@ export interface DirectDependency {
   phase?: NetworkPhase
   source: string
   basis?: typeof DEPENDENCY_BASES[number]
+  relationship?: typeof DEPENDENCY_RELATIONSHIPS[number]
+  scope?: string
 }
 
 export function dependencyPhase(edge: DirectDependency): NetworkPhase | undefined {
@@ -181,6 +184,13 @@ export function checkRegistryMetadata(value: Record<string, unknown>, problems: 
       }
       if (isRecord(dep) && dep.basis !== undefined && !DEPENDENCY_BASES.some((basis) => basis === dep.basis)) {
         problems.push(`${prefix}dependencies[${index}].basis: expected ${DEPENDENCY_BASES.join(", ")}`)
+      }
+      if (isRecord(dep) && dep.relationship !== undefined &&
+        !DEPENDENCY_RELATIONSHIPS.some((relationship) => relationship === dep.relationship)) {
+        problems.push(`${prefix}dependencies[${index}].relationship: expected ${DEPENDENCY_RELATIONSHIPS.join(", ")}`)
+      }
+      if (isRecord(dep) && dep.scope !== undefined && !nonEmpty(dep.scope)) {
+        problems.push(`${prefix}dependencies[${index}].scope: expected a non-empty description`)
       }
     })
   }

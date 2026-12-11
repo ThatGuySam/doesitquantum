@@ -34,7 +34,10 @@ export async function updateDependencies(input: RunInput<{ ecosystem?: string }>
         (target.kind === "homebrew" && !isHomebrewFormulaEvidence(edge.source)))
       const phases = new Map((entry.dependencies ?? []).flatMap((edge) => edge.phase && edge.basis === "declared" &&
         edge.source !== source.url && !retained.includes(edge) ? [[`${edge.target} ${edge.constraint}`, edge] as const] : []))
-      const dependencies = [...retained, ...declared.map((edge) => phases.get(`${edge.target} ${edge.constraint}`) ?? edge)].sort((a, b) =>
+      const reviewed = new Map((entry.dependencies ?? []).filter((edge) => edge.relationship && !retained.includes(edge))
+        .map(({ target, relationship, scope }) => [target, { relationship, scope }]))
+      const dependencies = [...retained, ...declared.map((edge) =>
+        phases.get(`${edge.target} ${edge.constraint}`) ?? { ...edge, ...reviewed.get(edge.target) })].sort((a, b) =>
         compareText(a.target, b.target) || compareText(a.constraint, b.constraint))
       if (sameValue(dependencies, entry.dependencies)) return { success: true, skipped: skipped("same dependencies") }
       const expect: SetChange["expect"] = { dependencies: entry.dependencies ?? null }
