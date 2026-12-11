@@ -190,6 +190,15 @@ dependencies:
     usage: runtime
     source: https://pypi.org/pypi/paramiko/5.1.0/json
     basis: declared
+    relationship: context
+    scope: Ed25519 signing and verification dependency. SSH key exchange uses a separate implementation path.
+  - target: standard/ffdhe
+    constraint: Classical finite-field Diffie–Hellman in older releases and compatible-peer fallback.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: Classical finite-field Diffie–Hellman in older releases and compatible-peer fallback.
+    source: https://raw.githubusercontent.com/paramiko/paramiko/4.0.0/paramiko/transport.py
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

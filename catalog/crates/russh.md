@@ -346,16 +346,22 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    relationship: context
+    scope: Package support for optional NIST curve features. Selection is feature- and operation-specific.
   - target: crates/p384
     constraint: ^0.14
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    relationship: context
+    scope: Package support for optional NIST curve features. Selection is feature- and operation-specific.
   - target: crates/p521
     constraint: ^0.14
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    relationship: context
+    scope: Package support for optional NIST curve features. Selection is feature- and operation-specific.
   - target: crates/pageant
     constraint: ^0.2
     usage: possible
@@ -501,6 +507,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+  - target: standard/x25519
+    constraint: Standalone classical SSH key exchange under fallback or feature-specific configurations.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: Standalone classical SSH key exchange under fallback or feature-specific configurations.
+    source: https://raw.githubusercontent.com/Eugeny/russh/main/russh/src/kex/mod.rs
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

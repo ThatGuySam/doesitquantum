@@ -135,6 +135,14 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: standard/x25519
+    constraint: Classical component of the Dausos hybrid TLS control channel.
+    usage: possible
+    basis: declared
+    relationship: component
+    scope: Classical component of the Dausos hybrid TLS control channel.
+    source: https://surfshark.com/media/Dausos_protocol_technical_overview.pdf
 ---
 
 Dausos uses hybrid key exchange and post-quantum server authentication for its VPN tunnel.

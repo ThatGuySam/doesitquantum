@@ -97,6 +97,8 @@ dependencies:
     usage: runtime
     source: https://registry.npmjs.org/jwks-rsa/4.1.0
     basis: declared
+    relationship: context
+    scope: JOSE processing dependency. JWE key agreement and the HTTPS transport used to fetch JWKS are separate operations.
   - target: npm/limiter
     constraint: ^1.1.5
     usage: runtime

@@ -81,6 +81,14 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: standard/x25519
+    constraint: Classical component of the Cast pairing hybrid.
+    usage: possible
+    basis: declared
+    relationship: component
+    scope: Classical component of the Cast pairing hybrid.
+    source: https://ente.com/blog/first-steps-to-post-quantum/
 ---
 
 When you cast an album, updated Ente software automatically uses a hybrid exchange to share the album access details with the display.

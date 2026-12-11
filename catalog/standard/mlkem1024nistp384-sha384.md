@@ -43,6 +43,8 @@ dependencies:
     constraint: as specified
     usage: runtime
     source: https://www.rfc-editor.org/rfc/rfc10042.html#section-2.3.2
+    relationship: component
+    scope: Classical component of the hybrid construction.
   - target: standard/ml-kem
     constraint: as specified
     usage: runtime

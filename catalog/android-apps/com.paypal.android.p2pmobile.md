@@ -54,6 +54,8 @@ dependencies:
     usage: possible
     phase: runtime
     source: https://github.com/google/conscrypt
+    relationship: context
+    scope: Android platform JSSE provider. The app's selected transport is unverified.
 ---
 
 First-party sources checked 2026-12-10.

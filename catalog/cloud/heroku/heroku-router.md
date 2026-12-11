@@ -55,6 +55,21 @@ last_verified: 2026-12-10
 confidence: primary
 upstream_url: https://devcenter.heroku.com/articles/http-routing
 responsibility: provider-managed
+dependencies:
+  - target: standard/ecdh
+    constraint: Classical TLS fallback for peers that do not offer the hybrid group.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: Classical TLS fallback for peers that do not offer the hybrid group.
+    source: https://devcenter.heroku.com/articles/http-routing
+  - target: standard/x25519
+    constraint: Classical TLS fallback for peers that do not offer the hybrid group.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: Classical TLS fallback for peers that do not offer the hybrid group.
+    source: https://devcenter.heroku.com/articles/http-routing
 ---
 
 Heroku's managed routers terminate inbound TLS for Common Runtime and Fir and Cedar Private Spaces apps.

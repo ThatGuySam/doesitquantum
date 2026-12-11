@@ -121,6 +121,14 @@ scopes:
         evaluation:
           status: unresolved
           note: WireGuard receives the fresh preshared key. The separate Secria exchange protects its delivery.
+dependencies:
+  - target: vpn/wireguard
+    constraint: Tunnel supplied with a preshared key established by a separate hybrid exchange.
+    usage: possible
+    basis: declared
+    relationship: component
+    scope: Tunnel supplied with a preshared key established by a separate hybrid exchange.
+    source: https://secria.me/whitepaper/vpn/
 ---
 
 Secria reports that each connection from its VPN app adds a fresh post-quantum secret to the WireGuard tunnel.

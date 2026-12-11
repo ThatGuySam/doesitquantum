@@ -111,6 +111,14 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: standard/x25519
+    constraint: Classical component of the PQXDH initial session exchange.
+    usage: possible
+    basis: declared
+    relationship: component
+    scope: Classical component of the PQXDH initial session exchange.
+    source: https://signal.org/blog/pqxdh/
 ---
 
 Signal uses PQXDH for compatible one-to-one message sessions. SPQR adds ongoing rekeying when negotiated.

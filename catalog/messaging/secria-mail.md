@@ -125,6 +125,14 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: standard/x25519
+    constraint: Classical component of hybrid recipient-key wrapping.
+    usage: possible
+    basis: declared
+    relationship: component
+    scope: Classical component of hybrid recipient-key wrapping.
+    source: https://secria.me/post-quantum-email/
 ---
 
 Secria reports that its apps seal stored mailbox messages with hybrid key exchange on every plan, including the free plan.

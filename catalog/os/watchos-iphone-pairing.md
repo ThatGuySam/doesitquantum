@@ -92,6 +92,14 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: standard/ecdh
+    constraint: Classical component of the hybrid pairing exchange.
+    usage: possible
+    basis: declared
+    relationship: component
+    scope: Classical component of the hybrid pairing exchange.
+    source: https://support.apple.com/en-ke/guide/security/secc7d85209d/web
 ---
 
 Pairing an Apple Watch running watchOS 26 or later with an iPhone on iOS 26 or later uses hybrid key exchange automatically.

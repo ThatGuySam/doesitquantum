@@ -167,6 +167,13 @@ dependencies:
     usage: runtime
     source: https://formulae.brew.sh/api/formula/putty.json
     basis: declared
+  - target: standard/x25519
+    constraint: Standalone Curve25519 fallback in SSH negotiation.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: Standalone Curve25519 fallback in SSH negotiation.
+    source: https://www.chiark.greenend.org.uk/~sgtatham/putty/changes.html
 ---
 
 Check the saved session’s SSH key-exchange order.

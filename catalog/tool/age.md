@@ -96,7 +96,14 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
-dependencies: []
+dependencies:
+  - target: standard/x25519
+    constraint: Legacy X25519 recipient path, selected by recipient type.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: Legacy X25519 recipient path, selected by recipient type.
+    source: https://age-encryption.org/pq-warning
 ---
 
 Use age-inspect to check existing ciphertext and re-encrypt files for new PQ recipients.

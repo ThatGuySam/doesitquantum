@@ -146,7 +146,21 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
-dependencies: []
+dependencies:
+  - target: standard/ecdh
+    constraint: Classical 1.67.0 baseline. The preferred hybrid applies starting with 1.68.0.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: Classical 1.67.0 baseline. The preferred hybrid applies starting with 1.68.0.
+    source: https://raw.githubusercontent.com/aws/aws-lc/v1.67.0/ssl/extensions.cc
+  - target: standard/x25519
+    constraint: Classical 1.67.0 baseline. The preferred hybrid applies starting with 1.68.0.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: Classical 1.67.0 baseline. The preferred hybrid applies starting with 1.68.0.
+    source: https://raw.githubusercontent.com/aws/aws-lc/v1.67.0/ssl/extensions.cc
 ---
 
 Check the consuming TLS stack for an explicit group list.

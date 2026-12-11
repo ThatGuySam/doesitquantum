@@ -43,6 +43,8 @@ dependencies:
     constraint: as specified
     usage: runtime
     source: https://www.rfc-editor.org/rfc/rfc10024.html#section-7.2
+    relationship: component
+    scope: Classical component of the hybrid construction.
   - target: standard/ml-kem
     constraint: as specified
     usage: runtime
@@ -59,6 +61,8 @@ dependencies:
     usage: possible
     phase: runtime
     source: https://www.rfc-editor.org/rfc/rfc10024.html#section-7.2
+    relationship: component
+    scope: Classical component of the hybrid construction.
 ---
 
 Hybrid: post-quantum combined with a classical algorithm

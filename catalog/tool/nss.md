@@ -175,6 +175,13 @@ dependencies:
     usage: runtime
     source: https://formulae.brew.sh/api/formula/nss.json
     basis: declared
+  - target: standard/x25519
+    constraint: NSS 3.117 ordering or the classical alternate in later releases.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: NSS 3.117 ordering or the classical alternate in later releases.
+    source: https://raw.githubusercontent.com/mozilla/nss/NSS_3_117_RTM/lib/ssl/sslsock.c
 ---
 
 Check NSS defaults separately from Firefox preferences.

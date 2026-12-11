@@ -141,6 +141,14 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: standard/x25519
+    constraint: Classical component of the TutaCrypt hybrid exchange.
+    usage: possible
+    basis: declared
+    relationship: component
+    scope: Classical component of the TutaCrypt hybrid exchange.
+    source: https://tuta.com/blog/post-quantum-cryptography
 ---
 
 Tuta Mail uses TutaCrypt by default for new mail between Tuta accounts.

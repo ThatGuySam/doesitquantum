@@ -111,6 +111,14 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: standard/ecdh
+    constraint: Classical ECDH component of PQ3 establishment and ratcheting.
+    usage: possible
+    basis: declared
+    relationship: component
+    scope: Classical ECDH component of PQ3 establishment and ratcheting.
+    source: https://security.apple.com/blog/imessage-pq3/
 ---
 
 Compatible iMessage device pairs use PQ3 for initial key establishment and periodic rekeying.

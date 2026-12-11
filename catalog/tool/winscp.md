@@ -105,6 +105,14 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: standard/ffdhe
+    constraint: Historical or alternate classical finite-field Diffie–Hellman for SSH.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: Historical or alternate classical finite-field Diffie–Hellman for SSH.
+    source: https://raw.githubusercontent.com/winscp/winscp/6.1/source/core/SessionData.cpp
 ---
 
 In a new SSH session, WinSCP prefers a hybrid key exchange when the file server offers one.

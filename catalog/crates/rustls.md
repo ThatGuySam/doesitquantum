@@ -282,6 +282,20 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ru/st/rustls
     basis: declared
+  - target: standard/ecdh
+    constraint: Classical provider or group selection, including ring. The AWS-LC hybrid default has a separate scope.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: Classical provider or group selection, including ring. The AWS-LC hybrid default has a separate scope.
+    source: https://raw.githubusercontent.com/rustls/rustls/v/0.23.40/rustls/src/crypto/aws_lc_rs/mod.rs
+  - target: standard/x25519
+    constraint: Classical provider or group selection, including ring. The AWS-LC hybrid default has a separate scope.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: Classical provider or group selection, including ring. The AWS-LC hybrid default has a separate scope.
+    source: https://raw.githubusercontent.com/rustls/rustls/v/0.23.40/rustls/src/crypto/aws_lc_rs/mod.rs
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

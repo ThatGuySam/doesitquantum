@@ -92,6 +92,14 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: standard/rsa
+    constraint: Classical component of hybrid APK signatures. Legacy Android verification is a separate path.
+    usage: possible
+    basis: declared
+    relationship: component
+    scope: Classical component of hybrid APK signatures. Legacy Android verification is a separate path.
+    source: https://support.google.com/googleplay/android-developer/answer/9842756?hl=en
 ---
 
 Google Play automatically signs new apps with a hybrid key. Android 17 and later verify the hybrid APK signature.

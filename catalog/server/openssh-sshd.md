@@ -148,6 +148,14 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: standard/x25519
+    constraint: Standalone Curve25519 alternate for SSH peers.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: Standalone Curve25519 alternate for SSH peers.
+    source: https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/myproposal.h
 ---
 
 Check the host key actually negotiated as well as KexAlgorithms.

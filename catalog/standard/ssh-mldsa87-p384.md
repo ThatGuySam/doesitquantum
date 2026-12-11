@@ -43,6 +43,8 @@ dependencies:
     constraint: as specified
     usage: runtime
     source: https://datatracker.ietf.org/doc/html/draft-ietf-sshm-composite-sigs-01#section-4.1.2
+    relationship: component
+    scope: Classical component of the hybrid construction.
   - target: standard/ml-dsa
     constraint: as specified
     usage: runtime

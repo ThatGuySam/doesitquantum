@@ -156,6 +156,21 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: standard/ecdh
+    constraint: Classical standalone 0.20260616.0 baseline or explicit classical group selection.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: Classical standalone 0.20260616.0 baseline or explicit classical group selection.
+    source: https://raw.githubusercontent.com/google/boringssl/0.20260616.0/ssl/ssl_key_share.cc
+  - target: standard/x25519
+    constraint: Classical standalone 0.20260616.0 baseline or explicit classical group selection.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: Classical standalone 0.20260616.0 baseline or explicit classical group selection.
+    source: https://raw.githubusercontent.com/google/boringssl/0.20260616.0/ssl/ssl_key_share.cc
 ---
 
 Identify the application’s pinned BoringSSL revision and group preferences.

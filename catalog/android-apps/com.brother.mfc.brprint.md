@@ -48,6 +48,8 @@ dependencies:
     usage: possible
     phase: runtime
     source: https://github.com/google/conscrypt
+    relationship: context
+    scope: Android platform JSSE provider. The app's selected transport is unverified.
 ---
 
 Brother iPrint&Scan sends print and scan jobs to supported Brother devices.

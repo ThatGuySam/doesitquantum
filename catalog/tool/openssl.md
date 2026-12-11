@@ -149,6 +149,27 @@ dependencies:
     usage: runtime
     source: https://formulae.brew.sh/api/formula/openssl@4.json
     basis: declared
+  - target: standard/ecdh
+    constraint: Pre-3.5 classical group policy or a classical fallback with compatible peers.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: Pre-3.5 classical group policy or a classical fallback with compatible peers.
+    source: https://docs.openssl.org/3.2/man3/SSL_CTX_set1_curves/
+  - target: standard/ffdhe
+    constraint: Pre-3.5 classical group policy or a classical fallback with compatible peers.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: Pre-3.5 classical group policy or a classical fallback with compatible peers.
+    source: https://docs.openssl.org/3.2/man3/SSL_CTX_set1_curves/
+  - target: standard/x25519
+    constraint: Pre-3.5 classical group policy or a classical fallback with compatible peers.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: Pre-3.5 classical group policy or a classical fallback with compatible peers.
+    source: https://docs.openssl.org/3.2/man3/SSL_CTX_set1_curves/
 ---
 
 Check the active providers and group list when an application links to OpenSSL.

@@ -48,6 +48,14 @@ dependencies:
     usage: possible
     phase: runtime
     source: https://github.com/google/conscrypt
+    relationship: context
+    scope: Possible Android JSSE signaling provider. Meeting media uses DTLS/SRTP.
+  - target: protocol/webrtc-dtls-srtp
+    usage: possible
+    phase: runtime
+    basis: inferred
+    constraint: Default Google Meet for Android meeting media, bound to the WebRTC DTLS-SRTP baseline.
+    source: https://support.google.com/meet/answer/9852160?hl=en-GB
 ---
 
 Google Meet provides video meetings and calls.

@@ -257,6 +257,21 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: standard/ecdh
+    constraint: Go 1.22 classical baseline and compatible-peer fallback in later releases.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: Go 1.22 classical baseline and compatible-peer fallback in later releases.
+    source: https://raw.githubusercontent.com/golang/go/go1.22.0/src/crypto/tls/common.go
+  - target: standard/x25519
+    constraint: Go 1.22 classical baseline and compatible-peer fallback in later releases.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: Go 1.22 classical baseline and compatible-peer fallback in later releases.
+    source: https://raw.githubusercontent.com/golang/go/go1.22.0/src/crypto/tls/common.go
 ---
 
 Check CurvePreferences, GODEBUG and the Go version embedded in the binary.

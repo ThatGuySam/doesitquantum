@@ -108,6 +108,8 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/gorm.io/driver/mysql/@v/v1.6.0.mod
     basis: declared
+    relationship: context
+    scope: MySQL driver. The driver's RSA password wrapping assessment is separate from Go crypto/tls negotiation.
   - target: go/gorm.io/gorm
     constraint: v1.30.0
     usage: runtime

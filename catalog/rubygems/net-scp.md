@@ -108,6 +108,8 @@ dependencies:
     usage: runtime
     source: https://rubygems.org/api/v2/rubygems/net-scp/versions/4.2.2.json
     basis: declared
+    relationship: context
+    scope: SSH transport. The selected Net::SSH release, Ruby/OpenSSL support and crypto backend determine the available exchange.
 ---
 
 Check net-ssh for the effective algorithms.

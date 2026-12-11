@@ -138,6 +138,14 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: standard/x25519
+    constraint: Classical component of the PQXDH initial session exchange.
+    usage: possible
+    basis: declared
+    relationship: component
+    scope: Classical component of the PQXDH initial session exchange.
+    source: https://signal.org/docs/specifications/pqxdh/
 ---
 
 PQXDH protects session setup. The later Triple Ratchet adds ongoing hybrid rekeying.

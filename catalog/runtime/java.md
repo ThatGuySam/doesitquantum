@@ -249,6 +249,13 @@ dependencies:
     usage: possible
     phase: runtime
     source: https://docs.oracle.com/en/java/javase/25/security/java-secure-socket-extension-jsse-reference-guide.html
+  - target: standard/ecdh
+    constraint: Classical JSSE fallback in the JDK 27 scope.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: Classical JSSE fallback in the JDK 27 scope.
+    source: https://openjdk.org/jeps/527
 ---
 
 Check the JSSE provider, named groups and JDK update line.

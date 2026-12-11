@@ -124,6 +124,14 @@ scopes:
           status: unresolved
           note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 headline_scope: catalog-assessment
+dependencies:
+  - target: tool/chrome
+    constraint: HTTPS runtime for the installed PWA, scoped to the selected Chrome version. Meeting media uses a separate transport.
+    usage: possible
+    basis: declared
+    relationship: context
+    scope: HTTPS runtime for the installed PWA, scoped to the selected Chrome version. Meeting media uses a separate transport.
+    source: https://support.google.com/meet/answer/10708569
 ---
 
 Google Meet offers an installable progressive web app for desktop video meetings.

@@ -105,6 +105,14 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+dependencies:
+  - target: standard/x25519
+    constraint: Standalone Curve25519 compatibility path.
+    usage: possible
+    basis: declared
+    relationship: fallback
+    scope: Standalone Curve25519 compatibility path.
+    source: https://termius.com/blog/post-quantum-cryptography
 ---
 
 Termius automatically negotiates hybrid SSH key exchange with a compatible server. Users can also configure ML-DSA keys for authentication.

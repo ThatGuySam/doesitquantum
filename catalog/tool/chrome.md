@@ -175,6 +175,14 @@ scopes:
         evaluation:
           status: unresolved
           note: Chrome’s BoringSSL integration supplies TLS. Chrome’s own policy and pinned library revision control its key offer.
+dependencies:
+  - target: tool/boringssl
+    constraint: TLS implementation. Chrome applies its own release-specific group policy.
+    usage: possible
+    basis: declared
+    relationship: context
+    scope: TLS implementation. Chrome applies its own release-specific group policy.
+    source: https://chromium.googlesource.com/chromium/src/+/refs/tags/131.0.6778.69/net/socket/ssl_client_socket_impl.cc?format=TEXT
 ---
 
 Check the TLS group separately from the browser’s certificate trust policy.
