@@ -128,7 +128,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [ring](catalog/crates/ring.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [hyper](catalog/crates/hyper.md) | 🟠 | 🟠 | ➖ | No public-key cryptography in the package’s documented role. |
 | [drb](catalog/rubygems/drb.md) | 🔶 | 🔶 | ❓ | Distributed Ruby objects over TCP/UNIX sockets, with drb/ss… |
-| [google-api-core](catalog/pypi/google-api-core.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
+| [google-api-core](catalog/pypi/google-api-core.md) | 🟠 | 🟠 | ❓ | The documented interface implements a network client, netwo… |
 | [werkzeug](catalog/pypi/werkzeug.md) | ❓ | ❓ | ❓ | The development server listens for HTTP requests and suppor… |
 | [uvloop](catalog/pypi/uvloop.md) | ❓ | ❓ | ❓ | The event loop implements TCP and UDP transports using libu… |
 | [psycopg2-binary](catalog/pypi/psycopg2-binary.md) | ❓ | ❓ | ❓ | PostgreSQL adapter whose bundled libpq connects to servers;… |
@@ -501,7 +501,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [once&#95;cell](catalog/crates/once_cell.md) | ➖ | ➖ | ➖ | The crate provides cells that initialize their stored value… |
 | [github.com/stretchr/objx](catalog/go/github.com/stretchr/objx.md) | ➖ | ➖ | ➖ | The package accesses and transforms nested maps and JSON da… |
 | [smallvec](catalog/crates/smallvec.md) | ➖ | ➖ | ➖ | The crate stores vector elements inline until the collectio… |
-| [google-api-core](catalog/pypi/google-api-core.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
+| [google-api-core](catalog/pypi/google-api-core.md) | 🟠 | 🟠 | ❓ | The documented interface implements a network client, netwo… |
 | [werkzeug](catalog/pypi/werkzeug.md) | ❓ | ❓ | ❓ | The development server listens for HTTP requests and suppor… |
 | [psutil](catalog/pypi/psutil.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [uvloop](catalog/pypi/uvloop.md) | ❓ | ❓ | ❓ | The event loop implements TCP and UDP transports using libu… |

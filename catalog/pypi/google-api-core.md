@@ -2,9 +2,9 @@
 schema_version: 3
 description: Google API client core library.
 description_source: https://pypi.org/pypi/google-api-core/json
-latest_known_version: 2.46.0
+latest_known_version: "2.46.1"
 latest_known_version_source: https://pypi.org/pypi/google-api-core/json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-11
 status_changed: 2026-12-09
 applicability:
   value: applicable
@@ -24,7 +24,13 @@ key_exchange:
   since_version: null
   algorithm: null
   note: ""
-  sources: []
+  sources:
+    - url: https://pypi.org/pypi/google-api-core/2.46.1/json
+      title: "Google API Core 2.46.1 registry record"
+      published: null
+      accessed: "2026-12-11"
+      quote: "\"version\":\"2.46.1\""
+
 signatures:
   status: unknown
   since_version: null
@@ -32,7 +38,7 @@ signatures:
   note: ""
   sources: []
 summary: The documented interface implements a network client, network requests, or a transport.
-last_verified: 2026-12-09
+last_verified: 2026-12-11
 confidence: unverified
 upstream_url: https://github.com/googleapis/google-cloud-python
 dependencies:
