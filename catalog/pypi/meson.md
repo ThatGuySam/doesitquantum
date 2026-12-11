@@ -43,7 +43,7 @@ signatures:
       accessed: 2026-12-10
       quote: urllib.request.urlopen(req, timeout=REQ_TIMEOUT, context=ssl_truststore())
 summary: Meson can fetch source archives over HTTPS through Python during build configuration.
-last_verified: 2026-12-10
+last_verified: 2026-12-11
 confidence: primary
 upstream_url: https://mesonbuild.com/Wrap-dependency-system-manual.html
 dependencies:
