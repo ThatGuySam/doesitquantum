@@ -1,10 +1,10 @@
-name: Import TLS observations
+name: Reconcile catalog observations
 
 # Pulls new early-flight TLS observations from the observer Worker's public read
 # endpoint, applies them through the normal updater gates, validates the whole
 # catalog and commits to main only when every check passes. A failing check
-# leaves main untouched and the run red. The job is skipped until the
-# repository variable TLS_OBSERVER_ORIGIN holds the Worker origin.
+# leaves main untouched and the run red. Dependency inference also runs when
+# TLS_OBSERVER_ORIGIN is unset.
 
 on:
   schedule:
@@ -21,7 +21,6 @@ concurrency:
 jobs:
   import:
     name: Import, validate and commit
-    if: vars.TLS_OBSERVER_ORIGIN != ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -42,9 +41,19 @@ jobs:
         run: bun install --frozen-lockfile --ignore-scripts
 
       - name: Import and apply observations
+        if: vars.TLS_OBSERVER_ORIGIN != ''
         env:
           OBSERVER_ORIGIN: ${{ vars.TLS_OBSERVER_ORIGIN }}
         run: bun --no-install packages/updater/src/import-run.ts "${OBSERVER_ORIGIN%/}/v1/observations"
+
+      - name: Reconcile dependency inference
+        run: |
+          date=$(date -u +%F)
+          changes="$RUNNER_TEMP/dependency-inference.jsonl"
+          bun run update update dependency-inference --date "$date" --out "$changes"
+          if [ -s "$changes" ]; then
+            bun run update apply "$changes" --date "$date"
+          fi
 
       - name: Regenerate catalog documents
         run: bun run readme:apply
@@ -62,11 +71,11 @@ jobs:
         run: |
           git add -- observations flags.jsonl changelog.jsonl catalog docs README.md
           if git diff --cached --quiet; then
-            echo "No new observations."
+            echo "Catalog is current."
             exit 0
           fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -m "chore(observations): import TLS observations"
+            commit -m "chore(catalog): reconcile observations and dependency inference"
           auth=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
           echo "::add-mask::$auth"
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin HEAD:main

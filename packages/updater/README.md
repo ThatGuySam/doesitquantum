@@ -34,6 +34,36 @@ are review signals. Only an enrolled first-party table row can emit a revoke, af
 two HTTP 200 runs at least 24 hours apart. The apply circuit breaker still governs every revoke.
 AWS rows covering a different connection leg or a version prerequisite are review-only.
 
+## Reconcile dependency defaults
+
+```sh
+date=$(date -u +%F)
+bun run update update dependency-inference --date "$date" --out dependency-inference.jsonl
+bun run update apply dependency-inference.jsonl --date "$date" --dry-run
+bun run update apply dependency-inference.jsonl --date "$date"
+```
+
+The command reads reviewed default-path receipts in
+`src/core/dependency-receipts.ts` and reports changed entry counts by ecosystem.
+Even a possible or inferred edge qualifies when the receipt identifies it as the
+main runtime network path. The supplier needs independent evidence for classical
+defaults in the same operation. Components, fallbacks and other scoped context
+are excluded. A changed binding or matching direct evidence retires the
+inference and restores the previous capability when the rule still owns it.
+
+Apply the generated JSONL as a separate batch. The apply planner recomputes the
+batch against the current catalog and refuses stale, incomplete, or over-limit
+batches. The public observation workflow runs reconciliation after each
+scheduled import.
+
+Each inferred capability exposes `inference.basis`, `inference.confidence`,
+`inference.target`, `inference.supplier`, `inference.scope`, and
+`inference.binding`. Its informational `classification-changed` flag uses the
+`dependency-default-v1` signal and stores its prior and written values in
+`observed`. For graph traces, the `relationship` field on a dependency marks
+`component`, `fallback`, and `context` edges. Their `scope` explains where the
+relationship applies.
+
 ## Generate the daily digest
 
 Use `bun run update update digest --since 24h` for Markdown or choose
