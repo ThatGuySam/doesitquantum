@@ -6,7 +6,10 @@ import type { Platform } from "../../../../../scripts/platforms"
 import { dependencyPhase, type DirectDependency } from "../../../../../scripts/product"
 import { calendarDate, canonical, isCapability, isDependencyInference, isRecord, sameValue, type Capability, type DependencyInference, type Entry, type Source } from "../../../../../scripts/schema"
 import { compareText, type CatalogInput, type Change, type Evidence, type FlagChange, type RunResult } from "../types"
-import { isPlatformTlsBackground, platformTlsReceipt } from "../platform-tls"
+import {
+  ANDROID_PLATFORM_TLS, conscryptVendorEvidence, hasPlatformTlsStatus, isVendorTlsStatement, platformTlsReceipt,
+  type VendorTlsEvidence,
+} from "../platform-tls"
 
 type Feature = FlagRecord["capability"]
 type Scope = NonNullable<Entry["scopes"]>[number]
@@ -51,6 +54,7 @@ interface Input {
   flags: Iterable<FlagRecord>
   receipts: readonly DependencyReceipt[]
   observations: readonly AcceptedDependencyObservation[]
+  vendorTlsEvidence?: readonly VendorTlsEvidence[]
   excluded?: ReadonlySet<string>
   digest: (canonicalText: string) => string
 }
@@ -99,7 +103,7 @@ function directEvidence(entry: Entry, prior: Capability, receipt: DependencyRece
   const currentRelease = (entry.versions ?? []).filter(({ version }) => version === receipt.consumerVersion)
   const evidenceSubjects = [entry, ...currentRelease]
   const statusSource = (source: Source) => appliesToPlatform(source, operation.platform) &&
-    (receipt.selection !== "platform-tls" || !isPlatformTlsBackground(source))
+    (receipt.selection !== "platform-tls" || hasPlatformTlsStatus(source))
   if (prior.sources.some(statusSource) ||
     prior.platform_evidence?.some(({ platform }) => !operation.platform || operation.platform === platform)) return true
   return evidenceSubjects.some((subject) => {
@@ -112,7 +116,9 @@ function directEvidence(entry: Entry, prior: Capability, receipt: DependencyRece
     const relevant = capability === "key_exchange" ? /post.quantum|quantum.safe|ml.kem|key exchange|key agreement|ecdh|key establishment|kem\b/i :
       /post.quantum|quantum.safe|ml.dsa|slh.dsa|signature|signing|ecdsa/i
     return (subject.statements ?? []).some((statement) =>
-      appliesToPlatform(statement, operation.platform) && relevant.test(statement.quote) && statement.kind !== "roadmap")
+      appliesToPlatform(statement, operation.platform) && (receipt.selection === "platform-tls"
+        ? isVendorTlsStatement(statement, entry)
+        : relevant.test(statement.quote) && statement.kind !== "roadmap"))
   })
 }
 
@@ -159,12 +165,13 @@ function eligibleSupplier(supplier: Entry, receipt: DependencyReceipt) {
 }
 
 function proposalFor(item: CatalogInput, capability: Feature, prior: Capability, candidates: readonly DependencyReceipt[],
-  input: Input, routes: ReadonlyMap<string, Entry>) {
+  input: Input, routes: ReadonlyMap<string, Entry>, vendorEvidence: VendorTlsEvidence | undefined) {
   const { entry, key } = item
   if (!(prior.status === "unknown" || prior.status === "needs-info")) return
   const platformTls = capability === "key_exchange" && !candidates.length ? platformTlsReceipt(entry, routes, prior.sources) : undefined
   const bindings = platformTls ? [platformTls.receipt] : candidates
   const qualified = bindings.flatMap((receipt) => {
+    if (receipt.target === ANDROID_PLATFORM_TLS && vendorEvidence) return []
     if (!eligibleConsumer(entry, receipt) || directEvidence(entry, prior, receipt) ||
       input.observations.some((observation) => observationMatches(observation, receipt))) return []
     const supplier = routes.get(receipt.edge.target)
@@ -218,6 +225,7 @@ export function inferDependencyDefaults(input: Input): RunResult {
   const flags = Map.groupBy(inferenceFlags, pair)
   for (const item of input.catalog.toSorted((a, b) => compareText(a.key, b.key))) {
     const { entry, key, path } = item
+    const vendorEvidence = conscryptVendorEvidence(entry, input.vendorTlsEvidence ?? [])
     for (const capability of CAPABILITIES) {
       const group = pair({ key, capability })
       const history = flags.get(group) ?? []
@@ -228,13 +236,21 @@ export function inferDependencyDefaults(input: Input): RunResult {
       const current = entry[capability]
       const owned = snapshot !== undefined && sameValue(current, snapshot.written)
       const prior = owned ? snapshot.prior : current
-      const candidate = flag && !owned ? undefined : proposalFor(item, capability, prior, receipts.get(group) ?? [], input, routes)
+      const candidate = flag && !owned ? undefined :
+        proposalFor(item, capability, prior, receipts.get(group) ?? [], input, routes, vendorEvidence)
       if (snapshot && owned && candidate && candidate.digest === snapshot.digest && sameValue(candidate.written, current)) continue
       const method = DEPENDENCY_INFERENCE_METHOD
+      const withdrawnBy = owned && snapshot.target === ANDROID_PLATFORM_TLS ? vendorEvidence : undefined
+      const restoreSummary = withdrawnBy
+        ? `Restored the previous assessment. ${withdrawnBy.summary}`
+        : "Restore the previous assessment after dependency inference expires."
+      const resolutionEvidence = withdrawnBy ? [{ url: withdrawnBy.url, retrieved_at: withdrawnBy.retrieved_at }] : flag?.evidence
       if (flag) {
         const reason = !owned ? "Independent capability edit superseded the inference." :
-          candidate ? "The qualifying dependency or its evidence changed." : "The reviewed runtime path no longer qualifies for inference."
-        changes.push({ op: "flag", key, path, capability, state: "resolved", id: flag.id, reason, method, evidence: flag.evidence })
+          withdrawnBy?.summary ??
+          (candidate ? "The qualifying dependency or its evidence changed." : "The reviewed runtime path no longer qualifies for inference.")
+        changes.push({ op: "flag", key, path, capability, state: "resolved", id: flag.id, reason, method,
+          evidence: resolutionEvidence ?? flag.evidence })
       }
       if (candidate) {
         const observed: Snapshot = { ...candidate.inference, prior, written: candidate.written, digest: candidate.digest,
@@ -245,14 +261,14 @@ export function inferDependencyDefaults(input: Input): RunResult {
       }
       const { inference: _stale, ...independent } = current
       const next = candidate?.written ?? (owned ? prior : flag ? independent : current)
-      const evidence = candidate?.evidence ?? flag?.evidence
+      const evidence = candidate?.evidence ?? resolutionEvidence
       if (sameValue(next, current) || !evidence) continue
       const statusChanged = current.status !== next.status
       changes.push({ op: "set", key, path, method, evidence,
         expect: { [capability]: current, dependencies: entry.dependencies ?? null, latest_known_version: entry.latest_known_version ?? null },
         fields: { [capability]: next, ...(statusChanged ? { status_changed: input.date } : {}) },
         changelog: statusChanged ? { type: "status", capability, from: current.status, to: next.status,
-          summary: candidate?.written.note ?? "Restore the previous assessment after dependency inference expires." } : null })
+          summary: candidate?.written.note ?? restoreSummary } : null })
     }
   }
   return { changes, skipped: [], errors: [], cursor: null, sources_succeeded: 0 }

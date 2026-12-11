@@ -6,6 +6,7 @@ import { observationPath, readObservations } from "./core/observations"
 import { evaluateTlsHistory } from "./core/tls-state"
 import { sameValue } from "./core/patch"
 import { encodeChanges, type CatalogInput, type Change } from "./core/types"
+import { vendorTlsEvidence } from "./core/vendor-tls-evidence"
 
 export function isInferenceChange(change: Change) {
   return change.method === DEPENDENCY_INFERENCE_METHOD || (change.op === "flag" &&
@@ -25,7 +26,7 @@ export function inferencePlan(catalog: CatalogInput[], date: string, flags: Flag
     return series?.preference === "hybrid-confirmed" || series?.preference === "classical-observed"
       ? [{ key, capability, version: consumerVersion, operation }] : []
   })
-  const result = inferDependencyDefaults({ catalog, date, flags, receipts: dependencyReceipts, observations,
+  const result = inferDependencyDefaults({ catalog, date, flags, receipts: dependencyReceipts, observations, vendorTlsEvidence,
     digest: (data) => createHash("sha256").update(data).digest("hex") })
   const countByEcosystem: Record<string, number> = {}
   for (const key of new Set(result.changes.filter(({ op }) => op === "set").map(({ key }) => key))) {

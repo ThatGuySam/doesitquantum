@@ -2,11 +2,32 @@ import { entryKey } from "../../../../scripts/entry-text"
 import { isAppEcosystem } from "../../../../scripts/identity"
 import type { Platform } from "../../../../scripts/platforms"
 import { dependencyPhase, type DirectDependency } from "../../../../scripts/product"
-import type { Entry, Source } from "../../../../scripts/schema"
+import type { Entry, Source, Statement } from "../../../../scripts/schema"
 import type { DependencyReceipt } from "./commands/dependency-inference"
+import type { Evidence } from "./types"
+
+export const ANDROID_PLATFORM_TLS = "tool/conscrypt"
+
+export type VendorTlsEvidence = Evidence & {
+  vendor: string
+  kind: "first-party-pq-tls" | "bundled-network-stack"
+  /** Omit when the evidence warrants withholding the default across the vendor's apps. */
+  app?: string
+  summary: string
+}
+
+function vendorName(vendor: string | null) {
+  return vendor?.toLowerCase().replace(/[, ]+(?:inc\.?|llc|corp\.?|corporation)$/, "")
+}
+
+export function conscryptVendorEvidence(entry: Entry, evidence: readonly VendorTlsEvidence[]) {
+  if (entry.kind !== "app") return
+  return evidence.find((review) => vendorName(review.vendor) === vendorName(entry.vendor) &&
+    (!review.app || review.app === entryKey(entry)))
+}
 
 const providers = new Map<Platform, string>([
-  ["android", "tool/conscrypt"],
+  ["android", ANDROID_PLATFORM_TLS],
   ["ios", "tool/network-framework"],
   ["ipados", "tool/network-framework"],
   ["macos", "tool/network-framework"],
@@ -14,6 +35,7 @@ const providers = new Map<Platform, string>([
 ])
 
 const bundledStacks = [
+  { name: /\bfizz\b/i, targets: ["tool/fizz"] },
   { name: /\bcronet\b/i, targets: ["tool/cronet"] },
   { name: /\bboringssl\b/i, targets: ["tool/boringssl"] },
   { name: /\b(?:chromium|electron|chrome|webview2)\b/i,
@@ -25,26 +47,18 @@ const bundledStacks = [
   { name: /\bwolfssl\b/i, targets: ["tool/wolfssl"] },
 ]
 
-// These existing catalog excerpts cover the provider or a vendor-wide rollout,
-// roadmap, or service deployment. They do not report the listed app's TLS behavior.
-const backgroundQuotes = new Set([
-  "provide the Android TLS implementation",
-  "Anthropic and OpenAI are aggressively bringing forward the migration of our own systems",
-  "OpenAI and Anthropic are aggressively bringing forward the migration of our own systems",
-  "We are working to support organizations and governments in implementing this change across the internet.",
-  "we are acting on this shift by bringing our quantum-safe timeline forward",
-  "we previewed PQC capabilities for Windows Insiders and Linux",
-  "we have already begun deploying and rolling out post-quantum encryption across our internal infrastructure",
-  "For our deployment, we have chosen Kyber with X25519 in a hybrid setting.",
-  "Google protects data in transit with post-quantum cryptography across the full journey for users and customers",
-  "preparation for post-quantum encryption standards designed to withstand future advances in computing",
-])
+const postQuantum = /\b(?:post.quantum|quantum.safe|pqc|kyber|ml.kem)\b/i
+const transport = /\b(?:tls|https|quic|data in transit|(?:app|client|service) traffic)\b/i
 
-export function isPlatformTlsBackground(source: Source) {
-  const text = source.quote ?? source.title
-  return backgroundQuotes.has(text) ||
-    (!/post.quantum|quantum.safe|kyber|ml.kem|key exchange|key agreement|key establishment|ecdh|x25519|p-256|kem\b/i.test(text) &&
-      bundledStacks.some(({ name }) => mainStack(text, name)))
+export function hasPlatformTlsStatus(source: Source) {
+  const claim = source.quote ?? source.title
+  return /\b(?:key exchange|key agreement|key establishment|ecdhe?|x25519|p-256)\b/i.test(claim) ||
+    (postQuantum.test(claim) && transport.test(claim))
+}
+
+export function isVendorTlsStatement(statement: Statement, entry: Entry) {
+  return statement.kind !== "roadmap" && vendorName(statement.publisher) === vendorName(entry.vendor) &&
+    hasPlatformTlsStatus(statement)
 }
 
 function runtimeEdge(edge: DirectDependency) {

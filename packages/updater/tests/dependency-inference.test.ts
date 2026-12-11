@@ -52,15 +52,14 @@ function plan(overrides: Partial<Input> = {}) {
     observations: [], flags: [], digest, ...overrides }).changes
 }
 
-function activate() {
-  const changes = plan()
+function activate(entry = consumer, changes = plan()) {
   const patch = changes.find((change) => change.op === "set")
   const flag = changes.find((change) => change.op === "flag" && "flag" in change)
   if (!patch || !flag || !("flag" in flag)) throw new Error("Expected an activation pair")
   const written = patch.fields.key_exchange as Capability
   const record: FlagRecord = { ...flag.flag, id: "1234567890abcdef", method: flag.method,
     key: flag.key, capability: flag.capability, state: "open", evidence: flag.evidence, opened: date }
-  return { consumer: { ...consumer, key_exchange: written }, flag: record }
+  return { consumer: { ...entry, key_exchange: written }, flag: record }
 }
 
 test.each([
@@ -93,6 +92,46 @@ const platformEdge: DirectDependency = { ...edge, target: "tool/conscrypt", usag
 const androidApp: Entry = { ...consumer, kind: "app", ecosystem: "android-apps", dependencies: [platformEdge],
   distributions: [{ platform: "android", store: "play", id: "example.app", url: "https://example.com/app" }] }
 const androidTlsProvider = { ...provider, id: "conscrypt", name: "Android Conscrypt" }
+
+test("reviewed vendor TLS evidence restores the prior assessment for matching Android apps", () => {
+  const run = (app: Entry, overrides: Partial<Input> = {}) =>
+    plan({ receipts: [], catalog: [item(app), item(androidTlsProvider)], ...overrides })
+  const prior = { ...noEvidence, status: "needs-info" as const, note: "App transport needs review.",
+    sources: [{ ...source, quote: "This app runs on Android." }] }
+  const app = { ...androidApp, key_exchange: prior }
+  const active = activate(app, run(app))
+  const evidence = { url: "https://example.com/engineering/networking", summary: "Reviewed vendor transport report",
+    retrieved_at: `${date}T00:00:00Z` }
+  for (const review of [
+    { ...evidence, vendor: "Consumer", kind: "first-party-pq-tls" as const },
+    { ...evidence, vendor: "Consumer", kind: "bundled-network-stack" as const, app: entryKey(app) },
+  ]) {
+    const overrides = { flags: [active.flag], vendorTlsEvidence: [review] }
+    expect(run(active.consumer, overrides)).toEqual([
+      expect.objectContaining({ op: "flag", state: "resolved", evidence: [expect.objectContaining({ url: evidence.url })] }),
+      expect.objectContaining({ op: "set", fields: { key_exchange: prior, status_changed: date },
+        changelog: expect.objectContaining({ from: "not-pq", to: "needs-info" }) }),
+    ])
+    expect(run(app, { ...overrides, flags: [{ ...active.flag, state: "resolved" }] })).toEqual([])
+    expect(run({ ...app, vendor: "Other Vendor" }, { vendorTlsEvidence: [review] })).toHaveLength(2)
+    expect(run({ ...app, id: "another-app" }, overrides)).toHaveLength("app" in review ? 2 : 0)
+  }
+})
+
+test("platform reference and general migration excerpts do not replace app TLS evidence", () => {
+  const app = { ...androidApp, key_exchange: { ...noEvidence, sources: [
+    { ...source, title: "Android system security", quote: "The module provides system TLS for Android." },
+    { ...source, title: "Post-quantum transition", quote: "We are preparing the business for quantum-safe encryption." },
+  ] } }
+  const run = (entry: Entry) => plan({ receipts: [], catalog: [item(entry), item(androidTlsProvider)] })
+  expect(run(app)).toHaveLength(2)
+  const statement = { ...source, title: "Hybrid TLS rollout", quote: "We deployed post-quantum TLS for our app traffic.",
+    kind: "status" as const, publisher: app.vendor }
+  expect(run({ ...app, statements: [statement] })).toEqual([])
+  expect(run({ ...app, statements: [{ ...statement, kind: "roadmap" }] })).toHaveLength(2)
+  expect(run({ ...app, statements: [{ ...statement, publisher: "Unrelated" }] })).toHaveLength(2)
+  expect(run({ ...app, statements: [{ ...statement, platforms: ["ios"] }] })).toHaveLength(2)
+})
 
 test("a possible Android platform TLS edge needs no app-specific receipt", () => {
   for (const phase of ["runtime", "both", undefined] as const) {

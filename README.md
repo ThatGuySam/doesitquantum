@@ -21,6 +21,10 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-11 | [Microsoft Teams for Android](catalog/android-apps/com.microsoft.teams.md) | Key exchange | ❌ → ❓ | Restored the previous assessment. Microsoft publishes SlimCore releases alongside Teams for Android… |
+| 2026-12-11 | [Google Gemini for Android](catalog/android-apps/com.google.android.apps.bard.md) | Key exchange | ❌ → ❓ | Restored the previous assessment. Google reports production post-quantum protection for traffic to … |
+| 2026-12-11 | [Google Authenticator for Android](catalog/android-apps/com.google.android.apps.authenticator2.md) | Key exchange | ❌ → ❓ | Restored the previous assessment. Google reports production post-quantum protection for traffic to … |
+| 2026-12-11 | [Muse from Meta for Android](catalog/android-apps/com.facebook.aura.md) | Key exchange | ❌ → ❓ | Restored the previous assessment. Meta documents use of its own Fizz and Proxygen network stack in … |
 | 2026-12-11 | [مبادرة وطن](catalog/android-apps/iq.gov.ur.mubadarat.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
 | 2026-12-11 | [Trump Accounts for Android](catalog/android-apps/gov.trumpaccounts.goldeneagle.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
 | 2026-12-11 | [Spark Driver for Android](catalog/android-apps/com.walmart.sparkdriver.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
@@ -32,10 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-11 | [Shop for Android](catalog/android-apps/com.shopify.arrive.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
 | 2026-12-11 | [Roku App &#40;Official&#41;](catalog/android-apps/com.roku.web.trc.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
 | 2026-12-11 | [Roku Remote &#40;Official&#41;](catalog/android-apps/com.roku.remote.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
-| 2026-12-11 | [PayPal for Android](catalog/android-apps/com.paypal.android.p2pmobile.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
-| 2026-12-11 | [ChatGPT for Android](catalog/android-apps/com.openai.chatgpt.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
-| 2026-12-11 | [OnePay for Android](catalog/android-apps/com.onefinance.one.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
-| 2026-12-11 | [Chime – Fee-Free Banking](catalog/android-apps/com.onedebit.chime.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
 
 <!-- END GENERATED: recent -->
 
@@ -79,7 +79,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Name | Status | Key exchange | Signatures | Reason |
 | --- | --- | --- | --- | --- |
-| [Muse from Meta for Android](catalog/android-apps/com.facebook.aura.md) | ❌ | ❌ | ❓ | Inferred from Android Conscrypt |
+| [Muse from Meta for Android](catalog/android-apps/com.facebook.aura.md) | 🟠 | 🟠 | ❓ | Meta reports internal post-quantum deployment. |
 | [ChatGPT for desktop](catalog/desktop-apps/chatgpt.md) | 🟠 | 🟠 | ❓ | OpenAI and Anthropic announced an accelerated systems migra… |
 | [Claude](catalog/desktop-apps/claude.md) | 🟠 | 🟠 | ❓ | Claude’s desktop app is available on Windows and macOS, wit… |
 | [Muse from Meta for iOS](catalog/ios-apps/com.facebook.hatch.md) | 🟠 | 🟠 | ❓ | Meta reports internal post-quantum deployment. |

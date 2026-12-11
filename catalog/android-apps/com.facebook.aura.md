@@ -25,42 +25,29 @@ vendor: Meta Platforms, Inc.
 parent: null
 uses_public_key_crypto: indirect
 key_exchange:
-  status: not-pq
-  since_version: null
   algorithm: null
-  note: Inferred from Android Conscrypt. AOSP android-17.0.0_r2 initializes TLS with X25519, P-256 and P-384. The same source recognizes X25519MLKEM768 and MLKEM1024 as explicit group choices. Applies to outbound TLS when the app uses the android system provider. Vendor evidence will replace this.
+  note: Meta reports internal post-quantum deployment. The Muse client-to-service key exchange remains unverified. Google documents Conscrypt as the Android TLS provider. A first-party Android release that enables hybrid ML-KEM by default in Conscrypt was not established.
+  since_version: null
   sources:
-    - id: meta-2024
-      url: https://engineering.fb.com/2024/05/22/security/post-quantum-readiness-tls-pqr-meta/
-      title: Post-quantum readiness for TLS at Meta
+    - accessed: 2026-12-10
+      id: meta-2024
       published: 2024-05-22
       quote: For our deployment, we have chosen Kyber with X25519 in a hybrid setting.
-      accessed: 2026-12-10
-    - id: meta-2026
-      url: https://engineering.fb.com/2026/04/16/security/post-quantum-cryptography-migration-at-meta-framework-lessons-and-takeaways/
-      title: Post-Quantum Cryptography Migration at Meta
+      title: Post-quantum readiness for TLS at Meta
+      url: https://engineering.fb.com/2024/05/22/security/post-quantum-readiness-tls-pqr-meta/
+    - accessed: 2026-12-10
+      id: meta-2026
       published: 2026-04-16
       quote: we have already begun deploying and rolling out post-quantum encryption across our internal infrastructure
-      accessed: 2026-12-10
-    - id: android-conscrypt
-      url: https://source.android.com/docs/core/ota/modular-system/conscrypt?hl=en
-      title: Conscrypt Android module
+      title: Post-Quantum Cryptography Migration at Meta
+      url: https://engineering.fb.com/2026/04/16/security/post-quantum-cryptography-migration-at-meta-framework-lessons-and-takeaways/
+    - accessed: 2026-12-10
+      id: android-conscrypt
       published: null
       quote: provide the Android TLS implementation
-      accessed: 2026-12-10
-    - url: https://android.googlesource.com/platform/external/conscrypt/+/refs/tags/android-17.0.0_r2/common/src/main/java/org/conscrypt/NativeSsl.java?format=TEXT
-      title: AOSP Android 17 Conscrypt default TLS groups
-      published: null
-      accessed: 2026-12-10
-      quote: toBoringSslGroups(new String[] {"X25519", "P-256", "P-384"});
-  inference:
-    basis: inferred-from-dependency
-    confidence: inferred
-    replaceable: true
-    target: tool/conscrypt
-    supplier: Android Conscrypt
-    scope: outbound TLS when the app uses the android system provider
-    binding: AOSP Android 17 Conscrypt default TLS groups
+      title: Conscrypt Android module
+      url: https://source.android.com/docs/core/ota/modular-system/conscrypt?hl=en
+  status: unknown
 signatures:
   status: unknown
   since_version: null
