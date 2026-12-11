@@ -30,7 +30,7 @@ signatures:
   note: ''
   sources: []
 summary: This algorithm does not support post-quantum encryption.
-last_verified: '2026-12-09'
+last_verified: '2026-12-11'
 confidence: primary
 description: A Diffie–Hellman key-agreement scheme that operates over a finite field.
 description_source: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=11
