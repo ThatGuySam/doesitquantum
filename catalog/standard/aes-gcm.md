@@ -41,7 +41,7 @@ signatures:
       accessed: 2026-12-10
       quote: AEAD_AES_128_GCM
 summary: AES-GCM is a symmetric authenticated-encryption mode for the AES block cipher.
-last_verified: 2026-12-10
+last_verified: 2026-12-11
 confidence: primary
 ---
 
