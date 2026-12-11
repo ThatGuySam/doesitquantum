@@ -42,7 +42,7 @@ signatures:
       accessed: 2026-12-10
       quote: let connector = tokio_rustls::TlsConnector::from(std::sync::Arc::new(config));
 summary: The Wasmtime WASI HTTP host can send guest HTTPS requests through Tokio Rustls.
-last_verified: 2026-12-10
+last_verified: 2026-12-11
 confidence: primary
 upstream_url: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v51.0.1/crates/wasi-http/src/default_send_request.rs
 dependencies:
