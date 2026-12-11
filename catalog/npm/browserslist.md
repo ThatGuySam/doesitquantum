@@ -31,6 +31,11 @@ key_exchange:
       accessed: 2026-12-10
       published: null
       quote: updateDb(function (str) {
+    - url: https://github.com/browserslist/browserslist
+      title: "Browserslist official repository"
+      published: null
+      accessed: "2026-12-11"
+      quote: "The config to share target browsers and Node.js versions between different front-end tools."
 signatures:
   status: unknown
   since_version: null
@@ -38,9 +43,9 @@ signatures:
   note: Public-key authentication for this path has not been assessed.
   sources: []
 summary: For development, the deprecated update-db option delegates registry lookups to update-browserslist-db.
-last_verified: 2026-12-10
+last_verified: 2026-12-11
 confidence: primary
-upstream_url: https://github.com/browserslist/browserslist.git
+upstream_url: https://github.com/browserslist/browserslist
 dependencies:
   - target: npm/baseline-browser-mapping
     constraint: ^2.11.37
