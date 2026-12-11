@@ -42,7 +42,7 @@ signatures:
       accessed: 2026-12-10
       quote: response = requests.get(url, timeout=timeout, **kwargs)
 summary: Pooch retrieves data files using Requests for HTTP and HTTPS downloads.
-last_verified: 2026-12-10
+last_verified: 2026-12-11
 confidence: primary
 dependencies:
   - target: pypi/requests
