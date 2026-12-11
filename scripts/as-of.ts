@@ -2,7 +2,7 @@ import { assessEntry } from "../packages/cli/src/verdict"
 import { compareVersions } from "../packages/cli/src/version"
 import { dependencySummary } from "./dependencies"
 import { entryKey } from "./entry-text"
-import type { OpenFlagIndex } from "./flags"
+import { activeFlagForEntry, DEPENDENCY_INFERENCE_SIGNAL, reviewInference, type OpenFlagIndex } from "./flags"
 import { dependencyPhase, type DirectDependency } from "./product"
 import type { Entry } from "./schema"
 
@@ -47,7 +47,9 @@ function exportDependency(edge: DirectDependency): DirectDependency {
   return phase ? { ...edge, phase } : edge
 }
 
-export function publicEntry(entry: Entry, byKey: ReadonlyMap<string, Entry>, flags?: OpenFlagIndex) {
+export function publicEntry(raw: Entry, byKey: ReadonlyMap<string, Entry>, flags?: OpenFlagIndex) {
+  const openFlags = (flags?.get(entryKey(raw)) ?? []).filter((flag) => activeFlagForEntry(flag, raw))
+  const entry = flags ? reviewInference(raw, openFlags) : raw
   return {
     ...entry,
     ...(entry.dependencies ? { dependencies: entry.dependencies.map(exportDependency) } : {}),
@@ -57,7 +59,7 @@ export function publicEntry(entry: Entry, byKey: ReadonlyMap<string, Entry>, fla
     as_of: as_of(entry),
     overall_status: assessEntry(entry).overallStatus,
     dependency_summary: dependencySummary(entry, byKey),
-    open_flags: (flags?.get(entryKey(entry)) ?? []).map(({ id, kind, severity, opened, summary }) =>
-      ({ id, kind, severity, opened, summary })),
+    open_flags: openFlags.map(({ id, kind, severity, opened, summary, signal, capability }) =>
+      ({ id, kind, severity, opened, summary, ...(signal === DEPENDENCY_INFERENCE_SIGNAL ? { signal, capability } : {}) })),
   }
 }

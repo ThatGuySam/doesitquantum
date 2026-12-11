@@ -57,6 +57,7 @@ function text(value: string): string {
 
 function statusLabel(capability: Capability, status: Status): string {
   const name = STATUS_LABELS[status].toLowerCase()
+  if (status === "not-pq" && capability.inference) return `${name} (inferred from ${text(capability.inference.supplier)})`
   return capability.since_version && status === capability.status
     ? `${name} since ${text(capability.since_version)}`
     : name
@@ -273,7 +274,9 @@ function renderCurated(readme: string, items: CatalogItem[], flags?: OpenFlagInd
     const children = products.get(entry)
     const provider = entry.kind === "cloud-service" && children?.length ? providerAnswer(children) : undefined
     const name = `[${concise(entry.name, 100)}](${urlPath(path)})${flagMark(flags?.get(key))}`
-    const reason = provider?.phrase ?? (entry.applicability?.value === "not-applicable" ? entry.applicability.reason : entry.summary)
+    const reason = provider?.phrase ?? (entry.applicability?.value === "not-applicable" ? entry.applicability.reason :
+      keyExchange.basis === "inferred-from-dependency" ? keyExchange.evidence :
+      signatures.basis === "inferred-from-dependency" ? signatures.evidence : entry.summary)
     const catalog = provider ? "[See products](docs/catalog/cloud.md)" : ""
     return `| ${name} | ${EMOJI[provider?.status ?? headline]} | ${catalog || EMOJI[keyExchange.status]} | ${catalog || EMOJI[signatures.status]} | ${concise(reason)} |`
   }

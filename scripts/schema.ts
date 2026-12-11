@@ -1,7 +1,7 @@
 import { checkPlatformEvidence, checkSourcePlatforms, type Platform, type PlatformEvidence } from "./platforms"
 import { isAppEcosystem, isCatalogId, matchesSegment, SLUG } from "./identity"
 import { checkScopes, type Scope } from "./assessment"
-import { checkApplicability, checkProduct, checkRegistryMetadata, type DependencyAssessment, type ProductFields } from "./product"
+import { catalogKey, checkApplicability, checkProduct, checkRegistryMetadata, type DependencyAssessment, type ProductFields } from "./product"
 
 /** Status wording for the public catalog and generated README.
  * @public
@@ -73,6 +73,23 @@ export interface Capability {
   sources: Source[]
   requires?: SetupRequirement[]
   platform_evidence?: PlatformEvidence[]
+  inference?: DependencyInference
+}
+
+export interface DependencyInference {
+  basis: "inferred-from-dependency"
+  confidence: "inferred"
+  replaceable: true
+  target: string
+  supplier: string
+  scope: string
+  binding: string
+}
+
+export function isDependencyInference(value: unknown): value is DependencyInference {
+  return isRecord(value) && value.basis === "inferred-from-dependency" && value.confidence === "inferred" &&
+    value.replaceable === true && catalogKey(value.target) && nonEmpty(value.supplier) &&
+    nonEmpty(value.scope) && nonEmpty(value.binding)
 }
 
 interface EndpointCheck {
@@ -151,8 +168,24 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value)
 }
 
+export function canonical(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(canonical)
+  if (isRecord(value)) return Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonical(value[key])]))
+  return value
+}
+
+export function sameValue(a: unknown, b: unknown): boolean {
+  return JSON.stringify(canonical(a)) === JSON.stringify(canonical(b))
+}
+
 export function claimsEvidence(status: unknown): boolean {
   return status !== "unknown" && status !== "not-applicable"
+}
+
+export function isCapability(value: unknown): value is Capability {
+  const problems: string[] = []
+  checkCapability("capability", value, problems)
+  return problems.length === 0
 }
 
 function checkCapability(label: string, value: unknown, problems: string[], allowPendingSetup = false): void {
@@ -163,6 +196,9 @@ function checkCapability(label: string, value: unknown, problems: string[], allo
   const status = value.status
   if (!isStatus(status)) {
     problems.push(`${label}.status: must be one of ${Object.keys(STATUS_LABELS).join(", ")}`)
+  }
+  if (value.inference !== undefined && (status !== "not-pq" || !isDependencyInference(value.inference))) {
+    problems.push(`${label}.inference: expected dependency inference provenance on not-pq`)
   }
   const requires = value.requires
   if (requires !== undefined && (!Array.isArray(requires) || !requires.every(isSetupRequirement) ||

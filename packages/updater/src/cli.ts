@@ -1,5 +1,6 @@
 #!/usr/bin/env -S bun --no-install
 import { mkdir, rename, unlink } from "node:fs/promises"
+import { readFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { parseArgs } from "node:util"
 import { calendarDate } from "../../../scripts/schema"
@@ -13,6 +14,7 @@ import { CITED_ECOSYSTEMS } from "./core/sources/cited"
 import { digestLocal } from "./digest-local"
 import { importLocal, observeLocal } from "./observe-local"
 import { applyJsonl, readCatalog } from "./local"
+import { inferencePlan } from "./inference-local"
 
 const root = join(import.meta.dir, "../../..")
 const HELP = `Does It Quantum catalog updater
@@ -29,6 +31,7 @@ Usage
   diq-update update observe --state DIR [--initial] [--implementation ts-raw@VERSION] [--out FILE]
   diq-update update observe --import https://OBSERVER/v1/observations [--date YYYY-MM-DD] [--out FILE]
   diq-update update dependencies [--ecosystem E] [--limit N] [--cursor KEY] [--out FILE] [--date YYYY-MM-DD]
+  diq-update update dependency-inference [--out FILE] [--date YYYY-MM-DD]
   diq-update discover packages --registry E [--count N] [--limit N] [--cursor RANK] [--out FILE] [--date YYYY-MM-DD]
   diq-update discover images [--image NAME] [--limit N] [--cursor OFFSET] [--out FILE] [--date YYYY-MM-DD]
   diq-update discover apps --store ios|mas|play|winget [--count N] [--country CC] [--out FILE] [--date YYYY-MM-DD]`
@@ -81,6 +84,7 @@ async function main(args: string[]): Promise<number> {
     "update observe": ["state", "initial", "implementation", "import", "date", "out"],
     "update versions": ["date", "dry-run", "ecosystem", "cursor", "limit", "out"],
     "update dependencies": ["date", "dry-run", "ecosystem", "cursor", "limit", "out"],
+    "update dependency-inference": ["date", "out"],
     "discover packages": ["date", "dry-run", "registry", "count", "cursor", "limit", "out"],
     "discover images": ["date", "image", "cursor", "limit", "out"],
     "discover apps": ["date", "dry-run", "store", "country", "count", "out"],
@@ -159,6 +163,16 @@ async function main(args: string[]): Promise<number> {
   }
   const { cursor, out } = values
   if (route === "classify dev-tools") return writeResult(reviewDevTools({ catalog: readCatalog(root), date }), out)
+  if (route === "update dependency-inference") {
+    return writeResult(inferencePlan(readCatalog(root), date, readCatalogFlags(root), (path) => {
+      try {
+        return readFileSync(join(root, path), "utf8")
+      } catch (error) {
+        if (error instanceof Error && "code" in error && error.code === "ENOENT") return undefined
+        throw error
+      }
+    }), out)
+  }
   const limit = positiveNumber(values.limit, "limit")
   if (command === "update" && file === "versions") {
     const { ecosystem } = values

@@ -34,7 +34,7 @@ export async function updateDependencies(input: RunInput<{ ecosystem?: string }>
         (target.kind === "homebrew" && !isHomebrewFormulaEvidence(edge.source)))
       const phases = new Map((entry.dependencies ?? []).flatMap((edge) => edge.phase && edge.basis === "declared" &&
         edge.source !== source.url && !retained.includes(edge) ? [[`${edge.target} ${edge.constraint}`, edge] as const] : []))
-      const reviewed = new Map((entry.dependencies ?? []).filter((edge) => edge.relationship && !retained.includes(edge))
+      const reviewed = new Map((entry.dependencies ?? []).filter((edge) => edge.relationship)
         .map(({ target, relationship, scope }) => [target, { relationship, scope }]))
       const dependencies = [...retained, ...declared.map((edge) =>
         phases.get(`${edge.target} ${edge.constraint}`) ?? { ...edge, ...reviewed.get(edge.target) })].sort((a, b) =>

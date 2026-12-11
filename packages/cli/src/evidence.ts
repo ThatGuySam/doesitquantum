@@ -1,6 +1,6 @@
 import type { Capability, Entry, Status } from "./types"
 
-type Basis = "vendor" | "observed" | "both" | "others" | "unverified" | "none"
+type Basis = "vendor" | "observed" | "both" | "others" | "unverified" | "none" | "inferred-from-dependency"
 
 const cloudPublishers: Record<string, string[]> = {
   "Amazon Web Services": ["amazon.com", "aws.amazon.com"],
@@ -38,6 +38,10 @@ export function assessCapability(
   capability: Capability,
   vendor = entry.vendor ?? entry.name,
 ): { status: Status; basis: Basis; evidence: string } {
+  if (capability.status === "not-pq" && capability.inference) {
+    return { status: capability.status, basis: capability.inference.basis,
+      evidence: `Inferred from ${capability.inference.supplier}` }
+  }
   const observed = capability.sources.filter(({ title }) => /^observed\b/i.test(title))
   const written = capability.sources.filter((source) => !observed.includes(source))
   const roots = entry.ecosystem === "cloud" ? cloudPublishers[vendor] : undefined

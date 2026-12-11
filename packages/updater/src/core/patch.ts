@@ -2,9 +2,9 @@ import { digestEnd, digestPath } from "./digest"
 import { parseSignals } from "./signal-registry"
 import { isMap, isScalar, parseDocument, stringify } from "yaml"
 import { entryFile, entryKey, generatedEntrySections, parseEntryFields } from "../../../../scripts/entry-text"
-import { isFlagDetails, isFlagId } from "../../../../scripts/flags"
+import { DEPENDENCY_INFERENCE_METHOD, isFlagDetails, isFlagId } from "../../../../scripts/flags"
 import { catalogKey } from "../../../../scripts/product"
-import { calendarDate, entryProblems, greenEvidenceProblems, httpsUrl, isEntry, isRecord, isStatus, nonEmpty, type Entry } from "../../../../scripts/schema"
+import { calendarDate, entryProblems, greenEvidenceProblems, httpsUrl, isEntry, isRecord, isStatus, nonEmpty, sameValue, type Entry } from "../../../../scripts/schema"
 import { isObservation, newObservations, observationPath, readObservations } from "./observations"
 import { renderNewEntry } from "./template"
 import { SERIES_METHOD, SERIES_TRANSITIONS, endpointScoped, logUrl } from "./tls-promotion"
@@ -114,7 +114,8 @@ export function readChange(line: string): Change {
       if ((state === undefined || state === "open") && isFlagDetails(flag)) {
         return { ...base, op: "flag", capability, flag }
       }
-      if ((state === "resolved" || state === "dismissed") && isFlagId(id) && isAgent(method) &&
+      if ((state === "resolved" || state === "dismissed") && isFlagId(id) &&
+        (isAgent(method) || (state === "resolved" && method === DEPENDENCY_INFERENCE_METHOD)) &&
         nonEmpty(reason) && !/[\r\n]/.test(reason)) {
         return { ...base, op: "flag", capability, state, id, reason }
       }
@@ -126,15 +127,7 @@ export function readChange(line: string): Change {
   throw new Error(`Invalid ${String(value.op)} change`)
 }
 
-function canonical(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(canonical)
-  if (isRecord(value)) return Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonical(value[key])]))
-  return value
-}
-
-export function sameValue(a: unknown, b: unknown): boolean {
-  return JSON.stringify(canonical(a)) === JSON.stringify(canonical(b))
-}
+export { sameValue } from "../../../../scripts/schema"
 
 type PatchResult =
   | { state: "unchanged" | "stale" | "exists" }
@@ -173,13 +166,17 @@ function patchYaml(yaml: string, document: ReturnType<typeof parseDocument>, fie
   return yaml
 }
 
-function patchEntry(text: string, change: SetChange, allowPendingSetup: boolean, additionalStatusNote?: ChangelogNote): PatchResult {
+function patchEntry(text: string, change: SetChange, allowPendingSetup: boolean,
+  additionalStatusNote?: ChangelogNote, validatedInference = false): PatchResult {
   const before = validateEntry(text, change, { allowPendingSetup })
   if (change.body !== undefined && !isAgent(change.method)) throw new Error("Markdown body edits require an agent method")
   for (const key of Object.keys(change.fields)) {
     if (["__proto__", "prototype", "constructor", "<<"].includes(key) ||
       (!isAgent(change.method) && !AUTOMATED_FIELDS.has(key) &&
-        !(change.method === SERIES_METHOD && SERIES_FIELDS.has(key)))) throw new Error(`Field is not editable by ${change.method}: ${key}`)
+        !(change.method === SERIES_METHOD && SERIES_FIELDS.has(key)) &&
+        !(validatedInference && (SERIES_FIELDS.has(key) || key === "signatures")))) {
+      throw new Error(`Field is not editable by ${change.method}: ${key}`)
+    }
   }
   const front = /^---(?:\r\n|\n)([\s\S]*?)^---[ \t]*(?:\r\n|\n)/m.exec(text)
   if (!front || front.index !== 0 || front[1] === undefined) throw new Error("Expected YAML front matter")
@@ -193,6 +190,10 @@ function patchEntry(text: string, change: SetChange, allowPendingSetup: boolean,
   const previousBody = text.slice(front[0].length)
   let next = prefix + previousBody
   const entry = validateEntry(next, change)
+  if (!validatedInference && [entry.key_exchange, entry.signatures].some((capability, index) =>
+    capability.inference && !sameValue(capability.inference, [before.key_exchange, before.signatures][index]?.inference))) {
+    throw new Error("Dependency inference provenance requires a validated batch")
+  }
   const green = greenEvidenceProblems(entry)
   if (green.length) throw new Error(green.join("\n"))
   const oldSections = generatedEntrySections(before)
@@ -217,14 +218,18 @@ function patchEntry(text: string, change: SetChange, allowPendingSetup: boolean,
     }
   }
   if (change.method === SERIES_METHOD) checkSeriesEdit(before, entry, change)
-  if (note?.type === "status" && (!(isAgent(change.method) || seriesTransition(change.method, note)) ||
+  if (note?.type === "status" && (!(isAgent(change.method) || seriesTransition(change.method, note) || validatedInference) ||
     before[note.capability].status !== note.from ||
     entry[note.capability].status !== note.to)) throw new Error("Status changelog note must match an agent edit")
   return { state: "changed", text: next, entry }
 }
 
 export function applyChange(text: string | undefined, change: Change,
-  { allowPendingSetup = false, additionalStatusNote }: { allowPendingSetup?: boolean; additionalStatusNote?: ChangelogNote } = {}): PatchResult {
+  { allowPendingSetup = false, additionalStatusNote, validatedInference = false }:
+    { allowPendingSetup?: boolean; additionalStatusNote?: ChangelogNote; validatedInference?: boolean } = {}): PatchResult {
+  if (change.method === DEPENDENCY_INFERENCE_METHOD && !validatedInference) {
+    throw new Error("Dependency inference requires a validated batch")
+  }
   if (change.op === "flag" || change.op === "revoke") throw new Error("Flag and revoke operations require the catalog batch planner")
   if (change.op === "remove-entry") {
     if (!isAgent(change.method) || change.expect.key !== change.key || !nonEmpty(change.reason) || /[\r\n]/.test(change.reason)) {
@@ -273,6 +278,9 @@ export function applyChange(text: string | undefined, change: Change,
     return text === change.content ? { state: "unchanged" } : { state: "changed", text: change.content }
   }
   if (change.op === "add-entry") {
+    if (change.entry.key_exchange.inference || change.entry.signatures.inference) {
+      throw new Error("New entries cannot include dependency inference provenance")
+    }
     if (text !== undefined) return { state: "exists" }
     const rendered = renderNewEntry(change.entry, change.body)
     const entry = validateEntry(rendered, change)
@@ -281,5 +289,6 @@ export function applyChange(text: string | undefined, change: Change,
     return { state: "changed", text: rendered, entry }
   }
   if (text === undefined) throw new Error("Entry does not exist")
-  return patchEntry(text, change, allowPendingSetup, additionalStatusNote)
+  return patchEntry(text, change, allowPendingSetup, additionalStatusNote,
+    validatedInference && change.method === DEPENDENCY_INFERENCE_METHOD)
 }

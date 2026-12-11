@@ -3,7 +3,7 @@ import { lstatSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSy
 import { dirname, join } from "node:path"
 import { dependencyIndex } from "../../../scripts/dependencies"
 import { duplicateProblems } from "../../../scripts/duplicates"
-import { appendFlags, flagIdentity, latestFlags, parseFlags, type FlagRecord } from "../../../scripts/flags"
+import { appendFlags, DEPENDENCY_INFERENCE_METHOD, DEPENDENCY_INFERENCE_SIGNAL, flagIdentity, latestFlags, parseFlags, type FlagRecord } from "../../../scripts/flags"
 import { entryKey, loadMarkdownCatalog, parseCatalogItem, validateRelationships } from "../../../scripts/markdown"
 import { calendarDate, utcTimestamp, type Entry } from "../../../scripts/schema"
 import { appendChangelog, changelogLine } from "./core/changelog"
@@ -12,6 +12,7 @@ import { entryIdentities } from "./core/map"
 import { applyChange, isAgent, readChange } from "./core/patch"
 import { revocation } from "./core/revoke"
 import type { CatalogInput, Change, FlagChange, RevokeChange } from "./core/types"
+import { isInferenceChange, requireInferenceBatch } from "./inference-local"
 
 export function readCatalog(root: string, allowPendingSetupFor?: ReadonlySet<string> | "scan"): CatalogInput[] {
   const { items, problems } = loadMarkdownCatalog(root, allowPendingSetupFor === "scan" ? { allowPendingSetup: true } : { allowPendingSetupFor })
@@ -30,6 +31,7 @@ type Plan = {
   identities: Set<string>
   flags: Map<string, FlagRecord>
   flagLog: FlagRecord[]
+  validatedInference: boolean
   recordedAt?: string
 }
 
@@ -124,7 +126,7 @@ function applyOne(root: string, date: string, plan: Plan, change: Exclude<Change
   const additionalStatusNote = revoke?.rule === "dev-tool-network" && change.op === "set" && change.changelog?.type === "status"
     ? { ...change.changelog, capability: "signatures" as const } : undefined
   const result = applyChange(staged ? staged.text : before, change,
-    { allowPendingSetup: revoke?.rule === "requires-declared", additionalStatusNote })
+    { allowPendingSetup: revoke?.rule === "requires-declared", additionalStatusNote, validatedInference: plan.validatedInference })
   if (result.state === "removed" && change.op === "remove-entry") {
     if (!previous) throw new Error("Path is not a catalog entry")
     plan.items.delete(path)
@@ -165,7 +167,8 @@ function applyOne(root: string, date: string, plan: Plan, change: Exclude<Change
       plan.identities = identities(plan.items.values())
     }
     if ((change.op === "set" || change.op === "add-entry") && change.changelog) {
-      const method = revoke && `auto-revoke:${revoke.rule}`
+      const method = revoke ? `auto-revoke:${revoke.rule}` :
+        change.method === DEPENDENCY_INFERENCE_METHOD ? change.method : undefined
       const version = change.op === "set" && change.changelog.type === "corrected" &&
         typeof change.fields.latest_known_version === "string" &&
         Object.keys(change.fields).every((key) => /^latest_known_version(?:_source|_checked)?$/.test(key))
@@ -193,6 +196,9 @@ function recordFlag(date: string, plan: Plan, change: FlagChange | RevokeChange,
     const previous = plan.flags.get(change.id)
     if (!previous || previous.key !== key || previous.capability !== capability) throw new Error("Flag does not exist for this capability")
     if (previous.state !== "open") return "unchanged"
+    if (previous.signal === DEPENDENCY_INFERENCE_SIGNAL && !plan.validatedInference) {
+      throw new Error("Dependency inference flags must be resolved by reconciliation")
+    }
     record = { ...previous, state: change.state, evidence, method: change.method, reason: change.reason }
   } else {
     const { flag } = change
@@ -238,6 +244,14 @@ export function applyJsonl(root: string, text: string, { date, dryRun, recordedA
   const flagPath = "flags.jsonl"
   const oldFlags = readTarget(root, flagPath)
   const flags = parseFlags(oldFlags ?? "")
+  const proposed = records.flatMap(({ change }) => change ? [change] : [])
+  const validatedInference = proposed.some(isInferenceChange)
+  if (validatedInference) {
+    if (proposed.length !== records.length || !proposed.every(isInferenceChange)) {
+      throw new Error("Dependency inference must be applied as its own complete batch")
+    }
+    requireInferenceBatch(catalog, date, flags, proposed, (path) => readTarget(root, path))
+  }
   const candidates = records.flatMap(({ change }) => change?.op === "revoke" ? [change] : [])
   const registry = candidates.some(({ rule }) => rule === "first-party-table") ? readTarget(root, "signals.json") : undefined
   const signals: unknown = registry === undefined ? [] : JSON.parse(registry)
@@ -246,7 +260,7 @@ export function applyJsonl(root: string, text: string, { date, dryRun, recordedA
 
   function buildPlan(validateCatalog: boolean) {
     const plan: Plan = { items: new Map(catalog.map((item) => [item.path, item])), removed: new Map(), files: new Map(), log: [],
-      identities: identities(catalog), flags: latestFlags(flags), flagLog: [], recordedAt }
+      identities: identities(catalog), flags: latestFlags(flags), flagLog: [], recordedAt, validatedInference }
     const results: ReportLine[] = records.map(({ line, change, reason }) => {
       if (!change) return { line, path: "", status: "skipped", reason }
       const report = { line, path: change.path, ...(isAgent(change.method) ? { review: true as const } : {}) }
@@ -286,6 +300,10 @@ export function applyJsonl(root: string, text: string, { date, dryRun, recordedA
   if (removedDependency(plan.items.values(), plan.removed.values()) || catalogProblems(root, plan.items.values()).length) {
     ({ plan, results } = buildPlan(true))
   }
+  if (validatedInference && results.some(({ status }) => status !== "applied")) {
+    throw new Error(`Dependency inference batch rejected: ${results.filter(({ status }) => status !== "applied")
+      .map(({ path, reason }) => `${path}: ${reason}`).join("; ")}`)
+  }
   const changelog = "changelog.jsonl"
   if (plan.log.length) {
     const before = readTarget(root, changelog)
@@ -294,6 +312,12 @@ export function applyJsonl(root: string, text: string, { date, dryRun, recordedA
   }
   const nextFlags = appendFlags(oldFlags ?? "", plan.flagLog)
   if (nextFlags !== (oldFlags ?? "")) plan.files.set(flagPath, { before: oldFlags, text: nextFlags })
-  if (!dryRun) commitFiles(root, plan.files)
+  if (!dryRun) {
+    if (validatedInference) {
+      requireInferenceBatch(readCatalog(root), date, parseFlags(readTarget(root, flagPath) ?? ""), proposed,
+        (path) => readTarget(root, path))
+    }
+    commitFiles(root, plan.files)
+  }
   return { dry_run: dryRun, files: [...plan.files.keys()].sort(), results }
 }

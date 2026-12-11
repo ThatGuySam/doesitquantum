@@ -1,5 +1,5 @@
 import { catalogKey } from "./product"
-import { calendarDate, httpsUrl, isRecord, isStatus, nonEmpty, utcTimestamp, type Status } from "./schema"
+import { calendarDate, httpsUrl, isRecord, isStatus, nonEmpty, sameValue, utcTimestamp, type Entry, type Status } from "./schema"
 
 const kinds = [
   "quote-missing", "source-unreachable", "vendor-table-contradicts", "handshake-contradicts",
@@ -7,6 +7,8 @@ const kinds = [
 ] as const
 const severities = ["info", "review", "revoke-candidate"] as const
 const states = ["open", "resolved", "dismissed", "revoked"] as const
+export const DEPENDENCY_INFERENCE_METHOD = "infer:dependency-default"
+export const DEPENDENCY_INFERENCE_SIGNAL = "dependency-default-v1"
 
 export interface FlagDetails {
   kind: (typeof kinds)[number]
@@ -57,7 +59,9 @@ function isFlagRecord(value: unknown): value is FlagRecord {
       (receipt.sha256 === undefined || (typeof receipt.sha256 === "string" && /^[a-f0-9]{64}$/.test(receipt.sha256))))) return false
   if (value.state === "revoked") return isStatus(value.from) && isStatus(value.to) && value.from !== value.to
   if (value.state === "resolved" || value.state === "dismissed") {
-    return nonEmpty(value.reason) && !/[\r\n]/.test(value.reason) && /^agent:\s*\S/.test(value.method)
+    return nonEmpty(value.reason) && !/[\r\n]/.test(value.reason) &&
+      (/^agent:\s*\S/.test(value.method) || (value.state === "resolved" &&
+        value.signal === DEPENDENCY_INFERENCE_SIGNAL && value.method === DEPENDENCY_INFERENCE_METHOD))
   }
   return true
 }
@@ -80,6 +84,33 @@ export function openFlags(records: Iterable<FlagRecord>): ReadonlyMap<string, Fl
 }
 
 export type OpenFlagIndex = ReturnType<typeof openFlags>
+
+export function activeFlagForEntry(flag: FlagRecord, entry: Entry): boolean {
+  if (flag.state !== "open") return false
+  if (flag.signal !== DEPENDENCY_INFERENCE_SIGNAL) return true
+  if (flag.kind !== "classification-changed" || flag.key !== `${entry.ecosystem}/${entry.id}`) return false
+  const current = entry[flag.capability]
+  if (current.status !== "not-pq" || !current.inference) return false
+  try {
+    const snapshot: unknown = JSON.parse(flag.observed)
+    return isRecord(snapshot) && snapshot.scope === current.inference.scope && snapshot.target === current.inference.target &&
+      sameValue(snapshot.written, current)
+  } catch {
+    return false
+  }
+}
+
+export function reviewInference(entry: Entry, flags: readonly FlagRecord[]): Entry {
+  const reviewed = { ...entry }
+  for (const capability of ["key_exchange", "signatures"] as const) {
+    if (entry[capability].inference && !flags.some((flag) => flag.capability === capability &&
+      flag.signal === DEPENDENCY_INFERENCE_SIGNAL && activeFlagForEntry(flag, entry))) {
+      const { inference: _stale, ...remaining } = entry[capability]
+      reviewed[capability] = remaining
+    }
+  }
+  return reviewed
+}
 
 export function flagMark(flags: readonly FlagRecord[] | undefined): string {
   return flags?.some(({ severity }) => severity !== "info") ? " ⚑" : ""

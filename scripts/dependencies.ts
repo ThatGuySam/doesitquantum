@@ -13,16 +13,13 @@ function hasObservedBasis(edge: DirectDependency): boolean {
   return !edge.relationship && (edge.basis === undefined || edge.basis === "declared" || edge.basis === "bundled-observed")
 }
 
+function routeKeys(entry: Entry) {
+  return [`${entry.ecosystem}/${entry.id}`, ...(entry.aliases ?? []),
+    ...(entry.versions ?? []).flatMap(({ registry }) => registry ? [registry] : [])]
+}
+
 function dependencyRoutes(entries: Entry[]): Map<string, Entry> {
-  const byKey = new Map<string, Entry>()
-  for (const entry of entries) {
-    byKey.set(`${entry.ecosystem}/${entry.id}`, entry)
-    for (const key of entry.aliases ?? []) byKey.set(key, entry)
-    for (const version of entry.versions ?? []) {
-      if (version.registry) byKey.set(version.registry, entry)
-    }
-  }
-  return byKey
+  return new Map(entries.flatMap((entry) => routeKeys(entry).map((key) => [key, entry])))
 }
 
 function registryCoordinates(entries: Entry[]): Map<string, Entry> {
@@ -33,8 +30,15 @@ function registryCoordinates(entries: Entry[]): Map<string, Entry> {
   return byCoordinate
 }
 
-export function dependencyIndex(entries: Entry[]): Map<string, Entry> {
-  return new Map([...dependencyRoutes(entries), ...registryCoordinates(entries)])
+export function dependencyIndex(entries: Entry[], { unambiguous = false } = {}): Map<string, Entry> {
+  if (!unambiguous) return new Map([...dependencyRoutes(entries), ...registryCoordinates(entries)])
+  const owners = new Map<string, Set<Entry>>()
+  for (const entry of entries) for (const key of [...routeKeys(entry), ...(entry.registry ? [entry.registry] : [])]) {
+    const group = owners.get(key) ?? new Set()
+    group.add(entry)
+    owners.set(key, group)
+  }
+  return new Map([...owners].flatMap(([key, group]) => group.size === 1 ? [[key, [...group][0]!]] : []))
 }
 
 export function dependencySummary(entry: Entry, byKey: ReadonlyMap<string, Entry>): {

@@ -5,7 +5,7 @@ import { resolve } from "node:path"
 import { as_of, publicEntry } from "../../../scripts/as-of"
 import { dependencyIndex, dependencySummary } from "../../../scripts/dependencies"
 import { entryKey } from "../../../scripts/entry-text"
-import type { OpenFlagIndex } from "../../../scripts/flags"
+import { activeFlagForEntry, reviewInference, type OpenFlagIndex } from "../../../scripts/flags"
 import { dependencyPhase, NETWORK_PHASE_LABEL, NETWORK_PHASES } from "../../../scripts/product"
 import { loadEntries } from "./data"
 import { runObserve } from "./observe"
@@ -55,7 +55,9 @@ function splitHost(target: string, fallbackPort: number): { host: string; port: 
   return { host, port }
 }
 
-export function describe(entry: Entry, byKey: ReadonlyMap<string, Entry>, flags?: OpenFlagIndex): string {
+export function describe(raw: Entry, byKey: ReadonlyMap<string, Entry>, flags?: OpenFlagIndex): string {
+  const openFlags = (flags?.get(entryKey(raw)) ?? []).filter((flag) => activeFlagForEntry(flag, raw))
+  const entry = flags ? reviewInference(raw, openFlags) : raw
   const algorithmEntry = entry.kind === "algorithm"
   const { status, fullyPostQuantum, keyExchange, signatures } = assessEntry(entry, algorithmEntry ? "the standards body" : undefined)
   const basis = entry.dependency_assessment ? "dependencies" :
@@ -67,7 +69,7 @@ export function describe(entry: Entry, byKey: ReadonlyMap<string, Entry>, flags?
   if (!algorithmEntry) lines.push(`  ${entry.summary}`)
   if (entry.applicability?.value === "not-applicable") lines.push(`  ${entry.applicability.reason}`)
   lines.push(`  ${dependencySummary(entry, byKey).text}`)
-  for (const { kind, severity, opened, summary } of flags?.get(entryKey(entry)) ?? []) {
+  for (const { kind, severity, opened, summary } of openFlags) {
     lines.push(`  ⚑ ${severity} · ${kind} · ${opened} — ${summary}`)
   }
   const phase = entry.applicability?.value === "applicable" ? entry.applicability.phase : undefined
@@ -80,7 +82,10 @@ export function describe(entry: Entry, byKey: ReadonlyMap<string, Entry>, flags?
       const group = edges.filter((edge) => dependencyPhase(edge) === kind)
       if (!group.length) continue
       lines.push(`    ${kind ? NETWORK_PHASE_LABEL[kind] : "Phase unreviewed"}`)
-      for (const { target, constraint, source } of group) lines.push(`      - ${target} ${constraint} · ${source}`)
+      for (const { target, constraint, source, relationship, scope } of group) {
+        const context = relationship ? ` · ${relationship}${scope && scope !== constraint ? ` · ${scope}` : ""}` : ""
+        lines.push(`      - ${target} ${constraint}${context} · ${source}`)
+      }
     }
     for (const item of assessment?.waiting_on ?? []) lines.push(`    - ${item.target} ${item.constraint} (${item.status}) · ${item.url}`)
   }
