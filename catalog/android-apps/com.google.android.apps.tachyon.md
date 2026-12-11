@@ -5,7 +5,7 @@ description_source: https://support.google.com/meet/answer/12387350
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null
-status_changed: 2026-12-10
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: unreviewed
@@ -26,11 +26,29 @@ vendor: Google LLC
 parent: null
 uses_public_key_crypto: indirect
 key_exchange:
-  status: unknown
+  status: not-pq
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: Inferred from WebRTC DTLS-SRTP (RFC 8827 baseline). Google documents DTLS/SRTP for meeting media. The WebRTC DTLS 1.2 baseline uses classical P-256 ECDHE. Applies to default Android meeting media. Vendor evidence will replace this.
+  sources:
+    - url: https://support.google.com/meet/answer/9852160?hl=en-GB
+      title: Default runtime path
+      accessed: 2026-12-11
+      published: null
+      quote: security standards for Datagram Transport Layer Security (DTLS) and Secure Real-time Transport Protocol (SRTP)
+    - url: https://www.rfc-editor.org/rfc/rfc8827.html#section-6.5
+      title: RFC 8827, WebRTC Security Architecture
+      published: null
+      accessed: 2026-12-11
+      quote: All implementations MUST support DTLS 1.2 with the TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 cipher suite
+  inference:
+    basis: inferred-from-dependency
+    confidence: inferred
+    replaceable: true
+    target: protocol/webrtc-dtls-srtp
+    supplier: WebRTC DTLS-SRTP (RFC 8827 baseline)
+    scope: default Android meeting media
+    binding: RFC 8827 DTLS 1.2 interoperability baseline
 signatures:
   status: unknown
   since_version: null

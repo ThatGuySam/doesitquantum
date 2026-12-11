@@ -5,7 +5,7 @@ description_source: null
 latest_known_version: 0.183.3.0
 latest_known_version_source: https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9P9XG917PWCJ%2C9N74NHXCH1N6%2C9N8CJ4W95TBZ%2C9MVZQVXJBQ9V%2C9NBLGGH4R2R6%2C9P8JQ0JJSTLL%2C9NQXVPNH8400%2C9N95Q1ZZPMH4%2C9PC3H3V7Q9CH%2C9NBLGGH30XJ3&market=US&languages=en-us
 latest_known_version_checked: 2026-12-10
-status_changed: 2026-12-10
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: unreviewed
@@ -25,11 +25,29 @@ vendor: Duck Duck Go, Inc.
 parent: null
 uses_public_key_crypto: indirect
 key_exchange:
-  status: unknown
+  status: not-pq
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: Inferred from WireGuard. DuckDuckGo documents WireGuard for its VPN tunnel. Stock WireGuard uses classical Curve25519 key exchange. Applies to the enabled Windows VPN tunnel. Vendor evidence will replace this.
+  sources:
+    - url: https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/vpn/protocols
+      title: Default runtime path
+      accessed: 2026-12-10
+      published: null
+      quote: DuckDuckGo VPN uses the fast and secure WireGuard protocol.
+    - url: https://www.wireguard.com/protocol/
+      title: Protocol & Cryptography - WireGuard
+      published: null
+      accessed: 2026-12-10
+      quote: Curve25519 for ECDH
+  inference:
+    basis: inferred-from-dependency
+    confidence: inferred
+    replaceable: true
+    target: vpn/wireguard
+    supplier: WireGuard
+    scope: the enabled Windows VPN tunnel
+    binding: stock WireGuard Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s
 signatures:
   status: unknown
   since_version: null

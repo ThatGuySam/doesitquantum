@@ -21,6 +21,8 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-11 | [DuckDuckGo, Duck.ai, &#38; VPN](catalog/desktop-apps/duckduckgo-duck-ai-vpn.md) | Key exchange | ❓ → ❌ | Inferred from WireGuard. DuckDuckGo documents WireGuard for its VPN tunnel. Stock WireGuard uses cl… |
+| 2026-12-11 | [Google Meet for Android](catalog/android-apps/com.google.android.apps.tachyon.md) | Key exchange | ❓ → ❌ | Inferred from WebRTC DTLS-SRTP &#40;RFC 8827 baseline&#41;. Google documents DTLS/SRTP for meeting media. T… |
 | 2026-12-10 | [GitLab GitLab.com hosted Linux CI &#40;Docker image&#41;](catalog/docker-images/gitlab-ci-ruby-3-1.md) | Key exchange | ❓ → 🟠 | The documented Bookworm Ruby build uses the OpenSSL 3.0 library family when the Ruby SSL extension … |
 | 2026-12-10 | [agent-base](catalog/npm/agent-base.md) | Signatures | ❓ → ➖ | The base class delegates socket creation to a subclass or caller-supplied connection function. |
 | 2026-12-10 | [agent-base](catalog/npm/agent-base.md) | Key exchange | ❓ → ➖ | The base class delegates socket creation to a subclass or caller-supplied connection function. |
@@ -34,8 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-10 | [github.com/aws/aws-lambda-go](catalog/go/github.com/aws/aws-lambda-go.md) | Key exchange | ❓ → ➖ | The Go Lambda runtime polls its local Runtime API over plain HTTP within the execution environment. |
 | 2026-12-10 | [xmldsig](catalog/rubygems/xmldsig.md) | Signatures | ❓ → ❌ | xmldsig 0.7.0 documents RSA with SHA-256 for signing and verifying XML with a caller-supplied RSA k… |
 | 2026-12-10 | [Secure Transport](catalog/tool/secure-transport.md) | Signatures | ❓ → ❌ | Apple’s legacy Secure Transport implementation lists ECDHE suites using ECDSA or RSA authentication… |
-| 2026-12-10 | [pycryptodomex](catalog/pypi/pycryptodomex.md) | Signatures | ❓ → ❌ | The library exposes PKCS&#35;1 RSA, ECDSA and EdDSA signature APIs. Applications select the algorithm a… |
-| 2026-12-10 | [oauthlib](catalog/pypi/oauthlib.md) | Signatures | ❓ → ❌ | OAuthlib implements OAuth 1 RSA request signing via PKCS&#35;1 v1.5. The application chooses the OAuth … |
 
 <!-- END GENERATED: recent -->
 
