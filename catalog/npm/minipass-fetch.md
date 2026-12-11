@@ -2,9 +2,9 @@
 schema_version: 3
 description: Minipass fetch uses Node.js HTTP and HTTPS client APIs.
 description_source: https://raw.githubusercontent.com/npm/minipass-fetch/main/lib/index.js
-latest_known_version: null
-latest_known_version_source: null
-latest_known_version_checked: null
+latest_known_version: "6.0.1"
+latest_known_version_source: https://registry.npmjs.org/minipass-fetch/latest
+latest_known_version_checked: 2026-12-11
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -30,6 +30,11 @@ key_exchange:
       published: null
       accessed: 2026-12-10
       quote: const https = require('https')
+    - url: https://registry.npmjs.org/minipass-fetch/6.0.1
+      title: "Minipass fetch 6.0.1 registry record"
+      published: null
+      accessed: "2026-12-11"
+      quote: "\"version\":\"6.0.1\""
 signatures:
   status: unknown
   algorithm: null
@@ -42,7 +47,7 @@ signatures:
       accessed: 2026-12-10
       quote: const https = require('https')
 summary: Minipass fetch uses Node.js HTTP and HTTPS client APIs.
-last_verified: 2026-12-10
+last_verified: 2026-12-11
 confidence: primary
 dependencies:
   - target: runtime/nodejs
