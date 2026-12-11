@@ -21,6 +21,8 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-11 | [Rustls with ring](catalog/tool/rustls-ring.md) | Signatures | ❓ → ❌ | Rustls 0.23.48 deprecates its ring provider because it does not support post-quantum algorithms. |
+| 2026-12-11 | [Rustls with ring](catalog/tool/rustls-ring.md) | Key exchange | ❓ → ❌ | Rustls 0.23.48 deprecates its ring provider because it does not support post-quantum algorithms. |
 | 2026-12-11 | [Microsoft Teams for Android](catalog/android-apps/com.microsoft.teams.md) | Key exchange | ❌ → ❓ | Restored the previous assessment. Microsoft publishes SlimCore releases alongside Teams for Android… |
 | 2026-12-11 | [Google Gemini for Android](catalog/android-apps/com.google.android.apps.bard.md) | Key exchange | ❌ → ❓ | Restored the previous assessment. Google reports production post-quantum protection for traffic to … |
 | 2026-12-11 | [Google Authenticator for Android](catalog/android-apps/com.google.android.apps.authenticator2.md) | Key exchange | ❌ → ❓ | Restored the previous assessment. Google reports production post-quantum protection for traffic to … |
@@ -34,8 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-11 | [T-Life for Android](catalog/android-apps/com.tmobile.tuesdays.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
 | 2026-12-11 | [Cash App for Android](catalog/android-apps/com.squareup.cash.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
 | 2026-12-11 | [Shop for Android](catalog/android-apps/com.shopify.arrive.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
-| 2026-12-11 | [Roku App &#40;Official&#41;](catalog/android-apps/com.roku.web.trc.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
-| 2026-12-11 | [Roku Remote &#40;Official&#41;](catalog/android-apps/com.roku.remote.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
 
 <!-- END GENERATED: recent -->
 
@@ -237,7 +237,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [node &#40;Docker image&#41;](catalog/docker-images/node.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [Node XML Crypto](catalog/npm/xml-crypto.md) | ❌ | ➖ | ❌ | XML Crypto implements XML digital signatures for Node.js. |
 | [json-jwt](catalog/rubygems/json-jwt.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [Rustls with ring](catalog/tool/rustls-ring.md) | ❓ | ❓ | ❓ | The Rustls ring provider uses the ring cryptography crate f… |
+| [Rustls with ring](catalog/tool/rustls-ring.md) | ❌ | ❌ | ❌ | Rustls 0.23.48 deprecates its ring provider because it does… |
 | [github.com/go-git/go-git/v5](catalog/go/github.com/go-git/go-git/v5.md) | ❓ | ❓ | ❓ | The package clones and pushes repositories over HTTPS, SSH … |
 | [Deno](catalog/runtime/deno.md) | 🟠 | 🟠 | ❓ | Check Deno’s enabled rustls features and effective provider. |
 | [Erlang/OTP &#40;TLS and SSH&#41;](catalog/runtime/erlang-otp.md) | ✅ | ✅ | 🔶 | OTP 29 prefers hybrid key exchange for TLS and SSH connecti… |
