@@ -2,9 +2,9 @@
 schema_version: 3
 description: The Tokio Rustls ring feature enables the ring provider in Rustls.
 description_source: https://raw.githubusercontent.com/rustls/tokio-rustls/v/0.26.4/Cargo.toml
-latest_known_version: null
-latest_known_version_source: null
-latest_known_version_checked: null
+latest_known_version: "0.26.6"
+latest_known_version_source: https://crates.io/api/v1/crates/tokio-rustls
+latest_known_version_checked: 2026-12-11
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -29,6 +29,11 @@ key_exchange:
       published: null
       accessed: 2026-12-10
       quote: ring = ["rustls/ring"]
+    - url: https://raw.githubusercontent.com/rustls/tokio-rustls/v/0.26.6/Cargo.toml
+      title: "Tokio Rustls 0.26.6 ring feature manifest"
+      published: null
+      accessed: "2026-12-11"
+      quote: "ring = [\"rustls/ring\"]"
 signatures:
   status: unknown
   since_version: null
@@ -41,7 +46,7 @@ signatures:
       accessed: 2026-12-10
       quote: ring = ["rustls/ring"]
 summary: The Tokio Rustls ring feature enables the ring provider in Rustls.
-last_verified: 2026-12-10
+last_verified: 2026-12-11
 confidence: primary
 upstream_url: https://raw.githubusercontent.com/rustls/tokio-rustls/v/0.26.4/Cargo.toml
 dependencies:
