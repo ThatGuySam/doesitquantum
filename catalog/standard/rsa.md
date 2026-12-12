@@ -40,7 +40,7 @@ signatures:
       accessed: '2026-12-05'
       quote: vulnerable to Shor’s Algorithm
 summary: This algorithm does not support post-quantum encryption or signatures.
-last_verified: '2026-12-09'
+last_verified: '2026-12-12'
 confidence: primary
 description: A public-key algorithm based on integer factorization for encryption and digital signatures.
 description_source: https://www.rfc-editor.org/rfc/rfc8017.html#section-6
