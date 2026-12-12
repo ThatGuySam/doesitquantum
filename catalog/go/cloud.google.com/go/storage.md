@@ -42,7 +42,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Google Cloud Client Libraries for Go."
 summary: "Check Go net/http or gRPC TLS for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-12"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
