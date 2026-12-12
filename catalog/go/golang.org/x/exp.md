@@ -2,9 +2,9 @@
 schema_version: 3
 description: "Warning: Packages here are experimental and unreliable."
 description_source: https://pkg.go.dev/golang.org/x/exp
-latest_known_version: v0.0.0-20261206190424-7640f1e0f9bf
+latest_known_version: "v0.0.0-20261211212107-2c960c75c82f"
 latest_known_version_source: https://proxy.golang.org/golang.org/x/exp/@latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-12
 status_changed: 2026-12-04
 applicability:
   value: applicable
@@ -51,6 +51,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "[mirror] Experimental and deprecated packages"
+    - url: https://proxy.golang.org/golang.org/x/exp/@v/v0.0.0-20261211212107-2c960c75c82f.info
+      title: "Go module proxy record for golang.org/x/exp"
+      published: null
+      accessed: "2026-12-12"
+      quote: "\"Version\":\"v0.0.0-20261211212107-2c960c75c82f\""
 signatures:
   status: "not-applicable"
   since_version: null
@@ -63,7 +68,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "[mirror] Experimental and deprecated packages"
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: "2026-12-12"
 confidence: "primary"
 ---
 
