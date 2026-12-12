@@ -2,9 +2,9 @@
 schema_version: 3
 description: The AWS SDK CRT signer delegates SigV4a signing to the AWS Common Runtime through its loader.
 description_source: https://raw.githubusercontent.com/aws/aws-sdk-js-v3/v3.1188.0/packages/signature-v4-crt/src/CrtSignerV4.ts
-latest_known_version: 3.1188.0
-latest_known_version_source: https://registry.npmjs.org/@aws-sdk%2Fsignature-v4-crt/3.1188.0
-latest_known_version_checked: 2026-12-10
+latest_known_version: "3.1189.0"
+latest_known_version_source: https://registry.npmjs.org/@aws-sdk%2Fsignature-v4-crt/latest
+latest_known_version_checked: 2026-12-12
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -30,6 +30,11 @@ key_exchange:
       published: null
       accessed: 2026-12-10
       quote: import { auth as crtAuth, http as crtHttp, io as crtIO } from "@aws-sdk/crt-loader";
+    - url: https://registry.npmjs.org/@aws-sdk%2Fsignature-v4-crt/3.1189.0
+      title: "AWS SDK CRT signer 3.1189.0 npm record"
+      published: null
+      accessed: "2026-12-12"
+      quote: "\"version\":\"3.1189.0\""
 signatures:
   status: unknown
   since_version: null
@@ -47,7 +52,7 @@ signatures:
       accessed: 2026-12-10
       quote: return await crtAuth.aws_sign_request(request, crtConfig);
 summary: The AWS SDK CRT signer delegates SigV4a signing to the AWS Common Runtime through its loader.
-last_verified: 2026-12-10
+last_verified: 2026-12-12
 confidence: primary
 upstream_url: https://raw.githubusercontent.com/aws/aws-sdk-js-v3/v3.1188.0/packages/signature-v4-crt/src/CrtSignerV4.ts
 dependencies:
