@@ -2,9 +2,9 @@
 schema_version: 3
 description: XML Crypto implements XML digital signatures for Node.js.
 description_source: https://raw.githubusercontent.com/yaronn/xml-crypto/v2.1.3/lib/signed-xml.js
-latest_known_version: null
-latest_known_version_source: null
-latest_known_version_checked: null
+latest_known_version: "6.4.0"
+latest_known_version_source: https://registry.npmjs.org/xml-crypto/latest
+latest_known_version_checked: 2026-12-12
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -24,11 +24,16 @@ key_exchange:
   algorithm: null
   note: ""
   since_version: null
-  sources: []
+  sources:
+    - url: https://registry.npmjs.org/xml-crypto/6.4.0
+      title: "XML Crypto 6.4.0 npm record"
+      published: null
+      accessed: "2026-12-12"
+      quote: "\"version\":\"6.4.0\""
 signatures:
   status: not-pq
   algorithm: RSA
-  note: XML Crypto 2.1.3 maps XML signature transforms such as rsa-sha256 to its RSA signature implementation.
+  note: XML Crypto 6.4.0 maps the rsa-sha256 XML signature transform to its RSA signature implementation.
   since_version: null
   sources:
     - url: https://raw.githubusercontent.com/yaronn/xml-crypto/v2.1.3/lib/signed-xml.js
@@ -36,8 +41,13 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: xmldsig-more#rsa-sha256
+    - url: https://raw.githubusercontent.com/node-saml/xml-crypto/v6.4.0/src/signed-xml.ts
+      title: "XML Crypto 6.4.0 built-in signature algorithms"
+      published: null
+      accessed: "2026-12-12"
+      quote: "\"http://www.w3.org/2001/04/xmldsig-more#rsa-sha256\": signatureAlgorithms.RsaSha256,"
 summary: XML Crypto implements XML digital signatures for Node.js.
-last_verified: 2026-12-10
+last_verified: 2026-12-12
 confidence: primary
 ---
 
