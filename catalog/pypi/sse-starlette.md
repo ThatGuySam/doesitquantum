@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: The package serves event streams through Starlette and an ASGI server.
-last_verified: 2026-12-09
+last_verified: 2026-12-12
 confidence: unverified
 upstream_url: https://github.com/sysid/sse-starlette
 dependencies:
