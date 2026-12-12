@@ -24,7 +24,12 @@ key_exchange:
   since_version: null
   algorithm: null
   note: ""
-  sources: []
+  sources:
+    - url: https://github.com/browserslist/update-db
+      title: "Browserslist update-db repository"
+      published: null
+      accessed: "2026-12-12"
+      quote: "CLI tool to update caniuse-lite to refresh target browsers from Browserslist config"
 signatures:
   status: unknown
   since_version: null
@@ -32,9 +37,9 @@ signatures:
   note: ""
   sources: []
 summary: The tool uses a package manager to download updated caniuse-lite data from the registry.
-last_verified: 2026-12-09
+last_verified: 2026-12-12
 confidence: unverified
-upstream_url: https://github.com/browserslist/update-db.git
+upstream_url: https://github.com/browserslist/update-db
 dependencies:
   - target: npm/browserslist
     constraint: ">= 4.21.0"
