@@ -2,9 +2,9 @@
 schema_version: 3
 description: Package credentials provides types for retrieving credentials from credentials sources.
 description_source: https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/credentials
-latest_known_version: v1.21.10
+latest_known_version: "v1.21.11"
 latest_known_version_source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-12
 status_changed: 2026-12-09
 applicability:
   value: applicable
@@ -24,7 +24,12 @@ key_exchange:
   since_version: null
   algorithm: null
   note: ""
-  sources: []
+  sources:
+    - url: https://raw.githubusercontent.com/aws/aws-sdk-go-v2/main/credentials/CHANGELOG.md
+      title: "AWS SDK for Go v2 credentials changelog"
+      published: null
+      accessed: "2026-12-12"
+      quote: "v1.21.11 (2026-12-10)"
 signatures:
   status: unknown
   since_version: null
@@ -32,7 +37,7 @@ signatures:
   note: ""
   sources: []
 summary: The manifest declares github.com/aws/aws-sdk-go-v2, a networking dependency that can perform requests when used.
-last_verified: 2026-12-09
+last_verified: 2026-12-12
 confidence: unverified
 upstream_url: https://github.com/aws/aws-sdk-go-v2
 dependencies:
