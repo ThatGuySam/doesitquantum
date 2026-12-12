@@ -2,9 +2,9 @@
 schema_version: 3
 description: libssh2 implements an SSH client in C.
 description_source: https://raw.githubusercontent.com/libssh2/libssh2/libssh2-1.11.1/src/kex.c
-latest_known_version: null
-latest_known_version_source: null
-latest_known_version_checked: null
+latest_known_version: "1.11.1"
+latest_known_version_source: https://libssh2.org/
+latest_known_version_checked: 2026-12-12
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -21,7 +21,7 @@ uses_public_key_crypto: yes
 key_exchange:
   status: not-pq
   algorithm: X25519, ECDH, FFDHE
-  note: libssh2 1.11.1 advertises X25519, NIST-curve ECDH and finite-field DH entries in its SSH key exchange list. Availability depends on the crypto backend; caller preferences can reorder or restrict the list.
+  note: libssh2 1.11.1 advertises X25519, NIST-curve ECDH and finite-field DH entries in its SSH key exchange list. Availability depends on the crypto backend; caller preferences can reorder or restrict the list. The upstream 1.11.2 development changelog lists hybrid ML-KEM key exchange with OpenSSL 3.5.
   since_version: null
   sources:
     - url: https://raw.githubusercontent.com/libssh2/libssh2/libssh2-1.11.1/src/kex.c
@@ -39,6 +39,16 @@ key_exchange:
       published: null
       accessed: 2026-12-10
       quote: diffie-hellman-group14-sha256
+    - url: https://libssh2.org/
+      title: "libssh2 stable download"
+      published: null
+      accessed: "2026-12-12"
+      quote: "libssh2 1.11.1, released on 2024-10-16."
+    - url: https://raw.githubusercontent.com/libssh2/libssh2/master/RELEASE-NOTES
+      title: "libssh2 1.11.2 development changelog"
+      published: null
+      accessed: "2026-12-12"
+      quote: "add hybrid ML-KEM KEX algorithms support with OpenSSL 3.5"
 signatures:
   status: not-pq
   algorithm: Ed25519, ECDSA, RSA
@@ -61,7 +71,7 @@ signatures:
       accessed: 2026-12-10
       quote: rsa-sha2-256
 summary: libssh2 implements an SSH client in C.
-last_verified: 2026-12-10
+last_verified: 2026-12-12
 confidence: primary
 ---
 
