@@ -2,9 +2,9 @@
 schema_version: 3
 description: Electron uses Chromium networking for electron.net and renderer HTTPS requests.
 description_source: https://www.electronjs.org/docs/latest/api/net
-latest_known_version: null
-latest_known_version_source: null
-latest_known_version_checked: null
+latest_known_version: "45.7.0"
+latest_known_version_source: https://github.com/electron/electron/releases/tag/v45.7.0
+latest_known_version_checked: 2026-12-12
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -29,6 +29,11 @@ key_exchange:
       published: null
       accessed: 2026-12-10
       quote: uses Chromium's native networking library
+    - url: https://github.com/electron/electron/releases/tag/v45.7.0
+      title: "Electron 45.7.0 release notes"
+      published: null
+      accessed: "2026-12-12"
+      quote: "Release Notes for v45.7.0"
 signatures:
   status: unknown
   algorithm: null
@@ -41,7 +46,7 @@ signatures:
       accessed: 2026-12-10
       quote: uses Chromium's native networking library
 summary: Electron uses Chromium networking for electron.net and renderer HTTPS requests.
-last_verified: 2026-12-10
+last_verified: 2026-12-12
 confidence: primary
 dependencies:
   - target: tool/chromium
