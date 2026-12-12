@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: The module provides Google Cloud clients and integration helpers that use HTTP or gRPC.
-last_verified: 2026-12-09
+last_verified: 2026-12-12
 confidence: unverified
 upstream_url: https://github.com/googleapis/google-cloud-go
 dependencies:
