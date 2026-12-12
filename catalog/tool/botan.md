@@ -45,7 +45,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Add support for FIPS 204 ML-DSA"
-summary: "Botan enables hybrid key exchange in its default TLS client and server policy. Applications can also use its post-quantum signature APIs."
+summary: Botan 3.7+ enables hybrid ML-KEM TLS key exchange by default with compatible peers and policy. Its 3.6+ ML-DSA and SLH-DSA signature APIs require explicit algorithm and key selection. They do not imply TLS authentication.
 last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
@@ -156,7 +156,7 @@ dependencies:
     basis: declared
 ---
 
-Botan enables hybrid key exchange in its default TLS client and server policy. Applications can also use its post-quantum signature APIs.
+Botan 3.7+ enables hybrid ML-KEM TLS key exchange by default with compatible peers and policy. Its 3.6+ ML-DSA and SLH-DSA signature APIs require explicit algorithm and key selection. They do not imply TLS authentication.
 
 ## Official statements
 

@@ -20,28 +20,42 @@ vendor: "encode"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from Python ssl."
+  note: HTTPCore 1.0.9 creates its default context through Python ssl. The linked OpenSSL build, group policy and HTTPS peer must be identified.
   sources:
-    - url: "https://pypi.org/pypi/httpcore/json"
-      title: "PyPI publisher metadata for httpcore"
+    - id: search-key-exchange-1
+      url: https://raw.githubusercontent.com/encode/httpcore/1.0.9/httpcore/_ssl.py
+      title: HTTPCore 1.0.9 SSL configuration
       published: null
-      accessed: "2026-12-03"
-      quote: "A minimal low-level HTTP client."
+      accessed: 2026-12-11
+      quote: context = ssl.create_default_context()
+    - id: search-key-exchange-2
+      url: https://docs.python.org/3/library/ssl.html
+      title: Python ssl module documentation
+      published: null
+      accessed: 2026-12-11
+      quote: This module uses the OpenSSL library.
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from Python ssl."
+  note: HTTPCore 1.0.9 creates its default context through Python ssl. The linked OpenSSL build and HTTPS peer certificate must be identified.
   sources:
-    - url: "https://pypi.org/pypi/httpcore/json"
-      title: "PyPI publisher metadata for httpcore"
+    - id: search-signatures-1
+      url: https://raw.githubusercontent.com/encode/httpcore/1.0.9/httpcore/_ssl.py
+      title: HTTPCore 1.0.9 SSL configuration
       published: null
-      accessed: "2026-12-03"
-      quote: "A minimal low-level HTTP client."
-summary: "Check Python ssl for the effective algorithms."
+      accessed: 2026-12-11
+      quote: context = ssl.create_default_context()
+    - id: search-signatures-2
+      url: https://docs.python.org/3/library/ssl.html
+      title: Python ssl module documentation
+      published: null
+      accessed: 2026-12-11
+      quote: This module uses the OpenSSL library.
+summary: HTTPCore 1.0.9 delegates HTTPS to Python’s SSL context. The linked OpenSSL build, configuration and peer determine post-quantum support.
 last_verified: "2026-12-06"
 confidence: "primary"
 headline_scope: tls
@@ -75,7 +89,7 @@ scopes:
     label: Outbound HTTPS client
     operation: tls
     plane: data
-    applies_when: Check Python ssl for the effective algorithms.
+    applies_when: HTTPCore 1.0.9 delegates HTTPS to Python’s SSL context. The linked OpenSSL build, configuration and peer determine post-quantum support.
     roles:
       - client
     role_coverage: complete
@@ -86,12 +100,20 @@ scopes:
       - role: client
         capability: key_exchange
         status: needs-info
-        note: The named provider is Python ssl. Verify the linked OpenSSL version and the chosen SSLContext.
+        note: HTTPCore 1.0.9 creates its default context through Python ssl. The linked OpenSSL build, group policy and HTTPS peer must be identified.
         source_refs:
-          - provider-evidence
+          - search-key-exchange-1
+          - search-key-exchange-2
         basis: primary
         since_version: null
         algorithm: null
+      - role: client
+        capability: signatures
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
+        note: HTTPCore 1.0.9 creates its default context through Python ssl. The linked OpenSSL build and HTTPS peer certificate must be identified.
+        status: unknown
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
@@ -186,4 +208,4 @@ dependencies:
     basis: declared
 ---
 
-Check Python ssl for the effective algorithms.
+HTTPCore 1.0.9 delegates HTTPS to Python’s SSL context. The linked OpenSSL build, configuration and peer determine post-quantum support.

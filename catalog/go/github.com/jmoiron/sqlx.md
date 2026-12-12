@@ -20,28 +20,30 @@ vendor: "jmoiron"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from selected database/sql driver."
+  note: sqlx v1.4.0 wraps database/sql and leaves its underlying interfaces intact. The selected database driver, TLS configuration and server are needed to determine key exchange.
   sources:
-    - url: "https://github.com/jmoiron/sqlx"
-      title: "jmoiron/sqlx repository description"
+    - id: search-20261210-key-exchange-1
+      url: https://raw.githubusercontent.com/jmoiron/sqlx/v1.4.0/README.md
+      title: raw.githubusercontent.com · v1.4.0/README.md
       published: null
-      accessed: "2026-12-03"
-      quote: "general purpose extensions to golang's database/sql"
+      accessed: 2026-12-11
+      quote: all leave the underlying interfaces untouched
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from selected database/sql driver."
+  note: sqlx v1.4.0 leaves the database/sql interfaces intact. The selected driver's TLS backend and the database server certificate chain are needed to determine the handshake signatures.
   sources:
-    - url: "https://github.com/jmoiron/sqlx"
-      title: "jmoiron/sqlx repository description"
+    - id: search-20261210-signatures-1
+      url: https://raw.githubusercontent.com/jmoiron/sqlx/v1.4.0/README.md
+      title: raw.githubusercontent.com · v1.4.0/README.md
       published: null
-      accessed: "2026-12-03"
-      quote: "general purpose extensions to golang's database/sql"
-summary: "Check selected database/sql driver for the effective algorithms."
+      accessed: 2026-12-11
+      quote: all leave the underlying interfaces untouched
+summary: Go sqlx v1.4.0 delegates TLS to the database driver. Hybrid exchange and post-quantum authentication depend on the driver, TLS backend and database server.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -63,7 +65,7 @@ scopes:
     label: TLS database client connection
     operation: tls
     plane: data
-    applies_when: Check selected database/sql driver for the effective algorithms.
+    applies_when: Go sqlx v1.4.0 delegates TLS to the database driver. Hybrid exchange and post-quantum authentication depend on the driver, TLS backend and database server.
     roles:
       - client
     role_coverage: complete
@@ -74,9 +76,21 @@ scopes:
       - role: client
         capability: key_exchange
         status: unknown
-        note: Inherits from selected database/sql driver.
+        note: sqlx v1.4.0 wraps database/sql and leaves its underlying interfaces intact. The selected database driver, TLS configuration and server are needed to determine key exchange.
+        basis: primary
+        since_version: null
+        algorithm: null
         source_refs:
-          - key-exchange-1
+          - search-20261210-key-exchange-1
+      - role: client
+        capability: signatures
+        status: unknown
+        note: sqlx v1.4.0 leaves the database/sql interfaces intact. The selected driver's TLS backend and the database server certificate chain are needed to determine the handshake signatures.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - search-20261210-signatures-1
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -99,4 +113,4 @@ dependencies:
     basis: declared
 ---
 
-Check selected database/sql driver for the effective algorithms.
+Go sqlx v1.4.0 delegates TLS to the database driver. Hybrid exchange and post-quantum authentication depend on the driver, TLS backend and database server.

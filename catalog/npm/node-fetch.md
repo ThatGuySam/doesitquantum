@@ -5,7 +5,7 @@ description_source: https://registry.npmjs.org/node-fetch/latest
 latest_known_version: 3.3.2
 latest_known_version_source: https://registry.npmjs.org/node-fetch/latest
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: dependency
@@ -20,28 +20,56 @@ vendor: "node-fetch"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: pq-opt-in
   since_version: null
-  algorithm: null
-  note: "node-fetch v3.3.2 uses Node.js HTTPS for secure requests. Its negotiated groups and authentication depend on the Node.js runtime and peer."
+  algorithm: X25519MLKEM768
+  note: Run node-fetch v3.3.2 on an official Node.js 22.20 build or equivalent OpenSSL 3.5+ runtime and use HTTPS with a compatible TLS 1.3 peer. The stock HTTPS agent inherits the runtime's group preference. The package also supports Node versions that predate this support.
   sources:
-    - url: "https://raw.githubusercontent.com/node-fetch/node-fetch/v3.3.2/src/index.js"
-      title: "node-fetch v3.3.2 request source"
+    - id: search-20261210-key-exchange-1
+      url: https://raw.githubusercontent.com/node-fetch/node-fetch/v3.3.2/src/index.js
+      title: raw.githubusercontent.com · src/index.js
       published: null
-      accessed: "2026-12-03"
-      quote: "import https from 'node:https';"
+      accessed: 2026-12-11
+      quote: "const send = (parsedURL.protocol === 'https:' ? https : http).request;"
+    - id: search-20261210-key-exchange-2
+      url: https://raw.githubusercontent.com/node-fetch/node-fetch/v3.3.2/README.md
+      title: raw.githubusercontent.com · v3.3.2/README.md
+      published: null
+      accessed: 2026-12-11
+      quote: If no agent is specified, the default agent provided by Node.js is used.
+    - id: search-20261210-key-exchange-3
+      url: https://raw.githubusercontent.com/node-fetch/node-fetch/v3.3.2/package.json
+      title: raw.githubusercontent.com · v3.3.2/package.json
+      published: null
+      accessed: 2026-12-11
+      quote: '"node": "^12.20.0 || ^14.13.1 || >=16.0.0"'
+    - id: search-20261210-key-exchange-4
+      url: https://nodejs.org/en/blog/release/v22.20.0
+      title: nodejs.org · release/v22.20.0
+      published: null
+      accessed: 2026-12-11
+      quote: Node.js now bundles OpenSSL 3.5.2.
+    - id: search-20261210-key-exchange-5
+      url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/NEWS.md
+      title: raw.githubusercontent.com · openssl-3.5.0/NEWS.md
+      published: null
+      accessed: 2026-12-11
+      quote: The default TLS keyshares have been changed to offer X25519MLKEM768
+  requires:
+    - client-upgrade-config
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "node-fetch v3.3.2 uses Node.js HTTPS for secure requests. Its negotiated groups and authentication depend on the Node.js runtime and peer."
+  note: node-fetch delegates HTTPS to Node. The selected agent, Node/OpenSSL configuration and the peer certificate hierarchy are needed to establish the package's effective TLS signature algorithm.
   sources:
-    - url: "https://raw.githubusercontent.com/node-fetch/node-fetch/v3.3.2/src/index.js"
-      title: "node-fetch v3.3.2 request source"
+    - id: search-20261210-signatures-1
+      url: https://raw.githubusercontent.com/node-fetch/node-fetch/v3.3.2/src/index.js
+      title: raw.githubusercontent.com · src/index.js
       published: null
-      accessed: "2026-12-03"
-      quote: "import https from 'node:https';"
-summary: "Check Node.js HTTPS agent for the effective algorithms."
+      accessed: 2026-12-11
+      quote: "const send = (parsedURL.protocol === 'https:' ? https : http).request;"
+summary: node-fetch v3.3.2 can use hybrid HTTPS with a compatible server and Node build using OpenSSL 3.5+. A custom agent can change negotiation.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +97,7 @@ scopes:
     label: Outbound HTTPS client
     operation: tls
     plane: data
-    applies_when: Check Node.js HTTPS agent for the effective algorithms.
+    applies_when: node-fetch v3.3.2 can use hybrid HTTPS with a compatible server and Node build using OpenSSL 3.5+. A custom agent can change negotiation.
     roles:
       - client
     role_coverage: complete
@@ -79,10 +107,26 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: unknown
-        note: node-fetch v3.3.2 uses Node.js HTTPS for secure requests. Its negotiated groups and authentication depend on the Node.js runtime and peer.
+        status: pq-opt-in
+        note: Run node-fetch v3.3.2 on an official Node.js 22.20 build or equivalent OpenSSL 3.5+ runtime and use HTTPS with a compatible TLS 1.3 peer. The stock HTTPS agent inherits the runtime's group preference. The package also supports Node versions that predate this support.
+        basis: primary
+        since_version: null
+        algorithm: X25519MLKEM768
         source_refs:
-          - key-exchange-1
+          - search-20261210-key-exchange-1
+          - search-20261210-key-exchange-2
+          - search-20261210-key-exchange-3
+          - search-20261210-key-exchange-4
+          - search-20261210-key-exchange-5
+      - role: client
+        capability: signatures
+        status: unknown
+        note: node-fetch delegates HTTPS to Node. The selected agent, Node/OpenSSL configuration and the peer certificate hierarchy are needed to establish the package's effective TLS signature algorithm.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - search-20261210-signatures-1
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -97,7 +141,20 @@ scopes:
     role_coverage: partial
     role_source_refs:
       - trace-provider-3
-    claims: []
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-opt-in
+        note: Run node-fetch v3.3.2 on an official Node.js 22.20 build or equivalent OpenSSL 3.5+ runtime and use HTTPS with a compatible TLS 1.3 peer. The stock HTTPS agent inherits the runtime's group preference. The package also supports Node versions that predate this support.
+        basis: primary
+        since_version: null
+        algorithm: X25519MLKEM768
+        source_refs:
+          - search-20261210-key-exchange-1
+          - search-20261210-key-exchange-2
+          - search-20261210-key-exchange-3
+          - search-20261210-key-exchange-4
+          - search-20261210-key-exchange-5
     dependency_review:
       key_exchange: partial
       signatures: partial
@@ -148,4 +205,4 @@ dependencies:
     basis: declared
 ---
 
-Check Node.js HTTPS agent for the effective algorithms.
+node-fetch v3.3.2 can use hybrid HTTPS with a compatible server and Node build using OpenSSL 3.5+. A custom agent can change negotiation.

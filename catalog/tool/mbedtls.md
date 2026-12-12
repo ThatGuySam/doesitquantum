@@ -5,7 +5,7 @@ description_source: https://github.com/Mbed-TLS/mbedtls
 latest_known_version: mbedtls-4.3.0
 latest_known_version_source: https://api.github.com/repos/Mbed-TLS/mbedtls/releases/latest
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: direct
@@ -19,11 +19,21 @@ vendor: "Mbed TLS Project"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "unknown"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "A shipping stock TLS hybrid group was not established from the release changelog."
-  sources: []
+  algorithm: Classical ECDHE or FFDHE
+  note: The tagged Mbed TLS 4.3.0 TLS implementation builds its default group list from classical ECC and FFDHE groups. Its TLS group identifiers and group mappings do not implement an ML-KEM group. This assesses stock TLS builds and excludes application use of other PSA implementations.
+  sources:
+    - url: https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-4.3.0/library/ssl_tls.c
+      title: Mbed TLS 4.3.0 TLS group implementation
+      published: null
+      accessed: 2026-12-11
+      quote: static const uint16_t ssl_preset_default_groups[] = {
+    - url: https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-4.3.0/include/mbedtls/ssl.h
+      title: Mbed TLS 4.3.0 TLS group definitions
+      published: null
+      accessed: 2026-12-11
+      quote: MBEDTLS_SSL_IANA_TLS_GROUP_X25519        0x001D
 signatures:
   status: "pq-opt-in"
   since_version: "3.3.0"
@@ -35,8 +45,8 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Signature verification is production-ready, but generation is for testing purposes only."
-summary: "Distinguish firmware verification from TLS certificate authentication."
-last_verified: "2026-12-09"
+summary: Stock Mbed TLS 4.3.0 uses classical TLS key exchange. Optional LMS signatures verify firmware. They do not provide post-quantum TLS certificate authentication.
+last_verified: 2026-12-11
 confidence: "primary"
 statement_hosts:
   - "raw.githubusercontent.com/mbed-tls"
@@ -55,14 +65,26 @@ statements:
     quote: "Signature verification is production-ready, but generation is for testing purposes only."
     publisher: "Mbed TLS"
     kind: "release-notes"
-headline_scope: code-signing
+headline_scope: stock-tls
 scope_sources:
   - url: https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-4.1.0/ChangeLog
     title: raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-4.1.0/ChangeLog
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Signature verification is production-ready, but generation is for testing purposes only.
     id: signatures-1
+  - id: search-key-exchange-1
+    url: https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-4.3.0/library/ssl_tls.c
+    title: Mbed TLS 4.3.0 TLS group implementation
+    published: null
+    accessed: 2026-12-11
+    quote: static const uint16_t ssl_preset_default_groups[] = {
+  - id: search-key-exchange-2
+    url: https://raw.githubusercontent.com/Mbed-TLS/mbedtls/mbedtls-4.3.0/include/mbedtls/ssl.h
+    title: Mbed TLS 4.3.0 TLS group definitions
+    published: null
+    accessed: 2026-12-11
+    quote: MBEDTLS_SSL_IANA_TLS_GROUP_X25519        0x001D
 scopes:
   - id: code-signing
     label: Mbed TLS LMS firmware verification
@@ -88,10 +110,47 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: stock-tls
+    label: Mbed TLS 4.3.0 key exchange
+    operation: tls
+    plane: data
+    roles:
+      - client
+      - server
+    applies_when: Stock Mbed TLS 4.3.0 uses classical TLS groups. Optional LMS verification checks firmware signatures and does not protect the TLS handshake.
+    role_coverage: complete
+    role_source_refs:
+      - search-key-exchange-1
+      - search-key-exchange-2
+    claims:
+      - role: client
+        capability: key_exchange
+        status: not-pq
+        note: The stock TLS implementation only declares classical elliptic-curve and finite-field groups.
+        basis: primary
+        since_version: null
+        algorithm: Classical ECDHE or FFDHE
+        source_refs:
+          - search-key-exchange-1
+          - search-key-exchange-2
+      - role: server
+        capability: key_exchange
+        status: not-pq
+        note: The stock TLS implementation only declares classical elliptic-curve and finite-field groups.
+        basis: primary
+        since_version: null
+        algorithm: Classical ECDHE or FFDHE
+        source_refs:
+          - search-key-exchange-1
+          - search-key-exchange-2
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 dependencies: []
 ---
 
-Distinguish firmware verification from TLS certificate authentication.
+Stock Mbed TLS 4.3.0 uses classical TLS key exchange. Optional LMS signatures verify firmware. They do not provide post-quantum TLS certificate authentication.
 
 ## Official statements
 

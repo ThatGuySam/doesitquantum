@@ -5,7 +5,7 @@ description_source: https://rubygems.org/api/v1/gems/webauthn.json
 latest_known_version: 3.5.2
 latest_known_version_source: https://rubygems.org/api/v1/gems/webauthn.json
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: direct
@@ -67,17 +67,24 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "WebAuthn ruby server library ― Make your application a W3C Web Authentication conformant Relying Party and allow your users to authenticate with"
 signatures:
-  status: "unknown"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "Check WebAuthn and COSE signatures."
+  algorithm: ES256, PS256, RS256
+  note: The Ruby relying-party default offers ES256, PS256 and RS256, which are ECDSA or RSA. Its documented supported algorithm list for 3.5.2 does not include a post-quantum signature scheme.
   sources:
-    - url: "https://rubygems.org/api/v1/gems/webauthn.json"
-      title: "RubyGems publisher metadata for webauthn"
+    - id: search-20261210-signatures-1
+      url: https://raw.githubusercontent.com/cedarcode/webauthn-ruby/v3.5.2/README.md
+      title: raw.githubusercontent.com · v3.5.2/README.md
       published: null
-      accessed: "2026-12-03"
-      quote: "WebAuthn ruby server library ― Make your application a W3C Web Authentication conformant Relying Party and allow your users to authenticate with"
-summary: "Check WebAuthn and COSE signatures where this dependency is used."
+      accessed: 2026-12-11
+      quote: 'Default: ["ES256", "PS256", "RS256"]'
+    - id: search-20261210-signatures-2
+      url: https://raw.githubusercontent.com/cedarcode/webauthn-ruby/v3.5.2/README.md
+      title: raw.githubusercontent.com · v3.5.2/README.md
+      published: null
+      accessed: 2026-12-11
+      quote: 'Possible values: "ES256", "ES384", "ES512", "PS256", "PS384", "PS512", "RS256", "RS384", "RS512", "RS1"'
+summary: The Ruby WebAuthn relying party defaults to classical ECDSA and RSA algorithms for authentication. Key exchange is outside this credential operation.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: webauthn
@@ -105,7 +112,7 @@ scopes:
     label: Ruby WebAuthn relying-party verification
     operation: webauthn
     plane: data
-    applies_when: Check WebAuthn and COSE signatures where this dependency is used.
+    applies_when: The Ruby WebAuthn relying party defaults to classical ECDSA and RSA algorithms for authentication. Key exchange is outside this credential operation.
     roles:
       - server
     role_coverage: complete
@@ -113,7 +120,17 @@ scopes:
       - key-exchange-1
       - signatures-1
       - registry-1
-    claims: []
+    claims:
+      - role: server
+        capability: signatures
+        status: not-pq
+        note: The Ruby relying-party default offers ES256, PS256 and RS256, which are ECDSA or RSA. Its documented supported algorithm list for 3.5.2 does not include a post-quantum signature scheme.
+        basis: primary
+        since_version: null
+        algorithm: ES256, PS256, RS256
+        source_refs:
+          - search-20261210-signatures-1
+          - search-20261210-signatures-2
     dependency_review:
       key_exchange: unreviewed
       signatures: partial
@@ -123,7 +140,7 @@ scopes:
         capability: signatures
         group: openssl
         target: rubygems/openssl
-        version_constraint: '>= 2.2'
+        version_constraint: ">= 2.2"
         applies_when: Check WebAuthn and COSE signatures where this dependency is used.
         feature: Credential signature verification backend
         source_refs:
@@ -134,4 +151,4 @@ scopes:
           note: The 3.5.2 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
-Check WebAuthn and COSE signatures where this dependency is used.
+The Ruby WebAuthn relying party defaults to classical ECDSA and RSA algorithms for authentication. Key exchange is outside this credential operation.

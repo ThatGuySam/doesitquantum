@@ -20,28 +20,54 @@ vendor: "redis"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "The async client uses a Python SSL context for TLS. Its provider, peer and credentials decide which algorithms are used."
+  note: Both redis-py 8.2.0 clients use a Python SSL context for TLS. The linked OpenSSL version and the Redis server's supported groups determine negotiation.
   sources:
-    - url: "https://redis.readthedocs.io/en/stable/_modules/redis/asyncio/connection.html"
-      title: "redis-py async connection source"
+    - id: search-key-exchange-1
+      url: https://raw.githubusercontent.com/redis/redis-py/v8.2.0/redis/asyncio/connection.py
+      title: redis-py 8.2.0 asynchronous TLS context
       published: null
-      accessed: "2026-12-03"
-      quote: "context = ssl.create_default_context()"
+      accessed: 2026-12-11
+      quote: context = ssl.create_default_context()
+    - id: search-key-exchange-2
+      url: https://raw.githubusercontent.com/redis/redis-py/v8.2.0/redis/connection.py
+      title: redis-py 8.2.0 synchronous TLS context
+      published: null
+      accessed: 2026-12-11
+      quote: context = ssl.create_default_context()
+    - id: search-key-exchange-3
+      url: https://docs.python.org/3/library/ssl.html
+      title: Python ssl module documentation
+      published: null
+      accessed: 2026-12-11
+      quote: This module uses the OpenSSL library.
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "The async client uses a Python SSL context for TLS. Its provider, peer and credentials decide which algorithms are used."
+  note: Both redis-py 8.2.0 clients use Python SSL contexts for TLS. The linked OpenSSL build and the Redis server certificate and signature settings determine authentication.
   sources:
-    - url: "https://redis.readthedocs.io/en/stable/_modules/redis/asyncio/connection.html"
-      title: "redis-py async connection source"
+    - id: search-signatures-1
+      url: https://raw.githubusercontent.com/redis/redis-py/v8.2.0/redis/asyncio/connection.py
+      title: redis-py 8.2.0 asynchronous TLS context
       published: null
-      accessed: "2026-12-03"
-      quote: "context = ssl.create_default_context()"
-summary: "Check Python ssl for the effective algorithms."
+      accessed: 2026-12-11
+      quote: context = ssl.create_default_context()
+    - id: search-signatures-2
+      url: https://raw.githubusercontent.com/redis/redis-py/v8.2.0/redis/connection.py
+      title: redis-py 8.2.0 synchronous TLS context
+      published: null
+      accessed: 2026-12-11
+      quote: context = ssl.create_default_context()
+    - id: search-signatures-3
+      url: https://docs.python.org/3/library/ssl.html
+      title: Python ssl module documentation
+      published: null
+      accessed: 2026-12-11
+      quote: This module uses the OpenSSL library.
+summary: redis-py 8.2.0 uses Python SSL contexts for TLS. Post-quantum support depends on the linked OpenSSL build and Redis server.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +95,7 @@ scopes:
     label: MQTT or database client TLS
     operation: tls
     plane: data
-    applies_when: Check Python ssl for the effective algorithms.
+    applies_when: redis-py 8.2.0 uses Python SSL contexts for TLS. Post-quantum support depends on the linked OpenSSL build and Redis server.
     roles:
       - client
     role_coverage: complete
@@ -79,10 +105,20 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: unknown
-        note: The async client uses a Python SSL context for TLS. Its provider, peer and credentials decide which algorithms are used.
         source_refs:
-          - key-exchange-1
+          - search-key-exchange-1
+          - search-key-exchange-2
+          - search-key-exchange-3
+        note: Both redis-py 8.2.0 clients use a Python SSL context for TLS. The linked OpenSSL version and the Redis server's supported groups determine negotiation.
+        status: unknown
+      - role: client
+        capability: signatures
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
+          - search-signatures-3
+        note: Both redis-py 8.2.0 clients use Python SSL contexts for TLS. The linked OpenSSL build and the Redis server certificate and signature settings determine authentication.
+        status: unknown
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -188,4 +224,4 @@ dependencies:
     basis: declared
 ---
 
-Check Python ssl for the effective algorithms.
+redis-py 8.2.0 uses Python SSL contexts for TLS. Post-quantum support depends on the linked OpenSSL build and Redis server.

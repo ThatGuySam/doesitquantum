@@ -5,7 +5,7 @@ description_source: https://pypi.org/pypi/truststore/json
 latest_known_version: 0.10.5
 latest_known_version_source: https://pypi.org/pypi/truststore/json
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: dependency
@@ -20,29 +20,43 @@ vendor: "sethmlarson"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: not-applicable
   since_version: null
   algorithm: null
-  note: "Inherits from system TLS integration or Python ssl context."
+  note: The certificate-trust operation does not exchange keys. When an application uses this context for HTTPS, the underlying Python SSL context performs TLS key exchange.
   sources:
-    - url: "https://pypi.org/pypi/truststore/json"
-      title: "PyPI publisher metadata for truststore"
+    - id: search-key-exchange-1
+      url: https://raw.githubusercontent.com/sethmlarson/truststore/v0.10.5/README.md
+      title: truststore 0.10.5 README
       published: null
-      accessed: "2026-12-03"
-      quote: "Verify certificates using native system trust stores"
+      accessed: 2026-12-11
+      quote: Truststore is a library which exposes native system certificate stores (ie "trust stores") through an `ssl.SSLContext`-like API.
+    - id: search-key-exchange-2
+      url: https://raw.githubusercontent.com/sethmlarson/truststore/v0.10.5/src/truststore/_api.py
+      title: truststore 0.10.5 SSL context
+      published: null
+      accessed: 2026-12-11
+      quote: self._ctx = _original_SSLContext(protocol)
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from system trust stores and TLS certificate verification."
+  note: Truststore uses native system certificate verification via Security on macOS, CryptoAPI on Windows and OpenSSL on Linux. The platform build and the received certificate chain are needed to determine signature support.
   sources:
-    - url: "https://pypi.org/pypi/truststore/json"
-      title: "PyPI publisher metadata for truststore"
+    - id: search-signatures-1
+      url: https://raw.githubusercontent.com/sethmlarson/truststore/v0.10.5/README.md
+      title: truststore 0.10.5 README
       published: null
-      accessed: "2026-12-03"
-      quote: "Verify certificates using native system trust stores"
-summary: "Check system TLS integration or Python ssl context for the effective algorithms."
-last_verified: "2026-12-03"
+      accessed: 2026-12-11
+      quote: Truststore is a library which exposes native system certificate stores (ie "trust stores") through an `ssl.SSLContext`-like API.
+    - id: search-signatures-2
+      url: https://raw.githubusercontent.com/sethmlarson/truststore/v0.10.5/src/truststore/_api.py
+      title: truststore 0.10.5 SSL context
+      published: null
+      accessed: 2026-12-11
+      quote: self._ctx = _original_SSLContext(protocol)
+summary: Truststore supplies native certificate verification for Python SSL contexts. The underlying TLS stack handles key exchange.
+last_verified: 2026-12-11
 confidence: "primary"
 headline_scope: certificate-signing
 scope_sources:
@@ -76,7 +90,24 @@ scopes:
     role_source_refs:
       - key-exchange-1
       - signatures-1
-    claims: []
+    claims:
+      - role: local
+        capability: key_exchange
+        source_refs:
+          - search-key-exchange-1
+          - search-key-exchange-2
+        note: The certificate-trust operation does not exchange keys. When an application uses this context for HTTPS, the underlying Python SSL context performs TLS key exchange.
+        status: not-applicable
+        basis: primary
+        algorithm: null
+        since_version: null
+      - role: local
+        capability: signatures
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
+        note: Truststore uses native system certificate verification via Security on macOS, CryptoAPI on Windows and OpenSSL on Linux. The platform build and the received certificate chain are needed to determine signature support.
+        status: unknown
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -127,4 +158,4 @@ scopes:
 dependencies: []
 ---
 
-Check system TLS integration or Python ssl context for the effective algorithms.
+Truststore supplies native certificate verification for Python SSL contexts. The underlying TLS stack handles key exchange.

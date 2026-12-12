@@ -45,7 +45,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "The server is authenticated with a digital signature based on an RSA, DSA, ECDSA or Ed25519 public-key algorithm."
-summary: "New Tectia Quantum Safe Edition server installations enable hybrid SSH key exchange for clients that prefer a compatible hybrid algorithm."
+summary: Tectia 6.6+ enables hybrid SSH key exchange with a Quantum Safe Edition license and compatible client. Existing custom settings may retain older preferences. Documented host-key signatures remain classical.
 last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
@@ -115,7 +115,7 @@ scopes:
     requirements: []
 ---
 
-New Tectia Quantum Safe Edition server installations enable hybrid SSH key exchange for clients that prefer a compatible hybrid algorithm.
+Tectia 6.6+ enables hybrid SSH key exchange with a Quantum Safe Edition license and compatible client. Existing custom settings may retain older preferences. Documented host-key signatures remain classical.
 
 ## Official statements
 

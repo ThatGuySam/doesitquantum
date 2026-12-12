@@ -5,7 +5,7 @@ description_source: https://github.com/libressl/portable
 latest_known_version: v4.4.1
 latest_known_version_source: https://api.github.com/repos/libressl/portable/releases/latest
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: direct
@@ -35,13 +35,23 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "Support for MLKEM768_X25519 keyshare in TLS."
 signatures:
-  status: "unknown"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "PQ certificate signing or validation in a stable libtls release was not established."
-  sources: []
-summary: "Check whether the application uses libtls or configures libssl directly."
-last_verified: "2026-12-09"
+  algorithm: RSA or ECDSA
+  note: LibreSSL portable 4.4.1’s TLS signature implementation lists RSA and ECDSA for TLS 1.2 and TLS 1.3. The browsable OpenBSD source is identical to the ssl/ssl_sigalgs.c member of that release archive. This assesses libssl/libtls handshake signatures.
+  sources:
+    - url: https://raw.githubusercontent.com/openbsd/src/master/lib/libssl/ssl_sigalgs.c
+      title: OpenBSD libssl signature implementation, RCS revision 1.54
+      published: null
+      accessed: 2026-12-11
+      quote: /* Sigalgs for TLSv1.3, in preference order. */ const uint16_t tls13_sigalgs[] = { SIGALG_RSA_PSS_RSAE_SHA512,
+    - url: https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-4.4.1-relnotes.txt
+      title: LibreSSL 4.4.1 release notes
+      published: null
+      accessed: 2026-12-11
+      quote: Fix TLS interoperability with peers sending more than 32 signature
+summary: LibreSSL 4.4’s libtls prefers hybrid ML-KEM by default. LibreSSL 4.4.1 still uses classical TLS signatures. Applications configuring libssl directly can change group selection.
+last_verified: 2026-12-11
 confidence: "primary"
 statement_hosts:
   - "raw.githubusercontent.com/libressl"
@@ -58,15 +68,27 @@ scope_sources:
   - url: https://raw.githubusercontent.com/libressl/portable/master/ChangeLog
     title: raw.githubusercontent.com/libressl/portable/master/ChangeLog
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Use X25519MLKEM768 as the preferred group for TLSv1.3 connections in libtls.
     id: key-exchange-1
   - url: https://raw.githubusercontent.com/libressl/portable/master/ChangeLog
     title: raw.githubusercontent.com/libressl/portable/master/ChangeLog
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Support for MLKEM768_X25519 keyshare in TLS.
     id: key-exchange-2
+  - id: search-signatures-1
+    url: https://raw.githubusercontent.com/openbsd/src/master/lib/libssl/ssl_sigalgs.c
+    title: OpenBSD libssl signature implementation, RCS revision 1.54
+    published: null
+    accessed: 2026-12-11
+    quote: /* Sigalgs for TLSv1.3, in preference order. */ const uint16_t tls13_sigalgs[] = { SIGALG_RSA_PSS_RSAE_SHA512,
+  - id: search-signatures-2
+    url: https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-4.4.1-relnotes.txt
+    title: LibreSSL 4.4.1 release notes
+    published: null
+    accessed: 2026-12-11
+    quote: Fix TLS interoperability with peers sending more than 32 signature
 scopes:
   - id: tls
     label: LibreSSL 4.4 libtls default groups
@@ -80,6 +102,8 @@ scopes:
     role_source_refs:
       - key-exchange-1
       - key-exchange-2
+      - search-signatures-1
+      - search-signatures-2
     claims:
       - role: client
         capability: key_exchange
@@ -99,6 +123,26 @@ scopes:
         algorithm: null
         source_refs:
           - key-exchange-1
+      - role: client
+        capability: signatures
+        status: not-pq
+        note: LibreSSL portable 4.4.1’s TLS signature implementation lists RSA and ECDSA for TLS 1.2 and TLS 1.3. The browsable OpenBSD source is identical to the ssl/ssl_sigalgs.c member of that release archive. This assesses libssl/libtls handshake signatures.
+        basis: primary
+        since_version: null
+        algorithm: RSA or ECDSA
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
+      - role: server
+        capability: signatures
+        status: not-pq
+        note: LibreSSL portable 4.4.1’s TLS signature implementation lists RSA and ECDSA for TLS 1.2 and TLS 1.3. The browsable OpenBSD source is identical to the ssl/ssl_sigalgs.c member of that release archive. This assesses libssl/libtls handshake signatures.
+        basis: primary
+        since_version: null
+        algorithm: RSA or ECDSA
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -111,7 +155,11 @@ dependencies:
     basis: declared
 ---
 
-Check whether the application uses libtls or configures libssl directly.
+LibreSSL 4.4’s libtls prefers hybrid ML-KEM by default. LibreSSL 4.4.1 still uses classical TLS signatures. Applications configuring libssl directly can change group selection.
+
+## Official statements
+
+- [LibreSSL Portable release notes](<https://raw.githubusercontent.com/libressl/portable/master/ChangeLog>) · read 2026-12-03
 
 ## Official statements
 

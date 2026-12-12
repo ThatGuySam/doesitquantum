@@ -30,12 +30,26 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "Golang supports and prefers PQ TLS as of v1.24"
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "No verified post-quantum signing status for this scope."
-  sources: []
-summary: "Use Go 1.24+, JDK 27+, Node 22.20 or 24.9+ on those release lines, or Python linked to PQ-capable OpenSSL."
+  note: AWS documents hybrid key exchange across Go, Java, Node.js and Python runtime versions. Go 1.27 added TLS 1.3 ML-DSA capability, but the other runtime defaults and AWS endpoint signature policy need separate evidence.
+  sources:
+    - url: https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html
+      title: Enabling hybrid post-quantum TLS - AWS SDKs and ToolsEnabling hybrid post-quantum TLS - AWS SDKs and Tools
+      published: null
+      accessed: 2026-12-11
+    - url: https://go.dev/doc/go1.27
+      title: Go 1.27 Release Notes - The Go Programming Language
+      published: null
+      accessed: 2026-12-11
+      quote: crypto/tls now supports ML-DSA signatures in TLS 1.3
+    - url: https://aws.amazon.com/security/post-quantum-cryptography/
+      title: Post-Quantum Cryptography - Amazon Web Services
+      published: null
+      accessed: 2026-12-11
+      quote: we will upgrade session authentication to use PQC
+summary: AWS SDKs can offer hybrid ML-KEM by default on supported runtimes. The language runtime and service endpoint determine the result. This does not establish post-quantum authentication.
 last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "customer-configured"
@@ -100,7 +114,11 @@ scopes:
           note: The Go runtime supplies the named TLS group. Review the deployed runtime and configuration.
 ---
 
-Use Go 1.24+, JDK 27+, Node 22.20 or 24.9+ on those release lines, or Python linked to PQ-capable OpenSSL.
+AWS SDKs can offer hybrid ML-KEM by default on supported runtimes. The language runtime and service endpoint determine the result. This does not establish post-quantum authentication.
+
+## Official statements
+
+- [Enabling hybrid post-quantum TLS - AWS SDKs and Tools](<https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html>) · read 2026-12-03
 
 ## Official statements
 

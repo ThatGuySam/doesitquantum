@@ -65,7 +65,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,"
-summary: "Check the active providers and group list when an application links to OpenSSL."
+summary: OpenSSL 3.5+ offers hybrid ML-KEM TLS key exchange by default with compatible peers. ML-DSA TLS authentication needs matching keys, certificates and application support. Check active providers and group overrides.
 last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
@@ -172,7 +172,7 @@ dependencies:
     source: https://docs.openssl.org/3.2/man3/SSL_CTX_set1_curves/
 ---
 
-Check the active providers and group list when an application links to OpenSSL.
+OpenSSL 3.5+ offers hybrid ML-KEM TLS key exchange by default with compatible peers. ML-DSA TLS authentication needs matching keys, certificates and application support. Check active providers and group overrides.
 
 ## Official statements
 

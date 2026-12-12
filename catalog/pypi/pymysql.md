@@ -31,17 +31,24 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "def sha2_rsa_encrypt(password, salt, public_key):"
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from Python ssl and its OpenSSL build for server certificates."
+  note: PyMySQL 1.2.4 wraps the database connection with a Python SSL context when TLS is used. The negotiated TLS signature needs the linked OpenSSL build and server certificate. The RSA password-wrapping verdict covers a separate authentication operation.
   sources:
-    - url: "https://pypi.org/pypi/pymysql/json"
-      title: "PyPI publisher metadata for pymysql"
+    - id: search-signatures-1
+      url: https://raw.githubusercontent.com/PyMySQL/PyMySQL/v1.2.4/pymysql/connections.py
+      title: PyMySQL 1.2.4 TLS socket
       published: null
-      accessed: "2026-12-03"
-      quote: "Pure Python MySQL Driver"
-summary: "Review the package’s key exchange and signature paths where it is used."
+      accessed: 2026-12-11
+      quote: self._sock = self.ctx.wrap_socket(self._sock, server_hostname=self.host)
+    - id: search-signatures-2
+      url: https://docs.python.org/3/library/ssl.html
+      title: Python ssl module documentation
+      published: null
+      accessed: 2026-12-11
+      quote: This module uses the OpenSSL library.
+summary: PyMySQL 1.2.4 uses classical RSA for password wrapping. TLS is separate and depends on Python’s SSL context and the database server.
 last_verified: "2026-12-07"
 confidence: "primary"
 headline_scope: database-auth
@@ -133,6 +140,13 @@ scopes:
         basis: primary
         since_version: null
         algorithm: null
+      - role: client
+        capability: signatures
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
+        note: PyMySQL 1.2.4 wraps the database connection with a Python SSL context when TLS is used. The negotiated TLS signature needs the linked OpenSSL build and server certificate. The RSA password-wrapping verdict covers a separate authentication operation.
+        status: unknown
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
@@ -164,4 +178,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+PyMySQL 1.2.4 uses classical RSA for password wrapping. TLS is separate and depends on Python’s SSL context and the database server.

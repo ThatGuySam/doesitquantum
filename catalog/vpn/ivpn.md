@@ -5,7 +5,7 @@ description_source: https://www.ivpn.net/knowledgebase/general/quantum-resistanc
 latest_known_version: 3.16.1 (desktop)
 latest_known_version_source: https://api.github.com/repos/ivpn/desktop-app/releases/latest
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: direct
@@ -30,13 +30,23 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "all IVPN apps provide quantum-resistant WireGuard connections enabled by default."
 signatures:
-  status: "unknown"
+  status: not-applicable
   since_version: null
   algorithm: null
-  note: "The cited documentation establishes key exchange. Evidence for post-quantum signatures is insufficient."
-  sources: []
+  note: IVPN documents WireGuard with an additional KEM-derived preshared key. The WireGuard data tunnel authenticates the Noise handshake with static Diffie–Hellman keys and authenticated encryption, where there is no digital-signature step. The provisioning API and other VPN protocols are separate.
+  sources:
+    - url: https://www.ivpn.net/knowledgebase/general/quantum-resistance-faq/
+      title: IVPN quantum resistance FAQ
+      published: null
+      accessed: 2026-12-11
+      quote: Yes, all IVPN apps provide quantum-resistant WireGuard connections enabled by default.
+    - url: https://www.wireguard.com/protocol/
+      title: WireGuard protocol
+      published: null
+      accessed: 2026-12-11
+      quote: WireGuard uses the Noise_IK handshake from Noise
 summary: "The official IVPN apps automatically exchange a post-quantum preshared key for WireGuard tunnels to IVPN servers."
-last_verified: "2026-12-09"
+last_verified: 2026-12-11
 confidence: "primary"
 statement_hosts:
   - "www.ivpn.net"
@@ -53,9 +63,21 @@ scope_sources:
   - url: https://www.ivpn.net/knowledgebase/general/quantum-resistance-faq/
     title: Quantum Resistance FAQ
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: all IVPN apps provide quantum-resistant WireGuard connections enabled by default.
     id: key-exchange-1
+  - id: search-signatures-1
+    url: https://www.ivpn.net/knowledgebase/general/quantum-resistance-faq/
+    title: IVPN quantum resistance FAQ
+    published: null
+    accessed: 2026-12-11
+    quote: Yes, all IVPN apps provide quantum-resistant WireGuard connections enabled by default.
+  - id: search-signatures-2
+    url: https://www.wireguard.com/protocol/
+    title: WireGuard protocol
+    published: null
+    accessed: 2026-12-11
+    quote: WireGuard uses the Noise_IK handshake from Noise
 scopes:
   - id: vpn
     label: IVPN app-to-relay WireGuard tunnel
@@ -68,6 +90,8 @@ scopes:
     role_coverage: complete
     role_source_refs:
       - key-exchange-1
+      - search-signatures-1
+      - search-signatures-2
     claims:
       - role: client
         capability: key_exchange
@@ -87,6 +111,26 @@ scopes:
         algorithm: null
         source_refs:
           - key-exchange-1
+      - role: client
+        capability: signatures
+        status: not-applicable
+        note: IVPN documents WireGuard with an additional KEM-derived preshared key. The WireGuard data tunnel authenticates the Noise handshake with static Diffie–Hellman keys and authenticated encryption, where there is no digital-signature step. The provisioning API and other VPN protocols are separate.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
+      - role: server
+        capability: signatures
+        status: not-applicable
+        note: IVPN documents WireGuard with an additional KEM-derived preshared key. The WireGuard data tunnel authenticates the Noise handshake with static Diffie–Hellman keys and authenticated encryption, where there is no digital-signature step. The provisioning API and other VPN protocols are separate.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

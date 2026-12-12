@@ -19,16 +19,20 @@ vendor: "DigitalOcean"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "The protocol list does not establish the TLS 1.3 groups."
+  note: DigitalOcean’s managed Load Balancer limits and SSL termination docs confirm inbound TLS 1.3, but provide no supported-group list or hybrid-negotiation default.
   sources:
-    - url: "https://docs.digitalocean.com/products/networking/load-balancers/how-to/ssl-termination/"
-      title: "How to Configure SSL Termination | DigitalOcean Documentation"
+    - url: https://docs.digitalocean.com/products/networking/load-balancers/details/limits/
+      title: Load Balancers Limits | DigitalOcean Documentation
       published: null
-      accessed: "2026-12-03"
-      quote: "DigitalOcean Load Balancers only support TLS 1.2 and TLS 1.3 for incoming connections"
+      accessed: 2026-12-11
+      quote: DigitalOcean Load Balancers only support TLS 1.2 and TLS 1.3 for incoming connections
+    - url: https://docs.digitalocean.com/products/networking/load-balancers/how-to/ssl-termination/
+      title: How to Configure SSL Termination | DigitalOcean Documentation
+      published: null
+      accessed: 2026-12-11
 signatures:
   status: "not-pq"
   since_version: null
@@ -50,7 +54,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Key type: ECDSA P-384"
-summary: "Check the load-balancer handshake and distinguish managed Let’s Encrypt certificates from uploaded certificates."
+summary: DigitalOcean’s managed load balancer supports TLS 1.3, but hybrid negotiation remains unverified. Its managed Let’s Encrypt chain uses classical signatures.
 last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
@@ -67,69 +71,82 @@ statements:
     quote: "Let’s Encrypt TLS certificates are ECDSA P-256."
 headline_scope: tls
 scope_sources:
-- url: https://docs.digitalocean.com/products/networking/load-balancers/how-to/ssl-termination/
-  title: How to Configure SSL Termination | DigitalOcean Documentation
-  published: null
-  accessed: '2026-12-03'
-  quote: DigitalOcean Load Balancers only support TLS 1.2 and TLS 1.3 for incoming connections
-  id: key-exchange-1
-- url: https://letsencrypt.org/2026/06/03/pq-certs
-  title: A Post-Quantum Future for Let's Encrypt - Let's Encrypt
-  published: '2026-06-03'
-  accessed: '2026-12-03'
-  quote: We are targeting late 2026 for a staging environment that issues MTCs, and 2027 for a production-ready environment.
-  id: signatures-1
-- url: https://docs.digitalocean.com/products/networking/load-balancers/how-to/ssl-termination/
-  title: How to Configure SSL Termination | DigitalOcean Documentation
-  published: null
-  accessed: '2026-12-03'
-  quote: Let’s Encrypt integration to create a fully managed SSL certificate.
-  id: signatures-2
-- url: https://letsencrypt.org/certificates/
-  title: Chains of Trust - Let's Encrypt
-  published: null
-  accessed: '2026-12-03'
-  quote: 'Key type: ECDSA P-384'
-  id: signatures-3
+  - url: https://docs.digitalocean.com/products/networking/load-balancers/how-to/ssl-termination/
+    title: How to Configure SSL Termination | DigitalOcean Documentation
+    published: null
+    accessed: 2026-12-03
+    quote: DigitalOcean Load Balancers only support TLS 1.2 and TLS 1.3 for incoming connections
+    id: key-exchange-1
+  - url: https://letsencrypt.org/2026/06/03/pq-certs
+    title: A Post-Quantum Future for Let's Encrypt - Let's Encrypt
+    published: 2026-06-03
+    accessed: 2026-12-03
+    quote: We are targeting late 2026 for a staging environment that issues MTCs, and 2027 for a production-ready environment.
+    id: signatures-1
+  - url: https://docs.digitalocean.com/products/networking/load-balancers/how-to/ssl-termination/
+    title: How to Configure SSL Termination | DigitalOcean Documentation
+    published: null
+    accessed: 2026-12-03
+    quote: Let’s Encrypt integration to create a fully managed SSL certificate.
+    id: signatures-2
+  - url: https://letsencrypt.org/certificates/
+    title: Chains of Trust - Let's Encrypt
+    published: null
+    accessed: 2026-12-03
+    quote: "Key type: ECDSA P-384"
+    id: signatures-3
+  - url: https://docs.digitalocean.com/products/networking/load-balancers/details/limits/
+    title: Load Balancers Limits | DigitalOcean Documentation
+    published: null
+    accessed: 2026-12-11
+    quote: DigitalOcean Load Balancers only support TLS 1.2 and TLS 1.3 for incoming connections
+    id: search-gap-key-exchange-1
 scopes:
-- id: tls
-  label: Load Balancer inbound HTTPS
-  operation: tls
-  plane: data
-  applies_when: Check the load-balancer handshake and distinguish managed Let’s Encrypt certificates from uploaded certificates.
-  roles:
-  - server
-  role_coverage: complete
-  role_source_refs:
-  - key-exchange-1
-  - signatures-1
-  - signatures-2
-  - signatures-3
-  claims:
-  - role: server
-    capability: key_exchange
-    status: unknown
-    note: The inbound protocol list does not identify the supported TLS groups.
-    source_refs:
-    - key-exchange-1
-  - role: server
-    capability: signatures
-    status: not-pq
-    note: The managed Let’s Encrypt production chain uses classical signatures.
-    basis: primary
-    since_version: null
-    algorithm: RSA / ECDSA
-    source_refs:
-    - signatures-1
-    - signatures-2
-    - signatures-3
-  dependency_review:
-    key_exchange: unreviewed
-    signatures: unreviewed
-  requirements: []
+  - id: tls
+    label: Load Balancer inbound HTTPS
+    operation: tls
+    plane: data
+    applies_when: DigitalOcean’s managed load balancer supports TLS 1.3, but hybrid negotiation remains unverified. Its managed Let’s Encrypt chain uses classical signatures.
+    roles:
+      - server
+    role_coverage: complete
+    role_source_refs:
+      - key-exchange-1
+      - signatures-1
+      - signatures-2
+      - signatures-3
+    claims:
+      - role: server
+        capability: key_exchange
+        status: unknown
+        note: DigitalOcean’s managed Load Balancer limits and SSL termination docs confirm inbound TLS 1.3, but provide no supported-group list or hybrid-negotiation default.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - search-gap-key-exchange-1
+      - role: server
+        capability: signatures
+        status: not-pq
+        note: The managed Let’s Encrypt production chain uses classical signatures.
+        basis: primary
+        since_version: null
+        algorithm: RSA / ECDSA
+        source_refs:
+          - signatures-1
+          - signatures-2
+          - signatures-3
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
-Check the load-balancer handshake and distinguish managed Let’s Encrypt certificates from uploaded certificates.
+DigitalOcean’s managed load balancer supports TLS 1.3, but hybrid negotiation remains unverified. Its managed Let’s Encrypt chain uses classical signatures.
+
+## Official statements
+
+- [Load Balancers Limits &#124; DigitalOcean Documentation](<https://docs.digitalocean.com/products/networking/load-balancers/details/limits/>) · read 2026-12-03
 
 ## Official statements
 

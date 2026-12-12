@@ -35,13 +35,23 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "Safari, Weather, and Maps, are also rolling out support for quantum-secure encryption in TLS."
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "The release’s TLS signature selection and matching credentials were not established."
-  sources: []
-summary: "Check the underlying OS when Safari and macOS carry different version numbers."
-last_verified: "2026-12-09"
+  note: Apple documents the hybrid ClientHello key share and the CryptoKit signing API. Neither specifies which TLS server-authentication signature algorithms stable Safari accepts, which certificate profiles work, or whether a setting is required.
+  sources:
+    - url: https://support.apple.com/en-us/122756
+      title: Apple — Prepare your network for quantum-secure encryption in TLS
+      published: null
+      accessed: 2026-12-11
+      quote: Servers can select X25519MLKEM768 if they support it
+    - url: https://developer.apple.com/videos/play/wwdc2025/314/
+      title: Apple WWDC25 — Get ahead with quantum-secure cryptography
+      published: null
+      accessed: 2026-12-11
+      quote: CryptoKit now also supports ML-DSA as a signature API.
+summary: Safari 26 on Apple OS 26 advertises hybrid ML-KEM TLS 1.3 key exchange by default. The server must support it. Check the OS version as well as Safari. Post-quantum TLS authentication remains unverified.
+last_verified: 2026-12-11
 confidence: "primary"
 statement_hosts:
   - "support.apple.com"
@@ -104,7 +114,7 @@ scopes:
     requirements: []
 ---
 
-Check the underlying OS when Safari and macOS carry different version numbers.
+Safari 26 on Apple OS 26 advertises hybrid ML-KEM TLS 1.3 key exchange by default. The server must support it. Check the OS version as well as Safari. Post-quantum TLS authentication remains unverified.
 
 ## Official statements
 

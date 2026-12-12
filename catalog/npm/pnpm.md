@@ -5,7 +5,7 @@ description_source: https://registry.npmjs.org/pnpm/latest
 latest_known_version: 12.28.0
 latest_known_version_source: https://registry.npmjs.org/pnpm/latest
 latest_known_version_checked: 2026-12-09
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: dependency
@@ -20,28 +20,72 @@ vendor: "pnpm"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: pq-default
   since_version: null
-  algorithm: null
-  note: "Inherits from Node.js tls and registry fetch."
+  algorithm: X25519MLKEM768
+  note: The native pnpm v12.28.0 registry HTTPS path uses reqwest with its Rustls feature, which enables AWS-LC. Rustls 0.23.48 prefers X25519MLKEM768. Negotiation still depends on the registry or HTTPS proxy peer.
   sources:
-    - url: "https://registry.npmjs.org/pnpm/latest"
-      title: "npm publisher metadata for pnpm"
+    - id: search-20261210-key-exchange-1
+      url: https://raw.githubusercontent.com/pnpm/pnpm/v12.28.0/pnpm/crates/network/src/client_builder.rs
+      title: raw.githubusercontent.com · src/client_builder.rs
       published: null
-      accessed: "2026-12-03"
-      quote: "Fast, disk space efficient package manager"
+      accessed: 2026-12-11
+      quote: Client::builder()
+    - id: search-20261210-key-exchange-2
+      url: https://raw.githubusercontent.com/pnpm/pnpm/v12.28.0/Cargo.toml
+      title: raw.githubusercontent.com · v12.28.0/Cargo.toml
+      published: null
+      accessed: 2026-12-11
+      quote: rustls = { version = "0.23.48"
+    - id: search-20261210-key-exchange-3
+      url: https://docs.rs/crate/reqwest/0.13.5/source/Cargo.toml
+      title: docs.rs · source/Cargo.toml
+      published: null
+      accessed: 2026-12-11
+      quote: '"rustls?/aws-lc-rs"'
+    - id: search-20261210-key-exchange-4
+      url: https://github.com/rustls/rustls/releases/tag/v/0.23.48
+      title: github.com · v/0.23.48
+      published: null
+      accessed: 2026-12-11
+      quote: The aws-lc-rs provider now prefers X25519MLKEM768 key exchange regardless of crate features.
+    - id: search-20261210-key-exchange-5
+      url: https://raw.githubusercontent.com/pnpm/pnpm/v12.28.0/Cargo.toml
+      title: raw.githubusercontent.com · v12.28.0/Cargo.toml
+      published: null
+      accessed: 2026-12-11
+      quote: '"gzip", "json", "rustls",'
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from Node.js tls and registry fetch."
+  note: The native registry client uses reqwest and Rustls. Rustls can support ML-DSA certificates with AWS-LC, but the registry certificate chain and reqwest's platform-verifier path for each supported OS were not established.
   sources:
-    - url: "https://registry.npmjs.org/pnpm/latest"
-      title: "npm publisher metadata for pnpm"
+    - id: search-20261210-signatures-1
+      url: https://raw.githubusercontent.com/pnpm/pnpm/v12.28.0/pnpm/crates/network/src/client_builder.rs
+      title: raw.githubusercontent.com · src/client_builder.rs
       published: null
-      accessed: "2026-12-03"
-      quote: "Fast, disk space efficient package manager"
-summary: "Check Node.js tls and registry fetch for the effective algorithms."
+      accessed: 2026-12-11
+      quote: Client::builder()
+    - id: search-20261210-signatures-2
+      url: https://raw.githubusercontent.com/pnpm/pnpm/v12.28.0/Cargo.toml
+      title: raw.githubusercontent.com · v12.28.0/Cargo.toml
+      published: null
+      accessed: 2026-12-11
+      quote: rustls = { version = "0.23.48"
+    - id: search-20261210-signatures-3
+      url: https://docs.rs/crate/reqwest/0.13.5/source/Cargo.toml
+      title: docs.rs · source/Cargo.toml
+      published: null
+      accessed: 2026-12-11
+      quote: '"rustls?/aws-lc-rs"'
+    - id: search-20261210-signatures-4
+      url: https://github.com/rustls/rustls/releases/tag/v/0.23.44
+      title: github.com · v/0.23.44
+      published: null
+      accessed: 2026-12-11
+      quote: Support for post-quantum secure ML-DSA certificates is now enabled by default in the aws-lc-rs crypto provider.
+summary: Native pnpm registry HTTPS prefers hybrid ML-KEM. Registry certificate authentication depends on the trust path and the peer.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +113,7 @@ scopes:
     label: Outbound HTTPS client
     operation: tls
     plane: data
-    applies_when: Check Node.js tls and registry fetch for the effective algorithms.
+    applies_when: Registry HTTPS on the native pnpm v12.28.0 build with its stock HTTP client.
     roles:
       - client
     role_coverage: complete
@@ -79,10 +123,29 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: unknown
-        note: Inherits from Node.js tls and registry fetch.
+        status: pq-default
+        note: The native pnpm v12.28.0 registry HTTPS path uses reqwest with its Rustls feature, which enables AWS-LC. Rustls 0.23.48 prefers X25519MLKEM768. Negotiation still depends on the registry or HTTPS proxy peer.
+        basis: primary
+        since_version: null
+        algorithm: X25519MLKEM768
         source_refs:
-          - key-exchange-1
+          - search-20261210-key-exchange-1
+          - search-20261210-key-exchange-2
+          - search-20261210-key-exchange-3
+          - search-20261210-key-exchange-4
+          - search-20261210-key-exchange-5
+      - role: client
+        capability: signatures
+        status: unknown
+        note: The native registry client uses reqwest and Rustls. Rustls can support ML-DSA certificates with AWS-LC, but the registry certificate chain and reqwest's platform-verifier path for each supported OS were not established.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - search-20261210-signatures-1
+          - search-20261210-signatures-2
+          - search-20261210-signatures-3
+          - search-20261210-signatures-4
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -97,7 +160,32 @@ scopes:
     role_coverage: partial
     role_source_refs:
       - trace-provider-3
-    claims: []
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: The native pnpm v12.28.0 registry HTTPS path uses reqwest with its Rustls feature, which enables AWS-LC. Rustls 0.23.48 prefers X25519MLKEM768. Negotiation still depends on the registry or HTTPS proxy peer.
+        basis: primary
+        since_version: null
+        algorithm: X25519MLKEM768
+        source_refs:
+          - search-20261210-key-exchange-1
+          - search-20261210-key-exchange-2
+          - search-20261210-key-exchange-3
+          - search-20261210-key-exchange-4
+          - search-20261210-key-exchange-5
+      - role: client
+        capability: signatures
+        status: unknown
+        note: The native registry client uses reqwest and Rustls. Rustls can support ML-DSA certificates with AWS-LC, but the registry certificate chain and reqwest's platform-verifier path for each supported OS were not established.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - search-20261210-signatures-1
+          - search-20261210-signatures-2
+          - search-20261210-signatures-3
+          - search-20261210-signatures-4
     dependency_review:
       key_exchange: partial
       signatures: partial
@@ -213,4 +301,4 @@ dependencies:
     basis: declared
 ---
 
-Check Node.js tls and registry fetch for the effective algorithms.
+Native pnpm registry HTTPS prefers hybrid ML-KEM. Registry certificate authentication depends on the trust path and the peer.

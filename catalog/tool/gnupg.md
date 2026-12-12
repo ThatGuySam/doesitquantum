@@ -50,7 +50,7 @@ signatures:
       published: null
       accessed: 2026-12-09
       quote: "case PUBKEY_ALGO_MLD87_448:"
-summary: "Check the actual recipient subkey and OpenPGP profile."
+summary: GnuPG 2.5.24 supports opt-in ML-KEM OpenPGP encryption in RFC 9980 mode. Version 2.5.25 adds ML-DSA to gpgsm for S/MIME/CMS with matching keys and certificates. OpenPGP post-quantum signing remains unverified.
 last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
@@ -179,9 +179,7 @@ dependencies:
     basis: declared
 ---
 
-Check the actual recipient subkey and OpenPGP profile.
-
-The development notes for unreleased GnuPG 2.5.25 list ML-DSA signing and verification for gpgsm (CMS).
+GnuPG 2.5.24 supports opt-in ML-KEM OpenPGP encryption in RFC 9980 mode. Version 2.5.25 adds ML-DSA to gpgsm for S/MIME/CMS with matching keys and certificates. OpenPGP post-quantum signing remains unverified.
 
 ## Official statements
 

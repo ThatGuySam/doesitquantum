@@ -19,23 +19,42 @@ vendor: "Microsoft Azure"
 parent: "azure"
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "A protocol version does not identify the negotiated group."
+  note: The v2 TLS policy docs describe frontend protocol versions and cipher suites. The backend TLS connection uses a separate policy. No first-party supported-group list was found for the v2 backend client.
   sources:
-    - url: "https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-ssl-policy-overview"
-      title: "TLS policy overview for Azure Application Gateway | Microsoft Learn"
+    - url: https://learn.microsoft.com/en-us/azure/application-gateway/ssl-overview
+      title: Enabling end to end TLS on Azure Application Gateway | Microsoft Learn
       published: null
-      accessed: "2026-12-03"
-      quote: "The connections to backend servers prefer TLS 1.3 when available"
+      accessed: 2026-12-11
+      quote: Backend TLS connections are always negotiated using TLS 1.3, and if unavailable, fall back to TLS 1.2.
+    - url: https://learn.microsoft.com/en-us/azure/application-gateway/ssl-overview
+      title: Enabling end to end TLS on Azure Application Gateway | Microsoft Learn
+      published: null
+      accessed: 2026-12-11
+      quote: In Application Gateway v2 SKU, the TLS policy applies only to frontend traffic.
+    - url: https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-ssl-policy-overview
+      title: TLS policy overview for Azure Application Gateway | Microsoft Learn
+      published: null
+      accessed: 2026-12-03
+      quote: The connections to backend servers prefer TLS 1.3 when available
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "No verified post-quantum signing status for this scope."
-  sources: []
-summary: "Check the TLS group at the gateway frontend and backend independently."
+  note: Microsoft describes backend server certificate validation and says backend mutual TLS is unsupported. The allowed signature schemes for the backend certificates and handshake remain undocumented.
+  sources:
+    - url: https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-faq
+      title: Frequently asked questions about Application Gateway | Microsoft Learn
+      published: null
+      accessed: 2026-12-11
+      quote: Back-end mutual authentication is currently not supported.
+    - url: https://learn.microsoft.com/en-us/azure/application-gateway/ssl-overview
+      title: Enabling end to end TLS on Azure Application Gateway | Microsoft Learn
+      published: null
+      accessed: 2026-12-11
+summary: Azure Application Gateway v2's post-quantum key exchange and authentication remain unverified. Backend TLS 1.3 support alone does not establish either. Check frontend and backend negotiation independently.
 last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "shared"
@@ -48,9 +67,21 @@ scope_sources:
   - url: https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-ssl-policy-overview
     title: TLS policy overview for Azure Application Gateway | Microsoft Learn
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: The connections to backend servers prefer TLS 1.3 when available
     id: key-exchange-1
+  - url: https://learn.microsoft.com/en-us/azure/application-gateway/ssl-overview
+    title: Enabling end to end TLS on Azure Application Gateway | Microsoft Learn
+    published: null
+    accessed: 2026-12-11
+    quote: Backend TLS connections are always negotiated using TLS 1.3, and if unavailable, fall back to TLS 1.2.
+    id: search-gap-key-exchange-1
+  - url: https://learn.microsoft.com/en-us/azure/application-gateway/ssl-overview
+    title: Enabling end to end TLS on Azure Application Gateway | Microsoft Learn
+    published: null
+    accessed: 2026-12-11
+    quote: In Application Gateway v2 SKU, the TLS policy applies only to frontend traffic.
+    id: search-gap-key-exchange-2
 scopes:
   - id: tls
     label: Application Gateway to backend TLS
@@ -66,9 +97,13 @@ scopes:
       - role: client
         capability: key_exchange
         status: unknown
-        note: The backend TLS version preference does not establish the group offered by Application Gateway.
+        note: The v2 TLS policy docs describe frontend protocol versions and cipher suites. The backend TLS connection uses a separate policy. No first-party supported-group list was found for the v2 backend client.
+        basis: primary
+        since_version: null
+        algorithm: null
         source_refs:
-          - key-exchange-1
+          - search-gap-key-exchange-1
+          - search-gap-key-exchange-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -90,4 +125,4 @@ scopes:
     requirements: []
 ---
 
-Check the TLS group at the gateway frontend and backend independently.
+Azure Application Gateway v2's post-quantum key exchange and authentication remain unverified. Backend TLS 1.3 support alone does not establish either. Check frontend and backend negotiation independently.

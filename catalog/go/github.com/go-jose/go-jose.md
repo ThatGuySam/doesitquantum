@@ -42,7 +42,7 @@ signatures:
       published: 2026-11-02
       accessed: 2026-12-03
       quote: ML-DSA support
-summary: Check the recorded algorithm, minimum version and provider for the feature you use.
+summary: go-jose v4.1.8+ supports opt-in ML-DSA JWS signatures with compatible keys and Go runtime. Its documented JWE key management remains classical or symmetric. Select and verify the token algorithm explicitly.
 last_verified: 2026-12-03
 confidence: primary
 headline_scope: file-encryption
@@ -258,4 +258,4 @@ versions:
 dependencies: []
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+go-jose v4.1.8+ supports opt-in ML-DSA JWS signatures with compatible keys and Go runtime. Its documented JWE key management remains classical or symmetric. Select and verify the token algorithm explicitly.

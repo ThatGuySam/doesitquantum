@@ -50,7 +50,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "ML-DSA (FIPS 204) for digital signatures"
-summary: "Check the device generation and PIV or FIDO application before assigning a status."
+summary: Production YubiKey 5 PIV uses classical RSA and elliptic-curve keys. Yubico's separate PQC beta offers ML-KEM and ML-DSA for evaluation, not production. Check the device generation and application. PIV and FIDO differ.
 last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: device-signing
@@ -104,4 +104,4 @@ scopes:
     requirements: []
 ---
 
-Check the device generation and PIV or FIDO application before assigning a status.
+Production YubiKey 5 PIV uses classical RSA and elliptic-curve keys. Yubico's separate PQC beta offers ML-KEM and ML-DSA for evaluation, not production. Check the device generation and application. PIV and FIDO differ.

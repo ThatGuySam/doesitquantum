@@ -22,8 +22,13 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: API Tracker recorded a fallback TLS 1.3 handshake with X25519 at api.stripe.com after its December 5, 2026 hybrid-group probes. Support for hybrid key exchange and the default for compatible clients remain unverified. On 2026-12-09 (US Central), the preference probe at api.stripe.com:443 received a TLS 1.3 HelloRetryRequest for X25519 when it offered X25519MLKEM768 first. The post-quantum-only probe received a handshake_failure alert. Hybrid availability and default negotiation remain unverified.
+  note: Stripe’s December 3 announcement gives December 31, 2026 as the target for compatible dashboard and API clients. It gives no api.stripe.com cutover or default group policy. Existing December 9 probe observations remain endpoint-specific.
   sources:
+    - url: https://stripe.com/blog/pqc
+      title: Securing internet commerce with post-quantum cryptography (PQC)
+      published: null
+      accessed: 2026-12-11
+      quote: Stripe expects to support post-quantum key exchange algorithms for compatible clients across our customer-facing dashboard and API by December 31, 2026.
     - url: https://docs.stripe.com/api
       title: Stripe API reference
       published: null
@@ -38,8 +43,17 @@ signatures:
   status: unknown
   since_version: null
   algorithm: null
-  note: Stripe’s API documentation gives no certificate signature policy. The inherited claim lacks a reproducible transcript.
+  note: Stripe’s migration announcement covers key exchange. The API authentication reference describes API credentials and HTTPS usage. An API TLS certificate or handshake signature policy is still needed.
   sources:
+    - url: https://docs.stripe.com/api/authentication
+      title: Authentication | Stripe API Reference
+      published: null
+      accessed: 2026-12-11
+    - url: https://stripe.com/blog/pqc
+      title: Securing internet commerce with post-quantum cryptography (PQC)
+      published: null
+      accessed: 2026-12-11
+      quote: post-quantum key exchange algorithms for compatible clients
     - url: https://docs.stripe.com/api
       title: Stripe API reference
       published: null
@@ -128,6 +142,12 @@ scope_sources:
     published: null
     accessed: 2026-12-10
     quote: "Signature Algorithm: sha256WithRSAEncryption"
+  - url: https://stripe.com/blog/pqc
+    title: Securing internet commerce with post-quantum cryptography (PQC)
+    published: null
+    accessed: 2026-12-11
+    quote: Stripe expects to support post-quantum key exchange algorithms for compatible clients across our customer-facing dashboard and API by December 31, 2026.
+    id: search-gap-key-exchange-1
 scopes:
   - id: tls
     label: Stripe public API HTTPS
@@ -144,10 +164,12 @@ scopes:
       - role: server
         capability: key_exchange
         status: unknown
-        note: The December 5 sample used X25519. Hybrid availability and default negotiation remain unverified.
+        note: Stripe’s December 3 announcement gives December 31, 2026 as the target for compatible dashboard and API clients. It gives no api.stripe.com cutover or default group policy. Existing December 9 probe observations remain endpoint-specific.
+        basis: primary
+        since_version: null
+        algorithm: null
         source_refs:
-          - key-exchange-1
-          - apideck-2026-12-05
+          - search-gap-key-exchange-1
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

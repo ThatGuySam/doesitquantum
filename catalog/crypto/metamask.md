@@ -19,14 +19,19 @@ vendor: "Consensys"
 parent: null
 uses_public_key_crypto: "yes"
 summary: "MetaMask uses the network's signing rules. Ordinary Ethereum accounts use secp256k1 ECDSA."
-last_verified: "2026-12-09"
+last_verified: 2026-12-11
 confidence: "primary"
 key_exchange:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "The wallet-to-server key exchange used in production is unverified."
-  sources: []
+  note: MetaMask describes signing transactions and messages with the account private key. The local signing operation has no key exchange. The production wallet-to-RPC TLS group configuration remains unverified.
+  sources:
+    - url: https://support.metamask.io/configure/transactions/what-is-a-signature-in-metamask
+      title: MetaMask — What is a signature in MetaMask?
+      published: null
+      accessed: 2026-12-11
+      quote: You use your private key to sign the message, applying your digital signature.
 signatures:
   status: "not-pq"
   since_version: null
@@ -46,17 +51,23 @@ signatures:
 headline_scope: wallet-signing
 scope_sources:
   - url: https://support.metamask.com/configure/transactions/what-is-a-signature-in-metamask/
-    title: 'MetaMask: What is a signature?'
+    title: "MetaMask: What is a signature?"
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Signatures involve using MetaMask to verify that you are the originator of a transaction or message.
     id: signatures-1
   - url: https://ethereum.org/roadmap/security/quantum-resistance/
     title: Post-quantum cryptography on Ethereum
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Every standard Ethereum account (externally owned account, or EOA) uses ECDSA on the secp256k1 curve to sign transactions.
     id: signatures-2
+  - id: search-key-exchange-1
+    url: https://support.metamask.io/configure/transactions/what-is-a-signature-in-metamask
+    title: MetaMask — What is a signature in MetaMask?
+    published: null
+    accessed: 2026-12-11
+    quote: You use your private key to sign the message, applying your digital signature.
 scopes:
   - id: wallet-signing
     label: MetaMask Ethereum account signing
@@ -69,6 +80,7 @@ scopes:
     role_source_refs:
       - signatures-1
       - signatures-2
+      - search-key-exchange-1
     claims:
       - role: local
         capability: signatures
@@ -80,6 +92,15 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+      - role: local
+        capability: key_exchange
+        status: not-applicable
+        note: The operation applies a signature with the account private key. RPC transport is separate.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - search-key-exchange-1
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

@@ -5,7 +5,7 @@ description_source: https://docs.cloud.google.com/compute/docs/connect/ssh-best-
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: dependency
@@ -30,13 +30,23 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "VMs running OpenSSH 10.0 or later also support mlkem768x25519-sha256 by default."
 signatures:
-  status: "unknown"
-  since_version: null
-  algorithm: null
-  note: "No verified post-quantum signing status for this scope."
-  sources: []
-summary: "Update OpenSSH in both the VM and the client and check host and user key types separately."
-last_verified: "2026-12-09"
+  status: not-pq
+  since_version: guest OpenSSH 10.0
+  algorithm: Ed25519, ECDSA and RSA
+  note: The Google guide’s guest OpenSSH 10.0 baseline uses classical host-key signature algorithms. Google’s upload service lets the guest SSH software enforce user key algorithms independently.
+  sources:
+    - url: https://raw.githubusercontent.com/openssh/openssh-portable/V_10_0_P1/sshd_config.5
+      title: OpenSSH 10.0p1 sshd_config manual
+      published: null
+      accessed: 2026-12-11
+      quote: rsa-sha2-512,rsa-sha2-256
+    - url: https://docs.cloud.google.com/compute/docs/connect/create-ssh-keys
+      title: Create SSH keys | Compute Engine | Google Cloud Documentation
+      published: null
+      accessed: 2026-12-11
+      quote: doesn't restrict or validate the cryptographic algorithm of the SSH keys you upload
+summary: Compute Engine guests using OpenSSH 10.0 prefer hybrid key exchange with compatible clients. Host key signatures remain classical.
+last_verified: 2026-12-11
 confidence: "primary"
 responsibility: "customer-configured"
 effective: "Guest OpenSSH 10.0 for ML-KEM"
@@ -56,9 +66,21 @@ scope_sources:
   - url: https://docs.cloud.google.com/compute/docs/connect/ssh-best-practices/post-quantum-ssh
     title: Best practices for using post-quantum SSH | Compute Engine | Google Cloud Documentation
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: VMs running OpenSSH 10.0 or later also support mlkem768x25519-sha256 by default.
     id: key-exchange-1
+  - url: https://raw.githubusercontent.com/openssh/openssh-portable/V_10_0_P1/sshd_config.5
+    title: OpenSSH 10.0p1 sshd_config manual
+    published: null
+    accessed: 2026-12-11
+    quote: rsa-sha2-512,rsa-sha2-256
+    id: search-gap-signatures-1
+  - url: https://docs.cloud.google.com/compute/docs/connect/create-ssh-keys
+    title: Create SSH keys | Compute Engine | Google Cloud Documentation
+    published: null
+    accessed: 2026-12-11
+    quote: doesn't restrict or validate the cryptographic algorithm of the SSH keys you upload
+    id: search-gap-signatures-2
 scopes:
   - id: ssh
     label: Compute Engine guest OpenSSH listener
@@ -80,6 +102,16 @@ scopes:
         algorithm: mlkem768x25519-sha256
         source_refs:
           - key-exchange-1
+      - role: server
+        capability: signatures
+        status: not-pq
+        note: The Google guide’s guest OpenSSH 10.0 baseline uses classical host-key signature algorithms. Google’s upload service lets the guest SSH software enforce user key algorithms independently.
+        basis: primary
+        since_version: guest OpenSSH 10.0
+        algorithm: Ed25519, ECDSA and RSA
+        source_refs:
+          - search-gap-signatures-1
+          - search-gap-signatures-2
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
@@ -100,7 +132,11 @@ scopes:
           note: The VM’s guest SSH daemon supplies the documented key exchange. Verify the image and configuration.
 ---
 
-Update OpenSSH in both the VM and the client and check host and user key types separately.
+Compute Engine guests using OpenSSH 10.0 prefer hybrid key exchange with compatible clients. Host key signatures remain classical.
+
+## Official statements
+
+- [Best practices for using post-quantum SSH &#124; Compute Engine &#124; Google Cloud Documentation](<https://docs.cloud.google.com/compute/docs/connect/ssh-best-practices/post-quantum-ssh>) · read 2026-12-03
 
 ## Official statements
 

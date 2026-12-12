@@ -5,7 +5,7 @@ description_source: https://crates.io/api/v1/crates/quinn
 latest_known_version: 0.11.12
 latest_known_version_source: https://crates.io/api/v1/crates/quinn
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: dependency
@@ -20,38 +20,83 @@ vendor: "quinn-rs"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "needs-info"
+  status: pq-opt-in
   since_version: null
-  algorithm: null
-  note: "Quinn’s default features select Rustls with ring. An AWS-LC build can offer X25519MLKEM768. Check the resolved Rustls version and provider."
+  algorithm: X25519MLKEM768
+  note: Quinn 0.11.12 defaults to ring, which provides classical groups. Disable rustls-ring across the resolved feature set, enable rustls-aws-lc-rs and resolve Rustls 0.23.48 for X25519MLKEM768 preference on the QUIC handshake. A compatible peer is required.
   sources:
-    - url: "https://docs.rs/crate/quinn/latest/features"
-      title: "docs.rs · features"
+    - id: search-20261210-key-exchange-1
+      url: https://docs.rs/crate/quinn/0.11.12/source/Cargo.toml
+      title: docs.rs · source/Cargo.toml
       published: null
-      accessed: "2026-12-03"
-      quote: "rustls-aws-lc-rs"
-    - url: "https://docs.rs/crate/quinn/0.11.12/source/Cargo.toml"
-      title: "Quinn Cargo manifest"
+      accessed: 2026-12-11
+      quote: '"runtime-tokio", "rustls-ring", "bloom",'
+    - id: search-20261210-key-exchange-2
+      url: https://docs.rs/crate/quinn/0.11.12/source/Cargo.toml
+      title: docs.rs · source/Cargo.toml
       published: null
-      accessed: "2026-12-03"
-      quote: "\"runtime-tokio\", \"rustls-ring\", \"bloom\","
-    - url: "https://github.com/rustls/rustls/releases/tag/v/0.23.48"
-      title: "Rustls 0.23.48 release notes"
+      accessed: 2026-12-11
+      quote: rustls-aws-lc-rs = [
+    - id: search-20261210-key-exchange-3
+      url: https://github.com/rustls/rustls/releases/tag/v/0.23.48
+      title: github.com · v/0.23.48
       published: null
-      accessed: "2026-12-03"
-      quote: "The aws-lc-rs provider now prefers X25519MLKEM768 key exchange regardless of crate features."
+      accessed: 2026-12-11
+      quote: ring does not support post-quantum algorithms.
+    - id: search-20261210-key-exchange-4
+      url: https://github.com/rustls/rustls/releases/tag/v/0.23.48
+      title: github.com · v/0.23.48
+      published: null
+      accessed: 2026-12-11
+      quote: The aws-lc-rs provider now prefers X25519MLKEM768 key exchange regardless of crate features.
+    - id: search-20261210-key-exchange-5
+      url: https://docs.rs/crate/quinn-proto/0.11.18/source/src/crypto/rustls.rs
+      title: Quinn-proto 0.11.18 provider selection
+      published: null
+      accessed: 2026-12-12
+      quote: '#[cfg(all(feature = "rustls-aws-lc-rs", not(feature = "rustls-ring")))] let provider = rustls::crypto::aws_lc_rs::default_provider();'
+  requires:
+    - flag
 signatures:
-  status: "unknown"
+  status: pq-opt-in
   since_version: null
-  algorithm: null
-  note: "Inherits from rustls or a configured QUIC TLS backend."
+  algorithm: ML-DSA
+  note: Quinn's default ring provider is classical. Disable rustls-ring across the resolved feature set and enable rustls-aws-lc-rs with Rustls 0.23.44 or later in the 0.23 line and use an ML-DSA certificate trusted by the peer. Platform verifier support can vary by target.
   sources:
-    - url: "https://docs.rs/crate/quinn/latest/features"
-      title: "docs.rs · features"
+    - id: search-20261210-signatures-1
+      url: https://docs.rs/crate/quinn/0.11.12/source/Cargo.toml
+      title: docs.rs · source/Cargo.toml
       published: null
-      accessed: "2026-12-03"
-      quote: "rustls-aws-lc-rs"
-summary: "Check rustls or a configured QUIC TLS backend for the effective algorithms."
+      accessed: 2026-12-11
+      quote: '"runtime-tokio", "rustls-ring", "bloom",'
+    - id: search-20261210-signatures-2
+      url: https://docs.rs/crate/quinn/0.11.12/source/Cargo.toml
+      title: docs.rs · source/Cargo.toml
+      published: null
+      accessed: 2026-12-11
+      quote: rustls-aws-lc-rs = [
+    - id: search-20261210-signatures-3
+      url: https://github.com/rustls/rustls/releases/tag/v/0.23.48
+      title: github.com · v/0.23.48
+      published: null
+      accessed: 2026-12-11
+      quote: ring does not support post-quantum algorithms.
+    - id: search-20261210-signatures-4
+      url: https://github.com/rustls/rustls/releases/tag/v/0.23.44
+      title: github.com · v/0.23.44
+      published: null
+      accessed: 2026-12-11
+      quote: Support for post-quantum secure ML-DSA certificates is now enabled by default in the aws-lc-rs crypto provider.
+    - id: search-20261210-signatures-5
+      url: https://docs.rs/crate/quinn-proto/0.11.18/source/src/crypto/rustls.rs
+      title: Quinn-proto 0.11.18 provider selection
+      published: null
+      accessed: 2026-12-12
+      quote: '#[cfg(all(feature = "rustls-aws-lc-rs", not(feature = "rustls-ring")))] let provider = rustls::crypto::aws_lc_rs::default_provider();'
+  requires:
+    - flag
+    - private-pki
+summary: Quinn 0.11.12 defaults to classical ring. For AWS-LC, disable rustls-ring and enable rustls-aws-lc-rs. With Rustls 0.23.48 and a compatible peer, this prefers hybrid X25519MLKEM768. ML-DSA also needs compatible credentials.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: quic
@@ -97,7 +142,7 @@ scopes:
     label: Quinn QUIC TLS handshake
     operation: quic
     plane: data
-    applies_when: Check rustls or a configured QUIC TLS backend for the effective algorithms.
+    applies_when: Quinn 0.11.12 defaults to classical ring. For AWS-LC, disable rustls-ring and enable rustls-aws-lc-rs. With Rustls 0.23.48 and a compatible peer, this prefers hybrid X25519MLKEM768. ML-DSA also needs compatible credentials.
     roles:
       - client
       - server
@@ -111,26 +156,56 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: needs-info
-        note: Quinn’s default features select Rustls with ring. An AWS-LC build can offer X25519MLKEM768. Check the resolved Rustls version and provider.
+        status: pq-opt-in
+        note: Quinn 0.11.12 defaults to ring, which provides classical groups. Disable rustls-ring across the resolved feature set, enable rustls-aws-lc-rs and resolve Rustls 0.23.48 for X25519MLKEM768 preference on the QUIC handshake. A compatible peer is required.
         basis: primary
         since_version: null
-        algorithm: null
+        algorithm: X25519MLKEM768
         source_refs:
-          - key-exchange-1
-          - key-exchange-2
-          - key-exchange-3
+          - search-20261210-key-exchange-1
+          - search-20261210-key-exchange-2
+          - search-20261210-key-exchange-3
+          - search-20261210-key-exchange-4
+          - search-20261210-key-exchange-5
       - role: server
         capability: key_exchange
-        status: needs-info
-        note: Quinn’s default features select Rustls with ring. An AWS-LC build can offer X25519MLKEM768. Check the resolved Rustls version and provider.
+        status: pq-opt-in
+        note: Quinn 0.11.12 defaults to ring, which provides classical groups. Disable rustls-ring across the resolved feature set, enable rustls-aws-lc-rs and resolve Rustls 0.23.48 for X25519MLKEM768 preference on the QUIC handshake. A compatible peer is required.
         basis: primary
         since_version: null
-        algorithm: null
+        algorithm: X25519MLKEM768
         source_refs:
-          - key-exchange-1
-          - key-exchange-2
-          - key-exchange-3
+          - search-20261210-key-exchange-1
+          - search-20261210-key-exchange-2
+          - search-20261210-key-exchange-3
+          - search-20261210-key-exchange-4
+          - search-20261210-key-exchange-5
+      - role: client
+        capability: signatures
+        status: pq-opt-in
+        note: Quinn's default ring provider is classical. Disable rustls-ring across the resolved feature set and enable rustls-aws-lc-rs with Rustls 0.23.44 or later in the 0.23 line and use an ML-DSA certificate trusted by the peer. Platform verifier support can vary by target.
+        basis: primary
+        since_version: null
+        algorithm: ML-DSA
+        source_refs:
+          - search-20261210-signatures-1
+          - search-20261210-signatures-2
+          - search-20261210-signatures-3
+          - search-20261210-signatures-4
+          - search-20261210-signatures-5
+      - role: server
+        capability: signatures
+        status: pq-opt-in
+        note: Quinn's default ring provider is classical. Disable rustls-ring across the resolved feature set and enable rustls-aws-lc-rs with Rustls 0.23.44 or later in the 0.23 line and use an ML-DSA certificate trusted by the peer. Platform verifier support can vary by target.
+        basis: primary
+        since_version: null
+        algorithm: ML-DSA
+        source_refs:
+          - search-20261210-signatures-1
+          - search-20261210-signatures-2
+          - search-20261210-signatures-3
+          - search-20261210-signatures-4
+          - search-20261210-signatures-5
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
@@ -270,4 +345,4 @@ dependencies:
     basis: declared
 ---
 
-Check rustls or a configured QUIC TLS backend for the effective algorithms.
+Quinn 0.11.12 defaults to classical ring. For AWS-LC, disable rustls-ring and enable rustls-aws-lc-rs. With Rustls 0.23.48 and a compatible peer, this prefers hybrid X25519MLKEM768. ML-DSA also needs compatible credentials.

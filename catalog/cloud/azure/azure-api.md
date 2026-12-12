@@ -19,23 +19,36 @@ vendor: "Microsoft Azure"
 parent: "azure"
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Microsoft documents the TLS-version floor for Resource Manager. The older connection reset yielded no negotiated group."
+  note: Microsoft documents the TLS 1.2 floor for Azure Resource Manager. It gives no negotiated group list or hybrid default for management.azure.com. Front Door policy covers a separate service and connection.
   sources:
-    - url: "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tls-support"
-      title: "Azure Resource Manager TLS version support"
+    - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tls-support
+      title: TLS version supported by Azure Resource Manager - Azure Resource Manager | Microsoft Learn
       published: null
-      accessed: "2026-12-03"
-      quote: "Azure Resource Manager will no longer support TLS 1.1 or earlier."
+      accessed: 2026-12-11
+      quote: Azure Resource Manager will stop supporting protocols older than TLS 1.2 on March 1, 2025.
+    - url: https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy
+      title: TLS Key Exchange Policy - Azure Front Door | Microsoft Learn
+      published: null
+      accessed: 2026-12-11
+      quote: It doesn't configure key exchange on the separate Front Door-to-origin connection.
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "No verified post-quantum signing status for this scope."
-  sources: []
-summary: "Check Resource Manager independently of Front Door when assessing Azure API traffic."
+  note: The Azure Resource Manager TLS migration and control-plane overview do not specify the management.azure.com leaf certificate key types or TLS signature schemes.
+  sources:
+    - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tls-support
+      title: TLS version supported by Azure Resource Manager - Azure Resource Manager | Microsoft Learn
+      published: null
+      accessed: 2026-12-11
+    - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/control-plane-and-data-plane
+      title: Control plane and data plane operations - Azure Resource Manager | Microsoft Learn
+      published: null
+      accessed: 2026-12-11
+summary: Azure Resource Manager’s TLS version requirement leaves both hybrid key exchange and post-quantum authentication unverified. Front Door has a separate TLS configuration.
 last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
@@ -66,12 +79,24 @@ scope_sources:
     published: null
     accessed: 2026-12-10
     quote: "Signature Algorithm: sha384WithRSAEncryption"
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tls-support
+    title: TLS version supported by Azure Resource Manager - Azure Resource Manager | Microsoft Learn
+    published: null
+    accessed: 2026-12-11
+    quote: Azure Resource Manager will stop supporting protocols older than TLS 1.2 on March 1, 2025.
+    id: search-gap-key-exchange-1
+  - url: https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy
+    title: TLS Key Exchange Policy - Azure Front Door | Microsoft Learn
+    published: null
+    accessed: 2026-12-11
+    quote: It doesn't configure key exchange on the separate Front Door-to-origin connection.
+    id: search-gap-key-exchange-2
 scopes:
   - id: tls
     label: Resource Manager HTTPS endpoint
     operation: tls
     plane: data
-    applies_when: Check Resource Manager independently of Front Door when assessing Azure API traffic.
+    applies_when: Azure Resource Manager’s TLS version requirement leaves both hybrid key exchange and post-quantum authentication unverified. Front Door has a separate TLS configuration.
     roles:
       - server
     role_coverage: complete
@@ -81,9 +106,13 @@ scopes:
       - role: server
         capability: key_exchange
         status: unknown
-        note: The documented TLS version floor leaves the Resource Manager key exchange group unknown.
+        note: Microsoft documents the TLS 1.2 floor for Azure Resource Manager. It gives no negotiated group list or hybrid default for management.azure.com. Front Door policy covers a separate service and connection.
+        basis: primary
+        since_version: null
+        algorithm: null
         source_refs:
-          - key-exchange-1
+          - search-gap-key-exchange-1
+          - search-gap-key-exchange-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -148,4 +177,4 @@ scopes:
           note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 ---
 
-Check Resource Manager independently of Front Door when assessing Azure API traffic.
+Azure Resource Manager’s TLS version requirement leaves both hybrid key exchange and post-quantum authentication unverified. Front Door has a separate TLS configuration.

@@ -5,7 +5,7 @@ description_source: https://crates.io/api/v1/crates/rustls-platform-verifier
 latest_known_version: 0.7.1
 latest_known_version_source: https://crates.io/api/v1/crates/rustls-platform-verifier
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: dependency
@@ -112,17 +112,39 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "rustls-platform-verifier supports verifying TLS certificates in rustls with the operating system verifier"
 signatures:
-  status: "unknown"
+  status: pq-opt-in
   since_version: null
-  algorithm: null
-  note: "Inherits from platform certificate verifier or webpki depending on target."
+  algorithm: ML-DSA
+  note: On Linux, use the WebPKI path with Rustls 0.23.44 or a later 0.23 AWS-LC provider and supply the ML-DSA server chain's private trust root. The platform-backed verifiers on other targets have separate capabilities.
   sources:
-    - url: "https://crates.io/api/v1/crates/rustls-platform-verifier"
-      title: "crates.io publisher metadata for rustls-platform-verifier"
+    - id: search-20261210-signatures-1
+      url: https://docs.rs/rustls-platform-verifier/0.7.1/rustls_platform_verifier/
+      title: docs.rs · 0.7.1/rustls_platform_verifier
       published: null
-      accessed: "2026-12-03"
-      quote: "rustls-platform-verifier supports verifying TLS certificates in rustls with the operating system verifier"
-summary: "Check platform certificate verifier or webpki depending on target for the effective algorithms."
+      accessed: 2026-12-11
+      quote: webpki and/or rustls-native-certs is used instead.
+    - id: search-20261210-signatures-2
+      url: https://docs.rs/crate/rustls-platform-verifier/0.7.1/source/src/verification/others.rs
+      title: docs.rs · verification/others.rs
+      published: null
+      accessed: 2026-12-11
+      quote: pub fn new_with_extra_roots(
+    - id: search-20261210-signatures-3
+      url: https://docs.rs/crate/rustls-platform-verifier/0.7.1/source/src/verification/others.rs
+      title: docs.rs · verification/others.rs
+      published: null
+      accessed: 2026-12-11
+      quote: WebPkiServerVerifier::builder_with_provider(root_store.into(), crypto_provider)
+    - id: search-20261210-signatures-4
+      url: https://github.com/rustls/rustls/releases/tag/v/0.23.44
+      title: github.com · v/0.23.44
+      published: null
+      accessed: 2026-12-11
+      quote: Support for post-quantum secure ML-DSA certificates is now enabled by default in the aws-lc-rs crypto provider.
+  requires:
+    - private-pki
+    - client-upgrade-config
+summary: On Linux, rustls-platform-verifier can verify ML-DSA certificates through WebPKI with Rustls 0.23.44+ in the 0.23 line and AWS-LC when supplied with the chain’s private trust root. Other platforms can use different verifiers.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: certificate-signing
@@ -150,7 +172,7 @@ scopes:
     label: TLS peer certificate verification
     operation: certificate-signing
     plane: data
-    applies_when: Check platform certificate verifier or webpki depending on target for the effective algorithms.
+    applies_when: On Linux, rustls-platform-verifier can verify ML-DSA certificates through WebPKI with Rustls 0.23.44+ in the 0.23 line and AWS-LC when supplied with the chain’s private trust root. Other platforms can use different verifiers.
     roles:
       - local
     role_coverage: complete
@@ -158,7 +180,19 @@ scopes:
       - key-exchange-1
       - signatures-1
       - registry-1
-    claims: []
+    claims:
+      - role: local
+        capability: signatures
+        status: pq-opt-in
+        note: On Linux, use the WebPKI path with Rustls 0.23.44 or a later 0.23 AWS-LC provider and supply the ML-DSA server chain's private trust root. The platform-backed verifiers on other targets have separate capabilities.
+        basis: primary
+        since_version: null
+        algorithm: ML-DSA
+        source_refs:
+          - search-20261210-signatures-1
+          - search-20261210-signatures-2
+          - search-20261210-signatures-3
+          - search-20261210-signatures-4
     dependency_review:
       key_exchange: unreviewed
       signatures: partial
@@ -179,4 +213,4 @@ scopes:
           note: The 0.7.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
-Check platform certificate verifier or webpki depending on target for the effective algorithms.
+On Linux, rustls-platform-verifier can verify ML-DSA certificates through WebPKI with Rustls 0.23.44+ in the 0.23 line and AWS-LC when supplied with the chain’s private trust root. Other platforms can use different verifiers.

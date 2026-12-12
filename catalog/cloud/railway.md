@@ -12,24 +12,29 @@ description_source: https://docs.railway.com/networking/public-networking/specs-
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null
-last_verified: '2026-12-09'
-status_changed: '2026-12-05'
+last_verified: 2026-12-11
+status_changed: 2026-12-11
 aliases: []
 applicability:
   value: applicable
   reason_code: direct
   reason: The provider terminates TLS for the public endpoint.
 key_exchange:
-  status: needs-info
+  status: pq-default
   since_version: null
-  algorithm: null
-  note: Railway lists TLS protocol versions without identifying TLS 1.3 key exchange groups.
+  algorithm: X25519MLKEM768
+  note: Railway’s managed public edge automatically uses X25519MLKEM768 for compatible TLS 1.3 clients. Clients without hybrid support fall back to X25519.
   sources:
     - url: https://docs.railway.com/networking/public-networking/specs-and-limits
-      title: Railway Public Networking Specs & Limits
+      title: Specs & Limits | Railway Docs
       published: null
-      accessed: '2026-12-05'
-      quote: Support for TLS 1.2 and TLS 1.3 with specific cipher sets.
+      accessed: 2026-12-11
+      quote: there is nothing to configure. Clients that don't support it fall back to X25519.
+    - url: https://docs.railway.com/networking/public-networking/specs-and-limits
+      title: Specs & Limits | Railway Docs
+      published: null
+      accessed: 2026-12-11
+      quote: On TLS 1.3 connections it offers X25519MLKEM768, a hybrid key exchange that combines X25519 with ML-KEM-768.
 signatures:
   status: not-pq
   since_version: null
@@ -41,7 +46,7 @@ signatures:
       published: null
       accessed: '2026-12-05'
       quote: We provide Let's Encrypt SSL certificates using ECDSA keys.
-summary: Railway documents ECDSA certificates. Its public TLS documentation leaves hybrid key exchange unconfirmed.
+summary: Railway’s public HTTPS edge negotiates hybrid X25519MLKEM768 with compatible TLS 1.3 clients. Managed certificates use ECDSA.
 confidence: primary
 responsibility: provider-managed
 docs_url: https://docs.railway.com/networking/public-networking/specs-and-limits
@@ -54,14 +59,26 @@ scope_sources:
     url: https://docs.railway.com/networking/public-networking/specs-and-limits
     title: Railway Public Networking Specs & Limits
     published: null
-    accessed: '2026-12-05'
+    accessed: 2026-12-05
     quote: Support for TLS 1.2 and TLS 1.3 with specific cipher sets.
   - id: signatures-1
     url: https://docs.railway.com/networking/public-networking/specs-and-limits
     title: Railway Public Networking Specs & Limits
     published: null
-    accessed: '2026-12-05'
+    accessed: 2026-12-05
     quote: We provide Let's Encrypt SSL certificates using ECDSA keys.
+  - url: https://docs.railway.com/networking/public-networking/specs-and-limits
+    title: Specs & Limits | Railway Docs
+    published: null
+    accessed: 2026-12-11
+    quote: there is nothing to configure. Clients that don't support it fall back to X25519.
+    id: search-gap-key-exchange-1
+  - url: https://docs.railway.com/networking/public-networking/specs-and-limits
+    title: Specs & Limits | Railway Docs
+    published: null
+    accessed: 2026-12-11
+    quote: On TLS 1.3 connections it offers X25519MLKEM768, a hybrid key exchange that combines X25519 with ML-KEM-768.
+    id: search-gap-key-exchange-2
 scopes:
   - id: public-https
     label: Railway-managed public HTTPS
@@ -77,13 +94,14 @@ scopes:
     claims:
       - role: server
         capability: key_exchange
-        status: needs-info
-        note: Railway lists TLS protocol versions without identifying TLS 1.3 key exchange groups.
-        source_refs:
-          - key-exchange-1
+        status: pq-default
+        note: Railway’s managed public edge automatically uses X25519MLKEM768 for compatible TLS 1.3 clients. Clients without hybrid support fall back to X25519.
         basis: primary
         since_version: null
-        algorithm: null
+        algorithm: X25519MLKEM768
+        source_refs:
+          - search-gap-key-exchange-1
+          - search-gap-key-exchange-2
       - role: server
         capability: signatures
         status: not-pq
@@ -114,7 +132,7 @@ dependencies:
     basis: declared
 ---
 
-Railway documents ECDSA certificates. Its public TLS documentation leaves hybrid key exchange unconfirmed.
+Railway’s public HTTPS edge negotiates hybrid X25519MLKEM768 with compatible TLS 1.3 clients. Managed certificates use ECDSA.
 
 ## Default images
 

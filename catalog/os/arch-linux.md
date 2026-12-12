@@ -60,7 +60,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,"
-summary: "The rolling x86_64 core repository pairs OpenSSL 4.1.1-1 with OpenSSH 10.6p2-1."
+summary: Arch's OpenSSL and OpenSSH packages inherit upstream hybrid TLS and SSH key-exchange defaults with compatible peers. Check installed versions and application overrides. ML-DSA TLS authentication needs certificates and setup.
 last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: tls
@@ -212,4 +212,4 @@ scopes:
           note: The package provides the SSH client implementation for this scope.
 ---
 
-The rolling x86_64 core repository pairs OpenSSL 4.1.1-1 with OpenSSH 10.6p2-1.
+Arch's OpenSSL and OpenSSH packages inherit upstream hybrid TLS and SSH key-exchange defaults with compatible peers. Check installed versions and application overrides. ML-DSA TLS authentication needs certificates and setup.

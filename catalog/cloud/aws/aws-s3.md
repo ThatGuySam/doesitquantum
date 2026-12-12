@@ -40,11 +40,20 @@ key_exchange:
       accessed: 2026-12-09
       quote: Amazon S3 adds post-quantum TLS (PQ-TLS) key exchange support to S3 Vectors and AWS PrivateLink for Amazon S3 interface endpoints.
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "No verified post-quantum signing status for this scope."
-  sources: []
+  note: The S3 guide describes hybrid protection in transit. AWS describes session authentication as a separate migration, but the reviewed sources give no certificate key or TLS signature scheme policy for the assessed S3 endpoints.
+  sources:
+    - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.PQ-TLS.html
+      title: Using hybrid post-quantum TLS with Amazon S3 - Amazon Simple Storage ServiceUsing hybrid post-quantum TLS with Amazon S3 - Amazon Simple Storage Service
+      published: null
+      accessed: 2026-12-11
+    - url: https://aws.amazon.com/security/post-quantum-cryptography/
+      title: Post-Quantum Cryptography - Amazon Web Services
+      published: null
+      accessed: 2026-12-11
+      quote: we will upgrade session authentication to use PQC
 summary: Amazon S3 negotiates hybrid ML-KEM with compatible clients on regional S3, S3 Tables, S3 Express One Zone, S3 Vectors, and AWS PrivateLink for Amazon S3 interface endpoints.
 last_verified: "2026-12-09"
 confidence: "primary"

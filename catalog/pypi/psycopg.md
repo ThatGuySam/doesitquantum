@@ -20,28 +20,42 @@ vendor: "psycopg"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from libpq and its TLS provider."
+  note: Psycopg 3.3.10 offers system libpq and a binary extra with a bundled copy. The libpq/libssl version for the selected artifact, its group settings and the PostgreSQL server policy are needed.
   sources:
-    - url: "https://pypi.org/pypi/psycopg/json"
-      title: "PyPI publisher metadata for psycopg"
+    - id: search-key-exchange-1
+      url: https://raw.githubusercontent.com/psycopg/psycopg/3.3.10/docs/basic/install.rst
+      title: Psycopg 3.3.10 installation guide
       published: null
-      accessed: "2026-12-03"
-      quote: "PostgreSQL database adapter for Python"
+      accessed: 2026-12-11
+      quote: which packages its own copy of the ``libpq``.
+    - id: search-key-exchange-2
+      url: https://raw.githubusercontent.com/psycopg/psycopg/3.3.10/docs/basic/install.rst
+      title: Psycopg 3.3.10 local installation
+      published: null
+      accessed: 2026-12-11
+      quote: libraries (``libpq``, ``libssl``...)
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from libpq and its TLS provider."
+  note: Psycopg can use system libpq/libssl or the binary extra. The chosen libssl build and the PostgreSQL peer certificate are needed to determine TLS authentication.
   sources:
-    - url: "https://pypi.org/pypi/psycopg/json"
-      title: "PyPI publisher metadata for psycopg"
+    - id: search-signatures-1
+      url: https://raw.githubusercontent.com/psycopg/psycopg/3.3.10/docs/basic/install.rst
+      title: Psycopg 3.3.10 installation guide
       published: null
-      accessed: "2026-12-03"
-      quote: "PostgreSQL database adapter for Python"
-summary: "Check libpq and its TLS provider for the effective algorithms."
+      accessed: 2026-12-11
+      quote: which packages its own copy of the ``libpq``.
+    - id: search-signatures-2
+      url: https://raw.githubusercontent.com/psycopg/psycopg/3.3.10/docs/basic/install.rst
+      title: Psycopg 3.3.10 local installation
+      published: null
+      accessed: 2026-12-11
+      quote: libraries (``libpq``, ``libssl``...)
+summary: Psycopg 3.3.10 can use system or bundled libpq. Post-quantum TLS depends on the linked libssl, connection settings and PostgreSQL server.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +83,7 @@ scopes:
     label: MQTT or database client TLS
     operation: tls
     plane: data
-    applies_when: Check libpq and its TLS provider for the effective algorithms.
+    applies_when: Psycopg 3.3.10 can use system or bundled libpq. Post-quantum TLS depends on the linked libssl, connection settings and PostgreSQL server.
     roles:
       - client
     role_coverage: complete
@@ -79,10 +93,18 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: unknown
-        note: Inherits from libpq and its TLS provider.
         source_refs:
-          - key-exchange-1
+          - search-key-exchange-1
+          - search-key-exchange-2
+        note: Psycopg 3.3.10 offers system libpq and a binary extra with a bundled copy. The libpq/libssl version for the selected artifact, its group settings and the PostgreSQL server policy are needed.
+        status: unknown
+      - role: client
+        capability: signatures
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
+        note: Psycopg can use system libpq/libssl or the binary extra. The chosen libssl build and the PostgreSQL peer certificate are needed to determine TLS authentication.
+        status: unknown
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -268,4 +290,4 @@ dependencies:
     basis: declared
 ---
 
-Check libpq and its TLS provider for the effective algorithms.
+Psycopg 3.3.10 can use system or bundled libpq. Post-quantum TLS depends on the linked libssl, connection settings and PostgreSQL server.

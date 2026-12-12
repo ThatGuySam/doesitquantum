@@ -30,11 +30,16 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "DH group DHGroup24, ECP384, ECP256, DHGroup14, DHGroup2048, DHGroup2, DHGroup1, None"
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "No verified post-quantum signing status for this scope."
-  sources: []
+  note: Site-to-site VPN can authenticate with a preshared key or X.509 certificates on eligible configurations. Microsoft documents certificate handling, but its site-to-site requirements give no allowed IKE_AUTH signature scheme list. A preshared-key configuration uses no digital signature.
+  sources:
+    - url: https://learn.microsoft.com/en-us/azure/vpn-gateway/site-to-site-certificate-authentication-gateway-about
+      title: About Site-to-site VPN Connections with Certificate Authentication - Azure VPN Gateway | Microsoft Learn
+      published: null
+      accessed: 2026-12-11
+      quote: Site-to-site VPN certificate authentication uses X.509 certificates instead of preshared keys.
 summary: "The published site-to-site policy offers only classical groups for IKE key exchange."
 last_verified: "2026-12-09"
 confidence: "primary"

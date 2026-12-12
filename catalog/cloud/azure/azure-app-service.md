@@ -5,7 +5,7 @@ description_source: https://azure.github.io/AppService/2026/11/09/post-quantum-t
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: direct
@@ -19,29 +19,39 @@ vendor: "Microsoft Azure"
 parent: "azure"
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "needs-info"
+  status: needs-info
   since_version: null
-  algorithm: "X25519MLKEM768"
-  note: "Microsoft documents automatic negotiation on supporting App Service front ends. Its December 2 update still describes a rollout without a completion date."
+  algorithm: X25519MLKEM768
+  note: Compatible TLS 1.3 clients negotiate X25519MLKEM768 automatically on upgraded App Service front ends in public Azure. The December 2 rollout update gives no completion date or regional coverage. A fleet-wide default for the public App Service and Functions scope remains unconfirmed.
   sources:
-    - url: "https://learn.microsoft.com/en-us/azure/app-service/overview-tls"
-      title: "TLS in Azure App Service"
+    - url: https://learn.microsoft.com/en-us/azure/app-service/overview-tls
+      title: What Is TLS/SSL in Azure App Service? - Azure App Service | Microsoft Learn
       published: null
-      accessed: "2026-12-03"
-      quote: "When both the TLS 1.3 client and App Service front end support the group, they negotiate it automatically."
-    - url: "https://learn.microsoft.com/en-us/azure/azure-functions/security-concepts"
-      title: "Securing Azure Functions"
+      accessed: 2026-12-11
+      quote: When both the TLS 1.3 client and App Service front end support the group, they negotiate it automatically.
+    - url: https://azure.github.io/AppService/2026/12/02/app-service-end-to-end-tls-basic-tier.html
+      title: End-to-end TLS encryption on Basic and Standard App Service plans - Azure App Service
       published: null
-      accessed: "2026-12-03"
-      quote: "Clients that support TLS 1.3 and the hybrid group can negotiate it automatically"
+      accessed: 2026-12-11
+      quote: App Service recently began rolling out hybrid post-quantum TLS key exchange for inbound connections.
+    - url: https://learn.microsoft.com/en-us/azure/azure-functions/security-concepts
+      title: Securing Azure Functions
+      published: null
+      accessed: 2026-12-03
+      quote: Clients that support TLS 1.3 and the hybrid group can negotiate it automatically
 signatures:
-  status: "unknown"
+  status: not-pq
   since_version: null
   algorithm: null
-  note: "No verified post-quantum signing status for this scope."
-  sources: []
+  note: Microsoft explicitly describes the inbound hybrid upgrade as key exchange only, with existing certificate signing requirements. The upgrade does not provide post-quantum certificate authentication.
+  sources:
+    - url: https://learn.microsoft.com/en-us/azure/app-service/configure-ssl-certificate
+      title: Install a TLS/SSL Certificate for Your App - Azure App Service | Microsoft Learn
+      published: null
+      accessed: 2026-12-11
+      quote: It doesn't introduce post-quantum certificate signatures or require a post-quantum certificate.
 summary: "Compatible TLS 1.3 clients negotiate a hybrid with supporting public Azure front ends. Check the specific App Service hostname during rollout."
-last_verified: "2026-12-09"
+last_verified: 2026-12-11
 confidence: "primary"
 responsibility: "provider-managed"
 effective: "Phased rollout announced 2026-11-09"
@@ -86,6 +96,24 @@ scope_sources:
     quote: Clients that support TLS 1.3 and the hybrid group can negotiate it automatically
     published: null
     accessed: 2026-12-03
+  - url: https://learn.microsoft.com/en-us/azure/app-service/overview-tls
+    title: What Is TLS/SSL in Azure App Service? - Azure App Service | Microsoft Learn
+    published: null
+    accessed: 2026-12-11
+    quote: When both the TLS 1.3 client and App Service front end support the group, they negotiate it automatically.
+    id: search-gap-key-exchange-1
+  - url: https://azure.github.io/AppService/2026/12/02/app-service-end-to-end-tls-basic-tier.html
+    title: End-to-end TLS encryption on Basic and Standard App Service plans - Azure App Service
+    published: null
+    accessed: 2026-12-11
+    quote: App Service recently began rolling out hybrid post-quantum TLS key exchange for inbound connections.
+    id: search-gap-key-exchange-2
+  - url: https://learn.microsoft.com/en-us/azure/app-service/configure-ssl-certificate
+    title: Install a TLS/SSL Certificate for Your App - Azure App Service | Microsoft Learn
+    published: null
+    accessed: 2026-12-11
+    quote: It doesn't introduce post-quantum certificate signatures or require a post-quantum certificate.
+    id: search-gap-signatures-1
 scopes:
   - id: tls-leg
     label: App Service inbound TLS
@@ -102,13 +130,22 @@ scopes:
       - role: server
         capability: key_exchange
         status: needs-info
+        note: Compatible TLS 1.3 clients negotiate X25519MLKEM768 automatically on upgraded App Service front ends in public Azure. The December 2 rollout update gives no completion date or regional coverage. A fleet-wide default for the public App Service and Functions scope remains unconfirmed.
         basis: primary
-        source_refs:
-          - tls-policy-1
-          - tls-policy-2
-        note: Supporting front ends negotiate automatically with compatible clients. Verify the particular hostname while rollout coverage is unresolved.
         since_version: null
         algorithm: X25519MLKEM768
+        source_refs:
+          - search-gap-key-exchange-1
+          - search-gap-key-exchange-2
+      - role: server
+        capability: signatures
+        status: not-pq
+        note: Microsoft explicitly describes the inbound hybrid upgrade as key exchange only, with existing certificate signing requirements. The upgrade does not provide post-quantum certificate authentication.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - search-gap-signatures-1
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

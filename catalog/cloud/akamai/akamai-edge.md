@@ -5,7 +5,7 @@ description_source: https://techdocs.akamai.com/property-mgr/docs/pqc-client-to-
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: direct
@@ -30,13 +30,23 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "enabled by default for all Enhanced TLS and Standard TLS hostnames."
 signatures:
-  status: "unknown"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "No verified post-quantum signing status for this scope."
-  sources: []
-summary: "Enable TLS 1.3 on the certificate deployment and keep the PQC Client to Edge behavior enabled."
-last_verified: "2026-12-09"
+  algorithm: RSA or ECDSA
+  note: For documented CPS edge deployments, Akamai lists RSA and ECDSA certificate key algorithms. The hybrid key exchange setting covers key agreement.
+  sources:
+    - url: https://techdocs.akamai.com/powershell/docs/provision-certificates
+      title: Provision certificates
+      published: null
+      accessed: 2026-12-11
+      quote: Possible values for KeyAlgorithm are RSA or ECDSA.
+    - url: https://techdocs.akamai.com/property-mgr/docs/pqc-client-to-edge
+      title: Post Quantum Cryptography (PQC) Client to Edge
+      published: null
+      accessed: 2026-12-11
+      quote: Post Quantum Cryptography (PQC) Client to Edge is enabled by default for all Enhanced TLS and Standard TLS hostnames.
+summary: Akamai offers hybrid ML-KEM by default on TLS 1.3 edge deployments with PQC Client to Edge enabled. CPS certificates use classical RSA or ECDSA.
+last_verified: 2026-12-11
 confidence: "primary"
 responsibility: "provider-managed"
 how_to_check: "Verify TLS 1.3 is enabled in your certificate deployment and the client-to-edge behavior is on."
@@ -59,6 +69,18 @@ scope_sources:
     quote: enabled by default for all Enhanced TLS and Standard TLS hostnames.
     published: null
     accessed: 2026-12-03
+  - url: https://techdocs.akamai.com/powershell/docs/provision-certificates
+    title: Provision certificates
+    published: null
+    accessed: 2026-12-11
+    quote: Possible values for KeyAlgorithm are RSA or ECDSA.
+    id: search-gap-signatures-1
+  - url: https://techdocs.akamai.com/property-mgr/docs/pqc-client-to-edge
+    title: Post Quantum Cryptography (PQC) Client to Edge
+    published: null
+    accessed: 2026-12-11
+    quote: Post Quantum Cryptography (PQC) Client to Edge is enabled by default for all Enhanced TLS and Standard TLS hostnames.
+    id: search-gap-signatures-2
 scopes:
   - id: tls-leg
     label: Visitor to edge
@@ -80,13 +102,27 @@ scopes:
         note: Akamai enables the hybrid exchange by default on supported edge hostnames.
         since_version: PQC Client to Edge
         algorithm: Hybrid ML-KEM
+      - role: server
+        capability: signatures
+        status: not-pq
+        note: For documented CPS edge deployments, Akamai lists RSA and ECDSA certificate key algorithms. The hybrid key exchange setting covers key agreement.
+        basis: primary
+        since_version: null
+        algorithm: RSA or ECDSA
+        source_refs:
+          - search-gap-signatures-1
+          - search-gap-signatures-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
 ---
 
-Enable TLS 1.3 on the certificate deployment and keep the PQC Client to Edge behavior enabled.
+Akamai offers hybrid ML-KEM by default on TLS 1.3 edge deployments with PQC Client to Edge enabled. CPS certificates use classical RSA or ECDSA.
+
+## Official statements
+
+- [Post Quantum Cryptography &#40;PQC&#41; Client to Edge](<https://techdocs.akamai.com/property-mgr/docs/pqc-client-to-edge>) · read 2026-12-03
 
 ## Official statements
 

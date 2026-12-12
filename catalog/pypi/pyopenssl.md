@@ -5,7 +5,7 @@ description_source: https://pypi.org/pypi/pyopenssl/json
 latest_known_version: 26.5.1
 latest_known_version_source: https://pypi.org/pypi/pyopenssl/json
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: direct
@@ -31,18 +31,31 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "The default TLS keyshares have been changed to offer X25519MLKEM768"
 signatures:
-  status: "unknown"
+  status: pq-opt-in
   since_version: null
-  algorithm: null
-  note: "TLS certificate support depends on the loaded OpenSSL and how its credentials were built."
+  algorithm: ML-DSA
+  note: For TLS 1.3 server authentication, configure an ML-DSA certificate and matching key on a pyOpenSSL context backed by a provider with ML-DSA TLS support, such as OpenSSL 3.5 or later. The TLS client must accept ML-DSA and trust the certificate.
   sources:
-    - url: "https://www.pyopenssl.org/en/latest/api/ssl.html"
-      title: "www.pyopenssl.org · ssl.html"
+    - id: search-signatures-1
+      url: https://raw.githubusercontent.com/pyca/pyopenssl/26.5.1/src/OpenSSL/SSL.py
+      title: pyOpenSSL 26.5.1 certificate loading
       published: null
-      accessed: "2026-12-03"
-      quote: "Context"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
-last_verified: "2026-12-03"
+      accessed: 2026-12-11
+      quote: _lib.SSL_CTX_use_certificate_file(
+    - id: search-signatures-2
+      url: https://raw.githubusercontent.com/pyca/pyopenssl/26.5.1/src/OpenSSL/SSL.py
+      title: pyOpenSSL 26.5.1 private key loading
+      published: null
+      accessed: 2026-12-11
+      quote: _lib.SSL_CTX_use_PrivateKey_file(
+    - id: search-signatures-3
+      url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c
+      title: OpenSSL 3.5 TLS signature algorithm list
+      published: null
+      accessed: 2026-12-11
+      quote: /* Default sigalg schemes */ static const uint16_t tls12_sigalgs[] = { TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,
+summary: pyOpenSSL inherits hybrid TLS defaults when linked to OpenSSL 3.5 with default groups. ML-DSA server authentication requires a matching certificate, key and client.
+last_verified: 2026-12-11
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -75,7 +88,7 @@ scopes:
     label: pyOpenSSL TLS with loaded provider
     operation: tls
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: OpenSSL 3.5 provides hybrid group defaults. The actual client and server settings depend on the linked library and application context.
     roles:
       - client
       - server
@@ -106,6 +119,17 @@ scopes:
         source_refs:
           - key-exchange-1
           - pyopenssl-endpoints
+      - role: server
+        capability: signatures
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
+          - search-signatures-3
+        note: For TLS 1.3 server authentication, configure an ML-DSA certificate and matching key on a pyOpenSSL context backed by a provider with ML-DSA TLS support, such as OpenSSL 3.5 or later. The TLS client must accept ML-DSA and trust the certificate.
+        status: pq-opt-in
+        basis: primary
+        algorithm: ML-DSA
+        since_version: null
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
@@ -178,4 +202,4 @@ dependencies:
     basis: declared
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+pyOpenSSL inherits hybrid TLS defaults when linked to OpenSSL 3.5 with default groups. ML-DSA server authentication requires a matching certificate, key and client.

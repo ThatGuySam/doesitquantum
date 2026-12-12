@@ -5,7 +5,7 @@ description_source: https://brave.com/download/
 latest_known_version: v1.101.63
 latest_known_version_source: https://api.github.com/repos/brave/brave-browser/releases/latest
 latest_known_version_checked: 2026-12-09
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: dependency
@@ -35,13 +35,28 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "Chrome will offer a key share prediction for hybrid ML-KEM"
 signatures:
-  status: "unknown"
+  status: pq-opt-in
   since_version: null
-  algorithm: null
-  note: "The release’s TLS signature selection and matching credentials were not established."
-  sources: []
-summary: "Check the embedded Chromium revision and the negotiated group."
-last_verified: "2026-12-09"
+  algorithm: ML-DSA-44/65/87
+  note: Brave 1.101.63 uses Chromium 159.0.8154.59, whose TLS verifier advertises ML-DSA-44/65/87 without a browser flag. Using PQ server authentication requires an explicitly provisioned compatible ML-DSA server certificate and a chain trusted by the client. Classical signatures remain eligible. This covers non-iOS TLS. Brave documents that iOS delegates to Apple’s TLS stack, whose signature status is unverified.
+  sources:
+    - url: https://github.com/brave/brave-browser/wiki/TLS-Policy
+      title: Brave TLS policy
+      published: null
+      accessed: 2026-12-11
+      quote: On all platforms except iOS, we currently use the upstream Chromium implementation unmodified.
+    - url: https://api.github.com/repos/brave/brave-browser/releases/tags/v1.101.63
+      title: Brave v1.101.63 release
+      published: null
+      accessed: 2026-12-11
+      quote: Release v1.101.63 (Chromium 159.0.8154.59)
+    - url: https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/net/socket/ssl_client_socket_impl.cc?format=TEXT
+      title: Chromium 159.0.8154.59 SSL client
+      published: null
+      accessed: 2026-12-11
+      quote: SSL_SIGN_ML_DSA_44, SSL_SIGN_ML_DSA_65, SSL_SIGN_ML_DSA_87,
+summary: Brave desktop 1.73.89 bundles Chromium 131. Hybrid key exchange is inferred from Chromium’s default. Direct confirmation for that Brave build is missing. ML-DSA verification on 1.101.63 requires a compatible certificate.
+last_verified: 2026-12-11
 confidence: "primary"
 headline_scope: outbound-https
 scope_sources:
@@ -57,12 +72,30 @@ scope_sources:
     quote: Chrome will offer a key share prediction for hybrid ML-KEM
     published: 2024-09-13
     accessed: 2026-12-03
+  - id: search-signatures-1
+    url: https://github.com/brave/brave-browser/wiki/TLS-Policy
+    title: Brave TLS policy
+    published: null
+    accessed: 2026-12-11
+    quote: On all platforms except iOS, we currently use the upstream Chromium implementation unmodified.
+  - id: search-signatures-2
+    url: https://api.github.com/repos/brave/brave-browser/releases/tags/v1.101.63
+    title: Brave v1.101.63 release
+    published: null
+    accessed: 2026-12-11
+    quote: Release v1.101.63 (Chromium 159.0.8154.59)
+  - id: search-signatures-3
+    url: https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/net/socket/ssl_client_socket_impl.cc?format=TEXT
+    title: Chromium 159.0.8154.59 SSL client
+    published: null
+    accessed: 2026-12-11
+    quote: SSL_SIGN_ML_DSA_44, SSL_SIGN_ML_DSA_65, SSL_SIGN_ML_DSA_87,
 scopes:
   - id: outbound-https
     label: Outbound HTTPS
     operation: tls
     plane: data
-    applies_when: Brave desktop 1.73.89 with bundled Chromium 131.
+    applies_when: Brave desktop 1.73.89 bundles Chromium 131. Hybrid key exchange is inferred from Chromium’s default. Direct confirmation for that Brave build is missing. ML-DSA verification on 1.101.63 requires a compatible certificate.
     roles:
       - client
     role_coverage: complete
@@ -84,6 +117,34 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: chromium-https
+    label: Brave HTTPS on non-iOS builds
+    operation: tls
+    plane: data
+    roles:
+      - client
+    applies_when: Chromium advertises ML-DSA without a flag. A trusted compatible ML-DSA server credential must be provisioned.
+    role_coverage: complete
+    role_source_refs:
+      - search-signatures-1
+      - search-signatures-2
+      - search-signatures-3
+    claims:
+      - role: client
+        capability: signatures
+        status: pq-opt-in
+        note: Chromium advertises ML-DSA without a flag. A trusted compatible ML-DSA server credential must be provisioned.
+        basis: primary
+        since_version: null
+        algorithm: ML-DSA-44/65/87
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
+          - search-signatures-3
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 ---
 
-Check the embedded Chromium revision and the negotiated group.
+Brave desktop 1.73.89 bundles Chromium 131. Hybrid key exchange is inferred from Chromium’s default. Direct confirmation for that Brave build is missing. ML-DSA verification on 1.101.63 requires a compatible certificate.

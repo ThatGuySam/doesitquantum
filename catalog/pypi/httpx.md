@@ -20,28 +20,54 @@ vendor: "encode"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "HTTPX uses a Python SSL context. The linked OpenSSL version, peer and certificate determine the negotiated protection."
+  note: HTTPX 0.29.0 uses a Python SSL context for default HTTPS and accepts an application-supplied context. The linked OpenSSL build and the peer group configuration are needed.
   sources:
-    - url: "https://raw.githubusercontent.com/encode/httpx/master/docs/advanced/ssl.md"
-      title: "HTTPX SSL documentation source"
+    - id: search-key-exchange-1
+      url: https://raw.githubusercontent.com/encode/httpx/0.29.0/docs/advanced/ssl.md
+      title: HTTPX 0.29.0 SSL documentation
       published: null
-      accessed: "2026-12-03"
-      quote: "ctx = ssl.create_default_context(cafile=certifi.where())"
+      accessed: 2026-12-11
+      quote: ctx = ssl.create_default_context(cafile=certifi.where())
+    - id: search-key-exchange-2
+      url: https://raw.githubusercontent.com/encode/httpx/0.29.0/httpx/_config.py
+      title: HTTPX 0.29.0 SSL context configuration
+      published: null
+      accessed: 2026-12-11
+      quote: "verify: ssl.SSLContext | str | bool = True"
+    - id: search-key-exchange-3
+      url: https://docs.python.org/3/library/ssl.html
+      title: Python ssl module documentation
+      published: null
+      accessed: 2026-12-11
+      quote: This module uses the OpenSSL library.
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "HTTPX uses a Python SSL context. The linked OpenSSL version, peer and certificate determine the negotiated protection."
+  note: HTTPX 0.29.0 uses a Python SSL context and CA bundle for HTTPS by default. The linked OpenSSL build, certificate and remote signature policy determine authentication.
   sources:
-    - url: "https://raw.githubusercontent.com/encode/httpx/master/docs/advanced/ssl.md"
-      title: "HTTPX SSL documentation source"
+    - id: search-signatures-1
+      url: https://raw.githubusercontent.com/encode/httpx/0.29.0/docs/advanced/ssl.md
+      title: HTTPX 0.29.0 SSL documentation
       published: null
-      accessed: "2026-12-03"
-      quote: "ctx = ssl.create_default_context(cafile=certifi.where())"
-summary: "Check httpcore and Python ssl for the effective algorithms."
+      accessed: 2026-12-11
+      quote: ctx = ssl.create_default_context(cafile=certifi.where())
+    - id: search-signatures-2
+      url: https://raw.githubusercontent.com/encode/httpx/0.29.0/httpx/_config.py
+      title: HTTPX 0.29.0 SSL context configuration
+      published: null
+      accessed: 2026-12-11
+      quote: "verify: ssl.SSLContext | str | bool = True"
+    - id: search-signatures-3
+      url: https://docs.python.org/3/library/ssl.html
+      title: Python ssl module documentation
+      published: null
+      accessed: 2026-12-11
+      quote: This module uses the OpenSSL library.
+summary: HTTPX 0.29.0 uses Python’s SSL context by default. Hybrid exchange and certificate verification depend on the TLS backend, any custom context and the server.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +95,7 @@ scopes:
     label: HTTPX default outbound HTTPS
     operation: tls
     plane: data
-    applies_when: Check httpcore and Python ssl for the effective algorithms.
+    applies_when: HTTPX 0.29.0 uses Python’s SSL context by default. Hybrid exchange and certificate verification depend on the TLS backend, any custom context and the server.
     roles:
       - client
     role_coverage: complete
@@ -80,10 +106,20 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: unknown
-        note: HTTPX uses a Python SSL context. The linked OpenSSL version, peer and certificate determine the negotiated protection.
         source_refs:
-          - key-exchange-1
+          - search-key-exchange-1
+          - search-key-exchange-2
+          - search-key-exchange-3
+        note: HTTPX 0.29.0 uses a Python SSL context for default HTTPS and accepts an application-supplied context. The linked OpenSSL build and the peer group configuration are needed.
+        status: unknown
+      - role: client
+        capability: signatures
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
+          - search-signatures-3
+        note: HTTPX 0.29.0 uses a Python SSL context and CA bundle for HTTPS by default. The linked OpenSSL build, certificate and remote signature policy determine authentication.
+        status: unknown
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
@@ -165,4 +201,4 @@ dependencies:
     basis: declared
 ---
 
-Check httpcore and Python ssl for the effective algorithms.
+HTTPX 0.29.0 uses Python’s SSL context by default. Hybrid exchange and certificate verification depend on the TLS backend, any custom context and the server.

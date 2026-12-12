@@ -5,7 +5,7 @@ description_source: https://rubygems.org/api/v1/gems/gpgme.json
 latest_known_version: 2.1.2
 latest_known_version_source: https://rubygems.org/api/v1/gems/gpgme.json
 latest_known_version_checked: 2026-12-09
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: direct
@@ -20,28 +20,65 @@ vendor: "ueno"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "unknown"
+  status: pq-opt-in
   since_version: null
-  algorithm: null
-  note: "Inherits from the installed GnuPG engine via GPGME."
+  algorithm: Hybrid ML-KEM
+  note: For OpenPGP file encryption, use the GnuPG 2.5.24 engine in RFC 9980 mode with a compatible ML-KEM recipient key. The Ruby gem delegates to its installed GPGME engine.
   sources:
-    - url: "https://rubygems.org/api/v1/gems/gpgme.json"
-      title: "RubyGems publisher metadata for gpgme"
+    - id: search-20261210-key-exchange-1
+      url: https://raw.githubusercontent.com/ueno/ruby-gpgme/v2.1.2/lib/gpgme/ctx.rb
+      title: raw.githubusercontent.com · gpgme/ctx.rb
       published: null
-      accessed: "2026-12-03"
-      quote: "Ruby-GPGME is a Ruby language binding of GPGME (GnuPG Made Easy). GnuPG Made Easy (GPGME) is a library designed to make access"
+      accessed: 2026-12-11
+      quote: Either +PROTOCOL_OpenPGP+ or +PROTOCOL_CMS+.
+    - id: search-20261210-key-exchange-2
+      url: https://raw.githubusercontent.com/ueno/ruby-gpgme/v2.1.2/README.md
+      title: raw.githubusercontent.com · v2.1.2/README.md
+      published: null
+      accessed: 2026-12-11
+      quote: methods to obtain information about the GPG engine in use
+    - id: search-20261210-key-exchange-3
+      url: https://lists.gnupg.org/pipermail/gnupg-announce/2026q3/000516.html
+      title: lists.gnupg.org · 2026q3/000516.html
+      published: null
+      accessed: 2026-12-11
+      quote: In 9980 mode support PQC encryption using ML-KEM
+  requires:
+    - setting
 signatures:
-  status: "unknown"
+  status: pq-opt-in
   since_version: null
-  algorithm: null
-  note: "Inherits from the installed GnuPG engine via GPGME."
+  algorithm: ML-DSA
+  note: Select the CMS protocol and GnuPG 2.5.25's gpgsm engine, with an ML-DSA key and certificate. The upstream announcement covers CMS signing and verification. OpenPGP signing support remains unverified.
   sources:
-    - url: "https://rubygems.org/api/v1/gems/gpgme.json"
-      title: "RubyGems publisher metadata for gpgme"
+    - id: search-20261210-signatures-1
+      url: https://raw.githubusercontent.com/ueno/ruby-gpgme/v2.1.2/lib/gpgme/ctx.rb
+      title: raw.githubusercontent.com · gpgme/ctx.rb
       published: null
-      accessed: "2026-12-03"
-      quote: "Ruby-GPGME is a Ruby language binding of GPGME (GnuPG Made Easy). GnuPG Made Easy (GPGME) is a library designed to make access"
-summary: "Review the package’s key exchange and signature paths where it is used."
+      accessed: 2026-12-11
+      quote: Either +PROTOCOL_OpenPGP+ or +PROTOCOL_CMS+.
+    - id: search-20261210-signatures-2
+      url: https://raw.githubusercontent.com/ueno/ruby-gpgme/v2.1.2/README.md
+      title: raw.githubusercontent.com · v2.1.2/README.md
+      published: null
+      accessed: 2026-12-11
+      quote: methods to obtain information about the GPG engine in use
+    - id: search-20261210-signatures-3
+      url: https://raw.githubusercontent.com/ueno/ruby-gpgme/v2.1.2/lib/gpgme/ctx.rb
+      title: raw.githubusercontent.com · gpgme/ctx.rb
+      published: null
+      accessed: 2026-12-11
+      quote: GPGME::gpgme_op_sign(self, plain, sig, mode)
+    - id: search-20261210-signatures-4
+      url: https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/000518.html
+      title: lists.gnupg.org · 2026q4/000518.html
+      published: null
+      accessed: 2026-12-11
+      quote: "gpgsm: Support for ML-DSA signing and verification."
+  requires:
+    - setting
+    - private-pki
+summary: GPGME can use ML-KEM for OpenPGP encryption with GnuPG 2.5.24 in RFC 9980 mode. ML-DSA signing requires CMS, gpgsm 2.5.25 and matching credentials.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: file-encryption
@@ -63,14 +100,37 @@ scopes:
     label: GPGME local signing and file encryption
     operation: file-encryption
     plane: at-rest
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: GPGME can use ML-KEM for OpenPGP encryption with GnuPG 2.5.24 in RFC 9980 mode. ML-DSA signing requires CMS, gpgsm 2.5.25 and matching credentials.
     roles:
       - local
     role_coverage: complete
     role_source_refs:
       - key-exchange-1
       - signatures-1
-    claims: []
+    claims:
+      - role: local
+        capability: key_exchange
+        status: pq-opt-in
+        note: For OpenPGP file encryption, use the GnuPG 2.5.24 engine in RFC 9980 mode with a compatible ML-KEM recipient key. The Ruby gem delegates to its installed GPGME engine.
+        basis: primary
+        since_version: null
+        algorithm: Hybrid ML-KEM
+        source_refs:
+          - search-20261210-key-exchange-1
+          - search-20261210-key-exchange-2
+          - search-20261210-key-exchange-3
+      - role: local
+        capability: signatures
+        status: pq-opt-in
+        note: Select the CMS protocol and GnuPG 2.5.25's gpgsm engine, with an ML-DSA key and certificate. The upstream announcement covers CMS signing and verification. OpenPGP signing support remains unverified.
+        basis: primary
+        since_version: null
+        algorithm: ML-DSA
+        source_refs:
+          - search-20261210-signatures-1
+          - search-20261210-signatures-2
+          - search-20261210-signatures-3
+          - search-20261210-signatures-4
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
@@ -97,4 +157,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+GPGME can use ML-KEM for OpenPGP encryption with GnuPG 2.5.24 in RFC 9980 mode. ML-DSA signing requires CMS, gpgsm 2.5.25 and matching credentials.

@@ -5,7 +5,7 @@ description_source: https://registry.npmjs.org/axios/latest
 latest_known_version: 1.22.0
 latest_known_version_source: https://registry.npmjs.org/axios/latest
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: dependency
@@ -20,31 +20,59 @@ vendor: "axios"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: pq-opt-in
   since_version: null
-  algorithm: null
-  note: "The Node adapter uses Node HTTPS. Browser and custom adapters have separate TLS behavior."
+  algorithm: X25519MLKEM768
+  note: For the standard Node HTTPS path, use an official Node.js 22.20 build or equivalent OpenSSL 3.5+ runtime and a TLS 1.3 endpoint that negotiates X25519MLKEM768. Browser adapters and configured transports use their own TLS settings.
   sources:
-    - url: "https://raw.githubusercontent.com/axios/axios/v1.x/lib/adapters/http.js"
-      title: "Axios Node HTTP adapter source"
+    - id: search-20261210-key-exchange-1
+      url: https://raw.githubusercontent.com/axios/axios/v1.22.0/lib/adapters/http.js
+      title: raw.githubusercontent.com · adapters/http.js
       published: null
-      accessed: "2026-12-03"
-      quote: "import https from 'https';"
+      accessed: 2026-12-11
+      quote: "transport = isHttpsRequest ? https : http;"
+    - id: search-20261210-key-exchange-2
+      url: https://raw.githubusercontent.com/axios/axios/v1.22.0/README.md
+      title: raw.githubusercontent.com · v1.22.0/README.md
+      published: null
+      accessed: 2026-12-11
+      quote: define a custom agent
+    - id: search-20261210-key-exchange-3
+      url: https://nodejs.org/en/blog/release/v22.20.0
+      title: nodejs.org · release/v22.20.0
+      published: null
+      accessed: 2026-12-11
+      quote: Node.js now bundles OpenSSL 3.5.2.
+    - id: search-20261210-key-exchange-4
+      url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/NEWS.md
+      title: raw.githubusercontent.com · openssl-3.5.0/NEWS.md
+      published: null
+      accessed: 2026-12-11
+      quote: The default TLS keyshares have been changed to offer X25519MLKEM768
+  requires:
+    - client-upgrade-config
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "The Node adapter uses Node HTTPS. Browser and custom adapters have separate TLS behavior."
+  note: The tagged Node adapter can select Node HTTPS or an application transport. A package-wide TLS signature conclusion needs the chosen adapter, runtime and exact peer certificate chain.
   sources:
-    - url: "https://raw.githubusercontent.com/axios/axios/v1.x/lib/adapters/http.js"
-      title: "Axios Node HTTP adapter source"
+    - id: search-20261210-signatures-1
+      url: https://raw.githubusercontent.com/axios/axios/v1.22.0/lib/adapters/http.js
+      title: raw.githubusercontent.com · adapters/http.js
       published: null
-      accessed: "2026-12-03"
-      quote: "import https from 'https';"
-summary: "Check Node.js HTTPS agents or browser TLS for the effective algorithms."
+      accessed: 2026-12-11
+      quote: "transport = isHttpsRequest ? https : http;"
+    - id: search-20261210-signatures-2
+      url: https://raw.githubusercontent.com/axios/axios/v1.22.0/lib/adapters/http.js
+      title: raw.githubusercontent.com · adapters/http.js
+      published: null
+      accessed: 2026-12-11
+      quote: transport = configTransport;
+summary: Axios can negotiate hybrid X25519MLKEM768 over direct HTTPS on Node.js 22.20 or an equivalent OpenSSL 3.5+ runtime with a compatible TLS 1.3 server. Browser and proxy paths differ.
 last_verified: "2026-12-03"
 confidence: "primary"
-headline_scope: tls
+headline_scope: direct-https
 scope_sources:
   - url: https://raw.githubusercontent.com/axios/axios/v1.x/lib/adapters/http.js
     title: Axios Node HTTP adapter source
@@ -84,6 +112,16 @@ scopes:
         note: The Node adapter uses Node HTTPS. Browser and custom adapters have separate TLS behavior.
         source_refs:
           - key-exchange-1
+      - role: client
+        capability: signatures
+        status: unknown
+        note: The tagged Node adapter can select Node HTTPS or an application transport. A package-wide TLS signature conclusion needs the chosen adapter, runtime and exact peer certificate chain.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - search-20261210-signatures-1
+          - search-20261210-signatures-2
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
@@ -102,6 +140,32 @@ scopes:
         evaluation:
           status: unresolved
           note: The 1.22.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+  - id: direct-https
+    label: Axios direct HTTPS in Node.js
+    operation: tls
+    plane: data
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - search-20261210-key-exchange-1
+      - search-20261210-key-exchange-2
+      - search-20261210-key-exchange-3
+      - search-20261210-key-exchange-4
+    applies_when: Axios can negotiate hybrid X25519MLKEM768 over direct HTTPS on Node.js 22.20 or an equivalent OpenSSL 3.5+ runtime with a compatible TLS 1.3 server. Browser and proxy paths differ.
+    claims:
+      - role: client
+        capability: key_exchange
+        from_capability: key_exchange
+        source_refs:
+          - search-20261210-key-exchange-1
+          - search-20261210-key-exchange-2
+          - search-20261210-key-exchange-3
+          - search-20261210-key-exchange-4
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 dependencies:
   - target: npm/follow-redirects
     constraint: ^1.16.2
@@ -120,4 +184,4 @@ dependencies:
     basis: declared
 ---
 
-Check Node.js HTTPS agents or browser TLS for the effective algorithms.
+Axios can negotiate hybrid X25519MLKEM768 over direct HTTPS on Node.js 22.20 or an equivalent OpenSSL 3.5+ runtime with a compatible TLS 1.3 server. Browser and proxy paths differ.

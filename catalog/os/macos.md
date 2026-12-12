@@ -31,15 +31,20 @@ signatures:
   status: unknown
   since_version: null
   algorithm: null
-  note: TLS certificate authentication is unverified; CryptoKit separately exposes ML-DSA-65 and ML-DSA-87.
+  note: Apple documents ML-DSA through explicit CryptoKit calls and hybrid key exchange in the OS TLS stack. The TLS server-authentication signature preferences of the shipping Apple stack were not established. The bundled SSH client is a separate operation.
   sources:
-    - url: https://help.apple.com/pdf/security/en_US/apple-platform-security-guide.pdf
-      title: Apple Platform Security · Quantum-secure cryptography on Apple devices
+    - url: https://developer.apple.com/videos/play/wwdc2025/314/
+      title: Apple WWDC25 — Get ahead with quantum-secure cryptography
       published: null
-      accessed: 2026-12-03
-      quote: developers can use ML-DSA-65 and ML-DSA-87.
-summary: Check system TLS separately from iMessage PQ3 and third-party TLS stacks.
-last_verified: 2026-12-09
+      accessed: 2026-12-11
+      quote: CryptoKit now also supports ML-DSA as a signature API.
+    - url: https://support.apple.com/en-us/122756
+      title: Apple — Prepare your network for quantum-secure encryption in TLS
+      published: null
+      accessed: 2026-12-11
+      quote: Servers can select X25519MLKEM768 if they support it
+summary: macOS 26 system TLS clients offer hybrid ML-KEM by default. Application-provided TLS stacks can differ. Post-quantum system TLS authentication remains unverified.
+last_verified: 2026-12-11
 confidence: primary
 statement_hosts:
   - support.apple.com
@@ -91,6 +96,12 @@ scope_sources:
     quote: OpenSSH has offered post-quantum key agreement (KexAlgorithms) by default since release 9.0
     published: null
     accessed: 2026-12-03
+  - id: search-signatures-1
+    url: https://developer.apple.com/videos/play/wwdc2025/314/
+    title: Apple WWDC25 — Get ahead with quantum-secure cryptography
+    published: null
+    accessed: 2026-12-11
+    quote: CryptoKit now also supports ML-DSA as a signature API.
 scopes:
   - id: tls
     label: System networking outbound TLS
@@ -177,6 +188,30 @@ scopes:
         evaluation:
           status: unresolved
           note: Apple’s tagged OpenSSH release supplies this client transport.
+  - id: cryptokit-signing
+    label: CryptoKit application signing
+    operation: code-signing
+    plane: at-rest
+    roles:
+      - local
+    applies_when: App code must explicitly use CryptoKit’s ML-DSA signature API.
+    role_coverage: complete
+    role_source_refs:
+      - search-signatures-1
+    claims:
+      - role: local
+        capability: signatures
+        status: pq-opt-in
+        note: App code must explicitly use CryptoKit’s ML-DSA signature API.
+        basis: primary
+        since_version: "26"
+        algorithm: ML-DSA
+        source_refs:
+          - search-signatures-1
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 schema_version: 3
 description: macOS is Apple's operating system for Mac computers.
 description_source: https://www.apple.com/macos/
@@ -821,7 +856,12 @@ versions:
       - developer.apple.com
 ---
 
-Check system TLS separately from iMessage PQ3 and third-party TLS stacks.
+macOS 26 system TLS clients offer hybrid ML-KEM by default. Application-provided TLS stacks can differ. Post-quantum system TLS authentication remains unverified.
+
+## Official statements
+
+- [Prepare your network for quantum-secure encryption in TLS - Apple Support](<https://support.apple.com/en-us/122756>) · 2026-06-18
+- [Get ahead with quantum-secure cryptography](<https://developer.apple.com/videos/play/wwdc2025/314/>) · read 2026-12-03
 
 ## Official statements
 

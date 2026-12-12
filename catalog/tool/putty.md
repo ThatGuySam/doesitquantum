@@ -55,7 +55,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "You can select rsa, dsa, ecdsa, eddsa, ed25519, ed448, or rsa1."
-summary: "Check the saved session’s SSH key-exchange order."
+summary: PuTTY prefers hybrid SSH key exchange from 0.78 and adds ML-KEM in 0.83, with a compatible server. Host and user keys remain classical. Check that saved sessions retain the hybrid preference.
 last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
@@ -176,7 +176,7 @@ dependencies:
     source: https://www.chiark.greenend.org.uk/~sgtatham/putty/changes.html
 ---
 
-Check the saved session’s SSH key-exchange order.
+PuTTY prefers hybrid SSH key exchange from 0.78 and adds ML-KEM in 0.83, with a compatible server. Host and user keys remain classical. Check that saved sessions retain the hybrid preference.
 
 ## Official statements
 

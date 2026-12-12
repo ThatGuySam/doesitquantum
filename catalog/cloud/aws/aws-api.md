@@ -35,12 +35,21 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "this field shows a hybrid algorithm such as X25519MLKEM768."
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "The reviewed AWS documentation establishes hybrid key exchange. The KMS, ACM and Secrets Manager TLS certificate signature policies remain unverified."
-  sources: []
-summary: "Use a hybrid-capable client and check the AWS readiness table for the service, region and FIPS endpoint."
+  note: AWS distinguishes KMS, ACM and Secrets Manager hybrid key exchange from the future session authentication migration. The reviewed sources give no signature list for those three API TLS endpoints. Customer signing keys are a separate operation.
+  sources:
+    - url: https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html
+      title: Using hybrid post-quantum TLS with AWS KMS - AWS Key Management ServiceUsing hybrid post-quantum TLS with AWS KMS - AWS Key Management Service
+      published: null
+      accessed: 2026-12-11
+    - url: https://aws.amazon.com/security/post-quantum-cryptography/
+      title: Post-Quantum Cryptography - Amazon Web Services
+      published: null
+      accessed: 2026-12-11
+      quote: we will upgrade session authentication to use PQC
+summary: Supported AWS API endpoints negotiate hybrid ML-KEM with compatible clients. Coverage varies by service, region and FIPS endpoint. Session authentication is a separate question.
 last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
@@ -102,7 +111,12 @@ scopes:
     requirements: []
 ---
 
-Use a hybrid-capable client and check the AWS readiness table for the service, region and FIPS endpoint.
+Supported AWS API endpoints negotiate hybrid ML-KEM with compatible clients. Coverage varies by service, region and FIPS endpoint. Session authentication is a separate question.
+
+## Official statements
+
+- [Accelerating the adoption of post-quantum cryptography &#124; Amazon Web Services](<https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/>) · 2026-12-02
+- [ML-KEM post-quantum TLS now supported in AWS KMS, ACM, and Secrets Manager &#124; Amazon Web Services](<https://aws.amazon.com/blogs/security/ml-kem-post-quantum-tls-now-supported-in-aws-kms-acm-and-secrets-manager/>) · 2025-04-07
 
 ## Official statements
 

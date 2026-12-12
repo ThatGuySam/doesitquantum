@@ -20,28 +20,30 @@ vendor: "Project maintainers"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from optional filesystem backends such as aiohttp or s3fs."
+  note: The built-in HTTPS filesystem passes requests to aiohttp. Other URL schemes can select different backends. The selected backend, TLS provider and peer group policy are needed.
   sources:
-    - url: "https://pypi.org/pypi/fsspec/json"
-      title: "PyPI publisher metadata for fsspec"
+    - id: search-key-exchange-1
+      url: https://raw.githubusercontent.com/fsspec/filesystem_spec/2026.9.0/fsspec/implementations/http.py
+      title: fsspec 2026.9.0 HTTP filesystem
       published: null
-      accessed: "2026-12-03"
-      quote: "File-system specification"
+      accessed: 2026-12-11
+      quote: return aiohttp.ClientSession(**kwargs)
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from optional filesystem backends such as aiohttp or s3fs."
+  note: The built-in HTTPS filesystem passes requests to aiohttp. A signature verdict depends on the selected filesystem backend, TLS provider and remote certificate.
   sources:
-    - url: "https://pypi.org/pypi/fsspec/json"
-      title: "PyPI publisher metadata for fsspec"
+    - id: search-signatures-1
+      url: https://raw.githubusercontent.com/fsspec/filesystem_spec/2026.9.0/fsspec/implementations/http.py
+      title: fsspec 2026.9.0 HTTP filesystem
       published: null
-      accessed: "2026-12-03"
-      quote: "File-system specification"
-summary: "Check optional filesystem backends such as aiohttp or s3fs for the effective algorithms."
+      accessed: 2026-12-11
+      quote: return aiohttp.ClientSession(**kwargs)
+summary: fsspec delegates HTTPS to aiohttp. Post-quantum support depends on the configured TLS provider and peer. Other filesystems use different transports.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -75,7 +77,7 @@ scopes:
     label: fsspec HTTP filesystem transport
     operation: tls
     plane: data
-    applies_when: Check optional filesystem backends such as aiohttp or s3fs for the effective algorithms.
+    applies_when: fsspec delegates HTTPS to aiohttp. Post-quantum support depends on the configured TLS provider and peer. Other filesystems use different transports.
     roles:
       - client
     role_coverage: complete
@@ -86,10 +88,16 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: unknown
-        note: Inherits from optional filesystem backends such as aiohttp or s3fs.
         source_refs:
-          - key-exchange-1
+          - search-key-exchange-1
+        note: The built-in HTTPS filesystem passes requests to aiohttp. Other URL schemes can select different backends. The selected backend, TLS provider and peer group policy are needed.
+        status: unknown
+      - role: client
+        capability: signatures
+        source_refs:
+          - search-signatures-1
+        note: The built-in HTTPS filesystem passes requests to aiohttp. A signature verdict depends on the selected filesystem backend, TLS provider and remote certificate.
+        status: unknown
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
@@ -669,4 +677,4 @@ dependencies:
     basis: declared
 ---
 
-Check optional filesystem backends such as aiohttp or s3fs for the effective algorithms.
+fsspec delegates HTTPS to aiohttp. Post-quantum support depends on the configured TLS provider and peer. Other filesystems use different transports.

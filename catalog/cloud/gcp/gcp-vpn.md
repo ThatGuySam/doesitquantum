@@ -5,7 +5,7 @@ description_source: https://docs.cloud.google.com/network-connectivity/docs/vpn/
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null
-status_changed: 2026-12-09
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: direct
@@ -43,13 +43,18 @@ key_exchange:
     - preview
     - flag
 signatures:
-  status: "unknown"
+  status: not-applicable
   since_version: null
   algorithm: null
-  note: "No verified post-quantum signing status for this scope."
-  sources: []
-summary: "Use the product’s supported IKE group table when checking a Cloud VPN tunnel."
-last_verified: "2026-12-09"
+  note: Cloud VPN authenticates the IKE tunnel using a shared secret. Digital signature authentication is outside that documented operation.
+  sources:
+    - url: https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/overview
+      title: Cloud VPN overview | Google Cloud Documentation
+      published: null
+      accessed: 2026-12-11
+      quote: Cloud VPN only supports a pre-shared key for authentication.
+summary: Google Cloud VPN offers optional ML-KEM exchanges through preview tunnel settings. IKE authentication uses a shared secret.
+last_verified: 2026-12-11
 confidence: "primary"
 responsibility: "customer-configured"
 docs_url: "https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/supported-ike-ciphers"
@@ -75,12 +80,18 @@ scope_sources:
     accessed: 2026-12-09
     quote: to configure Post-Quantum Cryptography (PQC) key exchanges for IKE Phase 1 and Phase 2.
     id: gcloud-pqc-preview-2
+  - url: https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/overview
+    title: Cloud VPN overview | Google Cloud Documentation
+    published: null
+    accessed: 2026-12-11
+    quote: Cloud VPN only supports a pre-shared key for authentication.
+    id: search-gap-signatures-1
 scopes:
   - id: ikev2
     label: Cloud VPN IKE key exchange
     operation: ikev2
     plane: data
-    applies_when: Use the product’s supported IKE group table when checking a Cloud VPN tunnel.
+    applies_when: Google Cloud VPN offers optional ML-KEM exchanges through preview tunnel settings. IKE authentication uses a shared secret.
     roles:
       - peer
     role_coverage: complete
@@ -100,10 +111,19 @@ scopes:
           - gcloud-pqc-preview-1
           - gcloud-pqc-preview-2
           - key-exchange-1
+      - role: peer
+        capability: signatures
+        status: not-applicable
+        note: Cloud VPN authenticates the IKE tunnel using a shared secret. Digital signature authentication is outside that documented operation.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - search-gap-signatures-1
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
 ---
 
-Use the product’s supported IKE group table when checking a Cloud VPN tunnel.
+Google Cloud VPN offers optional ML-KEM exchanges through preview tunnel settings. IKE authentication uses a shared secret.

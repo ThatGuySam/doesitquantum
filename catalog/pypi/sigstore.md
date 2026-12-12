@@ -5,7 +5,7 @@ description_source: https://pypi.org/pypi/sigstore/json
 latest_known_version: 4.6.0
 latest_known_version_source: https://pypi.org/pypi/sigstore/json
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: direct
@@ -20,29 +20,43 @@ vendor: "sigstore"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "unknown"
+  status: not-applicable
   since_version: null
   algorithm: null
-  note: "Inherits from the configured Python HTTPS transport."
+  note: The artifact signer creates an ephemeral ECDSA key and signs the artifact. TLS key exchange for separate Fulcio and Rekor requests depends on the HTTPS transport and service endpoints.
   sources:
-    - url: "https://pypi.org/pypi/sigstore/json"
-      title: "PyPI publisher metadata for sigstore"
+    - id: search-key-exchange-1
+      url: https://raw.githubusercontent.com/sigstore/sigstore-python/v4.6.0/sigstore/sign.py
+      title: Sigstore Python 4.6.0 artifact signer
       published: null
-      accessed: "2026-12-03"
-      quote: "A tool for signing Python package distributions"
+      accessed: 2026-12-11
+      quote: ec.generate_private_key(ec.SECP256R1())
+    - id: search-key-exchange-2
+      url: https://sigstore.github.io/sigstore-python/policy/
+      title: Sigstore Python signing policy
+      published: null
+      accessed: 2026-12-11
+      quote: sigstore-python uses ECDSA as its signing algorithm.
 signatures:
-  status: "unknown"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "Check Artifact signing and verification."
+  algorithm: ECDSA P-256
+  note: The Sigstore Python artifact signer generates a P-256 key and signs with ECDSA.
   sources:
-    - url: "https://pypi.org/pypi/sigstore/json"
-      title: "PyPI publisher metadata for sigstore"
+    - id: search-signatures-1
+      url: https://sigstore.github.io/sigstore-python/policy/
+      title: Sigstore Python signing policy
       published: null
-      accessed: "2026-12-03"
-      quote: "A tool for signing Python package distributions"
-summary: "Review the package’s key exchange and signature paths where it is used."
-last_verified: "2026-12-03"
+      accessed: 2026-12-11
+      quote: sigstore-python uses ECDSA as its signing algorithm.
+    - id: search-signatures-2
+      url: https://raw.githubusercontent.com/sigstore/sigstore-python/v4.6.0/sigstore/sign.py
+      title: Sigstore Python 4.6.0 artifact signer
+      published: null
+      accessed: 2026-12-11
+      quote: ec.generate_private_key(ec.SECP256R1())
+summary: Sigstore Python signs artifacts with ECDSA P-256. Its separate HTTPS connections depend on the configured TLS transport.
+last_verified: 2026-12-11
 confidence: "primary"
 headline_scope: code-signing
 scope_sources:
@@ -70,7 +84,27 @@ scopes:
     role_source_refs:
       - key-exchange-1
       - signatures-1
-    claims: []
+    claims:
+      - role: local
+        capability: key_exchange
+        source_refs:
+          - search-key-exchange-1
+          - search-key-exchange-2
+        note: The artifact signer creates an ephemeral ECDSA key and signs the artifact. TLS key exchange for separate Fulcio and Rekor requests depends on the HTTPS transport and service endpoints.
+        status: not-applicable
+        basis: primary
+        algorithm: null
+        since_version: null
+      - role: local
+        capability: signatures
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
+        note: The Sigstore Python artifact signer generates a P-256 key and signs with ECDSA.
+        status: not-pq
+        basis: primary
+        algorithm: ECDSA P-256
+        since_version: null
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -143,4 +177,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+Sigstore Python signs artifacts with ECDSA P-256. Its separate HTTPS connections depend on the configured TLS transport.

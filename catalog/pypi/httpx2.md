@@ -20,28 +20,66 @@ vendor: "pydantic"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from httpcore2 and Python ssl."
+  note: With verification enabled, HTTPX2 2.18.1 takes its default SSL context from HTTPCore2. Key exchange depends on the Python/OpenSSL build, its group settings and the HTTPS peer.
   sources:
-    - url: "https://pypi.org/pypi/httpx2/json"
-      title: "PyPI publisher metadata for httpx2"
+    - id: search-key-exchange-1
+      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.1/src/httpx2/httpx2/_config.py
+      title: HTTPX2 2.18.1 SSL configuration
       published: null
-      accessed: "2026-12-03"
-      quote: "The next generation HTTP client."
+      accessed: 2026-12-11
+      quote: "if verify is True: ctx = httpcore2.default_ssl_context(_trust_env=trust_env)"
+    - id: search-key-exchange-2
+      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.1/src/httpcore2/httpcore2/_ssl.py
+      title: HTTPCore2 2.18.1 SSL configuration
+      published: null
+      accessed: 2026-12-11
+      quote: ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    - id: search-key-exchange-3
+      url: https://raw.githubusercontent.com/sethmlarson/truststore/v0.10.5/src/truststore/_api.py
+      title: truststore 0.10.5 SSL context
+      published: null
+      accessed: 2026-12-11
+      quote: self._ctx = _original_SSLContext(protocol)
+    - id: search-key-exchange-4
+      url: https://docs.python.org/3/library/ssl.html
+      title: Python ssl module documentation
+      published: null
+      accessed: 2026-12-11
+      quote: This module uses the OpenSSL library.
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from httpcore2 and Python ssl."
+  note: The default context comes from HTTPCore2 and uses the configured CA sources or system trust. The TLS provider, peer certificate and signature policy are still needed.
   sources:
-    - url: "https://pypi.org/pypi/httpx2/json"
-      title: "PyPI publisher metadata for httpx2"
+    - id: search-signatures-1
+      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.1/src/httpx2/httpx2/_config.py
+      title: HTTPX2 2.18.1 SSL configuration
       published: null
-      accessed: "2026-12-03"
-      quote: "The next generation HTTP client."
-summary: "Check httpcore2 and Python ssl for the effective algorithms."
+      accessed: 2026-12-11
+      quote: "if verify is True: ctx = httpcore2.default_ssl_context(_trust_env=trust_env)"
+    - id: search-signatures-2
+      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.1/src/httpcore2/httpcore2/_ssl.py
+      title: HTTPCore2 2.18.1 SSL configuration
+      published: null
+      accessed: 2026-12-11
+      quote: ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    - id: search-signatures-3
+      url: https://raw.githubusercontent.com/sethmlarson/truststore/v0.10.5/src/truststore/_api.py
+      title: truststore 0.10.5 SSL context
+      published: null
+      accessed: 2026-12-11
+      quote: self._ctx = _original_SSLContext(protocol)
+    - id: search-signatures-4
+      url: https://docs.python.org/3/library/ssl.html
+      title: Python ssl module documentation
+      published: null
+      accessed: 2026-12-11
+      quote: This module uses the OpenSSL library.
+summary: HTTPX2 2.18.1 obtains its default SSL context from HTTPCore2. Its post-quantum capabilities depend on the platform TLS provider and server.
 last_verified: "2026-12-06"
 confidence: "primary"
 headline_scope: tls
@@ -75,7 +113,7 @@ scopes:
     label: HTTPX2 outbound HTTPS
     operation: tls
     plane: data
-    applies_when: Check httpcore2 and Python ssl for the effective algorithms.
+    applies_when: HTTPX2 2.18.1 obtains its default SSL context from HTTPCore2. Its post-quantum capabilities depend on the platform TLS provider and server.
     roles:
       - client
     role_coverage: complete
@@ -86,10 +124,22 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: unknown
-        note: Inherits from httpcore2 and Python ssl.
         source_refs:
-          - key-exchange-1
+          - search-key-exchange-1
+          - search-key-exchange-2
+          - search-key-exchange-3
+          - search-key-exchange-4
+        note: With verification enabled, HTTPX2 2.18.1 takes its default SSL context from HTTPCore2. Key exchange depends on the Python/OpenSSL build, its group settings and the HTTPS peer.
+        status: unknown
+      - role: client
+        capability: signatures
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
+          - search-signatures-3
+          - search-signatures-4
+        note: The default context comes from HTTPCore2 and uses the configured CA sources or system trust. The TLS provider, peer certificate and signature policy are still needed.
+        status: unknown
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
@@ -229,4 +279,4 @@ dependencies:
     basis: declared
 ---
 
-Check httpcore2 and Python ssl for the effective algorithms.
+HTTPX2 2.18.1 obtains its default SSL context from HTTPCore2. Its post-quantum capabilities depend on the platform TLS provider and server.

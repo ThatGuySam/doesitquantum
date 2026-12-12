@@ -35,12 +35,27 @@ key_exchange:
       accessed: 2026-12-09
       quote: the Google Front End (GFE), and our Application Layer Transport Security (ALTS) protocol using the ML-KEM (FIPS 203) algorithm
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "No verified post-quantum signing status for this scope."
-  sources: []
-summary: "Offer X25519MLKEM768 over TLS 1.3 and check the endpoint used by the client."
+  note: Google Cloud documents hybrid negotiation on supported endpoints. Google’s connector documentation points to Google Trust Services for the endpoints it lists. That subset and the published issuance policy do not establish a signing policy across the API fleet.
+  sources:
+    - url: https://docs.cloud.google.com/swift/post-quantum-cryptography
+      title: Post-quantum cryptography (PQC) support | Swift | Google Cloud Documentation
+      published: null
+      accessed: 2026-12-11
+      quote: Google Cloud endpoints support this group
+    - url: https://docs.cloud.google.com/sap/docs/bq-connector/latest/authentication-jwt-project-specific-sa
+      title: Authenticate with JWT by using project-specific service accounts to multiple projects | SAP on Google Cloud | Google Cloud Documentation
+      published: null
+      accessed: 2026-12-11
+      quote: For connecting to Google services, follow the Google Trust Services advice.
+    - url: https://pki.goog/faq/
+      title: Google Trust Services | FAQ and contact
+      published: null
+      accessed: 2026-12-11
+      quote: Clients must be able to handle both RSA and ECDSA certificates.
+summary: Supported Google Cloud API endpoints negotiate X25519MLKEM768 with compatible TLS 1.3 clients. Post-quantum certificate authentication remains unverified.
 last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
@@ -74,7 +89,7 @@ scopes:
     label: Documented Google Cloud API HTTPS
     operation: tls
     plane: data
-    applies_when: Offer X25519MLKEM768 over TLS 1.3 and check the endpoint used by the client.
+    applies_when: Supported Google Cloud API endpoints negotiate X25519MLKEM768 with compatible TLS 1.3 clients. Post-quantum certificate authentication remains unverified.
     roles:
       - server
     role_coverage: complete
@@ -98,7 +113,11 @@ scopes:
     requirements: []
 ---
 
-Offer X25519MLKEM768 over TLS 1.3 and check the endpoint used by the client.
+Supported Google Cloud API endpoints negotiate X25519MLKEM768 with compatible TLS 1.3 clients. Post-quantum certificate authentication remains unverified.
+
+## Official statements
+
+- [Post-quantum cryptography &#40;PQC&#41; support &#124; Swift &#124; Google Cloud Documentation](<https://docs.cloud.google.com/swift/post-quantum-cryptography>) · read 2026-12-03
 
 ## Official statements
 

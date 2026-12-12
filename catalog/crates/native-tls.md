@@ -5,7 +5,7 @@ description_source: https://crates.io/api/v1/crates/native-tls
 latest_known_version: 0.2.18
 latest_known_version_source: https://crates.io/api/v1/crates/native-tls
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: dependency
@@ -20,28 +20,84 @@ vendor: "native-tls maintainers"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "needs-info"
+  status: not-pq
   since_version: null
   algorithm: null
-  note: "On OpenSSL 3.5, the default key shares include X25519MLKEM768. Windows and macOS use their own platform-specific TLS implementations."
+  note: The cross-platform default includes classical backends. On macOS, native-tls 0.2.18 uses Secure Transport, whose documented protocol support tops out at TLS 1.2. On Windows, Microsoft documents Schannel hybrid groups as disabled by default. OpenSSL 3.5 on the OpenSSL-backed targets offers X25519MLKEM768 by default.
   sources:
-    - url: "https://docs.rs/native-tls/latest/native_tls/"
-      title: "native_tls - Rust"
+    - id: search-20261210-key-exchange-1
+      url: https://docs.rs/native-tls/0.2.18/native_tls/
+      title: docs.rs · 0.2.18/native_tls
       published: null
-      accessed: "2026-12-03"
-      quote: "Secure Transport on OSX (via the security-framework crate), and OpenSSL (via the openssl crate) on all other platforms"
-    - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/NEWS.md"
-      title: "OpenSSL 3.5 release notes"
+      accessed: 2026-12-11
+      quote: This crate uses SChannel on Windows
+    - id: search-20261210-key-exchange-2
+      url: https://docs.rs/native-tls/0.2.18/native_tls/
+      title: docs.rs · 0.2.18/native_tls
       published: null
-      accessed: "2026-12-03"
-      quote: "The default TLS keyshares have been changed to offer X25519MLKEM768"
+      accessed: 2026-12-11
+      quote: Secure Transport on OSX
+    - id: search-20261210-key-exchange-3
+      url: https://developer.apple.com/tutorials/data/documentation/security/secure-transport.json
+      title: developer.apple.com · security/secure-transport.json
+      published: null
+      accessed: 2026-12-11
+      quote: Transport Layer Security (TLS) versions 1.0 through 1.2
+    - id: search-20261210-key-exchange-4
+      url: https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later
+      title: learn.microsoft.com · secauthn/tls-supported-groups-in-windows-11-24h2-and-later
+      published: null
+      accessed: 2026-12-11
+      quote: These groups are disabled by default
+    - id: search-20261210-key-exchange-5
+      url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/NEWS.md
+      title: raw.githubusercontent.com · openssl-3.5.0/NEWS.md
+      published: null
+      accessed: 2026-12-11
+      quote: The default TLS keyshares have been changed to offer X25519MLKEM768
 signatures:
-  status: "unknown"
+  status: not-pq
   since_version: null
   algorithm: null
-  note: "The release’s TLS signature selection and matching credentials were not established."
-  sources: []
-summary: "Inspect the target platform and the loaded TLS backend."
+  note: On macOS, the crate's default Secure Transport TLS 1.2 backend uses classical handshake signatures. Apple lists RSA, DSA and ECDSA signature identifiers in coreTLS. Windows and OpenSSL-backed builds can have other signature capabilities.
+  sources:
+    - id: search-20261210-signatures-1
+      url: https://docs.rs/native-tls/0.2.18/native_tls/
+      title: docs.rs · 0.2.18/native_tls
+      published: null
+      accessed: 2026-12-11
+      quote: Secure Transport on OSX
+    - id: search-20261210-signatures-2
+      url: https://developer.apple.com/tutorials/data/documentation/security/secure-transport.json
+      title: developer.apple.com · security/secure-transport.json
+      published: null
+      accessed: 2026-12-11
+      quote: Transport Layer Security (TLS) versions 1.0 through 1.2
+    - id: search-20261210-signatures-3
+      url: https://raw.githubusercontent.com/apple-oss-distributions/coreTLS/coreTLS-167/lib/tls_types.h
+      title: raw.githubusercontent.com · lib/tls_types.h
+      published: null
+      accessed: 2026-12-11
+      quote: tls_signature_algorithm_RSA = 1,
+    - id: search-20261210-signatures-4
+      url: https://raw.githubusercontent.com/apple-oss-distributions/coreTLS/coreTLS-167/lib/tls_types.h
+      title: raw.githubusercontent.com · lib/tls_types.h
+      published: null
+      accessed: 2026-12-11
+      quote: tls_signature_algorithm_ECDSA = 3
+    - id: search-20261210-signatures-5
+      url: https://raw.githubusercontent.com/apple-oss-distributions/coreTLS/coreTLS-167/lib/sslCrypto.c
+      title: raw.githubusercontent.com · lib/sslCrypto.c
+      published: null
+      accessed: 2026-12-11
+      quote: /* TLS 1.2 ECDSA signature */
+    - id: search-20261210-signatures-6
+      url: https://raw.githubusercontent.com/apple-oss-distributions/coreTLS/coreTLS-167/lib/sslCrypto.c
+      title: raw.githubusercontent.com · lib/sslCrypto.c
+      published: null
+      accessed: 2026-12-11
+      quote: /* TLS 1.2 RSA signature */
+summary: native-tls uses classical TLS defaults on some platforms. Builds using OpenSSL 3.5 offer hybrid ML-KEM.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -93,24 +149,58 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: needs-info
-        note: On OpenSSL 3.5, the default key shares include X25519MLKEM768. Windows and macOS use their own platform-specific TLS implementations.
+        status: not-pq
+        note: The cross-platform default includes classical backends. On macOS, native-tls 0.2.18 uses Secure Transport, whose documented protocol support tops out at TLS 1.2. On Windows, Microsoft documents Schannel hybrid groups as disabled by default. OpenSSL 3.5 on the OpenSSL-backed targets offers X25519MLKEM768 by default.
         basis: primary
         since_version: null
         algorithm: null
         source_refs:
-          - key-exchange-1
-          - key-exchange-2
+          - search-20261210-key-exchange-1
+          - search-20261210-key-exchange-2
+          - search-20261210-key-exchange-3
+          - search-20261210-key-exchange-4
+          - search-20261210-key-exchange-5
       - role: server
         capability: key_exchange
-        status: needs-info
-        note: On OpenSSL 3.5, the default key shares include X25519MLKEM768. Windows and macOS use their own platform-specific TLS implementations.
+        status: not-pq
+        note: The cross-platform default includes classical backends. On macOS, native-tls 0.2.18 uses Secure Transport, whose documented protocol support tops out at TLS 1.2. On Windows, Microsoft documents Schannel hybrid groups as disabled by default. OpenSSL 3.5 on the OpenSSL-backed targets offers X25519MLKEM768 by default.
         basis: primary
         since_version: null
         algorithm: null
         source_refs:
-          - key-exchange-1
-          - key-exchange-2
+          - search-20261210-key-exchange-1
+          - search-20261210-key-exchange-2
+          - search-20261210-key-exchange-3
+          - search-20261210-key-exchange-4
+          - search-20261210-key-exchange-5
+      - role: client
+        capability: signatures
+        status: not-pq
+        note: On macOS, the crate's default Secure Transport TLS 1.2 backend uses classical handshake signatures. Apple lists RSA, DSA and ECDSA signature identifiers in coreTLS. Windows and OpenSSL-backed builds can have other signature capabilities.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - search-20261210-signatures-1
+          - search-20261210-signatures-2
+          - search-20261210-signatures-3
+          - search-20261210-signatures-4
+          - search-20261210-signatures-5
+          - search-20261210-signatures-6
+      - role: server
+        capability: signatures
+        status: not-pq
+        note: On macOS, the crate's default Secure Transport TLS 1.2 backend uses classical handshake signatures. Apple lists RSA, DSA and ECDSA signature identifiers in coreTLS. Windows and OpenSSL-backed builds can have other signature capabilities.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - search-20261210-signatures-1
+          - search-20261210-signatures-2
+          - search-20261210-signatures-3
+          - search-20261210-signatures-4
+          - search-20261210-signatures-5
+          - search-20261210-signatures-6
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
@@ -249,4 +339,4 @@ dependencies:
     basis: declared
 ---
 
-Inspect the target platform and the loaded TLS backend.
+native-tls uses classical TLS defaults on some platforms. Builds using OpenSSL 3.5 offer hybrid ML-KEM.

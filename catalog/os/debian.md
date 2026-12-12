@@ -48,7 +48,7 @@ signatures:
       published: null
       accessed: 2026-12-03
       quote: TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,
-summary: The release package index pairs OpenSSL 3.5.10-1~deb13u1 with OpenSSH 1:10.0p1-7+deb13u4.
+summary: Debian 13 ships OpenSSL 3.5 and OpenSSH 10.0 with upstream hybrid TLS and SSH key-exchange defaults for compatible peers. Check each application's library and overrides. ML-DSA TLS authentication needs certificates and setup.
 last_verified: 2026-12-09
 confidence: primary
 headline_scope: tls
@@ -728,4 +728,4 @@ versions:
         accessed: 2026-12-03
 ---
 
-The release package index pairs OpenSSL 3.5.9-1~deb13u1 with OpenSSH 1:10.0p1-7+deb13u4.
+Debian 13 ships OpenSSL 3.5 and OpenSSH 10.0 with upstream hybrid TLS and SSH key-exchange defaults for compatible peers. Check each application's library and overrides. ML-DSA TLS authentication needs certificates and setup.

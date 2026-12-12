@@ -19,21 +19,26 @@ vendor: "Cloudflare"
 parent: "cloudflare"
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "needs-info"
+  status: needs-info
   since_version: null
   algorithm: null
-  note: "Cloudflare places the Worker-to-D1 connection in the internal network rollout and gives no D1-specific completion date."
+  note: Cloudflare places Worker-to-D1 traffic on its internal network, where most connections have migrated and the remaining rollout is in progress. It gives no D1-specific rollout state or negotiated-group policy.
   sources:
-    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/"
-      title: "PQC in Cloudflare products"
+    - url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
+      title: PQC in Cloudflare products · Cloudflare SSL/TLS docs
       published: null
-      accessed: "2026-12-03"
-      quote: "When a Worker fetches data from a backend storage service (D1, KV, Durable Objects, R2, Workers AI, Hyperdrive, and similar), that connection is governed by the Cloudflare internal network section."
-    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/#cloudflare-internal-network"
-      title: "Cloudflare internal network"
+      accessed: 2026-12-11
+      quote: When a Worker fetches data from a backend storage service (D1, KV, Durable Objects, R2, Workers AI, Hyperdrive, and similar)
+    - url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
+      title: PQC in Cloudflare products · Cloudflare SSL/TLS docs
       published: null
-      accessed: "2026-12-03"
-      quote: "A long tail of services is still in the process of being upgraded."
+      accessed: 2026-12-11
+      quote: A long tail of services is still in the process of being upgraded.
+    - url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/#cloudflare-internal-network
+      title: Cloudflare internal network
+      published: null
+      accessed: 2026-12-03
+      quote: A long tail of services is still in the process of being upgraded.
 signatures:
   status: "not-pq"
   since_version: null
@@ -45,7 +50,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Signatures Not yet"
-summary: "Use the binding and ask for D1-specific evidence before making a database transport claim."
+summary: Cloudflare has migrated many internal connections to hybrid exchange, but the Worker-to-D1 binding lacks a specific guarantee. The documented internal signature path remains classical.
 last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
@@ -85,6 +90,18 @@ scope_sources:
     published: null
     accessed: 2026-12-10
     quote: that connection is governed by the Cloudflare internal network section.
+  - url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
+    title: PQC in Cloudflare products · Cloudflare SSL/TLS docs
+    published: null
+    accessed: 2026-12-11
+    quote: When a Worker fetches data from a backend storage service (D1, KV, Durable Objects, R2, Workers AI, Hyperdrive, and similar)
+    id: search-gap-key-exchange-1
+  - url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
+    title: PQC in Cloudflare products · Cloudflare SSL/TLS docs
+    published: null
+    accessed: 2026-12-11
+    quote: A long tail of services is still in the process of being upgraded.
+    id: search-gap-key-exchange-2
 scopes:
   - id: internal-transport
     label: Worker-to-D1 managed connection
@@ -103,23 +120,23 @@ scopes:
       - role: client
         capability: key_exchange
         status: needs-info
-        note: Cloudflare places the Worker-to-D1 connection in the internal network rollout and gives no D1-specific completion date.
+        note: Cloudflare places Worker-to-D1 traffic on its internal network, where most connections have migrated and the remaining rollout is in progress. It gives no D1-specific rollout state or negotiated-group policy.
         basis: primary
         since_version: null
         algorithm: null
         source_refs:
-          - key-exchange-1
-          - key-exchange-2
+          - search-gap-key-exchange-1
+          - search-gap-key-exchange-2
       - role: server
         capability: key_exchange
         status: needs-info
-        note: Cloudflare places the Worker-to-D1 connection in the internal network rollout and gives no D1-specific completion date.
+        note: Cloudflare places Worker-to-D1 traffic on its internal network, where most connections have migrated and the remaining rollout is in progress. It gives no D1-specific rollout state or negotiated-group policy.
         basis: primary
         since_version: null
         algorithm: null
         source_refs:
-          - key-exchange-1
-          - key-exchange-2
+          - search-gap-key-exchange-1
+          - search-gap-key-exchange-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -155,7 +172,11 @@ scopes:
           note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 ---
 
-Use the binding and ask for D1-specific evidence before making a database transport claim.
+Cloudflare has migrated many internal connections to hybrid exchange, but the Worker-to-D1 binding lacks a specific guarantee. The documented internal signature path remains classical.
+
+## Official statements
+
+- [PQC in Cloudflare products · Cloudflare SSL/TLS docs](<https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/>) · read 2026-12-03
 
 ## Official statements
 

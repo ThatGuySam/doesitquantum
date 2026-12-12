@@ -19,16 +19,21 @@ vendor: "IETF"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "JWS only signs; optional ML-KEM and hybrid JWE HPKE identifiers are still draft registrations, with shipped use unverified."
+  note: JWS covers digital signatures and MACs. JWE separately defines key management, and the PQ HPKE algorithm registration remains an Internet-Draft. No stable implementation with these JWE identifiers was verified. The signing scope has no key exchange.
   sources:
-    - url: "https://www.ietf.org/archive/id/draft-ietf-jose-hpke-pq-pqt-02.html"
-      title: "JOSE HPKE PQ & PQ/T Algorithm Registrations"
+    - url: https://www.rfc-editor.org/rfc/rfc7515.txt
+      title: IETF RFC 7515 — JSON Web Signature
       published: null
-      accessed: "2026-12-03"
-      quote: "These algorithms combine ML-KEM with a traditional elliptic curve algorithm"
+      accessed: 2026-12-11
+      quote: signatures or Message Authentication Codes (MACs) using JSON-based data structures.
+    - url: https://datatracker.ietf.org/doc/draft-ietf-jose-hpke-pq-pqt/
+      title: IETF JOSE HPKE PQ & PQ/T Algorithm Registrations
+      published: null
+      accessed: 2026-12-11
+      quote: This document registers Post-Quantum (PQ) and Post-Quantum/ Traditional (PQ/T) hybrid algorithm identifiers
 signatures:
   status: "pq-opt-in"
   since_version: null
@@ -40,23 +45,29 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "ML-DSA-44 as described in US NIST FIPS 204 alg Optional"
-summary: "Check the JWS algorithm allowlist and the JWE key-management algorithm separately."
-last_verified: "2026-12-09"
+summary: JWS supports optional post-quantum signatures under RFC 9964. JWE key management is separate and requires its own algorithm assessment.
+last_verified: 2026-12-11
 confidence: "primary"
 headline_scope: token-signing
 scope_sources:
   - url: https://www.ietf.org/archive/id/draft-ietf-jose-hpke-pq-pqt-02.html
     title: JOSE HPKE PQ & PQ/T Algorithm Registrations
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: These algorithms combine ML-KEM with a traditional elliptic curve algorithm
     id: key-exchange-1
   - url: https://www.iana.org/assignments/jose
     title: JSON Object Signing and Encryption (JOSE)
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: ML-DSA-44 as described in US NIST FIPS 204 alg Optional
     id: signatures-1
+  - id: search-key-exchange-1
+    url: https://www.rfc-editor.org/rfc/rfc7515.txt
+    title: IETF RFC 7515 — JSON Web Signature
+    published: null
+    accessed: 2026-12-11
+    quote: signatures or Message Authentication Codes (MACs) using JSON-based data structures.
 scopes:
   - id: token-signing
     label: JOSE message signing format
@@ -69,6 +80,7 @@ scopes:
     role_source_refs:
       - key-exchange-1
       - signatures-1
+      - search-key-exchange-1
     claims:
       - role: local
         capability: signatures
@@ -79,10 +91,19 @@ scopes:
         algorithm: ML-DSA
         source_refs:
           - signatures-1
+      - role: local
+        capability: key_exchange
+        status: not-applicable
+        note: JWS applies signatures or MACs to a payload. Key management belongs to JWE.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - search-key-exchange-1
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
 ---
 
-Check the JWS algorithm allowlist and the JWE key-management algorithm separately.
+JWS supports optional post-quantum signatures under RFC 9964. JWE key management is separate and requires its own algorithm assessment.

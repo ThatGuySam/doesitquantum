@@ -30,13 +30,23 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "TLS-protected connections will automatically advertise support for hybrid, quantum-secure key exchange in TLS 1.3"
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "CryptoKit signing support is distinct from the TLS credential selected by Network.framework."
-  sources: []
-summary: "Use Apple’s system networking APIs on the 26 releases."
-last_verified: "2026-12-09"
+  note: Apple’s platform TLS deployment note documents the hybrid key share. CryptoKit’s ML-DSA API is documented independently. The shipping Network.framework signature schemes for TLS certificate authentication and the necessary peer credentials remain unverified.
+  sources:
+    - url: https://support.apple.com/en-us/122756
+      title: Apple — Prepare your network for quantum-secure encryption in TLS
+      published: null
+      accessed: 2026-12-11
+      quote: Servers can select X25519MLKEM768 if they support it
+    - url: https://developer.apple.com/videos/play/wwdc2025/314/
+      title: Apple WWDC25 — Get ahead with quantum-secure cryptography
+      published: null
+      accessed: 2026-12-11
+      quote: CryptoKit now also supports ML-DSA as a signature API.
+summary: Apple’s Network framework offers hybrid ML-KEM by default for system TLS clients on the 26 releases. Post-quantum TLS authentication remains unverified.
+last_verified: 2026-12-11
 confidence: "primary"
 statement_hosts:
   - "support.apple.com"
@@ -83,7 +93,11 @@ scopes:
     requirements: []
 ---
 
-Use Apple’s system networking APIs on the 26 releases.
+Apple’s Network framework offers hybrid ML-KEM by default for system TLS clients on the 26 releases. Post-quantum TLS authentication remains unverified.
+
+## Official statements
+
+- [Prepare your network for quantum-secure encryption in TLS - Apple Support](<https://support.apple.com/en-us/122756>) · 2026-06-18
 
 ## Official statements
 

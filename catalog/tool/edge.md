@@ -35,13 +35,23 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "If you enable or don't configure this policy, Microsoft Edge offers a post-quantum key agreement"
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "The release’s TLS signature selection and matching credentials were not established."
-  sources: []
-summary: "Check Edge policy and version independently of the Windows Schannel configuration."
-last_verified: "2026-12-09"
+  note: Microsoft’s Edge policy documents TLS post-quantum key agreement and the release notes identify the stable build. Upstream Chromium’s TLS verifier provides a lead. Microsoft’s evidence does not establish whether Edge enables the same ML-DSA verification schemes or which Edge certificate verifier policies apply.
+  sources:
+    - url: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/postquantumkeyagreementenabled
+      title: Microsoft Edge — PostQuantumKeyAgreementEnabled
+      published: null
+      accessed: 2026-12-11
+      quote: post-quantum key agreement
+    - url: https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/net/socket/ssl_client_socket_impl.cc?format=TEXT
+      title: Chromium 159.0.8154.59 SSL client
+      published: null
+      accessed: 2026-12-11
+      quote: SSL_SIGN_ML_DSA_44, SSL_SIGN_ML_DSA_65, SSL_SIGN_ML_DSA_87,
+summary: Microsoft Edge offers hybrid ML-KEM by default on supported versions. Policy can change the result. Post-quantum TLS authentication remains unverified.
+last_verified: 2026-12-11
 confidence: "primary"
 statement_hosts:
   - "learn.microsoft.com"
@@ -103,7 +113,12 @@ scopes:
     requirements: []
 ---
 
-Check Edge policy and version independently of the Windows Schannel configuration.
+Microsoft Edge offers hybrid ML-KEM by default on supported versions. Policy can change the result. Post-quantum TLS authentication remains unverified.
+
+## Official statements
+
+- [Microsoft Edge stable 131.0.2903.48 release notes](<https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-archive-stable-channel>) · 2024-11-14
+- [Microsoft Edge Browser Policy Documentation PostQuantumKeyAgreementEnabled](<https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/PostQuantumKeyAgreementEnabled>) · read 2026-12-03
 
 ## Official statements
 

@@ -43,7 +43,7 @@ signatures:
       published: null
       accessed: 2026-12-03
       quote: TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,
-summary: The BaseOS x86_64 index pairs OpenSSL 3.5.9 with OpenSSH 9.9p1.
+summary: AlmaLinux 10.3 enables hybrid TLS key exchange through OpenSSL 3.5 under the DEFAULT policy, with compatible peers. ML-DSA authentication needs certificates and setup. Check each application's library and policy.
 last_verified: 2026-12-09
 confidence: primary
 statement_hosts:
@@ -728,7 +728,7 @@ versions:
       - wiki.almalinux.org
 ---
 
-The BaseOS x86_64 index pairs OpenSSL 3.5.9 with OpenSSH 9.9p1.
+AlmaLinux 10.3 enables hybrid TLS key exchange through OpenSSL 3.5 under the DEFAULT policy, with compatible peers. ML-DSA authentication needs certificates and setup. Check each application's library and policy.
 
 ## Official statements
 

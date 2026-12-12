@@ -5,7 +5,7 @@ description_source: https://pypi.org/pypi/djangorestframework-simplejwt/json
 latest_known_version: 5.5.1
 latest_known_version_source: https://pypi.org/pypi/djangorestframework-simplejwt/json
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: dependency
@@ -212,18 +212,31 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "A minimal JSON Web Token authentication plugin for Django REST Framework"
 signatures:
-  status: "unknown"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "Inherits from PyJWT and application-selected JWT algorithm."
+  algorithm: HS256 by default
+  note: Simple JWT 5.5.1 defaults to HS256, a symmetric MAC. Its public-key JWT algorithms with the reviewed stock PyJWT 2.15.1 are classical RSA, ECDSA and EdDSA. A custom PyJWT algorithm registry would require separate review.
   sources:
-    - url: "https://pypi.org/pypi/djangorestframework-simplejwt/json"
-      title: "PyPI publisher metadata for djangorestframework-simplejwt"
+    - id: search-signatures-1
+      url: https://raw.githubusercontent.com/jazzband/djangorestframework-simplejwt/v5.5.1/docs/settings.rst
+      title: Simple JWT 5.5.1 settings
       published: null
-      accessed: "2026-12-03"
-      quote: "A minimal JSON Web Token authentication plugin for Django REST Framework"
-summary: "Check PyJWT and application-selected JWT algorithm for the effective algorithms."
-last_verified: "2026-12-03"
+      accessed: 2026-12-11
+      quote: '"ALGORITHM": "HS256"'
+    - id: search-signatures-2
+      url: https://raw.githubusercontent.com/jazzband/djangorestframework-simplejwt/v5.5.1/rest_framework_simplejwt/backends.py
+      title: Simple JWT 5.5.1 token backend
+      published: null
+      accessed: 2026-12-11
+      quote: '"ES512", }.union(algorithms.requires_cryptography)'
+    - id: search-signatures-3
+      url: https://raw.githubusercontent.com/jpadilla/pyjwt/2.15.1/jwt/algorithms.py
+      title: PyJWT 2.15.1 built-in algorithm roster
+      published: null
+      accessed: 2026-12-11
+      quote: requires_cryptography = { "RS256", "RS384", "RS512", "ES256", "ES256K", "ES384", "ES521", "ES512", "PS256", "PS384", "PS512", "EdDSA", }
+summary: Simple JWT defaults to HS256 and uses classical public-key signing algorithms with the reviewed stock PyJWT.
+last_verified: 2026-12-11
 confidence: "primary"
 headline_scope: token-signing
 scope_sources:
@@ -258,7 +271,18 @@ scopes:
       - key-exchange-1
       - signatures-1
       - registry-1
-    claims: []
+    claims:
+      - role: local
+        capability: signatures
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
+          - search-signatures-3
+        note: Simple JWT 5.5.1 defaults to HS256, a symmetric MAC. Its public-key JWT algorithms with the reviewed stock PyJWT 2.15.1 are classical RSA, ECDSA and EdDSA. A custom PyJWT algorithm registry would require separate review.
+        status: not-pq
+        basis: primary
+        algorithm: HS256 by default
+        since_version: null
     dependency_review:
       key_exchange: unreviewed
       signatures: partial
@@ -279,4 +303,4 @@ scopes:
           note: The 5.5.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
-Check PyJWT and application-selected JWT algorithm for the effective algorithms.
+Simple JWT defaults to HS256 and uses classical public-key signing algorithms with the reviewed stock PyJWT.

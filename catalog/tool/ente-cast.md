@@ -5,7 +5,7 @@ description_source: https://ente.com/blog/first-steps-to-post-quantum/
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: direct
@@ -30,13 +30,23 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "The cast app now uses an X25519 + ML-KEM/Kyber exchange"
 signatures:
-  status: "unknown"
+  status: not-applicable
   since_version: null
   algorithm: null
-  note: "The cited documentation establishes key exchange. Evidence for post-quantum signatures is insufficient."
-  sources: []
+  note: The Cast pairing flow coordinates via a PIN and opens a sealed payload using the receiver’s keys. The documented pairing flow has no separate digital signature. This applies to Cast pairing. HTTPS transport and other Ente flows have separate authentication.
+  sources:
+    - url: https://ente.com/blog/first-steps-to-post-quantum/
+      title: Ente — First steps to post-quantum
+      published: null
+      accessed: 2026-12-11
+      quote: pairing to a web browser using a PIN
+    - url: https://raw.githubusercontent.com/ente-io/ente/69a4ecda173c9df7ea0d1f79061e89fc4c01671e/web/apps/cast/src/services/pair.ts
+      title: Ente Cast receiver pairing source
+      published: null
+      accessed: 2026-12-11
+      quote: return openCastPayload(receiver, encryptedCastData);
 summary: "When you cast an album, updated Ente software automatically uses a hybrid exchange to share the album access details with the display."
-last_verified: "2026-12-09"
+last_verified: 2026-12-11
 confidence: "primary"
 statement_hosts:
   - "ente.com"
@@ -52,10 +62,22 @@ headline_scope: device-pairing
 scope_sources:
   - url: https://ente.com/blog/first-steps-to-post-quantum/
     title: First steps to post-quantum
-    published: '2026-08-18'
-    accessed: '2026-12-03'
+    published: 2026-08-18
+    accessed: 2026-12-03
     quote: The cast app now uses an X25519 + ML-KEM/Kyber exchange
     id: key-exchange-1
+  - id: search-signatures-1
+    url: https://ente.com/blog/first-steps-to-post-quantum/
+    title: Ente — First steps to post-quantum
+    published: null
+    accessed: 2026-12-11
+    quote: pairing to a web browser using a PIN
+  - id: search-signatures-2
+    url: https://raw.githubusercontent.com/ente-io/ente/69a4ecda173c9df7ea0d1f79061e89fc4c01671e/web/apps/cast/src/services/pair.ts
+    title: Ente Cast receiver pairing source
+    published: null
+    accessed: 2026-12-11
+    quote: return openCastPayload(receiver, encryptedCastData);
 scopes:
   - id: device-pairing
     label: Ente album cast pairing
@@ -67,6 +89,8 @@ scopes:
     role_coverage: complete
     role_source_refs:
       - key-exchange-1
+      - search-signatures-1
+      - search-signatures-2
     claims:
       - role: peer
         capability: key_exchange
@@ -77,6 +101,16 @@ scopes:
         algorithm: X25519 + ML-KEM
         source_refs:
           - key-exchange-1
+      - role: peer
+        capability: signatures
+        status: not-applicable
+        note: The Cast pairing flow coordinates via a PIN and opens a sealed payload using the receiver’s keys. The documented pairing flow has no separate digital signature. This applies to Cast pairing. HTTPS transport and other Ente flows have separate authentication.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

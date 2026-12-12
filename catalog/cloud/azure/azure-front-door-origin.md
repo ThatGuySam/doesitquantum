@@ -35,12 +35,22 @@ key_exchange:
       accessed: 2026-12-10
       quote: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "No verified post-quantum signing status for this scope."
-  sources: []
-summary: "Verify origin TLS separately before counting the path as protected."
+  note: Microsoft documents certificate chain validation on the origin leg and TLS 1.2 ECDHE-RSA examples. The trusted origin supplies its certificate. Supported signature schemes for this connection, including TLS 1.3, are not specified.
+  sources:
+    - url: https://learn.microsoft.com/en-us/azure/frontdoor/end-to-end-tls
+      title: TLS encryption - Azure Front Door | Microsoft Learn
+      published: null
+      accessed: 2026-12-11
+      quote: Azure Front Door expects your origin to present a certificate from a valid certificate authority (CA)
+    - url: https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy
+      title: TLS Key Exchange Policy - Azure Front Door | Microsoft Learn
+      published: null
+      accessed: 2026-12-11
+      quote: It doesn't configure key exchange on the separate Front Door-to-origin connection.
+summary: Azure Front Door’s documented TLS 1.2 origin path uses classical ECDHE. Post-quantum origin authentication remains unverified.
 last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "shared"
@@ -93,7 +103,11 @@ scopes:
     requirements: []
 ---
 
-Verify origin TLS separately before counting the path as protected.
+Azure Front Door’s documented TLS 1.2 origin path uses classical ECDHE. Post-quantum origin authentication remains unverified.
+
+## Official statements
+
+- [TLS Key Exchange Policy - Azure Front Door](<https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy>) · read 2026-12-03
 
 ## Official statements
 

@@ -5,7 +5,7 @@ description_source: https://rubygems.org/api/v1/gems/redis-client.json
 latest_known_version: 0.31.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/redis-client.json
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: dependency
@@ -20,28 +20,50 @@ vendor: "redis-rb"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: pq-opt-in
   since_version: null
-  algorithm: null
-  note: "Inherits from Ruby OpenSSL."
+  algorithm: X25519MLKEM768
+  note: Enable the Ruby connection's TLS with rediss:// or ssl, and use a Ruby OpenSSL build linked against OpenSSL 3.5+ with default groups. X25519MLKEM768 requires a TLS 1.3 Redis endpoint that accepts it.
   sources:
-    - url: "https://rubygems.org/api/v1/gems/redis-client.json"
-      title: "RubyGems publisher metadata for redis-client"
+    - id: search-20261210-key-exchange-1
+      url: https://raw.githubusercontent.com/redis-rb/redis-client/v0.31.0/lib/redis_client/ruby_connection.rb
+      title: raw.githubusercontent.com · redis_client/ruby_connection.rb
       published: null
-      accessed: "2026-12-03"
-      quote: "Simple low-level client for Redis 6+"
+      accessed: 2026-12-11
+      quote: socket = OpenSSL::SSL::SSLSocket.new(socket, @config.ssl_context)
+    - id: search-20261210-key-exchange-2
+      url: https://raw.githubusercontent.com/redis-rb/redis-client/v0.31.0/README.md
+      title: raw.githubusercontent.com · v0.31.0/README.md
+      published: null
+      accessed: 2026-12-11
+      quote: a `rediss://` scheme enables SSL
+    - id: search-20261210-key-exchange-3
+      url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/NEWS.md
+      title: raw.githubusercontent.com · openssl-3.5.0/NEWS.md
+      published: null
+      accessed: 2026-12-11
+      quote: The default TLS keyshares have been changed to offer X25519MLKEM768
+  requires:
+    - setting
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from Ruby OpenSSL."
+  note: The Ruby socket path uses OpenSSL. The OpenSSL version actually linked, configured SSL context and Redis endpoint certificate chain are needed to determine the TLS signature.
   sources:
-    - url: "https://rubygems.org/api/v1/gems/redis-client.json"
-      title: "RubyGems publisher metadata for redis-client"
+    - id: search-20261210-signatures-1
+      url: https://raw.githubusercontent.com/redis-rb/redis-client/v0.31.0/lib/redis_client/ruby_connection.rb
+      title: raw.githubusercontent.com · redis_client/ruby_connection.rb
       published: null
-      accessed: "2026-12-03"
-      quote: "Simple low-level client for Redis 6+"
-summary: "Check Ruby OpenSSL for the effective algorithms."
+      accessed: 2026-12-11
+      quote: socket = OpenSSL::SSL::SSLSocket.new(socket, @config.ssl_context)
+    - id: search-20261210-signatures-2
+      url: https://raw.githubusercontent.com/redis-rb/redis-client/v0.31.0/README.md
+      title: raw.githubusercontent.com · v0.31.0/README.md
+      published: null
+      accessed: 2026-12-11
+      quote: A configuration Hash passed to [`OpenSSL::SSL::SSLContext#set_params`]
+summary: Ruby redis-client can negotiate hybrid key exchange over TLS with OpenSSL 3.5+ and a compatible Redis server. Use rediss:// or enable SSL.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +91,7 @@ scopes:
     label: Database client TLS
     operation: tls
     plane: data
-    applies_when: Check Ruby OpenSSL for the effective algorithms.
+    applies_when: Ruby redis-client can negotiate hybrid key exchange over TLS with OpenSSL 3.5+ and a compatible Redis server. Use rediss:// or enable SSL.
     roles:
       - client
     role_coverage: complete
@@ -79,10 +101,25 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: unknown
-        note: Inherits from Ruby OpenSSL.
+        status: pq-opt-in
+        note: Enable the Ruby connection's TLS with rediss:// or ssl, and use a Ruby OpenSSL build linked against OpenSSL 3.5+ with default groups. X25519MLKEM768 requires a TLS 1.3 Redis endpoint that accepts it.
+        basis: primary
+        since_version: null
+        algorithm: X25519MLKEM768
         source_refs:
-          - key-exchange-1
+          - search-20261210-key-exchange-1
+          - search-20261210-key-exchange-2
+          - search-20261210-key-exchange-3
+      - role: client
+        capability: signatures
+        status: unknown
+        note: The Ruby socket path uses OpenSSL. The OpenSSL version actually linked, configured SSL context and Redis endpoint certificate chain are needed to determine the TLS signature.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - search-20261210-signatures-1
+          - search-20261210-signatures-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -138,4 +175,4 @@ dependencies:
     basis: declared
 ---
 
-Check Ruby OpenSSL for the effective algorithms.
+Ruby redis-client can negotiate hybrid key exchange over TLS with OpenSSL 3.5+ and a compatible Redis server. Use rediss:// or enable SSL.

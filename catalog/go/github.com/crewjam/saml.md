@@ -5,7 +5,7 @@ description_source: https://pkg.go.dev/github.com/crewjam/saml
 latest_known_version: v0.6.3
 latest_known_version_source: https://proxy.golang.org/github.com/crewjam/saml/@latest
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: direct
@@ -31,17 +31,30 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "RSA-OAEP-MGF1P with a SHA-1 digest"
 signatures:
-  status: "unknown"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "Check SAML XML signatures."
+  algorithm: RSA, ECDSA
+  note: The v0.6.3 service provider's built-in XML signing path accepts RSA and ECDSA. Request signing requires a configured method and key, and custom signature verification is outside this result.
   sources:
-    - url: "https://github.com/crewjam/saml"
-      title: "crewjam/saml repository description"
+    - id: search-20261210-signatures-1
+      url: https://raw.githubusercontent.com/crewjam/saml/v0.6.3/service_provider.go
+      title: raw.githubusercontent.com · v0.6.3/service_provider.go
       published: null
-      accessed: "2026-12-03"
-      quote: "SAML library for go"
-summary: "Review the package’s key exchange and signature paths where it is used."
+      accessed: 2026-12-11
+      quote: If Key is *rsa.PrivateKey
+    - id: search-20261210-signatures-2
+      url: https://raw.githubusercontent.com/crewjam/saml/v0.6.3/service_provider.go
+      title: raw.githubusercontent.com · v0.6.3/service_provider.go
+      published: null
+      accessed: 2026-12-11
+      quote: If Key is *ecdsa.PrivateKey
+    - id: search-20261210-signatures-3
+      url: https://raw.githubusercontent.com/crewjam/saml/v0.6.3/service_provider.go
+      title: raw.githubusercontent.com · v0.6.3/service_provider.go
+      published: null
+      accessed: 2026-12-11
+      quote: invalid signing method %s
+summary: crewjam/saml v0.6.3 uses classical RSA-OAEP for encrypted assertions and RSA or ECDSA for XML signatures.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: file-encryption
@@ -63,7 +76,7 @@ scopes:
     label: SAML signing and assertion encryption
     operation: file-encryption
     plane: at-rest
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: crewjam/saml v0.6.3 uses classical RSA-OAEP for encrypted assertions and RSA or ECDSA for XML signatures.
     roles:
       - local
     role_coverage: complete
@@ -80,6 +93,17 @@ scopes:
         algorithm: null
         source_refs:
           - key-exchange-1
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: The v0.6.3 service provider's built-in XML signing path accepts RSA and ECDSA. Request signing requires a configured method and key, and custom signature verification is outside this result.
+        basis: primary
+        since_version: null
+        algorithm: RSA, ECDSA
+        source_refs:
+          - search-20261210-signatures-1
+          - search-20261210-signatures-2
+          - search-20261210-signatures-3
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -117,4 +141,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+crewjam/saml v0.6.3 uses classical RSA-OAEP for encrypted assertions and RSA or ECDSA for XML signatures.

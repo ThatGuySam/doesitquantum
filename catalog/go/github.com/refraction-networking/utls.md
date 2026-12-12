@@ -5,7 +5,7 @@ description_source: https://pkg.go.dev/github.com/refraction-networking/utls
 latest_known_version: v1.8.2
 latest_known_version_source: https://proxy.golang.org/github.com/refraction-networking/utls/@latest
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: direct
@@ -31,17 +31,36 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "Add Chrome 131 parrot and ML-KEM support"
 signatures:
-  status: "unknown"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "Check TLS certificate authentication."
+  algorithm: RSA, ECDSA, Ed25519
+  note: The v1.8.2 TLS signature implementation accepts RSA, ECDSA and Ed25519 schemes. A custom ClientHello can advertise a different list, but the built-in signature dispatch rejects unsupported schemes.
   sources:
-    - url: "https://github.com/refraction-networking/utls"
-      title: "refraction-networking/utls repository description"
+    - id: search-20261210-signatures-1
+      url: https://raw.githubusercontent.com/refraction-networking/utls/v1.8.2/auth.go
+      title: raw.githubusercontent.com · v1.8.2/auth.go
       published: null
-      accessed: "2026-12-03"
-      quote: "Fork of the Go standard TLS library, providing low-level access to the ClientHello for mimicry purposes."
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+      accessed: 2026-12-11
+      quote: "case PKCS1WithSHA1, PKCS1WithSHA256, PKCS1WithSHA384, PKCS1WithSHA512:"
+    - id: search-20261210-signatures-2
+      url: https://raw.githubusercontent.com/refraction-networking/utls/v1.8.2/auth.go
+      title: raw.githubusercontent.com · v1.8.2/auth.go
+      published: null
+      accessed: 2026-12-11
+      quote: "case Ed25519:"
+    - id: search-20261210-signatures-3
+      url: https://raw.githubusercontent.com/refraction-networking/utls/v1.8.2/auth.go
+      title: raw.githubusercontent.com · v1.8.2/auth.go
+      published: null
+      accessed: 2026-12-11
+      quote: "unsupported signature algorithm: %v"
+    - id: search-20261210-signatures-4
+      url: https://raw.githubusercontent.com/refraction-networking/utls/v1.8.2/defaults.go
+      title: raw.githubusercontent.com · v1.8.2/defaults.go
+      published: null
+      accessed: 2026-12-11
+      quote: var defaultSupportedSignatureAlgorithms = []SignatureScheme{
+summary: uTLS v1.8.2 can offer hybrid ML-KEM through profiles such as Chrome 131. Its TLS signature schemes remain classical.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -80,6 +99,18 @@ scopes:
         algorithm: X25519MLKEM768
         source_refs:
           - key-exchange-1
+      - role: client
+        capability: signatures
+        status: not-pq
+        note: The v1.8.2 TLS signature implementation accepts RSA, ECDSA and Ed25519 schemes. A custom ClientHello can advertise a different list, but the built-in signature dispatch rejects unsupported schemes.
+        basis: primary
+        since_version: null
+        algorithm: RSA, ECDSA, Ed25519
+        source_refs:
+          - search-20261210-signatures-1
+          - search-20261210-signatures-2
+          - search-20261210-signatures-3
+          - search-20261210-signatures-4
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -112,4 +143,4 @@ dependencies:
     basis: declared
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+uTLS v1.8.2 can offer hybrid ML-KEM through profiles such as Chrome 131. Its TLS signature schemes remain classical.

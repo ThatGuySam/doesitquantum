@@ -5,7 +5,7 @@ description_source: https://registry.npmjs.org/mongodb/latest
 latest_known_version: 7.10.0
 latest_known_version_source: https://registry.npmjs.org/mongodb/latest
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: dependency
@@ -20,28 +20,56 @@ vendor: "mongodb"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: pq-opt-in
   since_version: null
-  algorithm: null
-  note: "Inherits from Node.js tls or a separately configured client-side encryption backend."
+  algorithm: X25519MLKEM768
+  note: Use a TLS-enabled connection, such as mongodb+srv or tls=true, an official Node.js 22.20 build or equivalent with OpenSSL 3.5+, and a TLS 1.3 endpoint that accepts X25519MLKEM768. This covers driver transport. Client-side field encryption is a separate path.
   sources:
-    - url: "https://registry.npmjs.org/mongodb/latest"
-      title: "npm publisher metadata for mongodb"
+    - id: search-20261210-key-exchange-1
+      url: https://raw.githubusercontent.com/mongodb/node-mongodb-native/v7.10.0/src/cmap/connect.ts
+      title: raw.githubusercontent.com · cmap/connect.ts
       published: null
-      accessed: "2026-12-03"
-      quote: "The official MongoDB driver for Node.js"
+      accessed: 2026-12-11
+      quote: const tlsSocket = tls.connect(parseSslOptions(options));
+    - id: search-20261210-key-exchange-2
+      url: https://www.mongodb.com/docs/drivers/node/current/security/tls/
+      title: www.mongodb.com · security/tls
+      published: null
+      accessed: 2026-12-11
+      quote: you enable TLS on your connection by default
+    - id: search-20261210-key-exchange-3
+      url: https://nodejs.org/en/blog/release/v22.20.0
+      title: nodejs.org · release/v22.20.0
+      published: null
+      accessed: 2026-12-11
+      quote: Node.js now bundles OpenSSL 3.5.2.
+    - id: search-20261210-key-exchange-4
+      url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/NEWS.md
+      title: raw.githubusercontent.com · openssl-3.5.0/NEWS.md
+      published: null
+      accessed: 2026-12-11
+      quote: The default TLS keyshares have been changed to offer X25519MLKEM768
+  requires:
+    - setting
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from Node.js tls."
+  note: The driver passes certificate options to Node TLS. The required peer certificate chain and TLS signature policy were not established for MongoDB deployments, including Atlas. A Node/OpenSSL key-exchange update alone does not establish certificate authentication.
   sources:
-    - url: "https://registry.npmjs.org/mongodb/latest"
-      title: "npm publisher metadata for mongodb"
+    - id: search-20261210-signatures-1
+      url: https://raw.githubusercontent.com/mongodb/node-mongodb-native/v7.10.0/src/cmap/connect.ts
+      title: raw.githubusercontent.com · cmap/connect.ts
       published: null
-      accessed: "2026-12-03"
-      quote: "The official MongoDB driver for Node.js"
-summary: "Check Node.js tls or a separately configured client-side encryption backend for the effective algorithms."
+      accessed: 2026-12-11
+      quote: const tlsSocket = tls.connect(parseSslOptions(options));
+    - id: search-20261210-signatures-2
+      url: https://www.mongodb.com/docs/drivers/node/current/security/tls/
+      title: www.mongodb.com · security/tls
+      published: null
+      accessed: 2026-12-11
+      quote: provide your certificates for validation
+summary: The MongoDB Node driver can negotiate hybrid key exchange with TLS enabled, a compatible server and a Node build using OpenSSL 3.5+.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +97,7 @@ scopes:
     label: Database client TLS
     operation: tls
     plane: data
-    applies_when: Check Node.js tls or a separately configured client-side encryption backend for the effective algorithms.
+    applies_when: The MongoDB Node driver can negotiate hybrid key exchange with TLS enabled, a compatible server and a Node build using OpenSSL 3.5+.
     roles:
       - client
     role_coverage: complete
@@ -79,10 +107,26 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: unknown
-        note: Inherits from Node.js tls or a separately configured client-side encryption backend.
+        status: pq-opt-in
+        note: Use a TLS-enabled connection, such as mongodb+srv or tls=true, an official Node.js 22.20 build or equivalent with OpenSSL 3.5+, and a TLS 1.3 endpoint that accepts X25519MLKEM768. This covers driver transport. Client-side field encryption is a separate path.
+        basis: primary
+        since_version: null
+        algorithm: X25519MLKEM768
         source_refs:
-          - key-exchange-1
+          - search-20261210-key-exchange-1
+          - search-20261210-key-exchange-2
+          - search-20261210-key-exchange-3
+          - search-20261210-key-exchange-4
+      - role: client
+        capability: signatures
+        status: unknown
+        note: The driver passes certificate options to Node TLS. The required peer certificate chain and TLS signature policy were not established for MongoDB deployments, including Atlas. A Node/OpenSSL key-exchange update alone does not establish certificate authentication.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - search-20261210-signatures-1
+          - search-20261210-signatures-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -183,4 +227,4 @@ dependencies:
     basis: declared
 ---
 
-Check Node.js tls or a separately configured client-side encryption backend for the effective algorithms.
+The MongoDB Node driver can negotiate hybrid key exchange with TLS enabled, a compatible server and a Node build using OpenSSL 3.5+.

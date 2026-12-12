@@ -5,7 +5,7 @@ description_source: https://secria.me/faq/
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: direct
@@ -30,13 +30,28 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "For the VPN, WireGuard gets an ML-KEM-1024 key on every connection."
 signatures:
-  status: "unknown"
+  status: not-applicable
   since_version: null
   algorithm: null
-  note: "The provider documents signatures for inter-server connections and release files. A post-quantum signature for the client-to-relay handshake is unconfirmed."
-  sources: []
+  note: The current Secria technical whitepaper specifies a WireGuard data tunnel, which uses Noise static Diffie–Hellman authentication without digital signatures. Secria separately documents ML-DSA-65 on API-to-node requests and Ed25519 for session tokens. The public client-to-API TLS certificate signature remains unverified. A vendor glossary describes server authentication in general, while the current whitepaper identifies ML-DSA on the internal API-to-node leg.
+  sources:
+    - url: https://secria.me/whitepaper/vpn/
+      title: Secria VPN technical whitepaper
+      published: null
+      accessed: 2026-12-11
+      quote: The WireGuard tunnel is augmented with a fresh per-connection preshared key
+    - url: https://www.wireguard.com/protocol/
+      title: WireGuard protocol
+      published: null
+      accessed: 2026-12-11
+      quote: WireGuard uses the Noise_IK handshake from Noise
+    - url: https://secria.me/whitepaper/vpn/
+      title: Secria VPN technical whitepaper
+      published: null
+      accessed: 2026-12-11
+      quote: Every request between the API and a VPN server also carries an ML-DSA-65 (FIPS 204) signature under a pinned key.
 summary: "Secria reports that each connection from its VPN app adds a fresh post-quantum secret to the WireGuard tunnel."
-last_verified: "2026-12-09"
+last_verified: 2026-12-11
 confidence: "primary"
 statement_hosts:
   - "secria.me"
@@ -60,7 +75,7 @@ scope_sources:
   - url: https://secria.me/faq/
     title: Secria FAQ
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: For the VPN, WireGuard gets an ML-KEM-1024 key on every connection.
     id: key-exchange-1
   - id: session-psk
@@ -68,7 +83,25 @@ scope_sources:
     title: Secria VPN whitepaper
     quote: a fresh per-connection preshared key sealed to an ML-KEM-1024
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
+  - id: search-signatures-1
+    url: https://secria.me/whitepaper/vpn/
+    title: Secria VPN technical whitepaper
+    published: null
+    accessed: 2026-12-11
+    quote: The WireGuard tunnel is augmented with a fresh per-connection preshared key
+  - id: search-signatures-2
+    url: https://www.wireguard.com/protocol/
+    title: WireGuard protocol
+    published: null
+    accessed: 2026-12-11
+    quote: WireGuard uses the Noise_IK handshake from Noise
+  - id: search-signatures-3
+    url: https://secria.me/whitepaper/vpn/
+    title: Secria VPN technical whitepaper
+    published: null
+    accessed: 2026-12-11
+    quote: Every request between the API and a VPN server also carries an ML-DSA-65 (FIPS 204) signature under a pinned key.
 scopes:
   - id: vpn
     label: Secria app-to-relay WireGuard tunnel
@@ -82,6 +115,9 @@ scopes:
     role_source_refs:
       - key-exchange-1
       - session-psk
+      - search-signatures-1
+      - search-signatures-2
+      - search-signatures-3
     claims:
       - role: client
         capability: key_exchange
@@ -103,6 +139,28 @@ scopes:
         source_refs:
           - key-exchange-1
           - session-psk
+      - role: client
+        capability: signatures
+        status: not-applicable
+        note: The current Secria technical whitepaper specifies a WireGuard data tunnel, which uses Noise static Diffie–Hellman authentication without digital signatures. Secria separately documents ML-DSA-65 on API-to-node requests and Ed25519 for session tokens. The public client-to-API TLS certificate signature remains unverified. A vendor glossary describes server authentication in general, while the current whitepaper identifies ML-DSA on the internal API-to-node leg.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
+          - search-signatures-3
+      - role: server
+        capability: signatures
+        status: not-applicable
+        note: The current Secria technical whitepaper specifies a WireGuard data tunnel, which uses Noise static Diffie–Hellman authentication without digital signatures. Secria separately documents ML-DSA-65 on API-to-node requests and Ed25519 for session tokens. The public client-to-API TLS certificate signature remains unverified. A vendor glossary describes server authentication in general, while the current whitepaper identifies ML-DSA on the internal API-to-node leg.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
+          - search-signatures-3
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
@@ -121,6 +179,30 @@ scopes:
         evaluation:
           status: unresolved
           note: WireGuard receives the fresh preshared key. The separate Secria exchange protects its delivery.
+  - id: internal-api-requests
+    label: Secria VPN API-to-node requests
+    operation: request-signing
+    plane: control
+    roles:
+      - peer
+    applies_when: The API and VPN nodes sign every internal API request under a pinned ML-DSA key. Separate mTLS certificates use Ed25519.
+    role_coverage: complete
+    role_source_refs:
+      - search-signatures-3
+    claims:
+      - role: peer
+        capability: signatures
+        status: pq-default
+        note: The API and VPN nodes sign every internal API request under a pinned ML-DSA key. Separate mTLS certificates use Ed25519.
+        basis: primary
+        since_version: null
+        algorithm: ML-DSA-65
+        source_refs:
+          - search-signatures-3
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 dependencies:
   - target: vpn/wireguard
     constraint: Tunnel supplied with a preshared key established by a separate hybrid exchange.

@@ -5,7 +5,7 @@ description_source: https://pypi.org/pypi/grpcio/json
 latest_known_version: 1.86.0
 latest_known_version_source: https://pypi.org/pypi/grpcio/json
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: dependency
@@ -36,18 +36,37 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "BoringSSL: {X25519MLKEM768, X25519, P-256, P-384, P-521}"
 signatures:
-  status: "unknown"
+  status: not-pq
   since_version: null
   algorithm: null
-  note: "Inherits from gRPC C-core TLS provider."
+  note: The default bundled BoringSSL path in grpcio 1.86.0 does not accept ML-DSA TLS peer signatures. This covers default peer verification with TLS credentials. Custom system OpenSSL builds and subsequent gRPC releases require separate review.
   sources:
-    - url: "https://pypi.org/pypi/grpcio/json"
-      title: "PyPI publisher metadata for grpcio"
+    - id: search-signatures-1
+      url: https://raw.githubusercontent.com/grpc/grpc/v1.86.0/setup.py
+      title: grpcio 1.86.0 build settings
       published: null
-      accessed: "2026-12-03"
-      quote: "HTTP/2-based RPC framework"
-summary: "Check gRPC C-core TLS provider for the effective algorithms."
-last_verified: "2026-12-06"
+      accessed: 2026-12-11
+      quote: '"GRPC_PYTHON_BUILD_SYSTEM_OPENSSL", "False"'
+    - id: search-signatures-2
+      url: https://api.github.com/repos/grpc/grpc/contents/third_party/boringssl-with-bazel?ref=v1.86.0
+      title: gRPC 1.86.0 BoringSSL submodule reference
+      published: null
+      accessed: 2026-12-11
+      quote: 427ec40cc8edc545253289232e885708c409e5ea
+    - id: search-signatures-3
+      url: https://raw.githubusercontent.com/google/boringssl/427ec40cc8edc545253289232e885708c409e5ea/ssl/test/runner/signature_algorithm_tests.go
+      title: Bundled BoringSSL TLS default signature verification tests
+      published: null
+      accessed: 2026-12-11
+      quote: "|| isMLDSA { verifyDefault = false"
+    - id: search-signatures-4
+      url: https://raw.githubusercontent.com/grpc/grpc/v1.86.0/src/core/tsi/ssl_transport_security.cc
+      title: gRPC 1.86.0 TLS credential implementation
+      published: null
+      accessed: 2026-12-11
+      quote: SSL_CTX_set_verify(ssl_context, SSL_VERIFY_PEER, nullptr);
+summary: grpcio 1.86.0 can negotiate hybrid TLS with channel credentials and its bundled BoringSSL. The default verifier still uses classical signatures.
+last_verified: 2026-12-11
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -104,6 +123,18 @@ scopes:
         source_refs:
           - key-exchange-1
           - key-exchange-2
+      - role: client
+        capability: signatures
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
+          - search-signatures-3
+          - search-signatures-4
+        note: The default bundled BoringSSL path in grpcio 1.86.0 does not accept ML-DSA TLS peer signatures. This covers default peer verification with TLS credentials. Custom system OpenSSL builds and subsequent gRPC releases require separate review.
+        status: not-pq
+        basis: primary
+        algorithm: null
+        since_version: null
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
@@ -136,4 +167,4 @@ dependencies:
     basis: declared
 ---
 
-Check gRPC C-core TLS provider for the effective algorithms.
+grpcio 1.86.0 can negotiate hybrid TLS with channel credentials and its bundled BoringSSL. The default verifier still uses classical signatures.

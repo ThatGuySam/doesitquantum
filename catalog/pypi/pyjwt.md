@@ -57,7 +57,7 @@ signatures:
       published: "2026-11-20"
       accessed: "2026-12-03"
       quote: "Add support for ML-DSA"
-summary: "Check JWS signing and verification where this dependency is used."
+summary: PyJWT 2.15.1's documented JWT algorithms use classical public-key signatures or HMAC. Released ML-DSA support is unverified. Check the allowed token algorithms. PyJWT signs and verifies tokens. It does not perform key exchange.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: token-signing
@@ -131,4 +131,4 @@ scopes:
           note: The 2.15.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
-Check JWS signing and verification where this dependency is used.
+PyJWT 2.15.1's documented JWT algorithms use classical public-key signatures or HMAC. Released ML-DSA support is unverified. Check the allowed token algorithms. PyJWT signs and verifies tokens. It does not perform key exchange.

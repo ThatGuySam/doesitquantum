@@ -30,12 +30,22 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "Post Quantum Cryptography (PQC) to Origin is disabled by default."
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "No verified post-quantum signing status for this scope."
-  sources: []
-summary: "Enable the origin behavior and SNI TLS extension, and offer X25519MLKEM768 on the origin."
+  note: Akamai documents origin certificate verification and separately configurable edge authentication. It lists origin PQ key exchange and classical FIPS cipher support, but the reviewed documents give no complete TLS 1.3 signature-scheme policy for custom origins.
+  sources:
+    - url: https://techdocs.akamai.com/delivery-mgr/docs/origin-authentication-methods
+      title: Origin authentication methods
+      published: null
+      accessed: 2026-12-11
+      quote: Origin SSL certificate verification does the reverse, proving your origin to the edge server.
+    - url: https://techdocs.akamai.com/delivery-mgr-rules/docs/fips-mode-origin
+      title: FIPS mode - origin
+      published: null
+      accessed: 2026-12-11
+      quote: All current cipher profiles include at least one FIPS 140-3 validated cipher suite for ECDSA certificates, and one RSA certificate.
+summary: Akamai can negotiate X25519MLKEM768 with an origin that offers it. The origin behavior and SNI must be enabled. Post-quantum origin authentication remains unverified.
 last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "shared"
@@ -87,7 +97,11 @@ scopes:
     requirements: []
 ---
 
-Enable the origin behavior and SNI TLS extension, and offer X25519MLKEM768 on the origin.
+Akamai can negotiate X25519MLKEM768 with an origin that offers it. The origin behavior and SNI must be enabled. Post-quantum origin authentication remains unverified.
+
+## Official statements
+
+- [Post Quantum Cryptography &#40;PQC&#41; to Origin](<https://techdocs.akamai.com/property-mgr/docs/pqc-origin>) · read 2026-12-03
 
 ## Official statements
 

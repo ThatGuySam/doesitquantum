@@ -19,14 +19,19 @@ vendor: "Coinbase"
 parent: null
 uses_public_key_crypto: "yes"
 summary: "Coinbase Wallet uses network-specific signatures for key-based accounts and supports P-256 passkeys for its smart wallet."
-last_verified: "2026-12-09"
+last_verified: 2026-12-11
 confidence: "primary"
 key_exchange:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "The wallet-to-server key exchange used in production is unverified."
-  sources: []
+  note: Coinbase’s smart-wallet source describes signature verification for user operations, including passkey owners. That establishes no exchange for the local signing operation. The shipped Coinbase Wallet app’s backend/RPC connection groups remain unverified.
+  sources:
+    - url: https://github.com/coinbase/smart-wallet
+      title: Coinbase Smart Wallet — owners
+      published: null
+      accessed: 2026-12-11
+      quote: Owner index identifies the owner who signed the user operation.
 signatures:
   status: "not-pq"
   since_version: null
@@ -61,17 +66,23 @@ signatures:
 headline_scope: wallet-signing
 scope_sources:
   - url: https://wallet.coinbase.com/
-    title: 'Coinbase Wallet: current product name'
+    title: "Coinbase Wallet: current product name"
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Base App is now Coinbase Wallet.
     id: signatures-1
   - url: https://ethereum.org/roadmap/security/quantum-resistance/
     title: Post-quantum cryptography on Ethereum
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Every standard Ethereum account (externally owned account, or EOA) uses ECDSA on the secp256k1 curve to sign transactions.
     id: signatures-4
+  - id: search-key-exchange-1
+    url: https://github.com/coinbase/smart-wallet
+    title: Coinbase Smart Wallet — owners
+    published: null
+    accessed: 2026-12-11
+    quote: Owner index identifies the owner who signed the user operation.
 scopes:
   - id: wallet-signing
     label: Coinbase Wallet Ethereum account signing
@@ -84,6 +95,7 @@ scopes:
     role_source_refs:
       - signatures-1
       - signatures-4
+      - search-key-exchange-1
     claims:
       - role: local
         capability: signatures
@@ -95,6 +107,15 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-4
+      - role: local
+        capability: key_exchange
+        status: not-applicable
+        note: The local signing operation uses the wallet owner’s signature. RPC transport is separate.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - search-key-exchange-1
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

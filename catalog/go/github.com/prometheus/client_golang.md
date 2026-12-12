@@ -5,7 +5,7 @@ description_source: https://pkg.go.dev/github.com/prometheus/client_golang
 latest_known_version: v1.25.0
 latest_known_version_source: https://proxy.golang.org/github.com/prometheus/client_golang/@latest
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: dependency
@@ -20,28 +20,57 @@ vendor: "prometheus"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: pq-default
   since_version: null
-  algorithm: null
-  note: "Inherits from Go net/http and crypto/tls for HTTP clients."
+  algorithm: X25519MLKEM768
+  note: The v1.25.0 Prometheus API client uses Go's HTTP transport by default and requires Go 1.26. Its HTTPS requests offer X25519MLKEM768 to compatible TLS 1.3 peers. A custom RoundTripper can change the offer.
   sources:
-    - url: "https://github.com/prometheus/client_golang"
-      title: "prometheus/client_golang repository description"
+    - id: search-20261210-key-exchange-1
+      url: https://raw.githubusercontent.com/prometheus/client_golang/v1.25.0/api/client.go
+      title: raw.githubusercontent.com · api/client.go
       published: null
-      accessed: "2026-12-03"
-      quote: "Prometheus instrumentation library for Go applications"
+      accessed: 2026-12-11
+      quote: var DefaultRoundTripper http.RoundTripper = &http.Transport{
+    - id: search-20261210-key-exchange-2
+      url: https://proxy.golang.org/github.com/prometheus/client_golang/@v/v1.25.0.mod
+      title: proxy.golang.org · @v/v1.25.0.mod
+      published: null
+      accessed: 2026-12-11
+      quote: go 1.26.0
+    - id: search-20261210-key-exchange-3
+      url: https://go.dev/doc/go1.24
+      title: go.dev · doc/go1.24
+      published: null
+      accessed: 2026-12-11
+      quote: X25519MLKEM768 key exchange mechanism is now supported and is enabled by default
 signatures:
-  status: "unknown"
+  status: pq-opt-in
   since_version: null
-  algorithm: null
-  note: "Inherits from Go net/http and crypto/tls for HTTP clients."
+  algorithm: ML-DSA
+  note: For the stock Prometheus API HTTPS client, build with Go 1.27 or later and configure the server to present an ML-DSA TLS 1.3 certificate trusted by the client. The package also runs with Go 1.26.
   sources:
-    - url: "https://github.com/prometheus/client_golang"
-      title: "prometheus/client_golang repository description"
+    - id: search-20261210-signatures-1
+      url: https://raw.githubusercontent.com/prometheus/client_golang/v1.25.0/api/client.go
+      title: raw.githubusercontent.com · api/client.go
       published: null
-      accessed: "2026-12-03"
-      quote: "Prometheus instrumentation library for Go applications"
-summary: "Check Go net/http and crypto/tls for HTTP clients for the effective algorithms."
+      accessed: 2026-12-11
+      quote: var DefaultRoundTripper http.RoundTripper = &http.Transport{
+    - id: search-20261210-signatures-2
+      url: https://proxy.golang.org/github.com/prometheus/client_golang/@v/v1.25.0.mod
+      title: proxy.golang.org · @v/v1.25.0.mod
+      published: null
+      accessed: 2026-12-11
+      quote: go 1.26.0
+    - id: search-20261210-signatures-3
+      url: https://go.dev/doc/go1.27
+      title: go.dev · doc/go1.27
+      published: null
+      accessed: 2026-12-11
+      quote: crypto/tls now supports ML-DSA signatures in TLS 1.3
+  requires:
+    - private-pki
+    - client-upgrade-config
+summary: The Prometheus Go API client v1.25.0 offers hybrid TLS by default. ML-DSA verification requires Go 1.27+ and a compatible server certificate.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +98,7 @@ scopes:
     label: Prometheus HTTP API client TLS
     operation: tls
     plane: data
-    applies_when: Check Go net/http and crypto/tls for HTTP clients for the effective algorithms.
+    applies_when: The Prometheus Go API client v1.25.0 offers hybrid TLS by default. ML-DSA verification requires Go 1.27+ and a compatible server certificate.
     roles:
       - client
     role_coverage: complete
@@ -80,10 +109,26 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: unknown
-        note: Inherits from Go net/http and crypto/tls for HTTP clients.
+        status: pq-default
+        note: The v1.25.0 Prometheus API client uses Go's HTTP transport by default and requires Go 1.26. Its HTTPS requests offer X25519MLKEM768 to compatible TLS 1.3 peers. A custom RoundTripper can change the offer.
+        basis: primary
+        since_version: null
+        algorithm: X25519MLKEM768
         source_refs:
-          - key-exchange-1
+          - search-20261210-key-exchange-1
+          - search-20261210-key-exchange-2
+          - search-20261210-key-exchange-3
+      - role: client
+        capability: signatures
+        status: pq-opt-in
+        note: For the stock Prometheus API HTTPS client, build with Go 1.27 or later and configure the server to present an ML-DSA TLS 1.3 certificate trusted by the client. The package also runs with Go 1.26.
+        basis: primary
+        since_version: null
+        algorithm: ML-DSA
+        source_refs:
+          - search-20261210-signatures-1
+          - search-20261210-signatures-2
+          - search-20261210-signatures-3
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
@@ -165,4 +210,4 @@ dependencies:
     basis: declared
 ---
 
-Check Go net/http and crypto/tls for HTTP clients for the effective algorithms.
+The Prometheus Go API client v1.25.0 offers hybrid TLS by default. ML-DSA verification requires Go 1.27+ and a compatible server certificate.

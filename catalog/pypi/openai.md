@@ -20,28 +20,66 @@ vendor: "openai"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from httpx and Python ssl."
+  note: The 3.66.0 SDK delegates default sync and async HTTPS to HTTPX2. HTTPX2 uses an HTTPCore2 SSL context. A fixed Python/OpenSSL build and the API endpoint's group policy are needed to determine key exchange.
   sources:
-    - url: "https://pypi.org/pypi/openai/json"
-      title: "PyPI publisher metadata for openai"
+    - id: search-key-exchange-1
+      url: https://raw.githubusercontent.com/openai/openai-python/v3.66.0/httpx2.md
+      title: OpenAI Python 3.66.0 HTTPX2 migration guide
       published: null
-      accessed: "2026-12-03"
-      quote: "The official Python library for the openai API"
+      accessed: 2026-12-11
+      quote: The OpenAI Python SDK now uses [HTTPX2](https://httpx2.pydantic.dev/) for its synchronous and asynchronous HTTP clients.
+    - id: search-key-exchange-2
+      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.1/src/httpx2/httpx2/_config.py
+      title: HTTPX2 2.18.1 SSL configuration
+      published: null
+      accessed: 2026-12-11
+      quote: "if verify is True: ctx = httpcore2.default_ssl_context(_trust_env=trust_env)"
+    - id: search-key-exchange-3
+      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.1/src/httpcore2/httpcore2/_ssl.py
+      title: HTTPCore2 2.18.1 SSL configuration
+      published: null
+      accessed: 2026-12-11
+      quote: ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    - id: search-key-exchange-4
+      url: https://docs.python.org/3/library/ssl.html
+      title: Python ssl module documentation
+      published: null
+      accessed: 2026-12-11
+      quote: This module uses the OpenSSL library.
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from httpx and Python ssl."
+  note: The 3.66.0 SDK uses HTTPX2 for default HTTPS. Certificate trust comes from the OS by default. The deployed peer credentials and the verifying Python/OpenSSL build are needed to determine the TLS signature algorithm.
   sources:
-    - url: "https://pypi.org/pypi/openai/json"
-      title: "PyPI publisher metadata for openai"
+    - id: search-signatures-1
+      url: https://raw.githubusercontent.com/openai/openai-python/v3.66.0/httpx2.md
+      title: OpenAI Python 3.66.0 HTTPX2 migration guide
       published: null
-      accessed: "2026-12-03"
-      quote: "The official Python library for the openai API"
-summary: "Check httpx and Python ssl for the effective algorithms."
+      accessed: 2026-12-11
+      quote: The OpenAI Python SDK now uses [HTTPX2](https://httpx2.pydantic.dev/) for its synchronous and asynchronous HTTP clients.
+    - id: search-signatures-2
+      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.1/src/httpx2/httpx2/_config.py
+      title: HTTPX2 2.18.1 SSL configuration
+      published: null
+      accessed: 2026-12-11
+      quote: "if verify is True: ctx = httpcore2.default_ssl_context(_trust_env=trust_env)"
+    - id: search-signatures-3
+      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.1/src/httpcore2/httpcore2/_ssl.py
+      title: HTTPCore2 2.18.1 SSL configuration
+      published: null
+      accessed: 2026-12-11
+      quote: ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    - id: search-signatures-4
+      url: https://docs.python.org/3/library/ssl.html
+      title: Python ssl module documentation
+      published: null
+      accessed: 2026-12-11
+      quote: This module uses the OpenSSL library.
+summary: The OpenAI Python SDK uses HTTPX2 by default. TLS algorithms depend on the Python/OpenSSL runtime and the API endpoint.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -86,10 +124,22 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: unknown
-        note: Inherits from httpx and Python ssl.
         source_refs:
-          - key-exchange-1
+          - search-key-exchange-1
+          - search-key-exchange-2
+          - search-key-exchange-3
+          - search-key-exchange-4
+        note: The 3.66.0 SDK delegates default sync and async HTTPS to HTTPX2. HTTPX2 uses an HTTPCore2 SSL context. A fixed Python/OpenSSL build and the API endpoint's group policy are needed to determine key exchange.
+        status: unknown
+      - role: client
+        capability: signatures
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
+          - search-signatures-3
+          - search-signatures-4
+        note: The 3.66.0 SDK uses HTTPX2 for default HTTPS. Certificate trust comes from the OS by default. The deployed peer credentials and the verifying Python/OpenSSL build are needed to determine the TLS signature algorithm.
+        status: unknown
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
@@ -239,4 +289,4 @@ dependencies:
     basis: declared
 ---
 
-Check httpx and Python ssl for the effective algorithms.
+The OpenAI Python SDK uses HTTPX2 by default. TLS algorithms depend on the Python/OpenSSL runtime and the API endpoint.

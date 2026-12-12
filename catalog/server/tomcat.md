@@ -65,7 +65,7 @@ signatures:
       published: null
       accessed: 2026-12-09
       quote: It must be one of UNDEFINED, RSA, DSA, EC or MLDSA.
-summary: "Check the connector implementation and the JDK or OpenSSL it actually loads."
+summary: Tomcat supports hybrid TLS through Java 25.0.5/27+ SunJSSE or native OpenSSL 3.5+. Tomcat 11.0.12+ can select ML-DSA certificates. Configure them with a supporting TLS engine and client. Check the active connector.
 last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: tls
@@ -105,7 +105,7 @@ scopes:
     label: Tomcat SunJSSE HTTPS connector
     operation: tls
     plane: data
-    applies_when: Tomcat terminating TLS through SunJSSE with a JDK that enables the hybrid group.
+    applies_when: Tomcat inherits hybrid key exchange from SunJSSE on Java 25.0.5 or 27+ with default groups. The connector and installed JDK determine the result for a particular server.
     roles:
       - server
     role_coverage: complete
@@ -192,4 +192,4 @@ scopes:
           note: Inspect the native connector build and enabled groups.
 ---
 
-Check the connector implementation and the JDK or OpenSSL it actually loads.
+Tomcat supports hybrid TLS through Java 25.0.5/27+ SunJSSE or native OpenSSL 3.5+. Tomcat 11.0.12+ can select ML-DSA certificates. Configure them with a supporting TLS engine and client. Check the active connector.

@@ -5,7 +5,7 @@ description_source: https://secria.me/post-quantum-email/
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: direct
@@ -30,13 +30,18 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "Secria Mail seals every message in your mailbox with ML-KEM-1024 and X25519 on every plan, including free."
 signatures:
-  status: "unknown"
+  status: not-applicable
   since_version: null
   algorithm: null
-  note: "The cited documentation establishes key exchange. Evidence for post-quantum signatures is insufficient."
-  sources: []
+  note: The documented Secria-to-Secria envelope uses AES-GCM tags to authenticate encrypted payloads and Secria enforces sender-address ownership on its servers. The documented format has no message signature. This assessment covers that envelope. SMTP DKIM and TLS certificate authentication are separate operations.
+  sources:
+    - url: https://secria.me/whitepaper/mail/
+      title: Secria Mail whitepaper — threat model
+      published: null
+      accessed: 2026-12-11
+      quote: AES-GCM authentication on key wrapping detects tampering. Secria's servers only send from addresses the account owns
 summary: "Secria reports that its apps seal stored mailbox messages with hybrid key exchange on every plan, including the free plan."
-last_verified: "2026-12-09"
+last_verified: 2026-12-11
 confidence: "primary"
 statement_hosts:
   - "secria.me"
@@ -60,21 +65,27 @@ scope_sources:
   - url: https://secria.me/post-quantum-email/
     title: Post-quantum email, on by default on every plan
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Secria Mail seals every message in your mailbox with ML-KEM-1024 and X25519 on every plan, including free.
     id: key-exchange-1
   - id: peer-envelope
     url: https://secria.me/whitepaper/mail/#52-stage-1-per-recipient-key-encapsulation
     title: Secria Mail per-recipient encapsulation
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: For each Secria recipient, the sender performs a hybrid key exchange
   - id: incoming-envelope
     url: https://secria.me/whitepaper/mail/#122-receiving-from-non-secria-senders
     title: Secria Mail external incoming mail
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: The server generates the ML-KEM ciphertext and X25519 DH shared secret
+  - id: search-signatures-1
+    url: https://secria.me/whitepaper/mail/
+    title: Secria Mail whitepaper — threat model
+    published: null
+    accessed: 2026-12-11
+    quote: AES-GCM authentication on key wrapping detects tampering. Secria's servers only send from addresses the account owns
 scopes:
   - id: storage-encryption
     label: Secria-to-Secria message envelopes
@@ -86,6 +97,7 @@ scopes:
     role_coverage: complete
     role_source_refs:
       - peer-envelope
+      - search-signatures-1
     claims:
       - role: peer
         capability: key_exchange
@@ -97,6 +109,15 @@ scopes:
         basis: primary
         since_version: null
         algorithm: ML-KEM-1024 + X25519
+      - role: peer
+        capability: signatures
+        status: not-applicable
+        note: The documented Secria-to-Secria envelope uses AES-GCM tags to authenticate encrypted payloads and Secria enforces sender-address ownership on its servers. The documented format has no message signature. This assessment covers that envelope. SMTP DKIM and TLS certificate authentication are separate operations.
+        basis: primary
+        since_version: null
+        algorithm: null
+        source_refs:
+          - search-signatures-1
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

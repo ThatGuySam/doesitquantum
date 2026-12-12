@@ -5,7 +5,7 @@ description_source: https://registry.npmjs.org/passport-saml/latest
 latest_known_version: 3.2.4
 latest_known_version_source: https://registry.npmjs.org/passport-saml/latest
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: dependency
@@ -20,28 +20,54 @@ vendor: "node-saml"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "Inherits from @node-saml/node-saml or the bundled SAML implementation depending on version."
+  algorithm: RSA-OAEP, RSAES-PKCS1-v1_5
+  note: Passport-SAML 3.2.4 processes encrypted assertions with xml-encryption 2.x. Its supported encrypted key transport uses RSA-OAEP or RSAES-PKCS1-v1_5.
   sources:
-    - url: "https://registry.npmjs.org/passport-saml/latest"
-      title: "npm publisher metadata for passport-saml"
+    - id: search-20261210-key-exchange-1
+      url: https://raw.githubusercontent.com/node-saml/passport-saml/v3.2.4/src/node-saml/saml.ts
+      title: raw.githubusercontent.com · node-saml/saml.ts
       published: null
-      accessed: "2026-12-03"
-      quote: "SAML 2.0 authentication strategy for Passport"
+      accessed: 2026-12-11
+      quote: decryptXml(encryptedAssertionXml, this.options.decryptionPvk)
+    - id: search-20261210-key-exchange-2
+      url: https://raw.githubusercontent.com/node-saml/passport-saml/v3.2.4/package.json
+      title: raw.githubusercontent.com · v3.2.4/package.json
+      published: null
+      accessed: 2026-12-11
+      quote: '"xml-encryption": "^2.0.0"'
+    - id: search-20261210-key-exchange-3
+      url: https://raw.githubusercontent.com/auth0/node-xml-encryption/v2.0.0/lib/xmlenc.js
+      title: raw.githubusercontent.com · lib/xmlenc.js
+      published: null
+      accessed: 2026-12-11
+      quote: return decryptKeyInfoWithScheme(encryptedKey, options, 'RSA-OAEP');
+    - id: search-20261210-key-exchange-4
+      url: https://raw.githubusercontent.com/auth0/node-xml-encryption/v2.0.0/lib/xmlenc.js
+      title: raw.githubusercontent.com · lib/xmlenc.js
+      published: null
+      accessed: 2026-12-11
+      quote: return decryptKeyInfoWithScheme(encryptedKey, options, 'RSAES-PKCS1-V1_5');
 signatures:
-  status: "unknown"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "Inherits from @node-saml/node-saml or the bundled SAML implementation depending on version."
+  algorithm: RSA with SHA-1, SHA-256 or SHA-512
+  note: The 3.2.4 documentation lists RSA with SHA-1, SHA-256 or SHA-512 for AuthnRequest signatures. SHA-1 is the documented default when this signing path is used.
   sources:
-    - url: "https://registry.npmjs.org/passport-saml/latest"
-      title: "npm publisher metadata for passport-saml"
+    - id: search-20261210-signatures-1
+      url: https://raw.githubusercontent.com/node-saml/passport-saml/v3.2.4/README.md
+      title: raw.githubusercontent.com · v3.2.4/README.md
       published: null
-      accessed: "2026-12-03"
-      quote: "SAML 2.0 authentication strategy for Passport"
-summary: "Check @node-saml/node-saml or the bundled SAML implementation depending on version for the effective algorithms."
+      accessed: 2026-12-11
+      quote: Authentication requests sent by Passport-SAML can be signed using RSA signature with SHA1, SHA256 or SHA512 hashing algorithms.
+    - id: search-20261210-signatures-2
+      url: https://raw.githubusercontent.com/node-saml/passport-saml/v3.2.4/src/node-saml/saml.ts
+      title: raw.githubusercontent.com · node-saml/saml.ts
+      published: null
+      accessed: 2026-12-11
+      quote: ctorOptions.signatureAlgorithm ?? "sha1"
+summary: Passport-SAML 3.2.4 uses classical algorithms for encrypted assertions and RSA for signed authentication requests.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: assertion-signing
@@ -69,14 +95,36 @@ scopes:
     label: Passport SAML assertion handling
     operation: assertion-signing
     plane: data
-    applies_when: Check @node-saml/node-saml or the bundled SAML implementation depending on version for the effective algorithms.
+    applies_when: Passport-SAML 3.2.4 uses classical algorithms for encrypted assertions and RSA for signed authentication requests.
     roles:
       - local
     role_coverage: partial
     role_source_refs:
       - key-exchange-1
       - signatures-1
-    claims: []
+    claims:
+      - role: local
+        capability: key_exchange
+        status: not-pq
+        note: Passport-SAML 3.2.4 processes encrypted assertions with xml-encryption 2.x. Its supported encrypted key transport uses RSA-OAEP or RSAES-PKCS1-v1_5.
+        basis: primary
+        since_version: null
+        algorithm: RSA-OAEP, RSAES-PKCS1-v1_5
+        source_refs:
+          - search-20261210-key-exchange-1
+          - search-20261210-key-exchange-2
+          - search-20261210-key-exchange-3
+          - search-20261210-key-exchange-4
+      - role: local
+        capability: signatures
+        status: not-pq
+        note: The 3.2.4 documentation lists RSA with SHA-1, SHA-256 or SHA-512 for AuthnRequest signatures. SHA-1 is the documented default when this signing path is used.
+        basis: primary
+        since_version: null
+        algorithm: RSA with SHA-1, SHA-256 or SHA-512
+        source_refs:
+          - search-20261210-signatures-1
+          - search-20261210-signatures-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -148,4 +196,4 @@ dependencies:
     basis: declared
 ---
 
-Check @node-saml/node-saml or the bundled SAML implementation depending on version for the effective algorithms.
+Passport-SAML 3.2.4 uses classical algorithms for encrypted assertions and RSA for signed authentication requests.

@@ -5,7 +5,7 @@ description_source: https://crates.io/api/v1/crates/tokio-rustls
 latest_known_version: 0.26.6
 latest_known_version_source: https://crates.io/api/v1/crates/tokio-rustls
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: dependency
@@ -20,28 +20,69 @@ vendor: "rustls"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: pq-default
   since_version: null
-  algorithm: null
-  note: "Tokio Rustls wraps a configurable Rustls provider."
+  algorithm: X25519MLKEM768
+  note: Tokio Rustls 0.26.6 selects AWS-LC by default and requires Rustls 0.23.27 or newer in the 0.23 line. Its documented default build offers X25519MLKEM768. At 0.23.27 without prefer-post-quantum the group is lower priority. Rustls 0.23.48 prefers it even without that feature. The peer and supplied configuration determine negotiation.
   sources:
-    - url: "https://raw.githubusercontent.com/rustls/tokio-rustls/main/README.md"
-      title: "Tokio Rustls README"
+    - id: search-20261210-key-exchange-1
+      url: https://docs.rs/crate/tokio-rustls/0.26.6/source/Cargo.toml
+      title: docs.rs · source/Cargo.toml
       published: null
-      accessed: "2026-12-03"
-      quote: "use tokio_rustls::rustls::crypto::aws_lc_rs::default_provider;"
+      accessed: 2026-12-11
+      quote: aws_lc_rs = ["rustls/aws_lc_rs"]
+    - id: search-20261210-key-exchange-2
+      url: https://docs.rs/crate/tokio-rustls/0.26.6/source/Cargo.toml
+      title: docs.rs · source/Cargo.toml
+      published: null
+      accessed: 2026-12-11
+      quote: default = [ "logging", "tls12", "aws_lc_rs",
+    - id: search-20261210-key-exchange-3
+      url: https://docs.rs/crate/tokio-rustls/0.26.6/source/Cargo.toml
+      title: docs.rs · source/Cargo.toml
+      published: null
+      accessed: 2026-12-11
+      quote: version = "0.23.27"
+    - id: search-20261210-key-exchange-4
+      url: https://raw.githubusercontent.com/rustls/rustls/v/0.23.27/rustls/src/crypto/aws_lc_rs/mod.rs
+      title: raw.githubusercontent.com · aws_lc_rs/mod.rs
+      published: null
+      accessed: 2026-12-11
+      quote: '#[cfg(not(feature = "prefer-post-quantum"))] kx_group::X25519MLKEM768'
+    - id: search-20261210-key-exchange-5
+      url: https://github.com/rustls/rustls/releases/tag/v/0.23.48
+      title: github.com · v/0.23.48
+      published: null
+      accessed: 2026-12-11
+      quote: The aws-lc-rs provider now prefers X25519MLKEM768 key exchange regardless of crate features.
 signatures:
-  status: "unknown"
+  status: pq-opt-in
   since_version: null
-  algorithm: null
-  note: "Tokio Rustls wraps a configurable Rustls provider."
+  algorithm: ML-DSA
+  note: Resolve Rustls 0.23.44 or newer in the 0.23 line with the AWS-LC provider and install an ML-DSA certificate and suitable private trust roots. The allowed Rustls dependency range starts before ML-DSA support.
   sources:
-    - url: "https://raw.githubusercontent.com/rustls/tokio-rustls/main/README.md"
-      title: "Tokio Rustls README"
+    - id: search-20261210-signatures-1
+      url: https://docs.rs/crate/tokio-rustls/0.26.6/source/Cargo.toml
+      title: docs.rs · source/Cargo.toml
       published: null
-      accessed: "2026-12-03"
-      quote: "use tokio_rustls::rustls::crypto::aws_lc_rs::default_provider;"
-summary: "Check rustls and its selected crypto provider for the effective algorithms."
+      accessed: 2026-12-11
+      quote: aws_lc_rs = ["rustls/aws_lc_rs"]
+    - id: search-20261210-signatures-2
+      url: https://docs.rs/crate/tokio-rustls/0.26.6/source/Cargo.toml
+      title: docs.rs · source/Cargo.toml
+      published: null
+      accessed: 2026-12-11
+      quote: version = "0.23.27"
+    - id: search-20261210-signatures-3
+      url: https://github.com/rustls/rustls/releases/tag/v/0.23.44
+      title: github.com · v/0.23.44
+      published: null
+      accessed: 2026-12-11
+      quote: Support for post-quantum secure ML-DSA certificates is now enabled by default in the aws-lc-rs crypto provider.
+  requires:
+    - private-pki
+    - client-upgrade-config
+summary: Tokio Rustls 0.26.6 defaults to AWS-LC and prefers hybrid key exchange with compatible peers. ML-DSA needs a supporting Rustls version and suitable credentials.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +110,7 @@ scopes:
     label: Tokio Rustls TLS connector or acceptor
     operation: tls
     plane: data
-    applies_when: Check rustls and its selected crypto provider for the effective algorithms.
+    applies_when: Tokio Rustls 0.26.6 defaults to AWS-LC and prefers hybrid key exchange with compatible peers. ML-DSA needs a supporting Rustls version and suitable credentials.
     roles:
       - client
       - server
@@ -81,16 +122,52 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: unknown
-        note: Tokio Rustls wraps a configurable Rustls provider.
+        status: pq-default
+        note: Tokio Rustls 0.26.6 selects AWS-LC by default and requires Rustls 0.23.27 or newer in the 0.23 line. Its documented default build offers X25519MLKEM768. At 0.23.27 without prefer-post-quantum the group is lower priority. Rustls 0.23.48 prefers it even without that feature. The peer and supplied configuration determine negotiation.
+        basis: primary
+        since_version: null
+        algorithm: X25519MLKEM768
         source_refs:
-          - key-exchange-1
+          - search-20261210-key-exchange-1
+          - search-20261210-key-exchange-2
+          - search-20261210-key-exchange-3
+          - search-20261210-key-exchange-4
+          - search-20261210-key-exchange-5
       - role: server
         capability: key_exchange
-        status: unknown
-        note: Tokio Rustls wraps a configurable Rustls provider.
+        status: pq-default
+        note: Tokio Rustls 0.26.6 selects AWS-LC by default and requires Rustls 0.23.27 or newer in the 0.23 line. Its documented default build offers X25519MLKEM768. At 0.23.27 without prefer-post-quantum the group is lower priority. Rustls 0.23.48 prefers it even without that feature. The peer and supplied configuration determine negotiation.
+        basis: primary
+        since_version: null
+        algorithm: X25519MLKEM768
         source_refs:
-          - key-exchange-1
+          - search-20261210-key-exchange-1
+          - search-20261210-key-exchange-2
+          - search-20261210-key-exchange-3
+          - search-20261210-key-exchange-4
+          - search-20261210-key-exchange-5
+      - role: client
+        capability: signatures
+        status: pq-opt-in
+        note: Resolve Rustls 0.23.44 or newer in the 0.23 line with the AWS-LC provider and install an ML-DSA certificate and suitable private trust roots. The allowed Rustls dependency range starts before ML-DSA support.
+        basis: primary
+        since_version: null
+        algorithm: ML-DSA
+        source_refs:
+          - search-20261210-signatures-1
+          - search-20261210-signatures-2
+          - search-20261210-signatures-3
+      - role: server
+        capability: signatures
+        status: pq-opt-in
+        note: Resolve Rustls 0.23.44 or newer in the 0.23 line with the AWS-LC provider and install an ML-DSA certificate and suitable private trust roots. The allowed Rustls dependency range starts before ML-DSA support.
+        basis: primary
+        since_version: null
+        algorithm: ML-DSA
+        source_refs:
+          - search-20261210-signatures-1
+          - search-20261210-signatures-2
+          - search-20261210-signatures-3
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
@@ -122,4 +199,4 @@ dependencies:
     basis: declared
 ---
 
-Check rustls and its selected crypto provider for the effective algorithms.
+Tokio Rustls 0.26.6 defaults to AWS-LC and prefers hybrid key exchange with compatible peers. ML-DSA needs a supporting Rustls version and suitable credentials.

@@ -45,7 +45,7 @@ signatures:
       published: 2026-12-07
       accessed: 2026-12-09
       quote: Added support for ML-DSA via the botan, ml, openssl, pkcs11 and wolfssl plugins.
-summary: "strongSwan supports ML-KEM in IKEv2 since 6.0.0 and ML-DSA certificate authentication since 6.2.0; both need explicit configuration on both peers."
+summary: strongSwan 6.0+ supports opt-in hybrid ML-KEM IKEv2 key exchange. 6.2+ adds ML-DSA certificate authentication. Configure both peers, supporting plugins and certificates. Large signatures may require a higher packet limit.
 last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
@@ -206,7 +206,7 @@ scopes:
           note: This is an eligible provider. The built-in ml plugin is another option.
 ---
 
-Check the IKE proposal, loaded plugins and certificate authentication separately.
+strongSwan 6.0+ supports opt-in hybrid ML-KEM IKEv2 key exchange. 6.2+ adds ML-DSA certificate authentication. Configure both peers, supporting plugins and certificates. Large signatures may require a higher packet limit.
 
 ## Official statements
 

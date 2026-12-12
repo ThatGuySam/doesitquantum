@@ -5,7 +5,7 @@ description_source: https://pypi.org/pypi/snowflake-connector-python/json
 latest_known_version: 5.3.0
 latest_known_version_source: https://pypi.org/pypi/snowflake-connector-python/json
 latest_known_version_checked: 2026-12-09
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: dependency
@@ -20,29 +20,37 @@ vendor: "snowflakedb"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
-  since_version: null
-  algorithm: null
-  note: "Inherits from vendored HTTP transport and Python ssl."
+  status: pq-opt-in
+  since_version: 5.3.0
+  algorithm: X25519MLKEM768
+  note: Set tls_prefer_post_quantum=True in 5.3.0 or later to put X25519MLKEM768 first. The default sends a classical X25519 key share first. The server must support the hybrid and can choose its own preference.
   sources:
-    - url: "https://pypi.org/pypi/snowflake-connector-python/json"
-      title: "PyPI publisher metadata for snowflake-connector-python"
+    - id: search-key-exchange-1
+      url: https://docs.snowflake.com/en/developer-guide/python-connector/python-connector-connect
+      title: Snowflake Python connector, TLS key exchange group
       published: null
-      accessed: "2026-12-03"
-      quote: "Snowflake DB driver for Python"
+      accessed: 2026-12-11
+      quote: Set tls_prefer_post_quantum=True to list the post-quantum X25519MLKEM768 group first.
+    - id: search-key-exchange-2
+      url: https://docs.snowflake.com/en/developer-guide/python-connector/python-connector-connect
+      title: Snowflake Python connector, TLS key exchange group
+      published: null
+      accessed: 2026-12-11
+      quote: By default, the connector sends a classical key share (X25519) first
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from TLS backend and RSA key-pair authentication when configured."
+  note: Snowflake documents RSA and EC private keys for optional application authentication. That operation is separate from TLS. A connector TLS signature policy and the peer's certificate or signature scheme are still needed.
   sources:
-    - url: "https://pypi.org/pypi/snowflake-connector-python/json"
-      title: "PyPI publisher metadata for snowflake-connector-python"
+    - id: search-signatures-1
+      url: https://docs.snowflake.com/en/developer-guide/python-connector/python-connector-connect
+      title: Snowflake Python connector, key pair authentication
       published: null
-      accessed: "2026-12-03"
-      quote: "Snowflake DB driver for Python"
-summary: "Check vendored HTTP transport and Python ssl for the effective algorithms."
-last_verified: "2026-12-03"
+      accessed: 2026-12-11
+      quote: an RSAPrivateKey, or an EllipticCurvePrivateKey.
+summary: Snowflake Connector 5.3.0 can prefer hybrid TLS key exchange when configured. TLS signatures depend on the peer and TLS provider.
+last_verified: 2026-12-11
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -73,10 +81,20 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: unknown
-        note: Inherits from vendored HTTP transport and Python ssl.
         source_refs:
-          - key-exchange-1
+          - search-key-exchange-1
+          - search-key-exchange-2
+        note: Set tls_prefer_post_quantum=True in 5.3.0 or later to put X25519MLKEM768 first. The default sends a classical X25519 key share first. The server must support the hybrid and can choose its own preference.
+        status: pq-opt-in
+        basis: primary
+        algorithm: X25519MLKEM768
+        since_version: 5.3.0
+      - role: client
+        capability: signatures
+        source_refs:
+          - search-signatures-1
+        note: Snowflake documents RSA and EC private keys for optional application authentication. That operation is separate from TLS. A connector TLS signature policy and the peer's certificate or signature scheme are still needed.
+        status: unknown
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -249,4 +267,4 @@ dependencies:
     basis: declared
 ---
 
-Check vendored HTTP transport and Python ssl for the effective algorithms.
+Snowflake Connector 5.3.0 can prefer hybrid TLS key exchange when configured. TLS signatures depend on the peer and TLS provider.

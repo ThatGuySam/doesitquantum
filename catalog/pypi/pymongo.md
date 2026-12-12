@@ -20,28 +20,42 @@ vendor: "mongodb"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from Python ssl or PyOpenSSL."
+  note: PyMongo 4.20.2 can use stdlib SSL or PyOpenSSL, including the optional OCSP path. The active provider, MongoDB deployment and negotiated group policy are needed.
   sources:
-    - url: "https://pypi.org/pypi/pymongo/json"
-      title: "PyPI publisher metadata for pymongo"
+    - id: search-key-exchange-1
+      url: https://raw.githubusercontent.com/mongodb/mongo-python-driver/4.20.2/pymongo/ssl_support.py
+      title: PyMongo 4.20.2 TLS providers
       published: null
-      accessed: "2026-12-03"
-      quote: "PyMongo - the Official MongoDB Python driver"
+      accessed: 2026-12-11
+      quote: import pymongo.pyopenssl_context as _pyssl
+    - id: search-key-exchange-2
+      url: https://raw.githubusercontent.com/mongodb/mongo-python-driver/4.20.2/pymongo/ssl_support.py
+      title: PyMongo 4.20.2 TLS providers
+      published: null
+      accessed: 2026-12-11
+      quote: import ssl as _stdlibssl
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from Python ssl or PyOpenSSL."
+  note: PyMongo 4.20.2 can use stdlib SSL or PyOpenSSL. The active provider, MongoDB peer certificate and its signature policy are needed.
   sources:
-    - url: "https://pypi.org/pypi/pymongo/json"
-      title: "PyPI publisher metadata for pymongo"
+    - id: search-signatures-1
+      url: https://raw.githubusercontent.com/mongodb/mongo-python-driver/4.20.2/pymongo/ssl_support.py
+      title: PyMongo 4.20.2 TLS providers
       published: null
-      accessed: "2026-12-03"
-      quote: "PyMongo - the Official MongoDB Python driver"
-summary: "Check Python ssl or PyOpenSSL for the effective algorithms."
+      accessed: 2026-12-11
+      quote: import pymongo.pyopenssl_context as _pyssl
+    - id: search-signatures-2
+      url: https://raw.githubusercontent.com/mongodb/mongo-python-driver/4.20.2/pymongo/ssl_support.py
+      title: PyMongo 4.20.2 TLS providers
+      published: null
+      accessed: 2026-12-11
+      quote: import ssl as _stdlibssl
+summary: PyMongo 4.20.2 can use Python’s SSL module or PyOpenSSL. Hybrid exchange and certificate verification depend on the active provider and MongoDB server.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -80,10 +94,18 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: unknown
-        note: Inherits from Python ssl or PyOpenSSL.
         source_refs:
-          - key-exchange-1
+          - search-key-exchange-1
+          - search-key-exchange-2
+        note: PyMongo 4.20.2 can use stdlib SSL or PyOpenSSL, including the optional OCSP path. The active provider, MongoDB deployment and negotiated group policy are needed.
+        status: unknown
+      - role: client
+        capability: signatures
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
+        note: PyMongo 4.20.2 can use stdlib SSL or PyOpenSSL. The active provider, MongoDB peer certificate and its signature policy are needed.
+        status: unknown
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
@@ -220,4 +242,4 @@ dependencies:
     basis: declared
 ---
 
-Check Python ssl or PyOpenSSL for the effective algorithms.
+PyMongo 4.20.2 can use Python’s SSL module or PyOpenSSL. Hybrid exchange and certificate verification depend on the active provider and MongoDB server.

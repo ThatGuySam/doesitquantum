@@ -5,7 +5,7 @@ description_source: https://pkg.go.dev/sigs.k8s.io/controller-runtime
 latest_known_version: v0.25.3
 latest_known_version_source: https://proxy.golang.org/sigs.k8s.io/controller-runtime/@latest
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: dependency
@@ -20,28 +20,63 @@ vendor: "kubernetes-sigs"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: pq-default
   since_version: null
-  algorithm: null
-  note: "Inherits from client-go and Go crypto/tls."
+  algorithm: X25519MLKEM768
+  note: v0.25.3 requires Go 1.26. Its stock Kubernetes API client uses client-go and Go TLS. It offers X25519MLKEM768 over HTTPS with default group settings and can negotiate it with a compatible API server.
   sources:
-    - url: "https://github.com/kubernetes-sigs/controller-runtime"
-      title: "kubernetes-sigs/controller-runtime repository description"
+    - id: search-20261210-key-exchange-1
+      url: https://raw.githubusercontent.com/kubernetes-sigs/controller-runtime/v0.25.3/pkg/client/client.go
+      title: raw.githubusercontent.com · client/client.go
       published: null
-      accessed: "2026-12-03"
-      quote: "Repo for the controller-runtime subproject of kubebuilder (sig-apimachinery)"
+      accessed: 2026-12-11
+      quote: options.HTTPClient, err = rest.HTTPClientFor(config)
+    - id: search-20261210-key-exchange-2
+      url: https://proxy.golang.org/sigs.k8s.io/controller-runtime/@v/v0.25.3.mod
+      title: proxy.golang.org · @v/v0.25.3.mod
+      published: null
+      accessed: 2026-12-11
+      quote: go 1.26.0
+    - id: search-20261210-key-exchange-3
+      url: https://raw.githubusercontent.com/kubernetes/client-go/v0.37.0/transport/transport.go
+      title: raw.githubusercontent.com · transport/transport.go
+      published: null
+      accessed: 2026-12-11
+      quote: TLSConfigFor returns a tls.Config
+    - id: search-20261210-key-exchange-4
+      url: https://go.dev/doc/go1.24
+      title: go.dev · doc/go1.24
+      published: null
+      accessed: 2026-12-11
+      quote: X25519MLKEM768 key exchange mechanism is now supported and is enabled by default
 signatures:
-  status: "unknown"
+  status: pq-opt-in
   since_version: null
-  algorithm: null
-  note: "Inherits from client-go and Go crypto/tls."
+  algorithm: ML-DSA
+  note: For the stock Kubernetes API HTTPS path, build with Go 1.27 or newer and configure an API server with an ML-DSA TLS 1.3 certificate and matching trust roots. The module can also run on Go 1.26, and the API server supplies its own credentials.
   sources:
-    - url: "https://github.com/kubernetes-sigs/controller-runtime"
-      title: "kubernetes-sigs/controller-runtime repository description"
+    - id: search-20261210-signatures-1
+      url: https://raw.githubusercontent.com/kubernetes-sigs/controller-runtime/v0.25.3/pkg/client/client.go
+      title: raw.githubusercontent.com · client/client.go
       published: null
-      accessed: "2026-12-03"
-      quote: "Repo for the controller-runtime subproject of kubebuilder (sig-apimachinery)"
-summary: "Check client-go and Go crypto/tls for the effective algorithms."
+      accessed: 2026-12-11
+      quote: options.HTTPClient, err = rest.HTTPClientFor(config)
+    - id: search-20261210-signatures-2
+      url: https://proxy.golang.org/sigs.k8s.io/controller-runtime/@v/v0.25.3.mod
+      title: proxy.golang.org · @v/v0.25.3.mod
+      published: null
+      accessed: 2026-12-11
+      quote: go 1.26.0
+    - id: search-20261210-signatures-3
+      url: https://go.dev/doc/go1.27
+      title: go.dev · doc/go1.27
+      published: null
+      accessed: 2026-12-11
+      quote: crypto/tls now supports ML-DSA signatures in TLS 1.3
+  requires:
+    - private-pki
+    - client-upgrade-config
+summary: controller-runtime v0.25.3 offers hybrid TLS to compatible Kubernetes API servers by default. ML-DSA needs Go 1.27+ and compatible server credentials.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +104,7 @@ scopes:
     label: Controller Kubernetes API client TLS
     operation: tls
     plane: data
-    applies_when: Check client-go and Go crypto/tls for the effective algorithms.
+    applies_when: controller-runtime v0.25.3 offers hybrid TLS to compatible Kubernetes API servers by default. ML-DSA needs Go 1.27+ and compatible server credentials.
     roles:
       - client
     role_coverage: complete
@@ -80,10 +115,27 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: unknown
-        note: Inherits from client-go and Go crypto/tls.
+        status: pq-default
+        note: v0.25.3 requires Go 1.26. Its stock Kubernetes API client uses client-go and Go TLS. It offers X25519MLKEM768 over HTTPS with default group settings and can negotiate it with a compatible API server.
+        basis: primary
+        since_version: null
+        algorithm: X25519MLKEM768
         source_refs:
-          - key-exchange-1
+          - search-20261210-key-exchange-1
+          - search-20261210-key-exchange-2
+          - search-20261210-key-exchange-3
+          - search-20261210-key-exchange-4
+      - role: client
+        capability: signatures
+        status: pq-opt-in
+        note: For the stock Kubernetes API HTTPS path, build with Go 1.27 or newer and configure an API server with an ML-DSA TLS 1.3 certificate and matching trust roots. The module can also run on Go 1.26, and the API server supplies its own credentials.
+        basis: primary
+        since_version: null
+        algorithm: ML-DSA
+        source_refs:
+          - search-20261210-signatures-1
+          - search-20261210-signatures-2
+          - search-20261210-signatures-3
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
@@ -240,4 +292,4 @@ dependencies:
     basis: declared
 ---
 
-Check client-go and Go crypto/tls for the effective algorithms.
+controller-runtime v0.25.3 offers hybrid TLS to compatible Kubernetes API servers by default. ML-DSA needs Go 1.27+ and compatible server credentials.

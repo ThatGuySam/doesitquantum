@@ -55,7 +55,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,"
-summary: "For SMTP, inspect inbound and outbound STARTTLS separately."
+summary: Postfix 3.11 with OpenSSL 3.5+ offers hybrid SMTP TLS. Its client sends the hybrid share only when requested. ML-DSA needs certificates and setup. Check inbound and outbound STARTTLS independently.
 last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
@@ -195,7 +195,7 @@ scopes:
           note: The selected OpenSSL provider supplies the available TLS groups.
 ---
 
-For SMTP, inspect inbound and outbound STARTTLS separately.
+Postfix 3.11 with OpenSSL 3.5+ offers hybrid SMTP TLS. Its client sends the hybrid share only when requested. ML-DSA needs certificates and setup. Check inbound and outbound STARTTLS independently.
 
 ## Official statements
 

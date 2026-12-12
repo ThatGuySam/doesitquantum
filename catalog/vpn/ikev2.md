@@ -5,7 +5,7 @@ description_source: https://www.rfc-editor.org/rfc/rfc9370.txt
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: direct
@@ -35,39 +35,45 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "supports ML-KEM"
 signatures:
-  status: "unknown"
-  since_version: null
-  algorithm: null
-  note: "An IETF draft defines ML-DSA and SLH-DSA authentication; a stable interoperable implementation was not established."
+  status: pq-opt-in
+  since_version: strongSwan 6.2.0
+  algorithm: ML-DSA or composite ML-DSA
+  note: strongSwan 6.2.0 ships ML-DSA IKEv2 authentication and composite signatures. Provision compatible certificates, configure public-key authentication at both peers, and load an implementation plugin. The protocol entry rates that documented deployment path. IETF PQ signature authentication standardization is tracked separately.
   sources:
-    - url: "https://www.ietf.org/archive/id/draft-ietf-ipsecme-ikev2-pqc-auth-12.html"
-      title: "Signature Authentication in the Internet Key Exchange Version 2 (IKEv2) using PQC"
+    - url: https://www.strongswan.org/blog/2026/12/07/strongswan-6.2.0-released.html
+      title: strongSwan 6.2.0 release notes
       published: null
-      accessed: "2026-12-03"
-      quote: "Stateless Hash-Based Digital Signatures (SLH-DSA), can be employed as authentication methods within the IKEv2 protocol"
-summary: "Select compatible additional key exchanges at both VPN gateways."
-last_verified: "2026-12-09"
+      accessed: 2026-12-11
+      quote: Support for ML-DSA (FIPS 204) has been added for X.509 certificates and IKEv2 authentication
+summary: IKEv2 supports optional additional key exchanges under RFC 9370. strongSwan 6.2.0 also supports ML-DSA authentication with compatible credentials and peers.
+last_verified: 2026-12-11
 confidence: "primary"
 headline_scope: ikev2
 scope_sources:
   - url: https://www.rfc-editor.org/rfc/rfc9370.txt
     title: IETF RFC 9370
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: allow multiple key exchanges to take place while computing a shared secret
     id: key-exchange-1
   - url: https://www.strongswan.org/blog/2024/12/03/strongswan-6.0.0-released.html
     title: strongSwan - strongSwan 6.0.0 Released
-    published: '2024-12-03'
-    accessed: '2026-12-03'
+    published: 2024-12-03
+    accessed: 2026-12-03
     quote: supports ML-KEM
     id: key-exchange-2
   - url: https://www.ietf.org/archive/id/draft-ietf-ipsecme-ikev2-pqc-auth-12.html
     title: Signature Authentication in the Internet Key Exchange Version 2 (IKEv2) using PQC
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-03
     quote: Stateless Hash-Based Digital Signatures (SLH-DSA), can be employed as authentication methods within the IKEv2 protocol
     id: signatures-1
+  - id: search-signatures-1
+    url: https://www.strongswan.org/blog/2026/12/07/strongswan-6.2.0-released.html
+    title: strongSwan 6.2.0 release notes
+    published: null
+    accessed: 2026-12-11
+    quote: Support for ML-DSA (FIPS 204) has been added for X.509 certificates and IKEv2 authentication
 scopes:
   - id: ikev2
     label: IKEv2 with an additional ML-KEM exchange
@@ -81,6 +87,7 @@ scopes:
       - key-exchange-1
       - key-exchange-2
       - signatures-1
+      - search-signatures-1
     claims:
       - role: peer
         capability: key_exchange
@@ -92,10 +99,19 @@ scopes:
         source_refs:
           - key-exchange-1
           - key-exchange-2
+      - role: peer
+        capability: signatures
+        status: pq-opt-in
+        note: strongSwan 6.2.0 ships ML-DSA IKEv2 authentication and composite signatures. Provision compatible certificates, configure public-key authentication at both peers, and load an implementation plugin. The protocol entry rates that documented deployment path. IETF PQ signature authentication standardization is tracked separately.
+        basis: primary
+        since_version: strongSwan 6.2.0
+        algorithm: ML-DSA or composite ML-DSA
+        source_refs:
+          - search-signatures-1
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
 ---
 
-Select compatible additional key exchanges at both VPN gateways.
+IKEv2 supports optional additional key exchanges under RFC 9370. strongSwan 6.2.0 also supports ML-DSA authentication with compatible credentials and peers.

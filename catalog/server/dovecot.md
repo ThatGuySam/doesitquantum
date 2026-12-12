@@ -50,7 +50,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,"
-summary: "Check the library and the effective ssl_curve_list for IMAP or POP TLS."
+summary: Dovecot can use hybrid TLS key exchange with OpenSSL 3.5+ and compatible clients when ssl_curve_list retains library defaults. ML-DSA authentication needs matching certificates and setup. Check the loaded library.
 last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: tls
@@ -135,4 +135,4 @@ scopes:
           note: Dovecot delegates groups to the selected SSL library unless overridden.
 ---
 
-Check the library and the effective ssl_curve_list for IMAP or POP TLS.
+Dovecot can use hybrid TLS key exchange with OpenSSL 3.5+ and compatible clients when ssl_curve_list retains library defaults. ML-DSA authentication needs matching certificates and setup. Check the loaded library.

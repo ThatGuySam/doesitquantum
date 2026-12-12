@@ -19,27 +19,42 @@ vendor: "GitHub"
 parent: "github"
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "GitHub documents its HTTPS SHA-1 retirement and separate SSH hybrid rollout. Neither establishes the HTTPS key exchange, and there is no reproducible transcript for the inherited claim."
+  note: GitHub’s September announcement confirms retirement of SHA-1 for HTTPS. Its hybrid rollout is SSH-specific. A primary HTTPS key-share list or rollout statement is still needed for github.com and api.github.com.
   sources:
-    - url: "https://blog.github.com/changelog/2026-04-20-sunsetting-sha-1-in-https-on-github/"
-      title: "GitHub’s HTTPS SHA-1 retirement"
-      published: "2026-04-20"
-      accessed: "2026-12-03"
-      quote: "This impacts browsers that are used to view the GitHub website, any software that uses the GitHub API, and Git clients that push and pull over HTTPS."
+    - url: https://github.blog/changelog/2026-09-15-sha-1-in-https-on-github-sunset/
+      title: SHA-1 in HTTPS on GitHub sunset - GitHub Changelog
+      published: null
+      accessed: 2026-12-11
+      quote: GitHub has disabled SHA-1 in HTTPS for github.com and partner CDNs
+    - url: https://github.blog/engineering/platform-security/post-quantum-security-for-ssh-access-on-github/
+      title: Post-quantum security for SSH access on GitHub - The GitHub Blog
+      published: null
+      accessed: 2026-12-11
+      quote: This change only affects connections with a Git client over SSH.
+    - url: https://blog.github.com/changelog/2026-04-20-sunsetting-sha-1-in-https-on-github/
+      title: GitHub’s HTTPS SHA-1 retirement
+      published: 2026-04-20
+      accessed: 2026-12-03
+      quote: This impacts browsers that are used to view the GitHub website, any software that uses the GitHub API, and Git clients that push and pull over HTTPS.
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "The SHA-1 retirement gives no current certificate signature list, and the inherited handshake lacks a reproducible transcript."
+  note: GitHub’s SHA-1 retirement documents a removed algorithm. The current TLS server key types and signature schemes for Git HTTPS and the REST API remain undocumented in the reviewed GitHub sources.
   sources:
-    - url: "https://blog.github.com/changelog/2026-04-20-sunsetting-sha-1-in-https-on-github/"
-      title: "GitHub’s HTTPS SHA-1 retirement"
-      published: "2026-04-20"
-      accessed: "2026-12-03"
-      quote: "This impacts browsers that are used to view the GitHub website, any software that uses the GitHub API, and Git clients that push and pull over HTTPS."
+    - url: https://github.blog/changelog/2026-09-15-sha-1-in-https-on-github-sunset/
+      title: SHA-1 in HTTPS on GitHub sunset - GitHub Changelog
+      published: null
+      accessed: 2026-12-11
+      quote: GitHub has disabled SHA-1 in HTTPS for github.com and partner CDNs
+    - url: https://blog.github.com/changelog/2026-04-20-sunsetting-sha-1-in-https-on-github/
+      title: GitHub’s HTTPS SHA-1 retirement
+      published: 2026-04-20
+      accessed: 2026-12-03
+      quote: This impacts browsers that are used to view the GitHub website, any software that uses the GitHub API, and Git clients that push and pull over HTTPS.
 summary: "GitHub documents HTTPS protocol changes. The current HTTPS key exchange and certificate signatures are unverified."
 last_verified: "2026-12-09"
 confidence: "primary"
@@ -89,6 +104,18 @@ scope_sources:
     published: null
     accessed: 2026-12-10
     quote: "Signature Algorithm: ecdsa-with-SHA256"
+  - url: https://github.blog/changelog/2026-09-15-sha-1-in-https-on-github-sunset/
+    title: SHA-1 in HTTPS on GitHub sunset - GitHub Changelog
+    published: null
+    accessed: 2026-12-11
+    quote: GitHub has disabled SHA-1 in HTTPS for github.com and partner CDNs
+    id: search-gap-key-exchange-1
+  - url: https://github.blog/engineering/platform-security/post-quantum-security-for-ssh-access-on-github/
+    title: Post-quantum security for SSH access on GitHub - The GitHub Blog
+    published: null
+    accessed: 2026-12-11
+    quote: This change only affects connections with a Git client over SSH.
+    id: search-gap-key-exchange-2
 scopes:
   - id: tls
     label: GitHub web and Git HTTPS
@@ -105,9 +132,13 @@ scopes:
       - role: server
         capability: key_exchange
         status: unknown
-        note: GitHub’s HTTPS SHA-1 notice documents the endpoints, without publishing their key exchange groups.
+        note: GitHub’s September announcement confirms retirement of SHA-1 for HTTPS. Its hybrid rollout is SSH-specific. A primary HTTPS key-share list or rollout statement is still needed for github.com and api.github.com.
+        basis: primary
+        since_version: null
+        algorithm: null
         source_refs:
-          - key-exchange-1
+          - search-gap-key-exchange-1
+          - search-gap-key-exchange-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

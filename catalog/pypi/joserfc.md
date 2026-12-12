@@ -5,7 +5,7 @@ description_source: https://pypi.org/pypi/joserfc/json
 latest_known_version: 1.8.0
 latest_known_version_source: https://pypi.org/pypi/joserfc/json
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: direct
@@ -20,16 +20,17 @@ vendor: "authlib"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "unknown"
+  status: not-pq
   since_version: null
-  algorithm: null
-  note: "Check JOSE JWE key management."
+  algorithm: ECDH-ES, RSA-OAEP
+  note: The built-in JWE public-key algorithms in 1.8.0 use classical ECDH or RSA key management. The optional ECDH-1PU draft is also classical. A custom registry is outside this verdict.
   sources:
-    - url: "https://pypi.org/pypi/joserfc/json"
-      title: "PyPI publisher metadata for joserfc"
+    - id: search-key-exchange-1
+      url: https://raw.githubusercontent.com/authlib/joserfc/1.8.0/docs/guide/algorithms.rst
+      title: joserfc 1.8.0 JWE algorithms
       published: null
-      accessed: "2026-12-03"
-      quote: "The ultimate Python library for JOSE RFCs, including JWS, JWE, JWK, JWA, JWT"
+      accessed: 2026-12-11
+      quote: "``joserfc.jwe`` module supports algorithms from RFC7518, and drafts of ``ECDH-1PU``."
 signatures:
   status: "not-pq"
   since_version: null
@@ -41,8 +42,8 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "RSAAlgorithm(256, True)"
-summary: "Review the package’s key exchange and signature paths where it is used."
-last_verified: "2026-12-03"
+summary: The built-in JOSE algorithms use classical public-key cryptography for JWE key management and JWS signatures.
+last_verified: 2026-12-11
 confidence: "primary"
 headline_scope: file-encryption
 scope_sources:
@@ -87,6 +88,15 @@ scopes:
         algorithm: null
         source_refs:
           - signatures-1
+      - role: local
+        capability: key_exchange
+        source_refs:
+          - search-key-exchange-1
+        note: The built-in JWE public-key algorithms in 1.8.0 use classical ECDH or RSA key management. The optional ECDH-1PU draft is also classical. A custom registry is outside this verdict.
+        status: not-pq
+        basis: primary
+        algorithm: ECDH-ES, RSA-OAEP
+        since_version: null
     dependency_review:
       key_exchange: unreviewed
       signatures: partial
@@ -118,4 +128,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+The built-in JOSE algorithms use classical public-key cryptography for JWE key management and JWS signatures.

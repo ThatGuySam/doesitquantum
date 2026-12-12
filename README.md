@@ -21,21 +21,21 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
-| 2026-12-11 | [Rustls with ring](catalog/tool/rustls-ring.md) | Signatures | ❓ → ❌ | Rustls 0.23.48 deprecates its ring provider because it does not support post-quantum algorithms. |
-| 2026-12-11 | [Rustls with ring](catalog/tool/rustls-ring.md) | Key exchange | ❓ → ❌ | Rustls 0.23.48 deprecates its ring provider because it does not support post-quantum algorithms. |
-| 2026-12-11 | [Microsoft Teams for Android](catalog/android-apps/com.microsoft.teams.md) | Key exchange | ❌ → ❓ | Restored the previous assessment. Microsoft publishes SlimCore releases alongside Teams for Android… |
-| 2026-12-11 | [Google Gemini for Android](catalog/android-apps/com.google.android.apps.bard.md) | Key exchange | ❌ → ❓ | Restored the previous assessment. Google reports production post-quantum protection for traffic to … |
-| 2026-12-11 | [Google Authenticator for Android](catalog/android-apps/com.google.android.apps.authenticator2.md) | Key exchange | ❌ → ❓ | Restored the previous assessment. Google reports production post-quantum protection for traffic to … |
-| 2026-12-11 | [Muse from Meta for Android](catalog/android-apps/com.facebook.aura.md) | Key exchange | ❌ → ❓ | Restored the previous assessment. Meta documents use of its own Fizz and Proxygen network stack in … |
-| 2026-12-11 | [مبادرة وطن](catalog/android-apps/iq.gov.ur.mubadarat.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
-| 2026-12-11 | [Trump Accounts for Android](catalog/android-apps/gov.trumpaccounts.goldeneagle.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
-| 2026-12-11 | [Spark Driver for Android](catalog/android-apps/com.walmart.sparkdriver.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
-| 2026-12-11 | [VIZIO](catalog/android-apps/com.vizio.vue.launcher.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
-| 2026-12-11 | [Venmo for Android](catalog/android-apps/com.venmo.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
-| 2026-12-11 | [TradingView for Android](catalog/android-apps/com.tradingview.tradingviewapp.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
-| 2026-12-11 | [T-Life for Android](catalog/android-apps/com.tmobile.tuesdays.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
-| 2026-12-11 | [Cash App for Android](catalog/android-apps/com.squareup.cash.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
-| 2026-12-11 | [Shop for Android](catalog/android-apps/com.shopify.arrive.md) | Key exchange | ❓ → ❌ | Inferred from Android Conscrypt. AOSP android-17.0.0&#95;r2 initializes TLS with X25519, P-256 and P-38… |
+| 2026-12-12 | [Secria VPN](catalog/vpn/secria-vpn.md) | Signatures | ❓ → ➖ | Signatures: unknown to not-applicable. The current Secria technical whitepaper specifies a WireGuar… |
+| 2026-12-12 | [IVPN &#40;WireGuard&#41;](catalog/vpn/ivpn.md) | Signatures | ❓ → ➖ | Signatures: unknown to not-applicable. IVPN documents WireGuard with an additional KEM-derived pres… |
+| 2026-12-12 | [IPsec / IKEv2](catalog/vpn/ikev2.md) | Signatures | ❓ → 🔶 | Signatures: unknown to pq-opt-in. strongSwan 6.2.0 ships ML-DSA IKEv2 authentication and composite … |
+| 2026-12-12 | [GNU Wget](catalog/tool/wget.md) | Signatures | ❓ → 🔶 | Signatures: unknown to pq-opt-in. Wget can authenticate an ML-DSA TLS endpoint with its OpenSSL 3.5… |
+| 2026-12-12 | [GNU Wget](catalog/tool/wget.md) | Key exchange | ❓ → 🔶 | Key exchange: unknown to pq-opt-in. GNU Wget 1.25.0 can be built with OpenSSL 3.5 or newer by selec… |
+| 2026-12-12 | [Tectia SSH Client &#40;Quantum Safe Edition&#41;](catalog/tool/tectia-quantum-safe-client.md) | Signatures | ❓ → ❌ | Signatures: unknown to not-pq. The Tectia Client 7.0 manual lists RSA, DSA, ECDSA and Ed25519 for s… |
+| 2026-12-12 | [Mbed TLS](catalog/tool/mbedtls.md) | Key exchange | ❓ → ❌ | Key exchange: unknown to not-pq. The tagged Mbed TLS 4.3.0 TLS implementation builds its default gr… |
+| 2026-12-12 | [LibreSSL](catalog/tool/libressl.md) | Signatures | ❓ → ❌ | Signatures: unknown to not-pq. LibreSSL portable 4.4.1’s TLS signature implementation lists RSA and… |
+| 2026-12-12 | [I2P &#40;Java router&#41;](catalog/tool/i2p.md) | Signatures | ❓ → ❌ | Signatures: unknown to not-pq. The I2P low-level specification identifies Ed25519 as the default ro… |
+| 2026-12-12 | [Git &#40;HTTPS transport&#41;](catalog/tool/git.md) | Signatures | ❓ → 🔶 | Signatures: unknown to pq-opt-in. Git HTTPS can use OpenSSL 3.5 or newer through a compatible libcu… |
+| 2026-12-12 | [Git &#40;HTTPS transport&#41;](catalog/tool/git.md) | Key exchange | ❓ → 🔶 | Key exchange: unknown to pq-opt-in. Git HTTPS can use a libcurl build backed by OpenSSL 3.5 or newe… |
+| 2026-12-12 | [Ente Photos &#40;album casting&#41;](catalog/tool/ente-cast.md) | Signatures | ❓ → ➖ | Signatures: unknown to not-applicable. The Cast pairing flow coordinates via a PIN and opens a seal… |
+| 2026-12-12 | [Brave Browser](catalog/tool/brave.md) | Signatures | ❓ → 🔶 | Signatures: unknown to pq-opt-in. Brave 1.101.63 uses Chromium 159.0.8154.59, whose TLS verifier ad… |
+| 2026-12-12 | [Envoy](catalog/server/envoy.md) | Signatures | ❓ → 🔶 | Signatures: unknown to pq-opt-in. Envoy 1.40.2 pins BoringSSL 0.20260929.0 for the ordinary build. |
+| 2026-12-12 | [Deno](catalog/runtime/deno.md) | Signatures | ❓ → 🔶 | Signatures: unknown to pq-opt-in. Deno installs AWS-LC at startup. |
 
 <!-- END GENERATED: recent -->
 
@@ -111,8 +111,8 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [golang.org/x/crypto](catalog/go/golang.org/x/crypto.md) | ✅ | ✅ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [cryptography](catalog/pypi/cryptography.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [requests](catalog/pypi/requests.md) | ❓ | ❓ | ❓ | Check urllib3 and Python ssl for the effective algorithms. |
-| [golang.org/x/oauth2](catalog/go/golang.org/x/oauth2.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
-| [pyjwt](catalog/pypi/pyjwt.md) | ❌ | ➖ | ❌ | Check JWS signing and verification where this dependency is… |
+| [golang.org/x/oauth2](catalog/go/golang.org/x/oauth2.md) | ✅ | ✅ | ❌ | v0.38.0 requires Go 1.26. By default, HTTPS token requests … |
+| [pyjwt](catalog/pypi/pyjwt.md) | ❌ | ➖ | ❌ | PyJWT 2.15.1&#39;s documented JWT algorithms use classical publ… |
 | [aws-sigv4](catalog/rubygems/aws-sigv4.md) | ❌ | ➖ | ❌ | Check SigV4 HMAC and SigV4a ECDSA where this dependency is … |
 | [socket2](catalog/crates/socket2.md) | 🟠 | 🟠 | ➖ | No public-key cryptography in the package’s documented role. |
 | [mini&#95;portile2](catalog/rubygems/mini_portile2.md) | ❓ | ❓ | ❓ | During a build, MiniPortile downloads configured source arc… |
@@ -120,7 +120,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [jwt](catalog/rubygems/jwt.md) | ❌ | ➖ | ❌ | Check JWS signing and verification where this dependency is… |
 | [rustls](catalog/crates/rustls.md) | ✅ | ✅ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [execnet](catalog/pypi/execnet.md) | ❓ | ❓ | ❓ | Creates gateways to remote Python interpreters over sockets… |
-| [google-auth](catalog/pypi/google-auth.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
+| [google-auth](catalog/pypi/google-auth.md) | ❌ | ➖ | ❌ | Google Auth signs service-account JWTs with classical algor… |
 | [dnspython](catalog/pypi/dnspython.md) | ❓ | ❓ | 🔶 | The package makes DNS queries over UDP, TCP, TLS, HTTPS and… |
 | [distlib](catalog/pypi/distlib.md) | 🟠 | 🟠 | ❓ | The package queries package indexes and can upload distribu… |
 | [github.com/go-sql-driver/mysql](catalog/go/github.com/go-sql-driver/mysql.md) | ❌ | ❌ | ❓ | Review the package’s key exchange and signature paths where… |
@@ -140,11 +140,11 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [net-protocol](catalog/rubygems/net-protocol.md) | ❓ | ❓ | ❓ | The package supplies shared socket I/O and TLS helpers to n… |
 | [googleauth](catalog/rubygems/googleauth.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [net-smtp](catalog/rubygems/net-smtp.md) | ❓ | ❓ | ❓ | SMTP client that opens connections; STARTTLS/SMTPS via Ruby… |
-| [pyopenssl](catalog/pypi/pyopenssl.md) | ✅ | ✅ | ❓ | Check the recorded algorithm, minimum version and provider … |
+| [pyopenssl](catalog/pypi/pyopenssl.md) | ✅ | ✅ | 🔶 | pyOpenSSL inherits hybrid TLS defaults when linked to OpenS… |
 | [github.com/miekg/dns](catalog/go/github.com/miekg/dns.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [pynacl](catalog/pypi/pynacl.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [psycopg-binary](catalog/pypi/psycopg-binary.md) | ❓ | ❓ | ❓ | C optimisation package for psycopg 3 bundling libpq, which … |
-| [OpenSSL](catalog/tool/openssl.md) | ✅ | ✅ | 🔶 | Check the active providers and group list when an applicati… |
+| [OpenSSL](catalog/tool/openssl.md) | ✅ | ✅ | 🔶 | OpenSSL 3.5&#43; offers hybrid ML-KEM TLS key exchange by defau… |
 | [rubygems-update](catalog/rubygems/rubygems-update.md) | ❓ | ❓ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [byebug](catalog/rubygems/byebug.md) | ❓ | ❓ | ❓ | Debugger that also offers a remote debugging server/client … |
 | [net-ssh](catalog/rubygems/net-ssh.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
@@ -153,7 +153,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [oauthlib](catalog/pypi/oauthlib.md) | ❓ | ❓ | 🟠 | The library implements OAuth protocol logic and request sig… |
 | [nix](catalog/crates/nix.md) | ❓ | ❓ | ❓ | The crate exposes POSIX socket operations, including connec… |
 | [webrick](catalog/rubygems/webrick.md) | ❓ | ❓ | ❓ | The web server listens for HTTP and HTTPS requests and can … |
-| [Network.framework / URLSession](catalog/tool/network-framework.md) | ✅ | ✅ | ❓ | Use Apple’s system networking APIs on the 26 releases. |
+| [Network.framework / URLSession](catalog/tool/network-framework.md) | ✅ | ✅ | ❓ | Apple’s Network framework offers hybrid ML-KEM by default f… |
 | [scikit-learn](catalog/pypi/scikit-learn.md) | ❓ | ❓ | ❓ | The dataset utilities can download data over HTTPS. |
 | [github.com/docker/go-connections](catalog/go/github.com/docker/go-connections.md) | ❓ | ❓ | ❓ | Socket, proxy and TLS-configuration helpers for Docker clie… |
 | [eventmachine](catalog/rubygems/eventmachine.md) | ❓ | ❓ | ❓ | Event-driven network engine; its start&#95;tls integrates OpenS… |
@@ -162,7 +162,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [vite](catalog/npm/vite.md) | ❓ | ❓ | ❓ | Vite runs HTTP and WebSocket servers for development and ca… |
 | [github.com/go-openapi/swag](catalog/go/github.com/go-openapi/swag.md) | ❓ | ❓ | ❓ | The module includes a loader that retrieves OpenAPI documen… |
 | [Ubuntu](catalog/os/ubuntu.md) | ✅ | ✅ | 🔶 | The release pocket pairs OpenSSL 4.0.3-1ubuntu1 with OpenSS… |
-| [Debian](catalog/os/debian.md) | ✅ | ✅ | 🔶 | The release package index pairs OpenSSL 3.5.10-1&#126;deb13u1 wi… |
+| [Debian](catalog/os/debian.md) | ✅ | ✅ | 🔶 | Debian 13 ships OpenSSL 3.5 and OpenSSH 10.0 with upstream … |
 | [github.com/armon/go-metrics](catalog/go/github.com/armon/go-metrics.md) | ❓ | ❓ | ❓ | The package can send metrics to network sinks such as Stats… |
 | [rsa &#40;Python package&#41;](catalog/pypi/rsa.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [google-cloud-core](catalog/pypi/google-cloud-core.md) | 🟠 | 🟠 | ❓ | The documented interface implements a network client, netwo… |
@@ -178,16 +178,16 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [authlib](catalog/pypi/authlib.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [uv](catalog/pypi/uv.md) | ❓ | ❓ | ❓ | The package manager downloads packages and Python builds fr… |
 | [Android Conscrypt](catalog/tool/conscrypt.md) | ❌ | ❌ | ❌ | Conscrypt uses a platform build of BoringSSL to provide And… |
-| [joserfc](catalog/pypi/joserfc.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
+| [joserfc](catalog/pypi/joserfc.md) | ❌ | ❌ | ❌ | The built-in JOSE algorithms use classical public-key crypt… |
 | [SunJSSE TLS provider](catalog/tool/sunjsse.md) | ✅ | ✅ | ❌ | SunJSSE supplies a TLS implementation for Java applications… |
 | [debian &#40;Docker image&#41;](catalog/docker-images/debian.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [pymysql](catalog/pypi/pymysql.md) | ❌ | ❌ | ❓ | Review the package’s key exchange and signature paths where… |
+| [pymysql](catalog/pypi/pymysql.md) | ❌ | ❌ | ❓ | PyMySQL 1.2.4 uses classical RSA for password wrapping. TLS… |
 | [openssl &#40;Ruby gem&#41;](catalog/rubygems/openssl.md) | ✅ | ✅ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [Java &#40;OpenJDK / SunJSSE&#41;](catalog/runtime/java.md) | ✅ | ✅ | 🔶 | Check the JSSE provider, named groups and JDK update line. |
 | [paramiko](catalog/pypi/paramiko.md) | ✅ | ✅ | ❌ | Check the recorded algorithm, minimum version and provider … |
 | [Schannel](catalog/tool/schannel.md) | 🔶 | 🔶 | 🔶 | Check Windows servicing level and the supported-groups poli… |
 | [crypto/tls](catalog/go/crypto/tls.md) | ✅ | ✅ | 🔶 | Check CurvePreferences, GODEBUG and the Go version embedded… |
-| [Alpine Linux](catalog/os/alpine.md) | ✅ | ✅ | 🔶 | The x86&#95;64 main repository pairs OpenSSL 3.5.10-r0 with Ope… |
+| [Alpine Linux](catalog/os/alpine.md) | ✅ | ✅ | 🔶 | Alpine 3.22&#43; packages OpenSSL 3.5 and OpenSSH 10.0&#43; with up… |
 | [net-http](catalog/rubygems/net-http.md) | ❓ | ❓ | ❓ | Check Ruby OpenSSL for the effective algorithms. |
 | [nodeenv](catalog/pypi/nodeenv.md) | ❓ | ❓ | ❓ | Downloads Node.js distributions from nodejs.org over HTTPS … |
 | [BoringSSL](catalog/tool/boringssl.md) | ✅ | ✅ | 🔶 | Identify the application’s pinned BoringSSL revision and gr… |
@@ -239,10 +239,10 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [json-jwt](catalog/rubygems/json-jwt.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [Rustls with ring](catalog/tool/rustls-ring.md) | ❌ | ❌ | ❌ | Rustls 0.23.48 deprecates its ring provider because it does… |
 | [github.com/go-git/go-git/v5](catalog/go/github.com/go-git/go-git/v5.md) | ❓ | ❓ | ❓ | The package clones and pushes repositories over HTTPS, SSH … |
-| [Deno](catalog/runtime/deno.md) | 🟠 | 🟠 | ❓ | Check Deno’s enabled rustls features and effective provider. |
+| [Deno](catalog/runtime/deno.md) | ✅ | ✅ | 🔶 | Deno 2.9.9’s built-in TLS client prefers X25519MLKEM768 by … |
 | [Erlang/OTP &#40;TLS and SSH&#41;](catalog/runtime/erlang-otp.md) | ✅ | ✅ | 🔶 | OTP 29 prefers hybrid key exchange for TLS and SSH connecti… |
 | [Rust](catalog/runtime/rust.md) | ❌ | ❌ | ➖ | Inspect Cargo.lock and enabled features to identify which T… |
-| [Microsoft Edge](catalog/tool/edge.md) | ✅ | ✅ | ❓ | Check Edge policy and version independently of the Windows … |
+| [Microsoft Edge](catalog/tool/edge.md) | ✅ | ✅ | ❓ | Microsoft Edge offers hybrid ML-KEM by default on supported… |
 | [Electron application runtime](catalog/tool/electron.md) | ❓ | ❓ | ❓ | Electron uses Chromium networking for electron.net and rend… |
 | [Windows HTTP Services &#40;WinHTTP&#41;](catalog/tool/winhttp.md) | ❓ | ❓ | ❓ | WinHTTP is a Windows HTTP client API that uses the system S… |
 | [gunicorn](catalog/pypi/gunicorn.md) | ❓ | ❓ | ❓ | Gunicorn listens for HTTP requests and supports TLS through… |
@@ -342,7 +342,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Vercel managed build &#40;Docker image&#41;](catalog/docker-images/vercel-build.md) | ❓ | ❓ | ❓ | Vercel managed build. Vercel selects its managed build imag… |
 | [JWX](catalog/go/github.com/lestrrat-go/jwx.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [github.com/ProtonMail/go-crypto](catalog/go/github.com/ProtonMail/go-crypto.md) | 🔶 | 🔶 | 🔶 | Version 1.5.0 adds opt-in OpenPGP ML-KEM, ML-DSA and SLH-DS… |
-| [github.com/refraction-networking/utls](catalog/go/github.com/refraction-networking/utls.md) | 🔶 | 🔶 | ❓ | Check the recorded algorithm, minimum version and provider … |
+| [github.com/refraction-networking/utls](catalog/go/github.com/refraction-networking/utls.md) | 🔶 | 🔶 | ❌ | uTLS v1.8.2 can offer hybrid ML-KEM through profiles such a… |
 | [@hpke/core](catalog/npm/%40hpke/core.md) | 🔶 | 🔶 | ➖ | Use a compatible HPKE extension to select a post-quantum KE… |
 | [@noble/curves](catalog/npm/%40noble/curves.md) | ❌ | ❌ | ❌ | Uses classical elliptic curves for key agreement and signat… |
 | [@peculiar/x509](catalog/npm/%40peculiar/x509.md) | 🔶 | ➖ | 🔶 | Version 2.1.0 adds ML-DSA and SLH-DSA certificate handlers … |
@@ -353,7 +353,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [python-jose](catalog/pypi/python-jose.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [ed25519 &#40;Ruby gem&#41;](catalog/rubygems/ed25519.md) | ❌ | ➖ | ❌ | Check Ed25519 where this dependency is used. |
 | [EventMachine HTTP request client](catalog/rubygems/em-http-request.md) | ❓ | ❓ | ❓ | The em-http-request gem uses EventMachine to start TLS for … |
-| [gpgme](catalog/rubygems/gpgme.md) | ❓ | ❓ | ❓ | Review the package’s key exchange and signature paths where… |
+| [gpgme](catalog/rubygems/gpgme.md) | 🔶 | 🔶 | 🔶 | GPGME can use ML-KEM for OpenPGP encryption with GnuPG 2.5.… |
 | [Ruby IO Endpoint](catalog/rubygems/io-endpoint.md) | ❓ | ❓ | ❓ | The io-endpoint Ruby gem uses Ruby OpenSSL for its SSL endp… |
 | [rbsecp256k1](catalog/rubygems/rbsecp256k1.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [ruby-saml](catalog/rubygems/ruby-saml.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
@@ -369,8 +369,8 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Akamai delivery](catalog/cloud/akamai.md) | 🟡 | [See products](docs/catalog/cloud.md) | [See products](docs/catalog/cloud.md) | Partly · 1 of 2 products post-quantum by default |
 | [AWS](catalog/cloud/aws.md) | 🟡 | [See products](docs/catalog/cloud.md) | [See products](docs/catalog/cloud.md) | Partly · 5 of 21 products post-quantum by default |
 | [Microsoft Azure](catalog/cloud/azure.md) | 🟡 | [See products](docs/catalog/cloud.md) | [See products](docs/catalog/cloud.md) | Partly · 1 of 16 products post-quantum by default |
-| [Cloudflare](catalog/cloud/cloudflare.md) | 🟡 | [See products](docs/catalog/cloud.md) | [See products](docs/catalog/cloud.md) | Partly · 9 of 20 products post-quantum by default |
-| [DigitalOcean managed load-balancer TLS](catalog/cloud/digitalocean.md) | ❓ | ❓ | ❌ | Check the load-balancer handshake and distinguish managed L… |
+| [Cloudflare](catalog/cloud/cloudflare.md) | 🟡 | [See products](docs/catalog/cloud.md) | [See products](docs/catalog/cloud.md) | Partly · 10 of 19 products post-quantum by default |
+| [DigitalOcean managed load-balancer TLS](catalog/cloud/digitalocean.md) | ❓ | ❓ | ❌ | DigitalOcean’s managed load balancer supports TLS 1.3, but … |
 | [DigitalOcean App Platform HTTPS](catalog/cloud/digitalocean-app-platform.md) | ✅ | ✅ | ❌ | A tested DigitalOcean App Platform hostname used hybrid key… |
 | [DigitalOcean Spaces CDN HTTPS](catalog/cloud/digitalocean-spaces-cdn.md) | ✅ | ✅ | ❌ | DigitalOcean reports post-quantum cipher support on the Spa… |
 | [Fastly CDN TLS 1.3](catalog/cloud/fastly.md) | ✅ | ✅ | ❌ | Enable a TLS 1.3 configuration and verify the actual client… |
@@ -383,7 +383,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Linear GraphQL API TLS](catalog/cloud/linear-api.md) ⚑ | 🟠 | 🟠 | ❓ | Linear&#39;s GraphQL API accepted hybrid key exchange in a date… |
 | [Netlify-managed HTTPS](catalog/cloud/netlify.md) | ❓ | ❓ | ❌ | Use the managed certificate and check the negotiated key ex… |
 | [npm public registry TLS and registry package signatures](catalog/cloud/npm.md) ⚑ | ❓ | ❓ | 🟠 | npm documents classical ECDSA package signatures. The regis… |
-| [Railway Public Networking HTTPS](catalog/cloud/railway.md) | 🟠 | 🟠 | ❌ | Railway documents ECDSA certificates. Its public TLS docume… |
+| [Railway Public Networking HTTPS](catalog/cloud/railway.md) | ✅ | ✅ | ❌ | Railway’s public HTTPS edge negotiates hybrid X25519MLKEM76… |
 | [Render Web Services HTTPS](catalog/cloud/render.md) | ✅ | ✅ | ❌ | A tested Render Web Service hostname used hybrid key exchan… |
 | [Scaleway Edge Services HTTPS](catalog/cloud/scaleway-edge-services.md) | 🟠 | 🟠 | 🟠 | Scaleway documents managed and imported certificates. Hybri… |
 | [Stripe public API TLS](catalog/cloud/stripe.md) | ❓ | ❓ | ❓ | A December 5 sample used classical X25519. Stripe expects t… |
@@ -409,8 +409,8 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [golang.org/x/crypto](catalog/go/golang.org/x/crypto.md) | ✅ | ✅ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [cryptography](catalog/pypi/cryptography.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [requests](catalog/pypi/requests.md) | ❓ | ❓ | ❓ | Check urllib3 and Python ssl for the effective algorithms. |
-| [golang.org/x/oauth2](catalog/go/golang.org/x/oauth2.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
-| [pyjwt](catalog/pypi/pyjwt.md) | ❌ | ➖ | ❌ | Check JWS signing and verification where this dependency is… |
+| [golang.org/x/oauth2](catalog/go/golang.org/x/oauth2.md) | ✅ | ✅ | ❌ | v0.38.0 requires Go 1.26. By default, HTTPS token requests … |
+| [pyjwt](catalog/pypi/pyjwt.md) | ❌ | ➖ | ❌ | PyJWT 2.15.1&#39;s documented JWT algorithms use classical publ… |
 | [aws-sigv4](catalog/rubygems/aws-sigv4.md) | ❌ | ➖ | ❌ | Check SigV4 HMAC and SigV4a ECDSA where this dependency is … |
 | [golang.org/x/sys](catalog/go/golang.org/x/sys.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [typing-extensions](catalog/pypi/typing-extensions.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
@@ -453,7 +453,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [rustls](catalog/crates/rustls.md) | ✅ | ✅ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [execnet](catalog/pypi/execnet.md) | ❓ | ❓ | ❓ | Creates gateways to remote Python interpreters over sockets… |
 | [github.com/google/uuid](catalog/go/github.com/google/uuid.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [google-auth](catalog/pypi/google-auth.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
+| [google-auth](catalog/pypi/google-auth.md) | ❌ | ➖ | ❌ | Google Auth signs service-account JWTs with classical algor… |
 | [concurrent-ruby](catalog/rubygems/concurrent-ruby.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [github.com/davecgh/go-spew](catalog/go/github.com/davecgh/go-spew.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [i18n](catalog/rubygems/i18n.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
@@ -541,7 +541,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [pin-project-lite](catalog/crates/pin-project-lite.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [annotated-types](catalog/pypi/annotated-types.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [aws-eventstream](catalog/rubygems/aws-eventstream.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [httpx &#40;Python package&#41;](catalog/pypi/httpx.md) | ❓ | ❓ | ❓ | Check httpcore and Python ssl for the effective algorithms. |
+| [httpx &#40;Python package&#41;](catalog/pypi/httpx.md) | ❓ | ❓ | ❓ | HTTPX 0.29.0 uses Python’s SSL context by default. Hybrid e… |
 | [importlib-metadata](catalog/pypi/importlib-metadata.md) | ➖ | ➖ | ➖ | The package reads metadata from installed Python distributi… |
 | [yarl](catalog/pypi/yarl.md) | ➖ | ➖ | ➖ | The package parses and manipulates URL values. |
 | [public&#95;suffix](catalog/rubygems/public_suffix.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
@@ -549,7 +549,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [mcp](catalog/pypi/mcp.md) | ❓ | ❓ | ❓ | The MCP SDK supports network connections over streamable HT… |
 | [aws-sdk-core](catalog/rubygems/aws-sdk-core.md) | ❓ | ❓ | ❓ | Check Net::HTTP and Ruby OpenSSL for the effective algorith… |
 | [github.com/sirupsen/logrus](catalog/go/github.com/sirupsen/logrus.md) | ➖ | ➖ | ➖ | Logrus formats logs and passes them to a caller-selected wr… |
-| [botocore](catalog/pypi/botocore.md) | ❓ | ❓ | ❓ | Check urllib3 and Python ssl or a CRT-backed path for the e… |
+| [botocore](catalog/pypi/botocore.md) | ❓ | ❓ | ❓ | Botocore 1.44.22 delegates HTTPS to urllib3 and Python’s SS… |
 | [actionpack](catalog/rubygems/actionpack.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [signet](catalog/rubygems/signet.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [debug](catalog/npm/debug.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |

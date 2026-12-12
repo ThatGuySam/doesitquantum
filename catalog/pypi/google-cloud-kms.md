@@ -20,28 +20,42 @@ vendor: "googleapis"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from gRPC or HTTP transport and Google Cloud KMS operations."
+  note: The 3.19.0 Python client selects gRPC by default and also supports REST. The installed gRPC or HTTPS provider and the endpoint's negotiated group are needed for a TLS verdict. Remote KMS decapsulation is a separate operation.
   sources:
-    - url: "https://pypi.org/pypi/google-cloud-kms/json"
-      title: "PyPI publisher metadata for google-cloud-kms"
+    - id: search-key-exchange-1
+      url: https://raw.githubusercontent.com/googleapis/google-cloud-python/google-cloud-kms-v3.19.0/packages/google-cloud-kms/google/cloud/kms_v1/services/key_management_service/client.py
+      title: Cloud KMS Python 3.19.0 transport registry
       published: null
-      accessed: "2026-12-03"
-      quote: "Google Cloud Kms API client library"
+      accessed: 2026-12-11
+      quote: _transport_registry["grpc"] = KeyManagementServiceGrpcTransport
+    - id: search-key-exchange-2
+      url: https://raw.githubusercontent.com/googleapis/google-cloud-python/google-cloud-kms-v3.19.0/packages/google-cloud-kms/google/cloud/kms_v1/services/key_management_service/client.py
+      title: Cloud KMS Python 3.19.0 transport selection
+      published: null
+      accessed: 2026-12-11
+      quote: return next(iter(cls._transport_registry.values()))
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "Inherits from Google Cloud KMS and API authentication."
+  note: The Python client selects gRPC by default and also supports REST. TLS peer signatures depend on the installed transport and service certificate. The remote AsymmetricSign API is a separate operation.
   sources:
-    - url: "https://pypi.org/pypi/google-cloud-kms/json"
-      title: "PyPI publisher metadata for google-cloud-kms"
+    - id: search-signatures-1
+      url: https://raw.githubusercontent.com/googleapis/google-cloud-python/google-cloud-kms-v3.19.0/packages/google-cloud-kms/google/cloud/kms_v1/services/key_management_service/client.py
+      title: Cloud KMS Python 3.19.0 transport registry
       published: null
-      accessed: "2026-12-03"
-      quote: "Google Cloud Kms API client library"
-summary: "Check gRPC or HTTP transport and Google Cloud KMS operations for the effective algorithms."
+      accessed: 2026-12-11
+      quote: _transport_registry["grpc"] = KeyManagementServiceGrpcTransport
+    - id: search-signatures-2
+      url: https://raw.githubusercontent.com/googleapis/google-cloud-python/google-cloud-kms-v3.19.0/packages/google-cloud-kms/google/cloud/kms_v1/services/key_management_service/client.py
+      title: Cloud KMS Python 3.19.0 transport selection
+      published: null
+      accessed: 2026-12-11
+      quote: return next(iter(cls._transport_registry.values()))
+summary: Google Cloud KMS for Python 3.19.0 defaults to gRPC and also supports REST. The package version alone cannot establish either transport’s post-quantum capabilities.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -80,10 +94,18 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: unknown
-        note: Inherits from gRPC or HTTP transport and Google Cloud KMS operations.
         source_refs:
-          - key-exchange-1
+          - search-key-exchange-1
+          - search-key-exchange-2
+        note: The 3.19.0 Python client selects gRPC by default and also supports REST. The installed gRPC or HTTPS provider and the endpoint's negotiated group are needed for a TLS verdict. Remote KMS decapsulation is a separate operation.
+        status: unknown
+      - role: client
+        capability: signatures
+        source_refs:
+          - search-signatures-1
+          - search-signatures-2
+        note: The Python client selects gRPC by default and also supports REST. TLS peer signatures depend on the installed transport and service certificate. The remote AsymmetricSign API is a separate operation.
+        status: unknown
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
@@ -140,4 +162,4 @@ dependencies:
     basis: declared
 ---
 
-Check gRPC or HTTP transport and Google Cloud KMS operations for the effective algorithms.
+Google Cloud KMS for Python 3.19.0 defaults to gRPC and also supports REST. The package version alone cannot establish either transport’s post-quantum capabilities.

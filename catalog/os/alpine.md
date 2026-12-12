@@ -58,7 +58,7 @@ signatures:
       published: null
       accessed: 2026-12-03
       quote: TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,
-summary: The x86_64 main repository pairs OpenSSL 3.5.10-r0 with OpenSSH 10.3_p1-r2.
+summary: Alpine 3.22+ packages OpenSSL 3.5 and OpenSSH 10.0+ with upstream hybrid key-exchange defaults. Compatible peers are required. Application settings can override them. ML-DSA TLS authentication needs certificates and setup.
 last_verified: 2026-12-09
 confidence: primary
 headline_scope: tls
@@ -1149,4 +1149,4 @@ versions:
         accessed: 2026-12-03
 ---
 
-The x86_64 main repository pairs OpenSSL 3.5.10-r0 with OpenSSH 10.3_p1-r2.
+Alpine 3.22+ packages OpenSSL 3.5 and OpenSSH 10.0+ with upstream hybrid key-exchange defaults. Compatible peers are required. Application settings can override them. ML-DSA TLS authentication needs certificates and setup.

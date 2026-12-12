@@ -5,7 +5,7 @@ description_source: https://pypi.org/pypi/google-auth/json
 latest_known_version: 2.63.4
 latest_known_version_source: https://pypi.org/pypi/google-auth/json
 latest_known_version_checked: 2026-12-09
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: direct
@@ -20,16 +20,23 @@ vendor: "googleapis"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "unknown"
+  status: not-applicable
   since_version: null
   algorithm: null
-  note: "Inherits from the configured Python HTTPS transport."
+  note: The local JWT signing operation does not exchange keys. OAuth HTTPS requests use a separate transport, such as AuthorizedSession over Requests, whose TLS algorithms depend on the configured client and peer.
   sources:
-    - url: "https://pypi.org/pypi/google-auth/json"
-      title: "PyPI publisher metadata for google-auth"
+    - id: search-key-exchange-1
+      url: https://raw.githubusercontent.com/googleapis/google-cloud-python/google-auth-v2.63.4/packages/google-auth/google/auth/jwt.py
+      title: Google Auth 2.63.4 JWT encoder
       published: null
-      accessed: "2026-12-03"
-      quote: "Google Authentication Library"
+      accessed: 2026-12-11
+      quote: signature = signer.sign(signing_input)
+    - id: search-key-exchange-2
+      url: https://raw.githubusercontent.com/googleapis/google-cloud-python/google-auth-v2.63.4/packages/google-auth/google/auth/transport/requests.py
+      title: Google Auth 2.63.4 Requests transport
+      published: null
+      accessed: 2026-12-11
+      quote: "class AuthorizedSession(requests.Session):"
 signatures:
   status: "not-pq"
   since_version: null
@@ -41,8 +48,8 @@ signatures:
       published: null
       accessed: "2026-12-10"
       quote: "RSA cryptography signer and verifier."
-summary: "Review the package’s key exchange and signature paths where it is used."
-last_verified: "2026-12-10"
+summary: Google Auth signs service-account JWTs with classical algorithms. HTTPS key exchange depends on the configured transport.
+last_verified: 2026-12-11
 confidence: "primary"
 headline_scope: token-signing
 scope_sources:
@@ -80,6 +87,16 @@ scopes:
         algorithm: null
         source_refs:
           - signatures-1
+      - role: local
+        capability: key_exchange
+        source_refs:
+          - search-key-exchange-1
+          - search-key-exchange-2
+        note: The local JWT signing operation does not exchange keys. OAuth HTTPS requests use a separate transport, such as AuthorizedSession over Requests, whose TLS algorithms depend on the configured client and peer.
+        status: not-applicable
+        basis: primary
+        algorithm: null
+        since_version: null
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -267,4 +284,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+Google Auth signs service-account JWTs with classical algorithms. HTTPS key exchange depends on the configured transport.

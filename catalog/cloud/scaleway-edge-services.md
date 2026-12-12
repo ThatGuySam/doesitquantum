@@ -23,25 +23,39 @@ key_exchange:
   status: needs-info
   since_version: null
   algorithm: null
-  note: The public Edge Services documentation describes certificate handling without identifying negotiated key
-    exchange groups.
+  note: Scaleway’s pipeline quickstart and certificate reference describe HTTPS setup and certificate options. They do not publish TLS 1.3 supported groups or a hybrid default for the public edge.
   sources:
-  - url: https://raw.githubusercontent.com/scaleway/docs-content/main/pages/edge-services/quickstart.mdx
-    title: Scaleway Edge Services quickstart
-    published: null
-    accessed: '2026-12-09'
-    quote: Generate a free Let's Encrypt certificate, managed by Scaleway, including automatic renewals.
+    - url: https://raw.githubusercontent.com/scaleway/docs-content/main/pages/edge-services/quickstart.mdx
+      title: Scaleway Edge Services quickstart
+      published: null
+      accessed: 2026-12-11
+      quote: Provide an SSL/TLS certificate for your subdomain so that Edge Services can serve traffic for it over HTTPS.
+    - url: https://raw.githubusercontent.com/scaleway/docs-content/main/pages/edge-services/reference-content/ssl-tls-certificate.mdx
+      title: Scaleway Edge Services certificate reference
+      published: null
+      accessed: 2026-12-11
+      quote: Edge Services requires that you import your certificate as a PEM-formatted certificate chain
 signatures:
   status: needs-info
   since_version: null
   algorithm: null
-  note: The available signature schemes depend on the certificate path and are undocumented for this scope.
+  note: Managed Let’s Encrypt certificates use classical public chains. Scaleway also permits certificates imported via Secret Manager. The import documentation gives certificate types and PEM format, but no supported signature schemes for the broader custom-domain scope.
   sources:
-  - url: https://raw.githubusercontent.com/scaleway/docs-content/main/pages/edge-services/quickstart.mdx
-    title: Scaleway Edge Services quickstart
-    published: null
-    accessed: '2026-12-09'
-    quote: Generate a free Let's Encrypt certificate, managed by Scaleway, including automatic renewals.
+    - url: https://raw.githubusercontent.com/scaleway/docs-content/main/pages/edge-services/quickstart.mdx
+      title: Scaleway Edge Services quickstart
+      published: null
+      accessed: 2026-12-11
+      quote: Generate a free Let's Encrypt certificate, managed by Scaleway, including automatic renewals.
+    - url: https://letsencrypt.org/certificates/
+      title: Chains of Trust - Let's Encrypt
+      published: null
+      accessed: 2026-12-11
+      quote: Subscriber certificates containing an ECDSA public key will be issued from one of the ECDSA intermediates
+    - url: https://raw.githubusercontent.com/scaleway/docs-content/main/pages/edge-services/reference-content/ssl-tls-certificate.mdx
+      title: Scaleway Edge Services certificate reference
+      published: null
+      accessed: 2026-12-11
+      quote: Edge Services requires that you import your certificate as a PEM-formatted certificate chain
 summary: Scaleway documents managed and imported certificates. Hybrid key exchange and post-quantum signatures remain
   unverified for this custom-domain scope.
 confidence: primary
@@ -77,6 +91,36 @@ scope_sources:
     published: null
     accessed: 2026-12-10
     quote: Generate a free Let's Encrypt certificate, managed by Scaleway
+  - url: https://raw.githubusercontent.com/scaleway/docs-content/main/pages/edge-services/quickstart.mdx
+    title: Scaleway Edge Services quickstart
+    published: null
+    accessed: 2026-12-11
+    quote: Provide an SSL/TLS certificate for your subdomain so that Edge Services can serve traffic for it over HTTPS.
+    id: search-gap-key-exchange-1
+  - url: https://raw.githubusercontent.com/scaleway/docs-content/main/pages/edge-services/reference-content/ssl-tls-certificate.mdx
+    title: Scaleway Edge Services certificate reference
+    published: null
+    accessed: 2026-12-11
+    quote: Edge Services requires that you import your certificate as a PEM-formatted certificate chain
+    id: search-gap-key-exchange-2
+  - url: https://raw.githubusercontent.com/scaleway/docs-content/main/pages/edge-services/quickstart.mdx
+    title: Scaleway Edge Services quickstart
+    published: null
+    accessed: 2026-12-11
+    quote: Generate a free Let's Encrypt certificate, managed by Scaleway, including automatic renewals.
+    id: search-gap-signatures-1
+  - url: https://letsencrypt.org/certificates/
+    title: Chains of Trust - Let's Encrypt
+    published: null
+    accessed: 2026-12-11
+    quote: Subscriber certificates containing an ECDSA public key will be issued from one of the ECDSA intermediates
+    id: search-gap-signatures-2
+  - url: https://raw.githubusercontent.com/scaleway/docs-content/main/pages/edge-services/reference-content/ssl-tls-certificate.mdx
+    title: Scaleway Edge Services certificate reference
+    published: null
+    accessed: 2026-12-11
+    quote: Edge Services requires that you import your certificate as a PEM-formatted certificate chain
+    id: search-gap-signatures-3
 scopes:
   - id: public-https
     label: Scaleway Edge Services custom domain
@@ -94,21 +138,24 @@ scopes:
       - role: server
         capability: key_exchange
         status: needs-info
-        note: The public Edge Services documentation describes certificate handling without identifying negotiated key exchange groups.
-        source_refs:
-          - key-exchange-1
+        note: Scaleway’s pipeline quickstart and certificate reference describe HTTPS setup and certificate options. They do not publish TLS 1.3 supported groups or a hybrid default for the public edge.
         basis: primary
         since_version: null
         algorithm: null
+        source_refs:
+          - search-gap-key-exchange-1
+          - search-gap-key-exchange-2
       - role: server
         capability: signatures
         status: needs-info
-        note: The available signature schemes depend on the certificate path and are undocumented for this scope.
-        source_refs:
-          - signatures-1
+        note: Managed Let’s Encrypt certificates use classical public chains. Scaleway also permits certificates imported via Secret Manager. The import documentation gives certificate types and PEM format, but no supported signature schemes for the broader custom-domain scope.
         basis: primary
         since_version: null
         algorithm: null
+        source_refs:
+          - search-gap-signatures-1
+          - search-gap-signatures-2
+          - search-gap-signatures-3
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

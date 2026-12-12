@@ -30,13 +30,23 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "ExpressVPN’s Lightway and WireGuard protocols use post-quantum key exchange by default"
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "The cited documentation establishes key exchange. Evidence for post-quantum signatures is insufficient."
-  sources: []
+  note: ExpressVPN explicitly distinguishes Lightway’s PQ key exchange from its authentication mechanisms. The public Lightway build documentation identifies selectable TLS backends. It does not establish the signature algorithm or certificate profile provisioned on retail Lightway VPN endpoints.
+  sources:
+    - url: https://www.expressvpn.com/product-features/quantum-resistant-encryption
+      title: ExpressVPN — Quantum-resistant encryption
+      published: null
+      accessed: 2026-12-11
+      quote: Quantum-resistant key exchange doesn't mean that every authentication method or digital signature in a connection also uses PQC.
+    - url: https://raw.githubusercontent.com/expressvpn/lightway/main/docs/tls_backends.md
+      title: ExpressVPN Lightway TLS backend documentation
+      published: null
+      accessed: 2026-12-11
+      quote: so a plain `cargo build` uses wolfSSL.
 summary: "ExpressVPN uses hybrid key exchange for device-to-server tunnels made with its Lightway and WireGuard implementations."
-last_verified: "2026-12-09"
+last_verified: 2026-12-11
 confidence: "primary"
 statement_hosts:
   - "www.expressvpn.com"

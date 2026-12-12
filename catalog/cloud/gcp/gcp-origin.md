@@ -30,12 +30,21 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "Post-quantum key exchange is supported only for frontend TLS connections"
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "No verified post-quantum signing status for this scope."
-  sources: []
-summary: "Record the backend connection separately from the load-balancer frontend."
+  note: Google documents backend certificates, validation rules, and constraints for RSA certificates. The backend supplies its own certificate and the rules vary by backend type. The verified sources give no complete signature-scheme policy for the load balancer’s TLS client.
+  sources:
+    - url: https://docs.cloud.google.com/load-balancing/docs/ssl-certificates/encryption-to-the-backends
+      title: Encryption from the load balancer to the backends | Cloud Load Balancing | Google Cloud Documentation
+      published: null
+      accessed: 2026-12-11
+      quote: For RSA certificates, starting April 28, 2025
+    - url: https://docs.cloud.google.com/load-balancing/docs/ssl-certificates/encryption-to-the-backends
+      title: Encryption from the load balancer to the backends | Cloud Load Balancing | Google Cloud Documentation
+      published: null
+      accessed: 2026-12-11
+summary: Google Cloud’s documented load-balancer backend path uses classical key exchange. The frontend result does not establish backend certificate authentication.
 last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "shared"
@@ -191,7 +200,11 @@ scopes:
           note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 ---
 
-Record the backend connection separately from the load-balancer frontend.
+Google Cloud’s documented load-balancer backend path uses classical key exchange. The frontend result does not establish backend certificate authentication.
+
+## Official statements
+
+- [Post-quantum TLS &#124; Cloud Load Balancing &#124; Google Cloud Documentation](<https://docs.cloud.google.com/load-balancing/docs/post-quantum-tls>) · read 2026-12-03
 
 ## Official statements
 

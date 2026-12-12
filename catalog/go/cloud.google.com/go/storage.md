@@ -5,7 +5,7 @@ description_source: https://pkg.go.dev/cloud.google.com/go/storage
 latest_known_version: v1.71.1
 latest_known_version_source: https://proxy.golang.org/cloud.google.com/go/storage/@latest
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-03
+status_changed: 2026-12-11
 applicability:
   value: applicable
   reason_code: dependency
@@ -20,16 +20,41 @@ vendor: "googleapis"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: pq-default
   since_version: null
-  algorithm: null
-  note: "Inherits from Go net/http or gRPC TLS."
+  algorithm: X25519MLKEM768
+  note: Storage v1.71.1 requires Go 1.26. On the default HTTPS transport, Go offers X25519MLKEM768 and Google's standard API front ends support hybrid ML-KEM. Custom transports, endpoints, and group overrides can change negotiation.
   sources:
-    - url: "https://github.com/googleapis/google-cloud-go"
-      title: "googleapis/google-cloud-go repository description"
+    - id: search-20261210-key-exchange-1
+      url: https://raw.githubusercontent.com/googleapis/google-cloud-go/storage/v1.71.1/storage/http_client.go
+      title: raw.githubusercontent.com · storage/http_client.go
       published: null
-      accessed: "2026-12-03"
-      quote: "Google Cloud Client Libraries for Go."
+      accessed: 2026-12-11
+      quote: hc, ep, err := htransport.NewClient(ctx, s.clientOption...)
+    - id: search-20261210-key-exchange-2
+      url: https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.71.1.mod
+      title: proxy.golang.org · @v/v1.71.1.mod
+      published: null
+      accessed: 2026-12-11
+      quote: go 1.26.0
+    - id: search-20261210-key-exchange-3
+      url: https://go.dev/doc/go1.24
+      title: go.dev · doc/go1.24
+      published: null
+      accessed: 2026-12-11
+      quote: X25519MLKEM768 key exchange mechanism is now supported and is enabled by default
+    - id: search-20261210-key-exchange-4
+      url: https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap?hl=en
+      title: cloud.google.com · identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap
+      published: null
+      accessed: 2026-12-11
+      quote: Google Cloud API endpoints now offer quantum-safe key exchange
+    - id: search-20261210-key-exchange-5
+      url: https://docs.cloud.google.com/storage/docs/request-endpoints
+      title: docs.cloud.google.com · docs/request-endpoints
+      published: null
+      accessed: 2026-12-11
+      quote: storage.googleapis.com
 signatures:
   status: "unknown"
   since_version: null
@@ -41,7 +66,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Google Cloud Client Libraries for Go."
-summary: "Check Go net/http or gRPC TLS for the effective algorithms."
+summary: The Go Storage client v1.71.1 offers hybrid ML-KEM on the default HTTPS path to compatible Google endpoints. Custom transports can change the result.
 last_verified: "2026-12-12"
 confidence: "primary"
 headline_scope: tls
@@ -81,7 +106,7 @@ scopes:
     label: Cloud Storage Go HTTP client
     operation: tls
     plane: data
-    applies_when: Check Go net/http or gRPC TLS for the effective algorithms.
+    applies_when: The Go Storage client v1.71.1 offers hybrid ML-KEM on the default HTTPS path to compatible Google endpoints. Custom transports can change the result.
     roles:
       - client
     role_coverage: complete
@@ -93,10 +118,17 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: unknown
-        note: Inherits from Go net/http or gRPC TLS.
+        status: pq-default
+        note: Storage v1.71.1 requires Go 1.26. On the default HTTPS transport, Go offers X25519MLKEM768 and Google's standard API front ends support hybrid ML-KEM. Custom transports, endpoints, and group overrides can change negotiation.
+        basis: primary
+        since_version: null
+        algorithm: X25519MLKEM768
         source_refs:
-          - key-exchange-1
+          - search-20261210-key-exchange-1
+          - search-20261210-key-exchange-2
+          - search-20261210-key-exchange-3
+          - search-20261210-key-exchange-4
+          - search-20261210-key-exchange-5
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
@@ -283,4 +315,4 @@ dependencies:
     basis: declared
 ---
 
-Check Go net/http or gRPC TLS for the effective algorithms.
+The Go Storage client v1.71.1 offers hybrid ML-KEM on the default HTTPS path to compatible Google endpoints. Custom transports can change the result.
