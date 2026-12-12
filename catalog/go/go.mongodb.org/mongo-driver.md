@@ -2,9 +2,9 @@
 schema_version: 3
 description: The MongoDB supported driver for Go.
 description_source: https://pkg.go.dev/go.mongodb.org/mongo-driver/v2
-latest_known_version: v2.10.2
+latest_known_version: "v2.11.0"
 latest_known_version_source: https://proxy.golang.org/go.mongodb.org/mongo-driver/v2/@latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-12
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -31,6 +31,11 @@ key_exchange:
       published: null
       accessed: 2026-12-03
       quote: The Official Golang driver for MongoDB
+    - url: https://github.com/mongodb/mongo-go-driver/releases/tag/v2.11.0
+      title: "MongoDB Go Driver release notes"
+      published: null
+      accessed: "2026-12-12"
+      quote: "Full Changelog: v2.10.2...v2.11.0"
 signatures:
   status: unknown
   since_version: null
@@ -43,7 +48,7 @@ signatures:
       accessed: 2026-12-03
       quote: The Official Golang driver for MongoDB
 summary: Check Go crypto/tls or client-side encryption backend for the effective algorithms.
-last_verified: 2026-12-03
+last_verified: 2026-12-12
 confidence: primary
 headline_scope: tls
 scope_sources:
