@@ -43,15 +43,20 @@ signatures:
   status: "pq-opt-in"
   since_version: "3.8.9"
   algorithm: "ML-DSA"
-  note: "3.8.9 provided experimental signing and 3.8.10 added TLS handshake signatures."
+  note: "Version 3.8.9 introduced experimental signing and 3.8.10 added TLS handshake signatures. Version 3.8.14 adds raw ML-DSA public key import and export."
   sources:
     - url: "https://raw.githubusercontent.com/gnutls/gnutls/master/NEWS"
       title: "raw.githubusercontent.com/gnutls/gnutls/master/NEWS"
       published: null
       accessed: "2026-12-03"
       quote: "ML-DSA signatures can now be used in TLS"
+    - url: "https://raw.githubusercontent.com/gnutls/gnutls/3.8.14/NEWS"
+      title: "GnuTLS 3.8.14 release notes"
+      published: null
+      accessed: "2026-12-13"
+      quote: "Add gnutls_pubkey_{import,export}_mldsa_raw()"
 summary: "Check the distribution build and effective priority string."
-last_verified: "2026-12-09"
+last_verified: "2026-12-13"
 confidence: "primary"
 statement_hosts:
   - "raw.githubusercontent.com/gnutls"
@@ -119,7 +124,7 @@ scopes:
       - role: client
         capability: signatures
         status: pq-opt-in
-        note: 3.8.9 provided experimental signing and 3.8.10 added TLS handshake signatures.
+        note: Version 3.8.9 introduced experimental signing and 3.8.10 added TLS handshake signatures. Version 3.8.14 adds raw ML-DSA public key import and export.
         basis: primary
         since_version: 3.8.9
         algorithm: ML-DSA
@@ -139,7 +144,7 @@ scopes:
       - role: server
         capability: signatures
         status: pq-opt-in
-        note: 3.8.9 provided experimental signing and 3.8.10 added TLS handshake signatures.
+        note: Version 3.8.9 introduced experimental signing and 3.8.10 added TLS handshake signatures. Version 3.8.14 adds raw ML-DSA public key import and export.
         basis: primary
         since_version: 3.8.9
         algorithm: ML-DSA
