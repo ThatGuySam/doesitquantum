@@ -32,9 +32,17 @@ function replay(fixture: { url: string; retrieved_at: string; body: unknown }) {
 
 test.each(PACKAGE_ECOSYSTEMS)("reads %s dependencies for the exact release and preserves observations", async (ecosystem) => {
   const fixture = fixtures[ecosystem]
+  const manual: DirectDependency = {
+    target: "standard/x25519", constraint: "*", usage: "possible", basis: "declared",
+    source: "https://raw.githubusercontent.com/example/project/main/provider.rs", relationship: "fallback",
+  }
+  const archive: DirectDependency = {
+    target: "tool/optional", constraint: "*", usage: "runtime", basis: "declared",
+    source: "https://registry.npmjs.org/example/-/example-1.tgz",
+  }
   const target = item({ ecosystem, id: fixture.name, name: fixture.name, registry: `${ecosystem}/${fixture.name}`,
     latest_known_version: fixture.version, dependencies: [
-      recordedEdge, { target: "tool/age", constraint: "*", usage: "runtime", source: fixture.url },
+      recordedEdge, manual, archive, { target: "tool/age", constraint: "*", usage: "runtime", source: fixture.url },
     ] })
   const input = { date, catalog: [target, item({ id: "no-coordinate", registry: undefined })] }
   const result = await updateDependencies(input, replay(fixture))
@@ -47,7 +55,9 @@ test.each(PACKAGE_ECOSYSTEMS)("reads %s dependencies for the exact release and p
   expect(edges).toContainEqual(recordedEdge)
   expect(edges.some(({ target }) => target === "tool/age")).toBe(false)
   expect(edges.map(({ target }) => target)).toEqual(edges.map(({ target }) => target).sort())
-  const declared = edges.filter(({ basis }) => basis === "declared")
+  expect(edges).toContainEqual(manual)
+  expect(edges).toContainEqual(archive)
+  const declared = edges.filter((edge) => edge.basis === "declared" && edge.target !== manual.target && edge.target !== archive.target)
   expect(declared.length).toBeGreaterThan(0)
   expect(declared.every(({ source }) => source === fixture.url)).toBe(true)
   if (ecosystem === "npm" || ecosystem === "pypi" || ecosystem === "crates") {
@@ -115,4 +125,38 @@ test("accepts GitHub repository casing but rejects a manifest for a moved Go mod
   ] }, replay(moved))
   expect(movedResult.changes).toEqual([])
   expect(movedResult.errors).toMatchObject([{ url: moved.url, message: "Manifest does not match the requested Go module" }])
+})
+
+test("keeps independent evidence even for the same target, replacing only registry release endpoints", async () => {
+  const fixture = fixtures.npm
+  const manual: DirectDependency = {
+    target: "npm/bufferutil", constraint: "*", usage: "possible", basis: "declared",
+    source: "https://registry.npmjs.org/ws/readme", relationship: "fallback",
+  }
+  const stale = { ...manual, target: "npm/old", source: "https://registry.npmjs.org/ws/8.0.0" }
+  const target = item({ ecosystem: "npm", id: "ws", registry: "npm/ws", latest_known_version: fixture.version,
+    dependencies: [manual, stale] })
+  const [change] = (await updateDependencies({ date, catalog: [target] }, replay(fixture))).changes
+  if (change?.op !== "set") throw new Error("Expected dependency change")
+  const edges = change.fields.dependencies as DirectDependency[]
+  expect(edges).toContainEqual(manual)
+  expect(edges.some((edge) => edge.target === stale.target)).toBe(false)
+  const generated = edges.find((edge) => edge.target === manual.target && edge.source === fixture.url)
+  expect(generated?.constraint).toBe("^4.0.1")
+  expect(generated?.relationship).toBeUndefined()
+})
+
+test("replaces legacy Cargo API edges only for the refreshed crate", async () => {
+  const fixture = fixtures.crates
+  const old: DirectDependency = {
+    target: "crates/old", constraint: "*", usage: "possible", basis: "declared",
+    source: "https://crates.io/api/v1/crates/reqwest/0.9.0/dependencies",
+  }
+  const other = { ...old, target: "crates/other", source: old.source.replace("reqwest", "other") }
+  const target = item({ ecosystem: "crates", id: fixture.name, registry: "crates/reqwest",
+    latest_known_version: fixture.version, dependencies: [old, other] })
+  const [change] = (await updateDependencies({ date, catalog: [target] }, replay(fixture))).changes
+  if (change?.op !== "set") throw new Error("Expected dependency change")
+  expect(change.fields.dependencies).not.toContainEqual(old)
+  expect(change.fields.dependencies).toContainEqual(other)
 })

@@ -53,7 +53,9 @@ export function keywordHit(text: string, keywords = KEYWORDS): boolean {
 export function tableValue(html: string, name: string, column: number): string | undefined {
   const wanted = normalizeQuoteText(name)
   const matches: string[][] = []
-  for (const [, body] of html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)) {
+  // AWS also serializes a copy of the table in a page script.
+  const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, "")
+  for (const [, body] of markup.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)) {
     for (const [, row] of body!.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
       const cells = [...row!.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)]
         .map(([, cell]) => normalizeQuoteText(cell!))

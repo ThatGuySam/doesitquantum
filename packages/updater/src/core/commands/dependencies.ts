@@ -7,6 +7,26 @@ import { homebrewDependencies, homebrewFormula, isHomebrewFormulaEvidence } from
 import { registryDependencies } from "../sources/registries"
 import { compareText, type Evidence, type RunDeps, type RunInput, type RunResult, type SetChange } from "../types"
 
+// A declaration may come from a manifest, provider documentation or a
+// package archive. Only the registry metadata endpoint owns its old rows.
+function registryDeclaration(previous: string, current: string) {
+  if (previous === current) return true
+  // The sparse index has one URL for all versions. Older exports used
+  // the version-specific crates.io API for the same package.
+  if (current.startsWith("https://index.crates.io/")) {
+    const legacy = previous.match(/^https:\/\/crates\.io\/api\/v1\/crates\/([^/]+)\/\d[-+.\w%]*\/dependencies$/)
+    return legacy?.[1]?.toLowerCase() === current.split("/").at(-1)
+  }
+  const patterns = [
+    /^https:\/\/registry\.npmjs\.org\/[^/]+\/\d+\.\d+\.\d+[-+.\w%]*$/,
+    /^https:\/\/pypi\.org\/pypi\/[^/]+\/\d[-+.\w%]*\/json$/,
+    /^https:\/\/rubygems\.org\/api\/v2\/rubygems\/[^/]+\/versions\/\d[-.\w]*\.json$/,
+    /^https:\/\/proxy\.golang\.org\/.+\/@v\/v\d[-+.\w%]*\.mod$/,
+  ]
+  const parent = (url: string) => url.slice(0, url.replace(/\/json$/, "").lastIndexOf("/"))
+  return patterns.some((pattern) => pattern.test(current) && pattern.test(previous) && parent(previous) === parent(current))
+}
+
 export function dependencyTarget(entry: Entry, key: string) {
   if (entry.priority === "low") return null
   const version = entry.latest_known_version
@@ -31,10 +51,11 @@ export async function updateDependencies(input: RunInput<{ ecosystem?: string }>
     function propose(declared: DirectDependency[], version: string, method: string, source: Evidence) {
       const retained = (entry.dependencies ?? []).filter((edge) =>
         (edge.basis && edge.basis !== "declared") ||
-        (target.kind === "homebrew" && !isHomebrewFormulaEvidence(edge.source)))
+        (target.kind === "homebrew" && !isHomebrewFormulaEvidence(edge.source)) ||
+        (target.kind === "registry" && !registryDeclaration(edge.source, source.url)))
       const phases = new Map((entry.dependencies ?? []).flatMap((edge) => edge.phase && edge.basis === "declared" &&
         edge.source !== source.url && !retained.includes(edge) ? [[`${edge.target} ${edge.constraint}`, edge] as const] : []))
-      const reviewed = new Map((entry.dependencies ?? []).filter((edge) => edge.relationship)
+      const reviewed = new Map((entry.dependencies ?? []).filter((edge) => edge.relationship && !retained.includes(edge))
         .map(({ target, relationship, scope }) => [target, { relationship, scope }]))
       const dependencies = [...retained, ...declared.map((edge) =>
         phases.get(`${edge.target} ${edge.constraint}`) ?? { ...edge, ...reviewed.get(edge.target) })].sort((a, b) =>

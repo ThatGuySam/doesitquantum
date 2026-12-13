@@ -50,7 +50,7 @@ test("compares recorded AWS table, protocol flags, NIST status and dated feed; r
       }
       if (path === "/aptos") return Response.json({ data: { features: "0x" + "00".repeat(13) + (updated ? "08" : "00") } })
       if (path === "/nist") return new Response(null, { status: updated ? 200 : 404 })
-      if (path === "/aws") return new Response(`<table>${awsRow}</table>`)
+      if (path === "/aws") return new Response(`<script type="application/json">{"copy":"<table>${row}</table>"}</script><table>${awsRow}</table>`)
       if (path === "/feed") return new Response(rss)
       throw new Error(path)
     },
