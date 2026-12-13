@@ -39,7 +39,7 @@ signatures:
   status: "pq-opt-in"
   since_version: "47.0.0"
   algorithm: "ML-DSA and ML-DSA-44/Ed25519 composite"
-  note: "First shipped for AWS-LC and BoringSSL. OpenSSL wheels support ML-DSA from 48.0.0. Version 51.0.0 adds composite OpenSSH keys."
+  note: "OpenSSL wheels support ML-DSA from 48.0.0. Since 50.0.0 the X.509 verification APIs accept ML-DSA-44, ML-DSA-65 and ML-DSA-87 by default. Version 51.0.0 adds composite OpenSSH keys."
   sources:
     - url: "https://cryptography.io/en/latest/changelog/#v47-0-0"
       title: "cryptography.io · v47-0-0"
@@ -56,8 +56,13 @@ signatures:
       published: "2026-12-01"
       accessed: "2026-12-03"
       quote: "composite ML-DSA-44 and Ed25519 keys for OpenSSH ssh-mldsa44-ed25519 keys."
+    - url: "https://cryptography.io/en/51.0.1/changelog/#v50-0-0"
+      title: "cryptography 50.0.0 X.509 verification change"
+      published: null
+      accessed: "2026-12-13"
+      quote: "The X.509 verification APIs now\npermit ML-DSA-44, ML-DSA-65, and ML-DSA-87 (RFC 9881) public keys and\nsignatures by default."
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
-last_verified: "2026-12-05"
+last_verified: "2026-12-13"
 confidence: "primary"
 statement_hosts:
   - "cryptography.io"
@@ -137,7 +142,7 @@ scopes:
       - role: local
         capability: signatures
         status: pq-opt-in
-        note: First shipped for AWS-LC and BoringSSL. OpenSSL wheels support ML-DSA from 48.0.0. Version 51.0.0 adds composite OpenSSH keys.
+        note: OpenSSL wheels support ML-DSA from 48.0.0. Since 50.0.0 the X.509 verification APIs accept ML-DSA-44, ML-DSA-65 and ML-DSA-87 by default. Version 51.0.0 adds composite OpenSSH keys.
         basis: primary
         since_version: 47.0.0
         algorithm: ML-DSA and ML-DSA-44/Ed25519 composite
