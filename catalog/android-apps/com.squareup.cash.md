@@ -28,7 +28,7 @@ key_exchange:
   status: not-pq
   since_version: null
   algorithm: null
-  note: "Inferred from Android Conscrypt. AOSP android-17.0.0_r2 initializes TLS with X25519, P-256 and P-384, and recognizes X25519MLKEM768 only as an explicit choice. Version 5.81.0 was opened on 2026-12-13 (a mirror copy whose signing certificate matches the one Cash App lists in its asset links file). It bundles no TLS library and sets no TLS key-exchange groups. Its OkHttp 5.5.1 clients request the device’s default TLS provider. Only the 32-bit ARM split was inspected, and no connection was observed."
+  note: Inferred from Android Conscrypt. AOSP android-17.0.0_r2 initializes TLS with X25519, P-256 and P-384, and recognizes X25519MLKEM768 only as an explicit choice. Version 5.81.0 was opened on 2026-12-13 (a mirror copy whose signing certificate matches the one Cash App lists in its asset links file). It bundles no TLS library and sets no TLS key-exchange groups. Its OkHttp 5.5.1 clients request the device’s default TLS provider. Only the 32-bit ARM split was inspected, and no connection was observed.
   sources:
     - id: android-conscrypt
       url: https://source.android.com/docs/core/ota/modular-system/conscrypt?hl=en
@@ -41,14 +41,6 @@ key_exchange:
       published: null
       accessed: 2026-12-10
       quote: toBoringSslGroups(new String[] {"X25519", "P-256", "P-384"});
-  inference:
-    basis: inferred-from-dependency
-    confidence: inferred
-    replaceable: true
-    target: tool/conscrypt
-    supplier: Android Conscrypt
-    scope: outbound TLS when the app uses the android system provider
-    binding: AOSP Android 17 Conscrypt default TLS groups
 signatures:
   status: unknown
   since_version: null
