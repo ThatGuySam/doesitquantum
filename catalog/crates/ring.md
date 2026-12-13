@@ -62,7 +62,7 @@ signatures:
       accessed: 2026-12-10
       quote: (SignatureScheme::ED25519, &[webpki_algs::ED25519]),
 summary: "Review the package’s key exchange and signature paths where it is used."
-last_verified: "2026-12-05"
+last_verified: "2026-12-13"
 confidence: "primary"
 headline_scope: primitive-api
 scope_sources:
