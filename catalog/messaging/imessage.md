@@ -20,9 +20,9 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-default"
-  since_version: "iOS 17.4"
+  since_version: "iOS 17.4 / iPadOS 17.4 / macOS 14.4 / watchOS 10.4"
   algorithm: "PQ3 (P-256 ECDH + Kyber-1024 at setup; Kyber-768 for periodic rekeying)"
-  note: "PQ3 runs automatically for compatible iMessage device pairs. Full coverage requires PQ3 support on each device that sends or receives a copy, including the sender’s other registered devices. Earlier catalog scope and release details include iOS 17.4 / iPadOS 17.4 / macOS 14.4 / watchOS 10.4."
+  note: "PQ3 runs automatically for compatible iMessage device pairs. Full coverage requires PQ3 support on each device that sends or receives a copy, including the sender’s other registered devices. The post-quantum rekey is periodic: about every 50 messages and at least once every 7 days at launch. Apple's 2024 announcement compares PQ3 with Signal as it was then; Signal added its own post-quantum ratchet in October 2025, so see the Signal entry for its current state."
   sources:
     - url: "https://help.apple.com/pdf/security/en_US/apple-platform-security-guide.pdf#page=87"
       title: "Apple Platform Security – Quantum-secure cryptography"
@@ -50,7 +50,7 @@ signatures:
       published: "2024-02-21"
       accessed: "2026-12-03"
       quote: "Each message is individually signed with ECDSA"
-summary: "Compatible iMessage device pairs use PQ3 for initial key establishment and periodic rekeying."
+summary: "Compatible iMessage device pairs use PQ3 for initial key establishment and periodic rekeying. Message authentication is classical."
 last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
@@ -71,6 +71,24 @@ scope_sources:
     quote: pair-wise sessions established between the sending device and each receiving device
     published: 2024-02-21
     accessed: 2026-12-03
+  - id: pq3-rollout
+    url: https://help.apple.com/pdf/security/en_US/apple-platform-security-guide.pdf#page=87
+    title: Apple Platform Security · Quantum-secure cryptography
+    quote: Apple deployed iMessage PQ3 in iOS 17.4, iPadOS 17.4, macOS 14.4, and watchOS 10.4
+    published: null
+    accessed: 2026-12-13
+  - id: pq3-hybrid
+    url: https://security.apple.com/blog/imessage-pq3/
+    title: iMessage with PQ3
+    quote: PQ3 employs a hybrid design that combines Elliptic Curve cryptography with post-quantum encryption both during the initial key establishment and during rekeying.
+    published: 2024-02-21
+    accessed: 2026-12-13
+  - id: pq3-rekey
+    url: https://security.apple.com/blog/imessage-pq3/
+    title: iMessage with PQ3
+    quote: the post-quantum ratchet is performed approximately every 50 messages
+    published: 2024-02-21
+    accessed: 2026-12-13
   - id: pq3-authentication
     url: https://security.apple.com/blog/imessage-pq3/
     title: Apple Security Research · PQ3 authentication
@@ -95,6 +113,9 @@ scopes:
         basis: primary
         source_refs:
           - pq3-device-pairs
+          - pq3-rollout
+          - pq3-hybrid
+          - pq3-rekey
         note: Apple establishes a separate PQ3 session with each compatible receiving device.
         since_version: iOS 17.4 / iPadOS 17.4 / macOS 14.4 / watchOS 10.4
         algorithm: PQ3 (P-256 ECDH + Kyber-1024 at setup; Kyber-768 for periodic rekeying)
@@ -121,7 +142,7 @@ dependencies:
     source: https://security.apple.com/blog/imessage-pq3/
 ---
 
-Compatible iMessage device pairs use PQ3 for initial key establishment and periodic rekeying.
+Compatible iMessage device pairs use PQ3 for initial key establishment and periodic rekeying. Message authentication is classical.
 
 PQ3 applies to iMessage sessions. SMS, MMS, RCS, Messages for Business, iCloud backups, and system HTTPS are outside this assessment.
 

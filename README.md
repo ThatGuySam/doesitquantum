@@ -135,7 +135,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [werkzeug](catalog/pypi/werkzeug.md) | ❓ | ❓ | ❓ | The development server listens for HTTP requests and suppor… |
 | [uvloop](catalog/pypi/uvloop.md) | ❓ | ❓ | ❓ | The event loop implements TCP and UDP transports using libu… |
 | [psycopg2-binary](catalog/pypi/psycopg2-binary.md) | ❓ | ❓ | ❓ | PostgreSQL adapter whose bundled libpq connects to servers;… |
-| [Mozilla Firefox](catalog/tool/firefox.md) | ✅ | ✅ | 🔶 | Check the Firefox version, platform and transport. |
+| [Mozilla Firefox](catalog/tool/firefox.md) | ✅ | ✅ | 🔶 | Firefox offers hybrid post-quantum key exchange for HTTPS b… |
 | [net-imap](catalog/rubygems/net-imap.md) | ❓ | ❓ | ❓ | IMAP client that opens connections; TLS via Ruby&#39;s openssl … |
 | [mcp](catalog/pypi/mcp.md) | ❓ | ❓ | ❓ | The MCP SDK supports network connections over streamable HT… |
 | [signet](catalog/rubygems/signet.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
@@ -360,6 +360,8 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Bun](catalog/runtime/bun.md) | ✅ | ✅ | ❓ | Check the TLS handshake independently of Bun’s WebCrypto me… |
 | [Google Chrome](catalog/tool/chrome.md) | ✅ | ✅ | 🔶 | Check the TLS group separately from the browser’s certifica… |
 | [GnuTLS](catalog/tool/gnutls.md) | 🔶 | 🔶 | 🔶 | Check the distribution build and effective priority string. |
+| [libsignal](catalog/tool/libsignal.md) | ✅ | ✅ | ❌ | libsignal sets up Signal Protocol sessions with PQXDH and r… |
+| [NSS](catalog/tool/nss.md) | ✅ | ✅ | 🔶 | Check NSS defaults separately from Firefox preferences. |
 | [OpenSSL 3.0 TLS](catalog/tool/openssl-3-0.md) | ❌ | ❌ | ❌ | OpenSSL 3.0 offers X25519, P-256, X448, P-521, P-384 and fi… |
 | [Tokio Rustls with ring](catalog/tool/tokio-rustls-ring.md) | ❓ | ❓ | ❓ | The Tokio Rustls ring feature enables the ring provider in … |
 | [github.com/streadway/amqp](catalog/go/github.com/streadway/amqp.md) | ❓ | ❓ | ❓ | AMQP 0.9.1 client; AMQPS TLS via crypto/tls. |
@@ -394,7 +396,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [jsonwebtoken &#40;Rust crate&#41;](catalog/crates/jsonwebtoken.md) | ❌ | ➖ | ❌ | Check JWT signing and verification where this dependency is… |
 | [k256](catalog/crates/k256.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [oqs](catalog/crates/oqs.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
-| [pqcrypto-mldsa](catalog/crates/pqcrypto-mldsa.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 
 <!-- END GENERATED: infrastructure -->
 
@@ -652,7 +653,7 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 - [Runtimes](docs/catalog/runtime.md) · 11
 - [Rust &#40;crates.io&#41;](docs/catalog/crates.md) · 242
 - [Servers](docs/catalog/server.md) · 16
-- [Tools and libraries](docs/catalog/tool.md) · 63
+- [Tools and libraries](docs/catalog/tool.md) · 64
 - [VPNs](docs/catalog/vpn.md) · 12
 - [Websites](docs/catalog/web.md) · 1
 

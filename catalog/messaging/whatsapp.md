@@ -45,7 +45,7 @@ signatures:
       published: "2026-10-30"
       accessed: "2026-12-03"
       quote: "signed by the Identity Key"
-summary: "For message confidentiality use WhatsApp’s published session setup, independently of Meta edge TLS."
+summary: "WhatsApp’s published end-to-end session setup uses classical Curve25519 key agreement only. The October 30, 2026 white paper (version 10) describes no post-quantum key exchange."
 last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: messaging
@@ -107,4 +107,6 @@ scopes:
     requirements: []
 ---
 
-For message confidentiality use WhatsApp’s published session setup, independently of Meta edge TLS.
+WhatsApp’s published end-to-end session setup uses classical Curve25519 key agreement only. The October 30, 2026 white paper (version 10) describes no post-quantum key exchange.
+
+This assessment covers the end-to-end message session described in WhatsApp’s white paper. WhatsApp builds on the Signal Protocol, but its documentation does not describe Signal’s PQXDH or SPQR upgrades. The TLS connection to Meta’s servers is a separate question.

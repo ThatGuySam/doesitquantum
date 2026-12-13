@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: null
   algorithm: "PQXDH; Triple Ratchet with SPQR (ML-KEM Braid)"
-  note: "PQXDH adds a post-quantum KEM to initial key agreement. The later Triple Ratchet combines the classical Double Ratchet with SPQR for ongoing hybrid rekeying. Earlier catalog scope and release details include PQXDH."
+  note: "PQXDH adds a post-quantum KEM to initial key agreement. The later Triple Ratchet combines the classical Double Ratchet with SPQR for ongoing hybrid rekeying. Signal’s own implementation, libsignal, has required the SPQR ratchet for new sessions since 0.92.0; see the libsignal entry."
   sources:
     - url: "https://signal.org/docs/specifications/pqxdh/"
       title: "The PQXDH Key Agreement Protocol"
@@ -45,7 +45,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Authentication in PQXDH is not quantum-secure."
-summary: "PQXDH protects session setup. The later Triple Ratchet adds ongoing hybrid rekeying."
+summary: "PQXDH adds post-quantum protection to the session’s initial key agreement, not to authentication. The later Triple Ratchet adds ongoing hybrid rekeying."
 last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
@@ -148,7 +148,7 @@ dependencies:
     source: https://signal.org/docs/specifications/pqxdh/
 ---
 
-PQXDH protects session setup. The later Triple Ratchet adds ongoing hybrid rekeying.
+PQXDH adds post-quantum protection to the session’s initial key agreement, not to authentication. The later Triple Ratchet adds ongoing hybrid rekeying.
 
 This entry describes the upstream protocol revisions. Applications using the Signal Protocol must implement the relevant revision to get its protections.
 

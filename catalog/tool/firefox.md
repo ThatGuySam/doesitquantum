@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: "132 (desktop, final ML-KEM)"
   algorithm: "X25519MLKEM768"
-  note: "inherits from: nss; 131 stable disabled the draft preference, 132 enables desktop final ML-KEM, 135 enables desktop HTTP/3 and 145 enables Android."
+  note: "Firefox turns the group on through its own preference and uses its bundled NSS for TLS. 131 stable still had the preference on only in Nightly builds; 132 enables it on desktop, 135 enables desktop HTTP/3 and 145 enables Android. Firefox for iOS is not covered. The connection is hybrid only when the website also supports it. This describes the HTTPS connection between Firefox and the website, which stays hybrid inside a VPN. The VPN tunnel itself is a separate connection, and its key exchange depends on the VPN software and service."
   sources:
     - url: "https://www.firefox.com/en-US/firefox/132.0/releasenotes/"
       title: "Firefox 132.0, See All New Features, Updates and Fixes"
@@ -53,7 +53,7 @@ signatures:
   status: pq-opt-in
   since_version: "162"
   algorithm: ML-DSA
-  note: Mozilla documents post-quantum TLS authentication for deployments with private trust infrastructure. The public Web PKI remains a separate migration.
+  note: Firefox 162 includes ML-DSA certificate support for private certificate authorities. It is off by default in release builds and needs the security.tls.enable_mldsa preference. The public Web PKI remains a separate migration.
   sources:
     - id: firefox-private
       url: https://blog.mozilla.org/en/mozilla/post-quantum-transition/
@@ -67,10 +67,17 @@ signatures:
       published: null
       quote: Support ML-DSA certificates
       accessed: 2026-12-10
+    - id: firefox-162-mldsa-pref
+      url: https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_162_0_RELEASE/modules/libpref/init/StaticPrefList.yaml
+      title: Firefox 162.0 · modules/libpref/init/StaticPrefList.yaml
+      published: null
+      quote: 'security.tls.enable_mldsa type: RelaxedAtomicBool value: @IS_NIGHTLY_BUILD@'
+      accessed: 2026-12-13
   requires:
     - private-pki
-summary: "Check the Firefox version, platform and transport."
-last_verified: 2026-12-10
+    - flag
+summary: "Firefox offers hybrid post-quantum key exchange for HTTPS by default: on desktop since 132, over HTTP/3 since 135 and on Android since 145. Websites still prove their identity with classical certificates. Since 162, Firefox can accept ML-DSA certificates from a private certificate authority once the security.tls.enable_mldsa preference is turned on. That preference is off by default in release builds."
+last_verified: 2026-12-13
 confidence: "primary"
 statement_hosts:
   - blog.mozilla.org
@@ -133,6 +140,18 @@ scope_sources:
     published: null
     accessed: '2026-12-03'
     quote: will call into NSS for security functionality
+  - id: nss-tag-132
+    url: https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_132_0_RELEASE/security/nss/TAG-INFO
+    title: Firefox 132.0 · security/nss/TAG-INFO
+    quote: NSS_3_105_RTM
+    published: null
+    accessed: 2026-12-13
+  - id: no-public-pq-ca
+    url: https://blog.mozilla.org/en/mozilla/post-quantum-transition/
+    title: Accelerating our post-quantum transition
+    quote: As yet, there are no publicly trusted post-quantum certificate authorities.
+    published: 2026-12-03
+    accessed: 2026-12-13
 scopes:
   - id: outbound-https
     label: Outbound HTTPS
@@ -156,8 +175,24 @@ scopes:
         note: Firefox’s tagged desktop preference enables hybrid TLS 1.3 key exchange. HTTP/3 and Android have separate rollout thresholds.
         since_version: '132'
         algorithm: X25519MLKEM768
+      - role: client
+        capability: signatures
+        status: pq-opt-in
+        basis: primary
+        source_refs:
+          - firefox-private
+          - no-public-pq-ca
+          - firefox-162-mldsa-pref
+        note: Public websites still present classical certificates, because no publicly trusted certificate authority issues post-quantum ones yet. Firefox 162 can accept ML-DSA certificates from a private certificate authority once security.tls.enable_mldsa is turned on. The preference is off by default in release builds.
+        since_version: '162'
+        algorithm: ML-DSA
     dependency_review:
-      key_exchange: partial
+      key_exchange:
+        status: complete
+        note: Firefox 132 bundles NSS 3.105, which supplies the hybrid TLS group that the Firefox preference turns on.
+        source_refs:
+          - browser-tls-provider
+          - nss-tag-132
       signatures: unreviewed
     requirements:
       - id: requirement-1
@@ -172,8 +207,12 @@ scopes:
           - browser-tls-provider
         selection: selected
         evaluation:
-          status: unresolved
-          note: Firefox routes TLS via NSS. Firefox’s release preferences and bundled NSS build determine the offer.
+          status: met
+          bound_version: 3.105 in Firefox 132
+          note: Firefox 132 bundles NSS 3.105, whose TLS library supports mlkem768x25519. The Firefox preference decides whether it is offered.
+          source_refs:
+            - nss-tag-132
+            - tool/nss#key-exchange-1
 distributions:
   - platform: windows
     store: microsoft-store
@@ -188,9 +227,16 @@ distributions:
     id: firefox-linux
     url: https://www.firefox.com/en-US/download/all/
 registry: microsoft-store/9NZVDKPMR9RD
+dependencies:
+  - target: tool/nss
+    constraint: Bundled NSS (3.105 in Firefox 132)
+    usage: runtime
+    basis: bundled-observed
+    phase: runtime
+    source: https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_132_0_RELEASE/security/nss/TAG-INFO
 ---
 
-Check the Firefox version, platform and transport.
+Firefox offers hybrid post-quantum key exchange for HTTPS by default: on desktop since 132, over HTTP/3 since 135 and on Android since 145. Websites still prove their identity with classical certificates. Since 162, Firefox can accept ML-DSA certificates from a private certificate authority once the security.tls.enable_mldsa preference is turned on. That preference is off by default in release builds.
 
 ## Official statements
 
