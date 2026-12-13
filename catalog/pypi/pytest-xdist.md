@@ -2,9 +2,9 @@
 schema_version: 3
 description: pytest xdist plugin for distributed testing, most importantly across multiple CPUs.
 description_source: https://pypi.org/pypi/pytest-xdist/json
-latest_known_version: 3.8.0
+latest_known_version: 3.9.0
 latest_known_version_source: https://pypi.org/pypi/pytest-xdist/json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-09
 applicability:
   value: applicable

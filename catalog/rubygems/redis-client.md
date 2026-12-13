@@ -2,9 +2,9 @@
 schema_version: 3
 description: Simple low-level client for Redis 6+.
 description_source: https://rubygems.org/api/v1/gems/redis-client.json
-latest_known_version: 0.31.0
+latest_known_version: 0.32.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/redis-client.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-11
 applicability:
   value: applicable

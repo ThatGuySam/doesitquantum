@@ -2,9 +2,9 @@
 schema_version: 3
 description: Tonic implements gRPC over HTTP/2 in Rust.
 description_source: https://crates.io/api/v1/crates/tonic
-latest_known_version: 0.14.9
-latest_known_version_source: https://crates.io/api/v1/crates/tonic
-latest_known_version_checked: 2026-12-04
+latest_known_version: 0.14.10
+latest_known_version_source: https://index.crates.io/to/ni/tonic
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-04
 applicability:
   value: applicable

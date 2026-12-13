@@ -2,9 +2,9 @@
 schema_version: 3
 description: The io-endpoint Ruby gem uses Ruby OpenSSL for its SSL endpoint sockets.
 description_source: https://raw.githubusercontent.com/socketry/io-endpoint/main/lib/io/endpoint/ssl_endpoint.rb
-latest_known_version: null
-latest_known_version_source: null
-latest_known_version_checked: null
+latest_known_version: 0.19.0
+latest_known_version_source: https://rubygems.org/api/v1/gems/io-endpoint.json
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-10
 applicability:
   value: applicable

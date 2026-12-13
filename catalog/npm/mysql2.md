@@ -2,9 +2,9 @@
 schema_version: 3
 description: Fast mysql driver.
 description_source: https://registry.npmjs.org/mysql2/latest
-latest_known_version: 3.26.5
+latest_known_version: 3.26.6
 latest_known_version_source: https://registry.npmjs.org/mysql2/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-11
 applicability:
   value: applicable

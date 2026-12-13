@@ -2,9 +2,9 @@
 schema_version: 3
 description: Socket2 provides a Rust API for creating and configuring network sockets.
 description_source: https://crates.io/api/v1/crates/socket2
-latest_known_version: 0.6.5
-latest_known_version_source: https://crates.io/api/v1/crates/socket2
-latest_known_version_checked: 2026-12-04
+latest_known_version: 0.6.7
+latest_known_version_source: https://index.crates.io/so/ck/socket2
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-04
 applicability:
   value: applicable

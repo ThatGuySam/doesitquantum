@@ -2,9 +2,9 @@
 schema_version: 3
 description: Core primitives for application-level tracing.
 description_source: https://crates.io/api/v1/crates/tracing-core
-latest_known_version: 0.1.36
-latest_known_version_source: https://crates.io/api/v1/crates/tracing-core
-latest_known_version_checked: 2026-12-04
+latest_known_version: 0.1.37
+latest_known_version_source: https://index.crates.io/tr/ac/tracing-core
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: Client library to download and publish models, datasets and other repos on the huggingface.co hub.
 description_source: https://pypi.org/pypi/huggingface-hub/json
-latest_known_version: 2.6.0
+latest_known_version: 2.7.0
 latest_known_version_source: https://pypi.org/pypi/huggingface-hub/json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-09
 applicability:
   value: applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: This Go package provides bindings to the liboqs cryptography library.
 description_source: https://github.com/open-quantum-safe/liboqs-go
-latest_known_version: v0.16.0
+latest_known_version: v0.17.0
 latest_known_version_source: https://proxy.golang.org/github.com/open-quantum-safe/liboqs-go/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-03
 applicability:
   value: applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: Lightweight non-blocking I/O.
 description_source: https://crates.io/api/v1/crates/mio
-latest_known_version: 1.2.5
-latest_known_version_source: https://crates.io/api/v1/crates/mio
-latest_known_version_checked: 2026-12-04
+latest_known_version: 1.2.6
+latest_known_version_source: https://index.crates.io/3/m/mio
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-04
 applicability:
   value: applicable

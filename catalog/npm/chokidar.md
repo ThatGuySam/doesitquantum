@@ -2,9 +2,9 @@
 schema_version: 3
 description: Minimal and efficient cross-platform file watching library.
 description_source: https://registry.npmjs.org/chokidar/latest
-latest_known_version: 6.0.0
+latest_known_version: 6.0.1
 latest_known_version_source: https://registry.npmjs.org/chokidar/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

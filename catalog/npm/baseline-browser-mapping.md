@@ -2,9 +2,9 @@
 schema_version: 3
 description: A library for obtaining browser versions with their maximum supported Baseline feature set and Widely Available status.
 description_source: https://registry.npmjs.org/baseline-browser-mapping/latest
-latest_known_version: 2.11.43
+latest_known_version: 2.11.44
 latest_known_version_source: https://registry.npmjs.org/baseline-browser-mapping/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

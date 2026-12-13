@@ -2,9 +2,9 @@
 schema_version: 3
 description: Traefik is a reverse proxy and load balancer for applications.
 description_source: https://github.com/traefik/traefik
-latest_known_version: v3.8.1
+latest_known_version: v3.8.2
 latest_known_version_source: https://github.com/traefik/traefik/releases.atom
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-03
 applicability:
   value: applicable

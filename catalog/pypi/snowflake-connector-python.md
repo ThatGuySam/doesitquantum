@@ -2,9 +2,9 @@
 schema_version: 3
 description: Snowflake DB driver for Python.
 description_source: https://pypi.org/pypi/snowflake-connector-python/json
-latest_known_version: 5.3.0
+latest_known_version: 5.4.0
 latest_known_version_source: https://pypi.org/pypi/snowflake-connector-python/json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-11
 applicability:
   value: applicable

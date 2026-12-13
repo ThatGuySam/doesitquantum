@@ -2,9 +2,9 @@
 schema_version: 3
 description: SSE plugin for Starlette.
 description_source: https://pypi.org/pypi/sse-starlette/json
-latest_known_version: 3.7.1
+latest_known_version: 3.7.2
 latest_known_version_source: https://pypi.org/pypi/sse-starlette/json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-09
 applicability:
   value: applicable

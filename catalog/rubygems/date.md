@@ -2,9 +2,9 @@
 schema_version: 3
 description: The official date library for Ruby.
 description_source: https://rubygems.org/api/v1/gems/date.json
-latest_known_version: 3.6.0
+latest_known_version: 3.7.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/date.json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

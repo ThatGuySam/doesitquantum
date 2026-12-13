@@ -2,9 +2,9 @@
 schema_version: 3
 description: The Smithy Node HTTP handler uses the Node HTTPS request API for HTTPS.
 description_source: https://raw.githubusercontent.com/smithy-lang/smithy-typescript/main/packages/node-http-handler/src/node-http-handler.ts
-latest_known_version: null
-latest_known_version_source: null
-latest_known_version_checked: null
+latest_known_version: 4.14.2
+latest_known_version_source: https://registry.npmjs.org/%40smithy%2Fnode-http-handler/latest
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-10
 applicability:
   value: applicable

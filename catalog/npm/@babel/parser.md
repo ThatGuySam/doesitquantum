@@ -2,9 +2,9 @@
 schema_version: 3
 description: A JavaScript parser.
 description_source: https://registry.npmjs.org/@babel%2Fparser/latest
-latest_known_version: 8.1.6
+latest_known_version: 8.1.7
 latest_known_version_source: https://registry.npmjs.org/%40babel%2Fparser/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

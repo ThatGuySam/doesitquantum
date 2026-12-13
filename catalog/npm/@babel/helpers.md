@@ -2,9 +2,9 @@
 schema_version: 3
 description: Collection of helper functions used by Babel transforms.
 description_source: https://registry.npmjs.org/%40babel%2Fhelpers/latest
-latest_known_version: 8.1.5
+latest_known_version: 8.1.7
 latest_known_version_source: https://registry.npmjs.org/%40babel%2Fhelpers/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

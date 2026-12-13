@@ -2,9 +2,9 @@
 schema_version: 3
 description: Tool for transforming styles with JS plugins.
 description_source: https://registry.npmjs.org/postcss/latest
-latest_known_version: 8.5.34
+latest_known_version: 8.5.35
 latest_known_version_source: https://registry.npmjs.org/postcss/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

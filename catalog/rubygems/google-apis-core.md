@@ -2,9 +2,9 @@
 schema_version: 3
 description: Common utility and base classes for legacy Google REST clients.
 description_source: https://rubygems.org/api/v1/gems/google-apis-core.json
-latest_known_version: 1.4.2
+latest_known_version: 1.4.4
 latest_known_version_source: https://rubygems.org/api/v1/gems/google-apis-core.json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-09
 applicability:
   value: applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: URI is a module providing classes to handle Uniform Resource Identifiers.
 description_source: https://rubygems.org/api/v1/gems/uri.json
-latest_known_version: 1.1.2
+latest_known_version: 1.1.3
 latest_known_version_source: https://rubygems.org/api/v1/gems/uri.json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

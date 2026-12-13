@@ -2,9 +2,9 @@
 schema_version: 3
 description: Google BigQuery API client library.
 description_source: https://pypi.org/pypi/google-cloud-bigquery/json
-latest_known_version: 3.47.1
+latest_known_version: 3.47.2
 latest_known_version_source: https://pypi.org/pypi/google-cloud-bigquery/json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-09
 applicability:
   value: applicable

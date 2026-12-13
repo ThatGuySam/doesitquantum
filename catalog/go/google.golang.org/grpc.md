@@ -2,9 +2,9 @@
 schema_version: 3
 description: Package grpc implements an RPC system called gRPC.
 description_source: https://pkg.go.dev/google.golang.org/grpc
-latest_known_version: v1.85.1
+latest_known_version: v1.86.0
 latest_known_version_source: https://proxy.golang.org/google.golang.org/grpc/@latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-03
 applicability:
   value: applicable

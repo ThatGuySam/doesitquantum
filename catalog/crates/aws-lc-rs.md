@@ -2,9 +2,9 @@
 schema_version: 3
 description: Aws-lc-rs is a cryptographic library using AWS-LC for its cryptographic operations.
 description_source: https://crates.io/api/v1/crates/aws-lc-rs
-latest_known_version: 1.19.0
-latest_known_version_source: https://crates.io/api/v1/crates/aws-lc-rs
-latest_known_version_checked: 2026-12-04
+latest_known_version: 1.20.0
+latest_known_version_source: https://index.crates.io/aw/s-/aws-lc-rs
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-03
 applicability:
   value: applicable

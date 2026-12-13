@@ -2,9 +2,9 @@
 schema_version: 3
 description: Procedural macro attributes for automatically instrumenting functions.
 description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
-latest_known_version: 0.1.31
+latest_known_version: 0.1.32
 latest_known_version_source: https://index.crates.io/tr/ac/tracing-attributes
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

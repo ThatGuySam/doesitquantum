@@ -2,9 +2,9 @@
 schema_version: 3
 description: TypeScript definitions for node.
 description_source: https://registry.npmjs.org/@types%2Fnode/latest
-latest_known_version: 26.6.11
-latest_known_version_source: https://registry.npmjs.org/@types%2Fnode/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version: 26.6.12
+latest_known_version_source: https://registry.npmjs.org/%40types%2Fnode/latest
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

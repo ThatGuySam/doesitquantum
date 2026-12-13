@@ -2,9 +2,9 @@
 schema_version: 3
 description: Python interpreter discovery.
 description_source: https://pypi.org/pypi/python-discovery/json
-latest_known_version: 1.9.11
+latest_known_version: 1.9.12
 latest_known_version_source: https://pypi.org/pypi/python-discovery/json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

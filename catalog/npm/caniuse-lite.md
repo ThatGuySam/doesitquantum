@@ -2,9 +2,9 @@
 schema_version: 3
 description: A smaller version of caniuse-db, with only the essentials!
 description_source: https://registry.npmjs.org/caniuse-lite/latest
-latest_known_version: 1.0.30001832
+latest_known_version: 1.0.30001833
 latest_known_version_source: https://registry.npmjs.org/caniuse-lite/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

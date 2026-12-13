@@ -2,9 +2,9 @@
 schema_version: 3
 description: Internationalized Domain Names in Applications (IDNA).
 description_source: https://pypi.org/pypi/idna/json
-latest_known_version: "3.21"
+latest_known_version: "3.22"
 latest_known_version_source: https://pypi.org/pypi/idna/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

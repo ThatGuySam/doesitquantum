@@ -2,9 +2,9 @@
 schema_version: 3
 description: A non-cryptographic hash function using AES-NI for high performance.
 description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
-latest_known_version: 0.8.16
+latest_known_version: 0.8.17
 latest_known_version_source: https://index.crates.io/ah/as/ahash
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

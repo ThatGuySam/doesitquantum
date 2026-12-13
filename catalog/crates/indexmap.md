@@ -2,9 +2,9 @@
 schema_version: 3
 description: A hash table with consistent order and fast iteration.
 description_source: https://crates.io/api/v1/crates/indexmap
-latest_known_version: 2.14.2
-latest_known_version_source: https://crates.io/api/v1/crates/indexmap
-latest_known_version_checked: 2026-12-04
+latest_known_version: 2.15.0
+latest_known_version_source: https://index.crates.io/in/de/indexmap
+latest_known_version_checked: 2026-12-13
 status_changed: 2026-12-04
 applicability:
   value: not-applicable
