@@ -153,3 +153,18 @@ test("rejects @latest when the versioned Go manifest declares a successor module
   expect(result.changes).toEqual([])
   expect(result.errors).toMatchObject([{ url: manifest, message: "Manifest does not match the requested Go module" }])
 })
+
+test("bounds large PyPI project histories while preserving release validation", async () => {
+  const fixture = entries.pypi
+  const catalog = [item("pypi", fixture.name, "0.0.0")]
+  const run = (length: number) => updateVersions({ date, catalog }, {
+    now: () => Date.parse(fixture.retrieved_at),
+    fetch: async () => new Response(fixture.body.padEnd(length)),
+  })
+  const valid = await run(4_000_001)
+  expect(valid.errors).toEqual([])
+  expect(valid.changes[0]).toMatchObject({ fields: { latest_known_version: versions.pypi } })
+  const oversized = await run(16_000_001)
+  expect(oversized.errors[0]?.message).toContain("exceeds 16000000 bytes")
+  expect(oversized.changes).toEqual([])
+})

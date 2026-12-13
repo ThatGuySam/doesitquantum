@@ -20,6 +20,9 @@ export const pypiLatest: ReleaseSource = (client, name) => client.get(
     }
     return candidate
   },
+  // Project JSON includes every historical wheel. Keep the larger ceiling
+  // confined to this endpoint. Individual releases use the default limit.
+  "application/json", undefined, 16_000_000,
 )
 
 export const pypiDependencies: DependencySource = (client, name, version) => {

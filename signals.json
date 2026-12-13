@@ -139,7 +139,7 @@
   {
     "id": "caddy-releases",
     "kind": "github-releases",
-    "url": "https://api.github.com/repos/caddyserver/caddy/releases",
+    "url": "https://api.github.com/repos/caddyserver/caddy/releases?per_page=5",
     "entries": [
       "server/caddy"
     ],
@@ -319,7 +319,7 @@
   {
     "id": "gcp-kms-release-notes",
     "kind": "feed",
-    "url": "https://cloud.google.com/feeds/kms-release-notes.xml",
+    "url": "https://docs.cloud.google.com/feeds/kms-release-notes.xml",
     "entries": [
       "cloud/gcp-kms-kem"
     ],
@@ -334,7 +334,7 @@
   {
     "id": "gcp-kms-signature-release-notes",
     "kind": "feed",
-    "url": "https://cloud.google.com/feeds/kms-release-notes.xml",
+    "url": "https://docs.cloud.google.com/feeds/kms-release-notes.xml",
     "entries": [
       "cloud/gcp-kms-sign"
     ],
@@ -349,7 +349,7 @@
   {
     "id": "gcp-lb-release-notes",
     "kind": "feed",
-    "url": "https://cloud.google.com/feeds/cloud-load-balancing-release-notes.xml",
+    "url": "https://docs.cloud.google.com/static/feeds/cloudloadbalancing-release-notes.xml",
     "entries": [
       "cloud/gcp-lb",
       "cloud/gcp-cdn"
@@ -365,7 +365,7 @@
   {
     "id": "gcp-sdk-release-notes",
     "kind": "feed",
-    "url": "https://cloud.google.com/feeds/gcloud-release-notes.xml",
+    "url": "https://docs.cloud.google.com/feeds/gcloud-release-notes.xml",
     "entries": [
       "cloud/gcp-cli",
       "cloud/gcp-vpn"
@@ -381,7 +381,7 @@
   {
     "id": "gcp-sql-release-notes",
     "kind": "feed",
-    "url": "https://cloud.google.com/feeds/cloud-sql-release-notes.xml",
+    "url": "https://docs.cloud.google.com/feeds/cloud-sql-release-notes.xml",
     "entries": [
       "cloud/gcp-db"
     ],
@@ -396,7 +396,7 @@
   {
     "id": "github-changelog",
     "kind": "feed",
-    "url": "https://github.blog/changelog/feed/",
+    "url": "https://blog.github.com/changelog/feed/",
     "entries": [
       "cloud/github-https"
     ],
@@ -420,7 +420,7 @@
     "cadence_days": 1,
     "extract": {
       "type": "regex",
-      "expr": "(?<![\\s\\S])[\\s\\S]*?^\\* (Noteworthy changes in version [\\d.]+ \\(\\d{4}-\\d{2}-\\d{2}\\))"
+      "expr": "(?<![\\s\\S])[\\s\\S]*?^(?:\\* )?(Noteworthy changes in version [\\d.]+ \\(\\d{4}-\\d{2}-\\d{2}\\))"
     }
   },
   {
@@ -718,7 +718,7 @@
     "cadence_days": 1,
     "extract": {
       "type": "regex",
-      "expr": "(?<![\\s\\S])[\\s\\S]*?<h3[^>]*>\\s*(Tomcat 11\\.0\\.\\d+[^<]*)"
+      "expr": "(?<![\\s\\S])[\\s\\S]*?<h3[^>]*>\\s*<span[^>]*>\\d{4}-\\d{2}-\\d{2}</span>\\s*(Tomcat 11\\.0\\.\\d+[^<]*)"
     }
   },
   {

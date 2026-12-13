@@ -2,6 +2,7 @@ import { expect, test } from "bun:test"
 import type { Entry } from "../../../scripts/schema"
 import { parseSignals, updateSignals } from "../src/core"
 import type { CatalogInput } from "../src/core/types"
+import { scalarSignal } from "../src/core/signal-extract"
 import { revocation } from "../src/core/revoke"
 
 const DAY = 86_400_000
@@ -99,4 +100,17 @@ test("scans declared setup even when no vendor source is due", async () => {
   expect(change).toMatchObject({ op: "revoke", rule: "requires-declared", capability: "key_exchange" })
   expect(change?.op === "revoke" && revocation(change, entry, "2026-12-09", [])?.changelog)
     .toMatchObject({ from: "pq-default", to: "pq-opt-in" })
+})
+
+test("reads prefixed ChromeStatus data and skips undated or unreleased headings", async () => {
+  const signals = parseSignals(await Bun.file(new URL("../../../signals.json", import.meta.url)).text())
+  const find = (id: string) => signals.find((signal) => signal.id === id)!
+  const chrome = find("chromestatus-5174590524489728")
+  const body = ")]}'\n" + JSON.stringify({ stages: [1] })
+  expect(scalarSignal(body, 200, chrome)).toBe("[1]")
+  expect(() => scalarSignal(body, 200, { ...chrome, url: base })).toThrow()
+  const news = "Noteworthy changes in version 3 (unreleased)\nNoteworthy changes in version 2 (2026-10-10)"
+  expect(scalarSignal(news, 200, find("gnupg-release-notes"))).toContain("version 2")
+  const html = "<h3><span></span> Tomcat 11.0.30</h3><h3><span>2026-11-13</span> Tomcat 11.0.29</h3>"
+  expect(scalarSignal(html, 200, find("tomcat-release-notes"))).toContain("11.0.29")
 })

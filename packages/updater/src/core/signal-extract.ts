@@ -76,7 +76,7 @@ function jsonPath(value: unknown, path: string): unknown {
   }, value)
 }
 
-export function scalarSignal(body: string, status: number, { extract }: Signal): string {
+export function scalarSignal(body: string, status: number, { extract, url }: Signal): string {
   if (extract.type === "status") {
     if (status !== 200 && status !== 404) throw new Error("Expected HTTP 200 or 404")
     return String(status)
@@ -87,7 +87,9 @@ export function scalarSignal(body: string, status: number, { extract }: Signal):
     return normalizeQuoteText(matches[0][1])
   }
   const [path, filter, argument] = extract.expr.split("|")
-  const selected = jsonPath(JSON.parse(body), path!)
+  // ChromeStatus prefixes its feature JSON with an anti-XSSI line.
+  const json = url.startsWith("https://chromestatus.com/api/") ? body.replace(/^\)\]\}'\r?\n/, "") : body
+  const selected = jsonPath(JSON.parse(json), path!)
   if (filter === "flag") {
     const matches = Array.isArray(selected) ? selected.filter((item) => isRecord(item) && item.key === argument) : []
     const value = matches.length === 1 ? matches[0].value : undefined
