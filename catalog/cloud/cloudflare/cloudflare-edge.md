@@ -45,7 +45,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Signatures 📝 Planned via Merkle Tree Certificates"
-summary: "Use a modern TLS 1.3 client on a proxied hostname."
+summary: "Cloudflare’s edge uses X25519MLKEM768 by default with TLS 1.3 clients that offer it. Certificates are still classical. Cloudflare plans post-quantum authentication through Merkle Tree Certificates, with the first expected in early 2027."
 last_verified: "2026-12-09"
 confidence: "primary"
 responsibility: "provider-managed"
@@ -105,7 +105,7 @@ scopes:
     requirements: []
 ---
 
-Use a modern TLS 1.3 client on a proxied hostname.
+Cloudflare’s edge uses X25519MLKEM768 by default with TLS 1.3 clients that offer it. Certificates are still classical. Cloudflare plans post-quantum authentication through Merkle Tree Certificates, with the first expected in early 2027.
 
 ## Official statements
 

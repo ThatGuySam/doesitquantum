@@ -105,6 +105,12 @@ scope_sources:
     quote: For a TLS 1.3 server, the groups determine the selected group, but selection is more complex.
     published: null
     accessed: 2026-12-03
+  - id: default-group-list-35
+    url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/CHANGES.md
+    title: OpenSSL 3.5.0 · CHANGES.md
+    quote: "The default TLS group list setting is now set to:"
+    published: null
+    accessed: 2026-12-13
 scopes:
   - id: default-tls-groups
     label: Default TLS groups
@@ -131,12 +137,13 @@ scopes:
         algorithm: X25519MLKEM768
       - role: server
         capability: key_exchange
-        status: needs-info
+        status: pq-default
         basis: primary
         source_refs:
           - server-group-selection
           - mlkem-since
-        note: The group is available. Actual selection depends on the client offer, the server’s group settings and the negotiated path.
+          - default-group-list-35
+        note: With the built-in group list, X25519MLKEM768 is alone in the first tuple, so the server selects it whenever the client offers it. A client that does not offer it gets a classical group.
         since_version: "3.5"
         algorithm: X25519MLKEM768
     dependency_review:

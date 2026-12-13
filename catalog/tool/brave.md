@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: null
   algorithm: "X25519MLKEM768"
-  note: "inherits from: chromium 131 on desktop; 1.73.86 was a prerelease, 1.73.89 is a verified stable build with Chromium 131; threshold inferred from engine."
+  note: "Desktop. Brave says it uses upstream Chromium’s TLS implementation unmodified on all platforms except iOS. 1.73.89 is the first stable build on Chromium 131, which turns hybrid ML-KEM on by default for desktop; 1.73.86 was a prerelease. On iOS the operating system handles TLS."
   sources:
     - url: "https://api.github.com/repos/brave/brave-browser/releases/tags/v1.73.89"
       title: "api.github.com/repos/brave/brave-browser/releases/tags/v1.73.89"
@@ -38,7 +38,7 @@ signatures:
   status: pq-opt-in
   since_version: null
   algorithm: ML-DSA-44/65/87
-  note: Brave 1.101.63 uses Chromium 159.0.8154.59, whose TLS verifier advertises ML-DSA-44/65/87 without a browser flag. Using PQ server authentication requires an explicitly provisioned compatible ML-DSA server certificate and a chain trusted by the client. Classical signatures remain eligible. This covers non-iOS TLS. Brave documents that iOS delegates to Apple’s TLS stack, whose signature status is unverified.
+  note: Brave 1.101.63 uses Chromium 159.0.8154.59, whose TLS verifier advertises ML-DSA-44/65/87 without a browser flag. Using PQ server authentication requires an explicitly provisioned compatible ML-DSA server certificate and a chain to a trust anchor the user or administrator has installed; no publicly trusted ML-DSA certificates exist. Classical signatures remain eligible. This covers non-iOS TLS. Brave documents that iOS delegates to Apple’s TLS stack, whose signature status is unverified.
   sources:
     - url: https://github.com/brave/brave-browser/wiki/TLS-Policy
       title: Brave TLS policy
@@ -55,7 +55,7 @@ signatures:
       published: null
       accessed: 2026-12-11
       quote: SSL_SIGN_ML_DSA_44, SSL_SIGN_ML_DSA_65, SSL_SIGN_ML_DSA_87,
-summary: Brave desktop 1.73.89 bundles Chromium 131. Hybrid key exchange is inferred from Chromium’s default. Direct confirmation for that Brave build is missing. ML-DSA verification on 1.101.63 requires a compatible certificate.
+summary: Brave desktop offers hybrid X25519MLKEM768 key exchange by default since 1.73.89, because Brave uses Chromium’s TLS implementation unmodified and Chromium 131 turns it on for desktop. On iOS the operating system handles TLS. ML-DSA certificates work only with a privately installed trust anchor.
 last_verified: 2026-12-11
 confidence: "primary"
 headline_scope: outbound-https
@@ -90,12 +90,24 @@ scope_sources:
     published: null
     accessed: 2026-12-11
     quote: SSL_SIGN_ML_DSA_44, SSL_SIGN_ML_DSA_65, SSL_SIGN_ML_DSA_87,
+  - id: brave-upstream-tls
+    url: https://github.com/brave/brave-browser/wiki/TLS-Policy
+    title: Brave browser wiki · TLS Policy
+    published: null
+    accessed: 2026-12-13
+    quote: On all platforms except iOS, we currently use the upstream Chromium implementation unmodified.
+  - id: chromium-131-mlkem
+    url: https://chromium.googlesource.com/chromium/src/+/refs/tags/131.0.6778.69/net/base/features.cc?format=TEXT
+    title: Chromium 131.0.6778.69 · net/base/features.cc
+    published: null
+    accessed: 2026-12-13
+    quote: 'BASE_FEATURE(kUseMLKEM, "UseMLKEM", base::FEATURE_ENABLED_BY_DEFAULT);'
 scopes:
   - id: outbound-https
     label: Outbound HTTPS
     operation: tls
     plane: data
-    applies_when: Brave desktop 1.73.89 bundles Chromium 131. Hybrid key exchange is inferred from Chromium’s default. Direct confirmation for that Brave build is missing. ML-DSA verification on 1.101.63 requires a compatible certificate.
+    applies_when: Brave desktop 1.73.89 or later with default settings and a compatible TLS 1.3 peer.
     roles:
       - client
     role_coverage: complete
@@ -105,14 +117,15 @@ scopes:
     claims:
       - role: client
         capability: key_exchange
-        status: needs-info
+        status: pq-default
         basis: primary
         source_refs:
           - brave-131-engine
-          - chrome-mlkem-offer
-        note: Brave documents its bundled Chromium 131. The cited key-share policy applies to Chrome. Brave’s own effective default for this build still needs direct evidence.
+          - brave-upstream-tls
+          - chromium-131-mlkem
+        note: Desktop only. Brave states it uses upstream Chromium’s TLS implementation unmodified, and Chromium 131.0.6778.69, bundled in Brave 1.73.89, turns hybrid ML-KEM on by default for desktop builds.
         since_version: 1.73.89
-        algorithm: null
+        algorithm: X25519MLKEM768
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -147,4 +160,4 @@ scopes:
     requirements: []
 ---
 
-Brave desktop 1.73.89 bundles Chromium 131. Hybrid key exchange is inferred from Chromium’s default. Direct confirmation for that Brave build is missing. ML-DSA verification on 1.101.63 requires a compatible certificate.
+Brave desktop offers hybrid X25519MLKEM768 key exchange by default since 1.73.89, because Brave uses Chromium’s TLS implementation unmodified and Chromium 131 turns it on for desktop. On iOS the operating system handles TLS. ML-DSA certificates work only with a privately installed trust anchor.

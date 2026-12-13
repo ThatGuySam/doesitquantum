@@ -21,6 +21,8 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-13 | [Chromium browser networking](catalog/tool/chromium.md) | Signatures | ❓ → 🔶 | Chromium 159 accepts ML-DSA signature schemes from servers; use needs a privately installed trust a… |
+| 2026-12-13 | [Chromium browser networking](catalog/tool/chromium.md) | Key exchange | ❓ → ✅ | Chromium&#39;s pinned source lists X25519MLKEM768 first in its default TLS groups; the ML-KEM group is … |
 | 2026-12-12 | [Secria VPN](catalog/vpn/secria-vpn.md) | Signatures | ❓ → ➖ | Signatures: unknown to not-applicable. The current Secria technical whitepaper specifies a WireGuar… |
 | 2026-12-12 | [IVPN &#40;WireGuard&#41;](catalog/vpn/ivpn.md) | Signatures | ❓ → ➖ | Signatures: unknown to not-applicable. IVPN documents WireGuard with an additional KEM-derived pres… |
 | 2026-12-12 | [IPsec / IKEv2](catalog/vpn/ikev2.md) | Signatures | ❓ → 🔶 | Signatures: unknown to pq-opt-in. strongSwan 6.2.0 ships ML-DSA IKEv2 authentication and composite … |
@@ -34,8 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-12 | [Git &#40;HTTPS transport&#41;](catalog/tool/git.md) | Key exchange | ❓ → 🔶 | Key exchange: unknown to pq-opt-in. Git HTTPS can use a libcurl build backed by OpenSSL 3.5 or newe… |
 | 2026-12-12 | [Ente Photos &#40;album casting&#41;](catalog/tool/ente-cast.md) | Signatures | ❓ → ➖ | Signatures: unknown to not-applicable. The Cast pairing flow coordinates via a PIN and opens a seal… |
 | 2026-12-12 | [Brave Browser](catalog/tool/brave.md) | Signatures | ❓ → 🔶 | Signatures: unknown to pq-opt-in. Brave 1.101.63 uses Chromium 159.0.8154.59, whose TLS verifier ad… |
-| 2026-12-12 | [Envoy](catalog/server/envoy.md) | Signatures | ❓ → 🔶 | Signatures: unknown to pq-opt-in. Envoy 1.40.2 pins BoringSSL 0.20260929.0 for the ordinary build. |
-| 2026-12-12 | [Deno](catalog/runtime/deno.md) | Signatures | ❓ → 🔶 | Signatures: unknown to pq-opt-in. Deno installs AWS-LC at startup. |
 
 <!-- END GENERATED: recent -->
 
@@ -230,9 +230,9 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [npm make-fetch-happen](catalog/npm/make-fetch-happen.md) | ❓ | ❓ | ❓ | The make-fetch-happen library uses Minipass fetch for remot… |
 | [ecdsa &#40;Python package&#41;](catalog/pypi/ecdsa.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [Windows SMB 3.1.1 encryption](catalog/tool/windows-smb.md) | 🟠 | ➖ | ➖ | Windows SMB 3.1.1 supports AES-GCM encryption for network s… |
-| [WireGuard](catalog/vpn/wireguard.md) | ❌ | ❌ | ➖ | A securely provisioned 256-bit PSK supplements the stock Cu… |
+| [WireGuard](catalog/vpn/wireguard.md) | ❌ | ❌ | ➖ | WireGuard’s own key exchange &#40;Curve25519&#41; is not post-quant… |
 | [github.com/ethereum/go-ethereum](catalog/go/github.com/ethereum/go-ethereum.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [Chromium browser networking](catalog/tool/chromium.md) | ❓ | ❓ | ❓ | The Chromium network stack uses BoringSSL to handle TLS. |
+| [Chromium browser networking](catalog/tool/chromium.md) | ✅ | ✅ | 🔶 | Chromium offers hybrid X25519MLKEM768 key exchange by defau… |
 | [x-wing](catalog/crates/x-wing.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
 | [node &#40;Docker image&#41;](catalog/docker-images/node.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [Node XML Crypto](catalog/npm/xml-crypto.md) | ❌ | ➖ | ❌ | XML Crypto implements XML digital signatures for Node.js. |
@@ -242,7 +242,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Deno](catalog/runtime/deno.md) | ✅ | ✅ | 🔶 | Deno 2.9.9’s built-in TLS client prefers X25519MLKEM768 by … |
 | [Erlang/OTP &#40;TLS and SSH&#41;](catalog/runtime/erlang-otp.md) | ✅ | ✅ | 🔶 | OTP 29 prefers hybrid key exchange for TLS and SSH connecti… |
 | [Rust](catalog/runtime/rust.md) | ❌ | ❌ | ➖ | Inspect Cargo.lock and enabled features to identify which T… |
-| [Microsoft Edge](catalog/tool/edge.md) | ✅ | ✅ | ❓ | Microsoft Edge offers hybrid ML-KEM by default on supported… |
+| [Microsoft Edge](catalog/tool/edge.md) | ✅ | ✅ | ❓ | Microsoft Edge offers hybrid ML-KEM &#40;X25519MLKEM768&#41; key ex… |
 | [Electron application runtime](catalog/tool/electron.md) | ❓ | ❓ | ❓ | Electron uses Chromium networking for electron.net and rend… |
 | [Windows HTTP Services &#40;WinHTTP&#41;](catalog/tool/winhttp.md) | ❓ | ❓ | ❓ | WinHTTP is a Windows HTTP client API that uses the system S… |
 | [gunicorn](catalog/pypi/gunicorn.md) | ❓ | ❓ | ❓ | Gunicorn listens for HTTP requests and supports TLS through… |
@@ -358,7 +358,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [rbsecp256k1](catalog/rubygems/rbsecp256k1.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [ruby-saml](catalog/rubygems/ruby-saml.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [Bun](catalog/runtime/bun.md) | ✅ | ✅ | ❓ | Check the TLS handshake independently of Bun’s WebCrypto me… |
-| [Google Chrome](catalog/tool/chrome.md) | ✅ | ✅ | 🔶 | Check the TLS group separately from the browser’s certifica… |
+| [Google Chrome](catalog/tool/chrome.md) | ✅ | ✅ | 🔶 | Chrome offers hybrid X25519MLKEM768 key exchange by default… |
 | [GnuTLS](catalog/tool/gnutls.md) | 🔶 | 🔶 | 🔶 | Check the distribution build and effective priority string. |
 | [libsignal](catalog/tool/libsignal.md) | ✅ | ✅ | ❌ | libsignal sets up Signal Protocol sessions with PQXDH and r… |
 | [NSS](catalog/tool/nss.md) | ✅ | ✅ | 🔶 | Check NSS defaults separately from Firefox preferences. |
@@ -395,7 +395,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [fips204](catalog/crates/fips204.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [jsonwebtoken &#40;Rust crate&#41;](catalog/crates/jsonwebtoken.md) | ❌ | ➖ | ❌ | Check JWT signing and verification where this dependency is… |
 | [k256](catalog/crates/k256.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [oqs](catalog/crates/oqs.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
 
 <!-- END GENERATED: infrastructure -->
 

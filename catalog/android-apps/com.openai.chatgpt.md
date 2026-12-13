@@ -67,7 +67,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: OpenAI and Anthropic announced an accelerated systems migration.
+summary: "The app’s TLS stack has not been verified, so the status is inferred from Android’s system TLS default. OpenAI and Anthropic have separately announced an accelerated post-quantum migration of their own systems."
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://play.google.com/store/apps/details?id=com.openai.chatgpt&hl=en_US&gl=US
@@ -83,4 +83,4 @@ dependencies:
     scope: Android platform JSSE provider. The app's selected transport is unverified.
 ---
 
-OpenAI and Anthropic announced an accelerated systems migration.
+The app’s TLS stack has not been verified, so the status is inferred from Android’s system TLS default. OpenAI and Anthropic have separately announced an accelerated post-quantum migration of their own systems.

@@ -66,6 +66,12 @@ scope_sources:
     accessed: 2026-12-03
     quote: all IVPN apps provide quantum-resistant WireGuard connections enabled by default.
     id: key-exchange-1
+  - url: https://www.ivpn.net/knowledgebase/general/quantum-resistance-faq/
+    title: Quantum Resistance FAQ
+    published: null
+    accessed: 2026-12-13
+    quote: All WireGuard servers.
+    id: all-wireguard-servers
   - id: search-signatures-1
     url: https://www.ivpn.net/knowledgebase/general/quantum-resistance-faq/
     title: IVPN quantum resistance FAQ
@@ -104,13 +110,14 @@ scopes:
           - key-exchange-1
       - role: server
         capability: key_exchange
-        status: needs-info
-        note: The provider documents the apps’ default for connections to its relays. A separate fleet-wide relay rollout is not established.
+        status: pq-default
+        note: IVPN states that all of its WireGuard servers are quantum-resistant.
         basis: primary
         since_version: null
-        algorithm: null
+        algorithm: Kyber-1024 (mobile), Kyber-1024 + Classic McEliece (desktop)
         source_refs:
           - key-exchange-1
+          - all-wireguard-servers
       - role: client
         capability: signatures
         status: not-applicable

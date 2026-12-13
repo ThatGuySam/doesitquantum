@@ -2,7 +2,7 @@
 schema_version: 3
 description: Chrome is Google's web browser.
 description_source: https://www.google.com/chrome/
-latest_known_version: 160.0.8195.19
+latest_known_version: "159.0.8154.59"
 latest_known_version_source: https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json
 latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-09
@@ -62,7 +62,7 @@ signatures:
       quote: every MTC-based connection is backed by a traditional, trusted X.509 certificate during this experiment.
   requires:
     - private-pki
-summary: "Check the TLS group separately from the browser’s certificate trust policy."
+summary: "Chrome offers hybrid X25519MLKEM768 key exchange by default: desktop since 124 with draft Kyber, and ML-KEM since 131. ML-DSA certificates work from Chrome 150 only with a privately installed trust anchor, and public sites still use classical certificates."
 last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
@@ -185,7 +185,7 @@ dependencies:
     source: https://chromium.googlesource.com/chromium/src/+/refs/tags/131.0.6778.69/net/socket/ssl_client_socket_impl.cc?format=TEXT
 ---
 
-Check the TLS group separately from the browser’s certificate trust policy.
+Chrome offers hybrid X25519MLKEM768 key exchange by default: desktop since 124 with draft Kyber, and ML-KEM since 131. ML-DSA certificates work from Chrome 150 only with a privately installed trust anchor, and public sites still use classical certificates.
 
 ## Official statements
 

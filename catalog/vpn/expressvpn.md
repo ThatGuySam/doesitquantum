@@ -45,7 +45,7 @@ signatures:
       published: null
       accessed: 2026-12-11
       quote: so a plain `cargo build` uses wolfSSL.
-summary: "ExpressVPN uses hybrid key exchange for device-to-server tunnels made with its Lightway and WireGuard implementations."
+summary: "ExpressVPN’s Lightway and WireGuard implementations use hybrid ML-KEM key exchange by default. The app’s default protocol setting, Automatic, usually picks Lightway but can pick another protocol. OpenVPN and manual configurations have no post-quantum key exchange."
 last_verified: 2026-12-11
 confidence: "primary"
 statement_hosts:
@@ -103,7 +103,7 @@ scopes:
     requirements: []
 ---
 
-ExpressVPN uses hybrid key exchange for device-to-server tunnels made with its Lightway and WireGuard implementations.
+ExpressVPN’s Lightway and WireGuard implementations use hybrid ML-KEM key exchange by default. The app’s default protocol setting, Automatic, usually picks Lightway but can pick another protocol. OpenVPN and manual configurations have no post-quantum key exchange.
 
 ExpressVPN documents both protocols on Windows, macOS, Linux, Android and iOS. Its platform guide also lists Lightway for supported routers and WireGuard on Apple TV.
 

@@ -4528,3 +4528,18 @@
 {"date":"2026-12-13","type":"corrected","ecosystem":"messaging","id":"imessage","summary":"Cited the rollout, hybrid design and rekeying cadence on the headline claim, stated that authentication is classical and dated Apple's comparison with Signal."}
 {"date":"2026-12-13","type":"corrected","ecosystem":"messaging","id":"whatsapp","summary":"Rewrote the summary to state that the published session setup is classical Curve25519 only."}
 {"date":"2026-12-13","type":"corrected","ecosystem":"messaging","id":"signal-protocol","summary":"Clarified that PQXDH does not cover authentication and that libsignal requires SPQR on new sessions."}
+{"date":"2026-12-13","type":"status","ecosystem":"tool","id":"chromium","capability":"key_exchange","from":"unknown","to":"pq-default","summary":"Chromium's pinned source lists X25519MLKEM768 first in its default TLS groups; the ML-KEM group is on by default for desktop since 131."}
+{"date":"2026-12-13","type":"status","ecosystem":"tool","id":"chromium","capability":"signatures","from":"unknown","to":"pq-opt-in","summary":"Chromium 159 accepts ML-DSA signature schemes from servers; use needs a privately installed trust anchor."}
+{"date":"2026-12-13","type":"corrected","ecosystem":"tool","id":"brave","summary":"Resolved the Outbound HTTPS client claim to post-quantum by default on desktop, citing Brave's statement that it uses Chromium's TLS unmodified and Chromium 131's default. Rewrote the summary."}
+{"date":"2026-12-13","type":"corrected","ecosystem":"tool","id":"edge","summary":"Summary now states the default since 131.0.2903.48 and that the policy was removed in 147. Removed a duplicated section."}
+{"date":"2026-12-13","type":"corrected","ecosystem":"tool","id":"chrome","summary":"Recorded the stable version 159.0.8154.59 and rewrote the summary as a status."}
+{"date":"2026-12-13","type":"corrected","ecosystem":"tool","id":"openssl","summary":"Server claim for the default TLS groups is post-quantum by default since 3.5, citing the 3.5.0 default group list."}
+{"date":"2026-12-13","type":"corrected","ecosystem":"tool","id":"openssh-client","summary":"Rewrote the summary as a status."}
+{"date":"2026-12-13","type":"corrected","ecosystem":"vpn","id":"ivpn","summary":"Server claim is post-quantum by default: IVPN states all WireGuard servers are quantum-resistant."}
+{"date":"2026-12-13","type":"corrected","ecosystem":"vpn","id":"openvpn","summary":"Summary now states that the result depends on the linked TLS library and that OpenVPN's manual documents a classical default list."}
+{"date":"2026-12-13","type":"corrected","ecosystem":"vpn","id":"expressvpn","summary":"Summary now states that the default protocol setting is Automatic and that OpenVPN has no post-quantum key exchange."}
+{"date":"2026-12-13","type":"corrected","ecosystem":"vpn","id":"wireguard","summary":"Summary now states that the handshake is not post-quantum."}
+{"date":"2026-12-13","type":"corrected","ecosystem":"vpn","id":"wireguard-protocol","summary":"Summary now states that the handshake is not post-quantum."}
+{"date":"2026-12-13","type":"corrected","ecosystem":"cloud","id":"cloudflare-edge","summary":"Rewrote the summary as a status."}
+{"date":"2026-12-13","type":"corrected","ecosystem":"android-apps","id":"com.openai.chatgpt","summary":"Summary now says the status is inferred and that the vendors' announcement concerns their own systems."}
+{"date":"2026-12-13","type":"corrected","ecosystem":"android-apps","id":"com.anthropic.claude","summary":"Summary now says the status is inferred and that the vendors' announcement concerns their own systems."}

@@ -55,7 +55,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,"
-summary: "Inspect the control-channel TLS group and the library used by each endpoint."
+summary: "OpenVPN sets no TLS groups of its own. A build linked to OpenSSL 3.5 or later inherits that library’s default, which offers X25519MLKEM768. Builds on older OpenSSL or mbedTLS do not, and OpenVPN’s manual still documents a classical default list. Check the library each endpoint uses."
 last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: tls
@@ -151,4 +151,4 @@ scopes:
           note: The OpenSSL build provides this feature. OpenVPN’s other TLS backends have separate support.
 ---
 
-Inspect the control-channel TLS group and the library used by each endpoint.
+OpenVPN sets no TLS groups of its own. A build linked to OpenSSL 3.5 or later inherits that library’s default, which offers X25519MLKEM768. Builds on older OpenSSL or mbedTLS do not, and OpenVPN’s manual still documents a classical default list. Check the library each endpoint uses.

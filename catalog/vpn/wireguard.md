@@ -50,7 +50,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s"
-summary: "A securely provisioned 256-bit PSK supplements the stock Curve25519 handshake."
+summary: "WireGuard’s own key exchange (Curve25519) is not post-quantum. An optional 256-bit pre-shared key, distributed separately, can add post-quantum secrecy, and providers such as Mullvad and IVPN fill it from a post-quantum exchange."
 last_verified: 2026-12-10
 confidence: "primary"
 statement_hosts:
@@ -119,7 +119,7 @@ distributions:
 registry: mac-app-store/1451685025
 ---
 
-A securely provisioned 256-bit PSK supplements the stock Curve25519 handshake.
+WireGuard’s own key exchange (Curve25519) is not post-quantum. An optional 256-bit pre-shared key, distributed separately, can add post-quantum secrecy, and providers such as Mullvad and IVPN fill it from a post-quantum exchange.
 
 ## Official statements
 

@@ -20,7 +20,7 @@ parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
   status: "pq-default"
-  since_version: null
+  since_version: "131.0.2903.48"
   algorithm: "X25519MLKEM768"
   note: "inherits from: boringssl; 131.0.2903.48 switched from draft Kyber to ML-KEM and 147 removed the disable policy."
   sources:
@@ -50,7 +50,7 @@ signatures:
       published: null
       accessed: 2026-12-11
       quote: SSL_SIGN_ML_DSA_44, SSL_SIGN_ML_DSA_65, SSL_SIGN_ML_DSA_87,
-summary: Microsoft Edge offers hybrid ML-KEM by default on supported versions. Policy can change the result. Post-quantum TLS authentication remains unverified.
+summary: Microsoft Edge offers hybrid ML-KEM (X25519MLKEM768) key exchange by default since 131.0.2903.48. Before version 147 an enterprise policy could turn it off; from 147 it cannot be disabled. Post-quantum TLS authentication remains unverified.
 last_verified: 2026-12-11
 confidence: "primary"
 statement_hosts:
@@ -113,12 +113,7 @@ scopes:
     requirements: []
 ---
 
-Microsoft Edge offers hybrid ML-KEM by default on supported versions. Policy can change the result. Post-quantum TLS authentication remains unverified.
-
-## Official statements
-
-- [Microsoft Edge stable 131.0.2903.48 release notes](<https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-archive-stable-channel>) · 2024-11-14
-- [Microsoft Edge Browser Policy Documentation PostQuantumKeyAgreementEnabled](<https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/PostQuantumKeyAgreementEnabled>) · read 2026-12-03
+Microsoft Edge offers hybrid ML-KEM (X25519MLKEM768) key exchange by default since 131.0.2903.48. Before version 147 an enterprise policy could turn it off; from 147 it cannot be disabled. Post-quantum TLS authentication remains unverified.
 
 ## Official statements
 

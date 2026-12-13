@@ -65,7 +65,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "This scheme is not enabled by default. To use it, you'll need to add it to HostKeyAlgorithms"
-summary: "Check both the selected host key algorithm and the SSH key exchange."
+summary: "OpenSSH has used a hybrid post-quantum key exchange by default since 9.0 and the ML-KEM hybrid since 10.0. The ML-DSA hybrid signature scheme is enabled from 10.6, but classical keys are still preferred."
 last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
@@ -166,7 +166,7 @@ dependencies:
     basis: declared
 ---
 
-Check both the selected host key algorithm and the SSH key exchange.
+OpenSSH has used a hybrid post-quantum key exchange by default since 9.0 and the ML-KEM hybrid since 10.0. The ML-DSA hybrid signature scheme is enabled from 10.6, but classical keys are still preferred.
 
 ## Official statements
 

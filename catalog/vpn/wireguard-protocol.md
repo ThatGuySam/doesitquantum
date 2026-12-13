@@ -50,7 +50,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s"
-summary: "An optional strong preshared key protects recorded traffic without adding a PQ public-key exchange."
+summary: "The WireGuard protocol’s Curve25519 handshake is not post-quantum. An optional pre-shared key can protect recorded traffic but adds no post-quantum public-key exchange."
 last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
@@ -130,7 +130,7 @@ scopes:
     requirements: []
 ---
 
-An optional strong preshared key protects recorded traffic without adding a PQ public-key exchange.
+The WireGuard protocol’s Curve25519 handshake is not post-quantum. An optional pre-shared key can protect recorded traffic but adds no post-quantum public-key exchange.
 
 ## Official statements
 
