@@ -22,7 +22,7 @@ key_exchange:
   status: pq-opt-in
   since_version: null
   algorithm: X25519MLKEM768
-  note: Curve25519, NIST P-256 and NIST P-384 are classical default groups. Hybrid groups require suitable Windows servicing and enabled Schannel group policy. Microsoft separately lists Insider build floors.
+  note: Microsoft lists KB5099536 for hybrid ML-KEM on Windows Server 2025. Administrators must enable the hybrid groups. Windows 11 uses Curve25519, NIST P-256 and NIST P-384 by default.
   sources:
     - url: https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later
       title: TLS Supported Groups in Windows 11 versions 24H2, Windows Server 2025, and later - Win32 apps | Microsoft Learn
@@ -39,6 +39,11 @@ key_exchange:
       published: null
       accessed: 2026-12-10
       quote: nistP256
+    - url: "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389"
+      title: "Microsoft TLS FAQ for Windows Server 2025"
+      published: null
+      accessed: "2026-12-13"
+      quote: "For Windows Server 2025 use the patch from July 14, 2026-KB5099536 (OS Build 26100.33158)"
 signatures:
   status: pq-opt-in
   since_version: null
@@ -55,18 +60,18 @@ signatures:
       published: 2026-11-17
       accessed: 2026-12-03
       quote: X.509 certificates using ML-DSA
-    - url: https://learn.microsoft.com/windows/win32/secauthn/tls-cipher-suites-in-windows-11
+    - url: https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-cipher-suites-in-windows-11
       title: Microsoft Schannel ECDSA default cipher suite
       published: null
-      accessed: 2026-12-10
+      accessed: 2026-12-13
       quote: TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
-    - url: https://learn.microsoft.com/windows/win32/secauthn/tls-cipher-suites-in-windows-11
+    - url: https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-cipher-suites-in-windows-11
       title: Microsoft Schannel RSA default cipher suite
       published: null
-      accessed: 2026-12-10
+      accessed: 2026-12-13
       quote: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 summary: "Check Windows servicing level and the supported-groups policy."
-last_verified: "2026-12-09"
+last_verified: "2026-12-13"
 confidence: "primary"
 statement_hosts:
   - "techcommunity.microsoft.com"
@@ -177,7 +182,7 @@ dependencies:
     basis: declared
     usage: possible
     phase: runtime
-    source: https://learn.microsoft.com/windows/win32/secauthn/tls-cipher-suites-in-windows-11
+    source: https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-cipher-suites-in-windows-11
 ---
 
 Check Windows servicing level and the supported-groups policy.
