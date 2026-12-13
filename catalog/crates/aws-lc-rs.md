@@ -30,24 +30,34 @@ key_exchange:
       published: "2024-10-03"
       accessed: "2026-12-03"
       quote: "Added support for ML-KEM 512, 768, and 1024"
+    - url: "https://github.com/aws/aws-lc-rs/releases/tag/v1.12.0"
+      title: "AWS-LC Rust 1.12.0 release notes"
+      published: null
+      accessed: "2026-12-13"
+      quote: "The APIs for ML-KEM, kbkdf and sskdf are now stable"
 signatures:
   status: "pq-opt-in"
   since_version: "1.13.0"
   algorithm: "ML-DSA"
-  note: "First shipped in the unstable module and stabilized in 1.18.0."
+  note: "The ML-DSA APIs shipped in the unstable module in 1.13.0 and stabilized in 1.18.0. Version 1.20.0 adds context strings behind the unstable feature flag."
   sources:
     - url: "https://github.com/aws/aws-lc-rs/releases/tag/v1.13.0"
       title: "aws/aws-lc-rs v1.13.0 release notes"
       published: "2025-04-01"
-      accessed: "2026-12-03"
-      quote: "ML-DSA support in `unstable` module"
+      accessed: "2026-12-13"
+      quote: "ML-DSA support in unstable module"
     - url: "https://github.com/aws/aws-lc-rs/releases/tag/v1.18.0"
       title: "AWS-LC Rust 1.18.0 release notes"
       published: null
       accessed: "2026-12-03"
       quote: "The ML-DSA signature APIs are now stable"
+    - url: "https://github.com/aws/aws-lc-rs/releases/tag/v1.20.0"
+      title: "AWS-LC Rust 1.20.0 release notes"
+      published: null
+      accessed: "2026-12-13"
+      quote: "Add ML-DSA signature context strings behind the \"unstable\" feature flag"
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
-last_verified: "2026-12-05"
+last_verified: "2026-12-13"
 confidence: "primary"
 statement_hosts:
   - "github.com/aws"
@@ -77,8 +87,8 @@ scope_sources:
   - url: https://github.com/aws/aws-lc-rs/releases/tag/v1.13.0
     title: aws/aws-lc-rs v1.13.0 release notes
     published: '2025-04-01'
-    accessed: '2026-12-03'
-    quote: ML-DSA support in `unstable` module
+    accessed: '2026-12-13'
+    quote: ML-DSA support in unstable module
     id: signatures-1
   - url: https://github.com/aws/aws-lc-rs/releases/tag/v1.18.0
     title: AWS-LC Rust 1.18.0 release notes
@@ -112,7 +122,7 @@ scopes:
       - role: local
         capability: signatures
         status: pq-opt-in
-        note: First shipped in the unstable module and stabilized in 1.18.0.
+        note: The ML-DSA APIs shipped in the unstable module in 1.13.0 and stabilized in 1.18.0. Version 1.20.0 adds context strings behind the unstable feature flag.
         basis: primary
         since_version: 1.13.0
         algorithm: ML-DSA
