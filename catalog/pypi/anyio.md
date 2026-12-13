@@ -63,7 +63,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "High-level concurrency and networking framework on top of asyncio or Trio"
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: "2026-12-13"
 confidence: "primary"
 scope_sources:
   - id: trace-provider-1
