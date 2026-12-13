@@ -29,7 +29,7 @@ key_exchange:
   status: not-pq
   since_version: null
   algorithm: null
-  note: Inferred from Android Conscrypt. AOSP android-17.0.0_r2 initializes TLS with X25519, P-256 and P-384. The same source recognizes X25519MLKEM768 and MLKEM1024 as explicit group choices. Applies to outbound TLS when the app uses the android system provider. Vendor evidence will replace this.
+  note: "Inferred from Android Conscrypt. AOSP android-17.0.0_r2 initializes TLS with X25519, P-256 and P-384, and recognizes X25519MLKEM768 only as an explicit choice. Version 6.14.2 was opened on 2026-12-13 (a mirror copy; the signature was not verified). It bundles OkHttp 3.10.0 and Apache HttpClient with no TLS library and no post-quantum identifiers. No connection was observed."
   sources:
     - url: https://android.googlesource.com/platform/external/conscrypt/+/refs/tags/android-17.0.0_r2/common/src/main/java/org/conscrypt/NativeSsl.java?format=TEXT
       title: AOSP Android 17 Conscrypt default TLS groups
@@ -50,8 +50,8 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Brother iPrint&Scan sends print and scan jobs to supported Brother devices.
-last_verified: 2026-12-10
+summary: "The shipped app bundles no TLS library, so the status follows Android’s system TLS default. This is an inference from the package contents, not an observed connection."
+last_verified: 2026-12-13
 confidence: unverified
 upstream_url: https://support.brother.com/g/s/hf/information/supportcenter/PromotionPage/en.html
 dependencies:
@@ -65,4 +65,4 @@ dependencies:
     scope: Android platform JSSE provider. The app's selected transport is unverified.
 ---
 
-Brother iPrint&Scan sends print and scan jobs to supported Brother devices.
+The shipped app bundles no TLS library, so the status follows Android’s system TLS default. This is an inference from the package contents, not an observed connection.

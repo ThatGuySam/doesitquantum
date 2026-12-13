@@ -28,7 +28,7 @@ key_exchange:
   status: not-pq
   since_version: null
   algorithm: null
-  note: Inferred from Android Conscrypt. AOSP android-17.0.0_r2 initializes TLS with X25519, P-256 and P-384. The same source recognizes X25519MLKEM768 and MLKEM1024 as explicit group choices. Applies to outbound TLS when the app uses the android system provider. Vendor evidence will replace this.
+  note: "Inferred from Android Conscrypt. AOSP android-17.0.0_r2 initializes TLS with X25519, P-256 and P-384, and recognizes X25519MLKEM768 only as an explicit choice. Version 5.81.0 was opened on 2026-12-13 (a mirror copy whose signing certificate matches the one Cash App lists in its asset links file). It bundles no TLS library and sets no TLS key-exchange groups. Its OkHttp 5.5.1 clients request the device’s default TLS provider. Only the 32-bit ARM split was inspected, and no connection was observed."
   sources:
     - id: android-conscrypt
       url: https://source.android.com/docs/core/ota/modular-system/conscrypt?hl=en
@@ -55,8 +55,8 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
-last_verified: 2026-12-10
+summary: "The shipped app bundles no TLS library and sets no key-exchange groups, so the status follows Android’s system TLS default. This is an inference from the package contents, not an observed connection."
+last_verified: 2026-12-13
 confidence: unverified
 upstream_url: https://play.google.com/store/apps/details?id=com.squareup.cash&hl=en_US&gl=US
 priority: high
@@ -71,4 +71,4 @@ dependencies:
     scope: Android platform JSSE provider. The app's selected transport is unverified.
 ---
 
-First-party sources checked 2026-12-10.
+The shipped app bundles no TLS library and sets no key-exchange groups, so the status follows Android’s system TLS default. This is an inference from the package contents, not an observed connection.

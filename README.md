@@ -528,17 +528,17 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [parking&#95;lot](catalog/crates/parking_lot.md) | ➖ | ➖ | ➖ | The crate provides in-process synchronization primitives. |
 | [num-traits](catalog/crates/num-traits.md) | ➖ | ➖ | ➖ | The crate defines numeric conversion and arithmetic traits. |
 | [github.com/stretchr/objx](catalog/go/github.com/stretchr/objx.md) | ➖ | ➖ | ➖ | The package accesses and transforms nested maps and JSON da… |
-| [mio](catalog/crates/mio.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [google-api-core](catalog/pypi/google-api-core.md) | 🟠 | 🟠 | ❓ | The documented interface implements a network client, netwo… |
+| [mio](catalog/crates/mio.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [futures-util](catalog/crates/futures-util.md) | ➖ | ➖ | ➖ | The crate provides adapters and combinators for futures and… |
 | [psutil](catalog/pypi/psutil.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [werkzeug](catalog/pypi/werkzeug.md) | ❓ | ❓ | ❓ | The development server listens for HTTP requests and suppor… |
 | [uvloop](catalog/pypi/uvloop.md) | ❓ | ❓ | ❓ | The event loop implements TCP and UDP transports using libu… |
 | [coverage](catalog/pypi/coverage.md) | ➖ | ➖ | ➖ | Code coverage measurement and reporting; local test tooling. |
-| [http &#40;Rust crate&#41;](catalog/crates/http.md) | ➖ | ➖ | ➖ | The crate defines HTTP request and response types for calle… |
 | [github.com/json-iterator/go](catalog/go/github.com/json-iterator/go.md) | ➖ | ➖ | ➖ | The package encodes and decodes caller-supplied JSON. |
-| [serde&#95;core](catalog/crates/serde_core.md) | ➖ | ➖ | ➖ | Serde serialization traits only; pure computation. |
+| [http &#40;Rust crate&#41;](catalog/crates/http.md) | ➖ | ➖ | ➖ | The crate defines HTTP request and response types for calle… |
 | [block-buffer](catalog/crates/block-buffer.md) | ➖ | ➖ | ➖ | The crate buffers caller-supplied blocks for use by other a… |
+| [serde&#95;core](catalog/crates/serde_core.md) | ➖ | ➖ | ➖ | Serde serialization traits only; pure computation. |
 | [digest](catalog/crates/digest.md) | ➖ | ➖ | ➖ | The crate defines traits and wrappers for hash and message … |
 | [github.com/mattn/go-isatty](catalog/go/github.com/mattn/go-isatty.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [connection&#95;pool](catalog/rubygems/connection_pool.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
@@ -576,14 +576,14 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [httpx &#40;Python package&#41;](catalog/pypi/httpx.md) | ❓ | ❓ | ❓ | HTTPX 0.29.0 uses Python’s SSL context by default. Hybrid e… |
 | [yarl](catalog/pypi/yarl.md) | ➖ | ➖ | ➖ | The package parses and manipulates URL values. |
 | [mcp](catalog/pypi/mcp.md) | ❓ | ❓ | ❓ | The MCP SDK supports network connections over streamable HT… |
-| [github.com/pkg/errors](catalog/go/github.com/pkg/errors.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [aws-sdk-core](catalog/rubygems/aws-sdk-core.md) | ❓ | ❓ | ❓ | Check Net::HTTP and Ruby OpenSSL for the effective algorith… |
+| [github.com/pkg/errors](catalog/go/github.com/pkg/errors.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [rack-test](catalog/rubygems/rack-test.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [github.com/sirupsen/logrus](catalog/go/github.com/sirupsen/logrus.md) | ➖ | ➖ | ➖ | Logrus formats logs and passes them to a caller-selected wr… |
 | [tslib](catalog/npm/tslib.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [signet](catalog/rubygems/signet.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [google.golang.org/genproto](catalog/go/google.golang.org/genproto.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [botocore](catalog/pypi/botocore.md) | ❓ | ❓ | ❓ | Botocore 1.44.22 delegates HTTPS to urllib3 and Python’s SS… |
-| [signet](catalog/rubygems/signet.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [actionpack](catalog/rubygems/actionpack.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [rich](catalog/pypi/rich.md) | ➖ | ➖ | ➖ | The package formats text and structured values for terminal… |
 | [faraday-net&#95;http](catalog/rubygems/faraday-net_http.md) | ❓ | ❓ | ❓ | Check net-http and Ruby OpenSSL for the effective algorithm… |
