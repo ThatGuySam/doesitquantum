@@ -201,7 +201,7 @@ scopes:
         group: requirement-1
         target: tool/nss
         version_constraint: Browser build using its documented bundled TLS implementation
-        applies_when: Firefox 132 desktop uses the default TLS preference for HTTPS over TCP with a compatible peer.
+        applies_when: Firefox 132 desktop uses the default TLS preference for HTTPS over TCP with a compatible peer
         feature: Browser TLS implementation
         source_refs:
           - browser-tls-provider

@@ -159,7 +159,7 @@ scopes:
         group: libsignal
         target: tool/libsignal
         version_constraint: The libsignal release bundled with the Signal client
-        applies_when: Both sides use Signal clients that support PQXDH.
+        applies_when: Both sides use Signal clients that support PQXDH
         feature: Signal Protocol session setup (PQXDH and SPQR)
         source_refs:
           - libsignal-clients
