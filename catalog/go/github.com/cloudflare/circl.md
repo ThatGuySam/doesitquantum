@@ -23,13 +23,23 @@ key_exchange:
   status: "pq-opt-in"
   since_version: "v1.4.0"
   algorithm: "ML-KEM"
-  note: "Use an ML-KEM API explicitly. X-Wing was added in v1.6.0."
+  note: "Callers select the KEM explicitly. CIRCL added X25519MLKEM768 in v1.5.0 and X-Wing in v1.6.0."
   sources:
     - url: "https://github.com/cloudflare/circl/releases/tag/v1.4.0"
       title: "cloudflare/circl v1.4.0 release notes"
       published: "2024-08-20"
       accessed: "2026-12-03"
       quote: "New: ML-KEM compatible with FIPS-203."
+    - url: "https://github.com/cloudflare/circl/releases/tag/v1.5.0"
+      title: "CIRCL v1.5.0 hybrid KEM"
+      published: null
+      accessed: "2026-12-13"
+      quote: "kem: add X25519MLKEM768 TLS hybrid KEM"
+    - url: "https://github.com/cloudflare/circl/releases/tag/v1.6.0"
+      title: "CIRCL v1.6.0 X-Wing release notes"
+      published: null
+      accessed: "2026-12-13"
+      quote: "X-Wing: general-purpose hybrid post-quantum KEM"
 signatures:
   status: "pq-opt-in"
   since_version: "v1.5.0"
@@ -39,10 +49,15 @@ signatures:
     - url: "https://github.com/cloudflare/circl/releases/tag/v1.5.0"
       title: "cloudflare/circl v1.5.0 release notes"
       published: "2024-10-10"
-      accessed: "2026-12-03"
-      quote: "New:** ML-DSA, Module-Lattice-based Digital Signature Algorithm."
+      accessed: "2026-12-13"
+      quote: "ML-DSA, Module-Lattice-based Digital Signature Algorithm."
+    - url: "https://github.com/cloudflare/circl/releases/tag/v1.6.2"
+      title: "CIRCL v1.6.2 release notes"
+      published: null
+      accessed: "2026-12-13"
+      quote: "New SLH-DSA, improvements in ML-DSA for arm64."
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
-last_verified: "2026-12-03"
+last_verified: "2026-12-13"
 confidence: "primary"
 headline_scope: primitive-api
 scope_sources:
@@ -55,8 +70,8 @@ scope_sources:
   - url: https://github.com/cloudflare/circl/releases/tag/v1.5.0
     title: cloudflare/circl v1.5.0 release notes
     published: '2024-10-10'
-    accessed: '2026-12-03'
-    quote: New:** ML-DSA, Module-Lattice-based Digital Signature Algorithm.
+    accessed: '2026-12-13'
+    quote: ML-DSA, Module-Lattice-based Digital Signature Algorithm.
     id: signatures-1
 scopes:
   - id: primitive-api
@@ -74,7 +89,7 @@ scopes:
       - role: local
         capability: key_exchange
         status: pq-opt-in
-        note: Use an ML-KEM API explicitly. X-Wing was added in v1.6.0.
+        note: Callers select the KEM explicitly. CIRCL added X25519MLKEM768 in v1.5.0 and X-Wing in v1.6.0.
         basis: primary
         since_version: v1.4.0
         algorithm: ML-KEM
