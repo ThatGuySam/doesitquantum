@@ -660,4 +660,4 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 
 ### Licences
 
-Catalog entries, the changelog, and generated catalog lists are [CC BY 4.0](LICENSE-DATA). Use the attribution “Does It Quantum, https://doesitquantum.com” when reusing the data. Where an entry has `list_credits`, retain the publisher credit, notice, dated source and licence links, and transformation note. The code is [Apache-2.0](LICENSE).
+Catalog entries, the changelog, and generated catalog lists are [CC BY 4.0](LICENSE-DATA). Use the attribution “Does It Quantum, <https://doesitquantum.com>” when reusing the data. Where an entry has `list_credits`, retain the publisher credit, notice, dated source and licence links, and transformation note. The code is [Apache-2.0](LICENSE).
