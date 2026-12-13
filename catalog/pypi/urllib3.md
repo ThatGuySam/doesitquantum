@@ -42,7 +42,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "context = SSLContext("
 summary: "Check Python ssl and linked OpenSSL for the effective algorithms."
-last_verified: "2026-12-05"
+last_verified: "2026-12-13"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
