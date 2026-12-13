@@ -42,7 +42,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "[mirror] Go supplementary network libraries"
 summary: "Check Go crypto/tls in HTTP/2 and other network packages for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-13"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
