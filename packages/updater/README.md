@@ -170,3 +170,17 @@ Bun runner in the same schedule and record their actual vantage. For a first-dep
 smoke check, restrict the reviewed config to `api.stripe.com` and use its daily
 claim. The fixture covers the socket contract and early TLS reply.
 [Cloudflare TCP sockets](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/#considerations)
+
+### Review leads
+
+`bun run update coverage` includes two lists under `review`. The scheduled
+observation workflow copies them to the GitHub Actions summary.
+
+- `suppliers` lists indirect providers referenced by a scope with neither a
+  resolved rating nor a further scoped requirement. Check which backend the
+  product actually uses.
+- `applicability` lists entries marked not applicable that declare a runtime
+  or build dependency on an applicable component. Check whether the product
+  actually invokes that component's cryptographic functionality.
+
+These lists include low-priority entries. They never change a rating.

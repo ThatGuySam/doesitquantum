@@ -168,3 +168,37 @@ test("bounds large PyPI project histories while preserving release validation", 
   expect(oversized.errors[0]?.message).toContain("exceeds 16000000 bytes")
   expect(oversized.changes).toEqual([])
 })
+
+test("reads a verified Go subpackage release from its containing module only", async () => {
+  const latest = "https://proxy.golang.org/golang.org/x/crypto/@latest"
+  const manifest = "https://proxy.golang.org/golang.org/x/crypto/@v/v0.61.0.mod"
+  const target = item("go", "golang.org/x/crypto/ssh", "v0.60.0")
+  const run = (catalog: CatalogInput[], mod: string, requested: string[]) => updateVersions({ catalog, date }, {
+    now: () => Date.parse("2026-12-09T00:00:00Z"),
+    wait: async () => {},
+    fetch: async (request) => {
+      requested.push(String(request))
+      if (String(request) === latest) return new Response(JSON.stringify({ Version: "v0.61.0", Time: "2026-12-08T00:00:00Z" }))
+      if (String(request) === manifest) return new Response(mod)
+      return new Response(null, { status: 404 })
+    },
+  })
+  const requested: string[] = []
+  const result = await run([target], "module golang.org/x/crypto\n\ngo 1.24.0\n", requested)
+  expect(requested).toEqual([latest, manifest])
+  expect(result.errors).toEqual([])
+  expect(result.changes).toMatchObject([{ key: target.key,
+    fields: { latest_known_version: "v0.61.0", latest_known_version_source: latest },
+    evidence: [{ url: latest }, { url: manifest }] }])
+  // The parent manifest must still declare exactly the mapped module.
+  const wrong = await run([target], "module golang.org/x/crypto/ssh\n", [])
+  expect(wrong.changes).toEqual([])
+  expect(wrong.errors).toMatchObject([{ url: manifest, message: "Manifest does not match the requested Go module" }])
+  // Unlisted sibling packages are not rewritten to the parent module.
+  const sibling = item("go", "golang.org/x/crypto/acme", "v0.60.0")
+  const siblingRequests: string[] = []
+  const unlisted = await run([sibling], "", siblingRequests)
+  expect(siblingRequests).toEqual(["https://proxy.golang.org/golang.org/x/crypto/acme/@latest"])
+  expect(unlisted.changes).toEqual([])
+  expect(unlisted.skipped).toEqual([{ key: sibling.key, reason: "HTTP 404" }])
+})

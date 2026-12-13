@@ -173,6 +173,10 @@ test("only a completed, authenticated series can propose a scoped key-exchange s
   expect(seriesStatusChanges(series(early))).toEqual([])
   expect(seriesStatusChanges(series([...early, ...authenticated(early.slice(0, 9))]))).toEqual([])
 
+  // A fresh early flight or a single new authenticated day cannot revive a stale series.
+  expect(seriesStatusChanges({ ...series([...authenticated(early), ...workerRun(21)]), date: day(21) })).toEqual([])
+  expect(seriesStatusChanges({ ...series(authenticated([...early, ...workerRun(21)])), date: day(21) })).toEqual([])
+  expect(seriesStatusChanges(series(authenticated(early.map(row => ({ ...row, host: "other.example" })))))).toEqual([])
   const [change] = seriesStatusChanges(series(authenticated(early)))
   expect(change).toMatchObject({ op: "set", method: "observe:tls-series",
     changelog: { type: "status", capability: "key_exchange", from: "needs-info", to: "pq-default" } })

@@ -1,6 +1,6 @@
 import { greenEvidenceProblems, type Capability, type Entry, type Status } from "../../../../scripts/schema"
 import type { FlagDetails } from "../../../../scripts/flags"
-import { observationPath, type TlsObservation } from "./observations"
+import { DAY_MS, observationPath, type TlsObservation } from "./observations"
 import { PROBE_PORT } from "./probe-address"
 import { evaluateTlsHistory, type EndpointObservation } from "./tls-state"
 import type { CatalogInput, Change } from "./types"
@@ -97,11 +97,15 @@ function seriesSource(host: string, date: string, quote: string) {
  * the series is evaluated, so the current probe can never reach this path.
  */
 export function seriesStatusChanges({ host, history, entries, date }: SeriesInput): Change[] {
-  const authenticated = history.filter(({ kind }) => kind === "completed_authenticated")
+  const authenticated = history.filter(row => row.kind === "completed_authenticated" &&
+    row.host === host && row.observed_at.slice(0, 10) <= date)
   const state = evaluateTlsHistory(authenticated, date)
   if (!state) return []
   const url = logUrl(host)
-  const retrievedAt = authenticated.at(-1)!.observed_at
+  // Cadence confirmation persists between weekly checks. A new rating needs fresh evidence.
+  const start = new Date(Date.parse(date) - 9 * DAY_MS).toISOString().slice(0, 10)
+  const recent = evaluateTlsHistory(authenticated.filter(row => row.observed_at.slice(0, 10) >= start), date)
+  const retrievedAt = authenticated.map(row => row.observed_at).sort().at(-1)!
   return entries.flatMap((item) => {
     const current = item.entry.key_exchange
     if (!endpointScoped(item.entry, host)) return []
@@ -109,8 +113,9 @@ export function seriesStatusChanges({ host, history, entries, date }: SeriesInpu
     let to: Status | undefined
     let summary = ""
     if (state.preference === "hybrid-confirmed" && (current.status === "unknown" || current.status === "needs-info")) {
+      if (recent?.preference !== "hybrid-confirmed" || recent.classical_since) return []
       to = "pq-default"
-      summary = `${host} completed authenticated handshakes with a hybrid post-quantum group on 7 UTC days in 10 since ${state.confirmed_since}.`
+      summary = `${host} completed authenticated handshakes with a hybrid post-quantum group on 7 UTC days in 10 since ${recent.confirmed_since}.`
     } else if (state.preference === "classical-observed" && (current.status === "unknown" || current.status === "needs-info")) {
       to = "not-pq"
       summary = `${host} completed classical handshakes and refused a hybrid-only offer on 7 UTC days in 10.`

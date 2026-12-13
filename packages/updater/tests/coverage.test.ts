@@ -37,3 +37,23 @@ test("reports each command and counts each catalog entry once", () => {
   expect(Object.values(result.ecosystems).reduce((total, { entries }) => total + entries, 0)).toBe(catalog.length)
   expect(catalogCoverage(catalog.toReversed())).toEqual(result)
 })
+
+test("queues applicability conflicts for review even when automated checks skip the consumer", () => {
+  const supplier = item({ id: "tls", registry: "npm/tls", aliases: ["npm/old-tls"],
+    applicability: { value: "applicable", reason_code: "direct", reason: "TLS client." } })
+  const consumer = item({ id: "client", registry: "npm/client", priority: "low",
+    applicability: { value: "not-applicable", reason_code: "no-network-no-public-key", reason: "Local." },
+    dependencies: [{ target: "npm/old-tls", constraint: "*", usage: "runtime", source: "https://example.org" }] })
+  expect(catalogCoverage([supplier, consumer]).review.applicability).toEqual(["npm/client"])
+  expect(catalogCoverage([consumer]).review.applicability).toEqual([])
+})
+
+test("lists unresolved indirect suppliers only when a scope references them", () => {
+  const provider = item({ id: "provider", registry: "npm/provider", uses_public_key_crypto: "indirect",
+    key_exchange: { ...base.key_exchange, status: "unknown" }, signatures: { ...base.signatures, status: "needs-info" },
+    scopes: [] })
+  const consumer = item({ id: "client", registry: "npm/client",
+    scopes: [{ requirements: [{ target: "npm/provider" }, { external: { name: "external" } }] }] as unknown as Entry["scopes"] })
+  expect(catalogCoverage([provider, consumer]).review.suppliers).toEqual(["npm/provider"])
+  expect(catalogCoverage([provider]).review.suppliers).toEqual([])
+})

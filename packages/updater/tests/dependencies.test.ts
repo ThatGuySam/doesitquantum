@@ -160,3 +160,15 @@ test("replaces legacy Cargo API edges only for the refreshed crate", async () =>
   expect(change.fields.dependencies).not.toContainEqual(old)
   expect(change.fields.dependencies).toContainEqual(other)
 })
+
+test("does not record a containing module's requirements as a Go subpackage's dependencies", async () => {
+  const name = "golang.org/x/crypto/ssh"
+  const target = item({ ecosystem: "go", id: name, name, registry: `go/${name}`, latest_known_version: "v0.61.0" })
+  const result = await updateDependencies({ date, catalog: [target] }, {
+    now: () => Date.parse("2026-12-09T00:00:00Z"),
+    fetch: async (url) => { throw new Error(`Unexpected request ${String(url)}`) },
+  })
+  expect(result.changes).toEqual([])
+  expect(result.errors).toEqual([])
+  expect(result.skipped).toEqual([{ key: target.key, reason: "Go module requirements do not identify one package's dependencies" }])
+})

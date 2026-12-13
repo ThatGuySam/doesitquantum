@@ -114,3 +114,35 @@ test("reads prefixed ChromeStatus data and skips undated or unreleased headings"
   const html = "<h3><span></span> Tomcat 11.0.30</h3><h3><span>2026-11-13</span> Tomcat 11.0.29</h3>"
   expect(scalarSignal(html, 200, find("tomcat-release-notes"))).toContain("11.0.29")
 })
+
+test("flags a new GnuTLS release for review and ignores unreleased notes", async () => {
+  const signals = parseSignals(await Bun.file(new URL("../../../signals.json", import.meta.url)).text())
+  const gnutls = signals.find((signal) => signal.id === "gnutls-release-notes")!
+  const head = "GnuTLS NEWS -- History of user-visible changes.                -*- outline -*-\n\n"
+  const pending = "* Version 3.8.15 (unreleased)\n\n"
+  const mldsa = "** libgnutls: Add gnutls_pubkey_{import,export}_mldsa_raw()\n\n"
+  const released = "* Version 3.8.14 (released 2026-11-18)\n\n" + mldsa + "* Version 3.8.13 (released 2026-04-29)\n"
+  expect(scalarSignal(head + pending + released, 200, gnutls)).toBe("version 3.8.14 (released 2026-11-18)")
+  expect(() => scalarSignal(head + pending + mldsa, 200, gnutls)).toThrow("one regex capture")
+
+  const entry = { last_verified: "2026-12-13", key_exchange: { status: "pq-opt-in", sources: [] },
+    signatures: { status: "pq-opt-in", sources: [] } } as unknown as Entry
+  const tool: CatalogInput = { key: "tool/gnutls", path: "catalog/tool/gnutls.md", text: "", entry }
+  let now = FIXTURE
+  let body = head + pending + released
+  const deps = { now: () => now, wait: async (ms: number) => { now += ms }, fetch: async () => new Response(body) }
+  const first = await updateSignals({ state: {}, registry: [gnutls], catalog: [tool] }, deps)
+  now += DAY
+  body = head + pending + mldsa + released
+  const unreleased = await updateSignals({ state: first.state, registry: [gnutls], catalog: [tool] }, deps)
+  now += DAY
+  body = head + "* Version 3.8.15 (released 2026-12-15)\n\n" + mldsa + released
+  const release = await updateSignals({ state: unreleased.state, registry: [gnutls], catalog: [tool] }, deps)
+  expect([first, unreleased, release].flatMap(({ errors }) => errors)).toEqual([])
+  expect([first.changes, unreleased.changes]).toEqual([[], []])
+  expect(release.changes).toHaveLength(1)
+  expect(release.changes[0]).toMatchObject({ op: "flag", key: "tool/gnutls", capability: "signatures",
+    method: "signals:gnutls-release-notes",
+    flag: { kind: "upgrade-candidate", severity: "info", entry_status: "pq-opt-in",
+      observed: "version 3.8.15 (released 2026-12-15)" } })
+})

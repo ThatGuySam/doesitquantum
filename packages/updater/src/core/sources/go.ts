@@ -14,7 +14,11 @@ export function goModuleUrl(name: string) {
   return `https://proxy.golang.org/${name.split("/").map(goEscape).join("/")}`
 }
 
-export const goLatest: ReleaseSource = async (client, name) => {
+// The ssh package ships with x/crypto. Its registry identity stays distinct.
+const sshPackage = "golang.org/x/crypto/ssh"
+
+export const goLatest: ReleaseSource = async (client, requested) => {
+  const name = requested === sshPackage ? "golang.org/x/crypto" : requested
   const latest = await client.get(
     `${goModuleUrl(name)}/@latest`,
     (body) => {
@@ -49,6 +53,9 @@ function matchesModule(declared: string | undefined, requested: string): boolean
 }
 
 export const goDependencies: DependencySource = (client, name, version) => {
+  if (name === sshPackage) {
+    return Promise.reject(new Error("Go module requirements do not identify one package's dependencies"))
+  }
   const url = manifestUrl(name, version)
   return client.get(url, (body) => {
     checkModule(body, name)

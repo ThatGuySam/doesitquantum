@@ -65,6 +65,19 @@ jobs:
           bun run validate
           bun run verify
 
+      - name: List catalog review leads
+        continue-on-error: true
+        run: |
+          bun run update coverage --out "$RUNNER_TEMP/coverage.json"
+          jq -r '
+            "## Catalog review leads",
+            "These are checks for reviewers. No rating changes were applied by this step.",
+            "### Unresolved suppliers (\(.review.suppliers | length))",
+            (.review.suppliers[] | "    " + .),
+            "### Applicability checks (\(.review.applicability | length))",
+            (.review.applicability[] | "    " + .)
+          ' "$RUNNER_TEMP/coverage.json" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Commit to main
         env:
           GITHUB_TOKEN: ${{ github.token }}

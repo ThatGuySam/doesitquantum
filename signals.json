@@ -424,6 +424,22 @@
     }
   },
   {
+    "id": "gnutls-release-notes",
+    "kind": "markdown",
+    "url": "https://raw.githubusercontent.com/gnutls/gnutls/master/NEWS",
+    "entries": [
+      "tool/gnutls"
+    ],
+    "capability": "signatures",
+    "authority": "first-party",
+    "cadence_days": 1,
+    "extract": {
+      "type": "regex",
+      "expr": "(?<![\\s\\S])[\\s\\S]*?^\\* (Version [\\d.]+ \\(released \\d{4}-\\d{2}-\\d{2}\\))"
+    },
+    "title": "GnuTLS release notes"
+  },
+  {
     "id": "ietf-drafts",
     "kind": "json",
     "url": "https://datatracker.ietf.org/api/v1/doc/document/draft-ietf-sshm-composite-sigs/?format=json",

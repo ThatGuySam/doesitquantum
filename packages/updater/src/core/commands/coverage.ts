@@ -1,3 +1,4 @@
+import { entryIdentities, normalizeKey } from "../map"
 import { compareText, type CatalogInput } from "../types"
 import { dependencyTarget } from "./dependencies"
 import { versionTarget } from "./versions"
@@ -23,5 +24,21 @@ export function catalogCoverage(catalog: CatalogInput[]) {
     for (const command of available) commands[command]++
     return { key, commands: available.length ? available : ["agent"] }
   })
-  return { counts, commands, ecosystems: Object.fromEntries([...ecosystems].sort(([a], [b]) => compareText(a, b))), entries }
+  // A declaration can cover optional code. Surface leads without inferring a rating.
+  const applicable = new Set(catalog.flatMap(({ entry }) =>
+    entry.applicability?.value === "applicable" ? entryIdentities(entry) : []))
+  const required = new Set(catalog.flatMap(({ entry }) =>
+    entry.scopes?.flatMap(scope => scope.requirements.flatMap(edge => "target" in edge ? [normalizeKey(edge.target)] : [])) ?? []))
+  const review = { applicability: [] as string[], suppliers: [] as string[] }
+  for (const { entry, key } of catalog) {
+    if (entry.applicability?.value === "not-applicable" && entry.dependencies?.some(edge =>
+      (edge.usage === "runtime" || edge.phase === "build" || edge.phase === "both") &&
+      applicable.has(normalizeKey(edge.target)))) review.applicability.push(key)
+    if (entry.uses_public_key_crypto === "indirect" && !entry.scopes?.some(scope => scope.requirements.length) &&
+      [entry.key_exchange, entry.signatures].every(axis => ["unknown", "needs-info"].includes(axis?.status ?? "")) &&
+      entryIdentities(entry).some(id => required.has(id))) review.suppliers.push(key)
+  }
+  review.applicability.sort(compareText)
+  review.suppliers.sort(compareText)
+  return { review, counts, commands, ecosystems: Object.fromEntries([...ecosystems].sort(([a], [b]) => compareText(a, b))), entries }
 }
