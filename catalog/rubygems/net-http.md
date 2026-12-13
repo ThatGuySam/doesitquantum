@@ -23,26 +23,41 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from Ruby OpenSSL."
+  note: "Ruby tests X25519MLKEM768 with ML-DSA-65 certificates on both peers in 0.11.0. The test requires a successful loopback handshake. Actual connections depend on Ruby OpenSSL and the peer."
   sources:
     - url: "https://raw.githubusercontent.com/ruby/net-http/master/lib/net/http.rb"
       title: "raw.githubusercontent.com · http.rb"
       published: null
       accessed: "2026-12-03"
       quote: "OpenSSL::SSL::SSLSocket.new"
+    - url: "https://github.com/ruby/net-http/releases/tag/v0.11.0"
+      title: "Ruby net-http 0.11.0 release notes"
+      published: null
+      accessed: "2026-12-13"
+      quote: "Describe Net::HTTP#key for any PKey and test TLS with ML-KEM and ML-DSA"
+    - url: "https://github.com/ruby/net-http/pull/396"
+      title: "Ruby net-http TLS test for client and server certificates"
+      published: null
+      accessed: "2026-12-13"
+      quote: "The second commit adds a TLS test with an X25519MLKEM768 key exchange and ML-DSA-65 certificates on both the server and the client."
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from Ruby OpenSSL."
+  note: "Ruby tests X25519MLKEM768 with ML-DSA-65 certificates on both peers in 0.11.0. The test requires a successful loopback handshake. Actual connections depend on Ruby OpenSSL and the peer."
   sources:
     - url: "https://raw.githubusercontent.com/ruby/net-http/master/lib/net/http.rb"
       title: "raw.githubusercontent.com · http.rb"
       published: null
       accessed: "2026-12-03"
       quote: "OpenSSL::SSL::SSLSocket.new"
+    - url: "https://github.com/ruby/net-http/pull/396"
+      title: "Ruby net-http TLS test for client and server certificates"
+      published: null
+      accessed: "2026-12-13"
+      quote: "The second commit adds a TLS test with an X25519MLKEM768 key exchange and ML-DSA-65 certificates on both the server and the client."
 summary: "Check Ruby OpenSSL for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-13"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -74,7 +89,7 @@ scopes:
       - role: client
         capability: key_exchange
         status: unknown
-        note: Inherits from Ruby OpenSSL.
+        note: Ruby tests X25519MLKEM768 with ML-DSA-65 certificates on both peers in 0.11.0. The test requires a successful loopback handshake. Actual connections depend on Ruby OpenSSL and the peer.
         source_refs:
           - key-exchange-1
     dependency_review:
