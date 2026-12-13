@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: The crate exposes POSIX socket operations, including connect, bind, sendmsg and related system calls.
-last_verified: 2026-12-09
+last_verified: 2026-12-13
 confidence: unverified
 upstream_url: https://github.com/nix-rust/nix
 dependencies:
