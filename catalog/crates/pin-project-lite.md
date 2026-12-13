@@ -12,7 +12,19 @@ applicability:
   reason: The documented operation does not open network connections or use public keys.
 aliases: []
 registry: crates/pin-project-lite
-dependencies: []
+dependencies:
+  - target: crates/build-context
+    constraint: ^0.1
+    usage: possible
+    source: https://index.crates.io/pi/n-/pin-project-lite
+    basis: declared
+    phase: build
+  - target: crates/static_assertions
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/pi/n-/pin-project-lite
+    basis: declared
+    phase: build
 id: "pin-project-lite"
 name: "pin-project-lite"
 kind: "package"

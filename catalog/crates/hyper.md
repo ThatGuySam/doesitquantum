@@ -18,92 +18,157 @@ dependencies:
     usage: possible
     source: https://index.crates.io/hy/pe/hyper
     basis: declared
+    phase: runtime
   - target: crates/bytes
     constraint: ^1.2
     usage: runtime
     source: https://index.crates.io/hy/pe/hyper
     basis: declared
+    phase: runtime
+  - target: crates/form_urlencoded
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
+    phase: build
   - target: crates/futures-channel
     constraint: ^0.3
     usage: possible
     source: https://index.crates.io/hy/pe/hyper
     basis: declared
+    phase: both
   - target: crates/futures-core
     constraint: ^0.3.31
     usage: possible
     source: https://index.crates.io/hy/pe/hyper
     basis: declared
+    phase: runtime
   - target: crates/futures-util
     constraint: ^0.3
     usage: possible
     source: https://index.crates.io/hy/pe/hyper
     basis: declared
+    phase: both
   - target: crates/h2
     constraint: ^0.4.16
     usage: possible
     source: https://index.crates.io/hy/pe/hyper
     basis: declared
+    phase: runtime
   - target: crates/http
     constraint: ^1
     usage: runtime
     source: https://index.crates.io/hy/pe/hyper
     basis: declared
+    phase: runtime
   - target: crates/http-body
     constraint: ^1
     usage: runtime
     source: https://index.crates.io/hy/pe/hyper
     basis: declared
+    phase: runtime
   - target: crates/http-body-util
     constraint: ^0.1
     usage: possible
     source: https://index.crates.io/hy/pe/hyper
     basis: declared
+    phase: both
   - target: crates/httparse
     constraint: ^1.9
     usage: possible
     source: https://index.crates.io/hy/pe/hyper
     basis: declared
+    phase: runtime
   - target: crates/httpdate
     constraint: ^1.0
     usage: possible
     source: https://index.crates.io/hy/pe/hyper
     basis: declared
-  - target: crates/itoa
-    constraint: ^1
-    usage: possible
-    source: https://index.crates.io/hy/pe/hyper
-    basis: declared
-  - target: crates/pin-project-lite
-    constraint: ^0.2.4
-    usage: possible
-    source: https://index.crates.io/hy/pe/hyper
-    basis: declared
-  - target: crates/smallvec
-    constraint: ^1.12
-    usage: possible
-    source: https://index.crates.io/hy/pe/hyper
-    basis: declared
-  - target: crates/tokio
-    constraint: ^1
-    usage: runtime
-    source: https://index.crates.io/hy/pe/hyper
-    basis: declared
-  - target: crates/tracing
-    constraint: ^0.1
-    usage: possible
-    source: https://index.crates.io/hy/pe/hyper
-    basis: declared
-  - target: crates/want
-    constraint: ^0.3.2
-    usage: possible
-    source: https://index.crates.io/hy/pe/hyper
-    basis: declared
+    phase: runtime
   - target: crates/hyper-rustls
     basis: inferred
     phase: runtime
     usage: possible
     constraint: Caller builds HTTPS requests using the hyper-rustls 0.27.10 connector
     source: https://docs.rs/hyper-rustls/0.27.10/hyper_rustls/
+  - target: crates/itoa
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
+    phase: runtime
+  - target: crates/pin-project-lite
+    constraint: ^0.2.4
+    usage: possible
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
+    phase: both
+  - target: crates/pretty_env_logger
+    constraint: ^0.6
+    usage: possible
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
+    phase: build
+  - target: crates/serde
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
+    phase: build
+  - target: crates/serde_json
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
+    phase: build
+  - target: crates/smallvec
+    constraint: ^1.12
+    usage: possible
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
+    phase: runtime
+  - target: crates/spmc
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
+    phase: build
+  - target: crates/tokio
+    constraint: ^1
+    usage: runtime
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
+    phase: both
+  - target: crates/tokio-test
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
+    phase: build
+  - target: crates/tokio-util
+    constraint: ^0.7.10
+    usage: possible
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
+    phase: build
+  - target: crates/tracing
+    constraint: ^0.1
+    usage: possible
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
+    phase: both
+  - target: crates/tracing-subscriber
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
+    phase: build
+  - target: crates/want
+    constraint: ^0.3.2
+    usage: possible
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
+    phase: runtime
 id: "hyper"
 name: "hyper"
 kind: "package"

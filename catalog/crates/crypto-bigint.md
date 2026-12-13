@@ -13,61 +13,114 @@ applicability:
 aliases: []
 registry: crates/crypto-bigint
 dependencies:
+  - target: crates/chacha20
+    constraint: ^0.10
+    usage: possible
+    source: https://index.crates.io/cr/yp/crypto-bigint
+    basis: declared
+    phase: build
   - target: crates/cpubits
     constraint: ^0.1
     usage: runtime
     source: https://index.crates.io/cr/yp/crypto-bigint
     basis: declared
+    phase: runtime
+  - target: crates/criterion
+    constraint: ^0.7
+    usage: possible
+    source: https://index.crates.io/cr/yp/crypto-bigint
+    basis: declared
+    phase: build
   - target: crates/ctutils
     constraint: ^0.4.8
     usage: runtime
     source: https://index.crates.io/cr/yp/crypto-bigint
     basis: declared
+    phase: runtime
   - target: crates/der
     constraint: ^0.8
     usage: possible
     source: https://index.crates.io/cr/yp/crypto-bigint
     basis: declared
+    phase: runtime
   - target: crates/getrandom
     constraint: ^0.4
     usage: possible
     source: https://index.crates.io/cr/yp/crypto-bigint
     basis: declared
+    phase: runtime
+  - target: crates/hex-literal
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/cr/yp/crypto-bigint
+    basis: declared
+    phase: build
   - target: crates/hybrid-array
     constraint: ^0.4.12
     usage: possible
     source: https://index.crates.io/cr/yp/crypto-bigint
     basis: declared
+    phase: runtime
+  - target: crates/num-bigint
+    constraint: ^0.5
+    usage: possible
+    source: https://index.crates.io/cr/yp/crypto-bigint
+    basis: declared
+    phase: build
+  - target: crates/num-integer
+    constraint: ^0.1
+    usage: possible
+    source: https://index.crates.io/cr/yp/crypto-bigint
+    basis: declared
+    phase: build
+  - target: crates/num-modular
+    constraint: ^0.7
+    usage: possible
+    source: https://index.crates.io/cr/yp/crypto-bigint
+    basis: declared
+    phase: build
   - target: crates/num-traits
     constraint: ^0.2.19
     usage: runtime
     source: https://index.crates.io/cr/yp/crypto-bigint
     basis: declared
+    phase: runtime
+  - target: crates/proptest
+    constraint: ^1.11
+    usage: possible
+    source: https://index.crates.io/cr/yp/crypto-bigint
+    basis: declared
+    phase: build
   - target: crates/rand_core
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/cr/yp/crypto-bigint
     basis: declared
+    phase: both
   - target: crates/rlp
     constraint: ^0.6
     usage: possible
     source: https://index.crates.io/cr/yp/crypto-bigint
     basis: declared
+    phase: runtime
   - target: crates/serdect
     constraint: ^0.4
     usage: possible
     source: https://index.crates.io/cr/yp/crypto-bigint
     basis: declared
+    phase: runtime
   - target: crates/subtle
     constraint: ^2.6
     usage: possible
     source: https://index.crates.io/cr/yp/crypto-bigint
     basis: declared
+    phase: runtime
   - target: crates/zeroize
     constraint: ^1
     usage: possible
     source: https://index.crates.io/cr/yp/crypto-bigint
     basis: declared
+    phase: runtime
 id: "crypto-bigint"
 name: "crypto-bigint"
 kind: "package"

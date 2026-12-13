@@ -13,36 +13,60 @@ applicability:
 aliases: []
 registry: crates/pqcrypto-mldsa
 dependencies:
+  - target: crates/cc
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/pq/cr/pqcrypto-mldsa
+    basis: declared
+    phase: build
+  - target: crates/glob
+    constraint: ^0.3.0
+    usage: possible
+    source: https://index.crates.io/pq/cr/pqcrypto-mldsa
+    basis: declared
+    phase: build
   - target: crates/libc
     constraint: ^0.2.0
     usage: runtime
     source: https://index.crates.io/pq/cr/pqcrypto-mldsa
     basis: declared
+    phase: runtime
   - target: crates/paste
     constraint: ^1.0
     usage: runtime
     source: https://index.crates.io/pq/cr/pqcrypto-mldsa
     basis: declared
+    phase: runtime
   - target: crates/pqcrypto-internals
     constraint: ^0.2.6
     usage: runtime
     source: https://index.crates.io/pq/cr/pqcrypto-mldsa
     basis: declared
+    phase: runtime
   - target: crates/pqcrypto-traits
     constraint: ^0.3.5
     usage: runtime
     source: https://index.crates.io/pq/cr/pqcrypto-mldsa
     basis: declared
+    phase: runtime
+  - target: crates/rand
+    constraint: ^0.9
+    usage: possible
+    source: https://index.crates.io/pq/cr/pqcrypto-mldsa
+    basis: declared
+    phase: build
   - target: crates/serde
     constraint: ^1.0
     usage: possible
     source: https://index.crates.io/pq/cr/pqcrypto-mldsa
     basis: declared
+    phase: runtime
   - target: crates/serde-big-array
     constraint: ^0.5.1
     usage: possible
     source: https://index.crates.io/pq/cr/pqcrypto-mldsa
     basis: declared
+    phase: runtime
 id: "pqcrypto-mldsa"
 name: "pqcrypto-mldsa"
 kind: "package"

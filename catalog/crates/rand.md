@@ -18,21 +18,49 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ra/nd/rand
     basis: declared
+    phase: runtime
   - target: crates/getrandom
     constraint: ^0.4.0
     usage: possible
     source: https://index.crates.io/ra/nd/rand
     basis: declared
+    phase: runtime
+  - target: crates/postcard
+    constraint: ^1.1.3
+    usage: possible
+    source: https://index.crates.io/ra/nd/rand
+    basis: declared
+    phase: build
   - target: crates/rand_core
     constraint: ^0.10.0
     usage: runtime
     source: https://index.crates.io/ra/nd/rand
     basis: declared
+    phase: runtime
+  - target: crates/rand_pcg
+    constraint: ^0.10
+    usage: possible
+    source: https://index.crates.io/ra/nd/rand
+    basis: declared
+    phase: build
+  - target: crates/rayon
+    constraint: ^1.7
+    usage: possible
+    source: https://index.crates.io/ra/nd/rand
+    basis: declared
+    phase: build
   - target: crates/serde
     constraint: ^1.0.103
     usage: possible
     source: https://index.crates.io/ra/nd/rand
     basis: declared
+    phase: runtime
+  - target: crates/serde_json
+    constraint: ^1.0.140
+    usage: possible
+    source: https://index.crates.io/ra/nd/rand
+    basis: declared
+    phase: build
 id: "rand"
 name: "rand"
 kind: "package"

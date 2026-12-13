@@ -41,71 +41,133 @@ dependencies:
     usage: possible
     source: https://index.crates.io/uu/id/uuid
     basis: declared
+    phase: runtime
   - target: crates/borsh
     constraint: ^1
     usage: possible
     source: https://index.crates.io/uu/id/uuid
     basis: declared
+    phase: runtime
   - target: crates/borsh-derive
     constraint: ^1
     usage: possible
     source: https://index.crates.io/uu/id/uuid
     basis: declared
+    phase: runtime
   - target: crates/bytemuck
     constraint: ^1.22
     usage: possible
     source: https://index.crates.io/uu/id/uuid
     basis: declared
+    phase: runtime
   - target: crates/getrandom
     constraint: ^0.4
     usage: possible
     source: https://index.crates.io/uu/id/uuid
     basis: declared
+    phase: runtime
+  - target: crates/gungraun
+    constraint: ^0.20
+    usage: possible
+    source: https://index.crates.io/uu/id/uuid
+    basis: declared
+    phase: build
   - target: crates/js-sys
     constraint: ^0.3
     usage: possible
     source: https://index.crates.io/uu/id/uuid
     basis: declared
+    phase: runtime
   - target: crates/md-5
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/uu/id/uuid
     basis: declared
+    phase: runtime
   - target: crates/rand
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/uu/id/uuid
     basis: declared
+    phase: runtime
+  - target: crates/rustversion
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/uu/id/uuid
+    basis: declared
+    phase: build
+  - target: crates/serde
+    constraint: ^1.0.221
+    usage: possible
+    source: https://index.crates.io/uu/id/uuid
+    basis: declared
+    phase: build
   - target: crates/serde_core
     constraint: ^1.0.221
     usage: possible
     source: https://index.crates.io/uu/id/uuid
     basis: declared
+    phase: runtime
+  - target: crates/serde_derive
+    constraint: ^1.0.221
+    usage: possible
+    source: https://index.crates.io/uu/id/uuid
+    basis: declared
+    phase: build
+  - target: crates/serde_json
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/uu/id/uuid
+    basis: declared
+    phase: build
+  - target: crates/serde_test
+    constraint: ^1.0.56
+    usage: possible
+    source: https://index.crates.io/uu/id/uuid
+    basis: declared
+    phase: build
   - target: crates/sha1_smol
     constraint: ^1
     usage: possible
     source: https://index.crates.io/uu/id/uuid
     basis: declared
+    phase: runtime
   - target: crates/slog
     constraint: ^2
     usage: possible
     source: https://index.crates.io/uu/id/uuid
     basis: declared
+    phase: runtime
+  - target: crates/trybuild
+    constraint: ^1.0.52
+    usage: possible
+    source: https://index.crates.io/uu/id/uuid
+    basis: declared
+    phase: build
   - target: crates/uuid-rng-internal
     constraint: ^1.29.3
     usage: possible
     source: https://index.crates.io/uu/id/uuid
     basis: declared
+    phase: runtime
   - target: crates/wasm-bindgen
     constraint: ^0.2
     usage: possible
     source: https://index.crates.io/uu/id/uuid
     basis: declared
+    phase: both
+  - target: crates/wasm-bindgen-test
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/uu/id/uuid
+    basis: declared
+    phase: build
   - target: crates/zerocopy
     constraint: ^0.8
     usage: possible
     source: https://index.crates.io/uu/id/uuid
     basis: declared
+    phase: runtime
 ---
 
 Generates and parses UUIDs; v3/v5 use MD5/SHA-1 hashing only, no public-key operations.

@@ -37,14 +37,14 @@ confidence: unverified
 upstream_url: https://github.com/go-openapi/jsonreference
 dependencies:
   - target: go/github.com/go-openapi/jsonpointer
-    constraint: v1.0.2
+    constraint: v1.0.4
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/jsonreference/@v/v1.0.3.mod
+    source: https://proxy.golang.org/github.com/go-openapi/jsonreference/@v/v1.0.4.mod
     basis: declared
   - target: go/github.com/go-openapi/testify/v2
-    constraint: v2.8.0
+    constraint: v2.8.2
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/jsonreference/@v/v1.0.3.mod
+    source: https://proxy.golang.org/github.com/go-openapi/jsonreference/@v/v1.0.4.mod
     basis: declared
 ---
 

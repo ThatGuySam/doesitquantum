@@ -18,6 +18,7 @@ dependencies:
     usage: possible
     source: https://index.crates.io/cp/uf/cpufeatures
     basis: declared
+    phase: runtime
 id: "cpufeatures"
 name: "cpufeatures"
 kind: "package"

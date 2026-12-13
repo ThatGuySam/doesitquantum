@@ -36,21 +36,42 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/unicode-org/icu4x
 dependencies:
+  - target: crates/bincode
+    constraint: ^1.3.1
+    usage: possible
+    source: https://index.crates.io/yo/ke/yoke
+    basis: declared
+    phase: build
+  - target: crates/postcard
+    constraint: ^1.0.3
+    usage: possible
+    source: https://index.crates.io/yo/ke/yoke
+    basis: declared
+    phase: build
+  - target: crates/serde
+    constraint: ^1.0.220
+    usage: possible
+    source: https://index.crates.io/yo/ke/yoke
+    basis: declared
+    phase: build
   - target: crates/stable_deref_trait
     constraint: ^1.2.0
     usage: runtime
     source: https://index.crates.io/yo/ke/yoke
     basis: declared
+    phase: runtime
   - target: crates/yoke-derive
     constraint: ^0.8.4
     usage: possible
     source: https://index.crates.io/yo/ke/yoke
     basis: declared
+    phase: runtime
   - target: crates/zerofrom
     constraint: ^0.1.6
     usage: possible
     source: https://index.crates.io/yo/ke/yoke
     basis: declared
+    phase: runtime
 ---
 
 Lifetime abstraction for borrowed data with its backing owner; pure data structure.

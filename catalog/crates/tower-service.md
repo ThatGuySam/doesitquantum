@@ -35,7 +35,31 @@ summary: Defines the Service trait only; no implementation or I/O.
 last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/tower-rs/tower
-dependencies: []
+dependencies:
+  - target: crates/futures
+    constraint: ^0.3.22
+    usage: possible
+    source: https://index.crates.io/to/we/tower-service
+    basis: declared
+    phase: build
+  - target: crates/http
+    constraint: ^0.2
+    usage: possible
+    source: https://index.crates.io/to/we/tower-service
+    basis: declared
+    phase: build
+  - target: crates/tokio
+    constraint: ^1.6.2
+    usage: possible
+    source: https://index.crates.io/to/we/tower-service
+    basis: declared
+    phase: build
+  - target: crates/tower-layer
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/to/we/tower-service
+    basis: declared
+    phase: build
 ---
 
 Defines the Service trait only; no implementation or I/O.

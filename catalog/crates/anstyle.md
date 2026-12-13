@@ -35,7 +35,19 @@ summary: The documented scope is local or type-only and supplies no indication o
 last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/rust-cli/anstyle.git
-dependencies: []
+dependencies:
+  - target: crates/lexopt
+    constraint: ^0.3.1
+    usage: possible
+    source: https://index.crates.io/an/st/anstyle
+    basis: declared
+    phase: build
+  - target: crates/snapbox
+    constraint: ^0.6.23
+    usage: possible
+    source: https://index.crates.io/an/st/anstyle
+    basis: declared
+    phase: build
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

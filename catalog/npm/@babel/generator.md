@@ -37,34 +37,34 @@ confidence: unverified
 upstream_url: https://github.com/babel/babel.git
 dependencies:
   - target: npm/@babel/parser
-    constraint: ^8.1.5
+    constraint: ^8.1.7
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fgenerator/8.1.5
+    source: https://registry.npmjs.org/%40babel%2Fgenerator/8.1.7
     basis: declared
   - target: npm/@babel/types
-    constraint: ^8.1.5
+    constraint: ^8.1.6
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fgenerator/8.1.5
+    source: https://registry.npmjs.org/%40babel%2Fgenerator/8.1.7
     basis: declared
   - target: npm/@jridgewell/gen-mapping
     constraint: 0.4.0-beta.0
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fgenerator/8.1.5
+    source: https://registry.npmjs.org/%40babel%2Fgenerator/8.1.7
     basis: declared
   - target: npm/@jridgewell/trace-mapping
     constraint: ^0.3.31
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fgenerator/8.1.5
+    source: https://registry.npmjs.org/%40babel%2Fgenerator/8.1.7
     basis: declared
   - target: npm/@types/jsesc
-    constraint: ^2.5.0
+    constraint: ^3.0.3
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fgenerator/8.1.5
+    source: https://registry.npmjs.org/%40babel%2Fgenerator/8.1.7
     basis: declared
   - target: npm/jsesc
     constraint: ^3.0.2
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fgenerator/8.1.5
+    source: https://registry.npmjs.org/%40babel%2Fgenerator/8.1.7
     basis: declared
 ---
 

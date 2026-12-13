@@ -36,21 +36,60 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/tokio-rs/tracing
 dependencies:
+  - target: crates/async-trait
+    constraint: ^0.1.67
+    usage: possible
+    source: https://index.crates.io/tr/ac/tracing-attributes
+    basis: declared
+    phase: build
   - target: crates/proc-macro2
     constraint: ^1.0.60
     usage: runtime
     source: https://index.crates.io/tr/ac/tracing-attributes
     basis: declared
+    phase: runtime
   - target: crates/quote
     constraint: ^1.0.20
     usage: runtime
     source: https://index.crates.io/tr/ac/tracing-attributes
     basis: declared
+    phase: runtime
+  - target: crates/rustversion
+    constraint: ^1.0.9
+    usage: possible
+    source: https://index.crates.io/tr/ac/tracing-attributes
+    basis: declared
+    phase: build
   - target: crates/syn
-    constraint: ^2.0
+    constraint: ^3.0.6
     usage: runtime
     source: https://index.crates.io/tr/ac/tracing-attributes
     basis: declared
+    phase: runtime
+  - target: crates/tokio-test
+    constraint: ^0.4.2
+    usage: possible
+    source: https://index.crates.io/tr/ac/tracing-attributes
+    basis: declared
+    phase: build
+  - target: crates/tracing
+    constraint: ^0.1.42
+    usage: possible
+    source: https://index.crates.io/tr/ac/tracing-attributes
+    basis: declared
+    phase: build
+  - target: crates/tracing-subscriber
+    constraint: ^0.3.0
+    usage: possible
+    source: https://index.crates.io/tr/ac/tracing-attributes
+    basis: declared
+    phase: build
+  - target: crates/trybuild
+    constraint: ^1.0.64
+    usage: possible
+    source: https://index.crates.io/tr/ac/tracing-attributes
+    basis: declared
+    phase: build
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

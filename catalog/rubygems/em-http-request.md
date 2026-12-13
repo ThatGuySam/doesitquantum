@@ -45,12 +45,31 @@ summary: The em-http-request gem uses EventMachine to start TLS for HTTPS reques
 last_verified: 2026-12-10
 confidence: primary
 dependencies:
-  - target: rubygems/eventmachine
-    basis: declared
-    phase: runtime
-    usage: possible
-    constraint: EventMachine >= 1.0.3 starts TLS when the request uses HTTPS
+  - target: rubygems/addressable
+    constraint: ">= 2.3.4"
+    usage: runtime
     source: https://rubygems.org/api/v2/rubygems/em-http-request/versions/1.1.7.json
+    basis: declared
+  - target: rubygems/cookiejar
+    constraint: "!= 0.3.1"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/em-http-request/versions/1.1.7.json
+    basis: declared
+  - target: rubygems/em-socksify
+    constraint: ">= 0.3"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/em-http-request/versions/1.1.7.json
+    basis: declared
+  - target: rubygems/eventmachine
+    constraint: ">= 1.0.3"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/em-http-request/versions/1.1.7.json
+    basis: declared
+  - target: rubygems/http_parser.rb
+    constraint: ">= 0.6.0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/em-http-request/versions/1.1.7.json
+    basis: declared
 ---
 
 The em-http-request gem uses EventMachine to start TLS for HTTPS requests.

@@ -36,21 +36,54 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/dtolnay/async-trait
 dependencies:
+  - target: crates/futures
+    constraint: ^0.3.30
+    usage: possible
+    source: https://index.crates.io/as/yn/async-trait
+    basis: declared
+    phase: build
   - target: crates/proc-macro2
     constraint: ^1.0.74
     usage: runtime
     source: https://index.crates.io/as/yn/async-trait
     basis: declared
+    phase: runtime
   - target: crates/quote
     constraint: ^1.0.35
     usage: runtime
     source: https://index.crates.io/as/yn/async-trait
     basis: declared
+    phase: runtime
+  - target: crates/rustversion
+    constraint: ^1.0.13
+    usage: possible
+    source: https://index.crates.io/as/yn/async-trait
+    basis: declared
+    phase: build
   - target: crates/syn
     constraint: ^3
     usage: runtime
     source: https://index.crates.io/as/yn/async-trait
     basis: declared
+    phase: runtime
+  - target: crates/tracing
+    constraint: ^0.1.40
+    usage: possible
+    source: https://index.crates.io/as/yn/async-trait
+    basis: declared
+    phase: build
+  - target: crates/tracing-attributes
+    constraint: ^0.1.27
+    usage: possible
+    source: https://index.crates.io/as/yn/async-trait
+    basis: declared
+    phase: build
+  - target: crates/trybuild
+    constraint: ^1.0.108
+    usage: possible
+    source: https://index.crates.io/as/yn/async-trait
+    basis: declared
+    phase: build
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

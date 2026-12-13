@@ -13,71 +13,132 @@ applicability:
 aliases: []
 registry: crates/time
 dependencies:
+  - target: crates/criterion
+    constraint: ^0.8.1
+    usage: possible
+    source: https://index.crates.io/ti/me/time
+    basis: declared
+    phase: build
   - target: crates/deranged
     constraint: ^0.5.8
     usage: runtime
     source: https://index.crates.io/ti/me/time
     basis: declared
+    phase: runtime
   - target: crates/js-sys
     constraint: ^0.3.58
     usage: possible
     source: https://index.crates.io/ti/me/time
     basis: declared
+    phase: runtime
   - target: crates/libc
     constraint: ^0.2.98
     usage: possible
     source: https://index.crates.io/ti/me/time
     basis: declared
+    phase: runtime
   - target: crates/num-conv
     constraint: ^0.2.2
     usage: runtime
     source: https://index.crates.io/ti/me/time
     basis: declared
+    phase: both
   - target: crates/num_threads
     constraint: ^0.1.2
     usage: possible
     source: https://index.crates.io/ti/me/time
     basis: declared
+    phase: runtime
   - target: crates/powerfmt
     constraint: ^0.2.0
     usage: runtime
     source: https://index.crates.io/ti/me/time
     basis: declared
+    phase: runtime
   - target: crates/quickcheck
     constraint: ^1.0.3
     usage: possible
     source: https://index.crates.io/ti/me/time
     basis: declared
+    phase: runtime
+  - target: crates/quickcheck_macros
+    constraint: ^1.0.0
+    usage: possible
+    source: https://index.crates.io/ti/me/time
+    basis: declared
+    phase: build
   - target: crates/rand
     constraint: ^0.10.1
     usage: possible
     source: https://index.crates.io/ti/me/time
     basis: declared
+    phase: runtime
   - target: crates/rand
     constraint: ^0.8.6
     usage: possible
     source: https://index.crates.io/ti/me/time
     basis: declared
+    phase: both
   - target: crates/rand
     constraint: ^0.9.4
     usage: possible
     source: https://index.crates.io/ti/me/time
     basis: declared
+    phase: both
+  - target: crates/rstest
+    constraint: ^0.26.1
+    usage: possible
+    source: https://index.crates.io/ti/me/time
+    basis: declared
+    phase: build
+  - target: crates/rstest_reuse
+    constraint: ^0.7.0
+    usage: possible
+    source: https://index.crates.io/ti/me/time
+    basis: declared
+    phase: build
+  - target: crates/serde
+    constraint: ^1.0.184
+    usage: possible
+    source: https://index.crates.io/ti/me/time
+    basis: declared
+    phase: build
   - target: crates/serde_core
     constraint: ^1.0.220
     usage: possible
     source: https://index.crates.io/ti/me/time
     basis: declared
+    phase: runtime
+  - target: crates/serde_json
+    constraint: ^1.0.68
+    usage: possible
+    source: https://index.crates.io/ti/me/time
+    basis: declared
+    phase: build
+  - target: crates/serde_test2
+    constraint: ^2.0.0
+    usage: possible
+    source: https://index.crates.io/ti/me/time
+    basis: declared
+    phase: build
   - target: crates/time-core
     constraint: =0.1.9
     usage: runtime
     source: https://index.crates.io/ti/me/time
     basis: declared
+    phase: runtime
   - target: crates/time-macros
     constraint: =0.2.32
     usage: possible
     source: https://index.crates.io/ti/me/time
     basis: declared
+    phase: both
+  - target: crates/trybuild
+    constraint: ^1.0.102
+    usage: possible
+    source: https://index.crates.io/ti/me/time
+    basis: declared
+    phase: build
 id: "time"
 name: "time"
 kind: "package"

@@ -13,11 +13,66 @@ applicability:
 aliases: []
 registry: crates/webpki-roots
 dependencies:
+  - target: crates/aws-lc-rs
+    constraint: ^1.15.2
+    usage: possible
+    source: https://index.crates.io/we/bp/webpki-roots
+    basis: declared
+    phase: build
+  - target: crates/hex
+    constraint: ^0.4.3
+    usage: possible
+    source: https://index.crates.io/we/bp/webpki-roots
+    basis: declared
+    phase: build
+  - target: crates/percent-encoding
+    constraint: ^2.3
+    usage: possible
+    source: https://index.crates.io/we/bp/webpki-roots
+    basis: declared
+    phase: build
+  - target: crates/rcgen
+    constraint: ^0.14.3
+    usage: possible
+    source: https://index.crates.io/we/bp/webpki-roots
+    basis: declared
+    phase: build
+  - target: crates/rustls
+    constraint: ^0.23
+    usage: possible
+    source: https://index.crates.io/we/bp/webpki-roots
+    basis: declared
+    phase: build
   - target: crates/rustls-pki-types
     constraint: ^1.8
     usage: runtime
     source: https://index.crates.io/we/bp/webpki-roots
     basis: declared
+    phase: runtime
+  - target: crates/rustls-webpki
+    constraint: ^0.103
+    usage: possible
+    source: https://index.crates.io/we/bp/webpki-roots
+    basis: declared
+    phase: build
+  - target: crates/tokio
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/we/bp/webpki-roots
+    basis: declared
+    phase: build
+  - target: crates/x509-parser
+    constraint: ^0.18
+    usage: possible
+    source: https://index.crates.io/we/bp/webpki-roots
+    basis: declared
+    phase: build
+  - target: crates/yasna
+    constraint: ^0.6
+    usage: possible
+    source: https://index.crates.io/we/bp/webpki-roots
+    basis: declared
+    phase: build
 id: "webpki-roots"
 name: "webpki-roots"
 kind: "package"

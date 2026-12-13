@@ -13,11 +13,18 @@ applicability:
 aliases: []
 registry: crates/itoa
 dependencies:
+  - target: crates/criterion
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/it/oa/itoa
+    basis: declared
+    phase: build
   - target: crates/no-panic
     constraint: ^0.1
     usage: possible
     source: https://index.crates.io/it/oa/itoa
     basis: declared
+    phase: runtime
 id: "itoa"
 name: "itoa"
 kind: "package"

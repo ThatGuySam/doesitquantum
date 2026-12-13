@@ -18,21 +18,61 @@ dependencies:
     usage: possible
     source: https://index.crates.io/re/ge/regex-automata
     basis: declared
+    phase: runtime
+  - target: crates/anyhow
+    constraint: ^1.0.69
+    usage: possible
+    source: https://index.crates.io/re/ge/regex-automata
+    basis: declared
+    phase: build
+  - target: crates/bstr
+    constraint: ^1.3.0
+    usage: possible
+    source: https://index.crates.io/re/ge/regex-automata
+    basis: declared
+    phase: build
+  - target: crates/doc-comment
+    constraint: ^0.3.3
+    usage: possible
+    source: https://index.crates.io/re/ge/regex-automata
+    basis: declared
+    phase: build
+  - target: crates/env_logger
+    constraint: ^0.9.3
+    usage: possible
+    source: https://index.crates.io/re/ge/regex-automata
+    basis: declared
+    phase: build
   - target: crates/log
     constraint: ^0.4.14
     usage: possible
     source: https://index.crates.io/re/ge/regex-automata
     basis: declared
+    phase: runtime
   - target: crates/memchr
     constraint: ^2.6.0
     usage: possible
     source: https://index.crates.io/re/ge/regex-automata
     basis: declared
+    phase: runtime
+  - target: crates/quickcheck
+    constraint: ^1.0.3
+    usage: possible
+    source: https://index.crates.io/re/ge/regex-automata
+    basis: declared
+    phase: build
   - target: crates/regex-syntax
     constraint: ^0.8.12
     usage: possible
     source: https://index.crates.io/re/ge/regex-automata
     basis: declared
+    phase: runtime
+  - target: crates/regex-test
+    constraint: ^0.1.0
+    usage: possible
+    source: https://index.crates.io/re/ge/regex-automata
+    basis: declared
+    phase: build
 id: "regex-automata"
 name: "regex-automata"
 kind: "package"

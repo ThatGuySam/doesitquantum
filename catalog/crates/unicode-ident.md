@@ -12,7 +12,43 @@ applicability:
   reason: The documented operation does not open network connections or use public keys.
 aliases: []
 registry: crates/unicode-ident
-dependencies: []
+dependencies:
+  - target: crates/criterion
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/un/ic/unicode-ident
+    basis: declared
+    phase: build
+  - target: crates/fst
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/un/ic/unicode-ident
+    basis: declared
+    phase: build
+  - target: crates/rand
+    constraint: ^0.10
+    usage: possible
+    source: https://index.crates.io/un/ic/unicode-ident
+    basis: declared
+    phase: build
+  - target: crates/roaring
+    constraint: ^0.11
+    usage: possible
+    source: https://index.crates.io/un/ic/unicode-ident
+    basis: declared
+    phase: build
+  - target: crates/ucd-trie
+    constraint: ^0.1
+    usage: possible
+    source: https://index.crates.io/un/ic/unicode-ident
+    basis: declared
+    phase: build
+  - target: crates/unicode-xid
+    constraint: ^0.2.6
+    usage: possible
+    source: https://index.crates.io/un/ic/unicode-ident
+    basis: declared
+    phase: build
 id: "unicode-ident"
 name: "unicode-ident"
 kind: "package"

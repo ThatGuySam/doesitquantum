@@ -18,36 +18,43 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/ge/tr/getrandom
     basis: declared
+    phase: runtime
   - target: crates/js-sys
     constraint: ^0.3.77
     usage: possible
     source: https://index.crates.io/ge/tr/getrandom
     basis: declared
+    phase: runtime
   - target: crates/libc
     constraint: ^0.2.176
     usage: possible
     source: https://index.crates.io/ge/tr/getrandom
     basis: declared
+    phase: runtime
   - target: crates/libc
     constraint: ^0.2.190
     usage: possible
     source: https://index.crates.io/ge/tr/getrandom
     basis: declared
+    phase: runtime
   - target: crates/r-efi
     constraint: ^7
     usage: possible
     source: https://index.crates.io/ge/tr/getrandom
     basis: declared
+    phase: runtime
   - target: crates/rand_core
     constraint: ^0.10.0
     usage: possible
     source: https://index.crates.io/ge/tr/getrandom
     basis: declared
+    phase: runtime
   - target: crates/wasm-bindgen
     constraint: ^0.2.98
     usage: possible
     source: https://index.crates.io/ge/tr/getrandom
     basis: declared
+    phase: runtime
 id: "getrandom"
 name: "getrandom"
 kind: "package"

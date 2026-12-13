@@ -46,6 +46,11 @@ last_verified: 2026-12-10
 confidence: primary
 dependencies:
   - target: rubygems/openssl
+    constraint: ">= 3.3.0"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/io-endpoint/versions/0.19.0.json
+    basis: declared
+  - target: rubygems/openssl
     basis: declared
     phase: runtime
     usage: possible

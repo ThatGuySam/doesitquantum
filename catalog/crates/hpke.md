@@ -167,101 +167,157 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/hp/ke/hpke
     basis: declared
+    phase: runtime
   - target: crates/aes-gcm
     constraint: ^0.11.0
     usage: possible
     source: https://index.crates.io/hp/ke/hpke
     basis: declared
+    phase: runtime
   - target: crates/chacha20poly1305
     constraint: ^0.11.0
     usage: possible
     source: https://index.crates.io/hp/ke/hpke
     basis: declared
+    phase: runtime
+  - target: crates/criterion
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+    phase: build
   - target: crates/curve25519-dalek
     constraint: ^5
     usage: possible
     source: https://index.crates.io/hp/ke/hpke
     basis: declared
+    phase: runtime
   - target: crates/getrandom
     constraint: ^0.4
     usage: possible
     source: https://index.crates.io/hp/ke/hpke
     basis: declared
+    phase: runtime
+  - target: crates/hex
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+    phase: build
+  - target: crates/hex-literal
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+    phase: build
   - target: crates/hkdf
     constraint: ^0.13
     usage: possible
     source: https://index.crates.io/hp/ke/hpke
     basis: declared
+    phase: runtime
   - target: crates/hybrid-array
     constraint: ^0.4.13
     usage: runtime
     source: https://index.crates.io/hp/ke/hpke
     basis: declared
+    phase: runtime
   - target: crates/ml-kem
     constraint: ^0.3
     usage: possible
     source: https://index.crates.io/hp/ke/hpke
     basis: declared
+    phase: runtime
   - target: crates/p256
     constraint: ^0.14.0
     usage: possible
     source: https://index.crates.io/hp/ke/hpke
     basis: declared
+    phase: runtime
   - target: crates/p384
     constraint: ^0.14.0
     usage: possible
     source: https://index.crates.io/hp/ke/hpke
     basis: declared
+    phase: runtime
   - target: crates/p521
     constraint: ^0.14.0
     usage: possible
     source: https://index.crates.io/hp/ke/hpke
     basis: declared
+    phase: runtime
+  - target: crates/rand
+    constraint: ^0.10.2
+    usage: possible
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+    phase: build
   - target: crates/rand_core
     constraint: ^0.10.1
     usage: runtime
     source: https://index.crates.io/hp/ke/hpke
     basis: declared
+    phase: runtime
+  - target: crates/serde
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+    phase: build
+  - target: crates/serde_json
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/hp/ke/hpke
+    basis: declared
+    phase: build
   - target: crates/sha2
     constraint: ^0.11
     usage: possible
     source: https://index.crates.io/hp/ke/hpke
     basis: declared
+    phase: runtime
   - target: crates/sha3
     constraint: ^0.12
     usage: possible
     source: https://index.crates.io/hp/ke/hpke
     basis: declared
+    phase: runtime
   - target: crates/shake
     constraint: ^0.1.0
     usage: possible
     source: https://index.crates.io/hp/ke/hpke
     basis: declared
+    phase: runtime
   - target: crates/subtle
     constraint: ^2.6
     usage: runtime
     source: https://index.crates.io/hp/ke/hpke
     basis: declared
+    phase: runtime
   - target: crates/turboshake
     constraint: ^0.7
     usage: possible
     source: https://index.crates.io/hp/ke/hpke
     basis: declared
+    phase: runtime
   - target: crates/x-wing
     constraint: ^0.1.1
     usage: possible
     source: https://index.crates.io/hp/ke/hpke
     basis: declared
+    phase: runtime
   - target: crates/x25519-dalek
     constraint: ^3.0.0
     usage: possible
     source: https://index.crates.io/hp/ke/hpke
     basis: declared
+    phase: runtime
   - target: crates/zeroize
     constraint: ^1
     usage: runtime
     source: https://index.crates.io/hp/ke/hpke
     basis: declared
+    phase: runtime
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

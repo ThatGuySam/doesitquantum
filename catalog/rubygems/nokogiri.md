@@ -20,6 +20,11 @@ dependencies:
     source: https://raw.githubusercontent.com/sparklemotion/nokogiri/v1.19.7/ext/nokogiri/extconf.rb
     basis: declared
     phase: build
+  - target: rubygems/mini_portile2
+    constraint: ~> 2.8.2
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/nokogiri/versions/1.19.7.json
+    basis: declared
   - target: rubygems/racc
     constraint: ~> 1.4
     usage: runtime

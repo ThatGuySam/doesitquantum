@@ -99,46 +99,109 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ml/-k/ml-kem
     basis: declared
+    phase: runtime
+  - target: crates/cpufeatures
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/ml/-k/ml-kem
+    basis: declared
+    phase: runtime
+  - target: crates/criterion
+    constraint: ^0.7
+    usage: possible
+    source: https://index.crates.io/ml/-k/ml-kem
+    basis: declared
+    phase: build
+  - target: crates/getrandom
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/ml/-k/ml-kem
+    basis: declared
+    phase: build
+  - target: crates/hex
+    constraint: ^0.4.3
+    usage: possible
+    source: https://index.crates.io/ml/-k/ml-kem
+    basis: declared
+    phase: build
+  - target: crates/hex-literal
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/ml/-k/ml-kem
+    basis: declared
+    phase: build
   - target: crates/hybrid-array
     constraint: ^0.4.8
     usage: runtime
     source: https://index.crates.io/ml/-k/ml-kem
     basis: declared
+    phase: runtime
+  - target: crates/keccak
+    constraint: ^0.2.3
+    usage: runtime
+    source: https://index.crates.io/ml/-k/ml-kem
+    basis: declared
+    phase: runtime
   - target: crates/kem
     constraint: ^0.3
     usage: runtime
     source: https://index.crates.io/ml/-k/ml-kem
     basis: declared
+    phase: runtime
   - target: crates/module-lattice
-    constraint: ^0.2.6
+    constraint: ^0.2.7
     usage: runtime
     source: https://index.crates.io/ml/-k/ml-kem
     basis: declared
+    phase: runtime
+  - target: crates/num-rational
+    constraint: ^0.4.2
+    usage: possible
+    source: https://index.crates.io/ml/-k/ml-kem
+    basis: declared
+    phase: build
   - target: crates/pkcs8
     constraint: ^0.11
     usage: possible
     source: https://index.crates.io/ml/-k/ml-kem
     basis: declared
+    phase: runtime
   - target: crates/rand_core
     constraint: ^0.10
     usage: runtime
     source: https://index.crates.io/ml/-k/ml-kem
     basis: declared
+    phase: runtime
+  - target: crates/serde
+    constraint: ^1.0.208
+    usage: possible
+    source: https://index.crates.io/ml/-k/ml-kem
+    basis: declared
+    phase: build
+  - target: crates/serde_json
+    constraint: ^1.0.125
+    usage: possible
+    source: https://index.crates.io/ml/-k/ml-kem
+    basis: declared
+    phase: build
   - target: crates/sha3
     constraint: ^0.12
     usage: runtime
     source: https://index.crates.io/ml/-k/ml-kem
     basis: declared
+    phase: runtime
   - target: crates/shake
     constraint: ^0.1
     usage: runtime
     source: https://index.crates.io/ml/-k/ml-kem
     basis: declared
+    phase: runtime
   - target: crates/zeroize
     constraint: ^1.8.1
     usage: possible
     source: https://index.crates.io/ml/-k/ml-kem
     basis: declared
+    phase: runtime
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

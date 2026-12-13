@@ -18,41 +18,91 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ha/sh/hashbrown
     basis: declared
+    phase: runtime
+  - target: crates/bumpalo
+    constraint: ^3.13.0
+    usage: possible
+    source: https://index.crates.io/ha/sh/hashbrown
+    basis: declared
+    phase: build
+  - target: crates/criterion
+    constraint: ^0.7
+    usage: possible
+    source: https://index.crates.io/ha/sh/hashbrown
+    basis: declared
+    phase: build
   - target: crates/equivalent
     constraint: ^1.0
     usage: possible
     source: https://index.crates.io/ha/sh/hashbrown
     basis: declared
+    phase: runtime
+  - target: crates/fnv
+    constraint: ^1.0.7
+    usage: possible
+    source: https://index.crates.io/ha/sh/hashbrown
+    basis: declared
+    phase: build
   - target: crates/foldhash
     constraint: ^0.2.0
     usage: possible
     source: https://index.crates.io/ha/sh/hashbrown
     basis: declared
+    phase: runtime
+  - target: crates/libc
+    constraint: ^0.2.155
+    usage: possible
+    source: https://index.crates.io/ha/sh/hashbrown
+    basis: declared
+    phase: build
+  - target: crates/rand
+    constraint: ^0.9.0
+    usage: possible
+    source: https://index.crates.io/ha/sh/hashbrown
+    basis: declared
+    phase: build
+  - target: crates/rayon
+    constraint: ^1.2
+    usage: possible
+    source: https://index.crates.io/ha/sh/hashbrown
+    basis: declared
+    phase: build
   - target: crates/rayon
     constraint: ^1.9.0
     usage: possible
     source: https://index.crates.io/ha/sh/hashbrown
     basis: declared
+    phase: runtime
   - target: crates/rustc-std-workspace-alloc
     constraint: ^1.0.0
     usage: possible
     source: https://index.crates.io/ha/sh/hashbrown
     basis: declared
+    phase: runtime
   - target: crates/rustc-std-workspace-core
     constraint: ^1.0.0
     usage: possible
     source: https://index.crates.io/ha/sh/hashbrown
     basis: declared
+    phase: runtime
   - target: crates/serde
     constraint: ^1.0.220
     usage: possible
     source: https://index.crates.io/ha/sh/hashbrown
     basis: declared
+    phase: runtime
   - target: crates/serde_core
     constraint: ^1.0.221
     usage: possible
     source: https://index.crates.io/ha/sh/hashbrown
     basis: declared
+    phase: runtime
+  - target: crates/serde_test
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/ha/sh/hashbrown
+    basis: declared
+    phase: build
 id: "hashbrown"
 name: "hashbrown"
 kind: "package"

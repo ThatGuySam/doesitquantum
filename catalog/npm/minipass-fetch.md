@@ -50,6 +50,26 @@ summary: Minipass fetch uses Node.js HTTP and HTTPS client APIs.
 last_verified: 2026-12-11
 confidence: primary
 dependencies:
+  - target: npm/iconv-lite
+    constraint: ^0.7.2
+    usage: possible
+    source: https://registry.npmjs.org/minipass-fetch/6.0.1
+    basis: declared
+  - target: npm/minipass
+    constraint: ^7.0.3
+    usage: runtime
+    source: https://registry.npmjs.org/minipass-fetch/6.0.1
+    basis: declared
+  - target: npm/minipass-sized
+    constraint: ^2.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/minipass-fetch/6.0.1
+    basis: declared
+  - target: npm/minizlib
+    constraint: ^3.0.1
+    usage: runtime
+    source: https://registry.npmjs.org/minipass-fetch/6.0.1
+    basis: declared
   - target: runtime/nodejs
     basis: declared
     phase: runtime

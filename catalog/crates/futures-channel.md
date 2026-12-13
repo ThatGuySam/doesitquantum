@@ -18,11 +18,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/fu/tu/futures-channel
     basis: declared
+    phase: runtime
   - target: crates/futures-sink
     constraint: ^0.3.34
     usage: possible
     source: https://index.crates.io/fu/tu/futures-channel
     basis: declared
+    phase: runtime
 id: "futures-channel"
 name: "futures-channel"
 kind: "package"

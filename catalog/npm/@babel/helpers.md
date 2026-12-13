@@ -39,12 +39,12 @@ dependencies:
   - target: npm/@babel/template
     constraint: ^8.1.5
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fhelpers/8.1.5
+    source: https://registry.npmjs.org/%40babel%2Fhelpers/8.1.7
     basis: declared
   - target: npm/@babel/types
-    constraint: ^8.1.5
+    constraint: ^8.1.6
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fhelpers/8.1.5
+    source: https://registry.npmjs.org/%40babel%2Fhelpers/8.1.7
     basis: declared
 ---
 

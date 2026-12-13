@@ -41,6 +41,7 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/wa/si/wasi
     basis: declared
+    phase: runtime
 scope_sources:
   - id: trace-provider-1
     url: https://docs.rs/wasi/0.14.7+wasi-0.2.4/wasi/http/outgoing_handler/fn.handle.html

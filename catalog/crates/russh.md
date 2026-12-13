@@ -176,176 +176,229 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
+  - target: crates/anyhow
+    constraint: ^1.0.4
+    usage: possible
+    source: https://index.crates.io/ru/ss/russh
+    basis: declared
+    phase: build
   - target: crates/aws-lc-rs
     constraint: ^1.16.2
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/bitflags
     constraint: ^2.0
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/block-padding
     constraint: ^0.4
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/byteorder
     constraint: ^1.4
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/bytes
     constraint: ^1.7
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/cbc
     constraint: ^0.2
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/cipher
     constraint: ^0.5.1
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
+  - target: crates/clap
+    constraint: ^4
+    usage: possible
+    source: https://index.crates.io/ru/ss/russh
+    basis: declared
+    phase: build
   - target: crates/criterion
     constraint: ^0.7
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/crypto-bigint
     constraint: ^0.7.3
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/ctr
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/curve25519-dalek
     constraint: ^5
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/data-encoding
     constraint: ^2.3
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/delegate
     constraint: ^0.13
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/der
     constraint: ^0.8
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/des
     constraint: ^0.9
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/digest
     constraint: ^0.11.0
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/ecdsa
     constraint: ^0.17
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/ed25519-dalek
     constraint: ^3
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/elliptic-curve
     constraint: ^0.14
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/enum_dispatch
     constraint: ^0.3.13
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
+  - target: crates/env_logger
+    constraint: ^0.11
+    usage: possible
+    source: https://index.crates.io/ru/ss/russh
+    basis: declared
+    phase: build
   - target: crates/flate2
     constraint: ^1.0.15
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/futures
     constraint: ^0.3
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/getrandom
     constraint: ^0.4
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/ghash
     constraint: ^0.6.0
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/hex-literal
     constraint: ^1
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/hmac
     constraint: ^0.13
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/inout
     constraint: ^0.2
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/keccak
     constraint: ^0.2.0
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/log
     constraint: ^0.4.11
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/md5
     constraint: ^0.8
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/ml-kem
     constraint: ^0.3
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/module-lattice
     constraint: ^0.2
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/num-bigint
     constraint: ^0.5
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/p256
     constraint: ^0.14
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
     relationship: context
     scope: Package support for optional NIST curve features. Selection is feature- and operation-specific.
   - target: crates/p384
@@ -353,6 +406,7 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
     relationship: context
     scope: Package support for optional NIST curve features. Selection is feature- and operation-specific.
   - target: crates/p521
@@ -360,6 +414,7 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
     relationship: context
     scope: Package support for optional NIST curve features. Selection is feature- and operation-specific.
   - target: crates/pageant
@@ -367,146 +422,217 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/pbkdf2
     constraint: ^0.13
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/pkcs1
     constraint: ^0.8
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/pkcs5
     constraint: ^0.8
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/pkcs8
     constraint: ^0.11
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/polyval
     constraint: ^0.7.1
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/rand
     constraint: ^0.10
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: both
   - target: crates/rand_core
     constraint: ^0.10.0
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
+  - target: crates/ratatui
+    constraint: ^0.30
+    usage: possible
+    source: https://index.crates.io/ru/ss/russh
+    basis: declared
+    phase: build
   - target: crates/ring
     constraint: ^0.17.14
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/rsa
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/russh-cryptovec
     constraint: ^0.66.0
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
+  - target: crates/russh-sftp
+    constraint: ^2.3.0
+    usage: possible
+    source: https://index.crates.io/ru/ss/russh
+    basis: declared
+    phase: build
   - target: crates/russh-util
     constraint: ^0.66.0
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/salsa20
     constraint: ^0.11.0
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/scrypt
     constraint: ^0.12.0
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/sec1
     constraint: ^0.8
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/sha1
     constraint: ^0.11
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/sha2
     constraint: ^0.11
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/sha3
     constraint: ^0.12.0
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
+  - target: crates/shell-escape
+    constraint: ^0.1
+    usage: possible
+    source: https://index.crates.io/ru/ss/russh
+    basis: declared
+    phase: build
   - target: crates/signature
     constraint: ^3
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/sntrup-kem
     constraint: =0.1.0-rc.0
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/spki
     constraint: ^0.8
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/ssh-encoding
     constraint: =0.4.0-rc.2
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/ssh-key
     constraint: =0.7.0-rc.13
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/subtle
     constraint: ^2.4
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
+  - target: crates/tempfile
+    constraint: ^3.14.0
+    usage: possible
+    source: https://index.crates.io/ru/ss/russh
+    basis: declared
+    phase: build
+  - target: crates/termion
+    constraint: ^4
+    usage: possible
+    source: https://index.crates.io/ru/ss/russh
+    basis: declared
+    phase: build
   - target: crates/thiserror
     constraint: ^2.0.18
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/tokio
     constraint: ^1.17.0
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: both
+  - target: crates/tokio-fd
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/ru/ss/russh
+    basis: declared
+    phase: build
+  - target: crates/tokio-stream
+    constraint: ^0.1.3
+    usage: possible
+    source: https://index.crates.io/ru/ss/russh
+    basis: declared
+    phase: build
   - target: crates/typenum
     constraint: ^1.17
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/universal-hash
     constraint: ^0.6.1
     usage: possible
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: crates/zeroize
     constraint: ^1.7
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
+    phase: runtime
   - target: standard/x25519
     constraint: Standalone classical SSH key exchange under fallback or feature-specific configurations.
     usage: possible

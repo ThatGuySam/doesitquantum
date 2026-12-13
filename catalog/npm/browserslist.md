@@ -73,6 +73,11 @@ dependencies:
     source: https://raw.githubusercontent.com/browserslist/browserslist/4.29.6/cli.js
     basis: declared
     phase: build
+  - target: npm/update-browserslist-db
+    constraint: ^1.4.0
+    usage: runtime
+    source: https://registry.npmjs.org/browserslist/4.29.6
+    basis: declared
 scope_sources:
   - id: trace-provider-1
     url: https://raw.githubusercontent.com/browserslist/browserslist/4.29.6/cli.js

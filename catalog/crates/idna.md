@@ -13,21 +13,48 @@ applicability:
 aliases: []
 registry: crates/idna
 dependencies:
+  - target: crates/assert_matches
+    constraint: ^1.3
+    usage: possible
+    source: https://index.crates.io/id/na/idna
+    basis: declared
+    phase: build
+  - target: crates/bencher
+    constraint: ^0.1
+    usage: possible
+    source: https://index.crates.io/id/na/idna
+    basis: declared
+    phase: build
   - target: crates/idna_adapter
     constraint: ^1
     usage: runtime
     source: https://index.crates.io/id/na/idna
     basis: declared
+    phase: runtime
+  - target: crates/serde_json
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/id/na/idna
+    basis: declared
+    phase: build
   - target: crates/smallvec
     constraint: ^1.13.1
     usage: runtime
     source: https://index.crates.io/id/na/idna
     basis: declared
+    phase: runtime
+  - target: crates/tester
+    constraint: ^0.9
+    usage: possible
+    source: https://index.crates.io/id/na/idna
+    basis: declared
+    phase: build
   - target: crates/utf8_iter
     constraint: ^1.0.4
     usage: runtime
     source: https://index.crates.io/id/na/idna
     basis: declared
+    phase: runtime
 id: "idna"
 name: idna (Rust crate)
 kind: "package"

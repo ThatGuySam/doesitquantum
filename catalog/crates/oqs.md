@@ -121,21 +121,25 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/3/o/oqs
     basis: declared
+    phase: runtime
   - target: crates/libc
     constraint: ^0.2
     usage: runtime
     source: https://index.crates.io/3/o/oqs
     basis: declared
+    phase: runtime
   - target: crates/oqs-sys
     constraint: ^0.11.0
     usage: runtime
     source: https://index.crates.io/3/o/oqs
     basis: declared
+    phase: runtime
   - target: crates/serde
     constraint: ^1.0
     usage: possible
     source: https://index.crates.io/3/o/oqs
     basis: declared
+    phase: runtime
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

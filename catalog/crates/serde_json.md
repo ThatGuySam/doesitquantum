@@ -13,41 +13,102 @@ applicability:
 aliases: []
 registry: crates/serde_json
 dependencies:
+  - target: crates/automod
+    constraint: ^1.0.11
+    usage: possible
+    source: https://index.crates.io/se/rd/serde_json
+    basis: declared
+    phase: build
   - target: crates/foldhash
     constraint: ^0.2
     usage: possible
     source: https://index.crates.io/se/rd/serde_json
     basis: declared
+    phase: runtime
   - target: crates/indexmap
     constraint: ^2.2.3
     usage: possible
     source: https://index.crates.io/se/rd/serde_json
     basis: declared
+    phase: runtime
+  - target: crates/indoc
+    constraint: ^2.0.2
+    usage: possible
+    source: https://index.crates.io/se/rd/serde_json
+    basis: declared
+    phase: build
   - target: crates/itoa
     constraint: ^1.0
     usage: runtime
     source: https://index.crates.io/se/rd/serde_json
     basis: declared
+    phase: runtime
   - target: crates/memchr
     constraint: ^2
     usage: runtime
     source: https://index.crates.io/se/rd/serde_json
     basis: declared
+    phase: runtime
+  - target: crates/ref-cast
+    constraint: ^1.0.18
+    usage: possible
+    source: https://index.crates.io/se/rd/serde_json
+    basis: declared
+    phase: build
+  - target: crates/rustversion
+    constraint: ^1.0.13
+    usage: possible
+    source: https://index.crates.io/se/rd/serde_json
+    basis: declared
+    phase: build
+  - target: crates/serde
+    constraint: ^1.0.194
+    usage: possible
+    source: https://index.crates.io/se/rd/serde_json
+    basis: declared
+    phase: build
   - target: crates/serde
     constraint: ^1.0.220
     usage: possible
     source: https://index.crates.io/se/rd/serde_json
     basis: declared
+    phase: runtime
+  - target: crates/serde_bytes
+    constraint: ^0.11.10
+    usage: possible
+    source: https://index.crates.io/se/rd/serde_json
+    basis: declared
+    phase: build
   - target: crates/serde_core
     constraint: ^1.0.220
     usage: runtime
     source: https://index.crates.io/se/rd/serde_json
     basis: declared
+    phase: runtime
+  - target: crates/serde_derive
+    constraint: ^1.0.166
+    usage: possible
+    source: https://index.crates.io/se/rd/serde_json
+    basis: declared
+    phase: build
+  - target: crates/serde_stacker
+    constraint: ^0.1.8
+    usage: possible
+    source: https://index.crates.io/se/rd/serde_json
+    basis: declared
+    phase: build
+  - target: crates/trybuild
+    constraint: ^1.0.125
+    usage: possible
+    source: https://index.crates.io/se/rd/serde_json
+    basis: declared
+    phase: build
   - target: crates/zmij
     constraint: ^1.0
     usage: runtime
     source: https://index.crates.io/se/rd/serde_json
     basis: declared
+    phase: runtime
 id: "serde_json"
 name: "serde_json"
 kind: "package"

@@ -14,15 +14,17 @@ aliases: []
 registry: crates/socket2
 dependencies:
   - target: crates/libc
-    constraint: ^0.2.172
+    constraint: ^0.2.190
     usage: possible
     source: https://index.crates.io/so/ck/socket2
     basis: declared
+    phase: runtime
   - target: crates/windows-sys
     constraint: ">=0.60, <0.62"
     usage: possible
     source: https://index.crates.io/so/ck/socket2
     basis: declared
+    phase: runtime
 id: "socket2"
 name: "socket2"
 kind: "package"

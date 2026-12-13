@@ -13,21 +13,36 @@ applicability:
 aliases: []
 registry: crates/rand_chacha
 dependencies:
+  - target: crates/getrandom
+    constraint: ^0.4.0-rc.1
+    usage: possible
+    source: https://index.crates.io/ra/nd/rand_chacha
+    basis: declared
+    phase: build
   - target: crates/ppv-lite86
     constraint: ^0.2.14
     usage: runtime
     source: https://index.crates.io/ra/nd/rand_chacha
     basis: declared
+    phase: runtime
   - target: crates/rand_core
     constraint: ^0.10.0
     usage: runtime
     source: https://index.crates.io/ra/nd/rand_chacha
     basis: declared
+    phase: runtime
   - target: crates/serde
     constraint: ^1.0
     usage: possible
     source: https://index.crates.io/ra/nd/rand_chacha
     basis: declared
+    phase: runtime
+  - target: crates/serde_json
+    constraint: ^1.0.120
+    usage: possible
+    source: https://index.crates.io/ra/nd/rand_chacha
+    basis: declared
+    phase: build
 id: "rand_chacha"
 name: "rand_chacha"
 kind: "package"

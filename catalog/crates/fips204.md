@@ -13,21 +13,72 @@ applicability:
 aliases: []
 registry: crates/fips204
 dependencies:
+  - target: crates/criterion
+    constraint: ^0.5
+    usage: possible
+    source: https://index.crates.io/fi/ps/fips204
+    basis: declared
+    phase: build
+  - target: crates/flate2
+    constraint: ^1.0.27
+    usage: possible
+    source: https://index.crates.io/fi/ps/fips204
+    basis: declared
+    phase: build
+  - target: crates/hex
+    constraint: ^0.4.3
+    usage: possible
+    source: https://index.crates.io/fi/ps/fips204
+    basis: declared
+    phase: build
+  - target: crates/rand
+    constraint: ^0.8.5
+    usage: possible
+    source: https://index.crates.io/fi/ps/fips204
+    basis: declared
+    phase: build
+  - target: crates/rand_chacha
+    constraint: ^0.3.1
+    usage: possible
+    source: https://index.crates.io/fi/ps/fips204
+    basis: declared
+    phase: build
   - target: crates/rand_core
     constraint: ^0.6.4
     usage: runtime
     source: https://index.crates.io/fi/ps/fips204
     basis: declared
+    phase: runtime
+  - target: crates/regex
+    constraint: ^1.10.2
+    usage: possible
+    source: https://index.crates.io/fi/ps/fips204
+    basis: declared
+    phase: build
+  - target: crates/serde_json
+    constraint: ^1.0.127
+    usage: possible
+    source: https://index.crates.io/fi/ps/fips204
+    basis: declared
+    phase: build
+  - target: crates/sha2
+    constraint: ^0.10.8
+    usage: possible
+    source: https://index.crates.io/fi/ps/fips204
+    basis: declared
+    phase: build
   - target: crates/sha3
     constraint: ^0.10.9
     usage: runtime
     source: https://index.crates.io/fi/ps/fips204
     basis: declared
+    phase: runtime
   - target: crates/zeroize
     constraint: ^1.6.0
     usage: runtime
     source: https://index.crates.io/fi/ps/fips204
     basis: declared
+    phase: runtime
 id: "fips204"
 name: "fips204"
 kind: "package"

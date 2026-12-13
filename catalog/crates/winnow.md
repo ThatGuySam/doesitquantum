@@ -13,31 +13,96 @@ applicability:
 aliases: []
 registry: crates/winnow
 dependencies:
+  - target: crates/annotate-snippets
+    constraint: ^0.11.4
+    usage: possible
+    source: https://index.crates.io/wi/nn/winnow
+    basis: declared
+    phase: build
   - target: crates/anstream
     constraint: ^0.6.15
     usage: possible
     source: https://index.crates.io/wi/nn/winnow
     basis: declared
+    phase: runtime
   - target: crates/anstyle
     constraint: ^1.0.8
     usage: possible
     source: https://index.crates.io/wi/nn/winnow
     basis: declared
+    phase: runtime
+  - target: crates/anyhow
+    constraint: ^1.0.100
+    usage: possible
+    source: https://index.crates.io/wi/nn/winnow
+    basis: declared
+    phase: build
+  - target: crates/automod
+    constraint: ^1.0.15
+    usage: possible
+    source: https://index.crates.io/wi/nn/winnow
+    basis: declared
+    phase: build
+  - target: crates/circular
+    constraint: ^0.3.0
+    usage: possible
+    source: https://index.crates.io/wi/nn/winnow
+    basis: declared
+    phase: build
+  - target: crates/criterion
+    constraint: ^0.5.1
+    usage: possible
+    source: https://index.crates.io/wi/nn/winnow
+    basis: declared
+    phase: build
   - target: crates/is_terminal_polyfill
     constraint: ^1.48.1
     usage: possible
     source: https://index.crates.io/wi/nn/winnow
     basis: declared
+    phase: runtime
+  - target: crates/lexopt
+    constraint: ^0.3.1
+    usage: possible
+    source: https://index.crates.io/wi/nn/winnow
+    basis: declared
+    phase: build
   - target: crates/memchr
     constraint: ^2.7
     usage: possible
     source: https://index.crates.io/wi/nn/winnow
     basis: declared
+    phase: runtime
+  - target: crates/proptest
+    constraint: ^1.6.0
+    usage: possible
+    source: https://index.crates.io/wi/nn/winnow
+    basis: declared
+    phase: build
+  - target: crates/rustc-hash
+    constraint: ^2.1.1
+    usage: possible
+    source: https://index.crates.io/wi/nn/winnow
+    basis: declared
+    phase: build
+  - target: crates/snapbox
+    constraint: ^0.6.21
+    usage: possible
+    source: https://index.crates.io/wi/nn/winnow
+    basis: declared
+    phase: build
+  - target: crates/term-transcript
+    constraint: ^0.2.0
+    usage: possible
+    source: https://index.crates.io/wi/nn/winnow
+    basis: declared
+    phase: build
   - target: crates/terminal_size
     constraint: ^0.4.3
     usage: possible
     source: https://index.crates.io/wi/nn/winnow
     basis: declared
+    phase: runtime
 id: "winnow"
 name: "winnow"
 kind: "package"

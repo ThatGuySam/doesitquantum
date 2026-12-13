@@ -39,7 +39,7 @@ dependencies:
   - target: rubygems/msgpack
     constraint: ~> 1.5
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/bootsnap/versions/1.26.2.json
+    source: https://rubygems.org/api/v2/rubygems/bootsnap/versions/1.27.0.json
     basis: declared
 ---
 

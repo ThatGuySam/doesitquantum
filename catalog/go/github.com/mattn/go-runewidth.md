@@ -39,7 +39,7 @@ dependencies:
   - target: go/github.com/clipperhouse/uax29/v2
     constraint: v2.2.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/mattn/go-runewidth/@v/v0.0.32.mod
+    source: https://proxy.golang.org/github.com/mattn/go-runewidth/@v/v0.0.33.mod
     basis: declared
 ---
 

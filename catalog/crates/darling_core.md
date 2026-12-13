@@ -41,31 +41,43 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/da/rl/darling_core
     basis: declared
+    phase: runtime
   - target: crates/proc-macro2
     constraint: ^1.0.86
     usage: runtime
     source: https://index.crates.io/da/rl/darling_core
     basis: declared
+    phase: runtime
   - target: crates/quote
     constraint: ^1.0.18
     usage: runtime
     source: https://index.crates.io/da/rl/darling_core
     basis: declared
+    phase: runtime
   - target: crates/serde
     constraint: ^1.0.210
     usage: possible
     source: https://index.crates.io/da/rl/darling_core
     basis: declared
+    phase: runtime
+  - target: crates/serde_json
+    constraint: ^1.0.140
+    usage: possible
+    source: https://index.crates.io/da/rl/darling_core
+    basis: declared
+    phase: build
   - target: crates/strsim
     constraint: ^0.11.1
     usage: possible
     source: https://index.crates.io/da/rl/darling_core
     basis: declared
+    phase: runtime
   - target: crates/syn
     constraint: ^3.0.0
     usage: runtime
     source: https://index.crates.io/da/rl/darling_core
     basis: declared
+    phase: runtime
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

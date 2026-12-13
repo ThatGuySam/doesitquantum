@@ -35,7 +35,19 @@ summary: The documented scope is local or type-only and supplies no indication o
 last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/seanmonstar/httparse
-dependencies: []
+dependencies:
+  - target: crates/criterion
+    constraint: ^0.3.5
+    usage: possible
+    source: https://index.crates.io/ht/tp/httparse
+    basis: declared
+    phase: build
+  - target: crates/rand
+    constraint: ^0.8.5
+    usage: possible
+    source: https://index.crates.io/ht/tp/httparse
+    basis: declared
+    phase: build
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

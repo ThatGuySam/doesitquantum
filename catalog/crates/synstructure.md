@@ -41,16 +41,25 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/sy/ns/synstructure
     basis: declared
+    phase: runtime
   - target: crates/quote
     constraint: ^1
     usage: runtime
     source: https://index.crates.io/sy/ns/synstructure
     basis: declared
+    phase: runtime
   - target: crates/syn
     constraint: ^3
     usage: runtime
     source: https://index.crates.io/sy/ns/synstructure
     basis: declared
+    phase: runtime
+  - target: crates/synstructure_test_traits
+    constraint: ^0.1
+    usage: possible
+    source: https://index.crates.io/sy/ns/synstructure
+    basis: declared
+    phase: build
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

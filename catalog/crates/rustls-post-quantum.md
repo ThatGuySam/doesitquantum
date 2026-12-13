@@ -205,16 +205,43 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/ru/st/rustls-post-quantum
     basis: declared
+    phase: runtime
+  - target: crates/criterion
+    constraint: ^0.7
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls-post-quantum
+    basis: declared
+    phase: build
+  - target: crates/env_logger
+    constraint: ^0.11
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls-post-quantum
+    basis: declared
+    phase: build
+  - target: crates/rcgen
+    constraint: ^0.14.4
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls-post-quantum
+    basis: declared
+    phase: build
   - target: crates/rustls
     constraint: ^0.23.30
     usage: runtime
     source: https://index.crates.io/ru/st/rustls-post-quantum
     basis: declared
+    phase: runtime
   - target: crates/rustls-webpki
     constraint: ^0.103.5
     usage: runtime
     source: https://index.crates.io/ru/st/rustls-post-quantum
     basis: declared
+    phase: runtime
+  - target: crates/webpki-roots
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls-post-quantum
+    basis: declared
+    phase: build
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

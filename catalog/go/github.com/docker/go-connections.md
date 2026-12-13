@@ -36,6 +36,12 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/docker/go-connections
 dependencies:
+  - target: go/crypto/tls
+    constraint: v0.8.2 tlsconfig.Client or tlsconfig.Server with the returned configuration used by Go crypto/tls
+    basis: inferred
+    phase: runtime
+    usage: possible
+    source: https://raw.githubusercontent.com/docker/go-connections/v0.8.2/tlsconfig/config.go
   - target: go/github.com/Microsoft/go-winio
     constraint: v0.6.2
     usage: runtime
@@ -46,12 +52,6 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/github.com/docker/go-connections/@v/v0.8.2.mod
     basis: declared
-  - target: go/crypto/tls
-    constraint: v0.8.2 tlsconfig.Client or tlsconfig.Server with the returned configuration used by Go crypto/tls
-    basis: inferred
-    phase: runtime
-    usage: possible
-    source: https://raw.githubusercontent.com/docker/go-connections/v0.8.2/tlsconfig/config.go
 ---
 
 Socket, proxy and TLS-configuration helpers for Docker clients/daemons; TLS performed by crypto/tls.

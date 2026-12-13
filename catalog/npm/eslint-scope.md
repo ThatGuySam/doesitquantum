@@ -36,25 +36,15 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/eslint/js.git
 dependencies:
-  - target: npm/@types/esrecurse
-    constraint: ^4.3.1
-    usage: runtime
-    source: https://registry.npmjs.org/eslint-scope/9.1.2
-    basis: declared
   - target: npm/@types/estree
     constraint: ^1.0.8
     usage: runtime
-    source: https://registry.npmjs.org/eslint-scope/9.1.2
-    basis: declared
-  - target: npm/esrecurse
-    constraint: ^4.3.0
-    usage: runtime
-    source: https://registry.npmjs.org/eslint-scope/9.1.2
+    source: https://registry.npmjs.org/eslint-scope/9.1.3
     basis: declared
   - target: npm/estraverse
     constraint: ^5.2.0
     usage: runtime
-    source: https://registry.npmjs.org/eslint-scope/9.1.2
+    source: https://registry.npmjs.org/eslint-scope/9.1.3
     basis: declared
 ---
 

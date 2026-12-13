@@ -18,11 +18,43 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/ht/tp/http
     basis: declared
+    phase: runtime
+  - target: crates/doc-comment
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/ht/tp/http
+    basis: declared
+    phase: build
   - target: crates/itoa
     constraint: ^1
     usage: runtime
     source: https://index.crates.io/ht/tp/http
     basis: declared
+    phase: runtime
+  - target: crates/quickcheck
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/ht/tp/http
+    basis: declared
+    phase: build
+  - target: crates/rand
+    constraint: ^0.10
+    usage: possible
+    source: https://index.crates.io/ht/tp/http
+    basis: declared
+    phase: build
+  - target: crates/serde
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/ht/tp/http
+    basis: declared
+    phase: build
+  - target: crates/serde_json
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/ht/tp/http
+    basis: declared
+    phase: build
 id: "http"
 name: http (Rust crate)
 kind: "package"

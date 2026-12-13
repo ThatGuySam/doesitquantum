@@ -41,21 +41,25 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/st/ru/strum_macros
     basis: declared
+    phase: runtime
   - target: crates/proc-macro2
     constraint: ^1.0
     usage: runtime
     source: https://index.crates.io/st/ru/strum_macros
     basis: declared
+    phase: runtime
   - target: crates/quote
     constraint: ^1.0
     usage: runtime
     source: https://index.crates.io/st/ru/strum_macros
     basis: declared
+    phase: runtime
   - target: crates/syn
     constraint: ^2.0
     usage: runtime
     source: https://index.crates.io/st/ru/strum_macros
     basis: declared
+    phase: runtime
 ---
 
 Derive macros for enum/string helpers; compile-time only.

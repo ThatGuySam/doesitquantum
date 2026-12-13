@@ -39,27 +39,32 @@ dependencies:
   - target: pypi/execnet
     constraint: ">=2.1"
     usage: runtime
-    source: https://pypi.org/pypi/pytest-xdist/3.8.0/json
+    source: https://pypi.org/pypi/pytest-xdist/3.9.0/json
     basis: declared
   - target: pypi/filelock
     constraint: ; extra == "testing"
     usage: possible
-    source: https://pypi.org/pypi/pytest-xdist/3.8.0/json
+    source: https://pypi.org/pypi/pytest-xdist/3.9.0/json
+    basis: declared
+  - target: pypi/pluggy
+    constraint: ">=1.2"
+    usage: runtime
+    source: https://pypi.org/pypi/pytest-xdist/3.9.0/json
     basis: declared
   - target: pypi/psutil
     constraint: '>=3.0; extra == "psutil"'
     usage: possible
-    source: https://pypi.org/pypi/pytest-xdist/3.8.0/json
+    source: https://pypi.org/pypi/pytest-xdist/3.9.0/json
     basis: declared
   - target: pypi/pytest
     constraint: ">=7.0.0"
     usage: runtime
-    source: https://pypi.org/pypi/pytest-xdist/3.8.0/json
+    source: https://pypi.org/pypi/pytest-xdist/3.9.0/json
     basis: declared
   - target: pypi/setproctitle
     constraint: ; extra == "setproctitle"
     usage: possible
-    source: https://pypi.org/pypi/pytest-xdist/3.8.0/json
+    source: https://pypi.org/pypi/pytest-xdist/3.9.0/json
     basis: declared
 scope_sources:
   - id: trace-provider-1

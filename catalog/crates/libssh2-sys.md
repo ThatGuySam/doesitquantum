@@ -131,21 +131,48 @@ scopes:
           status: unresolved
           note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
+  - target: crates/cc
+    constraint: ^1.0.25
+    usage: possible
+    source: https://index.crates.io/li/bs/libssh2-sys
+    basis: declared
+    phase: build
   - target: crates/libc
     constraint: ^0.2
     usage: runtime
     source: https://index.crates.io/li/bs/libssh2-sys
     basis: declared
+    phase: runtime
   - target: crates/libz-sys
     constraint: ^1.1.0
     usage: runtime
     source: https://index.crates.io/li/bs/libssh2-sys
     basis: declared
+    phase: runtime
   - target: crates/openssl-sys
     constraint: ^0.9.35
     usage: possible
     source: https://index.crates.io/li/bs/libssh2-sys
     basis: declared
+    phase: runtime
+  - target: crates/pkg-config
+    constraint: ^0.3.11
+    usage: possible
+    source: https://index.crates.io/li/bs/libssh2-sys
+    basis: declared
+    phase: build
+  - target: crates/semver
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/li/bs/libssh2-sys
+    basis: declared
+    phase: build
+  - target: crates/vcpkg
+    constraint: ^0.2
+    usage: possible
+    source: https://index.crates.io/li/bs/libssh2-sys
+    basis: declared
+    phase: build
 ---
 
 Check libssh2 and its crypto backend for the effective algorithms.

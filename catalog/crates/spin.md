@@ -36,21 +36,30 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://codeberg.org/zesterer/spin
 dependencies:
+  - target: crates/criterion
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/sp/in/spin
+    basis: declared
+    phase: build
   - target: crates/lock_api
     constraint: ^0.4
     usage: possible
     source: https://index.crates.io/sp/in/spin
     basis: declared
+    phase: runtime
   - target: crates/portable-atomic
     constraint: ^1.3
     usage: possible
     source: https://index.crates.io/sp/in/spin
     basis: declared
+    phase: runtime
   - target: crates/rustc-std-workspace-core
     constraint: ^1.0.0
     usage: possible
     source: https://index.crates.io/sp/in/spin
     basis: declared
+    phase: runtime
 ---
 
 Spin-lock synchronization primitives; in-process only.

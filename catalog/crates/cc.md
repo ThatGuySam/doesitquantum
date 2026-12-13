@@ -14,25 +14,35 @@ aliases: []
 registry: crates/cc
 dependencies:
   - target: crates/find-msvc-tools
-    constraint: ^0.1.17
+    constraint: ^0.1.18
     usage: runtime
     source: https://index.crates.io/2/cc
     basis: declared
+    phase: runtime
   - target: crates/jobserver
     constraint: ^0.1.32
     usage: possible
     source: https://index.crates.io/2/cc
     basis: declared
+    phase: runtime
   - target: crates/libc
     constraint: ^0.2.168
     usage: possible
     source: https://index.crates.io/2/cc
     basis: declared
+    phase: runtime
   - target: crates/shlex
     constraint: ^2.0.1
     usage: runtime
     source: https://index.crates.io/2/cc
     basis: declared
+    phase: runtime
+  - target: crates/tempfile
+    constraint: ^3.0.4
+    usage: possible
+    source: https://index.crates.io/2/cc
+    basis: declared
+    phase: build
 id: "cc"
 name: "cc"
 kind: "package"

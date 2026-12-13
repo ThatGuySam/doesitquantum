@@ -227,61 +227,151 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ru/st/rustls
     basis: declared
+    phase: runtime
+  - target: crates/base64
+    constraint: ^0.22
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+    phase: build
+  - target: crates/bencher
+    constraint: ^0.1.5
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+    phase: build
   - target: crates/brotli
     constraint: ^8
     usage: possible
     source: https://index.crates.io/ru/st/rustls
     basis: declared
+    phase: runtime
   - target: crates/brotli-decompressor
     constraint: ^5.0.0
     usage: possible
     source: https://index.crates.io/ru/st/rustls
     basis: declared
+    phase: runtime
+  - target: crates/env_logger
+    constraint: ^0.11
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+    phase: build
   - target: crates/hashbrown
     constraint: ^0.15
     usage: possible
     source: https://index.crates.io/ru/st/rustls
     basis: declared
+    phase: runtime
+  - target: crates/hex
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+    phase: build
   - target: crates/log
     constraint: ^0.4.8
     usage: possible
     source: https://index.crates.io/ru/st/rustls
     basis: declared
+    phase: both
+  - target: crates/macro_rules_attribute
+    constraint: ^0.2
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+    phase: build
+  - target: crates/num-bigint
+    constraint: ^0.4.4
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+    phase: build
   - target: crates/once_cell
     constraint: ^1.16
     usage: runtime
     source: https://index.crates.io/ru/st/rustls
     basis: declared
+    phase: runtime
+  - target: crates/rcgen
+    constraint: ^0.14
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+    phase: build
   - target: crates/ring
     constraint: ^0.17
     usage: possible
     source: https://index.crates.io/ru/st/rustls
     basis: declared
+    phase: runtime
   - target: crates/rustls-pki-types
     constraint: ^1.12
     usage: runtime
     source: https://index.crates.io/ru/st/rustls
     basis: declared
+    phase: runtime
   - target: crates/rustls-webpki
     constraint: ^0.103.14
     usage: runtime
     source: https://index.crates.io/ru/st/rustls
     basis: declared
+    phase: runtime
+  - target: crates/rustversion
+    constraint: ^1.0.6
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+    phase: build
+  - target: crates/serde
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+    phase: build
+  - target: crates/serde_json
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+    phase: build
   - target: crates/subtle
     constraint: ^2.5.0
     usage: runtime
     source: https://index.crates.io/ru/st/rustls
     basis: declared
+    phase: runtime
+  - target: crates/time
+    constraint: ^0.3.6
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+    phase: build
+  - target: crates/webpki-roots
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+    phase: build
+  - target: crates/x509-parser
+    constraint: ^0.17
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls
+    basis: declared
+    phase: build
   - target: crates/zeroize
     constraint: ^1.8
     usage: runtime
     source: https://index.crates.io/ru/st/rustls
     basis: declared
+    phase: runtime
   - target: crates/zlib-rs
     constraint: ^0.6
     usage: possible
     source: https://index.crates.io/ru/st/rustls
     basis: declared
+    phase: runtime
   - target: standard/ecdh
     constraint: Classical provider or group selection, including ring. The AWS-LC hybrid default has a separate scope.
     usage: possible

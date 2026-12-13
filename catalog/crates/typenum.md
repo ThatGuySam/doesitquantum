@@ -18,6 +18,7 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ty/pe/typenum
     basis: declared
+    phase: runtime
 id: "typenum"
 name: "typenum"
 kind: "package"

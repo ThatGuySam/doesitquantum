@@ -45,12 +45,46 @@ summary: Pooch retrieves data files using Requests for HTTP and HTTPS downloads.
 last_verified: 2026-12-11
 confidence: primary
 dependencies:
-  - target: pypi/requests
-    basis: declared
-    phase: runtime
+  - target: pypi/packaging
+    constraint: ">=20.0"
     usage: runtime
-    constraint: ">=2.19.0"
     source: https://pypi.org/pypi/pooch/1.9.0/json
+    basis: declared
+  - target: pypi/paramiko
+    constraint: '>=2.7.0; extra == "sftp"'
+    usage: possible
+    source: https://pypi.org/pypi/pooch/1.9.0/json
+    basis: declared
+  - target: pypi/platformdirs
+    constraint: ">=2.5.0"
+    usage: runtime
+    source: https://pypi.org/pypi/pooch/1.9.0/json
+    basis: declared
+  - target: pypi/pytest-httpserver
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/pooch/1.9.0/json
+    basis: declared
+  - target: pypi/pytest-localftpserver
+    constraint: ; extra == "test"
+    usage: possible
+    source: https://pypi.org/pypi/pooch/1.9.0/json
+    basis: declared
+  - target: pypi/requests
+    constraint: ">=2.19.0"
+    usage: runtime
+    source: https://pypi.org/pypi/pooch/1.9.0/json
+    basis: declared
+  - target: pypi/tqdm
+    constraint: <5.0.0,>=4.41.0; extra == "progress"
+    usage: possible
+    source: https://pypi.org/pypi/pooch/1.9.0/json
+    basis: declared
+  - target: pypi/xxhash
+    constraint: '>=1.4.3; extra == "xxhash"'
+    usage: possible
+    source: https://pypi.org/pypi/pooch/1.9.0/json
+    basis: declared
 ---
 
 Pooch retrieves data files using Requests for HTTP and HTTPS downloads.

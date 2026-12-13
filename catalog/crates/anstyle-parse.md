@@ -41,11 +41,43 @@ dependencies:
     usage: possible
     source: https://index.crates.io/an/st/anstyle-parse
     basis: declared
+    phase: runtime
+  - target: crates/codegenrs
+    constraint: ^3.0.0
+    usage: possible
+    source: https://index.crates.io/an/st/anstyle-parse
+    basis: declared
+    phase: build
+  - target: crates/divan
+    constraint: ^0.1.16
+    usage: possible
+    source: https://index.crates.io/an/st/anstyle-parse
+    basis: declared
+    phase: build
+  - target: crates/proptest
+    constraint: ^1.7.0
+    usage: possible
+    source: https://index.crates.io/an/st/anstyle-parse
+    basis: declared
+    phase: build
+  - target: crates/snapbox
+    constraint: ^0.6.23
+    usage: possible
+    source: https://index.crates.io/an/st/anstyle-parse
+    basis: declared
+    phase: build
   - target: crates/utf8parse
     constraint: ^0.2.2
     usage: possible
     source: https://index.crates.io/an/st/anstyle-parse
     basis: declared
+    phase: runtime
+  - target: crates/vte_generate_state_changes
+    constraint: ^0.1.2
+    usage: possible
+    source: https://index.crates.io/an/st/anstyle-parse
+    basis: declared
+    phase: build
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

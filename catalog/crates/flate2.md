@@ -41,31 +41,55 @@ dependencies:
     usage: possible
     source: https://index.crates.io/fl/at/flate2
     basis: declared
+    phase: runtime
   - target: crates/document-features
     constraint: ^0.2
     usage: possible
     source: https://index.crates.io/fl/at/flate2
     basis: declared
+    phase: runtime
+  - target: crates/futures
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/fl/at/flate2
+    basis: declared
+    phase: build
   - target: crates/libz-ng-sys
     constraint: ^1.1.16
     usage: possible
     source: https://index.crates.io/fl/at/flate2
     basis: declared
+    phase: runtime
   - target: crates/libz-sys
     constraint: ^1.1.20
     usage: possible
     source: https://index.crates.io/fl/at/flate2
     basis: declared
+    phase: runtime
   - target: crates/miniz_oxide
     constraint: ^0.9.0
     usage: possible
     source: https://index.crates.io/fl/at/flate2
     basis: declared
+    phase: runtime
+  - target: crates/quickcheck
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/fl/at/flate2
+    basis: declared
+    phase: build
+  - target: crates/rand
+    constraint: ^0.9
+    usage: possible
+    source: https://index.crates.io/fl/at/flate2
+    basis: declared
+    phase: build
   - target: crates/zlib-rs
     constraint: ^0.6.7
     usage: possible
     source: https://index.crates.io/fl/at/flate2
     basis: declared
+    phase: runtime
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

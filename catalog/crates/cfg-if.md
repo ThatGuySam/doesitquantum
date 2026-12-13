@@ -18,6 +18,7 @@ dependencies:
     usage: possible
     source: https://index.crates.io/cf/g-/cfg-if
     basis: declared
+    phase: runtime
 id: "cfg-if"
 name: "cfg-if"
 kind: "package"

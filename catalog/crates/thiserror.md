@@ -13,11 +13,36 @@ applicability:
 aliases: []
 registry: crates/thiserror
 dependencies:
+  - target: crates/anyhow
+    constraint: ^1.0.73
+    usage: possible
+    source: https://index.crates.io/th/is/thiserror
+    basis: declared
+    phase: build
+  - target: crates/ref-cast
+    constraint: ^1.0.18
+    usage: possible
+    source: https://index.crates.io/th/is/thiserror
+    basis: declared
+    phase: build
+  - target: crates/rustversion
+    constraint: ^1.0.13
+    usage: possible
+    source: https://index.crates.io/th/is/thiserror
+    basis: declared
+    phase: build
   - target: crates/thiserror-impl
     constraint: =2.0.21
     usage: runtime
     source: https://index.crates.io/th/is/thiserror
     basis: declared
+    phase: runtime
+  - target: crates/trybuild
+    constraint: ^1.0.108
+    usage: possible
+    source: https://index.crates.io/th/is/thiserror
+    basis: declared
+    phase: build
 id: "thiserror"
 name: "thiserror"
 kind: "package"

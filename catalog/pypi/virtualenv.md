@@ -39,32 +39,32 @@ dependencies:
   - target: pypi/distlib
     constraint: <1,>=0.4.3
     usage: runtime
-    source: https://pypi.org/pypi/virtualenv/21.17.2/json
+    source: https://pypi.org/pypi/virtualenv/21.17.5/json
     basis: declared
   - target: pypi/filelock
     constraint: <5,>=3.24.2
     usage: runtime
-    source: https://pypi.org/pypi/virtualenv/21.17.2/json
+    source: https://pypi.org/pypi/virtualenv/21.17.5/json
     basis: declared
   - target: pypi/packaging
     constraint: ">=26.3"
     usage: runtime
-    source: https://pypi.org/pypi/virtualenv/21.17.2/json
+    source: https://pypi.org/pypi/virtualenv/21.17.5/json
     basis: declared
   - target: pypi/platformdirs
     constraint: <5,>=4.4
     usage: runtime
-    source: https://pypi.org/pypi/virtualenv/21.17.2/json
+    source: https://pypi.org/pypi/virtualenv/21.17.5/json
     basis: declared
   - target: pypi/python-discovery
     constraint: ">=1.6.1"
     usage: runtime
-    source: https://pypi.org/pypi/virtualenv/21.17.2/json
+    source: https://pypi.org/pypi/virtualenv/21.17.5/json
     basis: declared
   - target: pypi/typing-extensions
     constraint: '>=4.16; python_version < "3.11"'
     usage: runtime
-    source: https://pypi.org/pypi/virtualenv/21.17.2/json
+    source: https://pypi.org/pypi/virtualenv/21.17.5/json
     basis: declared
 ---
 

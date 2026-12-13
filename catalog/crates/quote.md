@@ -18,6 +18,19 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/qu/ot/quote
     basis: declared
+    phase: runtime
+  - target: crates/rustversion
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/qu/ot/quote
+    basis: declared
+    phase: build
+  - target: crates/trybuild
+    constraint: ^1.0.108
+    usage: possible
+    source: https://index.crates.io/qu/ot/quote
+    basis: declared
+    phase: build
 id: "quote"
 name: "quote"
 kind: "package"

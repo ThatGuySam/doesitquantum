@@ -41,11 +41,19 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/cr/os/crossbeam-deque
     basis: declared
+    phase: runtime
   - target: crates/crossbeam-utils
     constraint: ^0.8.18
     usage: runtime
     source: https://index.crates.io/cr/os/crossbeam-deque
     basis: declared
+    phase: runtime
+  - target: crates/rand
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/cr/os/crossbeam-deque
+    basis: declared
+    phase: build
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

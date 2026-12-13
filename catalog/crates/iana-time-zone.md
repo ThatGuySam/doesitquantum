@@ -41,36 +41,61 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ia/na/iana-time-zone
     basis: declared
+    phase: runtime
+  - target: crates/chrono-tz
+    constraint: ^0.10.1
+    usage: possible
+    source: https://index.crates.io/ia/na/iana-time-zone
+    basis: declared
+    phase: build
   - target: crates/core-foundation-sys
     constraint: ^0.8.6
     usage: possible
     source: https://index.crates.io/ia/na/iana-time-zone
     basis: declared
+    phase: runtime
+  - target: crates/getrandom
+    constraint: ^0.2.1
+    usage: possible
+    source: https://index.crates.io/ia/na/iana-time-zone
+    basis: declared
+    phase: build
   - target: crates/iana-time-zone-haiku
     constraint: ^0.1.1
     usage: possible
     source: https://index.crates.io/ia/na/iana-time-zone
     basis: declared
+    phase: runtime
   - target: crates/js-sys
     constraint: ^0.3.66
     usage: possible
     source: https://index.crates.io/ia/na/iana-time-zone
     basis: declared
+    phase: runtime
   - target: crates/log
     constraint: ^0.4.14
     usage: possible
     source: https://index.crates.io/ia/na/iana-time-zone
     basis: declared
+    phase: runtime
   - target: crates/wasm-bindgen
     constraint: ^0.2.89
     usage: possible
     source: https://index.crates.io/ia/na/iana-time-zone
     basis: declared
+    phase: runtime
+  - target: crates/wasm-bindgen-test
+    constraint: ^0.3.46
+    usage: possible
+    source: https://index.crates.io/ia/na/iana-time-zone
+    basis: declared
+    phase: build
   - target: crates/windows-core
     constraint: ">=0.56, <=0.62"
     usage: possible
     source: https://index.crates.io/ia/na/iana-time-zone
     basis: declared
+    phase: runtime
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

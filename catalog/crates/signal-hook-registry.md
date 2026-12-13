@@ -41,11 +41,19 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/si/gn/signal-hook-registry
     basis: declared
+    phase: runtime
   - target: crates/libc
     constraint: ^0.2
     usage: runtime
     source: https://index.crates.io/si/gn/signal-hook-registry
     basis: declared
+    phase: runtime
+  - target: crates/signal-hook
+    constraint: ~0.4
+    usage: possible
+    source: https://index.crates.io/si/gn/signal-hook-registry
+    basis: declared
+    phase: build
 ---
 
 Registers Unix signal handlers; local process only.

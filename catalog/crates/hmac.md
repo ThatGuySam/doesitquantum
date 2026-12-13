@@ -41,6 +41,37 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/hm/ac/hmac
     basis: declared
+    phase: both
+  - target: crates/hex-literal
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/hm/ac/hmac
+    basis: declared
+    phase: build
+  - target: crates/md-5
+    constraint: ^0.11
+    usage: possible
+    source: https://index.crates.io/hm/ac/hmac
+    basis: declared
+    phase: build
+  - target: crates/sha1
+    constraint: ^0.11
+    usage: possible
+    source: https://index.crates.io/hm/ac/hmac
+    basis: declared
+    phase: build
+  - target: crates/sha2
+    constraint: ^0.11
+    usage: possible
+    source: https://index.crates.io/hm/ac/hmac
+    basis: declared
+    phase: build
+  - target: crates/streebog
+    constraint: ^0.11
+    usage: possible
+    source: https://index.crates.io/hm/ac/hmac
+    basis: declared
+    phase: build
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

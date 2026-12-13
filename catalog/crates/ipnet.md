@@ -36,26 +36,54 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/krisprice/ipnet
 dependencies:
+  - target: crates/allocation-counter
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/ip/ne/ipnet
+    basis: declared
+    phase: build
   - target: crates/heapless
     constraint: ^0
     usage: possible
     source: https://index.crates.io/ip/ne/ipnet
     basis: declared
+    phase: runtime
+  - target: crates/jsonschema
+    constraint: ^0.33
+    usage: possible
+    source: https://index.crates.io/ip/ne/ipnet
+    basis: declared
+    phase: build
   - target: crates/schemars
     constraint: ^0.8
     usage: possible
     source: https://index.crates.io/ip/ne/ipnet
     basis: declared
+    phase: runtime
   - target: crates/schemars
     constraint: ^1
     usage: possible
     source: https://index.crates.io/ip/ne/ipnet
     basis: declared
+    phase: runtime
   - target: crates/serde
     constraint: ^1
     usage: possible
     source: https://index.crates.io/ip/ne/ipnet
     basis: declared
+    phase: runtime
+  - target: crates/serde_json
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/ip/ne/ipnet
+    basis: declared
+    phase: build
+  - target: crates/serde_test
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/ip/ne/ipnet
+    basis: declared
+    phase: build
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

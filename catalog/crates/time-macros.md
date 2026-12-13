@@ -41,11 +41,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/ti/me/time-macros
     basis: declared
+    phase: runtime
   - target: crates/time-core
     constraint: =0.1.9
     usage: runtime
     source: https://index.crates.io/ti/me/time-macros
     basis: declared
+    phase: runtime
 ---
 
 Procedural macros for the time crate; compile-time only.

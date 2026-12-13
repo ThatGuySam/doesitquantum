@@ -134,236 +134,337 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
+  - target: crates/brotli
+    constraint: ^8
+    usage: possible
+    source: https://index.crates.io/re/qw/reqwest
+    basis: declared
+    phase: build
   - target: crates/bytes
     constraint: ^1.2
     usage: runtime
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/cookie
     constraint: ^0.18.0
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/cookie_store
     constraint: ^0.22.0
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
+  - target: crates/doc-comment
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/re/qw/reqwest
+    basis: declared
+    phase: build
   - target: crates/encoding_rs
     constraint: ^0.8
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
+  - target: crates/env_logger
+    constraint: ^0.10
+    usage: possible
+    source: https://index.crates.io/re/qw/reqwest
+    basis: declared
+    phase: build
+  - target: crates/flate2
+    constraint: ^1.0.13
+    usage: possible
+    source: https://index.crates.io/re/qw/reqwest
+    basis: declared
+    phase: build
   - target: crates/futures-channel
     constraint: ^0.3
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/futures-core
     constraint: ^0.3.28
     usage: runtime
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/futures-util
     constraint: ^0.3.28
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: both
   - target: crates/h2
     constraint: ^0.4
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/h3
     constraint: ^0.0.8
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/h3-quinn
     constraint: ^0.0.10
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/hickory-resolver
     constraint: ^0.26
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/http
     constraint: ^1.1
     usage: runtime
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/http-body
     constraint: ^1
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/http-body-util
     constraint: ^0.1.2
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/hyper
     constraint: ^1.1
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
+  - target: crates/hyper
+    constraint: ^1.1.0
+    usage: possible
+    source: https://index.crates.io/re/qw/reqwest
+    basis: declared
+    phase: build
   - target: crates/hyper-rustls
     constraint: ^0.27.0
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/hyper-tls
     constraint: ^0.6
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/hyper-util
     constraint: ^0.1.12
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: both
   - target: crates/js-sys
     constraint: ^0.3.77
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
+  - target: crates/libc
+    constraint: ^0
+    usage: possible
+    source: https://index.crates.io/re/qw/reqwest
+    basis: declared
+    phase: build
   - target: crates/log
     constraint: ^0.4.17
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/mime
     constraint: ^0.3.16
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/mime_guess
     constraint: ^2.0
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/native-tls
     constraint: ^0.2.16
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
+  - target: crates/num_cpus
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/re/qw/reqwest
+    basis: declared
+    phase: build
   - target: crates/once_cell
     constraint: ^1.18
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/percent-encoding
     constraint: ^2.3
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/pin-project-lite
     constraint: ^0.2.11
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/quinn
     constraint: ^0.11.1
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/rustls
     constraint: ^0.23.4
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/rustls-pki-types
     constraint: ^1.9.0
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/rustls-platform-verifier
     constraint: ">=0.6.0, <0.8.0"
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/serde
     constraint: ^1.0
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: both
   - target: crates/serde_json
     constraint: ^1.0
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/serde_urlencoded
     constraint: ^0.7.1
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/sync_wrapper
     constraint: ^1.0
     usage: runtime
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/tokio
     constraint: ^1.0
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: both
   - target: crates/tokio-native-tls
     constraint: ^0.3.0
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/tokio-rustls
     constraint: ^0.26
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/tokio-util
     constraint: ^0.7.9
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/tower
     constraint: ^0.5.2
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: both
   - target: crates/tower-http
     constraint: ^0.6.8
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/tower-service
     constraint: ^0.3
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/url
     constraint: ^2.4
     usage: runtime
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/wasm-bindgen
     constraint: ^0.2.89
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: both
   - target: crates/wasm-bindgen-futures
     constraint: ^0.4.18
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
+  - target: crates/wasm-bindgen-test
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/re/qw/reqwest
+    basis: declared
+    phase: build
   - target: crates/wasm-streams
     constraint: ^0.5
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
   - target: crates/web-sys
     constraint: ^0.3.28
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
+    phase: runtime
+  - target: crates/zstd
+    constraint: ^0.13
+    usage: possible
+    source: https://index.crates.io/re/qw/reqwest
+    basis: declared
+    phase: build
 ---
 
 Check rustls or native-tls depending on version and features for the effective algorithms.

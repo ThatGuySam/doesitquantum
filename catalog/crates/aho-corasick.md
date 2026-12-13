@@ -13,16 +13,24 @@ applicability:
 aliases: []
 registry: crates/aho-corasick
 dependencies:
+  - target: crates/doc-comment
+    constraint: ^0.3.3
+    usage: possible
+    source: https://index.crates.io/ah/o-/aho-corasick
+    basis: declared
+    phase: build
   - target: crates/log
     constraint: ^0.4.17
     usage: possible
     source: https://index.crates.io/ah/o-/aho-corasick
     basis: declared
+    phase: runtime
   - target: crates/memchr
     constraint: ^2.4.0
     usage: possible
     source: https://index.crates.io/ah/o-/aho-corasick
     basis: declared
+    phase: runtime
 id: "aho-corasick"
 name: "aho-corasick"
 kind: "package"

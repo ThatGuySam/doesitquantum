@@ -154,216 +154,313 @@ dependencies:
     usage: possible
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/aes-gcm
     constraint: ^0.11
     usage: possible
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/age-core
     constraint: ^0.13
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/base64
     constraint: ^0.23
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/base64ct
     constraint: ^1
     usage: possible
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/bcrypt-pbkdf
     constraint: ^0.11
     usage: possible
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/bech32
     constraint: ^0.12
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/blowfish
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/cbc
     constraint: ^0.2
     usage: possible
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/chacha20poly1305
     constraint: ^0.11
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/cipher
     constraint: ^0.5
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/console
     constraint: ^0.16
     usage: possible
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/cookie-factory
     constraint: ^0.3.1
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
+  - target: crates/criterion
+    constraint: ^0.5
+    usage: possible
+    source: https://index.crates.io/3/a/age
+    basis: declared
+    phase: build
+  - target: crates/criterion-cycles-per-byte
+    constraint: ^0.6
+    usage: possible
+    source: https://index.crates.io/3/a/age
+    basis: declared
+    phase: build
   - target: crates/ctr
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/curve25519-dalek
     constraint: ^5
     usage: possible
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
+  - target: crates/flate2
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/3/a/age
+    basis: declared
+    phase: build
   - target: crates/futures
     constraint: ^0.3
     usage: possible
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
+  - target: crates/futures-test
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/3/a/age
+    basis: declared
+    phase: build
+  - target: crates/hex
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/3/a/age
+    basis: declared
+    phase: build
   - target: crates/hkdf
     constraint: ^0.13
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/hmac
     constraint: ^0.13
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/hpke
     constraint: ^0.15.2
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/i18n-embed
     constraint: ^0.16
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: both
   - target: crates/i18n-embed-fl
     constraint: ^0.10
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/is-terminal
     constraint: ^0.4
     usage: possible
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/memchr
     constraint: ^2.5
     usage: possible
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/ml-kem
     constraint: ^0.3
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/nom
     constraint: ^8
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/num-traits
     constraint: ^0.2
     usage: possible
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/p256
     constraint: ^0.14
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/pin-project
     constraint: ^1
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/pinentry
     constraint: ^0.8
     usage: possible
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
+  - target: crates/pprof
+    constraint: ^0.15
+    usage: possible
+    source: https://index.crates.io/3/a/age
+    basis: declared
+    phase: build
+  - target: crates/proptest
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/3/a/age
+    basis: declared
+    phase: build
   - target: crates/rand
     constraint: ^0.10
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/rpassword
     constraint: ^7
     usage: possible
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/rsa
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/rust-embed
     constraint: ^8
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/salsa20
     constraint: ^0.11
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/scrypt
     constraint: ^0.12
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/sha2
     constraint: ^0.11
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/sha3
     constraint: ^0.12
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/subtle
     constraint: ^2.6
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
+  - target: crates/test-case
+    constraint: ^3
+    usage: possible
+    source: https://index.crates.io/3/a/age
+    basis: declared
+    phase: build
+  - target: crates/tokio
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/3/a/age
+    basis: declared
+    phase: build
   - target: crates/web-sys
     constraint: ^0.3
     usage: possible
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/which
     constraint: ^8
     usage: possible
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/wsl
     constraint: ^0.1
     usage: possible
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/x25519-dalek
     constraint: ^3
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
   - target: crates/zeroize
     constraint: ^1
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
+    phase: runtime
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

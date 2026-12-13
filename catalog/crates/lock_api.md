@@ -18,16 +18,25 @@ dependencies:
     usage: possible
     source: https://index.crates.io/lo/ck/lock_api
     basis: declared
+    phase: runtime
   - target: crates/scopeguard
     constraint: ^1.2.0
     usage: runtime
     source: https://index.crates.io/lo/ck/lock_api
     basis: declared
+    phase: runtime
   - target: crates/serde
     constraint: ^1.0.229
     usage: possible
     source: https://index.crates.io/lo/ck/lock_api
     basis: declared
+    phase: runtime
+  - target: crates/static_assertions
+    constraint: ^1.1.0
+    usage: possible
+    source: https://index.crates.io/lo/ck/lock_api
+    basis: declared
+    phase: build
 id: "lock_api"
 name: "lock_api"
 kind: "package"

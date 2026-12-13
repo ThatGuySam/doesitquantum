@@ -18,46 +18,97 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ml/-d/ml-dsa
     basis: declared
+    phase: runtime
+  - target: crates/criterion
+    constraint: ^0.7
+    usage: possible
+    source: https://index.crates.io/ml/-d/ml-dsa
+    basis: declared
+    phase: build
   - target: crates/crypto-common
     constraint: ^0.2
     usage: runtime
     source: https://index.crates.io/ml/-d/ml-dsa
     basis: declared
+    phase: runtime
   - target: crates/ctutils
     constraint: ^0.4.7
     usage: runtime
     source: https://index.crates.io/ml/-d/ml-dsa
     basis: declared
+    phase: runtime
+  - target: crates/getrandom
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/ml/-d/ml-dsa
+    basis: declared
+    phase: build
+  - target: crates/hex
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/ml/-d/ml-dsa
+    basis: declared
+    phase: build
+  - target: crates/hex-literal
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/ml/-d/ml-dsa
+    basis: declared
+    phase: build
   - target: crates/hybrid-array
     constraint: ^0.4
     usage: runtime
     source: https://index.crates.io/ml/-d/ml-dsa
     basis: declared
+    phase: runtime
   - target: crates/module-lattice
     constraint: ^0.2.6
     usage: runtime
     source: https://index.crates.io/ml/-d/ml-dsa
     basis: declared
+    phase: runtime
   - target: crates/pkcs8
     constraint: ^0.11
     usage: possible
     source: https://index.crates.io/ml/-d/ml-dsa
     basis: declared
+    phase: both
+  - target: crates/proptest
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/ml/-d/ml-dsa
+    basis: declared
+    phase: build
+  - target: crates/serde
+    constraint: ^1.0.215
+    usage: possible
+    source: https://index.crates.io/ml/-d/ml-dsa
+    basis: declared
+    phase: build
+  - target: crates/serde_json
+    constraint: ^1.0.132
+    usage: possible
+    source: https://index.crates.io/ml/-d/ml-dsa
+    basis: declared
+    phase: build
   - target: crates/shake
     constraint: ^0.1
     usage: runtime
     source: https://index.crates.io/ml/-d/ml-dsa
     basis: declared
+    phase: runtime
   - target: crates/signature
     constraint: ^3
     usage: runtime
     source: https://index.crates.io/ml/-d/ml-dsa
     basis: declared
+    phase: runtime
   - target: crates/zeroize
     constraint: ^1.8.1
     usage: possible
     source: https://index.crates.io/ml/-d/ml-dsa
     basis: declared
+    phase: runtime
 id: "ml-dsa"
 name: ml-dsa (Rust crate)
 kind: "package"

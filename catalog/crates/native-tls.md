@@ -297,46 +297,67 @@ dependencies:
     usage: possible
     source: https://index.crates.io/na/ti/native-tls
     basis: declared
+    phase: runtime
   - target: crates/log
     constraint: ^0.4.27
     usage: possible
     source: https://index.crates.io/na/ti/native-tls
     basis: declared
+    phase: runtime
   - target: crates/openssl
     constraint: ^0.10.75
     usage: possible
     source: https://index.crates.io/na/ti/native-tls
     basis: declared
+    phase: runtime
   - target: crates/openssl-probe
     constraint: ^0.2.1
     usage: possible
     source: https://index.crates.io/na/ti/native-tls
     basis: declared
+    phase: runtime
   - target: crates/openssl-sys
     constraint: ^0.9.111
     usage: possible
     source: https://index.crates.io/na/ti/native-tls
     basis: declared
+    phase: runtime
   - target: crates/schannel
     constraint: ^0.1.28
     usage: possible
     source: https://index.crates.io/na/ti/native-tls
     basis: declared
+    phase: runtime
   - target: crates/security-framework
     constraint: ^3.5.1
     usage: possible
     source: https://index.crates.io/na/ti/native-tls
     basis: declared
+    phase: runtime
   - target: crates/security-framework-sys
     constraint: ^2.15.0
     usage: possible
     source: https://index.crates.io/na/ti/native-tls
     basis: declared
+    phase: runtime
+  - target: crates/tempfile
+    constraint: ^3.0
+    usage: possible
+    source: https://index.crates.io/na/ti/native-tls
+    basis: declared
+    phase: build
   - target: crates/tempfile
     constraint: ^3.1.0
     usage: possible
     source: https://index.crates.io/na/ti/native-tls
     basis: declared
+    phase: runtime
+  - target: crates/test-cert-gen
+    constraint: ^0.9
+    usage: possible
+    source: https://index.crates.io/na/ti/native-tls
+    basis: declared
+    phase: build
 ---
 
 native-tls uses classical TLS defaults on some platforms. Builds using OpenSSL 3.5 offer hybrid ML-KEM.

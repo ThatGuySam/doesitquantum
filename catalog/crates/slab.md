@@ -14,10 +14,23 @@ aliases: []
 registry: crates/slab
 dependencies:
   - target: crates/serde
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/sl/ab/slab
+    basis: declared
+    phase: build
+  - target: crates/serde
     constraint: ^1.0.95
     usage: possible
     source: https://index.crates.io/sl/ab/slab
     basis: declared
+    phase: runtime
+  - target: crates/serde_test
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/sl/ab/slab
+    basis: declared
+    phase: build
 id: "slab"
 name: "slab"
 kind: "package"

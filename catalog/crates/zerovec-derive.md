@@ -36,21 +36,42 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/unicode-org/icu4x
 dependencies:
+  - target: crates/bincode
+    constraint: ^1.3.1
+    usage: possible
+    source: https://index.crates.io/ze/ro/zerovec-derive
+    basis: declared
+    phase: build
   - target: crates/proc-macro2
     constraint: ^1.0.61
     usage: runtime
     source: https://index.crates.io/ze/ro/zerovec-derive
     basis: declared
+    phase: runtime
   - target: crates/quote
     constraint: ^1.0.44
     usage: runtime
     source: https://index.crates.io/ze/ro/zerovec-derive
     basis: declared
+    phase: runtime
+  - target: crates/serde
+    constraint: ^1.0.220
+    usage: possible
+    source: https://index.crates.io/ze/ro/zerovec-derive
+    basis: declared
+    phase: build
+  - target: crates/serde_json
+    constraint: ^1.0.45
+    usage: possible
+    source: https://index.crates.io/ze/ro/zerovec-derive
+    basis: declared
+    phase: build
   - target: crates/syn
     constraint: ^3.0
     usage: runtime
     source: https://index.crates.io/ze/ro/zerovec-derive
     basis: declared
+    phase: runtime
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

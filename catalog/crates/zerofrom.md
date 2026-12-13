@@ -41,6 +41,7 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ze/ro/zerofrom
     basis: declared
+    phase: runtime
 ---
 
 ZeroFrom trait for zero-copy conversions; pure computation.

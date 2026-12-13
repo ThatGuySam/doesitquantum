@@ -94,26 +94,36 @@ scopes:
       signatures: unreviewed
     requirements: []
 dependencies:
+  - target: crates/gcc
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/ru/st/rust-crypto
+    basis: declared
+    phase: build
   - target: crates/libc
     constraint: ^0.2
     usage: runtime
     source: https://index.crates.io/ru/st/rust-crypto
     basis: declared
+    phase: runtime
   - target: crates/rand
     constraint: ^0.3
     usage: runtime
     source: https://index.crates.io/ru/st/rust-crypto
     basis: declared
+    phase: runtime
   - target: crates/rustc-serialize
     constraint: ^0.3
     usage: runtime
     source: https://index.crates.io/ru/st/rust-crypto
     basis: declared
+    phase: runtime
   - target: crates/time
     constraint: ^0.1
     usage: runtime
     source: https://index.crates.io/ru/st/rust-crypto
     basis: declared
+    phase: runtime
 ---
 
 Review the package’s key exchange and signature paths where it is used.

@@ -18,6 +18,25 @@ dependencies:
     usage: possible
     source: https://index.crates.io/fa/st/fastrand
     basis: declared
+    phase: both
+  - target: crates/rand
+    constraint: ^0.10
+    usage: possible
+    source: https://index.crates.io/fa/st/fastrand
+    basis: declared
+    phase: build
+  - target: crates/wasm-bindgen-test
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/fa/st/fastrand
+    basis: declared
+    phase: build
+  - target: crates/wyhash
+    constraint: ^0.6
+    usage: possible
+    source: https://index.crates.io/fa/st/fastrand
+    basis: declared
+    phase: build
 id: "fastrand"
 name: "fastrand"
 kind: "package"

@@ -18,6 +18,7 @@ dependencies:
     usage: possible
     source: https://index.crates.io/li/bc/libc
     basis: declared
+    phase: runtime
 id: "libc"
 name: "libc"
 kind: "package"

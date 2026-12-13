@@ -41,41 +41,73 @@ dependencies:
     usage: possible
     source: https://index.crates.io/cl/ap/clap_builder
     basis: declared
+    phase: runtime
   - target: crates/anstyle
     constraint: ^1.0.14
     usage: runtime
     source: https://index.crates.io/cl/ap/clap_builder
     basis: declared
+    phase: runtime
   - target: crates/backtrace
     constraint: ^0.3.76
     usage: possible
     source: https://index.crates.io/cl/ap/clap_builder
     basis: declared
+    phase: runtime
   - target: crates/clap_lex
     constraint: ^1.0.0
     usage: runtime
     source: https://index.crates.io/cl/ap/clap_builder
     basis: declared
+    phase: runtime
+  - target: crates/color-print
+    constraint: ^0.3.7
+    usage: possible
+    source: https://index.crates.io/cl/ap/clap_builder
+    basis: declared
+    phase: build
+  - target: crates/snapbox
+    constraint: ^1.2.2
+    usage: possible
+    source: https://index.crates.io/cl/ap/clap_builder
+    basis: declared
+    phase: build
+  - target: crates/static_assertions
+    constraint: ^1.1.0
+    usage: possible
+    source: https://index.crates.io/cl/ap/clap_builder
+    basis: declared
+    phase: build
   - target: crates/strsim
     constraint: ^0.11.1
     usage: possible
     source: https://index.crates.io/cl/ap/clap_builder
     basis: declared
+    phase: runtime
   - target: crates/terminal_size
     constraint: ^0.4.4
     usage: possible
     source: https://index.crates.io/cl/ap/clap_builder
     basis: declared
+    phase: runtime
+  - target: crates/unic-emoji-char
+    constraint: ^0.9.0
+    usage: possible
+    source: https://index.crates.io/cl/ap/clap_builder
+    basis: declared
+    phase: build
   - target: crates/unicase
     constraint: ^2.10.0
     usage: possible
     source: https://index.crates.io/cl/ap/clap_builder
     basis: declared
+    phase: runtime
   - target: crates/unicode-width
     constraint: ^0.2.3
     usage: possible
     source: https://index.crates.io/cl/ap/clap_builder
     basis: declared
+    phase: runtime
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

@@ -41,11 +41,13 @@ dependencies:
     usage: possible
     source: https://index.crates.io/un/ic/unicode-width
     basis: declared
+    phase: runtime
   - target: crates/rustc-std-workspace-std
     constraint: ^1.0
     usage: possible
     source: https://index.crates.io/un/ic/unicode-width
     basis: declared
+    phase: runtime
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

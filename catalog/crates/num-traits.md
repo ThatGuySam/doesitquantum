@@ -13,11 +13,18 @@ applicability:
 aliases: []
 registry: crates/num-traits
 dependencies:
+  - target: crates/autocfg
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/nu/m-/num-traits
+    basis: declared
+    phase: build
   - target: crates/libm
     constraint: ^0.2.0
     usage: possible
     source: https://index.crates.io/nu/m-/num-traits
     basis: declared
+    phase: runtime
 id: "num-traits"
 name: "num-traits"
 kind: "package"

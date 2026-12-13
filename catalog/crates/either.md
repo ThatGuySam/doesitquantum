@@ -18,6 +18,13 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ei/th/either
     basis: declared
+    phase: runtime
+  - target: crates/serde_json
+    constraint: ^1.0.0
+    usage: possible
+    source: https://index.crates.io/ei/th/either
+    basis: declared
+    phase: build
 id: "either"
 name: "either"
 kind: "package"

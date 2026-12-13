@@ -18,11 +18,25 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/pa/rk/parking_lot
     basis: declared
+    phase: runtime
   - target: crates/parking_lot_core
     constraint: ^0.10.0
     usage: runtime
     source: https://index.crates.io/pa/rk/parking_lot
     basis: declared
+    phase: runtime
+  - target: crates/postcard
+    constraint: ^1.1.3
+    usage: possible
+    source: https://index.crates.io/pa/rk/parking_lot
+    basis: declared
+    phase: build
+  - target: crates/rand
+    constraint: ^0.10.2
+    usage: possible
+    source: https://index.crates.io/pa/rk/parking_lot
+    basis: declared
+    phase: build
 id: "parking_lot"
 name: "parking_lot"
 kind: "package"

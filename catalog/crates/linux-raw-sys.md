@@ -13,11 +13,24 @@ applicability:
 aliases: []
 registry: crates/linux-raw-sys
 dependencies:
+  - target: crates/libc
+    constraint: ^0.2.100
+    usage: possible
+    source: https://index.crates.io/li/nu/linux-raw-sys
+    basis: declared
+    phase: build
   - target: crates/rustc-std-workspace-core
     constraint: ^1.0.0
     usage: possible
     source: https://index.crates.io/li/nu/linux-raw-sys
     basis: declared
+    phase: runtime
+  - target: crates/static_assertions
+    constraint: ^1.1.0
+    usage: possible
+    source: https://index.crates.io/li/nu/linux-raw-sys
+    basis: declared
+    phase: build
 id: "linux-raw-sys"
 name: "linux-raw-sys"
 kind: "package"

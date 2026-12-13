@@ -35,7 +35,19 @@ summary: The documented scope is local or type-only and supplies no indication o
 last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/rust-lang/glob
-dependencies: []
+dependencies:
+  - target: crates/doc-comment
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/gl/ob/glob
+    basis: declared
+    phase: build
+  - target: crates/tempfile
+    constraint: ^3
+    usage: possible
+    source: https://index.crates.io/gl/ob/glob
+    basis: declared
+    phase: build
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

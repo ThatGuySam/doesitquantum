@@ -47,9 +47,13 @@ confidence: primary
 upstream_url: https://proxy.golang.org/github.com/spf13/viper/remote/@v/v1.21.0.mod
 dependencies:
   - target: go/github.com/sagikazarmark/crypt
-    constraint: v0.31.0 as declared by the optional remote module
-    usage: possible
-    phase: runtime
+    constraint: v0.31.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/spf13/viper/remote/@v/v1.21.0.mod
+    basis: declared
+  - target: go/github.com/spf13/viper
+    constraint: v1.21.0
+    usage: runtime
     source: https://proxy.golang.org/github.com/spf13/viper/remote/@v/v1.21.0.mod
     basis: declared
 ---

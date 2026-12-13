@@ -13,16 +13,72 @@ applicability:
 aliases: []
 registry: crates/clap
 dependencies:
+  - target: crates/automod
+    constraint: ^1.0.17
+    usage: possible
+    source: https://index.crates.io/cl/ap/clap
+    basis: declared
+    phase: build
+  - target: crates/clap-cargo
+    constraint: ^0.15.2
+    usage: possible
+    source: https://index.crates.io/cl/ap/clap
+    basis: declared
+    phase: build
   - target: crates/clap_builder
     constraint: =4.6.10
     usage: runtime
     source: https://index.crates.io/cl/ap/clap
     basis: declared
+    phase: runtime
   - target: crates/clap_derive
     constraint: =4.6.9
     usage: possible
     source: https://index.crates.io/cl/ap/clap
     basis: declared
+    phase: runtime
+  - target: crates/jiff
+    constraint: ^0.2.45
+    usage: possible
+    source: https://index.crates.io/cl/ap/clap
+    basis: declared
+    phase: build
+  - target: crates/rustversion
+    constraint: ^1.0.23
+    usage: possible
+    source: https://index.crates.io/cl/ap/clap
+    basis: declared
+    phase: build
+  - target: crates/semver
+    constraint: ^1.0.28
+    usage: possible
+    source: https://index.crates.io/cl/ap/clap
+    basis: declared
+    phase: build
+  - target: crates/shlex
+    constraint: ^2.0.1
+    usage: possible
+    source: https://index.crates.io/cl/ap/clap
+    basis: declared
+    phase: build
+  - target: crates/snapbox
+    constraint: ^1.2.2
+    usage: possible
+    source: https://index.crates.io/cl/ap/clap
+    basis: declared
+    phase: build
+  - target: crates/trybuild
+    constraint: ^1.0.119
+    usage: possible
+    source: https://index.crates.io/cl/ap/clap
+    basis: declared
+    phase: build
+  - target: crates/trycmd
+    constraint: ^1.2.1
+    usage: possible
+    source: https://index.crates.io/cl/ap/clap
+    basis: declared
+    phase: build
 id: "clap"
 name: "clap"
 kind: "package"

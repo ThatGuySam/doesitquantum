@@ -94,31 +94,48 @@ scopes:
       signatures: unreviewed
     requirements: []
 dependencies:
+  - target: crates/criterion
+    constraint: ^0.5
+    usage: possible
+    source: https://index.crates.io/x2/55/x25519-dalek
+    basis: declared
+    phase: build
   - target: crates/curve25519-dalek
     constraint: ^5.0.0
     usage: runtime
     source: https://index.crates.io/x2/55/x25519-dalek
     basis: declared
+    phase: runtime
   - target: crates/getrandom
     constraint: ^0.4
     usage: possible
     source: https://index.crates.io/x2/55/x25519-dalek
     basis: declared
+    phase: both
+  - target: crates/postcard
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/x2/55/x25519-dalek
+    basis: declared
+    phase: build
   - target: crates/rand_core
     constraint: ^0.10
     usage: runtime
     source: https://index.crates.io/x2/55/x25519-dalek
     basis: declared
+    phase: runtime
   - target: crates/serde
     constraint: ^1
     usage: possible
     source: https://index.crates.io/x2/55/x25519-dalek
     basis: declared
+    phase: runtime
   - target: crates/zeroize
     constraint: ^1
     usage: possible
     source: https://index.crates.io/x2/55/x25519-dalek
     basis: declared
+    phase: runtime
 ---
 
 Check X25519 where this dependency is used.

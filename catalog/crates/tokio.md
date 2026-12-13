@@ -13,77 +13,186 @@ applicability:
 aliases: []
 registry: crates/tokio
 dependencies:
+  - target: crates/async-stream
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
+    phase: build
   - target: crates/backtrace
     constraint: ^0.3.58
     usage: possible
     source: https://index.crates.io/to/ki/tokio
     basis: declared
+    phase: both
   - target: crates/bytes
     constraint: ^1.2.1
     usage: possible
     source: https://index.crates.io/to/ki/tokio
     basis: declared
+    phase: runtime
+  - target: crates/futures
+    constraint: ^0.3.0
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
+    phase: build
+  - target: crates/futures-concurrency
+    constraint: ^7.6.3
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
+    phase: build
+  - target: crates/futures-test
+    constraint: ^0.3.31
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
+    phase: build
   - target: crates/io-uring
     constraint: ^0.7.11
     usage: possible
     source: https://index.crates.io/to/ki/tokio
     basis: declared
+    phase: runtime
   - target: crates/libc
     constraint: ^0.2.168
     usage: possible
     source: https://index.crates.io/to/ki/tokio
     basis: declared
+    phase: both
+  - target: crates/loom
+    constraint: ^0.7
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
+    phase: build
   - target: crates/mio
     constraint: ^1.2.0
     usage: possible
     source: https://index.crates.io/to/ki/tokio
     basis: declared
+    phase: runtime
+  - target: crates/mio-aio
+    constraint: ^2
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
+    phase: build
+  - target: crates/mockall
+    constraint: ^0.13.0
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
+    phase: build
+  - target: crates/nix
+    constraint: ^0.31.0
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
+    phase: build
   - target: crates/parking_lot
     constraint: ^0.12.0
     usage: possible
     source: https://index.crates.io/to/ki/tokio
     basis: declared
+    phase: runtime
   - target: crates/pin-project-lite
     constraint: ^0.2.11
     usage: runtime
     source: https://index.crates.io/to/ki/tokio
     basis: declared
+    phase: runtime
+  - target: crates/proptest
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
+    phase: build
+  - target: crates/rand
+    constraint: ^0.9
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
+    phase: build
   - target: crates/signal-hook-registry
     constraint: ^1.1.1
     usage: possible
     source: https://index.crates.io/to/ki/tokio
     basis: declared
+    phase: runtime
   - target: crates/slab
     constraint: ^0.4.9
     usage: possible
     source: https://index.crates.io/to/ki/tokio
     basis: declared
+    phase: runtime
+  - target: crates/socket2
+    constraint: ^0.6.0
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
+    phase: build
   - target: crates/socket2
     constraint: ^0.6.3
     usage: possible
     source: https://index.crates.io/to/ki/tokio
     basis: declared
+    phase: runtime
+  - target: crates/tempfile
+    constraint: ^3.1.0
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
+    phase: build
   - target: crates/tokio-macros
     constraint: ~2.7.0
     usage: possible
     source: https://index.crates.io/to/ki/tokio
     basis: declared
-  - target: crates/tracing
-    constraint: ^0.1.29
-    usage: possible
-    source: https://index.crates.io/to/ki/tokio
-    basis: declared
-  - target: crates/windows-sys
-    constraint: ^0.61
-    usage: possible
-    source: https://index.crates.io/to/ki/tokio
-    basis: declared
+    phase: runtime
   - target: crates/tokio-rustls
     basis: inferred
     phase: runtime
     usage: possible
     constraint: Tokio applications explicitly wrapping a Tokio stream with tokio-rustls 0.26.6
     source: https://docs.rs/tokio-rustls/0.26.6/tokio_rustls/
+  - target: crates/tokio-stream
+    constraint: ^0.1
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
+    phase: build
+  - target: crates/tokio-test
+    constraint: ^0.4.0
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
+    phase: build
+  - target: crates/tracing
+    constraint: ^0.1.29
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
+    phase: runtime
+  - target: crates/tracing-mock
+    constraint: =0.1.0-beta.1
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
+    phase: build
+  - target: crates/wasm-bindgen-test
+    constraint: ^0.3.0
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
+    phase: build
+  - target: crates/windows-sys
+    constraint: ^0.61
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
+    phase: both
 id: "tokio"
 name: "tokio"
 kind: "package"

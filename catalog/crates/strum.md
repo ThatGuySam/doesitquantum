@@ -41,11 +41,13 @@ dependencies:
     usage: possible
     source: https://index.crates.io/st/ru/strum
     basis: declared
+    phase: runtime
   - target: crates/strum_macros
     constraint: ^0.28
     usage: possible
     source: https://index.crates.io/st/ru/strum
     basis: declared
+    phase: runtime
 ---
 
 Enum/string helper traits and macros; pure computation.

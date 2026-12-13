@@ -35,7 +35,13 @@ summary: Constant-time comparison and selection primitives used by crypto code; 
 last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/dalek-cryptography/subtle
-dependencies: []
+dependencies:
+  - target: crates/rand
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/su/bt/subtle
+    basis: declared
+    phase: build
 ---
 
 Constant-time comparison and selection primitives used by crypto code; it implements no public-key algorithm itself.

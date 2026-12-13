@@ -16,7 +16,7 @@ dependencies:
   - target: npm/undici-types
     constraint: ~8.9.0
     usage: runtime
-    source: https://registry.npmjs.org/%40types%2Fnode/26.6.11
+    source: https://registry.npmjs.org/%40types%2Fnode/26.6.12
     basis: declared
 id: "@types/node"
 name: "@types/node"

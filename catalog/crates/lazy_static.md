@@ -13,11 +13,24 @@ applicability:
 aliases: []
 registry: crates/lazy_static
 dependencies:
+  - target: crates/doc-comment
+    constraint: ^0.3.1
+    usage: possible
+    source: https://index.crates.io/la/zy/lazy_static
+    basis: declared
+    phase: build
   - target: crates/spin
     constraint: ^0.9.8
     usage: possible
     source: https://index.crates.io/la/zy/lazy_static
     basis: declared
+    phase: runtime
+  - target: crates/trybuild
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/la/zy/lazy_static
+    basis: declared
+    phase: build
 id: "lazy_static"
 name: "lazy_static"
 kind: "package"

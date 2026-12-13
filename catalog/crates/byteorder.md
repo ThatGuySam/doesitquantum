@@ -35,7 +35,19 @@ summary: Reads and writes big/little-endian numbers; pure computation.
 last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/BurntSushi/byteorder
-dependencies: []
+dependencies:
+  - target: crates/quickcheck
+    constraint: ^0.9.2
+    usage: possible
+    source: https://index.crates.io/by/te/byteorder
+    basis: declared
+    phase: build
+  - target: crates/rand
+    constraint: ^0.7
+    usage: possible
+    source: https://index.crates.io/by/te/byteorder
+    basis: declared
+    phase: build
 ---
 
 Reads and writes big/little-endian numbers; pure computation.

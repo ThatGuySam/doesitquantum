@@ -122,36 +122,54 @@ scopes:
       signatures: unreviewed
     requirements: []
 dependencies:
+  - target: crates/cc
+    constraint: ^1.2.8
+    usage: possible
+    source: https://index.crates.io/ri/ng/ring
+    basis: declared
+    phase: build
   - target: crates/cfg-if
     constraint: ^1.0.0
     usage: runtime
     source: https://index.crates.io/ri/ng/ring
     basis: declared
+    phase: runtime
   - target: crates/getrandom
     constraint: ^0.2.10
     usage: runtime
     source: https://index.crates.io/ri/ng/ring
     basis: declared
+    phase: runtime
   - target: crates/libc
     constraint: ^0.2.148
     usage: possible
     source: https://index.crates.io/ri/ng/ring
     basis: declared
+    phase: both
   - target: crates/libc
     constraint: ^0.2.155
     usage: possible
     source: https://index.crates.io/ri/ng/ring
     basis: declared
+    phase: runtime
   - target: crates/untrusted
     constraint: ^0.9
     usage: runtime
     source: https://index.crates.io/ri/ng/ring
     basis: declared
+    phase: runtime
+  - target: crates/wasm-bindgen-test
+    constraint: ^0.3.37
+    usage: possible
+    source: https://index.crates.io/ri/ng/ring
+    basis: declared
+    phase: build
   - target: crates/windows-sys
     constraint: ^0.52
     usage: possible
     source: https://index.crates.io/ri/ng/ring
     basis: declared
+    phase: runtime
 ---
 
 Review the package’s key exchange and signature paths where it is used.

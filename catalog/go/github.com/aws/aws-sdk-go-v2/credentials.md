@@ -44,37 +44,37 @@ dependencies:
   - target: go/github.com/aws/aws-sdk-go-v2
     constraint: v1.49.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.21.10.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.21.11.mod
     basis: declared
   - target: go/github.com/aws/aws-sdk-go-v2/feature/ec2/imds
     constraint: v1.20.13
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.21.10.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.21.11.mod
     basis: declared
   - target: go/github.com/aws/aws-sdk-go-v2/service/signin
     constraint: v1.15.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.21.10.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.21.11.mod
     basis: declared
   - target: go/github.com/aws/aws-sdk-go-v2/service/sso
     constraint: v1.40.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.21.10.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.21.11.mod
     basis: declared
   - target: go/github.com/aws/aws-sdk-go-v2/service/ssooidc
     constraint: v1.45.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.21.10.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.21.11.mod
     basis: declared
   - target: go/github.com/aws/aws-sdk-go-v2/service/sts
-    constraint: v1.56.0
+    constraint: v1.56.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.21.10.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.21.11.mod
     basis: declared
   - target: go/github.com/aws/smithy-go
     constraint: v1.29.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.21.10.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.21.11.mod
     basis: declared
 ---
 

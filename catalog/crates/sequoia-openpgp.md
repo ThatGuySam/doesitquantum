@@ -188,321 +188,415 @@ dependencies:
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/aes-gcm
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/anyhow
     constraint: ^1.0.18
     usage: runtime
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/argon2
     constraint: ">=0.5, <0.7"
     usage: runtime
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/base64
     constraint: ">=0.21, <0.23"
     usage: runtime
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/block-padding
     constraint: ^0.3
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/blowfish
     constraint: ^0.9
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/botan
     constraint: ">=0.10.6, <0.12"
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/buffered-reader
     constraint: ^1.3.0
     usage: runtime
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/bzip2
     constraint: ">=0.4, <0.7"
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/camellia
     constraint: ^0.1
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/cast5
     constraint: ^0.11
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/cbc
     constraint: ^0.1
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/cfb-mode
     constraint: ^0.8
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/cipher
     constraint: ^0.4
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
+  - target: crates/criterion
+    constraint: ^0.5
+    usage: possible
+    source: https://index.crates.io/se/qu/sequoia-openpgp
+    basis: declared
+    phase: build
   - target: crates/ctor
     constraint: ^1
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/cx448
     constraint: ^0.1.1
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/des
     constraint: ^0.8
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/digest
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/dsa
     constraint: ^0.6
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/dyn-clone
     constraint: ^1
     usage: runtime
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/eax
     constraint: ^0.5
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/ecb
     constraint: ^0.1
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/ecdsa
     constraint: ^0.16
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/ed25519-dalek
     constraint: ^3
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/flate2
     constraint: ^1.0.1
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/getrandom
     constraint: ^0.2
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/getrandom
     constraint: ^0.4
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/hkdf
     constraint: ^0.12
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/idea
     constraint: ^0.5
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/idna
     constraint: ">=1.0.3, <2"
     usage: runtime
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/jiff
     constraint: ^1.0.1
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
+  - target: crates/lalrpop
+    constraint: ">=0.20, <0.24"
+    usage: possible
+    source: https://index.crates.io/se/qu/sequoia-openpgp
+    basis: declared
+    phase: build
   - target: crates/lalrpop-util
     constraint: ">=0.20, <0.24"
     usage: runtime
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/libc
     constraint: ^0.2.66
     usage: runtime
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/md-5
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/memsec
     constraint: ">=0.5, <0.8"
     usage: runtime
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/ml-dsa
     constraint: ^0.1.1
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/ml-kem
     constraint: ^0.3.2
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/nettle
     constraint: ^7.3
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/num-bigint-dig
     constraint: ^0.8
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/num-integer
     constraint: ^0.1
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/ocb3
     constraint: ^0.1
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/openssl-sys
     constraint: ^0.9
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/ossl
     constraint: ^1.5.3
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/p256
     constraint: ^0.13
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/p384
     constraint: ^0.13
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/p521
     constraint: ^0.13
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
+  - target: crates/quickcheck
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/se/qu/sequoia-openpgp
+    basis: declared
+    phase: build
   - target: crates/rand
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: both
   - target: crates/regex
     constraint: ^1
     usage: runtime
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/regex-syntax
     constraint: ^0.8
     usage: runtime
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/ripemd
     constraint: ^0.1
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
+  - target: crates/rpassword
+    constraint: ^7.0
+    usage: possible
+    source: https://index.crates.io/se/qu/sequoia-openpgp
+    basis: declared
+    phase: build
   - target: crates/rsa
     constraint: ^0.9.0
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/sha1collisiondetection
     constraint: ^0.3.1
     usage: runtime
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/sha2
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/sha3
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/slh-dsa
     constraint: ^0.0.3
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/thiserror
     constraint: ">=1, <3"
     usage: runtime
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/twofish
     constraint: ^0.7
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/typenum
     constraint: ^1.12.0
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
+  - target: crates/wasm-bindgen-test-alias
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/se/qu/sequoia-openpgp
+    basis: declared
+    phase: build
   - target: crates/win-crypto-ng
     constraint: ^0.5.1
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/winapi
     constraint: ^0.3.8
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/x25519-dalek
     constraint: ^3
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/xxhash-rust
     constraint: ^0.8
     usage: runtime
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
   - target: crates/zeroize
     constraint: ^1
     usage: possible
     source: https://index.crates.io/se/qu/sequoia-openpgp
     basis: declared
+    phase: runtime
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

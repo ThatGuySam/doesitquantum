@@ -36,21 +36,60 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/yaahc/displaydoc
 dependencies:
+  - target: crates/libc
+    constraint: ^0.2
+    usage: possible
+    source: https://index.crates.io/di/sp/displaydoc
+    basis: declared
+    phase: build
+  - target: crates/pretty_assertions
+    constraint: ^1.4.0
+    usage: possible
+    source: https://index.crates.io/di/sp/displaydoc
+    basis: declared
+    phase: build
   - target: crates/proc-macro2
     constraint: ^1.0
     usage: runtime
     source: https://index.crates.io/di/sp/displaydoc
     basis: declared
+    phase: runtime
   - target: crates/quote
     constraint: ^1.0
     usage: runtime
     source: https://index.crates.io/di/sp/displaydoc
     basis: declared
+    phase: runtime
+  - target: crates/rustversion
+    constraint: ^1.0.0
+    usage: possible
+    source: https://index.crates.io/di/sp/displaydoc
+    basis: declared
+    phase: build
+  - target: crates/static_assertions
+    constraint: ^1.1
+    usage: possible
+    source: https://index.crates.io/di/sp/displaydoc
+    basis: declared
+    phase: build
   - target: crates/syn
     constraint: ^3.0
     usage: runtime
     source: https://index.crates.io/di/sp/displaydoc
     basis: declared
+    phase: runtime
+  - target: crates/thiserror
+    constraint: ^1.0.24
+    usage: possible
+    source: https://index.crates.io/di/sp/displaydoc
+    basis: declared
+    phase: build
+  - target: crates/trybuild
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/di/sp/displaydoc
+    basis: declared
+    phase: build
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

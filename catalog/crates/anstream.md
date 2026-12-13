@@ -41,36 +41,73 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/an/st/anstream
     basis: declared
+    phase: runtime
   - target: crates/anstyle-parse
     constraint: ^1.0.0
     usage: runtime
     source: https://index.crates.io/an/st/anstream
     basis: declared
+    phase: runtime
   - target: crates/anstyle-query
     constraint: ^1.0.0
     usage: possible
     source: https://index.crates.io/an/st/anstream
     basis: declared
+    phase: runtime
   - target: crates/anstyle-wincon
     constraint: ^3.0.5
     usage: possible
     source: https://index.crates.io/an/st/anstream
     basis: declared
+    phase: runtime
   - target: crates/colorchoice
     constraint: ^1.0.0
     usage: runtime
     source: https://index.crates.io/an/st/anstream
     basis: declared
+    phase: runtime
+  - target: crates/divan
+    constraint: ^0.1.16
+    usage: possible
+    source: https://index.crates.io/an/st/anstream
+    basis: declared
+    phase: build
   - target: crates/is_terminal_polyfill
     constraint: ^1.48
     usage: runtime
     source: https://index.crates.io/an/st/anstream
     basis: declared
+    phase: runtime
+  - target: crates/lexopt
+    constraint: ^0.3.1
+    usage: possible
+    source: https://index.crates.io/an/st/anstream
+    basis: declared
+    phase: build
+  - target: crates/owo-colors
+    constraint: ^4.0.0
+    usage: possible
+    source: https://index.crates.io/an/st/anstream
+    basis: declared
+    phase: build
+  - target: crates/proptest
+    constraint: ^1.7.0
+    usage: possible
+    source: https://index.crates.io/an/st/anstream
+    basis: declared
+    phase: build
+  - target: crates/strip-ansi-escapes
+    constraint: ^0.2.1
+    usage: possible
+    source: https://index.crates.io/an/st/anstream
+    basis: declared
+    phase: build
   - target: crates/utf8parse
     constraint: ^0.2.2
     usage: runtime
     source: https://index.crates.io/an/st/anstream
     basis: declared
+    phase: runtime
 ---
 
 Terminal output stream adapters for colored text; local I/O only.

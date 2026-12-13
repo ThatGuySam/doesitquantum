@@ -46,11 +46,26 @@ last_verified: 2026-12-10
 confidence: primary
 upstream_url: https://registry.npmjs.org/@aws-sdk%2Fcrt-loader/3.972.92
 dependencies:
+  - target: npm/@aws-sdk/core
+    constraint: ^3.981.4
+    usage: runtime
+    source: https://registry.npmjs.org/%40aws-sdk%2Fcrt-loader/3.972.92
+    basis: declared
+  - target: npm/aws-crt
+    constraint: ^1.31.0
+    usage: runtime
+    source: https://registry.npmjs.org/%40aws-sdk%2Fcrt-loader/3.972.92
+    basis: declared
   - target: npm/aws-crt
     constraint: ^1.31.0 for native SigV4a signing
     usage: possible
     phase: runtime
     source: https://registry.npmjs.org/@aws-sdk%2Fcrt-loader/3.972.92
+    basis: declared
+  - target: npm/tslib
+    constraint: ^2.6.2
+    usage: runtime
+    source: https://registry.npmjs.org/%40aws-sdk%2Fcrt-loader/3.972.92
     basis: declared
 ---
 

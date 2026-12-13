@@ -36,11 +36,24 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/Actyx/sync_wrapper
 dependencies:
+  - target: crates/futures
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/sy/nc/sync_wrapper
+    basis: declared
+    phase: build
   - target: crates/futures-core
     constraint: ^0.3
     usage: possible
     source: https://index.crates.io/sy/nc/sync_wrapper
     basis: declared
+    phase: runtime
+  - target: crates/pin-project-lite
+    constraint: ^0.2.7
+    usage: possible
+    source: https://index.crates.io/sy/nc/sync_wrapper
+    basis: declared
+    phase: build
 ---
 
 Wrapper type proving exclusive access for Sync; type-level only.

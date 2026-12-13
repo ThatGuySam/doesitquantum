@@ -18,6 +18,7 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/wi/nd/windows-sys
     basis: declared
+    phase: runtime
 id: "windows-sys"
 name: "windows-sys"
 kind: "package"

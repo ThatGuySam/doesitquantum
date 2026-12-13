@@ -18,51 +18,109 @@ dependencies:
     usage: possible
     source: https://index.crates.io/to/ml/toml
     basis: declared
+    phase: runtime
   - target: crates/anstyle
     constraint: ^1.0.14
     usage: possible
     source: https://index.crates.io/to/ml/toml
     basis: declared
+    phase: runtime
   - target: crates/foldhash
     constraint: ^0.2.0
     usage: possible
     source: https://index.crates.io/to/ml/toml
     basis: declared
+    phase: runtime
   - target: crates/indexmap
     constraint: ^2.13.0
     usage: possible
     source: https://index.crates.io/to/ml/toml
     basis: declared
+    phase: runtime
+  - target: crates/itertools
+    constraint: ^0.15.0
+    usage: possible
+    source: https://index.crates.io/to/ml/toml
+    basis: declared
+    phase: build
+  - target: crates/serde
+    constraint: ^1.0.228
+    usage: possible
+    source: https://index.crates.io/to/ml/toml
+    basis: declared
+    phase: build
+  - target: crates/serde-untagged
+    constraint: ^0.1.9
+    usage: possible
+    source: https://index.crates.io/to/ml/toml
+    basis: declared
+    phase: build
   - target: crates/serde_core
     constraint: ^1.0.228
     usage: possible
     source: https://index.crates.io/to/ml/toml
     basis: declared
+    phase: runtime
+  - target: crates/serde_json
+    constraint: ^1.0.149
+    usage: possible
+    source: https://index.crates.io/to/ml/toml
+    basis: declared
+    phase: build
   - target: crates/serde_spanned
     constraint: ^1.1.3
     usage: runtime
     source: https://index.crates.io/to/ml/toml
     basis: declared
+    phase: runtime
+  - target: crates/snapbox
+    constraint: ^1.1.0
+    usage: possible
+    source: https://index.crates.io/to/ml/toml
+    basis: declared
+    phase: build
+  - target: crates/toml-test-data
+    constraint: ^2.14.1
+    usage: possible
+    source: https://index.crates.io/to/ml/toml
+    basis: declared
+    phase: build
+  - target: crates/toml-test-harness
+    constraint: ^1.14.1
+    usage: possible
+    source: https://index.crates.io/to/ml/toml
+    basis: declared
+    phase: build
   - target: crates/toml_datetime
     constraint: ^1.1.3
     usage: runtime
     source: https://index.crates.io/to/ml/toml
     basis: declared
+    phase: runtime
   - target: crates/toml_parser
     constraint: ^1.1.7
     usage: possible
     source: https://index.crates.io/to/ml/toml
     basis: declared
+    phase: runtime
   - target: crates/toml_writer
     constraint: ^1.2.0
     usage: possible
     source: https://index.crates.io/to/ml/toml
     basis: declared
+    phase: runtime
+  - target: crates/walkdir
+    constraint: ^2.5.0
+    usage: possible
+    source: https://index.crates.io/to/ml/toml
+    basis: declared
+    phase: build
   - target: crates/winnow
     constraint: ^1.0.0
     usage: possible
     source: https://index.crates.io/to/ml/toml
     basis: declared
+    phase: runtime
 id: "toml"
 name: "toml"
 kind: "package"

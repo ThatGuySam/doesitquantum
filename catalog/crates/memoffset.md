@@ -35,7 +35,19 @@ summary: offset_of macro for struct fields; compile-time computation.
 last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/Gilnaa/memoffset
-dependencies: []
+dependencies:
+  - target: crates/autocfg
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/me/mo/memoffset
+    basis: declared
+    phase: build
+  - target: crates/doc-comment
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/me/mo/memoffset
+    basis: declared
+    phase: build
 ---
 
 offset_of macro for struct fields; compile-time computation.

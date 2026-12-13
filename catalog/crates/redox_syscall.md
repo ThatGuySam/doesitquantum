@@ -41,11 +41,19 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/re/do/redox_syscall
     basis: declared
+    phase: runtime
+  - target: crates/loom
+    constraint: ^0.7
+    usage: possible
+    source: https://index.crates.io/re/do/redox_syscall
+    basis: declared
+    phase: build
   - target: crates/rustc-std-workspace-core
     constraint: ^1.0.0
     usage: possible
     source: https://index.crates.io/re/do/redox_syscall
     basis: declared
+    phase: runtime
 ---
 
 The crate provides Redox OS system call bindings used by applications.

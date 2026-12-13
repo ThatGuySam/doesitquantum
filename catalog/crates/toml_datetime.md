@@ -18,6 +18,13 @@ dependencies:
     usage: possible
     source: https://index.crates.io/to/ml/toml_datetime
     basis: declared
+    phase: runtime
+  - target: crates/snapbox
+    constraint: ^1.1.0
+    usage: possible
+    source: https://index.crates.io/to/ml/toml_datetime
+    basis: declared
+    phase: build
 id: "toml_datetime"
 name: "toml_datetime"
 kind: "package"

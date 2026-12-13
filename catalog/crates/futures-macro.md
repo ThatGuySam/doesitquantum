@@ -41,16 +41,19 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/fu/tu/futures-macro
     basis: declared
+    phase: runtime
   - target: crates/quote
     constraint: ^1.0
     usage: runtime
     source: https://index.crates.io/fu/tu/futures-macro
     basis: declared
+    phase: runtime
   - target: crates/syn
     constraint: ^3.0
     usage: runtime
     source: https://index.crates.io/fu/tu/futures-macro
     basis: declared
+    phase: runtime
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

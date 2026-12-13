@@ -18,6 +18,19 @@ dependencies:
     usage: possible
     source: https://index.crates.io/cr/os/crossbeam-utils
     basis: declared
+    phase: runtime
+  - target: crates/rand
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/cr/os/crossbeam-utils
+    basis: declared
+    phase: build
+  - target: crates/rustversion
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/cr/os/crossbeam-utils
+    basis: declared
+    phase: build
 id: "crossbeam-utils"
 name: "crossbeam-utils"
 kind: "package"

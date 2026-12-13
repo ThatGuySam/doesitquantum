@@ -41,11 +41,61 @@ dependencies:
     usage: possible
     source: https://index.crates.io/bu/mp/bumpalo
     basis: declared
+    phase: runtime
+  - target: crates/blink-alloc
+    constraint: =0.4.0
+    usage: possible
+    source: https://index.crates.io/bu/mp/bumpalo
+    basis: declared
+    phase: build
+  - target: crates/criterion
+    constraint: ^0.3.6
+    usage: possible
+    source: https://index.crates.io/bu/mp/bumpalo
+    basis: declared
+    phase: build
+  - target: crates/quickcheck
+    constraint: =1.0.3
+    usage: possible
+    source: https://index.crates.io/bu/mp/bumpalo
+    basis: declared
+    phase: build
+  - target: crates/rand
+    constraint: ^0.8.5
+    usage: possible
+    source: https://index.crates.io/bu/mp/bumpalo
+    basis: declared
+    phase: build
+  - target: crates/rayon
+    constraint: =1.10.0
+    usage: possible
+    source: https://index.crates.io/bu/mp/bumpalo
+    basis: declared
+    phase: build
+  - target: crates/rayon-core
+    constraint: =1.12.1
+    usage: possible
+    source: https://index.crates.io/bu/mp/bumpalo
+    basis: declared
+    phase: build
   - target: crates/serde
     constraint: ^1.0.171
     usage: possible
     source: https://index.crates.io/bu/mp/bumpalo
     basis: declared
+    phase: runtime
+  - target: crates/serde
+    constraint: ^1.0.197
+    usage: possible
+    source: https://index.crates.io/bu/mp/bumpalo
+    basis: declared
+    phase: build
+  - target: crates/serde_json
+    constraint: ^1.0.115
+    usage: possible
+    source: https://index.crates.io/bu/mp/bumpalo
+    basis: declared
+    phase: build
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

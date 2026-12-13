@@ -13,16 +13,24 @@ applicability:
 aliases: []
 registry: crates/block-buffer
 dependencies:
+  - target: crates/hex-literal
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/bl/oc/block-buffer
+    basis: declared
+    phase: build
   - target: crates/hybrid-array
     constraint: ^0.4
     usage: runtime
     source: https://index.crates.io/bl/oc/block-buffer
     basis: declared
+    phase: runtime
   - target: crates/zeroize
     constraint: ^1.8
     usage: possible
     source: https://index.crates.io/bl/oc/block-buffer
     basis: declared
+    phase: runtime
 id: "block-buffer"
 name: "block-buffer"
 kind: "package"

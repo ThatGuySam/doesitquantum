@@ -18,16 +18,25 @@ dependencies:
     usage: possible
     source: https://index.crates.io/on/ce/once_cell
     basis: declared
+    phase: both
   - target: crates/parking_lot_core
     constraint: ^0.9.10
     usage: possible
     source: https://index.crates.io/on/ce/once_cell
     basis: declared
+    phase: runtime
   - target: crates/portable-atomic
     constraint: ^1.8
     usage: possible
     source: https://index.crates.io/on/ce/once_cell
     basis: declared
+    phase: runtime
+  - target: crates/regex
+    constraint: ^1.10.6
+    usage: possible
+    source: https://index.crates.io/on/ce/once_cell
+    basis: declared
+    phase: build
 id: "once_cell"
 name: "once_cell"
 kind: "package"

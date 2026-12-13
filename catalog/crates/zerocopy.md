@@ -13,11 +13,48 @@ applicability:
 aliases: []
 registry: crates/zerocopy
 dependencies:
+  - target: crates/elain
+    constraint: ^0.3.0
+    usage: possible
+    source: https://index.crates.io/ze/ro/zerocopy
+    basis: declared
+    phase: build
+  - target: crates/itertools
+    constraint: ^0.11
+    usage: possible
+    source: https://index.crates.io/ze/ro/zerocopy
+    basis: declared
+    phase: build
+  - target: crates/rand
+    constraint: ^0.8.7
+    usage: possible
+    source: https://index.crates.io/ze/ro/zerocopy
+    basis: declared
+    phase: build
+  - target: crates/regex
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/ze/ro/zerocopy
+    basis: declared
+    phase: build
+  - target: crates/rustversion
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/ze/ro/zerocopy
+    basis: declared
+    phase: build
+  - target: crates/static_assertions
+    constraint: ^1.1
+    usage: possible
+    source: https://index.crates.io/ze/ro/zerocopy
+    basis: declared
+    phase: build
   - target: crates/zerocopy-derive
     constraint: =0.8.66
     usage: possible
     source: https://index.crates.io/ze/ro/zerocopy
     basis: declared
+    phase: both
 id: "zerocopy"
 name: "zerocopy"
 kind: "package"

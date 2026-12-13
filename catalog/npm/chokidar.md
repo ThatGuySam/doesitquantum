@@ -39,7 +39,7 @@ dependencies:
   - target: npm/readdirp
     constraint: ^5.1.1
     usage: runtime
-    source: https://registry.npmjs.org/chokidar/6.0.0
+    source: https://registry.npmjs.org/chokidar/6.0.1
     basis: declared
 ---
 

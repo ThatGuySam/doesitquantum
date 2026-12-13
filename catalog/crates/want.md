@@ -36,11 +36,24 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/seanmonstar/want
 dependencies:
+  - target: crates/tokio-executor
+    constraint: ^0.2.0-alpha.2
+    usage: possible
+    source: https://index.crates.io/wa/nt/want
+    basis: declared
+    phase: build
+  - target: crates/tokio-sync
+    constraint: ^0.2.0-alpha.2
+    usage: possible
+    source: https://index.crates.io/wa/nt/want
+    basis: declared
+    phase: build
   - target: crates/try-lock
     constraint: ^0.2.4
     usage: runtime
     source: https://index.crates.io/wa/nt/want
     basis: declared
+    phase: runtime
 ---
 
 Signals between futures whether a value is wanted; in-process synchronization only.

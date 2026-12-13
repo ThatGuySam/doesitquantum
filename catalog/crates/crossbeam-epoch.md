@@ -41,11 +41,19 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/cr/os/crossbeam-epoch
     basis: declared
+    phase: runtime
   - target: crates/loom
     constraint: ^0.7.1
     usage: possible
     source: https://index.crates.io/cr/os/crossbeam-epoch
     basis: declared
+    phase: runtime
+  - target: crates/rand
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/cr/os/crossbeam-epoch
+    basis: declared
+    phase: build
 ---
 
 Epoch-based memory reclamation for concurrent data structures; in-process only.

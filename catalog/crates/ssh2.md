@@ -157,21 +157,31 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/ss/h2/ssh2
     basis: declared
+    phase: runtime
   - target: crates/libc
     constraint: ^0.2
     usage: runtime
     source: https://index.crates.io/ss/h2/ssh2
     basis: declared
+    phase: runtime
   - target: crates/libssh2-sys
     constraint: ^0.3.4
     usage: runtime
     source: https://index.crates.io/ss/h2/ssh2
     basis: declared
+    phase: runtime
   - target: crates/parking_lot
     constraint: ^0.12
     usage: runtime
     source: https://index.crates.io/ss/h2/ssh2
     basis: declared
+    phase: runtime
+  - target: crates/tempfile
+    constraint: ^3
+    usage: possible
+    source: https://index.crates.io/ss/h2/ssh2
+    basis: declared
+    phase: build
 ---
 
 Check libssh2 and its crypto backend for the effective algorithms.

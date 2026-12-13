@@ -36,66 +36,96 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/unicode-org/icu4x
 dependencies:
+  - target: crates/atoi
+    constraint: ^2.0.0
+    usage: possible
+    source: https://index.crates.io/ic/u_/icu_normalizer
+    basis: declared
+    phase: build
+  - target: crates/criterion
+    constraint: ^0.5.0
+    usage: possible
+    source: https://index.crates.io/ic/u_/icu_normalizer
+    basis: declared
+    phase: build
   - target: crates/databake
     constraint: ^0.2.0
     usage: possible
     source: https://index.crates.io/ic/u_/icu_normalizer
     basis: declared
+    phase: runtime
+  - target: crates/detone
+    constraint: ^1.0.0
+    usage: possible
+    source: https://index.crates.io/ic/u_/icu_normalizer
+    basis: declared
+    phase: build
   - target: crates/harfbuzz-traits
     constraint: ^0.6.0
     usage: possible
     source: https://index.crates.io/ic/u_/icu_normalizer
     basis: declared
+    phase: runtime
   - target: crates/icu_collections
     constraint: ~2.4.0
     usage: runtime
     source: https://index.crates.io/ic/u_/icu_normalizer
     basis: declared
+    phase: runtime
   - target: crates/icu_normalizer_data
     constraint: ~2.4.0
     usage: possible
     source: https://index.crates.io/ic/u_/icu_normalizer
     basis: declared
+    phase: runtime
   - target: crates/icu_properties
     constraint: ~2.4.0
     usage: possible
     source: https://index.crates.io/ic/u_/icu_normalizer
     basis: declared
+    phase: runtime
   - target: crates/icu_provider
     constraint: ^2.4.0
     usage: runtime
     source: https://index.crates.io/ic/u_/icu_normalizer
     basis: declared
+    phase: runtime
   - target: crates/serde
     constraint: ^1.0.220
     usage: possible
     source: https://index.crates.io/ic/u_/icu_normalizer
     basis: declared
+    phase: runtime
   - target: crates/smallvec
     constraint: ^1.10.0
     usage: runtime
     source: https://index.crates.io/ic/u_/icu_normalizer
     basis: declared
+    phase: runtime
   - target: crates/utf16_iter
     constraint: ^1.0.4
     usage: possible
     source: https://index.crates.io/ic/u_/icu_normalizer
     basis: declared
+    phase: runtime
   - target: crates/utf8_iter
     constraint: ^1.0.4
     usage: possible
     source: https://index.crates.io/ic/u_/icu_normalizer
     basis: declared
+    phase: runtime
   - target: crates/write16
     constraint: ^1.0.0
     usage: possible
     source: https://index.crates.io/ic/u_/icu_normalizer
     basis: declared
+    phase: both
   - target: crates/zerovec
     constraint: ^0.11.9
     usage: runtime
     source: https://index.crates.io/ic/u_/icu_normalizer
     basis: declared
+    phase: runtime
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

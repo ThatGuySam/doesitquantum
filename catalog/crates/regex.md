@@ -18,21 +18,55 @@ dependencies:
     usage: possible
     source: https://index.crates.io/re/ge/regex
     basis: declared
+    phase: runtime
+  - target: crates/anyhow
+    constraint: ^1.0.69
+    usage: possible
+    source: https://index.crates.io/re/ge/regex
+    basis: declared
+    phase: build
+  - target: crates/doc-comment
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/re/ge/regex
+    basis: declared
+    phase: build
+  - target: crates/env_logger
+    constraint: ^0.9.3
+    usage: possible
+    source: https://index.crates.io/re/ge/regex
+    basis: declared
+    phase: build
   - target: crates/memchr
     constraint: ^2.6.0
     usage: possible
     source: https://index.crates.io/re/ge/regex
     basis: declared
+    phase: runtime
+  - target: crates/quickcheck
+    constraint: ^1.0.3
+    usage: possible
+    source: https://index.crates.io/re/ge/regex
+    basis: declared
+    phase: build
   - target: crates/regex-automata
     constraint: ^0.4.19
     usage: runtime
     source: https://index.crates.io/re/ge/regex
     basis: declared
+    phase: runtime
   - target: crates/regex-syntax
     constraint: ^0.8.12
     usage: runtime
     source: https://index.crates.io/re/ge/regex
     basis: declared
+    phase: runtime
+  - target: crates/regex-test
+    constraint: ^0.1.0
+    usage: possible
+    source: https://index.crates.io/re/ge/regex
+    basis: declared
+    phase: build
 id: "regex"
 name: regex (Rust crate)
 kind: "package"

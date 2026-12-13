@@ -36,21 +36,48 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/google/zerocopy
 dependencies:
+  - target: crates/dissimilar
+    constraint: ^1.0.9
+    usage: possible
+    source: https://index.crates.io/ze/ro/zerocopy-derive
+    basis: declared
+    phase: build
+  - target: crates/prettyplease
+    constraint: ^0.2.17
+    usage: possible
+    source: https://index.crates.io/ze/ro/zerocopy-derive
+    basis: declared
+    phase: build
   - target: crates/proc-macro2
     constraint: ^1.0.1
     usage: runtime
     source: https://index.crates.io/ze/ro/zerocopy-derive
     basis: declared
+    phase: runtime
   - target: crates/quote
     constraint: ^1.0.40
     usage: runtime
     source: https://index.crates.io/ze/ro/zerocopy-derive
     basis: declared
+    phase: runtime
+  - target: crates/rustversion
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/ze/ro/zerocopy-derive
+    basis: declared
+    phase: build
+  - target: crates/static_assertions
+    constraint: ^1.1
+    usage: possible
+    source: https://index.crates.io/ze/ro/zerocopy-derive
+    basis: declared
+    phase: build
   - target: crates/syn
     constraint: ^2.0.46
     usage: runtime
     source: https://index.crates.io/ze/ro/zerocopy-derive
     basis: declared
+    phase: both
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

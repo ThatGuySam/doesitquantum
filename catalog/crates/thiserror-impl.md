@@ -18,16 +18,19 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/th/is/thiserror-impl
     basis: declared
+    phase: runtime
   - target: crates/quote
     constraint: ^1.0.35
     usage: runtime
     source: https://index.crates.io/th/is/thiserror-impl
     basis: declared
+    phase: runtime
   - target: crates/syn
     constraint: ^3
     usage: runtime
     source: https://index.crates.io/th/is/thiserror-impl
     basis: declared
+    phase: runtime
 id: "thiserror-impl"
 name: "thiserror-impl"
 kind: "package"

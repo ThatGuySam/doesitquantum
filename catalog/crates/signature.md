@@ -18,11 +18,13 @@ dependencies:
     usage: possible
     source: https://index.crates.io/si/gn/signature
     basis: declared
+    phase: runtime
   - target: crates/rand_core
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/si/gn/signature
     basis: declared
+    phase: runtime
 id: "signature"
 name: "signature"
 kind: "package"

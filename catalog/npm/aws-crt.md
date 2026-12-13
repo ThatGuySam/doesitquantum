@@ -55,6 +55,37 @@ summary: The AWS Common Runtime Node bindings expose native ECDSA P-256 signing 
 last_verified: 2026-12-10
 confidence: primary
 upstream_url: https://raw.githubusercontent.com/awslabs/aws-crt-nodejs/v1.33.5/lib/native/auth.ts
+dependencies:
+  - target: npm/@aws-sdk/util-utf8-browser
+    constraint: ^3.259.0
+    usage: runtime
+    source: https://registry.npmjs.org/aws-crt/1.33.5
+    basis: declared
+  - target: npm/@httptoolkit/websocket-stream
+    constraint: ^6.0.1
+    usage: runtime
+    source: https://registry.npmjs.org/aws-crt/1.33.5
+    basis: declared
+  - target: npm/axios
+    constraint: ^1.20.0
+    usage: runtime
+    source: https://registry.npmjs.org/aws-crt/1.33.5
+    basis: declared
+  - target: npm/buffer
+    constraint: ^6.0.3
+    usage: runtime
+    source: https://registry.npmjs.org/aws-crt/1.33.5
+    basis: declared
+  - target: npm/crypto-js
+    constraint: ^4.2.0
+    usage: runtime
+    source: https://registry.npmjs.org/aws-crt/1.33.5
+    basis: declared
+  - target: npm/process
+    constraint: ^0.11.10
+    usage: runtime
+    source: https://registry.npmjs.org/aws-crt/1.33.5
+    basis: declared
 ---
 
 The AWS Common Runtime Node bindings expose native ECDSA P-256 signing for SigV4a.

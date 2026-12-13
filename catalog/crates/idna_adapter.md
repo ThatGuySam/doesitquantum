@@ -41,11 +41,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/id/na/idna_adapter
     basis: declared
+    phase: runtime
   - target: crates/icu_properties
     constraint: ^2.2
     usage: runtime
     source: https://index.crates.io/id/na/idna_adapter
     basis: declared
+    phase: runtime
 ---
 
 Adapter selecting the Unicode backend for the idna crate; pure computation.

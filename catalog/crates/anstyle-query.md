@@ -41,6 +41,7 @@ dependencies:
     usage: possible
     source: https://index.crates.io/an/st/anstyle-query
     basis: declared
+    phase: runtime
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

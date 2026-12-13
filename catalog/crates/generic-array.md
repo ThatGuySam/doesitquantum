@@ -13,81 +13,126 @@ applicability:
 aliases: []
 registry: crates/generic-array
 dependencies:
+  - target: crates/aes
+    constraint: ^0.8.4
+    usage: possible
+    source: https://index.crates.io/ge/ne/generic-array
+    basis: declared
+    phase: build
   - target: crates/arbitrary
     constraint: ^1
     usage: possible
     source: https://index.crates.io/ge/ne/generic-array
     basis: declared
+    phase: runtime
   - target: crates/as-slice
     constraint: ^0.2
     usage: possible
     source: https://index.crates.io/ge/ne/generic-array
     basis: declared
+    phase: runtime
+  - target: crates/bincode
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/ge/ne/generic-array
+    basis: declared
+    phase: build
   - target: crates/bitvec
     constraint: =1.0.1
     usage: possible
     source: https://index.crates.io/ge/ne/generic-array
     basis: declared
+    phase: runtime
   - target: crates/bytecheck
     constraint: ^0.8
     usage: possible
     source: https://index.crates.io/ge/ne/generic-array
     basis: declared
+    phase: both
   - target: crates/bytemuck
     constraint: ^1
     usage: possible
     source: https://index.crates.io/ge/ne/generic-array
     basis: declared
+    phase: runtime
   - target: crates/const-default
     constraint: ^1
     usage: possible
     source: https://index.crates.io/ge/ne/generic-array
     basis: declared
+    phase: runtime
+  - target: crates/criterion
+    constraint: ^0.5
+    usage: possible
+    source: https://index.crates.io/ge/ne/generic-array
+    basis: declared
+    phase: build
   - target: crates/faster-hex
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/ge/ne/generic-array
     basis: declared
+    phase: runtime
   - target: crates/generic-array
     constraint: ^0.14
     usage: possible
     source: https://index.crates.io/ge/ne/generic-array
     basis: declared
+    phase: runtime
   - target: crates/hybrid-array
     constraint: ^0.4
     usage: possible
     source: https://index.crates.io/ge/ne/generic-array
     basis: declared
+    phase: runtime
+  - target: crates/rand
+    constraint: ^0.9
+    usage: possible
+    source: https://index.crates.io/ge/ne/generic-array
+    basis: declared
+    phase: build
   - target: crates/rkyv
     constraint: ^0.8
     usage: possible
     source: https://index.crates.io/ge/ne/generic-array
     basis: declared
+    phase: both
   - target: crates/rustversion
     constraint: ^1
     usage: runtime
     source: https://index.crates.io/ge/ne/generic-array
     basis: declared
+    phase: runtime
   - target: crates/serde_core
     constraint: ^1.0
     usage: possible
     source: https://index.crates.io/ge/ne/generic-array
     basis: declared
+    phase: runtime
+  - target: crates/serde_json
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/ge/ne/generic-array
+    basis: declared
+    phase: build
   - target: crates/subtle
     constraint: ^2
     usage: possible
     source: https://index.crates.io/ge/ne/generic-array
     basis: declared
+    phase: runtime
   - target: crates/typenum
     constraint: ^1.20.1
     usage: runtime
     source: https://index.crates.io/ge/ne/generic-array
     basis: declared
+    phase: runtime
   - target: crates/zeroize
     constraint: ^1
     usage: possible
     source: https://index.crates.io/ge/ne/generic-array
     basis: declared
+    phase: runtime
 id: "generic-array"
 name: "generic-array"
 kind: "package"

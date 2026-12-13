@@ -13,11 +13,42 @@ applicability:
 aliases: []
 registry: crates/itertools
 dependencies:
+  - target: crates/criterion
+    constraint: ^0.4.0
+    usage: possible
+    source: https://index.crates.io/it/er/itertools
+    basis: declared
+    phase: build
   - target: crates/either
     constraint: ^1.0
     usage: runtime
     source: https://index.crates.io/it/er/itertools
     basis: declared
+    phase: runtime
+  - target: crates/paste
+    constraint: ^1.0.0
+    usage: possible
+    source: https://index.crates.io/it/er/itertools
+    basis: declared
+    phase: build
+  - target: crates/permutohedron
+    constraint: ^0.2
+    usage: possible
+    source: https://index.crates.io/it/er/itertools
+    basis: declared
+    phase: build
+  - target: crates/quickcheck
+    constraint: ^0.9
+    usage: possible
+    source: https://index.crates.io/it/er/itertools
+    basis: declared
+    phase: build
+  - target: crates/rand
+    constraint: ^0.7
+    usage: possible
+    source: https://index.crates.io/it/er/itertools
+    basis: declared
+    phase: build
 id: "itertools"
 name: "itertools"
 kind: "package"

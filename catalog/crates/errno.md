@@ -18,11 +18,13 @@ dependencies:
     usage: possible
     source: https://index.crates.io/er/rn/errno
     basis: declared
+    phase: runtime
   - target: crates/windows-sys
     constraint: ">=0.52, <0.62"
     usage: possible
     source: https://index.crates.io/er/rn/errno
     basis: declared
+    phase: runtime
 id: "errno"
 name: "errno"
 kind: "package"

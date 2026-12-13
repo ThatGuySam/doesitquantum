@@ -45,6 +45,21 @@ summary: The Smithy Node HTTP handler uses the Node HTTPS request API for HTTPS.
 last_verified: 2026-12-10
 confidence: primary
 dependencies:
+  - target: npm/@smithy/core
+    constraint: ^3.39.0
+    usage: runtime
+    source: https://registry.npmjs.org/%40smithy%2Fnode-http-handler/4.14.2
+    basis: declared
+  - target: npm/@smithy/types
+    constraint: ^4.20.0
+    usage: runtime
+    source: https://registry.npmjs.org/%40smithy%2Fnode-http-handler/4.14.2
+    basis: declared
+  - target: npm/tslib
+    constraint: ^2.6.2
+    usage: runtime
+    source: https://registry.npmjs.org/%40smithy%2Fnode-http-handler/4.14.2
+    basis: declared
   - target: runtime/nodejs
     basis: declared
     phase: runtime

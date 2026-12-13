@@ -41,36 +41,73 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ti/ny/tinyvec
     basis: declared
+    phase: runtime
   - target: crates/bin-proto
     constraint: ^0.12.5
     usage: possible
     source: https://index.crates.io/ti/ny/tinyvec
     basis: declared
+    phase: runtime
   - target: crates/borsh
     constraint: ^1.2.0
     usage: possible
     source: https://index.crates.io/ti/ny/tinyvec
     basis: declared
+    phase: runtime
+  - target: crates/criterion
+    constraint: ^0.8.0
+    usage: possible
+    source: https://index.crates.io/ti/ny/tinyvec
+    basis: declared
+    phase: build
+  - target: crates/debugger_test
+    constraint: ^0.1
+    usage: possible
+    source: https://index.crates.io/ti/ny/tinyvec
+    basis: declared
+    phase: build
+  - target: crates/debugger_test_parser
+    constraint: ^0.1
+    usage: possible
+    source: https://index.crates.io/ti/ny/tinyvec
+    basis: declared
+    phase: build
   - target: crates/defmt
     constraint: ^1.0
     usage: possible
     source: https://index.crates.io/ti/ny/tinyvec
     basis: declared
+    phase: runtime
   - target: crates/generic-array
     constraint: ^1.1.1
     usage: possible
     source: https://index.crates.io/ti/ny/tinyvec
     basis: declared
+    phase: runtime
   - target: crates/schemars
     constraint: ^1.0
     usage: possible
     source: https://index.crates.io/ti/ny/tinyvec
     basis: declared
+    phase: runtime
   - target: crates/serde_core
     constraint: ^1.0
     usage: possible
     source: https://index.crates.io/ti/ny/tinyvec
     basis: declared
+    phase: runtime
+  - target: crates/serde_test
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/ti/ny/tinyvec
+    basis: declared
+    phase: build
+  - target: crates/smallvec
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/ti/ny/tinyvec
+    basis: declared
+    phase: build
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

@@ -18,6 +18,7 @@ dependencies:
     usage: possible
     source: https://index.crates.io/re/ge/regex-syntax
     basis: declared
+    phase: runtime
 id: "regex-syntax"
 name: "regex-syntax"
 kind: "package"

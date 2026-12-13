@@ -13,16 +13,24 @@ applicability:
 aliases: []
 registry: crates/semver
 dependencies:
+  - target: crates/criterion
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/se/mv/semver
+    basis: declared
+    phase: build
   - target: crates/serde
     constraint: ^1.0.220
     usage: possible
     source: https://index.crates.io/se/mv/semver
     basis: declared
+    phase: runtime
   - target: crates/serde_core
     constraint: ^1.0.220
     usage: possible
     source: https://index.crates.io/se/mv/semver
     basis: declared
+    phase: runtime
 id: "semver"
 name: semver (Rust crate)
 kind: "package"

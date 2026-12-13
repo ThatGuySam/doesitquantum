@@ -176,31 +176,43 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/op/en/openssl
     basis: declared
+    phase: runtime
   - target: crates/cfg-if
     constraint: ^1.0
     usage: runtime
     source: https://index.crates.io/op/en/openssl
     basis: declared
+    phase: runtime
   - target: crates/foreign-types
     constraint: ^0.3.1
     usage: runtime
     source: https://index.crates.io/op/en/openssl
     basis: declared
+    phase: runtime
+  - target: crates/hex
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/op/en/openssl
+    basis: declared
+    phase: build
   - target: crates/libc
     constraint: ^0.2
     usage: runtime
     source: https://index.crates.io/op/en/openssl
     basis: declared
+    phase: runtime
   - target: crates/openssl-macros
     constraint: ^0.1.1
     usage: runtime
     source: https://index.crates.io/op/en/openssl
     basis: declared
+    phase: runtime
   - target: crates/openssl-sys
     constraint: ^0.9.118
     usage: runtime
     source: https://index.crates.io/op/en/openssl
     basis: declared
+    phase: runtime
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

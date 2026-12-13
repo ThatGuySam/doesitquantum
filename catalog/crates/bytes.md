@@ -13,16 +13,30 @@ applicability:
 aliases: []
 registry: crates/bytes
 dependencies:
+  - target: crates/loom
+    constraint: ^0.7
+    usage: possible
+    source: https://index.crates.io/by/te/bytes
+    basis: declared
+    phase: build
   - target: crates/portable-atomic
     constraint: ^1.3
     usage: possible
     source: https://index.crates.io/by/te/bytes
     basis: declared
+    phase: runtime
   - target: crates/serde
     constraint: ^1.0.70
     usage: possible
     source: https://index.crates.io/by/te/bytes
     basis: declared
+    phase: runtime
+  - target: crates/serde_test
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/by/te/bytes
+    basis: declared
+    phase: build
 id: "bytes"
 name: "bytes"
 kind: "package"

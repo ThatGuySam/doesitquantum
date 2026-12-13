@@ -36,21 +36,60 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/unicode-org/icu4x
 dependencies:
+  - target: crates/bincode
+    constraint: ^1.3.1
+    usage: possible
+    source: https://index.crates.io/li/te/litemap
+    basis: declared
+    phase: build
+  - target: crates/criterion
+    constraint: ^0.5.0
+    usage: possible
+    source: https://index.crates.io/li/te/litemap
+    basis: declared
+    phase: build
   - target: crates/databake
     constraint: ^0.2.0
     usage: possible
     source: https://index.crates.io/li/te/litemap
     basis: declared
+    phase: runtime
+  - target: crates/postcard
+    constraint: ^1.0.3
+    usage: possible
+    source: https://index.crates.io/li/te/litemap
+    basis: declared
+    phase: build
+  - target: crates/rand
+    constraint: ^0.9
+    usage: possible
+    source: https://index.crates.io/li/te/litemap
+    basis: declared
+    phase: build
+  - target: crates/rkyv
+    constraint: ^0.7
+    usage: possible
+    source: https://index.crates.io/li/te/litemap
+    basis: declared
+    phase: build
   - target: crates/serde_core
     constraint: ^1.0.220
     usage: possible
     source: https://index.crates.io/li/te/litemap
     basis: declared
+    phase: both
+  - target: crates/serde_json
+    constraint: ^1.0.45
+    usage: possible
+    source: https://index.crates.io/li/te/litemap
+    basis: declared
+    phase: build
   - target: crates/yoke
     constraint: ^0.8.3
     usage: possible
     source: https://index.crates.io/li/te/litemap
     basis: declared
+    phase: runtime
 ---
 
 Sorted-Vec map data structure; pure data structure.

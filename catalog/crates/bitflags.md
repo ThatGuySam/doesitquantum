@@ -18,16 +18,61 @@ dependencies:
     usage: possible
     source: https://index.crates.io/bi/tf/bitflags
     basis: declared
+    phase: both
   - target: crates/bytemuck
     constraint: ^1.12
     usage: possible
     source: https://index.crates.io/bi/tf/bitflags
     basis: declared
+    phase: runtime
+  - target: crates/bytemuck
+    constraint: ^1.12.2
+    usage: possible
+    source: https://index.crates.io/bi/tf/bitflags
+    basis: declared
+    phase: build
+  - target: crates/rustversion
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/bi/tf/bitflags
+    basis: declared
+    phase: build
+  - target: crates/serde
+    constraint: ^1.0.103
+    usage: possible
+    source: https://index.crates.io/bi/tf/bitflags
+    basis: declared
+    phase: build
   - target: crates/serde_core
     constraint: ^1.0.228
     usage: possible
     source: https://index.crates.io/bi/tf/bitflags
     basis: declared
+    phase: runtime
+  - target: crates/serde_json
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/bi/tf/bitflags
+    basis: declared
+    phase: build
+  - target: crates/serde_test
+    constraint: ^1.0.19
+    usage: possible
+    source: https://index.crates.io/bi/tf/bitflags
+    basis: declared
+    phase: build
+  - target: crates/trybuild
+    constraint: ^1.0.18
+    usage: possible
+    source: https://index.crates.io/bi/tf/bitflags
+    basis: declared
+    phase: build
+  - target: crates/zerocopy
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/bi/tf/bitflags
+    basis: declared
+    phase: build
 id: "bitflags"
 name: "bitflags"
 kind: "package"

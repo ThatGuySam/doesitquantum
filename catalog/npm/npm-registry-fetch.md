@@ -45,12 +45,46 @@ summary: npm-registry-fetch sends requests to npm registries using make-fetch-ha
 last_verified: 2026-12-10
 confidence: primary
 dependencies:
-  - target: npm/make-fetch-happen
-    constraint: ^16.0.2
+  - target: npm/@npmcli/redact
+    constraint: ^5.0.0
+    usage: runtime
     source: https://registry.npmjs.org/npm-registry-fetch/20.0.2
     basis: declared
-    phase: runtime
+  - target: npm/jsonparse
+    constraint: ^1.3.1
     usage: runtime
+    source: https://registry.npmjs.org/npm-registry-fetch/20.0.2
+    basis: declared
+  - target: npm/make-fetch-happen
+    constraint: ^16.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/npm-registry-fetch/20.0.2
+    basis: declared
+  - target: npm/minipass
+    constraint: ^7.0.2
+    usage: runtime
+    source: https://registry.npmjs.org/npm-registry-fetch/20.0.2
+    basis: declared
+  - target: npm/minipass-fetch
+    constraint: ^6.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/npm-registry-fetch/20.0.2
+    basis: declared
+  - target: npm/minizlib
+    constraint: ^3.0.1
+    usage: runtime
+    source: https://registry.npmjs.org/npm-registry-fetch/20.0.2
+    basis: declared
+  - target: npm/npm-package-arg
+    constraint: ^14.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/npm-registry-fetch/20.0.2
+    basis: declared
+  - target: npm/proc-log
+    constraint: ^7.0.0
+    usage: runtime
+    source: https://registry.npmjs.org/npm-registry-fetch/20.0.2
+    basis: declared
 ---
 
 npm-registry-fetch sends requests to npm registries using make-fetch-happen.

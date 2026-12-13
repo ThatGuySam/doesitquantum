@@ -13,26 +13,60 @@ applicability:
 aliases: []
 registry: crates/log
 dependencies:
+  - target: crates/proc-macro2
+    constraint: ^1.0.63
+    usage: possible
+    source: https://index.crates.io/3/l/log
+    basis: declared
+    phase: build
+  - target: crates/serde
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/3/l/log
+    basis: declared
+    phase: build
   - target: crates/serde_core
     constraint: ^1.0
     usage: possible
     source: https://index.crates.io/3/l/log
     basis: declared
+    phase: runtime
+  - target: crates/serde_json
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/3/l/log
+    basis: declared
+    phase: build
+  - target: crates/serde_test
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/3/l/log
+    basis: declared
+    phase: build
   - target: crates/sval
     constraint: ^2.16
     usage: possible
     source: https://index.crates.io/3/l/log
     basis: declared
+    phase: both
+  - target: crates/sval_derive
+    constraint: ^2.16
+    usage: possible
+    source: https://index.crates.io/3/l/log
+    basis: declared
+    phase: build
   - target: crates/sval_ref
     constraint: ^2.16
     usage: possible
     source: https://index.crates.io/3/l/log
     basis: declared
+    phase: runtime
   - target: crates/value-bag
     constraint: ^1.12
     usage: possible
     source: https://index.crates.io/3/l/log
     basis: declared
+    phase: both
 id: "log"
 name: "log"
 kind: "package"

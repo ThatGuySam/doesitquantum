@@ -18,46 +18,85 @@ dependencies:
     usage: possible
     source: https://index.crates.io/in/de/indexmap
     basis: declared
+    phase: runtime
   - target: crates/borsh
     constraint: ^1.2
     usage: possible
     source: https://index.crates.io/in/de/indexmap
     basis: declared
+    phase: runtime
   - target: crates/equivalent
     constraint: ^1.0
     usage: runtime
     source: https://index.crates.io/in/de/indexmap
     basis: declared
+    phase: runtime
+  - target: crates/fastrand
+    constraint: ^2
+    usage: possible
+    source: https://index.crates.io/in/de/indexmap
+    basis: declared
+    phase: build
+  - target: crates/fnv
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/in/de/indexmap
+    basis: declared
+    phase: build
   - target: crates/hashbrown
     constraint: ^0.17
     usage: runtime
     source: https://index.crates.io/in/de/indexmap
     basis: declared
+    phase: runtime
+  - target: crates/itertools
+    constraint: ^0.15
+    usage: possible
+    source: https://index.crates.io/in/de/indexmap
+    basis: declared
+    phase: build
   - target: crates/quickcheck
     constraint: ^1.0
     usage: possible
     source: https://index.crates.io/in/de/indexmap
     basis: declared
+    phase: runtime
+  - target: crates/quickcheck
+    constraint: ^1.1
+    usage: possible
+    source: https://index.crates.io/in/de/indexmap
+    basis: declared
+    phase: build
   - target: crates/rayon
     constraint: ^1.9
     usage: possible
     source: https://index.crates.io/in/de/indexmap
     basis: declared
+    phase: runtime
+  - target: crates/serde
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/in/de/indexmap
+    basis: declared
+    phase: build
   - target: crates/serde
     constraint: ^1.0.220
     usage: possible
     source: https://index.crates.io/in/de/indexmap
     basis: declared
+    phase: runtime
   - target: crates/serde_core
     constraint: ^1.0.220
     usage: possible
     source: https://index.crates.io/in/de/indexmap
     basis: declared
+    phase: runtime
   - target: crates/sval
     constraint: ^2
     usage: possible
     source: https://index.crates.io/in/de/indexmap
     basis: declared
+    phase: runtime
 id: "indexmap"
 name: "indexmap"
 kind: "package"

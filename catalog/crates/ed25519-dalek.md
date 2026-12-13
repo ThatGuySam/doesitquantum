@@ -13,56 +13,132 @@ applicability:
 aliases: []
 registry: crates/ed25519-dalek
 dependencies:
+  - target: crates/blake2
+    constraint: =0.11.0-rc.6
+    usage: possible
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
+    phase: build
+  - target: crates/chacha20
+    constraint: ^0.10
+    usage: possible
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
+    phase: build
+  - target: crates/criterion
+    constraint: ^0.5
+    usage: possible
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
+    phase: build
   - target: crates/curve25519-dalek
     constraint: ^5.0.0
     usage: runtime
     source: https://index.crates.io/ed/25/ed25519-dalek
     basis: declared
+    phase: both
   - target: crates/ed25519
     constraint: ^3
     usage: runtime
     source: https://index.crates.io/ed/25/ed25519-dalek
     basis: declared
+    phase: runtime
+  - target: crates/getrandom
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
+    phase: build
+  - target: crates/hex
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
+    phase: build
+  - target: crates/hex-literal
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
+    phase: build
   - target: crates/keccak
     constraint: ^0.2
     usage: possible
     source: https://index.crates.io/ed/25/ed25519-dalek
     basis: declared
+    phase: runtime
+  - target: crates/postcard
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
+    phase: build
   - target: crates/rand_core
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/ed/25/ed25519-dalek
     basis: declared
+    phase: runtime
   - target: crates/serde
     constraint: ^1.0
     usage: possible
     source: https://index.crates.io/ed/25/ed25519-dalek
     basis: declared
+    phase: both
+  - target: crates/serde_json
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
+    phase: build
   - target: crates/sha2
     constraint: ^0.11
     usage: runtime
     source: https://index.crates.io/ed/25/ed25519-dalek
     basis: declared
+    phase: runtime
+  - target: crates/sha3
+    constraint: ^0.11
+    usage: possible
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
+    phase: build
   - target: crates/signature
     constraint: ^3
     usage: possible
     source: https://index.crates.io/ed/25/ed25519-dalek
     basis: declared
+    phase: runtime
   - target: crates/strobe-rs
     constraint: ^0.13
     usage: possible
     source: https://index.crates.io/ed/25/ed25519-dalek
     basis: declared
+    phase: runtime
   - target: crates/subtle
     constraint: ^2.3.0
     usage: runtime
     source: https://index.crates.io/ed/25/ed25519-dalek
     basis: declared
+    phase: runtime
+  - target: crates/toml
+    constraint: ^0.9
+    usage: possible
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
+    phase: build
+  - target: crates/x25519-dalek
+    constraint: ^3.0.0
+    usage: possible
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
+    phase: build
   - target: crates/zeroize
     constraint: ^1.5
     usage: possible
     source: https://index.crates.io/ed/25/ed25519-dalek
     basis: declared
+    phase: runtime
 id: "ed25519-dalek"
 name: "ed25519-dalek"
 kind: "package"

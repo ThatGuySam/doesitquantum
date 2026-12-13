@@ -12,7 +12,43 @@ applicability:
   reason: The documented operation does not open network connections or use public keys.
 aliases: []
 registry: crates/base64
-dependencies: []
+dependencies:
+  - target: crates/clap
+    constraint: ^4.6.4
+    usage: possible
+    source: https://index.crates.io/ba/se/base64
+    basis: declared
+    phase: build
+  - target: crates/criterion
+    constraint: ^0.7.0
+    usage: possible
+    source: https://index.crates.io/ba/se/base64
+    basis: declared
+    phase: build
+  - target: crates/rand
+    constraint: ^0.10.2
+    usage: possible
+    source: https://index.crates.io/ba/se/base64
+    basis: declared
+    phase: build
+  - target: crates/rstest
+    constraint: ^0.26.1
+    usage: possible
+    source: https://index.crates.io/ba/se/base64
+    basis: declared
+    phase: build
+  - target: crates/rstest_reuse
+    constraint: ^0.7.0
+    usage: possible
+    source: https://index.crates.io/ba/se/base64
+    basis: declared
+    phase: build
+  - target: crates/strum
+    constraint: ^0.28.0
+    usage: possible
+    source: https://index.crates.io/ba/se/base64
+    basis: declared
+    phase: build
 id: "base64"
 name: base64 (Rust crate)
 kind: "package"

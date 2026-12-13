@@ -36,41 +36,72 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/rust-lang/futures-rs
 dependencies:
+  - target: crates/assert_matches
+    constraint: ^1.3.0
+    usage: possible
+    source: https://index.crates.io/fu/tu/futures
+    basis: declared
+    phase: build
   - target: crates/futures-channel
     constraint: ^0.3.34
     usage: runtime
     source: https://index.crates.io/fu/tu/futures
     basis: declared
+    phase: runtime
   - target: crates/futures-core
     constraint: ^0.3.34
     usage: runtime
     source: https://index.crates.io/fu/tu/futures
     basis: declared
+    phase: runtime
   - target: crates/futures-executor
     constraint: ^0.3.34
     usage: possible
     source: https://index.crates.io/fu/tu/futures
     basis: declared
+    phase: runtime
   - target: crates/futures-io
     constraint: ^0.3.34
     usage: runtime
     source: https://index.crates.io/fu/tu/futures
     basis: declared
+    phase: runtime
   - target: crates/futures-sink
     constraint: ^0.3.34
     usage: runtime
     source: https://index.crates.io/fu/tu/futures
     basis: declared
+    phase: runtime
   - target: crates/futures-task
     constraint: ^0.3.34
     usage: runtime
     source: https://index.crates.io/fu/tu/futures
     basis: declared
+    phase: runtime
   - target: crates/futures-util
     constraint: ^0.3.34
     usage: runtime
     source: https://index.crates.io/fu/tu/futures
     basis: declared
+    phase: runtime
+  - target: crates/pin-project
+    constraint: ^1.0.11
+    usage: possible
+    source: https://index.crates.io/fu/tu/futures
+    basis: declared
+    phase: build
+  - target: crates/static_assertions
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/fu/tu/futures
+    basis: declared
+    phase: build
+  - target: crates/tokio
+    constraint: ^0.1.11
+    usage: possible
+    source: https://index.crates.io/fu/tu/futures
+    basis: declared
+    phase: build
 ---
 
 Future and stream abstractions and combinators; it performs no I/O by itself.

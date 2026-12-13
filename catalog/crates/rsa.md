@@ -94,86 +94,156 @@ scopes:
       signatures: unreviewed
     requirements: []
 dependencies:
+  - target: crates/base64ct
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+    phase: build
   - target: crates/const-oid
     constraint: ^0.10
     usage: runtime
     source: https://index.crates.io/3/r/rsa
     basis: declared
+    phase: runtime
   - target: crates/crypto-bigint
     constraint: ^0.7.11
     usage: runtime
     source: https://index.crates.io/3/r/rsa
     basis: declared
+    phase: runtime
   - target: crates/crypto-common
     constraint: ^0.2
     usage: runtime
     source: https://index.crates.io/3/r/rsa
     basis: declared
+    phase: runtime
   - target: crates/crypto-primes
     constraint: ^0.7
     usage: runtime
     source: https://index.crates.io/3/r/rsa
     basis: declared
+    phase: runtime
   - target: crates/digest
     constraint: ^0.11
     usage: runtime
     source: https://index.crates.io/3/r/rsa
     basis: declared
+    phase: runtime
+  - target: crates/hex
+    constraint: ^0.4.3
+    usage: possible
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+    phase: build
+  - target: crates/hex-literal
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+    phase: build
   - target: crates/hmac
     constraint: ^0.13
     usage: runtime
     source: https://index.crates.io/3/r/rsa
     basis: declared
+    phase: runtime
   - target: crates/pkcs1
     constraint: ^0.8
     usage: possible
     source: https://index.crates.io/3/r/rsa
     basis: declared
+    phase: runtime
   - target: crates/pkcs8
     constraint: ^0.11
     usage: possible
     source: https://index.crates.io/3/r/rsa
     basis: declared
+    phase: runtime
+  - target: crates/proptest
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+    phase: build
+  - target: crates/rand
+    constraint: ^0.10
+    usage: possible
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+    phase: build
   - target: crates/rand_core
     constraint: ^0.10
     usage: runtime
     source: https://index.crates.io/3/r/rsa
     basis: declared
+    phase: both
+  - target: crates/rstest
+    constraint: ^0.28
+    usage: possible
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+    phase: build
   - target: crates/serde
     constraint: ^1.0.184
     usage: possible
     source: https://index.crates.io/3/r/rsa
     basis: declared
+    phase: both
+  - target: crates/serde_json
+    constraint: ^1.0.138
+    usage: possible
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+    phase: build
+  - target: crates/serde_test
+    constraint: ^1.0.89
+    usage: possible
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+    phase: build
   - target: crates/serdect
     constraint: ^0.4
     usage: possible
     source: https://index.crates.io/3/r/rsa
     basis: declared
+    phase: runtime
   - target: crates/sha1
     constraint: ^0.11
     usage: possible
     source: https://index.crates.io/3/r/rsa
     basis: declared
+    phase: both
   - target: crates/sha2
     constraint: ^0.11
     usage: runtime
     source: https://index.crates.io/3/r/rsa
     basis: declared
+    phase: runtime
+  - target: crates/sha3
+    constraint: ^0.12
+    usage: possible
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+    phase: build
   - target: crates/signature
     constraint: ^3
     usage: runtime
     source: https://index.crates.io/3/r/rsa
     basis: declared
+    phase: runtime
   - target: crates/spki
     constraint: ^0.8
     usage: possible
     source: https://index.crates.io/3/r/rsa
     basis: declared
+    phase: runtime
   - target: crates/zeroize
     constraint: ^1.8
     usage: runtime
     source: https://index.crates.io/3/r/rsa
     basis: declared
+    phase: runtime
 ---
 
 Review the package’s key exchange and signature paths where it is used.

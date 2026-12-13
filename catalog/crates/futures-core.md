@@ -18,6 +18,7 @@ dependencies:
     usage: possible
     source: https://index.crates.io/fu/tu/futures-core
     basis: declared
+    phase: runtime
 id: "futures-core"
 name: "futures-core"
 kind: "package"

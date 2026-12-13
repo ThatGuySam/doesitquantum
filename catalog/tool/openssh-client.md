@@ -152,11 +152,6 @@ dependencies:
     usage: runtime
     source: https://formulae.brew.sh/api/formula/openssh.json
     basis: declared
-  - target: tool/openssl
-    constraint: "*"
-    usage: runtime
-    source: https://formulae.brew.sh/api/formula/openssh.json
-    basis: declared
   - target: standard/x25519
     constraint: Standalone Curve25519 alternate for SSH peers.
     usage: possible
@@ -164,6 +159,11 @@ dependencies:
     relationship: fallback
     scope: Standalone Curve25519 alternate for SSH peers.
     source: https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/myproposal.h
+  - target: tool/openssl
+    constraint: "*"
+    usage: runtime
+    source: https://formulae.brew.sh/api/formula/openssh.json
+    basis: declared
 ---
 
 Check both the selected host key algorithm and the SSH key exchange.

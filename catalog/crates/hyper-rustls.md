@@ -149,61 +149,84 @@ scopes:
           status: unresolved
           note: The 0.27.10 registry record declares this package. Check the installed version and selected configuration for the named operation.
 dependencies:
+  - target: crates/cfg-if
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/hy/pe/hyper-rustls
+    basis: declared
+    phase: build
   - target: crates/http
     constraint: ^1
     usage: runtime
     source: https://index.crates.io/hy/pe/hyper-rustls
     basis: declared
+    phase: runtime
+  - target: crates/http-body-util
+    constraint: ^0.1
+    usage: possible
+    source: https://index.crates.io/hy/pe/hyper-rustls
+    basis: declared
+    phase: build
   - target: crates/hyper
     constraint: ^1
     usage: runtime
     source: https://index.crates.io/hy/pe/hyper-rustls
     basis: declared
+    phase: runtime
   - target: crates/hyper-util
     constraint: ^0.1
     usage: runtime
     source: https://index.crates.io/hy/pe/hyper-rustls
     basis: declared
+    phase: both
   - target: crates/log
     constraint: ^0.4.4
     usage: possible
     source: https://index.crates.io/hy/pe/hyper-rustls
     basis: declared
+    phase: runtime
   - target: crates/rustls
     constraint: ^0.23
     usage: runtime
     source: https://index.crates.io/hy/pe/hyper-rustls
     basis: declared
+    phase: both
   - target: crates/rustls-native-certs
     constraint: ^0.8
     usage: possible
     source: https://index.crates.io/hy/pe/hyper-rustls
     basis: declared
+    phase: runtime
   - target: crates/rustls-platform-verifier
     constraint: ^0.7
     usage: possible
     source: https://index.crates.io/hy/pe/hyper-rustls
     basis: declared
+    phase: runtime
   - target: crates/tokio
     constraint: ^1.0
     usage: runtime
     source: https://index.crates.io/hy/pe/hyper-rustls
     basis: declared
+    phase: both
   - target: crates/tokio-rustls
     constraint: ^0.26
     usage: runtime
     source: https://index.crates.io/hy/pe/hyper-rustls
     basis: declared
+    phase: runtime
   - target: crates/tower-service
     constraint: ^0.3
     usage: runtime
     source: https://index.crates.io/hy/pe/hyper-rustls
     basis: declared
+    phase: runtime
   - target: crates/webpki-roots
     constraint: ^1
     usage: possible
     source: https://index.crates.io/hy/pe/hyper-rustls
     basis: declared
+    phase: runtime
 ---
 
 Check rustls and its selected crypto provider for the effective algorithms.

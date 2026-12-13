@@ -13,21 +13,96 @@ applicability:
 aliases: []
 registry: crates/syn
 dependencies:
+  - target: crates/anyhow
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/3/s/syn
+    basis: declared
+    phase: build
+  - target: crates/automod
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/3/s/syn
+    basis: declared
+    phase: build
+  - target: crates/flate2
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/3/s/syn
+    basis: declared
+    phase: build
+  - target: crates/insta
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/3/s/syn
+    basis: declared
+    phase: build
   - target: crates/proc-macro2
     constraint: ^1.0.91
     usage: runtime
     source: https://index.crates.io/3/s/syn
     basis: declared
+    phase: runtime
   - target: crates/quote
     constraint: ^1.0.35
     usage: possible
     source: https://index.crates.io/3/s/syn
     basis: declared
+    phase: runtime
+  - target: crates/rayon
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/3/s/syn
+    basis: declared
+    phase: build
+  - target: crates/ref-cast
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/3/s/syn
+    basis: declared
+    phase: build
+  - target: crates/reqwest
+    constraint: ^0.13
+    usage: possible
+    source: https://index.crates.io/3/s/syn
+    basis: declared
+    phase: build
+  - target: crates/rustversion
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/3/s/syn
+    basis: declared
+    phase: build
+  - target: crates/syn-test-suite
+    constraint: ^0
+    usage: possible
+    source: https://index.crates.io/3/s/syn
+    basis: declared
+    phase: build
+  - target: crates/tar
+    constraint: ^0.4.16
+    usage: possible
+    source: https://index.crates.io/3/s/syn
+    basis: declared
+    phase: build
+  - target: crates/termcolor
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/3/s/syn
+    basis: declared
+    phase: build
   - target: crates/unicode-ident
     constraint: ^1
     usage: runtime
     source: https://index.crates.io/3/s/syn
     basis: declared
+    phase: runtime
+  - target: crates/walkdir
+    constraint: ^2.3.2
+    usage: possible
+    source: https://index.crates.io/3/s/syn
+    basis: declared
+    phase: build
 id: "syn"
 name: "syn"
 kind: "package"

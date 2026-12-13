@@ -35,7 +35,55 @@ summary: Fast non-cryptographic hash function; pure computation.
 last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/orlp/foldhash
-dependencies: []
+dependencies:
+  - target: crates/ahash
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/fo/ld/foldhash
+    basis: declared
+    phase: build
+  - target: crates/chrono
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/fo/ld/foldhash
+    basis: declared
+    phase: build
+  - target: crates/criterion
+    constraint: ^0.5
+    usage: possible
+    source: https://index.crates.io/fo/ld/foldhash
+    basis: declared
+    phase: build
+  - target: crates/fxhash
+    constraint: ^0.2
+    usage: possible
+    source: https://index.crates.io/fo/ld/foldhash
+    basis: declared
+    phase: build
+  - target: crates/hashbrown
+    constraint: ^0.15
+    usage: possible
+    source: https://index.crates.io/fo/ld/foldhash
+    basis: declared
+    phase: build
+  - target: crates/rand
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/fo/ld/foldhash
+    basis: declared
+    phase: build
+  - target: crates/rapidhash
+    constraint: ^3.1.0
+    usage: possible
+    source: https://index.crates.io/fo/ld/foldhash
+    basis: declared
+    phase: build
+  - target: crates/uuid
+    constraint: ^1.8
+    usage: possible
+    source: https://index.crates.io/fo/ld/foldhash
+    basis: declared
+    phase: build
 ---
 
 Fast non-cryptographic hash function; pure computation.

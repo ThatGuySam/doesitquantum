@@ -49,6 +49,22 @@ signatures:
 summary: XML Crypto implements XML digital signatures for Node.js.
 last_verified: 2026-12-12
 confidence: primary
+dependencies:
+  - target: npm/@xmldom/is-dom-node
+    constraint: ^1.0.1
+    usage: runtime
+    source: https://registry.npmjs.org/xml-crypto/6.4.0
+    basis: declared
+  - target: npm/@xmldom/xmldom
+    constraint: ^0.8.15
+    usage: runtime
+    source: https://registry.npmjs.org/xml-crypto/6.4.0
+    basis: declared
+  - target: npm/xpath
+    constraint: ^0.0.33
+    usage: runtime
+    source: https://registry.npmjs.org/xml-crypto/6.4.0
+    basis: declared
 ---
 
 XML Crypto implements XML digital signatures for Node.js.

@@ -134,7 +134,7 @@ dependencies:
   - target: rubygems/http-2
     constraint: ">= 1.3.1"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/httpx/versions/1.9.3.json
+    source: https://rubygems.org/api/v2/rubygems/httpx/versions/1.9.4.json
     basis: declared
 ---
 

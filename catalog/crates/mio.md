@@ -13,26 +13,42 @@ applicability:
 aliases: []
 registry: crates/mio
 dependencies:
+  - target: crates/env_logger
+    constraint: ^0.11
+    usage: possible
+    source: https://index.crates.io/3/m/mio
+    basis: declared
+    phase: build
   - target: crates/libc
     constraint: ^0.2.190
     usage: possible
     source: https://index.crates.io/3/m/mio
     basis: declared
+    phase: runtime
   - target: crates/log
     constraint: ^0.4.8
     usage: possible
     source: https://index.crates.io/3/m/mio
     basis: declared
+    phase: runtime
+  - target: crates/rand
+    constraint: ^0.9
+    usage: possible
+    source: https://index.crates.io/3/m/mio
+    basis: declared
+    phase: build
   - target: crates/wasi
     constraint: ^0.11.0
     usage: possible
     source: https://index.crates.io/3/m/mio
     basis: declared
+    phase: runtime
   - target: crates/windows-sys
     constraint: ^0.61
     usage: possible
     source: https://index.crates.io/3/m/mio
     basis: declared
+    phase: runtime
 id: "mio"
 name: "mio"
 kind: "package"

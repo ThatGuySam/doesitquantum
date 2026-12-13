@@ -18,26 +18,37 @@ dependencies:
     usage: possible
     source: https://index.crates.io/sm/al/smallvec
     basis: declared
+    phase: runtime
+  - target: crates/bincode
+    constraint: ^1.0.1
+    usage: possible
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
+    phase: build
   - target: crates/bincode
     constraint: ^2
     usage: possible
     source: https://index.crates.io/sm/al/smallvec
     basis: declared
+    phase: runtime
   - target: crates/malloc_size_of
     constraint: ^0.1
     usage: possible
     source: https://index.crates.io/sm/al/smallvec
     basis: declared
+    phase: runtime
   - target: crates/serde
     constraint: ^1
     usage: possible
     source: https://index.crates.io/sm/al/smallvec
     basis: declared
+    phase: runtime
   - target: crates/unty
     constraint: ^0.0.4
     usage: possible
     source: https://index.crates.io/sm/al/smallvec
     basis: declared
+    phase: runtime
 id: "smallvec"
 name: "smallvec"
 kind: "package"

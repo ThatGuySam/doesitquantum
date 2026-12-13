@@ -18,16 +18,25 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/se/rd/serde_derive
     basis: declared
+    phase: runtime
   - target: crates/quote
     constraint: ^1.0.35
     usage: runtime
     source: https://index.crates.io/se/rd/serde_derive
     basis: declared
+    phase: runtime
+  - target: crates/serde
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/se/rd/serde_derive
+    basis: declared
+    phase: build
   - target: crates/syn
     constraint: ^3
     usage: runtime
     source: https://index.crates.io/se/rd/serde_derive
     basis: declared
+    phase: runtime
 id: "serde_derive"
 name: "serde_derive"
 kind: "package"

@@ -149,36 +149,72 @@ scopes:
           status: unresolved
           note: The 0.1.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
 dependencies:
+  - target: crates/getrandom
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/x-/wi/x-wing
+    basis: declared
+    phase: build
+  - target: crates/hex
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/x-/wi/x-wing
+    basis: declared
+    phase: build
   - target: crates/kem
     constraint: ^0.3
     usage: runtime
     source: https://index.crates.io/x-/wi/x-wing
     basis: declared
+    phase: runtime
   - target: crates/ml-kem
     constraint: ^0.3
     usage: runtime
     source: https://index.crates.io/x-/wi/x-wing
     basis: declared
+    phase: runtime
+  - target: crates/rand_core
+    constraint: ^0.10
+    usage: possible
+    source: https://index.crates.io/x-/wi/x-wing
+    basis: declared
+    phase: build
+  - target: crates/serde
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/x-/wi/x-wing
+    basis: declared
+    phase: build
+  - target: crates/serde_json
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/x-/wi/x-wing
+    basis: declared
+    phase: build
   - target: crates/sha3
     constraint: ^0.12
     usage: runtime
     source: https://index.crates.io/x-/wi/x-wing
     basis: declared
+    phase: runtime
   - target: crates/shake
     constraint: ^0.1
     usage: runtime
     source: https://index.crates.io/x-/wi/x-wing
     basis: declared
+    phase: runtime
   - target: crates/x25519-dalek
     constraint: ^3
     usage: runtime
     source: https://index.crates.io/x-/wi/x-wing
     basis: declared
+    phase: runtime
   - target: crates/zeroize
     constraint: ^1.8.1
     usage: possible
     source: https://index.crates.io/x-/wi/x-wing
     basis: declared
+    phase: runtime
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

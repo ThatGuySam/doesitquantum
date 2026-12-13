@@ -18,76 +18,97 @@ dependencies:
     usage: possible
     source: https://index.crates.io/fu/tu/futures-util
     basis: declared
+    phase: runtime
   - target: crates/futures-channel
     constraint: ^0.3.34
     usage: possible
     source: https://index.crates.io/fu/tu/futures-util
     basis: declared
+    phase: runtime
   - target: crates/futures-core
     constraint: ^0.3.34
     usage: runtime
     source: https://index.crates.io/fu/tu/futures-util
     basis: declared
+    phase: runtime
   - target: crates/futures-io
     constraint: ^0.3.34
     usage: possible
     source: https://index.crates.io/fu/tu/futures-util
     basis: declared
+    phase: runtime
   - target: crates/futures-macro
     constraint: =0.3.34
     usage: possible
     source: https://index.crates.io/fu/tu/futures-util
     basis: declared
+    phase: runtime
   - target: crates/futures-sink
     constraint: ^0.3.34
     usage: possible
     source: https://index.crates.io/fu/tu/futures-util
     basis: declared
+    phase: runtime
   - target: crates/futures-task
     constraint: ^0.3.34
     usage: runtime
     source: https://index.crates.io/fu/tu/futures-util
     basis: declared
+    phase: runtime
   - target: crates/libc
     constraint: ^0.2.26
     usage: possible
     source: https://index.crates.io/fu/tu/futures-util
     basis: declared
+    phase: runtime
   - target: crates/memchr
     constraint: ^2.2
     usage: possible
     source: https://index.crates.io/fu/tu/futures-util
     basis: declared
+    phase: runtime
   - target: crates/pin-project-lite
     constraint: ^0.2.6
     usage: runtime
     source: https://index.crates.io/fu/tu/futures-util
     basis: declared
+    phase: runtime
   - target: crates/portable-atomic
     constraint: ^1.13.1
     usage: possible
     source: https://index.crates.io/fu/tu/futures-util
     basis: declared
+    phase: runtime
   - target: crates/portable-atomic-util
     constraint: ^0.2.7
     usage: possible
     source: https://index.crates.io/fu/tu/futures-util
     basis: declared
+    phase: runtime
   - target: crates/slab
     constraint: ^0.4.7
     usage: possible
     source: https://index.crates.io/fu/tu/futures-util
     basis: declared
+    phase: runtime
   - target: crates/spin
     constraint: ^0.12.0
     usage: possible
     source: https://index.crates.io/fu/tu/futures-util
     basis: declared
+    phase: runtime
+  - target: crates/tokio
+    constraint: ^0.1.11
+    usage: possible
+    source: https://index.crates.io/fu/tu/futures-util
+    basis: declared
+    phase: build
   - target: crates/tokio-io
     constraint: ^0.1.9
     usage: possible
     source: https://index.crates.io/fu/tu/futures-util
     basis: declared
+    phase: runtime
 id: "futures-util"
 name: "futures-util"
 kind: "package"

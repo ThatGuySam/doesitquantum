@@ -36,11 +36,24 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/unicode-org/icu4x
 dependencies:
+  - target: crates/criterion
+    constraint: ^0.5.0
+    usage: possible
+    source: https://index.crates.io/wr/it/writeable
+    basis: declared
+    phase: build
   - target: crates/either
     constraint: ^1.9.0
     usage: possible
     source: https://index.crates.io/wr/it/writeable
     basis: declared
+    phase: runtime
+  - target: crates/rand
+    constraint: ^0.9
+    usage: possible
+    source: https://index.crates.io/wr/it/writeable
+    basis: declared
+    phase: build
 ---
 
 Efficient alternative to fmt::Display; pure formatting.

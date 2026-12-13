@@ -41,6 +41,25 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/cr/c3/crc32fast
     basis: declared
+    phase: runtime
+  - target: crates/criterion
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/cr/c3/crc32fast
+    basis: declared
+    phase: build
+  - target: crates/quickcheck
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/cr/c3/crc32fast
+    basis: declared
+    phase: build
+  - target: crates/rand
+    constraint: ^0.10
+    usage: possible
+    source: https://index.crates.io/cr/c3/crc32fast
+    basis: declared
+    phase: build
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

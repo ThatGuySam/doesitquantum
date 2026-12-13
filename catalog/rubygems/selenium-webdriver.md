@@ -39,22 +39,22 @@ dependencies:
   - target: rubygems/base64
     constraint: ~> 0.2
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/selenium-webdriver/versions/4.54.0.json
+    source: https://rubygems.org/api/v2/rubygems/selenium-webdriver/versions/4.55.0.json
     basis: declared
   - target: rubygems/logger
     constraint: ~> 1.4
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/selenium-webdriver/versions/4.54.0.json
+    source: https://rubygems.org/api/v2/rubygems/selenium-webdriver/versions/4.55.0.json
     basis: declared
   - target: rubygems/rubyzip
     constraint: ">= 1.2.2, < 4.0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/selenium-webdriver/versions/4.54.0.json
+    source: https://rubygems.org/api/v2/rubygems/selenium-webdriver/versions/4.55.0.json
     basis: declared
   - target: rubygems/websocket
     constraint: ~> 1.0
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/selenium-webdriver/versions/4.54.0.json
+    source: https://rubygems.org/api/v2/rubygems/selenium-webdriver/versions/4.55.0.json
     basis: declared
 scope_sources:
   - id: trace-provider-1

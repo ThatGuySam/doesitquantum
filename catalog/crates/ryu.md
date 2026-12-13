@@ -13,11 +13,42 @@ applicability:
 aliases: []
 registry: crates/ryu
 dependencies:
+  - target: crates/criterion
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/3/r/ryu
+    basis: declared
+    phase: build
   - target: crates/no-panic
     constraint: ^0.1
     usage: possible
     source: https://index.crates.io/3/r/ryu
     basis: declared
+    phase: runtime
+  - target: crates/num_cpus
+    constraint: ^1.8
+    usage: possible
+    source: https://index.crates.io/3/r/ryu
+    basis: declared
+    phase: build
+  - target: crates/rand
+    constraint: ^0.10
+    usage: possible
+    source: https://index.crates.io/3/r/ryu
+    basis: declared
+    phase: build
+  - target: crates/rand_core
+    constraint: ^0.10
+    usage: possible
+    source: https://index.crates.io/3/r/ryu
+    basis: declared
+    phase: build
+  - target: crates/rand_xorshift
+    constraint: ^0.5
+    usage: possible
+    source: https://index.crates.io/3/r/ryu
+    basis: declared
+    phase: build
 id: "ryu"
 name: "ryu"
 kind: "package"

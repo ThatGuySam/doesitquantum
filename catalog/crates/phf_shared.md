@@ -41,16 +41,19 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/ph/f_/phf_shared
     basis: declared
+    phase: runtime
   - target: crates/uncased
     constraint: ^0.9.9
     usage: possible
     source: https://index.crates.io/ph/f_/phf_shared
     basis: declared
+    phase: runtime
   - target: crates/unicase
     constraint: ^2.8.1
     usage: possible
     source: https://index.crates.io/ph/f_/phf_shared
     basis: declared
+    phase: runtime
 ---
 
 Shared support code for perfect-hash-function maps; pure computation.

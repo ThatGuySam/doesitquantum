@@ -18,111 +18,151 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
   - target: crates/bcrypt-pbkdf
     constraint: ^0.11
     usage: possible
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
+  - target: crates/chacha20
+    constraint: ^0.10
+    usage: possible
+    source: https://index.crates.io/ss/h-/ssh-key
+    basis: declared
+    phase: build
   - target: crates/ctutils
     constraint: ^0.4.8
     usage: runtime
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
   - target: crates/curve25519-dalek
     constraint: ^5.1
     usage: possible
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
   - target: crates/dsa
     constraint: ^0.7
     usage: possible
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
   - target: crates/ed25519-dalek
     constraint: ^3
     usage: possible
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
+  - target: crates/getrandom
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/ss/h-/ssh-key
+    basis: declared
+    phase: build
   - target: crates/hex
     constraint: ^0.4
     usage: possible
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
+  - target: crates/hex-literal
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/ss/h-/ssh-key
+    basis: declared
+    phase: build
   - target: crates/hmac
     constraint: ^0.13
     usage: possible
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
   - target: crates/ml-dsa
     constraint: ^0.1
     usage: possible
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
   - target: crates/p256
     constraint: ^0.14
     usage: possible
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
   - target: crates/p384
     constraint: ^0.14
     usage: possible
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
   - target: crates/p521
     constraint: ^0.14
     usage: possible
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
   - target: crates/rand_core
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
   - target: crates/rsa
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
   - target: crates/sec1
     constraint: ^0.8
     usage: possible
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
   - target: crates/serde
     constraint: ^1.0.16
     usage: possible
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
   - target: crates/sha1
     constraint: ^0.11
     usage: possible
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
   - target: crates/sha2
     constraint: ^0.11
     usage: possible
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
   - target: crates/signature
     constraint: ^3
     usage: runtime
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
   - target: crates/ssh-cipher
     constraint: ^0.4
     usage: runtime
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
   - target: crates/ssh-encoding
     constraint: ^0.4
     usage: runtime
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
   - target: crates/zeroize
     constraint: ^1.9
     usage: runtime
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
+    phase: runtime
 id: "ssh-key"
 name: "ssh-key"
 kind: "package"

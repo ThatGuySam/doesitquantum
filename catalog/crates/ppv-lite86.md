@@ -18,6 +18,7 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/pp/v-/ppv-lite86
     basis: declared
+    phase: runtime
 id: "ppv-lite86"
 name: "ppv-lite86"
 kind: "package"

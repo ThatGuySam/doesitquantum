@@ -18,11 +18,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/ht/tp/http-body
     basis: declared
+    phase: runtime
   - target: crates/http
     constraint: ^1
     usage: runtime
     source: https://index.crates.io/ht/tp/http-body
     basis: declared
+    phase: runtime
 id: "http-body"
 name: "http-body"
 kind: "package"

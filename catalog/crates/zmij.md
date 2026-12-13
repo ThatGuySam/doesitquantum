@@ -36,11 +36,54 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/dtolnay/zmij
 dependencies:
+  - target: crates/criterion
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/zm/ij/zmij
+    basis: declared
+    phase: build
   - target: crates/no-panic
     constraint: ^0.1.36
     usage: possible
     source: https://index.crates.io/zm/ij/zmij
     basis: declared
+    phase: runtime
+  - target: crates/num-bigint
+    constraint: ^0.5
+    usage: possible
+    source: https://index.crates.io/zm/ij/zmij
+    basis: declared
+    phase: build
+  - target: crates/num-integer
+    constraint: ^0.1
+    usage: possible
+    source: https://index.crates.io/zm/ij/zmij
+    basis: declared
+    phase: build
+  - target: crates/num_cpus
+    constraint: ^1.8
+    usage: possible
+    source: https://index.crates.io/zm/ij/zmij
+    basis: declared
+    phase: build
+  - target: crates/opt-level
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/zm/ij/zmij
+    basis: declared
+    phase: build
+  - target: crates/rand
+    constraint: ^0.10
+    usage: possible
+    source: https://index.crates.io/zm/ij/zmij
+    basis: declared
+    phase: build
+  - target: crates/ryu
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/zm/ij/zmij
+    basis: declared
+    phase: build
 ---
 
 Double-to-string conversion algorithm; pure computation.

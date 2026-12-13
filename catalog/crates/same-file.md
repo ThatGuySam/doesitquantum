@@ -36,11 +36,18 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/BurntSushi/same-file
 dependencies:
+  - target: crates/doc-comment
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/sa/me/same-file
+    basis: declared
+    phase: build
   - target: crates/winapi-util
     constraint: ^0.1.1
     usage: possible
     source: https://index.crates.io/sa/me/same-file
     basis: declared
+    phase: runtime
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

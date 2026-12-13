@@ -41,31 +41,37 @@ dependencies:
     usage: possible
     source: https://index.crates.io/cl/ap/clap_derive
     basis: declared
+    phase: runtime
   - target: crates/heck
     constraint: ^0.5.0
     usage: runtime
     source: https://index.crates.io/cl/ap/clap_derive
     basis: declared
+    phase: runtime
   - target: crates/proc-macro2
     constraint: ^1.0.107
     usage: runtime
     source: https://index.crates.io/cl/ap/clap_derive
     basis: declared
+    phase: runtime
   - target: crates/pulldown-cmark
     constraint: ^0.13.6
     usage: possible
     source: https://index.crates.io/cl/ap/clap_derive
     basis: declared
+    phase: runtime
   - target: crates/quote
     constraint: ^1.0.47
     usage: runtime
     source: https://index.crates.io/cl/ap/clap_derive
     basis: declared
+    phase: runtime
   - target: crates/syn
     constraint: ^3.0.10
     usage: runtime
     source: https://index.crates.io/cl/ap/clap_derive
     basis: declared
+    phase: runtime
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

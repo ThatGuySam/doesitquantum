@@ -12,7 +12,37 @@ applicability:
   reason: The documented operation does not open network connections or use public keys.
 aliases: []
 registry: crates/anyhow
-dependencies: []
+dependencies:
+  - target: crates/futures
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/an/yh/anyhow
+    basis: declared
+    phase: build
+  - target: crates/rustversion
+    constraint: ^1.0.6
+    usage: possible
+    source: https://index.crates.io/an/yh/anyhow
+    basis: declared
+    phase: build
+  - target: crates/syn
+    constraint: ^3
+    usage: possible
+    source: https://index.crates.io/an/yh/anyhow
+    basis: declared
+    phase: build
+  - target: crates/thiserror
+    constraint: ^2
+    usage: possible
+    source: https://index.crates.io/an/yh/anyhow
+    basis: declared
+    phase: build
+  - target: crates/trybuild
+    constraint: ^1.0.125
+    usage: possible
+    source: https://index.crates.io/an/yh/anyhow
+    basis: declared
+    phase: build
 id: "anyhow"
 name: "anyhow"
 kind: "package"

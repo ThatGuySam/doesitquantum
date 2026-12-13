@@ -41,16 +41,25 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/to/ki/tokio-macros
     basis: declared
+    phase: runtime
   - target: crates/quote
     constraint: ^1
     usage: runtime
     source: https://index.crates.io/to/ki/tokio-macros
     basis: declared
+    phase: runtime
   - target: crates/syn
     constraint: ^3.0
     usage: runtime
     source: https://index.crates.io/to/ki/tokio-macros
     basis: declared
+    phase: runtime
+  - target: crates/tokio
+    constraint: ^1.0.0
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio-macros
+    basis: declared
+    phase: build
 ---
 
 Procedural macros (#[tokio::main], #[tokio::test]); compile-time code generation only.

@@ -36,11 +36,24 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/serde-rs/serde
 dependencies:
+  - target: crates/serde
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/se/rd/serde_core
+    basis: declared
+    phase: build
   - target: crates/serde_derive
     constraint: =1.0.230
     usage: possible
     source: https://index.crates.io/se/rd/serde_core
     basis: declared
+    phase: runtime
+  - target: crates/serde_derive
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/se/rd/serde_core
+    basis: declared
+    phase: build
 ---
 
 Serde serialization traits only; pure computation.

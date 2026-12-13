@@ -18,6 +18,7 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ru/st/rustc-hash
     basis: declared
+    phase: runtime
 id: "rustc-hash"
 name: "rustc-hash"
 kind: "package"

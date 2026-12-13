@@ -125,25 +125,59 @@ scopes:
     requirements: []
 dependencies:
   - target: crates/aws-lc-fips-sys
-    constraint: ^0.14.2
+    constraint: ^0.14.5
     usage: possible
     source: https://index.crates.io/aw/s-/aws-lc-rs
     basis: declared
+    phase: runtime
   - target: crates/aws-lc-sys
-    constraint: ^0.47.0
+    constraint: ^0.48.0
     usage: possible
     source: https://index.crates.io/aw/s-/aws-lc-rs
     basis: declared
+    phase: runtime
+  - target: crates/clap
+    constraint: ^4.4
+    usage: possible
+    source: https://index.crates.io/aw/s-/aws-lc-rs
+    basis: declared
+    phase: build
+  - target: crates/hex
+    constraint: ^0.4.3
+    usage: possible
+    source: https://index.crates.io/aw/s-/aws-lc-rs
+    basis: declared
+    phase: build
+  - target: crates/lazy_static
+    constraint: ^1.5.0
+    usage: possible
+    source: https://index.crates.io/aw/s-/aws-lc-rs
+    basis: declared
+    phase: build
+  - target: crates/paste
+    constraint: ^1.0.15
+    usage: possible
+    source: https://index.crates.io/aw/s-/aws-lc-rs
+    basis: declared
+    phase: build
+  - target: crates/regex
+    constraint: ^1.11.1
+    usage: possible
+    source: https://index.crates.io/aw/s-/aws-lc-rs
+    basis: declared
+    phase: build
   - target: crates/untrusted
     constraint: ^0.7.1
     usage: possible
     source: https://index.crates.io/aw/s-/aws-lc-rs
     basis: declared
+    phase: runtime
   - target: crates/zeroize
     constraint: ^1.8.1
     usage: runtime
     source: https://index.crates.io/aw/s-/aws-lc-rs
     basis: declared
+    phase: runtime
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

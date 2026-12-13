@@ -39,22 +39,22 @@ dependencies:
   - target: rubygems/addressable
     constraint: ">= 2.8.0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/webmock/versions/4.4.1.json
+    source: https://rubygems.org/api/v2/rubygems/webmock/versions/5.1.0.json
     basis: declared
   - target: rubygems/crack
     constraint: ">= 0.4.6"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/webmock/versions/4.4.1.json
+    source: https://rubygems.org/api/v2/rubygems/webmock/versions/5.1.0.json
     basis: declared
   - target: rubygems/diff-lcs
     constraint: ">= 1.3, < 3"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/webmock/versions/4.4.1.json
+    source: https://rubygems.org/api/v2/rubygems/webmock/versions/5.1.0.json
     basis: declared
   - target: rubygems/hashdiff
     constraint: ">= 0.4.0, < 2.0.0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/webmock/versions/4.4.1.json
+    source: https://rubygems.org/api/v2/rubygems/webmock/versions/5.1.0.json
     basis: declared
 ---
 

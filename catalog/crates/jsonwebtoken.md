@@ -18,81 +18,121 @@ dependencies:
     usage: possible
     source: https://index.crates.io/js/on/jsonwebtoken
     basis: declared
+    phase: runtime
   - target: crates/base64
     constraint: ^0.23
     usage: runtime
     source: https://index.crates.io/js/on/jsonwebtoken
     basis: declared
+    phase: runtime
+  - target: crates/criterion
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/js/on/jsonwebtoken
+    basis: declared
+    phase: build
   - target: crates/ed25519-dalek
     constraint: ^3
     usage: possible
     source: https://index.crates.io/js/on/jsonwebtoken
     basis: declared
+    phase: both
   - target: crates/getrandom
     constraint: ^0.4
     usage: possible
     source: https://index.crates.io/js/on/jsonwebtoken
     basis: declared
+    phase: runtime
   - target: crates/hmac
     constraint: ^0.13
     usage: possible
     source: https://index.crates.io/js/on/jsonwebtoken
     basis: declared
+    phase: runtime
   - target: crates/js-sys
     constraint: ^0.3
     usage: possible
     source: https://index.crates.io/js/on/jsonwebtoken
     basis: declared
+    phase: runtime
   - target: crates/p256
     constraint: ^0.14
     usage: possible
     source: https://index.crates.io/js/on/jsonwebtoken
     basis: declared
+    phase: runtime
   - target: crates/p384
     constraint: ^0.14
     usage: possible
     source: https://index.crates.io/js/on/jsonwebtoken
     basis: declared
+    phase: runtime
   - target: crates/pem
     constraint: ^4
     usage: possible
     source: https://index.crates.io/js/on/jsonwebtoken
     basis: declared
+    phase: runtime
+  - target: crates/rand
+    constraint: ^0.10
+    usage: possible
+    source: https://index.crates.io/js/on/jsonwebtoken
+    basis: declared
+    phase: build
   - target: crates/rsa
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/js/on/jsonwebtoken
     basis: declared
+    phase: runtime
   - target: crates/serde
     constraint: ^1.0.228
     usage: runtime
     source: https://index.crates.io/js/on/jsonwebtoken
     basis: declared
+    phase: runtime
   - target: crates/serde_json
     constraint: ^1.0
     usage: runtime
     source: https://index.crates.io/js/on/jsonwebtoken
     basis: declared
+    phase: runtime
   - target: crates/sha2
     constraint: ^0.11
     usage: possible
     source: https://index.crates.io/js/on/jsonwebtoken
     basis: declared
+    phase: runtime
   - target: crates/signature
     constraint: ^3
     usage: runtime
     source: https://index.crates.io/js/on/jsonwebtoken
     basis: declared
+    phase: runtime
   - target: crates/simple_asn1
     constraint: ^0.6
     usage: possible
     source: https://index.crates.io/js/on/jsonwebtoken
     basis: declared
+    phase: runtime
+  - target: crates/time
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/js/on/jsonwebtoken
+    basis: declared
+    phase: build
+  - target: crates/wasm-bindgen-test
+    constraint: ^0.3.1
+    usage: possible
+    source: https://index.crates.io/js/on/jsonwebtoken
+    basis: declared
+    phase: build
   - target: crates/zeroize
     constraint: ^1.8.2
     usage: runtime
     source: https://index.crates.io/js/on/jsonwebtoken
     basis: declared
+    phase: runtime
 id: "jsonwebtoken"
 name: jsonwebtoken (Rust crate)
 kind: "package"

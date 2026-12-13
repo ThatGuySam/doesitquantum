@@ -13,66 +13,150 @@ applicability:
 aliases: []
 registry: crates/slh-dsa
 dependencies:
+  - target: crates/aes
+    constraint: ^0.9.0-rc.2
+    usage: possible
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
+    phase: build
+  - target: crates/cipher
+    constraint: ^0.5
+    usage: possible
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
+    phase: build
   - target: crates/const-oid
     constraint: ^0.10
     usage: runtime
     source: https://index.crates.io/sl/h-/slh-dsa
     basis: declared
+    phase: runtime
+  - target: crates/criterion
+    constraint: ^0.7
+    usage: possible
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
+    phase: build
+  - target: crates/crypto-bigint
+    constraint: ^0.7.7
+    usage: possible
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
+    phase: build
+  - target: crates/ctr
+    constraint: ^0.10.0-rc.3
+    usage: possible
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
+    phase: build
   - target: crates/digest
     constraint: ^0.11
     usage: runtime
     source: https://index.crates.io/sl/h-/slh-dsa
     basis: declared
+    phase: runtime
+  - target: crates/hex
+    constraint: ^0.4.1
+    usage: possible
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
+    phase: build
+  - target: crates/hex-literal
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
+    phase: build
   - target: crates/hmac
     constraint: ^0.13
     usage: runtime
     source: https://index.crates.io/sl/h-/slh-dsa
     basis: declared
+    phase: runtime
   - target: crates/hybrid-array
     constraint: ^0.4
     usage: runtime
     source: https://index.crates.io/sl/h-/slh-dsa
     basis: declared
+    phase: runtime
+  - target: crates/paste
+    constraint: ^1.0.15
+    usage: possible
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
+    phase: build
   - target: crates/pkcs8
     constraint: ^0.11
     usage: runtime
     source: https://index.crates.io/sl/h-/slh-dsa
     basis: declared
+    phase: both
+  - target: crates/proptest
+    constraint: ^1.11.0
+    usage: possible
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
+    phase: build
+  - target: crates/rand
+    constraint: ^0.10
+    usage: possible
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
+    phase: build
   - target: crates/rand_core
     constraint: ^0.10
     usage: runtime
     source: https://index.crates.io/sl/h-/slh-dsa
     basis: declared
+    phase: runtime
+  - target: crates/serde
+    constraint: ^1.0.207
+    usage: possible
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
+    phase: build
+  - target: crates/serde_json
+    constraint: ^1.0.124
+    usage: possible
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
+    phase: build
   - target: crates/sha2
     constraint: ^0.11
     usage: runtime
     source: https://index.crates.io/sl/h-/slh-dsa
     basis: declared
+    phase: runtime
   - target: crates/shake
     constraint: ^0.1
     usage: runtime
     source: https://index.crates.io/sl/h-/slh-dsa
     basis: declared
+    phase: runtime
   - target: crates/signature
     constraint: ^3
     usage: runtime
     source: https://index.crates.io/sl/h-/slh-dsa
     basis: declared
+    phase: runtime
   - target: crates/typenum
     constraint: ^1.20
     usage: runtime
     source: https://index.crates.io/sl/h-/slh-dsa
     basis: declared
+    phase: runtime
   - target: crates/zerocopy
     constraint: ^0.8
     usage: runtime
     source: https://index.crates.io/sl/h-/slh-dsa
     basis: declared
+    phase: runtime
   - target: crates/zeroize
     constraint: ^1.8.1
     usage: possible
     source: https://index.crates.io/sl/h-/slh-dsa
     basis: declared
+    phase: runtime
 id: "slh-dsa"
 name: slh-dsa (Rust crate)
 kind: "package"

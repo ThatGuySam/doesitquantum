@@ -18,21 +18,73 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ru/st/rustls-webpki
     basis: declared
+    phase: runtime
+  - target: crates/base64
+    constraint: ^0.23
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls-webpki
+    basis: declared
+    phase: build
+  - target: crates/bencher
+    constraint: ^0.1.5
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls-webpki
+    basis: declared
+    phase: build
+  - target: crates/bzip2
+    constraint: ^0.6
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls-webpki
+    basis: declared
+    phase: build
+  - target: crates/once_cell
+    constraint: ^1.17.2
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls-webpki
+    basis: declared
+    phase: build
+  - target: crates/rcgen
+    constraint: ^0.14.2
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls-webpki
+    basis: declared
+    phase: build
   - target: crates/ring
     constraint: ^0.17
     usage: possible
     source: https://index.crates.io/ru/st/rustls-webpki
     basis: declared
+    phase: runtime
   - target: crates/rustls-pki-types
     constraint: ^1.12
     usage: runtime
     source: https://index.crates.io/ru/st/rustls-webpki
     basis: declared
+    phase: runtime
+  - target: crates/serde
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls-webpki
+    basis: declared
+    phase: build
+  - target: crates/serde_json
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls-webpki
+    basis: declared
+    phase: build
   - target: crates/untrusted
     constraint: ^0.9
     usage: runtime
     source: https://index.crates.io/ru/st/rustls-webpki
     basis: declared
+    phase: runtime
+  - target: crates/x509-parser
+    constraint: ^0.18.1
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls-webpki
+    basis: declared
+    phase: build
 id: "rustls-webpki"
 name: "rustls-webpki"
 kind: "package"

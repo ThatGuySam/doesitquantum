@@ -13,31 +13,42 @@ applicability:
 aliases: []
 registry: crates/tempfile
 dependencies:
+  - target: crates/doc-comment
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/te/mp/tempfile
+    basis: declared
+    phase: build
   - target: crates/fastrand
     constraint: ^2.1.1
     usage: runtime
     source: https://index.crates.io/te/mp/tempfile
     basis: declared
+    phase: runtime
   - target: crates/getrandom
     constraint: ">=0.3.0, <0.5"
     usage: possible
     source: https://index.crates.io/te/mp/tempfile
     basis: declared
+    phase: runtime
   - target: crates/once_cell
     constraint: ^1.19.0
     usage: runtime
     source: https://index.crates.io/te/mp/tempfile
     basis: declared
+    phase: runtime
   - target: crates/rustix
     constraint: ^1.1.4
     usage: possible
     source: https://index.crates.io/te/mp/tempfile
     basis: declared
+    phase: runtime
   - target: crates/windows-sys
     constraint: ">=0.52, <0.62"
     usage: possible
     source: https://index.crates.io/te/mp/tempfile
     basis: declared
+    phase: runtime
 id: "tempfile"
 name: "tempfile"
 kind: "package"

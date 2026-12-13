@@ -36,11 +36,18 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/djc/rustc-version-rs
 dependencies:
+  - target: crates/doc-comment
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/ru/st/rustc_version
+    basis: declared
+    phase: build
   - target: crates/semver
     constraint: ^1.0
     usage: runtime
     source: https://index.crates.io/ru/st/rustc_version
     basis: declared
+    phase: runtime
 ---
 
 Queries the installed rustc version by running it locally; build-time only.

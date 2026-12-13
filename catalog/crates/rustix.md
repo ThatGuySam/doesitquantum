@@ -18,36 +18,85 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/ru/st/rustix
     basis: declared
+    phase: runtime
+  - target: crates/criterion
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/ru/st/rustix
+    basis: declared
+    phase: build
   - target: crates/errno
     constraint: ^0.3.10
     usage: possible
     source: https://index.crates.io/ru/st/rustix
     basis: declared
+    phase: both
+  - target: crates/flate2
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/ru/st/rustix
+    basis: declared
+    phase: build
   - target: crates/libc
     constraint: ^0.2.182
     usage: possible
     source: https://index.crates.io/ru/st/rustix
     basis: declared
+    phase: both
   - target: crates/linux-raw-sys
     constraint: ^0.12
     usage: possible
     source: https://index.crates.io/ru/st/rustix
     basis: declared
+    phase: runtime
+  - target: crates/memoffset
+    constraint: ^0.9.0
+    usage: possible
+    source: https://index.crates.io/ru/st/rustix
+    basis: declared
+    phase: build
+  - target: crates/once_cell
+    constraint: ^1.20.3
+    usage: possible
+    source: https://index.crates.io/ru/st/rustix
+    basis: declared
+    phase: build
   - target: crates/rustc-std-workspace-alloc
     constraint: ^1.0.1
     usage: possible
     source: https://index.crates.io/ru/st/rustix
     basis: declared
+    phase: runtime
   - target: crates/rustc-std-workspace-core
     constraint: ^1.0.1
     usage: possible
     source: https://index.crates.io/ru/st/rustix
     basis: declared
+    phase: runtime
+  - target: crates/serial_test
+    constraint: ^2.0.0
+    usage: possible
+    source: https://index.crates.io/ru/st/rustix
+    basis: declared
+    phase: build
+  - target: crates/static_assertions
+    constraint: ^1.1.0
+    usage: possible
+    source: https://index.crates.io/ru/st/rustix
+    basis: declared
+    phase: build
+  - target: crates/tempfile
+    constraint: ^3.5.0
+    usage: possible
+    source: https://index.crates.io/ru/st/rustix
+    basis: declared
+    phase: build
   - target: crates/windows-sys
     constraint: ">=0.52, <0.62"
     usage: possible
     source: https://index.crates.io/ru/st/rustix
     basis: declared
+    phase: runtime
 id: "rustix"
 name: "rustix"
 kind: "package"

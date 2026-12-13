@@ -13,26 +13,48 @@ applicability:
 aliases: []
 registry: crates/tracing
 dependencies:
+  - target: crates/criterion
+    constraint: ^0.3.6
+    usage: possible
+    source: https://index.crates.io/tr/ac/tracing
+    basis: declared
+    phase: build
+  - target: crates/futures
+    constraint: ^0.3.21
+    usage: possible
+    source: https://index.crates.io/tr/ac/tracing
+    basis: declared
+    phase: build
   - target: crates/log
     constraint: ^0.4.17
     usage: possible
     source: https://index.crates.io/tr/ac/tracing
     basis: declared
+    phase: both
   - target: crates/pin-project-lite
     constraint: ^0.2.9
     usage: runtime
     source: https://index.crates.io/tr/ac/tracing
     basis: declared
+    phase: runtime
   - target: crates/tracing-attributes
     constraint: ^0.1.31
     usage: possible
     source: https://index.crates.io/tr/ac/tracing
     basis: declared
+    phase: runtime
   - target: crates/tracing-core
     constraint: ^0.1.36
     usage: runtime
     source: https://index.crates.io/tr/ac/tracing
     basis: declared
+    phase: runtime
+  - target: crates/wasm-bindgen-test
+    constraint: ^0.3.38
+    usage: possible
+    source: https://index.crates.io/tr/ac/tracing
+    basis: declared
+    phase: build
 id: "tracing"
 name: "tracing"
 kind: "package"

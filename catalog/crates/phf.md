@@ -41,16 +41,19 @@ dependencies:
     usage: possible
     source: https://index.crates.io/3/p/phf
     basis: declared
+    phase: runtime
   - target: crates/phf_shared
     constraint: ^0.14.0
     usage: runtime
     source: https://index.crates.io/3/p/phf
     basis: declared
+    phase: runtime
   - target: crates/serde
     constraint: ^1.0
     usage: possible
     source: https://index.crates.io/3/p/phf
     basis: declared
+    phase: runtime
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

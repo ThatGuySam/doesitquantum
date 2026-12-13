@@ -18,31 +18,43 @@ dependencies:
     usage: possible
     source: https://index.crates.io/di/ge/digest
     basis: declared
+    phase: runtime
   - target: crates/block-buffer
     constraint: ^0.12
     usage: possible
     source: https://index.crates.io/di/ge/digest
     basis: declared
+    phase: runtime
   - target: crates/const-oid
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/di/ge/digest
     basis: declared
+    phase: runtime
   - target: crates/crypto-common
     constraint: ^0.2
     usage: runtime
     source: https://index.crates.io/di/ge/digest
     basis: declared
+    phase: runtime
   - target: crates/ctutils
     constraint: ^0.4
     usage: possible
     source: https://index.crates.io/di/ge/digest
     basis: declared
+    phase: runtime
+  - target: crates/sha2
+    constraint: ^0.11
+    usage: possible
+    source: https://index.crates.io/di/ge/digest
+    basis: declared
+    phase: build
   - target: crates/zeroize
     constraint: ^1.7
     usage: possible
     source: https://index.crates.io/di/ge/digest
     basis: declared
+    phase: runtime
 id: "digest"
 name: "digest"
 kind: "package"

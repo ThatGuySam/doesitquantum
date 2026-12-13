@@ -41,6 +41,7 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/fo/rm/form_urlencoded
     basis: declared
+    phase: runtime
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

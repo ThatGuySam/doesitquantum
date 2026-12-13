@@ -41,46 +41,55 @@ dependencies:
     usage: possible
     source: https://index.crates.io/nu/m-/num-bigint
     basis: declared
+    phase: runtime
   - target: crates/num-integer
     constraint: ^0.1.46
     usage: runtime
     source: https://index.crates.io/nu/m-/num-bigint
     basis: declared
+    phase: runtime
   - target: crates/num-traits
     constraint: ^0.2.18
     usage: runtime
     source: https://index.crates.io/nu/m-/num-bigint
     basis: declared
+    phase: runtime
   - target: crates/quickcheck
     constraint: ^1
     usage: possible
     source: https://index.crates.io/nu/m-/num-bigint
     basis: declared
+    phase: runtime
   - target: crates/rand
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/nu/m-/num-bigint
     basis: declared
+    phase: runtime
   - target: crates/rand
     constraint: ^0.9
     usage: possible
     source: https://index.crates.io/nu/m-/num-bigint
     basis: declared
+    phase: runtime
   - target: crates/rand_core
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/nu/m-/num-bigint
     basis: declared
+    phase: runtime
   - target: crates/rand_core
     constraint: ^0.9
     usage: possible
     source: https://index.crates.io/nu/m-/num-bigint
     basis: declared
+    phase: runtime
   - target: crates/serde
     constraint: ^1.0
     usage: possible
     source: https://index.crates.io/nu/m-/num-bigint
     basis: declared
+    phase: runtime
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

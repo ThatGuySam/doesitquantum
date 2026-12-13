@@ -36,16 +36,24 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/RustCrypto/utils
 dependencies:
+  - target: crates/criterion
+    constraint: ^0.7
+    usage: possible
+    source: https://index.crates.io/ze/ro/zeroize
+    basis: declared
+    phase: build
   - target: crates/serde
     constraint: ^1
     usage: possible
     source: https://index.crates.io/ze/ro/zeroize
     basis: declared
+    phase: runtime
   - target: crates/zeroize_derive
     constraint: ^1.5
     usage: possible
     source: https://index.crates.io/ze/ro/zeroize
     basis: declared
+    phase: runtime
 ---
 
 Securely zeroes memory holding secrets; no network and no public-key operations of its own.

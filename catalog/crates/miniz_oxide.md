@@ -18,26 +18,31 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/mi/ni/miniz_oxide
     basis: declared
+    phase: runtime
   - target: crates/rustc-std-workspace-alloc
     constraint: ^1.0.0
     usage: possible
     source: https://index.crates.io/mi/ni/miniz_oxide
     basis: declared
+    phase: runtime
   - target: crates/rustc-std-workspace-core
     constraint: ^1.0.0
     usage: possible
     source: https://index.crates.io/mi/ni/miniz_oxide
     basis: declared
+    phase: runtime
   - target: crates/serde
     constraint: ^1.0
     usage: possible
     source: https://index.crates.io/mi/ni/miniz_oxide
     basis: declared
+    phase: runtime
   - target: crates/simd-adler32
     constraint: ^0.3.8
     usage: possible
     source: https://index.crates.io/mi/ni/miniz_oxide
     basis: declared
+    phase: runtime
 id: "miniz_oxide"
 name: "miniz_oxide"
 kind: "package"

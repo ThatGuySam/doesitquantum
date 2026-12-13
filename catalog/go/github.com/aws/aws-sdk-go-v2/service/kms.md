@@ -106,22 +106,22 @@ dependencies:
   - target: go/github.com/aws/aws-sdk-go-v2
     constraint: v1.49.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/service/kms/@v/v1.64.0.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/service/kms/@v/v1.64.1.mod
     basis: declared
   - target: go/github.com/aws/aws-sdk-go-v2/internal/configsources
     constraint: v1.5.16
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/service/kms/@v/v1.64.0.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/service/kms/@v/v1.64.1.mod
     basis: declared
   - target: go/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2
     constraint: v2.8.16
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/service/kms/@v/v1.64.0.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/service/kms/@v/v1.64.1.mod
     basis: declared
   - target: go/github.com/aws/smithy-go
     constraint: v1.29.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/service/kms/@v/v1.64.0.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/service/kms/@v/v1.64.1.mod
     basis: declared
 ---
 

@@ -187,16 +187,48 @@ scopes:
           status: unresolved
           note: The 0.26.6 registry record declares this package. Check the installed version and selected configuration for the named operation.
 dependencies:
+  - target: crates/argh
+    constraint: ^0.1.1
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio-rustls
+    basis: declared
+    phase: build
+  - target: crates/futures-util
+    constraint: ^0.3.1
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio-rustls
+    basis: declared
+    phase: build
+  - target: crates/lazy_static
+    constraint: ^1.1
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio-rustls
+    basis: declared
+    phase: build
+  - target: crates/rcgen
+    constraint: ^0.14
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio-rustls
+    basis: declared
+    phase: build
   - target: crates/rustls
     constraint: ^0.23.27
     usage: runtime
     source: https://index.crates.io/to/ki/tokio-rustls
     basis: declared
+    phase: runtime
   - target: crates/tokio
     constraint: ^1.0
     usage: runtime
     source: https://index.crates.io/to/ki/tokio-rustls
     basis: declared
+    phase: both
+  - target: crates/webpki-roots
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio-rustls
+    basis: declared
+    phase: build
 ---
 
 Tokio Rustls 0.26.6 defaults to AWS-LC and prefers hybrid key exchange with compatible peers. ML-DSA needs a supporting Rustls version and suitable credentials.

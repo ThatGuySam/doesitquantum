@@ -268,81 +268,162 @@ scopes:
           status: unresolved
           note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
+  - target: crates/anyhow
+    constraint: ^1.0.22
+    usage: possible
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+    phase: build
   - target: crates/async-io
     constraint: ^2
     usage: possible
     source: https://index.crates.io/qu/in/quinn
     basis: declared
+    phase: runtime
   - target: crates/async-std
     constraint: ^1.11
     usage: possible
     source: https://index.crates.io/qu/in/quinn
     basis: declared
+    phase: runtime
+  - target: crates/bencher
+    constraint: ^0.1.5
+    usage: possible
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+    phase: build
   - target: crates/bytes
     constraint: ^1
     usage: runtime
     source: https://index.crates.io/qu/in/quinn
     basis: declared
+    phase: runtime
+  - target: crates/cfg_aliases
+    constraint: ^0.2
+    usage: possible
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+    phase: build
+  - target: crates/clap
+    constraint: ^4
+    usage: possible
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+    phase: build
+  - target: crates/crc
+    constraint: ^3
+    usage: possible
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+    phase: build
+  - target: crates/directories-next
+    constraint: ^2
+    usage: possible
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+    phase: build
   - target: crates/futures-io
     constraint: ^0.3.19
     usage: possible
     source: https://index.crates.io/qu/in/quinn
     basis: declared
+    phase: runtime
   - target: crates/pin-project-lite
     constraint: ^0.2
     usage: runtime
     source: https://index.crates.io/qu/in/quinn
     basis: declared
+    phase: runtime
   - target: crates/quinn-proto
     constraint: ^0.11.18
     usage: runtime
     source: https://index.crates.io/qu/in/quinn
     basis: declared
+    phase: runtime
   - target: crates/quinn-udp
     constraint: ^0.5
     usage: runtime
     source: https://index.crates.io/qu/in/quinn
     basis: declared
+    phase: runtime
+  - target: crates/rand
+    constraint: ^0.10.1
+    usage: possible
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+    phase: build
+  - target: crates/rcgen
+    constraint: ^0.14
+    usage: possible
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+    phase: build
   - target: crates/rustc-hash
     constraint: ^2
     usage: runtime
     source: https://index.crates.io/qu/in/quinn
     basis: declared
+    phase: runtime
   - target: crates/rustls
     constraint: ^0.23.5
     usage: possible
     source: https://index.crates.io/qu/in/quinn
     basis: declared
+    phase: runtime
   - target: crates/smol
     constraint: ^2
     usage: possible
     source: https://index.crates.io/qu/in/quinn
     basis: declared
+    phase: runtime
   - target: crates/socket2
     constraint: ">=0.5, <0.7"
     usage: possible
     source: https://index.crates.io/qu/in/quinn
     basis: declared
+    phase: runtime
   - target: crates/thiserror
     constraint: ^2.0.3
     usage: runtime
     source: https://index.crates.io/qu/in/quinn
     basis: declared
+    phase: runtime
   - target: crates/tokio
     constraint: ^1.28.1
     usage: runtime
     source: https://index.crates.io/qu/in/quinn
     basis: declared
+    phase: both
   - target: crates/tracing
     constraint: ^0.1.10
     usage: runtime
     source: https://index.crates.io/qu/in/quinn
     basis: declared
+    phase: runtime
+  - target: crates/tracing-futures
+    constraint: ^0.2.0
+    usage: possible
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+    phase: build
+  - target: crates/tracing-subscriber
+    constraint: ^0.3.0
+    usage: possible
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+    phase: build
+  - target: crates/url
+    constraint: ^2
+    usage: possible
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+    phase: build
   - target: crates/web-time
     constraint: ^1
     usage: possible
     source: https://index.crates.io/qu/in/quinn
     basis: declared
+    phase: runtime
 ---
 
 Quinn 0.11.12 defaults to classical ring. For AWS-LC, disable rustls-ring and enable rustls-aws-lc-rs. With Rustls 0.23.48 and a compatible peer, this prefers hybrid X25519MLKEM768. ML-DSA also needs compatible credentials.

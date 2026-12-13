@@ -41,41 +41,61 @@ dependencies:
     usage: possible
     source: https://index.crates.io/de/ra/deranged
     basis: declared
+    phase: runtime
   - target: crates/num-traits
     constraint: ^0.2.15
     usage: possible
     source: https://index.crates.io/de/ra/deranged
     basis: declared
+    phase: runtime
   - target: crates/powerfmt
     constraint: ^0.2.0
     usage: possible
     source: https://index.crates.io/de/ra/deranged
     basis: declared
+    phase: runtime
   - target: crates/quickcheck
     constraint: ^1.0.3
     usage: possible
     source: https://index.crates.io/de/ra/deranged
     basis: declared
+    phase: runtime
   - target: crates/rand
     constraint: ^0.10.0
     usage: possible
     source: https://index.crates.io/de/ra/deranged
     basis: declared
+    phase: both
   - target: crates/rand
     constraint: ^0.8.4
     usage: possible
     source: https://index.crates.io/de/ra/deranged
     basis: declared
+    phase: both
   - target: crates/rand
     constraint: ^0.9.0
     usage: possible
     source: https://index.crates.io/de/ra/deranged
     basis: declared
+    phase: both
   - target: crates/serde_core
     constraint: ^1.0.220
     usage: possible
     source: https://index.crates.io/de/ra/deranged
     basis: declared
+    phase: runtime
+  - target: crates/serde_json
+    constraint: ^1.0.86
+    usage: possible
+    source: https://index.crates.io/de/ra/deranged
+    basis: declared
+    phase: build
+  - target: crates/serde_test2
+    constraint: ^2.0.0
+    usage: possible
+    source: https://index.crates.io/de/ra/deranged
+    basis: declared
+    phase: build
 ---
 
 Ranged integer types; pure computation.

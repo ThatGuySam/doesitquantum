@@ -12,7 +12,13 @@ applicability:
   reason: The documented operation does not open network connections or use public keys.
 aliases: []
 registry: crates/clap_lex
-dependencies: []
+dependencies:
+  - target: crates/automod
+    constraint: ^1.0.17
+    usage: possible
+    source: https://index.crates.io/cl/ap/clap_lex
+    basis: declared
+    phase: build
 id: "clap_lex"
 name: "clap_lex"
 kind: "package"

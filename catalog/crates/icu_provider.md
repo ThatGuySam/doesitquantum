@@ -41,76 +41,97 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ic/u_/icu_provider
     basis: declared
+    phase: runtime
+  - target: crates/criterion
+    constraint: ^0.5.0
+    usage: possible
+    source: https://index.crates.io/ic/u_/icu_provider
+    basis: declared
+    phase: build
   - target: crates/databake
     constraint: ^0.2.0
     usage: possible
     source: https://index.crates.io/ic/u_/icu_provider
     basis: declared
+    phase: runtime
   - target: crates/displaydoc
     constraint: ^0.2.3
     usage: runtime
     source: https://index.crates.io/ic/u_/icu_provider
     basis: declared
+    phase: runtime
   - target: crates/erased-serde
     constraint: ^0.4.0
     usage: possible
     source: https://index.crates.io/ic/u_/icu_provider
     basis: declared
+    phase: runtime
   - target: crates/icu_locale_core
     constraint: ^2.4.0
     usage: runtime
     source: https://index.crates.io/ic/u_/icu_provider
     basis: declared
+    phase: runtime
   - target: crates/log
     constraint: ^0.4.17
     usage: possible
     source: https://index.crates.io/ic/u_/icu_provider
     basis: declared
+    phase: runtime
   - target: crates/postcard
     constraint: ^1.0.3
     usage: possible
     source: https://index.crates.io/ic/u_/icu_provider
     basis: declared
+    phase: runtime
   - target: crates/serde
     constraint: ^1.0.220
     usage: possible
     source: https://index.crates.io/ic/u_/icu_provider
     basis: declared
+    phase: runtime
   - target: crates/serde_json
     constraint: ^1.0.45
     usage: possible
     source: https://index.crates.io/ic/u_/icu_provider
     basis: declared
+    phase: both
   - target: crates/stable_deref_trait
     constraint: ^1.2.0
     usage: possible
     source: https://index.crates.io/ic/u_/icu_provider
     basis: declared
+    phase: runtime
   - target: crates/writeable
     constraint: ^0.6.4
     usage: possible
     source: https://index.crates.io/ic/u_/icu_provider
     basis: declared
+    phase: runtime
   - target: crates/yoke
     constraint: ^0.8.4
     usage: runtime
     source: https://index.crates.io/ic/u_/icu_provider
     basis: declared
+    phase: runtime
   - target: crates/zerofrom
     constraint: ^0.1.6
     usage: runtime
     source: https://index.crates.io/ic/u_/icu_provider
     basis: declared
+    phase: runtime
   - target: crates/zerotrie
     constraint: ^0.2.5
     usage: possible
     source: https://index.crates.io/ic/u_/icu_provider
     basis: declared
+    phase: runtime
   - target: crates/zerovec
     constraint: ^0.11.9
     usage: runtime
     source: https://index.crates.io/ic/u_/icu_provider
     basis: declared
+    phase: runtime
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

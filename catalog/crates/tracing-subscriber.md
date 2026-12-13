@@ -41,91 +41,139 @@ dependencies:
     usage: possible
     source: https://index.crates.io/tr/ac/tracing-subscriber
     basis: declared
+    phase: runtime
+  - target: crates/criterion
+    constraint: ^0.3.6
+    usage: possible
+    source: https://index.crates.io/tr/ac/tracing-subscriber
+    basis: declared
+    phase: build
+  - target: crates/log
+    constraint: ^0.4.17
+    usage: possible
+    source: https://index.crates.io/tr/ac/tracing-subscriber
+    basis: declared
+    phase: build
   - target: crates/matchers
     constraint: ^0.2.0
     usage: possible
     source: https://index.crates.io/tr/ac/tracing-subscriber
     basis: declared
+    phase: runtime
   - target: crates/nu-ansi-term
     constraint: ^0.50.0
     usage: possible
     source: https://index.crates.io/tr/ac/tracing-subscriber
     basis: declared
+    phase: runtime
   - target: crates/once_cell
     constraint: ^1.13.0
     usage: possible
     source: https://index.crates.io/tr/ac/tracing-subscriber
     basis: declared
+    phase: runtime
   - target: crates/parking_lot
     constraint: ^0.12.1
     usage: possible
     source: https://index.crates.io/tr/ac/tracing-subscriber
     basis: declared
+    phase: runtime
+  - target: crates/regex
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/tr/ac/tracing-subscriber
+    basis: declared
+    phase: build
   - target: crates/regex-automata
     constraint: ^0.4
     usage: possible
     source: https://index.crates.io/tr/ac/tracing-subscriber
     basis: declared
+    phase: runtime
   - target: crates/serde
     constraint: ^1.0.140
     usage: possible
     source: https://index.crates.io/tr/ac/tracing-subscriber
     basis: declared
+    phase: runtime
   - target: crates/serde_json
     constraint: ^1.0.82
     usage: possible
     source: https://index.crates.io/tr/ac/tracing-subscriber
     basis: declared
+    phase: runtime
   - target: crates/sharded-slab
     constraint: ^0.1.4
     usage: possible
     source: https://index.crates.io/tr/ac/tracing-subscriber
     basis: declared
+    phase: runtime
   - target: crates/smallvec
     constraint: ^1.9.0
     usage: possible
     source: https://index.crates.io/tr/ac/tracing-subscriber
     basis: declared
+    phase: runtime
   - target: crates/thread_local
     constraint: ^1.1.4
     usage: possible
     source: https://index.crates.io/tr/ac/tracing-subscriber
     basis: declared
+    phase: runtime
   - target: crates/time
     constraint: ^0.3.2
     usage: possible
     source: https://index.crates.io/tr/ac/tracing-subscriber
     basis: declared
+    phase: both
+  - target: crates/tokio
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/tr/ac/tracing-subscriber
+    basis: declared
+    phase: build
   - target: crates/tracing
     constraint: ^0.1.43
     usage: possible
     source: https://index.crates.io/tr/ac/tracing-subscriber
     basis: declared
+    phase: both
   - target: crates/tracing-core
     constraint: ^0.1.35
     usage: runtime
     source: https://index.crates.io/tr/ac/tracing-subscriber
     basis: declared
+    phase: runtime
+  - target: crates/tracing-futures
+    constraint: ^0.2.0
+    usage: possible
+    source: https://index.crates.io/tr/ac/tracing-subscriber
+    basis: declared
+    phase: build
   - target: crates/tracing-log
     constraint: ^0.2.0
     usage: possible
     source: https://index.crates.io/tr/ac/tracing-subscriber
     basis: declared
+    phase: both
   - target: crates/tracing-serde
     constraint: ^0.2.0
     usage: possible
     source: https://index.crates.io/tr/ac/tracing-subscriber
     basis: declared
+    phase: runtime
   - target: crates/valuable
     constraint: ^0.1.0
     usage: possible
     source: https://index.crates.io/tr/ac/tracing-subscriber
     basis: declared
+    phase: runtime
   - target: crates/valuable-serde
     constraint: ^0.1.0
     usage: possible
     source: https://index.crates.io/tr/ac/tracing-subscriber
     basis: declared
+    phase: runtime
 ---
 
 Formats and filters tracing events to local writers such as stdout or files; it opens no network connections itself.

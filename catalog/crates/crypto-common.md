@@ -18,16 +18,19 @@ dependencies:
     usage: possible
     source: https://index.crates.io/cr/yp/crypto-common
     basis: declared
+    phase: runtime
   - target: crates/hybrid-array
     constraint: ^0.4.7
     usage: runtime
     source: https://index.crates.io/cr/yp/crypto-common
     basis: declared
+    phase: runtime
   - target: crates/rand_core
     constraint: ^0.10
     usage: possible
     source: https://index.crates.io/cr/yp/crypto-common
     basis: declared
+    phase: runtime
 id: "crypto-common"
 name: "crypto-common"
 kind: "package"

@@ -127,31 +127,78 @@ scopes:
       signatures: unreviewed
     requirements: []
 dependencies:
+  - target: crates/bytes
+    constraint: ^1.11.1
+    usage: possible
+    source: https://index.crates.io/s2/n-/s2n-tls
+    basis: declared
+    phase: build
+  - target: crates/checkers
+    constraint: ^0.7
+    usage: possible
+    source: https://index.crates.io/s2/n-/s2n-tls
+    basis: declared
+    phase: build
   - target: crates/errno
     constraint: ^0.3
     usage: runtime
     source: https://index.crates.io/s2/n-/s2n-tls
     basis: declared
+    phase: runtime
+  - target: crates/foreign-types
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/s2/n-/s2n-tls
+    basis: declared
+    phase: build
+  - target: crates/futures-test
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/s2/n-/s2n-tls
+    basis: declared
+    phase: build
   - target: crates/hex
     constraint: ^0.4
     usage: runtime
     source: https://index.crates.io/s2/n-/s2n-tls
     basis: declared
+    phase: runtime
   - target: crates/libc
     constraint: ^0.2.121
     usage: runtime
     source: https://index.crates.io/s2/n-/s2n-tls
     basis: declared
+    phase: runtime
+  - target: crates/openssl
+    constraint: ^0.10
+    usage: possible
+    source: https://index.crates.io/s2/n-/s2n-tls
+    basis: declared
+    phase: build
+  - target: crates/openssl-sys
+    constraint: ^0.9
+    usage: possible
+    source: https://index.crates.io/s2/n-/s2n-tls
+    basis: declared
+    phase: build
   - target: crates/pin-project-lite
     constraint: ^0.2
     usage: runtime
     source: https://index.crates.io/s2/n-/s2n-tls
     basis: declared
+    phase: runtime
   - target: crates/s2n-tls-sys
-    constraint: =0.3.49
+    constraint: =0.3.50
     usage: runtime
     source: https://index.crates.io/s2/n-/s2n-tls
     basis: declared
+    phase: runtime
+  - target: crates/temp-env
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/s2/n-/s2n-tls
+    basis: declared
+    phase: build
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.

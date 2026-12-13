@@ -39,37 +39,37 @@ dependencies:
   - target: npm/@babel/code-frame
     constraint: ^8.1.5
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Ftraverse/8.1.6
+    source: https://registry.npmjs.org/%40babel%2Ftraverse/8.1.7
     basis: declared
   - target: npm/@babel/generator
-    constraint: ^8.1.5
+    constraint: ^8.1.7
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Ftraverse/8.1.6
+    source: https://registry.npmjs.org/%40babel%2Ftraverse/8.1.7
     basis: declared
   - target: npm/@babel/helper-globals
-    constraint: ^8.1.5
+    constraint: ^8.1.7
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Ftraverse/8.1.6
+    source: https://registry.npmjs.org/%40babel%2Ftraverse/8.1.7
     basis: declared
   - target: npm/@babel/parser
-    constraint: ^8.1.6
+    constraint: ^8.1.7
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Ftraverse/8.1.6
+    source: https://registry.npmjs.org/%40babel%2Ftraverse/8.1.7
     basis: declared
   - target: npm/@babel/template
     constraint: ^8.1.5
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Ftraverse/8.1.6
+    source: https://registry.npmjs.org/%40babel%2Ftraverse/8.1.7
     basis: declared
   - target: npm/@babel/types
     constraint: ^8.1.6
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Ftraverse/8.1.6
+    source: https://registry.npmjs.org/%40babel%2Ftraverse/8.1.7
     basis: declared
   - target: npm/obug
     constraint: ^3.0.0
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Ftraverse/8.1.6
+    source: https://registry.npmjs.org/%40babel%2Ftraverse/8.1.7
     basis: declared
 ---
 

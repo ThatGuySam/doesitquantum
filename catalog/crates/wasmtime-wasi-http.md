@@ -46,6 +46,168 @@ last_verified: 2026-12-11
 confidence: primary
 upstream_url: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v51.0.1/crates/wasi-http/src/default_send_request.rs
 dependencies:
+  - target: crates/async-trait
+    constraint: ^0.1.89
+    usage: runtime
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: runtime
+  - target: crates/base64
+    constraint: ^0.22.1
+    usage: possible
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: build
+  - target: crates/bytes
+    constraint: ^1.11.1
+    usage: runtime
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: runtime
+  - target: crates/criterion
+    constraint: ^0.8.2
+    usage: possible
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: build
+  - target: crates/env_logger
+    constraint: ^0.11.5
+    usage: possible
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: build
+  - target: crates/flate2
+    constraint: ^1.1.4
+    usage: possible
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: build
+  - target: crates/futures
+    constraint: ^0.3.31
+    usage: runtime
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: both
+  - target: crates/http
+    constraint: ^1.5.0
+    usage: runtime
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: runtime
+  - target: crates/http-body
+    constraint: ^1.0.1
+    usage: runtime
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: runtime
+  - target: crates/http-body-util
+    constraint: ^0.1.3
+    usage: runtime
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: runtime
+  - target: crates/hyper
+    constraint: ^1.12.0
+    usage: runtime
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: runtime
+  - target: crates/pin-project-lite
+    constraint: ^0.2.14
+    usage: runtime
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: runtime
+  - target: crates/rustix
+    constraint: ^1.1.4
+    usage: runtime
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: runtime
+  - target: crates/rustls
+    constraint: ^0.23.45
+    usage: possible
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: runtime
+  - target: crates/sha2
+    constraint: ^0.10.2
+    usage: possible
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: build
+  - target: crates/tempfile
+    constraint: ^3.27.0
+    usage: possible
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: build
+  - target: crates/test-log
+    constraint: ^0.2.18
+    usage: possible
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: build
+  - target: crates/tokio
+    constraint: ^1.51.6
+    usage: runtime
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: both
+  - target: crates/tokio-rustls
+    constraint: ^0.26.4
+    usage: possible
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: runtime
+  - target: crates/tokio-util
+    constraint: ^0.7.16
+    usage: possible
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: runtime
+  - target: crates/tracing
+    constraint: ^0.1.41
+    usage: runtime
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: runtime
+  - target: crates/tracing-subscriber
+    constraint: ^0.3.20
+    usage: possible
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: build
+  - target: crates/wasm-compose
+    constraint: ^0.263.0
+    usage: possible
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: build
+  - target: crates/wasmtime
+    constraint: ^51.0.1
+    usage: runtime
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: both
+  - target: crates/wasmtime-wasi
+    constraint: ^51.0.1
+    usage: runtime
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: runtime
+  - target: crates/wasmtime-wasi-io
+    constraint: ^51.0.1
+    usage: runtime
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: runtime
+  - target: crates/webpki-roots
+    constraint: ^1.0.11
+    usage: possible
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: runtime
   - target: tool/tokio-rustls-ring
     constraint: 0.26.4 with ring for the v51.0.1 default HTTPS sender
     usage: possible

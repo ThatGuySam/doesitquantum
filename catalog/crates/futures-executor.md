@@ -41,16 +41,19 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/fu/tu/futures-executor
     basis: declared
+    phase: runtime
   - target: crates/futures-task
     constraint: ^0.3.34
     usage: runtime
     source: https://index.crates.io/fu/tu/futures-executor
     basis: declared
+    phase: runtime
   - target: crates/futures-util
     constraint: ^0.3.34
     usage: runtime
     source: https://index.crates.io/fu/tu/futures-executor
     basis: declared
+    phase: runtime
 ---
 
 Executors for running futures in-process; no I/O of its own.

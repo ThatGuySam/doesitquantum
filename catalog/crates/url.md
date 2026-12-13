@@ -13,31 +13,54 @@ applicability:
 aliases: []
 registry: crates/url
 dependencies:
+  - target: crates/bencher
+    constraint: ^0.1
+    usage: possible
+    source: https://index.crates.io/3/u/url
+    basis: declared
+    phase: build
   - target: crates/form_urlencoded
     constraint: ^1.2.3
     usage: runtime
     source: https://index.crates.io/3/u/url
     basis: declared
+    phase: runtime
   - target: crates/idna
     constraint: ^1.1.0
     usage: runtime
     source: https://index.crates.io/3/u/url
     basis: declared
+    phase: runtime
   - target: crates/percent-encoding
     constraint: ^2.3.2
     usage: runtime
     source: https://index.crates.io/3/u/url
     basis: declared
+    phase: runtime
   - target: crates/serde
     constraint: ^1.0
     usage: possible
     source: https://index.crates.io/3/u/url
     basis: declared
+    phase: both
   - target: crates/serde_derive
     constraint: ^1.0
     usage: possible
     source: https://index.crates.io/3/u/url
     basis: declared
+    phase: both
+  - target: crates/serde_json
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/3/u/url
+    basis: declared
+    phase: build
+  - target: crates/wasm-bindgen-test
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/3/u/url
+    basis: declared
+    phase: build
 id: "url"
 name: "url"
 kind: "package"

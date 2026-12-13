@@ -171,7 +171,7 @@ dependencies:
   - target: rubygems/connection_pool
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/redis-client/versions/0.31.0.json
+    source: https://rubygems.org/api/v2/rubygems/redis-client/versions/0.32.0.json
     basis: declared
 ---
 

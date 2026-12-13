@@ -43,32 +43,32 @@ dependencies:
   - target: pypi/google-api-core
     constraint: <3.0.0,>=2.28.0
     usage: runtime
-    source: https://pypi.org/pypi/google-cloud-core/2.9.0/json
+    source: https://pypi.org/pypi/google-cloud-core/2.9.1/json
     basis: declared
   - target: pypi/google-auth
     constraint: "!=2.24.0,!=2.25.0,<3.0.0,>=2.14.1"
     usage: runtime
-    source: https://pypi.org/pypi/google-cloud-core/2.9.0/json
+    source: https://pypi.org/pypi/google-cloud-core/2.9.1/json
     basis: declared
   - target: pypi/grpcio
     constraint: <2.0.0,>=1.59.0; extra == "grpc"
     usage: possible
-    source: https://pypi.org/pypi/google-cloud-core/2.9.0/json
+    source: https://pypi.org/pypi/google-cloud-core/2.9.1/json
     basis: declared
   - target: pypi/grpcio
     constraint: <2.0.0,>=1.75.1; python_version >= "3.14" and extra == "grpc"
     usage: possible
-    source: https://pypi.org/pypi/google-cloud-core/2.9.0/json
+    source: https://pypi.org/pypi/google-cloud-core/2.9.1/json
     basis: declared
   - target: pypi/grpcio-status
     constraint: <2.0.0,>=1.59.0; extra == "grpc"
     usage: possible
-    source: https://pypi.org/pypi/google-cloud-core/2.9.0/json
+    source: https://pypi.org/pypi/google-cloud-core/2.9.1/json
     basis: declared
   - target: pypi/grpcio-status
     constraint: <2.0.0,>=1.75.1; python_version >= "3.14" and extra == "grpc"
     usage: possible
-    source: https://pypi.org/pypi/google-cloud-core/2.9.0/json
+    source: https://pypi.org/pypi/google-cloud-core/2.9.1/json
     basis: declared
 ---
 

@@ -51,6 +51,26 @@ dependencies:
     usage: possible
     phase: runtime
     source: https://registry.npmjs.org/@aws-sdk/signature-v4-multi-region/-/signature-v4-multi-region-3.996.53.tgz
+  - target: npm/@aws-sdk/types
+    constraint: ^3.975.2
+    usage: runtime
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.53
+    basis: declared
+  - target: npm/@smithy/signature-v4
+    constraint: ^5.7.6
+    usage: runtime
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.53
+    basis: declared
+  - target: npm/@smithy/types
+    constraint: ^4.21.0
+    usage: runtime
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.53
+    basis: declared
+  - target: npm/tslib
+    constraint: ^2.6.2
+    usage: runtime
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.53
+    basis: declared
 ---
 
 The multi-region presigner uses the optional AWS CRT signer for an all-region SigV4a request.

@@ -13,11 +13,42 @@ applicability:
 aliases: []
 registry: crates/proc-macro2
 dependencies:
+  - target: crates/flate2
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/pr/oc/proc-macro2
+    basis: declared
+    phase: build
+  - target: crates/quote
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/pr/oc/proc-macro2
+    basis: declared
+    phase: build
+  - target: crates/rayon
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/pr/oc/proc-macro2
+    basis: declared
+    phase: build
+  - target: crates/rustversion
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/pr/oc/proc-macro2
+    basis: declared
+    phase: build
+  - target: crates/tar
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/pr/oc/proc-macro2
+    basis: declared
+    phase: build
   - target: crates/unicode-ident
     constraint: ^1.0
     usage: runtime
     source: https://index.crates.io/pr/oc/proc-macro2
     basis: declared
+    phase: runtime
 id: "proc-macro2"
 name: "proc-macro2"
 kind: "package"

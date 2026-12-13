@@ -36,11 +36,30 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/toml-rs/toml
 dependencies:
+  - target: crates/serde
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/se/rd/serde_spanned
+    basis: declared
+    phase: build
+  - target: crates/serde-untagged
+    constraint: ^0.1
+    usage: possible
+    source: https://index.crates.io/se/rd/serde_spanned
+    basis: declared
+    phase: build
   - target: crates/serde_core
     constraint: ^1.0.228
     usage: possible
     source: https://index.crates.io/se/rd/serde_spanned
     basis: declared
+    phase: runtime
+  - target: crates/serde_derive
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/se/rd/serde_spanned
+    basis: declared
+    phase: build
 ---
 
 Serde-compatible spanned value wrapper; pure data structure.

@@ -36,11 +36,24 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/rust-bakery/nom
 dependencies:
+  - target: crates/doc-comment
+    constraint: ^0.3
+    usage: possible
+    source: https://index.crates.io/3/n/nom
+    basis: declared
+    phase: build
   - target: crates/memchr
     constraint: ^2.3
     usage: runtime
     source: https://index.crates.io/3/n/nom
     basis: declared
+    phase: runtime
+  - target: crates/proptest
+    constraint: =1.0.0
+    usage: possible
+    source: https://index.crates.io/3/n/nom
+    basis: declared
+    phase: build
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

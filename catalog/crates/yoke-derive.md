@@ -41,21 +41,25 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/yo/ke/yoke-derive
     basis: declared
+    phase: runtime
   - target: crates/quote
     constraint: ^1.0.44
     usage: runtime
     source: https://index.crates.io/yo/ke/yoke-derive
     basis: declared
+    phase: runtime
   - target: crates/syn
     constraint: ^3.0
     usage: runtime
     source: https://index.crates.io/yo/ke/yoke-derive
     basis: declared
+    phase: runtime
   - target: crates/synstructure
     constraint: ^0.14.0
     usage: runtime
     source: https://index.crates.io/yo/ke/yoke-derive
     basis: declared
+    phase: runtime
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

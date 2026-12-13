@@ -35,7 +35,13 @@ summary: Compile-time macro for conditional compilation by rustc version; build-
 last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/dtolnay/rustversion
-dependencies: []
+dependencies:
+  - target: crates/trybuild
+    constraint: ^1.0.49
+    usage: possible
+    source: https://index.crates.io/ru/st/rustversion
+    basis: declared
+    phase: build
 ---
 
 Compile-time macro for conditional compilation by rustc version; build-time only.

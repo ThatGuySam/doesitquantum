@@ -18,16 +18,25 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/sh/a2/sha2
     basis: declared
+    phase: runtime
   - target: crates/cpufeatures
     constraint: ^0.3
     usage: possible
     source: https://index.crates.io/sh/a2/sha2
     basis: declared
+    phase: runtime
   - target: crates/digest
     constraint: ^0.11
     usage: runtime
     source: https://index.crates.io/sh/a2/sha2
     basis: declared
+    phase: both
+  - target: crates/hex-literal
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/sh/a2/sha2
+    basis: declared
+    phase: build
 id: "sha2"
 name: "sha2"
 kind: "package"
