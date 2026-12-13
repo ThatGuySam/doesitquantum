@@ -22,7 +22,7 @@ key_exchange:
   status: pq-opt-in
   since_version: 0.11.0 (final ML-KEM)
   algorithm: ML-KEM
-  note: Select the KEM through the API; 0.11.0 updated ML-KEM to FIPS 203 and retained pre-standard Kyber.
+  note: Version 0.11.0 updated ML-KEM to FIPS 203 and retained pre-standard Kyber. Open Quantum Safe describes liboqs as a research and prototyping library. Its separate oqs-provider prototype integrates hybrid exchange with TLS 1.3.
   sources:
     - url: https://github.com/open-quantum-safe/liboqs/blob/0.17.0/README.md
       title: liboqs README (0.17.0)
@@ -34,11 +34,21 @@ key_exchange:
       published: 2024-09-27
       accessed: 2026-12-09
       quote: This release updates ML-KEM implementations to their [final FIPS 203]
+    - url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs/0.17.0/README.md"
+      title: "liboqs 0.17.0 security limitations"
+      published: null
+      accessed: "2026-12-13"
+      quote: "This library is meant to help with research and prototyping."
+    - url: "https://github.com/open-quantum-safe/liboqs/releases/tag/0.17.0"
+      title: "liboqs 0.17.0 protocol integrations"
+      published: null
+      accessed: "2026-12-13"
+      quote: "oqs-provider: A standalone prototype OpenSSL 3 provider enabling liboqs-based quantum-safe and hybrid key authentication and exchange for TLS 1.3"
 signatures:
   status: pq-opt-in
   since_version: 0.12.0 (final ML-DSA)
   algorithm: ML-DSA, SLH-DSA
-  note: Select the signature through the API; 0.12.0 updated ML-DSA to FIPS 204.
+  note: Version 0.12.0 updated ML-DSA to FIPS 204. Version 0.15.0 integrated SLH-DSA. Callers select the signature algorithm through the API.
   sources:
     - url: https://github.com/open-quantum-safe/liboqs/blob/0.17.0/README.md
       title: liboqs README (0.17.0)
@@ -50,8 +60,13 @@ signatures:
       published: 2024-12-10
       accessed: 2026-12-09
       quote: This release updates the ML-DSA implementation to the [final FIPS 204]
+    - url: "https://github.com/open-quantum-safe/liboqs/releases/tag/0.15.0"
+      title: "liboqs 0.15.0 release notes"
+      published: null
+      accessed: "2026-12-13"
+      quote: "Integrated SLH-DSA implementation from pq-code-package/slhdsa-c"
 summary: "Choose the algorithm and check the integration that puts it on the wire."
-last_verified: "2026-12-09"
+last_verified: "2026-12-13"
 confidence: "primary"
 headline_scope: primitive-api
 scope_sources:
