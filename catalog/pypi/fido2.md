@@ -34,15 +34,20 @@ signatures:
   status: "pq-default"
   since_version: "2.2.1"
   algorithm: "ML-DSA-44, ML-DSA-65 and ML-DSA-87"
-  note: "The supported COSE algorithm list includes these with a compatible cryptography provider. The authenticator still chooses a supported credential type."
+  note: "In 2.3.0 the default server registration list includes ML-DSA when the cryptography backend supports it. The authenticator still chooses a supported credential type."
   sources:
     - url: "https://raw.githubusercontent.com/Yubico/python-fido2/2.2.1/fido2/cose.py"
       title: "raw.githubusercontent.com · cose.py"
       published: null
       accessed: "2026-12-03"
       quote: "algs.extend([MLDSA44, MLDSA65, MLDSA87])"
+    - url: https://raw.githubusercontent.com/Yubico/python-fido2/2.3.0/fido2/server.py
+      title: Yubico FIDO2 2.3.0 server registration defaults
+      published: null
+      accessed: 2026-12-14
+      quote: "ML-DSA algorithms are included when supported by the cryptography backend."
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
-last_verified: "2026-12-03"
+last_verified: "2026-12-14"
 confidence: "primary"
 headline_scope: webauthn
 scope_sources:
@@ -59,11 +64,17 @@ scope_sources:
     quote: algs.extend([MLDSA44, MLDSA65, MLDSA87])
     id: signatures-1
   - id: registry-1
-    url: https://pypi.org/pypi/fido2/2.2.1/json
-    title: fido2 2.2.1 registry dependency declaration
-    quote: cryptography!=35,<52,>=2.6
+    url: https://pypi.org/pypi/fido2/2.3.0/json
+    title: fido2 2.3.0 registry dependency declaration
+    quote: cryptography<54,>=40
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-14'
+  - url: https://raw.githubusercontent.com/Yubico/python-fido2/2.3.0/fido2/server.py
+    title: Yubico FIDO2 2.3.0 server registration defaults
+    published: null
+    accessed: 2026-12-14
+    quote: "ML-DSA algorithms are included when supported by the cryptography backend."
+    id: server-defaults
 scopes:
   - id: webauthn
     label: FIDO2 relying-party verification
@@ -81,12 +92,13 @@ scopes:
       - role: server
         capability: signatures
         status: pq-default
-        note: The supported COSE algorithm list includes these with a compatible cryptography provider. The authenticator still chooses a supported credential type.
+        note: In 2.3.0 the default server registration list includes ML-DSA when the cryptography backend supports it. The authenticator still chooses a supported credential type.
         basis: primary
         since_version: 2.2.1
         algorithm: ML-DSA-44, ML-DSA-65 and ML-DSA-87
         source_refs:
           - signatures-1
+          - server-defaults
     dependency_review:
       key_exchange: unreviewed
       signatures: partial
@@ -96,7 +108,7 @@ scopes:
         capability: signatures
         group: cryptography
         target: pypi/cryptography
-        version_constraint: cryptography!=35,<52,>=2.6
+        version_constraint: cryptography<54,>=40
         applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
         feature: Public-key credential verification provider
         source_refs:
@@ -104,7 +116,7 @@ scopes:
         selection: selected
         evaluation:
           status: unresolved
-          note: The 2.2.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
+          note: The 2.3.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
 dependencies:
   - target: pypi/cryptography
     constraint: <54,>=40
