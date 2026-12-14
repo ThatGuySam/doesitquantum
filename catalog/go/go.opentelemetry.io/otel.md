@@ -88,7 +88,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "OpenTelemetry Go API and SDK"
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: "2026-12-14"
 confidence: "primary"
 scope_sources:
   - id: trace-provider-1
