@@ -32,9 +32,9 @@ signatures:
   note: ""
   sources: []
 summary: The package uploads and downloads data from Hugging Face Xet storage over HTTPS.
-last_verified: 2026-12-09
+last_verified: 2026-12-14
 confidence: unverified
-upstream_url: https://github.com/huggingface/xet-core.git
+upstream_url: https://github.com/huggingface/xet-core
 dependencies:
   - target: pypi/pytest
     constraint: ; extra == "tests"
@@ -43,11 +43,17 @@ dependencies:
     basis: declared
 scope_sources:
   - id: trace-provider-1
-    url: https://raw.githubusercontent.com/huggingface/xet-core/main/xet_client/Cargo.toml
+    url: https://raw.githubusercontent.com/huggingface/xet-core/v1.8.2/xet_client/Cargo.toml
     title: Hugging Face Xet HTTP transport
     published: null
-    accessed: 2026-12-10
+    accessed: 2026-12-14
     quote: rustls-tls = ["reqwest/rustls"]
+  - url: https://raw.githubusercontent.com/huggingface/xet-core/v1.8.2/xet_client/Cargo.toml
+    title: Xet client v1.8.2 default features
+    published: null
+    accessed: 2026-12-14
+    quote: "default = [\"rustls-tls\"]"
+    id: xet-client-default
 scopes:
   - id: catalog-assessment
     label: Existing catalog assessment
@@ -76,7 +82,7 @@ scopes:
     label: Hugging Face Xet HTTP transport
     operation: tls
     plane: data
-    applies_when: HTTPS object transfers via the Xet client compiled with the rustls-tls feature.
+    applies_when: HTTPS transfers through the Xet client with rustls-tls, its default Cargo feature in v1.8.2.
     roles:
       - client
     role_coverage: partial
@@ -93,10 +99,11 @@ scopes:
         group: transport
         target: crates/reqwest
         version_constraint: Reqwest version and rustls feature selected by the build
-        applies_when: HTTPS object transfers via the Xet client compiled with the rustls-tls feature.
+        applies_when: HTTPS transfers through the Xet client with rustls-tls, its default Cargo feature in v1.8.2.
         feature: Hugging Face Xet HTTP transport
         source_refs:
           - trace-provider-1
+          - xet-client-default
         selection: selected
         evaluation:
           status: unresolved
@@ -107,10 +114,11 @@ scopes:
         group: transport
         target: crates/reqwest
         version_constraint: Reqwest version and rustls feature selected by the build
-        applies_when: HTTPS object transfers via the Xet client compiled with the rustls-tls feature.
+        applies_when: HTTPS transfers through the Xet client with rustls-tls, its default Cargo feature in v1.8.2.
         feature: Hugging Face Xet HTTP transport
         source_refs:
           - trace-provider-1
+          - xet-client-default
         selection: selected
         evaluation:
           status: unresolved
