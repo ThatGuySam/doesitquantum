@@ -23,13 +23,28 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from Go net/http and crypto/tls."
+  note: "Outside FIPS mode the SDK’s default transport uses Go’s curve preferences, including X25519MLKEM768 from Go 1.24. The SDK sets separate curve preferences in FIPS mode."
   sources:
     - url: "https://github.com/aws/aws-sdk-go-v2"
       title: "aws/aws-sdk-go-v2 repository description"
       published: null
       accessed: "2026-12-03"
       quote: "AWS SDK for the Go programming language."
+    - url: https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html#pq-sdk-go
+      title: AWS SDK for Go hybrid TLS guidance
+      published: null
+      accessed: 2026-12-14
+      quote: "Golang supports and prefers PQ TLS as of v1.24"
+    - url: https://raw.githubusercontent.com/aws/aws-sdk-go-v2/v1.49.1/aws/transport/http/client.go
+      title: AWS SDK for Go v2 v1.49.1 default transport
+      published: null
+      accessed: 2026-12-14
+      quote: "Outside FIPS mode it returns nil so Go's own defaults apply,\n// preserving X25519 and the post-quantum X25519MLKEM768 hybrid."
+    - url: https://raw.githubusercontent.com/aws/aws-sdk-go-v2/v1.49.1/aws/transport/http/client.go
+      title: AWS SDK for Go v2 v1.49.1 FIPS transport
+      published: null
+      accessed: 2026-12-14
+      quote: "list applied to the default transport when the FIPS 140-3 module is active."
 signatures:
   status: "unknown"
   since_version: null
@@ -42,7 +57,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "AWS SDK for the Go programming language."
 summary: "Check Go net/http and crypto/tls for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-14"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -64,6 +79,24 @@ scope_sources:
     quote: a custom HTTP client whose transport specifies a tls.Config
     published: null
     accessed: '2026-12-03'
+  - url: https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html#pq-sdk-go
+    title: AWS SDK for Go hybrid TLS guidance
+    published: null
+    accessed: 2026-12-14
+    quote: "Golang supports and prefers PQ TLS as of v1.24"
+    id: aws-go-pq
+  - url: https://raw.githubusercontent.com/aws/aws-sdk-go-v2/v1.49.1/aws/transport/http/client.go
+    title: AWS SDK for Go v2 v1.49.1 default transport
+    published: null
+    accessed: 2026-12-14
+    quote: "Outside FIPS mode it returns nil so Go's own defaults apply,\n// preserving X25519 and the post-quantum X25519MLKEM768 hybrid."
+    id: aws-go-curves
+  - url: https://raw.githubusercontent.com/aws/aws-sdk-go-v2/v1.49.1/aws/transport/http/client.go
+    title: AWS SDK for Go v2 v1.49.1 FIPS transport
+    published: null
+    accessed: 2026-12-14
+    quote: "list applied to the default transport when the FIPS 140-3 module is active."
+    id: aws-go-fips
 scopes:
   - id: tls
     label: AWS SDK Go v2 outbound HTTPS
@@ -81,9 +114,12 @@ scopes:
       - role: client
         capability: key_exchange
         status: unknown
-        note: Inherits from Go net/http and crypto/tls.
+        note: Outside FIPS mode the SDK’s default transport uses Go’s curve preferences, including X25519MLKEM768 from Go 1.24. The SDK sets separate curve preferences in FIPS mode.
         source_refs:
           - key-exchange-1
+          - aws-go-fips
+          - aws-go-curves
+          - aws-go-pq
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
