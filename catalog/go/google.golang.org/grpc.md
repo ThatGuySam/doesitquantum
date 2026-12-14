@@ -21,9 +21,10 @@ parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: null
   algorithm: "X25519MLKEM768"
-  note: "Configure gRPC TLS credentials. With Go 1.24 or later, the default crypto/tls groups include the hybrid unless they have been overridden."
+  note: "Configure gRPC TLS credentials. Go 1.24 added X25519MLKEM768 to its default groups. Go 1.26 added SecP256r1MLKEM768 and SecP384r1MLKEM1024. The TLS configuration can override those defaults."
   sources:
     - url: "https://pkg.go.dev/google.golang.org/grpc/credentials"
       title: "gRPC Go transport credentials"
@@ -35,19 +36,29 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "From Go 1.24, the default includes the [X25519MLKEM768] hybrid"
+    - url: https://go.dev/doc/go1.26
+      title: Go 1.26 release notes on TLS defaults
+      published: null
+      accessed: 2026-12-14
+      quote: "The hybrid SecP256r1MLKEM768 and SecP384r1MLKEM1024 post-quantum key\nexchanges are now enabled by default."
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "The configured Go TLS credentials and peer determine the authentication scheme."
+  note: "Go 1.27 supports ML-DSA signatures in TLS 1.3. The configured Go TLS credentials and peer determine the authentication scheme."
   sources:
     - url: "https://pkg.go.dev/google.golang.org/grpc/credentials"
       title: "gRPC Go transport credentials"
       published: null
       accessed: "2026-12-03"
       quote: "NewTLS uses c to construct a TransportCredentials based on TLS."
+    - url: https://go.dev/doc/go1.27
+      title: Go 1.27 release notes on TLS signatures
+      published: null
+      accessed: 2026-12-14
+      quote: "crypto/tls now supports ML-DSA signatures in TLS 1.3"
 summary: "Check Go crypto/tls or configured transport credentials for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-14"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -75,6 +86,12 @@ scope_sources:
     quote: NewTLS uses c to construct a TransportCredentials based on TLS.
     published: null
     accessed: '2026-12-03'
+  - url: https://go.dev/doc/go1.26
+    title: Go 1.26 release notes on TLS defaults
+    published: null
+    accessed: 2026-12-14
+    quote: "The hybrid SecP256r1MLKEM768 and SecP384r1MLKEM1024 post-quantum key\nexchanges are now enabled by default."
+    id: go-126-groups
 scopes:
   - id: tls
     label: gRPC with Go TLS credentials
@@ -94,23 +111,25 @@ scopes:
       - role: client
         capability: key_exchange
         status: pq-opt-in
-        note: Configure gRPC TLS credentials. With Go 1.24 or later, the default crypto/tls groups include the hybrid unless they have been overridden.
+        note: Configure gRPC TLS credentials. Go 1.24 added X25519MLKEM768 to its default groups. Go 1.26 added SecP256r1MLKEM768 and SecP384r1MLKEM1024. The TLS configuration can override those defaults.
         basis: primary
         since_version: null
         algorithm: X25519MLKEM768
         source_refs:
           - key-exchange-1
           - key-exchange-2
+          - go-126-groups
       - role: server
         capability: key_exchange
         status: pq-opt-in
-        note: Configure gRPC TLS credentials. With Go 1.24 or later, the default crypto/tls groups include the hybrid unless they have been overridden.
+        note: Configure gRPC TLS credentials. Go 1.24 added X25519MLKEM768 to its default groups. Go 1.26 added SecP256r1MLKEM768 and SecP384r1MLKEM1024. The TLS configuration can override those defaults.
         basis: primary
         since_version: null
         algorithm: X25519MLKEM768
         source_refs:
           - key-exchange-1
           - key-exchange-2
+          - go-126-groups
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
