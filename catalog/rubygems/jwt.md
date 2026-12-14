@@ -40,25 +40,30 @@ signatures:
   status: not-pq
   since_version: null
   algorithm: RSA, ECDSA
-  note: JWT supports classical RSA and ECDSA signing for the corresponding configured algorithms.
+  note: JWT 3.4.0 lists RSA and ECDSA signing. The development README also lists ML-DSA. This rating covers the published gem.
   sources:
-    - url: https://raw.githubusercontent.com/jwt/ruby-jwt/main/README.md
+    - url: https://raw.githubusercontent.com/jwt/ruby-jwt/v3.4.0/README.md
       title: raw.githubusercontent.com · README.md
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-14
       quote: RS256 - RSA using SHA-256 hash algorithm
-    - url: https://raw.githubusercontent.com/jwt/ruby-jwt/main/README.md
-      title: Upstream signature implementation
+    - url: https://raw.githubusercontent.com/jwt/ruby-jwt/v3.4.0/README.md
+      title: JWT 3.4.0 native algorithms
       published: null
-      accessed: 2026-12-10
-      quote: RS256 - RSA using SHA-256 hash algorithm
-    - url: https://raw.githubusercontent.com/jwt/ruby-jwt/main/README.md
+      accessed: 2026-12-14
+      quote: The jwt gem natively supports the NONE, HMAC, RSASSA, ECDSA and RSASSA-PSS algorithms via the openssl library.
+    - url: https://raw.githubusercontent.com/jwt/ruby-jwt/v3.4.0/README.md
       title: JWT ECDSA options
       published: null
-      accessed: 2026-12-10
+      accessed: 2026-12-14
       quote: ES256 - ECDSA using P-256 and SHA-256
+    - url: https://raw.githubusercontent.com/jwt/ruby-jwt/main/README.md
+      title: JWT development README on main
+      published: null
+      accessed: 2026-12-14
+      quote: "RSASSA-PSS, and ML-DSA algorithms via the openssl library."
 summary: "Check JWS signing and verification where this dependency is used."
-last_verified: "2026-12-06"
+last_verified: "2026-12-14"
 confidence: "primary"
 headline_scope: token-signing
 scope_sources:
@@ -68,10 +73,10 @@ scope_sources:
     accessed: '2026-12-03'
     quote: A pure ruby implementation of the RFC 7519 OAuth JSON Web Token (JWT) standard.
     id: key-exchange-1
-  - url: https://raw.githubusercontent.com/jwt/ruby-jwt/main/README.md
+  - url: https://raw.githubusercontent.com/jwt/ruby-jwt/v3.4.0/README.md
     title: raw.githubusercontent.com · README.md
     published: null
-    accessed: '2026-12-03'
+    accessed: 2026-12-14
     quote: RS256 - RSA using SHA-256 hash algorithm
     id: signatures-1
   - id: release-3-4-0
