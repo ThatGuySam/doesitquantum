@@ -48,7 +48,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "[mirror] Go text processing support"
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-06"
+last_verified: "2026-12-14"
 confidence: "primary"
 ---
 
