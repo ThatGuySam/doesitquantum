@@ -33,17 +33,23 @@ key_exchange:
       quote: ECDH-ES
 signatures:
   status: pq-opt-in
+  requires: [api-call]
   since_version: v4.1.8
   algorithm: ML-DSA
-  note: Select an ML-DSA JWS algorithm on a compatible Go runtime.
+  note: Select an ML-DSA JWS algorithm with a compatible key and Go 1.27 or later.
   sources:
     - url: https://github.com/go-jose/go-jose/releases/tag/v4.1.8
       title: go-jose/go-jose v4.1.8 release notes
       published: 2026-11-02
       accessed: 2026-12-03
       quote: ML-DSA support
+    - url: https://raw.githubusercontent.com/go-jose/go-jose/v4.1.9/shared.go
+      title: go-jose v4.1.9 signature algorithms
+      published: null
+      accessed: 2026-12-14
+      quote: "ML-DSA-44 (FIPS 204, RFC 9964), requires Go 1.27 or later"
 summary: go-jose v4.1.8+ supports opt-in ML-DSA JWS signatures with compatible keys and Go runtime. Its documented JWE key management remains classical or symmetric. Select and verify the token algorithm explicitly.
-last_verified: 2026-12-03
+last_verified: 2026-12-14
 confidence: primary
 headline_scope: file-encryption
 scope_sources:
@@ -59,6 +65,12 @@ scope_sources:
     accessed: 2026-12-03
     quote: ML-DSA support
     id: signatures-1
+  - url: https://raw.githubusercontent.com/go-jose/go-jose/v4.1.9/shared.go
+    title: go-jose v4.1.9 signature algorithms
+    published: null
+    accessed: 2026-12-14
+    quote: "ML-DSA-44 (FIPS 204, RFC 9964), requires Go 1.27 or later"
+    id: mldsa-go-version
 scopes:
   - id: file-encryption
     label: Local JOSE encryption and signatures
@@ -84,12 +96,13 @@ scopes:
       - role: local
         capability: signatures
         status: pq-opt-in
-        note: Select an ML-DSA JWS algorithm on a compatible Go runtime.
+        note: Select an ML-DSA JWS algorithm with a compatible key and Go 1.27 or later.
         basis: primary
         since_version: v4.1.8
         algorithm: ML-DSA
         source_refs:
           - signatures-1
+          - mldsa-go-version
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
