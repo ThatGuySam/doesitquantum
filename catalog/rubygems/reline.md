@@ -37,9 +37,9 @@ confidence: unverified
 upstream_url: https://github.com/ruby/reline
 dependencies:
   - target: rubygems/io-console
-    constraint: ~> 0.5
+    constraint: ~> 0.9
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/reline/versions/0.7.0.json
+    source: https://rubygems.org/api/v2/rubygems/reline/versions/0.8.0.json
     basis: declared
 ---
 

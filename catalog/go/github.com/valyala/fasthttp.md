@@ -39,32 +39,32 @@ dependencies:
   - target: go/github.com/klauspost/compress
     constraint: v1.20.5
     usage: runtime
-    source: https://proxy.golang.org/github.com/valyala/fasthttp/@v/v1.82.0.mod
+    source: https://proxy.golang.org/github.com/valyala/fasthttp/@v/v1.83.0.mod
     basis: declared
   - target: go/github.com/molecule-man/go-brrr
     constraint: v1.3.2-0.20261101111244-7f3bd1ff320b
     usage: runtime
-    source: https://proxy.golang.org/github.com/valyala/fasthttp/@v/v1.82.0.mod
+    source: https://proxy.golang.org/github.com/valyala/fasthttp/@v/v1.83.0.mod
     basis: declared
   - target: go/github.com/valyala/bytebufferpool
     constraint: v1.0.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/valyala/fasthttp/@v/v1.82.0.mod
+    source: https://proxy.golang.org/github.com/valyala/fasthttp/@v/v1.83.0.mod
     basis: declared
   - target: go/golang.org/x/crypto
-    constraint: v0.59.0
+    constraint: v0.60.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/valyala/fasthttp/@v/v1.82.0.mod
+    source: https://proxy.golang.org/github.com/valyala/fasthttp/@v/v1.83.0.mod
     basis: declared
   - target: go/golang.org/x/net
     constraint: v0.63.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/valyala/fasthttp/@v/v1.82.0.mod
+    source: https://proxy.golang.org/github.com/valyala/fasthttp/@v/v1.83.0.mod
     basis: declared
   - target: go/golang.org/x/sys
-    constraint: v0.50.0
+    constraint: v0.51.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/valyala/fasthttp/@v/v1.82.0.mod
+    source: https://proxy.golang.org/github.com/valyala/fasthttp/@v/v1.83.0.mod
     basis: declared
 ---
 
