@@ -80,7 +80,7 @@ signatures:
       accessed: 2026-12-11
       quote: This module uses the OpenSSL library.
 summary: HTTPX2 2.18.1 obtains its default SSL context from HTTPCore2. Its post-quantum capabilities depend on the platform TLS provider and server.
-last_verified: "2026-12-06"
+last_verified: "2026-12-14"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
