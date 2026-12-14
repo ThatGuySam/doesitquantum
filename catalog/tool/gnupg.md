@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-opt-in"
   since_version: "2.5.0"
   algorithm: "hybrid Kyber / ML-KEM + ECC"
-  note: "2.5.0 introduced the pqc key-generation option; stable 2.5.24 supports RFC 9980 encryption in 9980 mode."
+  note: "GnuPG 2.5.0 introduced the pqc key-generation option. Version 2.5.24 supports RFC 9980 encryption in 9980 mode. Separately, gpgsm 2.5.25 supports ML-KEM+ECC encryption and decryption. GnuPG advises against production use of that gpgsm feature."
   sources:
     - url: "https://raw.githubusercontent.com/gpg/gnupg/master/NEWS"
       title: "raw.githubusercontent.com/gpg/gnupg/master/NEWS"
@@ -34,6 +34,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "In 9980 mode support PQC encryption using ML-KEM"
+    - url: https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/000518.html
+      title: GnuPG 2.5.25 release announcement for gpgsm
+      published: null
+      accessed: 2026-12-14
+      quote: "gpgsm: Support for ML-KEM+ECC en- and decryption. Obviously this\nis not well tested and should not yet be used for production."
 signatures:
   status: pq-opt-in
   since_version: 2.5.25 (gpgsm)
@@ -51,7 +56,7 @@ signatures:
       accessed: 2026-12-09
       quote: "case PUBKEY_ALGO_MLD87_448:"
 summary: GnuPG 2.5.24 supports opt-in ML-KEM OpenPGP encryption in RFC 9980 mode. Version 2.5.25 adds ML-DSA to gpgsm for S/MIME/CMS with matching keys and certificates. OpenPGP post-quantum signing remains unverified.
-last_verified: "2026-12-09"
+last_verified: "2026-12-14"
 confidence: "primary"
 statement_hosts:
   - "raw.githubusercontent.com/gpg"
@@ -115,7 +120,7 @@ scopes:
       - role: local
         capability: key_exchange
         status: pq-opt-in
-        note: 2.5.0 introduced the pqc key-generation option; stable 2.5.24 supports RFC 9980 encryption in 9980 mode.
+        note: GnuPG 2.5.0 introduced the pqc key-generation option. Version 2.5.24 supports RFC 9980 encryption in 9980 mode. Separately, gpgsm 2.5.25 supports ML-KEM+ECC encryption and decryption. GnuPG advises against production use of that gpgsm feature.
         basis: primary
         since_version: 2.5.0
         algorithm: hybrid Kyber / ML-KEM + ECC
