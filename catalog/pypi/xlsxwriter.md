@@ -2,9 +2,9 @@
 schema_version: 3
 description: A Python module for creating Excel XLSX files.
 description_source: https://pypi.org/pypi/xlsxwriter/json
-latest_known_version: 3.3.5
+latest_known_version: 3.3.6
 latest_known_version_source: https://pypi.org/pypi/xlsxwriter/json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-14
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

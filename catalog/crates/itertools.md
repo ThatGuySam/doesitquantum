@@ -2,9 +2,9 @@
 schema_version: 3
 description: Extra iterator adaptors, iterator methods, free functions, and macros.
 description_source: https://crates.io/api/v1/crates/itertools
-latest_known_version: 0.15.0
-latest_known_version_source: https://crates.io/api/v1/crates/itertools
-latest_known_version_checked: 2026-12-04
+latest_known_version: 0.16.0
+latest_known_version_source: https://index.crates.io/it/er/itertools
+latest_known_version_checked: 2026-12-14
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: Package swag contains a bunch of helper functions for go-openapi and go-swagger projects.
 description_source: https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=2
-latest_known_version: v0.29.3
+latest_known_version: v0.30.0
 latest_known_version_source: https://proxy.golang.org/github.com/go-openapi/swag/@latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-14
 status_changed: 2026-12-09
 applicability:
   value: applicable

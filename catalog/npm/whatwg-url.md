@@ -2,9 +2,9 @@
 schema_version: 3
 description: An implementation of the WHATWG URL Standard's URL API and parsing machinery.
 description_source: https://registry.npmjs.org/whatwg-url/latest
-latest_known_version: 17.3.1
+latest_known_version: 17.3.2
 latest_known_version_source: https://registry.npmjs.org/whatwg-url/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-14
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

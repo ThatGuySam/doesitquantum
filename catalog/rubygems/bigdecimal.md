@@ -2,9 +2,9 @@
 schema_version: 3
 description: This library provides arbitrary-precision decimal floating-point number class.
 description_source: https://rubygems.org/api/v1/gems/bigdecimal.json
-latest_known_version: 4.1.3
+latest_known_version: 4.1.4
 latest_known_version_source: https://rubygems.org/api/v1/gems/bigdecimal.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-14
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: Automatic cfg for Rust compiler features.
 description_source: https://crates.io/api/v1/crates/autocfg
-latest_known_version: 1.5.1
-latest_known_version_source: https://crates.io/api/v1/crates/autocfg
-latest_known_version_checked: 2026-12-04
+latest_known_version: 1.5.2
+latest_known_version_source: https://index.crates.io/au/to/autocfg
+latest_known_version_checked: 2026-12-14
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

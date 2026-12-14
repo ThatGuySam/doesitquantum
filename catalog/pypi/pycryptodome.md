@@ -2,9 +2,9 @@
 schema_version: 3
 description: PyCryptodome is a Python library for cryptographic operations.
 description_source: https://pypi.org/pypi/pycryptodome/json
-latest_known_version: 4.7.0
+latest_known_version: 4.8.0
 latest_known_version_source: https://pypi.org/pypi/pycryptodome/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-14
 status_changed: 2026-12-03
 applicability:
   value: applicable

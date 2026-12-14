@@ -2,9 +2,9 @@
 schema_version: 3
 description: Package strfmt contains custom string formats.
 description_source: https://pkg.go.dev/github.com/go-openapi/strfmt
-latest_known_version: v0.27.5
+latest_known_version: v0.28.0
 latest_known_version_source: https://proxy.golang.org/github.com/go-openapi/strfmt/@latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-14
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

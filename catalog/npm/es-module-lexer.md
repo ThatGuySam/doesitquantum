@@ -2,9 +2,9 @@
 schema_version: 3
 description: Lexes ES modules returning their import/export metadata.
 description_source: https://registry.npmjs.org/es-module-lexer/latest
-latest_known_version: 3.0.5
+latest_known_version: 3.0.6
 latest_known_version_source: https://registry.npmjs.org/es-module-lexer/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-14
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

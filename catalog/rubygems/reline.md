@@ -2,9 +2,9 @@
 schema_version: 3
 description: Alternative GNU Readline or Editline implementation by pure Ruby.
 description_source: https://rubygems.org/api/v1/gems/reline.json
-latest_known_version: 0.7.0
+latest_known_version: 0.8.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/reline.json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-14
 status_changed: 2026-12-09
 applicability:
   value: not-applicable
