@@ -11,7 +11,7 @@ key_exchange:
   status: not-pq
   since_version: null
   algorithm: ECDH
-  note: NIST IR 8547 identifies elliptic-curve Diffie–Hellman schemes as vulnerable to Shor’s algorithm.
+  note: NIST IR 8547 identifies elliptic-curve Diffie–Hellman schemes as vulnerable to Shor’s algorithm. NIST will deprecate ECDH after 2030 and disallow it under its standards after 2035.
   sources:
     - url: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=11
       title: NIST IR 8547, Transition to Post-Quantum Cryptography Standards
@@ -23,6 +23,16 @@ key_exchange:
       published: '2026-10-27'
       accessed: '2026-12-05'
       quote: vulnerable to Shor’s Algorithm
+    - url: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=24
+      title: NIST IR 8547, elliptic curve DH and MQV transition
+      published: '2026-10-27'
+      accessed: '2026-12-14'
+      quote: "Deprecated after 2030"
+    - url: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=24
+      title: NIST IR 8547, elliptic curve DH and MQV transition
+      published: '2026-10-27'
+      accessed: '2026-12-14'
+      quote: "Disallowed after 2035"
 signatures:
   status: not-applicable
   since_version: null
@@ -30,7 +40,7 @@ signatures:
   note: ''
   sources: []
 summary: This algorithm does not support post-quantum encryption.
-last_verified: '2026-12-09'
+last_verified: '2026-12-14'
 confidence: primary
 description: An elliptic-curve Diffie–Hellman method for establishing a shared secret.
 description_source: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=11
@@ -47,4 +57,4 @@ aliases: []
 
 This algorithm does not support post-quantum encryption.
 
-NIST IR 8547 identifies elliptic-curve Diffie–Hellman schemes as vulnerable to Shor’s algorithm.
+NIST IR 8547 identifies elliptic-curve Diffie–Hellman schemes as vulnerable to Shor’s algorithm. NIST will deprecate ECDH after 2030 and disallow it under its standards after 2035.
