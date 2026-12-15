@@ -209,7 +209,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [p256](catalog/crates/p256.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [p384](catalog/crates/p384.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [eclipse-temurin &#40;Docker image&#41;](catalog/docker-images/eclipse-temurin.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
-| [pycryptodome](catalog/pypi/pycryptodome.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
+| [pycryptodome](catalog/pypi/pycryptodome.md) | 🔶 | 🔶 | 🔶 | PyCryptodome 4.8.0 adds composite ML-DSA signatures and two… |
 | [ml-kem &#40;Rust crate&#41;](catalog/crates/ml-kem.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
 | [p521](catalog/crates/p521.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [rsa &#40;Rust crate&#41;](catalog/crates/rsa.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
