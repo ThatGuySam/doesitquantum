@@ -2,9 +2,9 @@
 schema_version: 3
 description: Package objx provides utilities for dealing with maps, slices, JSON and other data.
 description_source: https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=1
-latest_known_version: v0.8.0
+latest_known_version: v0.9.0
 latest_known_version_source: https://proxy.golang.org/github.com/stretchr/objx/@latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-15
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

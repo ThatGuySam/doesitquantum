@@ -2,9 +2,9 @@
 schema_version: 3
 description: Application-level tracing for Rust.
 description_source: https://crates.io/api/v1/crates/tracing
-latest_known_version: 0.1.44
-latest_known_version_source: https://crates.io/api/v1/crates/tracing
-latest_known_version_checked: 2026-12-04
+latest_known_version: 0.1.45
+latest_known_version_source: https://index.crates.io/tr/ac/tracing
+latest_known_version_checked: 2026-12-15
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

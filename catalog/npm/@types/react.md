@@ -2,9 +2,9 @@
 schema_version: 3
 description: TypeScript definitions for react.
 description_source: https://registry.npmjs.org/%40types%2Freact/latest
-latest_known_version: 19.3.3
+latest_known_version: 19.3.4
 latest_known_version_source: https://registry.npmjs.org/%40types%2Freact/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-15
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

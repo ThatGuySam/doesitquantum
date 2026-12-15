@@ -2,9 +2,9 @@
 schema_version: 3
 description: Status proto mapping for gRPC.
 description_source: https://pypi.org/pypi/grpcio-status/json
-latest_known_version: 1.86.0
+latest_known_version: 1.86.1
 latest_known_version_source: https://pypi.org/pypi/grpcio-status/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-15
 status_changed: 2026-12-04
 applicability:
   value: applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: ioredis is a Redis client library for Node.js.
 description_source: https://registry.npmjs.org/ioredis/latest
-latest_known_version: 6.1.1
+latest_known_version: 6.2.0
 latest_known_version_source: https://registry.npmjs.org/ioredis/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-15
 status_changed: 2026-12-11
 applicability:
   value: applicable

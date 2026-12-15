@@ -2,9 +2,9 @@
 schema_version: 3
 description: Tiny JavaScript tokenizer.
 description_source: https://registry.npmjs.org/js-tokens/latest
-latest_known_version: 10.0.2
+latest_known_version: 10.0.3
 latest_known_version_source: https://registry.npmjs.org/js-tokens/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-15
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

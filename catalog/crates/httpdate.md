@@ -2,9 +2,9 @@
 schema_version: 3
 description: HTTP date parsing and formatting.
 description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=3
-latest_known_version: 1.0.3
+latest_known_version: 1.0.4
 latest_known_version_source: https://index.crates.io/ht/tp/httpdate
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-15
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

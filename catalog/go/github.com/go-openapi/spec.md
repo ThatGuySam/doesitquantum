@@ -2,9 +2,9 @@
 schema_version: 3
 description: Package spec exposes an object model for OpenAPIv2 specifications (swagger).
 description_source: https://pkg.go.dev/github.com/go-openapi/spec@v1.0.3
-latest_known_version: v1.0.3
+latest_known_version: v1.0.4
 latest_known_version_source: https://proxy.golang.org/github.com/go-openapi/spec/@latest
-latest_known_version_checked: 2026-12-14
+latest_known_version_checked: 2026-12-15
 status_changed: 2026-12-09
 applicability:
   value: applicable

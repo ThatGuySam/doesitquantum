@@ -2,9 +2,9 @@
 schema_version: 3
 description: A client library for making HTTP requests from Ruby.
 description_source: https://rubygems.org/api/v1/gems/httpx.json
-latest_known_version: 1.9.4
+latest_known_version: 1.9.5
 latest_known_version_source: https://rubygems.org/api/v1/gems/httpx.json
-latest_known_version_checked: 2026-12-13
+latest_known_version_checked: 2026-12-15
 status_changed: 2026-12-03
 applicability:
   value: applicable

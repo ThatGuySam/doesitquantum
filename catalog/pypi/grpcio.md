@@ -2,9 +2,9 @@
 schema_version: 3
 description: HTTP/2-based RPC framework.
 description_source: https://pypi.org/pypi/grpcio/json
-latest_known_version: 1.86.0
+latest_known_version: 1.86.1
 latest_known_version_source: https://pypi.org/pypi/grpcio/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-15
 status_changed: 2026-12-11
 applicability:
   value: applicable

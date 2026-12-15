@@ -2,9 +2,9 @@
 schema_version: 3
 description: An Amazon S3 Transfer Manager.
 description_source: https://pypi.org/pypi/s3transfer/json
-latest_known_version: 0.19.3
+latest_known_version: 0.19.4
 latest_known_version_source: https://pypi.org/pypi/s3transfer/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-15
 status_changed: 2026-12-03
 applicability:
   value: applicable

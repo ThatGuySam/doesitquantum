@@ -2,9 +2,9 @@
 schema_version: 3
 description: Virtual Python Environment builder.
 description_source: https://pypi.org/pypi/virtualenv/json
-latest_known_version: 21.17.5
+latest_known_version: 21.18.1
 latest_known_version_source: https://pypi.org/pypi/virtualenv/json
-latest_known_version_checked: 2026-12-13
+latest_known_version_checked: 2026-12-15
 status_changed: 2026-12-09
 applicability:
   value: applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: Official AWS Ruby gem for Amazon Simple Queue Service (Amazon SQS).
 description_source: https://rubygems.org/api/v1/gems/aws-sdk-sqs.json
-latest_known_version: 1.132.0
+latest_known_version: 1.133.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/aws-sdk-sqs.json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-15
 status_changed: 2026-12-09
 applicability:
   value: applicable

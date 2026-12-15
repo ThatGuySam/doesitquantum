@@ -2,9 +2,9 @@
 schema_version: 3
 description: Python client for Redis database and key-value store.
 description_source: https://pypi.org/pypi/redis/json
-latest_known_version: 8.2.0
+latest_known_version: 8.2.1
 latest_known_version_source: https://pypi.org/pypi/redis/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-15
 status_changed: 2026-12-03
 applicability:
   value: applicable

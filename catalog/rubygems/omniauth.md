@@ -2,9 +2,9 @@
 schema_version: 3
 description: A generalized Rack framework for multiple-provider authentication.
 description_source: https://rubygems.org/api/v1/gems/omniauth.json
-latest_known_version: 2.4.2
+latest_known_version: 2.4.3
 latest_known_version_source: https://rubygems.org/api/v1/gems/omniauth.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-15
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

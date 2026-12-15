@@ -2,9 +2,9 @@
 schema_version: 3
 description: The AWS Common Runtime Node bindings expose native ECDSA P-256 signing for SigV4a.
 description_source: https://raw.githubusercontent.com/awslabs/aws-crt-nodejs/v1.33.5/lib/native/auth.ts
-latest_known_version: 1.33.5
-latest_known_version_source: https://registry.npmjs.org/aws-crt/1.33.5
-latest_known_version_checked: 2026-12-10
+latest_known_version: 1.33.6
+latest_known_version_source: https://registry.npmjs.org/aws-crt/latest
+latest_known_version_checked: 2026-12-15
 status_changed: 2026-12-10
 applicability:
   value: applicable

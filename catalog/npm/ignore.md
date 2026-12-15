@@ -2,9 +2,9 @@
 schema_version: 3
 description: Ignore is a manager and filter for .gitignore rules, the one used by eslint, gitbook and many others.
 description_source: https://registry.npmjs.org/ignore/latest
-latest_known_version: 7.0.17
+latest_known_version: 7.0.18
 latest_known_version_source: https://registry.npmjs.org/ignore/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-15
 status_changed: 2026-12-03
 applicability:
   value: not-applicable
