@@ -32,15 +32,15 @@ signatures:
   note: ""
   sources: []
 summary: Azure App Service Java Linux run. App Service selects a managed Linux image for the configured runtime route. Public Java registry examples cover only selected stacks. Default post-quantum TLS is undetermined for the workload.
-last_verified: 2026-12-10
+last_verified: 2026-12-15
 confidence: unverified
-upstream_url: https://learn.microsoft.com/en-us/azure/app-service/configure-language-java
+upstream_url: https://learn.microsoft.com/en-us/azure/app-service/configure-language-java-deploy-run
 dependencies:
   - target: runtime/java
     constraint: "*"
     usage: possible
     basis: inferred
-    source: https://learn.microsoft.com/en-us/azure/app-service/configure-language-java
+    source: https://learn.microsoft.com/en-us/azure/app-service/configure-language-java-deploy-run
 ---
 
 Azure App Service Java Linux run. App Service selects a managed Linux image for the configured runtime route. Public Java registry examples cover only selected stacks. Default post-quantum TLS is undetermined for the workload.
@@ -49,6 +49,8 @@ Image or stack `mcr.microsoft.com/azure-app-service/java:<stack version>`. Java 
 
 System crypto evidence. OpenSSL (hosted image package inventory unpublished).
 
+Microsoft’s [App Service Java guide](https://learn.microsoft.com/en-us/azure/app-service/configure-language-java-deploy-run), accessed 2026-12-15, states “The built-in Java images are based on the Alpine Linux operating system.”
+
 Platform entry [`cloud/azure-app-service`](https://doesitquantum.com/cloud/azure-app-service/).
 
-Sources [azure-java-app](https://learn.microsoft.com/en-us/azure/app-service/configure-language-java), [azure-appsvc-builtin](https://learn.microsoft.com/en-us/azure/app-service/quickstart-custom-container?pivots=platform-linux), [azure-patch](https://learn.microsoft.com/en-us/azure/app-service/overview-patch-os-runtime), [java-tls](https://docs.oracle.com/en/java/javase/25/security/java-secure-socket-extension-jsse-reference-guide.html).
+Sources [azure-java-app](https://learn.microsoft.com/en-us/azure/app-service/configure-language-java-deploy-run), [azure-appsvc-builtin](https://learn.microsoft.com/en-us/azure/app-service/quickstart-custom-container?pivots=platform-linux), [azure-patch](https://learn.microsoft.com/en-us/azure/app-service/overview-patch-os-runtime), [java-tls](https://docs.oracle.com/en/java/javase/25/security/java-secure-socket-extension-jsse-reference-guide.html).
