@@ -4590,3 +4590,4 @@
 {"date":"2026-12-15","type":"corrected","ecosystem":"go","id":"github.com/golang-jwt/jwt","summary":"Pin EdDSA evidence to v5.4.0 and distinguish ML-DSA on main.","source":"https://raw.githubusercontent.com/golang-jwt/jwt/v5.4.0/ed25519.go"}
 {"date":"2026-12-15","type":"corrected","ecosystem":"go","id":"github.com/go-sql-driver/mysql","summary":"Pin RSA-OAEP password encryption to v1.11.0.","source":"https://raw.githubusercontent.com/go-sql-driver/mysql/v1.11.0/auth_sha256.go"}
 {"date":"2026-12-15","type":"corrected","ecosystem":"rubygems","id":"signet","summary":"Pin JWT selection and Faraday requirements to 0.22.4.","source":"https://raw.githubusercontent.com/googleapis/signet/signet/v0.22.4/lib/signet/oauth_2/client.rb"}
+{"date":"2026-12-15","type":"corrected","ecosystem":"go","id":"github.com/jackc/pgx/v5","summary":"Document the default TLS fallback in v5.13.0.","source":"https://raw.githubusercontent.com/jackc/pgx/v5.13.0/pgconn/config.go"}
