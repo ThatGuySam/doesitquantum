@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: Azure App Service Oryx source build. App Service source build automation invokes Oryx when enabled. This public tag is the upstream reproduction image. The hosted worker digest is unpublished. Default post-quantum TLS is undetermined for the workload.
-last_verified: 2026-12-10
+last_verified: 2026-12-15
 confidence: unverified
 upstream_url: https://github.com/microsoft/Oryx
 dependencies:
@@ -56,6 +56,8 @@ Base OS. Debian flavor selected at build.
 
 System crypto evidence. OpenSSL (published recipe lacks installed package revision).
 
+Microsoft’s [App Service Python guide](https://learn.microsoft.com/en-us/azure/app-service/configure-language-python), accessed 2026-12-15, states “The App Service build system, called Oryx, performs the following steps when you deploy your app”
+
 Platform entry [`cloud/azure-app-service`](https://doesitquantum.com/cloud/azure-app-service/).
 
-Sources [azure-oryx](https://github.com/microsoft/Oryx), [azure-build-recipe](https://raw.githubusercontent.com/microsoft/Oryx/692121e3cb6a293df1827f1ef10580c86de1bcff/images/build/Dockerfiles/full.Dockerfile), [azure-python](https://learn.microsoft.com/en-us/azure/app-service/containers/how-to-configure-python), [azure-node](https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs), [azure-tag-build](https://mcr.microsoft.com/v2/oryx/build/tags/list).
+Sources [azure-oryx](https://github.com/microsoft/Oryx), [azure-build-recipe](https://raw.githubusercontent.com/microsoft/Oryx/692121e3cb6a293df1827f1ef10580c86de1bcff/images/build/Dockerfiles/full.Dockerfile), [azure-python](https://learn.microsoft.com/en-us/azure/app-service/configure-language-python), [azure-node](https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs), [azure-tag-build](https://mcr.microsoft.com/v2/oryx/build/tags/list).
