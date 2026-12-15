@@ -39,18 +39,18 @@ signatures:
   algorithm: null
   note: The bundled supported methods are classical or symmetric and PR 561 adds ML-DSA for Go 1.27 and later. The current v5.4.0 release predates that merge.
   sources:
-    - url: https://raw.githubusercontent.com/golang-jwt/jwt/v5.3.1/ed25519.go
-      title: raw.githubusercontent.com · ed25519.go
+    - url: https://raw.githubusercontent.com/golang-jwt/jwt/v5.4.0/ed25519.go
+      title: golang-jwt v5.4.0 EdDSA implementation
       published: null
-      accessed: 2026-12-03
-      quote: SigningMethodEdDSA
+      accessed: 2026-12-15
+      quote: "SigningMethodEd25519 implements the EdDSA family."
     - url: https://github.com/golang-jwt/jwt/pull/561
       title: golang-jwt pull request 561
       published: null
       accessed: 2026-12-07
       quote: "Add ML-DSA signing methods for Go 1.27 and later"
 summary: Check JWT signature algorithm selection where this dependency is used.
-last_verified: 2026-12-07
+last_verified: 2026-12-15
 confidence: primary
 headline_scope: token-signing
 scope_sources:
@@ -60,11 +60,11 @@ scope_sources:
     accessed: 2026-12-03
     quote: Go implementation of JSON Web Tokens (JWT).
     id: key-exchange-1
-  - url: https://raw.githubusercontent.com/golang-jwt/jwt/v5.3.1/ed25519.go
-    title: raw.githubusercontent.com · ed25519.go
+  - url: https://raw.githubusercontent.com/golang-jwt/jwt/v5.4.0/ed25519.go
+    title: golang-jwt v5.4.0 EdDSA implementation
     published: null
-    accessed: 2026-12-03
-    quote: SigningMethodEdDSA
+    accessed: 2026-12-15
+    quote: "SigningMethodEd25519 implements the EdDSA family."
     id: signatures-1
   - url: https://github.com/golang-jwt/jwt/pull/561
     title: golang-jwt pull request 561
@@ -333,3 +333,5 @@ versions:
 ---
 
 Check JWT signature algorithm selection where this dependency is used.
+
+The [v5.4.0 source](https://raw.githubusercontent.com/golang-jwt/jwt/v5.4.0/ed25519.go) documents EdDSA. The [ML-DSA implementation on main](https://raw.githubusercontent.com/golang-jwt/jwt/main/mldsa.go), accessed 2026-12-15, says “Requires Go 1.27 or later.” [PR 561](https://github.com/golang-jwt/jwt/pull/561) merged on December 4, after the [November 30 release](https://proxy.golang.org/github.com/golang-jwt/jwt/v5/@latest).
