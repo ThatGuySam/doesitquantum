@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: Post-quantum TLS for the default Linux/amd64 image has not been verified.
-last_verified: 2026-12-10
+last_verified: 2026-12-15
 confidence: unverified
 upstream_url: https://hub.docker.com/_/node
 dependencies:
@@ -55,4 +55,6 @@ dependencies:
 
 Post-quantum TLS for the default Linux/amd64 image has not been verified.
 
-The image installs the Node.js release (26.15.0). The exact bundled OpenSSL release is unknown from these sources. [Workload evidence](https://raw.githubusercontent.com/nodejs/docker-node/b2c4882ec26580c99b471818debd76e04aac40d7/26/trixie/Dockerfile). The [distribution package index](https://packages.debian.org/trixie/amd64/libssl3t64) lists `3.5.10-1~deb13u1`. The installed patch version needs a digest-matched package inventory.
+The [image recipe](https://raw.githubusercontent.com/nodejs/docker-node/b2c4882ec26580c99b471818debd76e04aac40d7/26/trixie/Dockerfile) sets `ENV NODE_VERSION=26.15.0`. The [Node.js 26.15.0 release notes](https://nodejs.org/en/blog/release/v26.15.0), accessed 2026-12-15, record “deps: update openssl to 3.5.10”. The [source version file](https://raw.githubusercontent.com/nodejs/node/v26.15.0/deps/openssl/openssl/VERSION.dat) also lists OpenSSL 3.5.10. A workload’s TLS settings and peer still determine the negotiated group.
+
+The [Debian package index](https://packages.debian.org/trixie/amd64/libssl3t64) covers the system library separately. The installed system package version needs a digest-matched inventory.
