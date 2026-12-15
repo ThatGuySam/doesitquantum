@@ -34,15 +34,15 @@ signatures:
   status: "not-pq"
   since_version: null
   algorithm: null
-  note: "JWT assertions choose RSA or HMAC."
+  note: "Signet selects HS256 for a string signing key and RS256 otherwise."
   sources:
-    - url: "https://raw.githubusercontent.com/googleapis/signet/main/lib/signet/oauth_2/client.rb"
-      title: "raw.githubusercontent.com · client.rb"
+    - url: "https://raw.githubusercontent.com/googleapis/signet/signet/v0.22.4/lib/signet/oauth_2/client.rb"
+      title: Signet 0.22.4 JWT signing algorithm
       published: null
-      accessed: "2026-12-03"
-      quote: "Either private key for RSA or string for HMAC algorithm"
-summary: "Review the package’s key exchange and signature paths where it is used."
-last_verified: "2026-12-03"
+      accessed: "2026-12-15"
+      quote: "signing_key.is_a?(String) ? \"HS256\" : \"RS256\""
+summary: "Signet selects HS256 or RS256 for JWT assertions. HTTPS depends on the Ruby transport."
+last_verified: "2026-12-15"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -52,24 +52,24 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Signet is an OAuth 1.0 / OAuth 2.0 implementation.
     id: key-exchange-1
-  - url: https://raw.githubusercontent.com/googleapis/signet/main/lib/signet/oauth_2/client.rb
-    title: raw.githubusercontent.com · client.rb
+  - url: https://raw.githubusercontent.com/googleapis/signet/signet/v0.22.4/lib/signet/oauth_2/client.rb
+    title: Signet 0.22.4 JWT signing algorithm
     published: null
-    accessed: '2026-12-03'
-    quote: Either private key for RSA or string for HMAC algorithm
+    accessed: '2026-12-15'
+    quote: "signing_key.is_a?(String) ? \"HS256\" : \"RS256\""
     id: signatures-1
   - id: registry-1
-    url: https://rubygems.org/api/v2/rubygems/signet/versions/0.22.2.json
-    title: signet 0.22.2 registry dependency declaration
+    url: https://rubygems.org/api/v2/rubygems/signet/versions/0.22.4.json
+    title: signet 0.22.4 registry dependency declaration
     quote: '{"name":"faraday","requirements":">= 0.17.5, < 3.a"}'
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-15'
 scopes:
   - id: tls
     label: Signet OAuth outbound HTTPS
     operation: tls
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: OAuth requests sent through Signet’s HTTP transport.
     roles:
       - client
     role_coverage: complete
@@ -94,14 +94,14 @@ scopes:
         group: faraday
         target: rubygems/faraday
         version_constraint: '>= 0.17.5, < 3.a'
-        applies_when: Review the package’s key exchange and signature paths where it is used.
+        applies_when: OAuth requests sent through Signet’s HTTP transport.
         feature: HTTP transport for OAuth requests
         source_refs:
           - registry-1
         selection: selected
         evaluation:
           status: unresolved
-          note: The 0.22.2 registry record declares this package. Check the installed version and selected configuration for the named operation.
+          note: The 0.22.4 registry record declares this package. Check the installed version and selected configuration for the named operation.
 dependencies:
   - target: rubygems/addressable
     constraint: ~> 2.8
@@ -120,4 +120,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+Signet selects HS256 or RS256 for JWT assertions. HTTPS depends on the Ruby transport.
