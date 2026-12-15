@@ -46,19 +46,19 @@ last_verified: 2026-12-10
 confidence: primary
 dependencies:
   - target: go/github.com/go-openapi/swag/yamlutils
-    constraint: v0.30.0
+    constraint: v0.30.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/loading/@v/v0.30.0.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/loading/@v/v0.30.1.mod
     basis: declared
-  - target: go/github.com/go-openapi/testify/enable/yaml/v2
-    constraint: v2.8.2
+  - target: go/github.com/go-openapi/testify/enable/go-yaml/v2
+    constraint: v2.9.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/loading/@v/v0.30.0.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/loading/@v/v0.30.1.mod
     basis: declared
   - target: go/github.com/go-openapi/testify/v2
-    constraint: v2.8.2
+    constraint: v2.9.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/loading/@v/v0.30.0.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/loading/@v/v0.30.1.mod
     basis: declared
   - target: go/net/http
     constraint: v0.29.2 and v0.29.3, selecting the standard client for an HTTPS URL

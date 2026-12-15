@@ -149,27 +149,27 @@ dependencies:
   - target: npm/@ioredis/commands
     constraint: 2.4.0
     usage: runtime
-    source: https://registry.npmjs.org/ioredis/6.1.1
+    source: https://registry.npmjs.org/ioredis/6.2.0
     basis: declared
   - target: npm/debug
     constraint: 4.4.3
     usage: runtime
-    source: https://registry.npmjs.org/ioredis/6.1.1
+    source: https://registry.npmjs.org/ioredis/6.2.0
     basis: declared
   - target: npm/denque
     constraint: 2.1.0
     usage: runtime
-    source: https://registry.npmjs.org/ioredis/6.1.1
+    source: https://registry.npmjs.org/ioredis/6.2.0
     basis: declared
   - target: npm/redis-errors
     constraint: 1.2.0
     usage: runtime
-    source: https://registry.npmjs.org/ioredis/6.1.1
+    source: https://registry.npmjs.org/ioredis/6.2.0
     basis: declared
   - target: npm/standard-as-callback
     constraint: 2.1.0
     usage: runtime
-    source: https://registry.npmjs.org/ioredis/6.1.1
+    source: https://registry.npmjs.org/ioredis/6.2.0
     basis: declared
 ---
 

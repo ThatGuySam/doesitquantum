@@ -37,59 +37,64 @@ confidence: unverified
 upstream_url: https://github.com/typescript-eslint/typescript-eslint.git
 dependencies:
   - target: npm/@typescript-eslint/project-service
-    constraint: 8.75.0
+    constraint: 8.76.0
     usage: runtime
-    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.75.0
+    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.76.0
     basis: declared
   - target: npm/@typescript-eslint/tsconfig-utils
-    constraint: 8.75.0
+    constraint: 8.76.0
     usage: runtime
-    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.75.0
+    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.76.0
     basis: declared
   - target: npm/@typescript-eslint/types
-    constraint: 8.75.0
+    constraint: 8.76.0
     usage: runtime
-    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.75.0
+    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.76.0
     basis: declared
   - target: npm/@typescript-eslint/visitor-keys
-    constraint: 8.75.0
+    constraint: 8.76.0
     usage: runtime
-    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.75.0
+    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.76.0
     basis: declared
   - target: npm/debug
     constraint: ^4.4.3
     usage: runtime
-    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.75.0
+    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.76.0
     basis: declared
   - target: npm/minimatch
     constraint: ^11.0.1
     usage: runtime
-    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.75.0
+    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.76.0
     basis: declared
   - target: npm/semver
     constraint: ^7.7.3
     usage: runtime
-    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.75.0
+    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.76.0
     basis: declared
   - target: npm/tinyglobby
     constraint: ^0.2.15
     usage: runtime
-    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.75.0
+    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.76.0
     basis: declared
   - target: npm/ts-api-utils
     constraint: ^2.5.0
     usage: runtime
-    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.75.0
+    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.76.0
+    basis: declared
+  - target: npm/tsrs
+    constraint: ">=7.1.0-beta.tsrs2"
+    usage: possible
+    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.76.0
     basis: declared
   - target: npm/typescript
     constraint: ">=4.8.4 <6.1.0"
     usage: possible
-    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.75.0
+    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.76.0
     basis: declared
   - target: npm/typescript
     constraint: npm:typescript@>=7.1.0-dev.20261009.1 || >=7.1.0-beta <7.1.0-dev
     usage: possible
-    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.75.0
+    source: https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/8.76.0
     basis: declared
 ---
 

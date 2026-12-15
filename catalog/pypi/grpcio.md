@@ -156,14 +156,14 @@ scopes:
           note: The documented source selects bundled BoringSSL by default and lists its hybrid group.
 dependencies:
   - target: pypi/grpcio-tools
-    constraint: '>=1.86.0; extra == "protobuf"'
+    constraint: '>=1.86.1; extra == "protobuf"'
     usage: possible
-    source: https://pypi.org/pypi/grpcio/1.86.0/json
+    source: https://pypi.org/pypi/grpcio/1.86.1/json
     basis: declared
   - target: pypi/typing-extensions
     constraint: ~=4.12
     usage: runtime
-    source: https://pypi.org/pypi/grpcio/1.86.0/json
+    source: https://pypi.org/pypi/grpcio/1.86.1/json
     basis: declared
 ---
 

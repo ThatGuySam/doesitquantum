@@ -140,9 +140,9 @@ scopes:
           note: The compiled Go toolchain and supplied tls.Config determine the supported groups.
 dependencies:
   - target: go/github.com/aws/smithy-go
-    constraint: v1.29.0
+    constraint: v1.30.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/@v/v1.49.1.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/@v/v1.50.0.mod
     basis: declared
 ---
 

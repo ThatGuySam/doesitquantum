@@ -39,7 +39,7 @@ dependencies:
   - target: npm/csstype
     constraint: ^3.2.2
     usage: runtime
-    source: https://registry.npmjs.org/%40types%2Freact/19.3.3
+    source: https://registry.npmjs.org/%40types%2Freact/19.3.4
     basis: declared
 ---
 

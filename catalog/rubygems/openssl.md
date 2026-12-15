@@ -196,9 +196,9 @@ scopes:
           note: Use the installed library and gem versions to verify availability.
 dependencies:
   - target: rubygems/jruby-openssl
-    constraint: ~> 0.14
+    constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/openssl/versions/4.0.2.json
+    source: https://rubygems.org/api/v2/rubygems/openssl/versions/4.1.0.json
     basis: declared
   - target: tool/openssl
     constraint: Ruby OpenSSL 4.0.2 linked to OpenSSL

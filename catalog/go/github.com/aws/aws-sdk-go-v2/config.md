@@ -104,44 +104,44 @@ scopes:
           note: The v1.33.26 registry record declares this package. Check the installed version and selected configuration for the named operation.
 dependencies:
   - target: go/github.com/aws/aws-sdk-go-v2
-    constraint: v1.49.1
+    constraint: v1.50.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/config/@v/v1.33.30.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/config/@v/v1.34.0.mod
     basis: declared
   - target: go/github.com/aws/aws-sdk-go-v2/credentials
-    constraint: v1.21.11
+    constraint: v1.22.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/config/@v/v1.33.30.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/config/@v/v1.34.0.mod
     basis: declared
   - target: go/github.com/aws/aws-sdk-go-v2/feature/ec2/imds
-    constraint: v1.20.13
+    constraint: v1.20.14
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/config/@v/v1.33.30.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/config/@v/v1.34.0.mod
     basis: declared
   - target: go/github.com/aws/aws-sdk-go-v2/service/signin
-    constraint: v1.15.0
+    constraint: v1.16.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/config/@v/v1.33.30.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/config/@v/v1.34.0.mod
     basis: declared
   - target: go/github.com/aws/aws-sdk-go-v2/service/sso
-    constraint: v1.40.0
+    constraint: v1.41.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/config/@v/v1.33.30.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/config/@v/v1.34.0.mod
     basis: declared
   - target: go/github.com/aws/aws-sdk-go-v2/service/ssooidc
-    constraint: v1.45.0
+    constraint: v1.46.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/config/@v/v1.33.30.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/config/@v/v1.34.0.mod
     basis: declared
   - target: go/github.com/aws/aws-sdk-go-v2/service/sts
-    constraint: v1.56.1
+    constraint: v1.57.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/config/@v/v1.33.30.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/config/@v/v1.34.0.mod
     basis: declared
   - target: go/github.com/aws/smithy-go
-    constraint: v1.29.0
+    constraint: v1.30.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/config/@v/v1.33.30.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/config/@v/v1.34.0.mod
     basis: declared
 ---
 

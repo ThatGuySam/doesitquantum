@@ -37,14 +37,14 @@ confidence: unverified
 upstream_url: https://github.com/typescript-eslint/typescript-eslint.git
 dependencies:
   - target: npm/@typescript-eslint/types
-    constraint: 8.75.0
+    constraint: 8.76.0
     usage: runtime
-    source: https://registry.npmjs.org/%40typescript-eslint%2Fvisitor-keys/8.75.0
+    source: https://registry.npmjs.org/%40typescript-eslint%2Fvisitor-keys/8.76.0
     basis: declared
   - target: npm/eslint-visitor-keys
     constraint: ^5.0.0
     usage: runtime
-    source: https://registry.npmjs.org/%40typescript-eslint%2Fvisitor-keys/8.75.0
+    source: https://registry.npmjs.org/%40typescript-eslint%2Fvisitor-keys/8.76.0
     basis: declared
 ---
 

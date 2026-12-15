@@ -38,7 +38,7 @@ dependencies:
     basis: declared
     phase: runtime
   - target: crates/tracing-attributes
-    constraint: ^0.1.31
+    constraint: ^0.1.32
     usage: possible
     source: https://index.crates.io/tr/ac/tracing
     basis: declared
