@@ -23,13 +23,13 @@ key_exchange:
   status: "not-pq"
   since_version: null
   algorithm: null
-  note: "This applies to the driver’s RSA password wrapping. Its TLS connection inherits Go crypto/tls."
+  note: "The driver’s encryptPassword function uses RSA-OAEP with SHA-1. Its TLS connection inherits Go crypto/tls."
   sources:
-    - url: "https://raw.githubusercontent.com/go-sql-driver/mysql/master/auth.go"
-      title: "raw.githubusercontent.com · auth.go"
+    - url: "https://raw.githubusercontent.com/go-sql-driver/mysql/v1.11.0/auth_sha256.go"
+      title: Go MySQL driver v1.11.0 RSA password encryption
       published: null
-      accessed: "2026-12-03"
-      quote: "RegisterServerPubKey registers a server RSA public key"
+      accessed: "2026-12-15"
+      quote: "encryptPassword encrypts the password using RSA-OAEP with SHA1 hash."
 signatures:
   status: "unknown"
   since_version: null
@@ -41,16 +41,16 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Go MySQL Driver is a MySQL driver for Go's (golang) database/sql package"
-summary: "Review the package’s key exchange and signature paths where it is used."
-last_verified: "2026-12-03"
+summary: "The driver uses RSA-OAEP for RSA password wrapping. Go handles TLS separately."
+last_verified: "2026-12-15"
 confidence: "primary"
 headline_scope: database-auth
 scope_sources:
-  - url: https://raw.githubusercontent.com/go-sql-driver/mysql/master/auth.go
-    title: raw.githubusercontent.com · auth.go
+  - url: https://raw.githubusercontent.com/go-sql-driver/mysql/v1.11.0/auth_sha256.go
+    title: Go MySQL driver v1.11.0 RSA password encryption
     published: null
-    accessed: 2026-12-03
-    quote: RegisterServerPubKey registers a server RSA public key
+    accessed: 2026-12-15
+    quote: "encryptPassword encrypts the password using RSA-OAEP with SHA1 hash."
     id: key-exchange-1
   - url: https://github.com/go-sql-driver/mysql
     title: go-sql-driver/mysql repository description
@@ -80,7 +80,7 @@ scopes:
       - role: client
         capability: key_exchange
         status: not-pq
-        note: This applies to the driver’s RSA password wrapping. Its TLS connection inherits Go crypto/tls.
+        note: The driver’s encryptPassword function uses RSA-OAEP with SHA-1. Its TLS connection inherits Go crypto/tls.
         basis: primary
         since_version: null
         algorithm: null
@@ -146,4 +146,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+The driver uses RSA-OAEP for RSA password wrapping. Go handles TLS separately.

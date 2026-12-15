@@ -4588,3 +4588,4 @@
 {"date":"2026-12-15","type":"corrected","ecosystem":"tool","id":"openssl-3-0","summary":"Document the end of standard support for 3.0.","source":"https://openssl-library.org/policies/releasestrat/"}
 {"date":"2026-12-15","type":"corrected","ecosystem":"pypi","id":"pycryptodome","summary":"Document 4.8.0 composite signatures and provisional hybrid KEMs.","source":"https://raw.githubusercontent.com/Legrandin/pycryptodome/v4.8.0/Changelog.rst"}
 {"date":"2026-12-15","type":"corrected","ecosystem":"go","id":"github.com/golang-jwt/jwt","summary":"Pin EdDSA evidence to v5.4.0 and distinguish ML-DSA on main.","source":"https://raw.githubusercontent.com/golang-jwt/jwt/v5.4.0/ed25519.go"}
+{"date":"2026-12-15","type":"corrected","ecosystem":"go","id":"github.com/go-sql-driver/mysql","summary":"Pin RSA-OAEP password encryption to v1.11.0.","source":"https://raw.githubusercontent.com/go-sql-driver/mysql/v1.11.0/auth_sha256.go"}
