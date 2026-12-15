@@ -4592,3 +4592,4 @@
 {"date":"2026-12-15","type":"corrected","ecosystem":"rubygems","id":"signet","summary":"Pin JWT selection and Faraday requirements to 0.22.4.","source":"https://raw.githubusercontent.com/googleapis/signet/signet/v0.22.4/lib/signet/oauth_2/client.rb"}
 {"date":"2026-12-15","type":"corrected","ecosystem":"go","id":"github.com/jackc/pgx/v5","summary":"Document the default TLS fallback in v5.13.0.","source":"https://raw.githubusercontent.com/jackc/pgx/v5.13.0/pgconn/config.go"}
 {"date":"2026-12-15","type":"corrected","ecosystem":"go","id":"github.com/prometheus/common","summary":"Document configurable Go TLS version limits in v0.74.0.","source":"https://raw.githubusercontent.com/prometheus/common/v0.74.0/config/http_config.go"}
+{"date":"2026-12-15","type":"corrected","ecosystem":"go","id":"k8s.io/client-go","summary":"Document the TLS 1.2 minimum in v0.37.4.","source":"https://raw.githubusercontent.com/kubernetes/client-go/v0.37.4/transport/transport.go"}
