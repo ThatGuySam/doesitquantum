@@ -46,9 +46,11 @@ signatures:
       accessed: 2026-12-12
       quote: TLSEXT_SIGALG_rsa_pss_rsae_sha256,
 summary: OpenSSL 3.0 offers X25519, P-256, X448, P-521, P-384 and finite-field Diffie–Hellman in its default group list. TLS 1.3 signatures include ECDSA, Ed25519, Ed448 and RSA-PSS subject to configuration, security policy, certificate and the peer.
-last_verified: 2026-12-12
+last_verified: 2026-12-15
 confidence: primary
 upstream_url: https://www.openssl.org/
 ---
 
 OpenSSL 3.0 offers X25519, P-256, X448, P-521, P-384 and finite-field Diffie–Hellman in its default group list. TLS 1.3 signatures include ECDSA, Ed25519, Ed448 and RSA-PSS subject to configuration, security policy, certificate and the peer.
+
+The [OpenSSL release policy](https://openssl-library.org/policies/releasestrat/), accessed 2026-12-15, states “Versions 3.0, 1.1.1 and 1.0.2 are no longer supported.” The project offers extended support separately.

@@ -4585,3 +4585,4 @@
 {"date":"2026-12-15","type":"corrected","ecosystem":"docker-images","id":"azure-app-service-oryx-build","summary":"Repair the App Service Python guide link.","source":"https://learn.microsoft.com/en-us/azure/app-service/configure-language-python"}
 {"date":"2026-12-15","type":"corrected","ecosystem":"docker-images","id":"azure-app-service-python","summary":"Repair the App Service Python guide link.","source":"https://learn.microsoft.com/en-us/azure/app-service/configure-language-python"}
 {"date":"2026-12-15","type":"corrected","ecosystem":"docker-images","id":"node","summary":"Document the Node.js 26.15.0 OpenSSL update.","source":"https://nodejs.org/en/blog/release/v26.15.0"}
+{"date":"2026-12-15","type":"corrected","ecosystem":"tool","id":"openssl-3-0","summary":"Document the end of standard support for 3.0.","source":"https://openssl-library.org/policies/releasestrat/"}
