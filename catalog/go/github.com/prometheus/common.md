@@ -23,13 +23,18 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from Go net/http and crypto/tls."
+  note: "Prometheus Common passes the configured minimum and maximum TLS versions to Go’s TLS client."
   sources:
     - url: "https://github.com/prometheus/common"
       title: "prometheus/common repository description"
       published: null
       accessed: "2026-12-03"
       quote: "Go libraries shared across Prometheus components and libraries."
+    - url: "https://raw.githubusercontent.com/prometheus/common/v0.74.0/config/http_config.go"
+      title: "github.com/prometheus/common v0.74.0 TLS configuration"
+      published: null
+      accessed: "2026-12-15"
+      quote: "MinVersion:         uint16(cfg.MinVersion),\n\t\tMaxVersion:         uint16(cfg.MaxVersion),"
 signatures:
   status: "unknown"
   since_version: null
@@ -42,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Go libraries shared across Prometheus components and libraries."
 summary: "Check Go net/http and crypto/tls for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-15"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -58,6 +63,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Go libraries shared across Prometheus components and libraries.
     id: signatures-1
+  - url: https://raw.githubusercontent.com/prometheus/common/v0.74.0/config/http_config.go
+    title: github.com/prometheus/common v0.74.0 TLS configuration
+    published: null
+    accessed: 2026-12-15
+    quote: "MinVersion:         uint16(cfg.MinVersion),\n\t\tMaxVersion:         uint16(cfg.MaxVersion),"
+    id: tls-config
 scopes:
   - id: tls
     label: Prometheus common outbound HTTP TLS
@@ -74,9 +85,10 @@ scopes:
       - role: client
         capability: key_exchange
         status: unknown
-        note: Inherits from Go net/http and crypto/tls.
+        note: Prometheus Common passes the configured minimum and maximum TLS versions to Go’s TLS client.
         source_refs:
           - key-exchange-1
+          - tls-config
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -155,3 +167,7 @@ dependencies:
 ---
 
 Check Go net/http and crypto/tls for the effective algorithms.
+
+[github.com/prometheus/common v0.74.0 TLS configuration](https://raw.githubusercontent.com/prometheus/common/v0.74.0/config/http_config.go) · Prometheus Common passes the configured minimum and maximum TLS versions to Go’s TLS client. The Go runtime, connection settings and peer determine which algorithms a TLS connection uses.
+
+[Go 1.26](https://go.dev/doc/go1.26) enables SecP256r1MLKEM768 and SecP384r1MLKEM1024 by default. The [Go 1.27 release notes](https://go.dev/doc/go1.27), accessed 2026-12-15, say “crypto/tls now supports ML-DSA signatures in TLS 1.3”.
