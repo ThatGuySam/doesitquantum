@@ -32,9 +32,9 @@ signatures:
   note: ""
   sources: []
 summary: Azure App Service Python Linux run. App Service provides the built-in Linux image for the configured language and version. Default post-quantum TLS is undetermined for the workload.
-last_verified: 2026-12-10
+last_verified: 2026-12-15
 confidence: unverified
-upstream_url: https://learn.microsoft.com/en-us/azure/app-service/containers/how-to-configure-python
+upstream_url: https://learn.microsoft.com/en-us/azure/app-service/configure-language-python
 dependencies:
   - target: os/debian
     constraint: "*"
@@ -50,7 +50,7 @@ dependencies:
     constraint: "*"
     usage: possible
     basis: inferred
-    source: https://learn.microsoft.com/en-us/azure/app-service/containers/how-to-configure-python
+    source: https://learn.microsoft.com/en-us/azure/app-service/configure-language-python
 ---
 
 Azure App Service Python Linux run. App Service provides the built-in Linux image for the configured language and version. Default post-quantum TLS is undetermined for the workload.
@@ -61,6 +61,8 @@ Base OS. Debian Debian flavor varies.
 
 System crypto evidence. OpenSSL (related recipe only).
 
+Microsoft’s [App Service Python guide](https://learn.microsoft.com/en-us/azure/app-service/configure-language-python), accessed 2026-12-15, states “This article provides key concepts and instructions for Python developers who use a built-in Linux container in App Service.”
+
 Platform entry [`cloud/azure-app-service`](https://doesitquantum.com/cloud/azure-app-service/).
 
-Sources [azure-python](https://learn.microsoft.com/en-us/azure/app-service/containers/how-to-configure-python), [azure-appsvc-builtin](https://learn.microsoft.com/en-us/azure/app-service/quickstart-custom-container?pivots=platform-linux), [azure-tag-python](https://mcr.microsoft.com/v2/appsvc/python/tags/list), [azure-images--runtime--python--template.Dockerfile](https://raw.githubusercontent.com/microsoft/Oryx/692121e3cb6a293df1827f1ef10580c86de1bcff/images/runtime/python/template.Dockerfile), [python-tls](https://docs.python.org/3/library/ssl.html), [azure-patch](https://learn.microsoft.com/en-us/azure/app-service/overview-patch-os-runtime).
+Sources [azure-python](https://learn.microsoft.com/en-us/azure/app-service/configure-language-python), [azure-appsvc-builtin](https://learn.microsoft.com/en-us/azure/app-service/quickstart-custom-container?pivots=platform-linux), [azure-tag-python](https://mcr.microsoft.com/v2/appsvc/python/tags/list), [azure-images--runtime--python--template.Dockerfile](https://raw.githubusercontent.com/microsoft/Oryx/692121e3cb6a293df1827f1ef10580c86de1bcff/images/runtime/python/template.Dockerfile), [python-tls](https://docs.python.org/3/library/ssl.html), [azure-patch](https://learn.microsoft.com/en-us/azure/app-service/overview-patch-os-runtime).
