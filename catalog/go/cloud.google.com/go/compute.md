@@ -39,37 +39,37 @@ dependencies:
   - target: go/cloud.google.com/go
     constraint: v0.123.0
     usage: runtime
-    source: https://proxy.golang.org/cloud.google.com/go/compute/@v/v1.76.0.mod
+    source: https://proxy.golang.org/cloud.google.com/go/compute/@v/v1.77.0.mod
     basis: declared
   - target: go/github.com/googleapis/gax-go/v2
     constraint: v2.27.1
     usage: runtime
-    source: https://proxy.golang.org/cloud.google.com/go/compute/@v/v1.76.0.mod
+    source: https://proxy.golang.org/cloud.google.com/go/compute/@v/v1.77.0.mod
     basis: declared
   - target: go/google.golang.org/api
-    constraint: v0.317.0
+    constraint: v0.319.0
     usage: runtime
-    source: https://proxy.golang.org/cloud.google.com/go/compute/@v/v1.76.0.mod
+    source: https://proxy.golang.org/cloud.google.com/go/compute/@v/v1.77.0.mod
     basis: declared
   - target: go/google.golang.org/genproto
     constraint: v0.0.0-20261123191846-1e707ab9fbc2
     usage: runtime
-    source: https://proxy.golang.org/cloud.google.com/go/compute/@v/v1.76.0.mod
+    source: https://proxy.golang.org/cloud.google.com/go/compute/@v/v1.77.0.mod
     basis: declared
   - target: go/google.golang.org/genproto/googleapis/api
-    constraint: v0.0.0-20261123191846-1e707ab9fbc2
+    constraint: v0.0.0-20261208174415-ec42e8b014cb
     usage: runtime
-    source: https://proxy.golang.org/cloud.google.com/go/compute/@v/v1.76.0.mod
+    source: https://proxy.golang.org/cloud.google.com/go/compute/@v/v1.77.0.mod
     basis: declared
   - target: go/google.golang.org/grpc
-    constraint: v1.85.0
+    constraint: v1.86.0
     usage: runtime
-    source: https://proxy.golang.org/cloud.google.com/go/compute/@v/v1.76.0.mod
+    source: https://proxy.golang.org/cloud.google.com/go/compute/@v/v1.77.0.mod
     basis: declared
   - target: go/google.golang.org/protobuf
     constraint: v1.36.12
     usage: runtime
-    source: https://proxy.golang.org/cloud.google.com/go/compute/@v/v1.76.0.mod
+    source: https://proxy.golang.org/cloud.google.com/go/compute/@v/v1.77.0.mod
     basis: declared
 ---
 

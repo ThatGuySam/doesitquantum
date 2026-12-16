@@ -152,12 +152,12 @@ dependencies:
   - target: pypi/cryptography
     constraint: ">=39.0.0"
     usage: runtime
-    source: https://pypi.org/pypi/jwcrypto/1.6.3/json
+    source: https://pypi.org/pypi/jwcrypto/1.6.4/json
     basis: declared
   - target: pypi/typing-extensions
     constraint: ">=4.5.0"
     usage: runtime
-    source: https://pypi.org/pypi/jwcrypto/1.6.3/json
+    source: https://pypi.org/pypi/jwcrypto/1.6.4/json
     basis: declared
 ---
 

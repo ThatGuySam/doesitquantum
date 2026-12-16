@@ -65,37 +65,37 @@ dependencies:
   - target: npm/@aws-sdk/crt-loader
     constraint: ^3.972.93
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1190.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1191.0
     basis: declared
   - target: npm/@aws-sdk/signature-v4-multi-region
     constraint: ^3.996.53
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1190.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1191.0
     basis: declared
   - target: npm/@aws-sdk/types
     constraint: ^3.975.2
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1190.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1191.0
     basis: declared
   - target: npm/@smithy/core
     constraint: ^3.42.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1190.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1191.0
     basis: declared
   - target: npm/@smithy/signature-v4
     constraint: ^5.7.6
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1190.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1191.0
     basis: declared
   - target: npm/@smithy/types
     constraint: ^4.21.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1190.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1191.0
     basis: declared
   - target: npm/tslib
     constraint: ^2.6.2
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1190.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1191.0
     basis: declared
 ---
 

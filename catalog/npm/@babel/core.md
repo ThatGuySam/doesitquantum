@@ -37,89 +37,89 @@ confidence: unverified
 upstream_url: https://github.com/babel/babel.git
 dependencies:
   - target: npm/@babel/code-frame
-    constraint: ^8.1.5
+    constraint: ^8.1.8
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.7
+    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.8
     basis: declared
   - target: npm/@babel/generator
-    constraint: ^8.1.7
+    constraint: ^8.1.8
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.7
+    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.8
     basis: declared
   - target: npm/@babel/helper-compilation-targets
     constraint: ^8.1.5
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.7
+    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.8
     basis: declared
   - target: npm/@babel/helpers
-    constraint: ^8.1.7
+    constraint: ^8.1.8
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.7
+    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.8
     basis: declared
   - target: npm/@babel/parser
-    constraint: ^8.1.7
+    constraint: ^8.1.8
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.7
+    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.8
     basis: declared
   - target: npm/@babel/template
     constraint: ^8.1.5
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.7
+    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.8
     basis: declared
   - target: npm/@babel/traverse
-    constraint: ^8.1.7
+    constraint: ^8.1.8
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.7
+    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.8
     basis: declared
   - target: npm/@babel/types
-    constraint: ^8.1.6
+    constraint: ^8.1.8
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.7
+    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.8
     basis: declared
   - target: npm/@types/convert-source-map
     constraint: ^2.0.0
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.7
+    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.8
     basis: declared
   - target: npm/@types/gensync
     constraint: ^1.0.5
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.7
+    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.8
     basis: declared
   - target: npm/convert-source-map
     constraint: ^2.0.0
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.7
+    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.8
     basis: declared
   - target: npm/empathic
     constraint: ^2.0.1
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.7
+    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.8
     basis: declared
   - target: npm/gensync
     constraint: ^1.0.0-beta.2
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.7
+    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.8
     basis: declared
   - target: npm/import-meta-resolve
     constraint: ^4.2.0
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.7
+    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.8
     basis: declared
   - target: npm/json5
     constraint: ^2.2.3
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.7
+    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.8
     basis: declared
   - target: npm/obug
     constraint: ^3.0.0
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.7
+    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.8
     basis: declared
   - target: npm/verkit
     constraint: ^0.5.0
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.7
+    source: https://registry.npmjs.org/%40babel%2Fcore/8.1.8
     basis: declared
 ---
 

@@ -45,72 +45,72 @@ dependencies:
   - target: pypi/aiohttp
     constraint: '>=3.13.4; extra == "async-rest"'
     usage: possible
-    source: https://pypi.org/pypi/google-api-core/2.46.1/json
+    source: https://pypi.org/pypi/google-api-core/2.46.2/json
     basis: declared
   - target: pypi/google-auth
     constraint: <3.0.0,>=2.14.1
     usage: runtime
-    source: https://pypi.org/pypi/google-api-core/2.46.1/json
+    source: https://pypi.org/pypi/google-api-core/2.46.2/json
     basis: declared
   - target: pypi/google-auth
     constraint: '[aiohttp]<3.0.0,>=2.14.1; extra == "async-rest"'
     usage: possible
-    source: https://pypi.org/pypi/google-api-core/2.46.1/json
+    source: https://pypi.org/pypi/google-api-core/2.46.2/json
     basis: declared
   - target: pypi/googleapis-common-protos
     constraint: <2.0.0,>=1.69.2
     usage: runtime
-    source: https://pypi.org/pypi/google-api-core/2.46.1/json
+    source: https://pypi.org/pypi/google-api-core/2.46.2/json
     basis: declared
   - target: pypi/grpcio
     constraint: <2.0.0,>=1.59.0; extra == "grpc"
     usage: possible
-    source: https://pypi.org/pypi/google-api-core/2.46.1/json
+    source: https://pypi.org/pypi/google-api-core/2.46.2/json
     basis: declared
   - target: pypi/grpcio
     constraint: <2.0.0,>=1.75.1; python_version >= "3.14" and extra == "grpc"
     usage: possible
-    source: https://pypi.org/pypi/google-api-core/2.46.1/json
+    source: https://pypi.org/pypi/google-api-core/2.46.2/json
     basis: declared
   - target: pypi/grpcio-status
     constraint: <2.0.0,>=1.59.0; extra == "grpc"
     usage: possible
-    source: https://pypi.org/pypi/google-api-core/2.46.1/json
+    source: https://pypi.org/pypi/google-api-core/2.46.2/json
     basis: declared
   - target: pypi/grpcio-status
     constraint: <2.0.0,>=1.75.1; python_version >= "3.14" and extra == "grpc"
     usage: possible
-    source: https://pypi.org/pypi/google-api-core/2.46.1/json
+    source: https://pypi.org/pypi/google-api-core/2.46.2/json
     basis: declared
   - target: pypi/opentelemetry-api
     constraint: <2.0.0,>=1.44.0
     usage: runtime
-    source: https://pypi.org/pypi/google-api-core/2.46.1/json
+    source: https://pypi.org/pypi/google-api-core/2.46.2/json
     basis: declared
   - target: pypi/opentelemetry-instrumentation-grpc
     constraint: <1.0.0,>=0.65b0; extra == "tracing"
     usage: possible
-    source: https://pypi.org/pypi/google-api-core/2.46.1/json
+    source: https://pypi.org/pypi/google-api-core/2.46.2/json
     basis: declared
   - target: pypi/opentelemetry-sdk
     constraint: <2.0.0,>=1.44.0; extra == "testing"
     usage: possible
-    source: https://pypi.org/pypi/google-api-core/2.46.1/json
+    source: https://pypi.org/pypi/google-api-core/2.46.2/json
     basis: declared
   - target: pypi/proto-plus
     constraint: <2.0.0,>=1.26.1
     usage: runtime
-    source: https://pypi.org/pypi/google-api-core/2.46.1/json
+    source: https://pypi.org/pypi/google-api-core/2.46.2/json
     basis: declared
   - target: pypi/protobuf
     constraint: <8.0.0,>=6.33.5
     usage: runtime
-    source: https://pypi.org/pypi/google-api-core/2.46.1/json
+    source: https://pypi.org/pypi/google-api-core/2.46.2/json
     basis: declared
   - target: pypi/requests
     constraint: <3.0.0,>=2.33.0
     usage: runtime
-    source: https://pypi.org/pypi/google-api-core/2.46.1/json
+    source: https://pypi.org/pypi/google-api-core/2.46.2/json
     basis: declared
 ---
 

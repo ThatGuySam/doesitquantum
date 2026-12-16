@@ -39,7 +39,7 @@ dependencies:
   - target: npm/hasown
     constraint: ^2.0.4
     usage: runtime
-    source: https://registry.npmjs.org/is-core-module/2.18.0
+    source: https://registry.npmjs.org/is-core-module/2.19.0
     basis: declared
 ---
 

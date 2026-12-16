@@ -38,17 +38,17 @@ dependencies:
   - target: pypi/aiohttp
     constraint: ; extra == "aiohttp"
     usage: possible
-    source: https://pypi.org/pypi/prometheus-client/0.26.0/json
+    source: https://pypi.org/pypi/prometheus-client/0.27.0/json
     basis: declared
   - target: pypi/django
     constraint: ; extra == "django"
     usage: possible
-    source: https://pypi.org/pypi/prometheus-client/0.26.0/json
+    source: https://pypi.org/pypi/prometheus-client/0.27.0/json
     basis: declared
   - target: pypi/twisted
     constraint: ; extra == "twisted"
     usage: possible
-    source: https://pypi.org/pypi/prometheus-client/0.26.0/json
+    source: https://pypi.org/pypi/prometheus-client/0.27.0/json
     basis: declared
 scope_sources:
   - id: trace-provider-1

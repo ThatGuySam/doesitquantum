@@ -16,12 +16,12 @@ dependencies:
   - target: pypi/jinja2
     constraint: ; extra == "diagrams"
     usage: possible
-    source: https://pypi.org/pypi/pyparsing/3.3.3/json
+    source: https://pypi.org/pypi/pyparsing/3.3.4/json
     basis: declared
   - target: pypi/railroad-diagrams
     constraint: ; extra == "diagrams"
     usage: possible
-    source: https://pypi.org/pypi/pyparsing/3.3.3/json
+    source: https://pypi.org/pypi/pyparsing/3.3.4/json
     basis: declared
 id: "pyparsing"
 name: "pyparsing"

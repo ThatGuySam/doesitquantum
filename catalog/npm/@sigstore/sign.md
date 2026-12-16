@@ -128,32 +128,32 @@ dependencies:
   - target: npm/@gar/promise-retry
     constraint: ^1.0.2
     usage: runtime
-    source: https://registry.npmjs.org/%40sigstore%2Fsign/5.1.2
+    source: https://registry.npmjs.org/%40sigstore%2Fsign/5.1.3
     basis: declared
   - target: npm/@sigstore/bundle
     constraint: ^5.0.1
     usage: runtime
-    source: https://registry.npmjs.org/%40sigstore%2Fsign/5.1.2
+    source: https://registry.npmjs.org/%40sigstore%2Fsign/5.1.3
     basis: declared
   - target: npm/@sigstore/core
-    constraint: ^4.0.0
+    constraint: ^4.0.2
     usage: runtime
-    source: https://registry.npmjs.org/%40sigstore%2Fsign/5.1.2
+    source: https://registry.npmjs.org/%40sigstore%2Fsign/5.1.3
     basis: declared
   - target: npm/@sigstore/protobuf-specs
     constraint: ^0.5.2
     usage: runtime
-    source: https://registry.npmjs.org/%40sigstore%2Fsign/5.1.2
+    source: https://registry.npmjs.org/%40sigstore%2Fsign/5.1.3
     basis: declared
   - target: npm/make-fetch-happen
     constraint: ^16.0.2
     usage: runtime
-    source: https://registry.npmjs.org/%40sigstore%2Fsign/5.1.2
+    source: https://registry.npmjs.org/%40sigstore%2Fsign/5.1.3
     basis: declared
   - target: npm/proc-log
     constraint: ^7.0.0
     usage: runtime
-    source: https://registry.npmjs.org/%40sigstore%2Fsign/5.1.2
+    source: https://registry.npmjs.org/%40sigstore%2Fsign/5.1.3
     basis: declared
 ---
 

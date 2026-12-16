@@ -39,42 +39,42 @@ dependencies:
   - target: rubygems/addressable
     constraint: ~> 2.9
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/google-apis-core/versions/1.4.5.json
+    source: https://rubygems.org/api/v2/rubygems/google-apis-core/versions/1.4.7.json
     basis: declared
   - target: rubygems/faraday
     constraint: ~> 2.13
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/google-apis-core/versions/1.4.5.json
+    source: https://rubygems.org/api/v2/rubygems/google-apis-core/versions/1.4.7.json
     basis: declared
   - target: rubygems/faraday-follow_redirects
     constraint: ~> 0.3
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/google-apis-core/versions/1.4.5.json
+    source: https://rubygems.org/api/v2/rubygems/google-apis-core/versions/1.4.7.json
     basis: declared
   - target: rubygems/googleauth
     constraint: ~> 1.14
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/google-apis-core/versions/1.4.5.json
+    source: https://rubygems.org/api/v2/rubygems/google-apis-core/versions/1.4.7.json
     basis: declared
   - target: rubygems/mini_mime
     constraint: ~> 1.1
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/google-apis-core/versions/1.4.5.json
+    source: https://rubygems.org/api/v2/rubygems/google-apis-core/versions/1.4.7.json
     basis: declared
   - target: rubygems/multi_json
     constraint: ~> 1.21, >= 1.21.2
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/google-apis-core/versions/1.4.5.json
+    source: https://rubygems.org/api/v2/rubygems/google-apis-core/versions/1.4.7.json
     basis: declared
   - target: rubygems/representable
     constraint: ~> 3.3, >= 3.3.1
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/google-apis-core/versions/1.4.5.json
+    source: https://rubygems.org/api/v2/rubygems/google-apis-core/versions/1.4.7.json
     basis: declared
   - target: rubygems/retriable
     constraint: ">= 3.1, < 6.0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/google-apis-core/versions/1.4.5.json
+    source: https://rubygems.org/api/v2/rubygems/google-apis-core/versions/1.4.7.json
     basis: declared
 ---
 

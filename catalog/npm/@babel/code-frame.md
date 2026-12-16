@@ -14,14 +14,14 @@ aliases: []
 registry: npm/@babel/code-frame
 dependencies:
   - target: npm/@babel/helper-validator-identifier
-    constraint: ^8.1.5
+    constraint: ^8.1.8
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fcode-frame/8.1.5
+    source: https://registry.npmjs.org/%40babel%2Fcode-frame/8.1.8
     basis: declared
   - target: npm/js-tokens
     constraint: ^10.0.0
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fcode-frame/8.1.5
+    source: https://registry.npmjs.org/%40babel%2Fcode-frame/8.1.8
     basis: declared
 id: "@babel/code-frame"
 name: "@babel/code-frame"

@@ -39,22 +39,27 @@ dependencies:
   - target: npm/@babel/core
     constraint: ^8.0.0
     usage: possible
-    source: https://registry.npmjs.org/%40babel%2Fhelper-module-transforms/8.1.5
+    source: https://registry.npmjs.org/%40babel%2Fhelper-module-transforms/8.1.8
     basis: declared
   - target: npm/@babel/helper-module-imports
     constraint: ^8.1.5
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fhelper-module-transforms/8.1.5
+    source: https://registry.npmjs.org/%40babel%2Fhelper-module-transforms/8.1.8
+    basis: declared
+  - target: npm/@babel/helper-skip-transparent-expression-wrappers
+    constraint: ^8.1.8
+    usage: runtime
+    source: https://registry.npmjs.org/%40babel%2Fhelper-module-transforms/8.1.8
     basis: declared
   - target: npm/@babel/helper-validator-identifier
-    constraint: ^8.1.5
+    constraint: ^8.1.8
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fhelper-module-transforms/8.1.5
+    source: https://registry.npmjs.org/%40babel%2Fhelper-module-transforms/8.1.8
     basis: declared
   - target: npm/@babel/traverse
-    constraint: ^8.1.5
+    constraint: ^8.1.8
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fhelper-module-transforms/8.1.5
+    source: https://registry.npmjs.org/%40babel%2Fhelper-module-transforms/8.1.8
     basis: declared
 ---
 

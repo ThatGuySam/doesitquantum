@@ -36,65 +36,10 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/huggingface/tokenizers
 dependencies:
-  - target: pypi/datasets
-    constraint: ; extra == "testing"
-    usage: possible
-    source: https://pypi.org/pypi/tokenizers/0.23.3/json
-    basis: declared
   - target: pypi/huggingface-hub
     constraint: <3.0,>=0.16.4
     usage: runtime
-    source: https://pypi.org/pypi/tokenizers/0.23.3/json
-    basis: declared
-  - target: pypi/numpy
-    constraint: ; extra == "testing"
-    usage: possible
-    source: https://pypi.org/pypi/tokenizers/0.23.3/json
-    basis: declared
-  - target: pypi/pytest
-    constraint: ; extra == "testing"
-    usage: possible
-    source: https://pypi.org/pypi/tokenizers/0.23.3/json
-    basis: declared
-  - target: pypi/pytest-asyncio
-    constraint: ; extra == "testing"
-    usage: possible
-    source: https://pypi.org/pypi/tokenizers/0.23.3/json
-    basis: declared
-  - target: pypi/requests
-    constraint: ; extra == "testing"
-    usage: possible
-    source: https://pypi.org/pypi/tokenizers/0.23.3/json
-    basis: declared
-  - target: pypi/ruff
-    constraint: ; extra == "testing"
-    usage: possible
-    source: https://pypi.org/pypi/tokenizers/0.23.3/json
-    basis: declared
-  - target: pypi/setuptools-rust
-    constraint: ; extra == "docs"
-    usage: possible
-    source: https://pypi.org/pypi/tokenizers/0.23.3/json
-    basis: declared
-  - target: pypi/sphinx
-    constraint: ; extra == "docs"
-    usage: possible
-    source: https://pypi.org/pypi/tokenizers/0.23.3/json
-    basis: declared
-  - target: pypi/sphinx-rtd-theme
-    constraint: ; extra == "docs"
-    usage: possible
-    source: https://pypi.org/pypi/tokenizers/0.23.3/json
-    basis: declared
-  - target: pypi/tokenizers
-    constraint: '[testing]; extra == "dev"'
-    usage: possible
-    source: https://pypi.org/pypi/tokenizers/0.23.3/json
-    basis: declared
-  - target: pypi/ty
-    constraint: ; extra == "testing"
-    usage: possible
-    source: https://pypi.org/pypi/tokenizers/0.23.3/json
+    source: https://pypi.org/pypi/tokenizers/1.0.0/json
     basis: declared
 ---
 

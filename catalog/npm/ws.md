@@ -115,12 +115,12 @@ dependencies:
   - target: npm/bufferutil
     constraint: ^4.0.1
     usage: possible
-    source: https://registry.npmjs.org/ws/8.23.2
+    source: https://registry.npmjs.org/ws/8.23.3
     basis: declared
   - target: npm/utf-8-validate
     constraint: ">=5.0.2"
     usage: possible
-    source: https://registry.npmjs.org/ws/8.23.2
+    source: https://registry.npmjs.org/ws/8.23.3
     basis: declared
 ---
 

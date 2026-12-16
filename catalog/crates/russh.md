@@ -484,7 +484,7 @@ dependencies:
     basis: declared
     phase: runtime
   - target: crates/russh-cryptovec
-    constraint: ^0.66.0
+    constraint: ^0.66.2
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
@@ -562,13 +562,13 @@ dependencies:
     basis: declared
     phase: runtime
   - target: crates/ssh-encoding
-    constraint: =0.4.0-rc.2
+    constraint: ^0.4.1
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
     phase: runtime
   - target: crates/ssh-key
-    constraint: =0.7.0-rc.13
+    constraint: ^0.7
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared

@@ -14,14 +14,14 @@ aliases: []
 registry: npm/@babel/types
 dependencies:
   - target: npm/@babel/helper-string-parser
-    constraint: ^8.1.5
+    constraint: ^8.1.8
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Ftypes/8.1.6
+    source: https://registry.npmjs.org/%40babel%2Ftypes/8.1.8
     basis: declared
   - target: npm/@babel/helper-validator-identifier
-    constraint: ^8.1.5
+    constraint: ^8.1.8
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Ftypes/8.1.6
+    source: https://registry.npmjs.org/%40babel%2Ftypes/8.1.8
     basis: declared
 id: "@babel/types"
 name: "@babel/types"
