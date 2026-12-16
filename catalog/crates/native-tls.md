@@ -55,6 +55,11 @@ key_exchange:
       published: null
       accessed: 2026-12-11
       quote: The default TLS keyshares have been changed to offer X25519MLKEM768
+    - url: "https://developer.apple.com/videos/play/wwdc2025/314/"
+      title: "Apple WWDC25 on quantum-secure TLS and Secure Transport"
+      published: null
+      accessed: "2026-12-16"
+      quote: "You should migrate away from legacy Networking APIs, such as Secure Transport, as these will not support quantum-secure TLS."
 signatures:
   status: not-pq
   since_version: null
@@ -98,7 +103,7 @@ signatures:
       accessed: 2026-12-11
       quote: /* TLS 1.2 RSA signature */
 summary: native-tls uses classical TLS defaults on some platforms. Builds using OpenSSL 3.5 offer hybrid ML-KEM.
-last_verified: "2026-12-03"
+last_verified: "2026-12-16"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -361,3 +366,5 @@ dependencies:
 ---
 
 native-tls uses classical TLS defaults on some platforms. Builds using OpenSSL 3.5 offer hybrid ML-KEM.
+
+[Apple’s WWDC25 guidance](https://developer.apple.com/videos/play/wwdc2025/314/) explicitly excludes Secure Transport from quantum-secure TLS. This applies to the macOS backend of native-tls 0.2.18.

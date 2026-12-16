@@ -4702,3 +4702,4 @@
 {"date":"2026-12-15","type":"corrected","ecosystem":"rubygems","id":"openssl","summary":"Record declared dependencies for v4.1.0.","recorded_at":"2026-12-15T11:30:14.160Z","source":"https://rubygems.org/api/v2/rubygems/openssl/versions/4.1.0.json"}
 {"date":"2026-12-16","type":"corrected","ecosystem":"os","id":"amazon-linux","summary":"Record Amazon Linux 2023.12.20261215.","source":"https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-2023.12.20261215.html"}
 {"date":"2026-12-16","type":"corrected","ecosystem":"docker-images","id":"centos","summary":"Document end of life for every official image tag.","source":"https://hub.docker.com/_/centos"}
+{"date":"2026-12-16","type":"corrected","ecosystem":"crates","id":"native-tls","summary":"Cite Apple on the Secure Transport limitation.","source":"https://developer.apple.com/videos/play/wwdc2025/314/"}
