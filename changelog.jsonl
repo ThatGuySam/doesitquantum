@@ -4712,3 +4712,4 @@
 {"date":"2026-12-16","type":"corrected","ecosystem":"pypi","id":"pyjwt","summary":"Distinguish released EdDSA from the open ML-DSA proposal.","source":"https://raw.githubusercontent.com/jpadilla/pyjwt/2.15.1/jwt/algorithms.py"}
 {"date":"2026-12-16","type":"corrected","ecosystem":"pypi","id":"pynacl","summary":"Pin Curve25519 and Ed25519 evidence to 1.6.2.","source":"https://raw.githubusercontent.com/pyca/pynacl/1.6.2/src/nacl/signing.py"}
 {"date":"2026-12-16","type":"corrected","ecosystem":"vpn","id":"wireguard","summary":"Distinguish the v2 investigation from the current handshake.","source":"https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html"}
+{"date":"2026-12-16","type":"corrected","ecosystem":"crates","id":"rustix","summary":"Replace the downloads ranking with the 1.1.6 API reference.","source":"https://docs.rs/rustix/1.1.6/rustix/"}

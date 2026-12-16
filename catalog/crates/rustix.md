@@ -110,24 +110,24 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
-      title: "crates.io publisher metadata for rustix"
+    - url: "https://docs.rs/rustix/1.1.6/rustix/"
+      title: "rustix 1.1.6 system call wrappers"
       published: null
-      accessed: "2026-12-03"
-      quote: "Safe Rust bindings to POSIX/Unix/Linux/Winsock-like syscalls"
+      accessed: "2026-12-16"
+      quote: "rustix provides efficient memory-safe and I/O-safe wrappers to\nPOSIX-like, Unix-like, Linux, and Winsock syscall-like APIs, with\nconfigurable backends."
 signatures:
   status: "not-applicable"
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
-      title: "crates.io publisher metadata for rustix"
+    - url: "https://docs.rs/rustix/1.1.6/rustix/"
+      title: "rustix 1.1.6 system call wrappers"
       published: null
-      accessed: "2026-12-03"
-      quote: "Safe Rust bindings to POSIX/Unix/Linux/Winsock-like syscalls"
+      accessed: "2026-12-16"
+      quote: "rustix provides efficient memory-safe and I/O-safe wrappers to\nPOSIX-like, Unix-like, Linux, and Winsock syscall-like APIs, with\nconfigurable backends."
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: "2026-12-16"
 confidence: "primary"
 ---
 
