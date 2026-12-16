@@ -34,6 +34,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares."
+    - url: "https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/libraries"
+      title: "ML-KEM recipients in .NET 11 EnvelopedCms"
+      published: null
+      accessed: "2026-12-16"
+      quote: "The Cryptographic Message Syntax (CMS) API, EnvelopedCms, can encrypt and decrypt messages by using ML-KEM key encapsulation mechanism (KEM) recipients. Support is limited to the pure ML-KEM algorithm, and it's available only on non-Windows platforms."
 signatures:
   status: "pq-opt-in"
   since_version: "10"
@@ -46,7 +51,7 @@ signatures:
       accessed: "2026-12-03"
       quote: ".NET 10 includes support for three new asymmetric algorithms: ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FIPS 205)."
 summary: "Check both the OS TLS provider and the PQ API’s IsSupported property."
-last_verified: "2026-12-09"
+last_verified: "2026-12-16"
 confidence: "primary"
 statement_hosts:
   - "learn.microsoft.com"
@@ -191,6 +196,8 @@ dependencies:
 ---
 
 Check both the OS TLS provider and the PQ API’s IsSupported property.
+
+[.NET 11](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/libraries) supports pure ML-KEM recipients for CMS message encryption and decryption on non-Windows platforms only. This API is separate from SslStream’s TLS negotiation.
 
 ## Official statements
 

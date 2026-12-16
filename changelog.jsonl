@@ -4703,3 +4703,4 @@
 {"date":"2026-12-16","type":"corrected","ecosystem":"os","id":"amazon-linux","summary":"Record Amazon Linux 2023.12.20261215.","source":"https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-2023.12.20261215.html"}
 {"date":"2026-12-16","type":"corrected","ecosystem":"docker-images","id":"centos","summary":"Document end of life for every official image tag.","source":"https://hub.docker.com/_/centos"}
 {"date":"2026-12-16","type":"corrected","ecosystem":"crates","id":"native-tls","summary":"Cite Apple on the Secure Transport limitation.","source":"https://developer.apple.com/videos/play/wwdc2025/314/"}
+{"date":"2026-12-16","type":"corrected","ecosystem":"runtime","id":"dotnet","summary":"Document the non-Windows limit on ML-KEM for CMS messages.","source":"https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/libraries"}
