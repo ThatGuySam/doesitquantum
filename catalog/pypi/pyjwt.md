@@ -57,8 +57,13 @@ signatures:
       published: "2026-11-20"
       accessed: "2026-12-03"
       quote: "Add support for ML-DSA"
+    - url: "https://raw.githubusercontent.com/jpadilla/pyjwt/2.15.1/jwt/algorithms.py"
+      title: "PyJWT 2.15.1 signature implementations"
+      published: null
+      accessed: "2026-12-16"
+      quote: "Performs signing and verification operations using EdDSA"
 summary: PyJWT 2.15.1's documented JWT algorithms use classical public-key signatures or HMAC. Released ML-DSA support is unverified. Check the allowed token algorithms. PyJWT signs and verifies tokens. It does not perform key exchange.
-last_verified: "2026-12-03"
+last_verified: "2026-12-16"
 confidence: "primary"
 headline_scope: token-signing
 scope_sources:
@@ -132,3 +137,5 @@ scopes:
 ---
 
 PyJWT 2.15.1's documented JWT algorithms use classical public-key signatures or HMAC. Released ML-DSA support is unverified. Check the allowed token algorithms. PyJWT signs and verifies tokens. It does not perform key exchange.
+
+The [2.15.1 implementation](https://raw.githubusercontent.com/jpadilla/pyjwt/2.15.1/jwt/algorithms.py) includes EdDSA for signing and verification. The [ML-DSA proposal](https://github.com/jpadilla/pyjwt/pull/1256) was still open on 2026-12-16.
