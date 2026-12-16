@@ -4706,3 +4706,4 @@
 {"date":"2026-12-16","type":"corrected","ecosystem":"runtime","id":"dotnet","summary":"Document the non-Windows limit on ML-KEM for CMS messages.","source":"https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/libraries"}
 {"date":"2026-12-16","type":"corrected","ecosystem":"crates","id":"tokio","summary":"Replace the downloads ranking with versioned networking documentation.","source":"https://docs.rs/tokio/1.54.2/tokio/"}
 {"date":"2026-12-16","type":"corrected","ecosystem":"pypi","id":"uvicorn","summary":"Pin SSLContext evidence to 0.57.0 and document the factory option.","source":"https://raw.githubusercontent.com/Kludex/uvicorn/0.57.0/uvicorn/config.py"}
+{"date":"2026-12-16","type":"corrected","ecosystem":"rubygems","id":"redis-client","summary":"Pin rediss and OpenSSL socket evidence to 0.32.0.","source":"https://raw.githubusercontent.com/redis-rb/redis-client/v0.32.0/lib/redis_client/ruby_connection.rb"}

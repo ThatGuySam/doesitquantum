@@ -26,16 +26,16 @@ key_exchange:
   note: Enable the Ruby connection's TLS with rediss:// or ssl, and use a Ruby OpenSSL build linked against OpenSSL 3.5+ with default groups. X25519MLKEM768 requires a TLS 1.3 Redis endpoint that accepts it.
   sources:
     - id: search-20261210-key-exchange-1
-      url: https://raw.githubusercontent.com/redis-rb/redis-client/v0.31.0/lib/redis_client/ruby_connection.rb
+      url: https://raw.githubusercontent.com/redis-rb/redis-client/v0.32.0/lib/redis_client/ruby_connection.rb
       title: raw.githubusercontent.com · redis_client/ruby_connection.rb
       published: null
-      accessed: 2026-12-11
+      accessed: 2026-12-16
       quote: socket = OpenSSL::SSL::SSLSocket.new(socket, @config.ssl_context)
     - id: search-20261210-key-exchange-2
-      url: https://raw.githubusercontent.com/redis-rb/redis-client/v0.31.0/README.md
-      title: raw.githubusercontent.com · v0.31.0/README.md
+      url: https://raw.githubusercontent.com/redis-rb/redis-client/v0.32.0/README.md
+      title: raw.githubusercontent.com · v0.32.0/README.md
       published: null
-      accessed: 2026-12-11
+      accessed: 2026-12-16
       quote: a `rediss://` scheme enables SSL
     - id: search-20261210-key-exchange-3
       url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/NEWS.md
@@ -52,19 +52,19 @@ signatures:
   note: The Ruby socket path uses OpenSSL. The OpenSSL version actually linked, configured SSL context and Redis endpoint certificate chain are needed to determine the TLS signature.
   sources:
     - id: search-20261210-signatures-1
-      url: https://raw.githubusercontent.com/redis-rb/redis-client/v0.31.0/lib/redis_client/ruby_connection.rb
+      url: https://raw.githubusercontent.com/redis-rb/redis-client/v0.32.0/lib/redis_client/ruby_connection.rb
       title: raw.githubusercontent.com · redis_client/ruby_connection.rb
       published: null
-      accessed: 2026-12-11
+      accessed: 2026-12-16
       quote: socket = OpenSSL::SSL::SSLSocket.new(socket, @config.ssl_context)
     - id: search-20261210-signatures-2
-      url: https://raw.githubusercontent.com/redis-rb/redis-client/v0.31.0/README.md
-      title: raw.githubusercontent.com · v0.31.0/README.md
+      url: https://raw.githubusercontent.com/redis-rb/redis-client/v0.32.0/README.md
+      title: raw.githubusercontent.com · v0.32.0/README.md
       published: null
-      accessed: 2026-12-11
+      accessed: 2026-12-16
       quote: A configuration Hash passed to [`OpenSSL::SSL::SSLContext#set_params`]
 summary: Ruby redis-client can negotiate hybrid key exchange over TLS with OpenSSL 3.5+ and a compatible Redis server. Use rediss:// or enable SSL.
-last_verified: "2026-12-03"
+last_verified: "2026-12-16"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -81,10 +81,10 @@ scope_sources:
     quote: Simple low-level client for Redis 6+
     id: signatures-1
   - id: trace-provider-3
-    url: https://raw.githubusercontent.com/redis-rb/redis-client/v0.31.0/lib/redis_client/ruby_connection.rb
+    url: https://raw.githubusercontent.com/redis-rb/redis-client/v0.32.0/lib/redis_client/ruby_connection.rb
     title: redis-client Ruby TLS transport
     published: null
-    accessed: 2026-12-10
+    accessed: 2026-12-16
     quote: OpenSSL::SSL::SSLSocket.new
 scopes:
   - id: tls
