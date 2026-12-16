@@ -142,7 +142,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [net-protocol](catalog/rubygems/net-protocol.md) | ❓ | ❓ | ❓ | The package supplies shared socket I/O and TLS helpers to n… |
 | [googleauth](catalog/rubygems/googleauth.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [net-smtp](catalog/rubygems/net-smtp.md) | ❓ | ❓ | ❓ | SMTP client that opens connections; STARTTLS/SMTPS via Ruby… |
-| [pynacl](catalog/pypi/pynacl.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
+| [pynacl](catalog/pypi/pynacl.md) | ❌ | ❌ | ❌ | PyNaCl 1.6.2 uses Curve25519 for the Box shared secret and … |
 | [pyopenssl](catalog/pypi/pyopenssl.md) | ✅ | ✅ | 🔶 | pyOpenSSL inherits hybrid TLS defaults when linked to OpenS… |
 | [github.com/miekg/dns](catalog/go/github.com/miekg/dns.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
 | [psycopg-binary](catalog/pypi/psycopg-binary.md) | ❓ | ❓ | ❓ | C optimisation package for psycopg 3 bundling libpq, which … |

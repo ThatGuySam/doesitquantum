@@ -30,6 +30,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "Curve25519"
+    - url: "https://raw.githubusercontent.com/pyca/pynacl/1.6.2/src/nacl/public.py"
+      title: "PyNaCl 1.6.2 Box shared key"
+      published: null
+      accessed: "2026-12-16"
+      quote: "Returns the Curve25519 shared secret"
 signatures:
   status: "not-pq"
   since_version: null
@@ -41,8 +46,13 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Ed25519"
-summary: "Review the package’s key exchange and signature paths where it is used."
-last_verified: "2026-12-03"
+    - url: "https://raw.githubusercontent.com/pyca/pynacl/1.6.2/src/nacl/signing.py"
+      title: "PyNaCl 1.6.2 SigningKey"
+      published: null
+      accessed: "2026-12-16"
+      quote: "Private key for producing digital signatures using the Ed25519 algorithm."
+summary: "PyNaCl 1.6.2 uses Curve25519 for the Box shared secret and Ed25519 for signatures."
+last_verified: "2026-12-16"
 confidence: "primary"
 headline_scope: primitive-api
 scope_sources:
@@ -63,7 +73,7 @@ scopes:
     label: Local public-key cryptography APIs
     operation: primitive-api
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: PyNaCl 1.6.2 uses Curve25519 for the Box shared secret and Ed25519 for signatures.
     roles:
       - local
     role_coverage: complete
@@ -136,4 +146,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+PyNaCl 1.6.2 uses Curve25519 for the Box shared secret and Ed25519 for signatures.
