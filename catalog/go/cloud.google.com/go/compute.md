@@ -2,9 +2,9 @@
 schema_version: 3
 description: null
 description_source: null
-latest_known_version: v1.76.0
+latest_known_version: v1.77.0
 latest_known_version_source: https://proxy.golang.org/cloud.google.com/go/compute/@latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-09
 applicability:
   value: applicable

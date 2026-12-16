@@ -2,9 +2,9 @@
 schema_version: 3
 description: Google Cloud API client core library.
 description_source: https://pypi.org/pypi/google-cloud-core/json
-latest_known_version: "2.9.1"
+latest_known_version: 2.9.2
 latest_known_version_source: https://pypi.org/pypi/google-cloud-core/json
-latest_known_version_checked: 2026-12-12
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-09
 applicability:
   value: applicable

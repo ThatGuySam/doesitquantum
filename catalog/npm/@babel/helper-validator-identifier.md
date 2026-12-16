@@ -2,9 +2,9 @@
 schema_version: 3
 description: Validate identifier/keywords name.
 description_source: https://registry.npmjs.org/@babel%2Fhelper-validator-identifier/latest
-latest_known_version: 8.1.5
-latest_known_version_source: https://registry.npmjs.org/@babel%2Fhelper-validator-identifier/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version: 8.1.8
+latest_known_version_source: https://registry.npmjs.org/%40babel%2Fhelper-validator-identifier/latest
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: Rustls+hyper integration for pure rust HTTPS.
 description_source: https://crates.io/api/v1/crates/hyper-rustls
-latest_known_version: 0.27.10
-latest_known_version_source: https://crates.io/api/v1/crates/hyper-rustls
-latest_known_version_checked: 2026-12-04
+latest_known_version: 0.27.11
+latest_known_version_source: https://index.crates.io/hy/pe/hyper-rustls
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-03
 applicability:
   value: applicable

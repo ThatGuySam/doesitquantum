@@ -2,9 +2,9 @@
 schema_version: 3
 description: Implementation of JOSE Web standards.
 description_source: https://pypi.org/pypi/jwcrypto/json
-latest_known_version: 1.6.3
+latest_known_version: 1.6.4
 latest_known_version_source: https://pypi.org/pypi/jwcrypto/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-03
 applicability:
   value: applicable

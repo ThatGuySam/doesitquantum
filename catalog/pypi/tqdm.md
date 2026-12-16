@@ -2,9 +2,9 @@
 schema_version: 3
 description: Fast, Extensible Progress Meter.
 description_source: https://pypi.org/pypi/tqdm/json
-latest_known_version: 4.70.1
+latest_known_version: 4.70.2
 latest_known_version_source: https://pypi.org/pypi/tqdm/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: Babel helper functions for implementing ES6 module transformations.
 description_source: https://registry.npmjs.org/%40babel%2Fhelper-module-transforms/latest
-latest_known_version: 8.1.5
+latest_known_version: 8.1.8
 latest_known_version_source: https://registry.npmjs.org/%40babel%2Fhelper-module-transforms/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: AWS-LC is a cryptographic library maintained by Amazon Web Services.
 description_source: https://github.com/aws/aws-lc
-latest_known_version: v5.17.0
+latest_known_version: v5.18.0
 latest_known_version_source: https://github.com/aws/aws-lc/releases.atom
-latest_known_version_checked: 2026-12-13
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-03
 applicability:
   value: applicable

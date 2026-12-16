@@ -2,9 +2,9 @@
 schema_version: 3
 description: SimpleWebAuthn for Servers.
 description_source: https://registry.npmjs.org/@simplewebauthn%2Fserver/latest
-latest_known_version: 14.2.0
+latest_known_version: 14.2.1
 latest_known_version_source: https://registry.npmjs.org/%40simplewebauthn%2Fserver/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-03
 applicability:
   value: applicable

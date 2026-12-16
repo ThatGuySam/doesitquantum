@@ -2,9 +2,9 @@
 schema_version: 3
 description: A speedy, non-cryptographic hashing algorithm used by rustc.
 description_source: https://crates.io/api/v1/crates/rustc-hash
-latest_known_version: 2.1.4
-latest_known_version_source: https://crates.io/api/v1/crates/rustc-hash
-latest_known_version_checked: 2026-12-04
+latest_known_version: 2.1.5
+latest_known_version_source: https://index.crates.io/ru/st/rustc-hash
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: babel's modular runtime helpers.
 description_source: https://registry.npmjs.org/%40babel%2Fruntime/latest
-latest_known_version: 8.1.7
+latest_known_version: 8.1.8
 latest_known_version_source: https://registry.npmjs.org/%40babel%2Fruntime/latest
-latest_known_version_checked: 2026-12-13
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

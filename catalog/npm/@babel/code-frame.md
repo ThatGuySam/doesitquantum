@@ -2,9 +2,9 @@
 schema_version: 3
 description: Generate errors that contain a code frame that point to source locations.
 description_source: https://registry.npmjs.org/@babel%2Fcode-frame/latest
-latest_known_version: 8.1.5
-latest_known_version_source: https://registry.npmjs.org/@babel%2Fcode-frame/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version: 8.1.8
+latest_known_version_source: https://registry.npmjs.org/%40babel%2Fcode-frame/latest
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

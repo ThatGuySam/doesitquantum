@@ -2,9 +2,9 @@
 schema_version: 3
 description: Package credentials provides types for retrieving credentials from credentials sources.
 description_source: https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/credentials
-latest_known_version: v1.22.0
+latest_known_version: v1.22.1
 latest_known_version_source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@latest
-latest_known_version_checked: 2026-12-15
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-09
 applicability:
   value: applicable

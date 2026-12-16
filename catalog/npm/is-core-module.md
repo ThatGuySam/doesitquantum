@@ -2,9 +2,9 @@
 schema_version: 3
 description: Is this specifier a node.js core module?
 description_source: https://registry.npmjs.org/is-core-module/latest
-latest_known_version: 2.18.0
+latest_known_version: 2.19.0
 latest_known_version_source: https://registry.npmjs.org/is-core-module/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

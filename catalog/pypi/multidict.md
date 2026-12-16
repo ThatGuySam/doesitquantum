@@ -2,9 +2,9 @@
 schema_version: 3
 description: Multidict implementation.
 description_source: https://pypi.org/pypi/multidict/json
-latest_known_version: 7.2.1
+latest_known_version: 7.3.0
 latest_known_version_source: https://pypi.org/pypi/multidict/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

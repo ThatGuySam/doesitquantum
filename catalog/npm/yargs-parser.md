@@ -2,9 +2,9 @@
 schema_version: 3
 description: The mighty option parser used by yargs.
 description_source: https://registry.npmjs.org/yargs-parser/latest
-latest_known_version: 22.0.0
+latest_known_version: 22.0.1
 latest_known_version_source: https://registry.npmjs.org/yargs-parser/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

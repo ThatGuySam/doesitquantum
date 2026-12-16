@@ -2,9 +2,9 @@
 schema_version: 3
 description: The official AWS SDK for Ruby.
 description_source: https://rubygems.org/api/v1/gems/aws-sdk-resources.json
-latest_known_version: 3.290.0
+latest_known_version: 3.291.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/aws-sdk-resources.json
-latest_known_version_checked: 2026-12-15
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-09
 applicability:
   value: applicable

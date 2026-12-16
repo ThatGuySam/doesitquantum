@@ -2,9 +2,9 @@
 schema_version: 3
 description: Python client for the Prometheus monitoring system.
 description_source: https://pypi.org/pypi/prometheus-client/json
-latest_known_version: 0.26.0
+latest_known_version: 0.27.0
 latest_known_version_source: https://pypi.org/pypi/prometheus-client/json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-09
 applicability:
   value: applicable

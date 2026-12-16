@@ -2,9 +2,9 @@
 schema_version: 3
 description: null
 description_source: null
-latest_known_version: 0.23.3
+latest_known_version: 1.0.0
 latest_known_version_source: https://pypi.org/pypi/tokenizers/json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-09
 applicability:
   value: applicable

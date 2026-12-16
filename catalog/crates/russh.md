@@ -2,9 +2,9 @@
 schema_version: 3
 description: A client and server SSH library.
 description_source: https://crates.io/api/v1/crates/russh
-latest_known_version: 0.66.1
+latest_known_version: 0.66.2
 latest_known_version_source: https://index.crates.io/ru/ss/russh
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-03
 applicability:
   value: applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: Uvicorn is an ASGI server for Python web applications.
 description_source: https://pypi.org/pypi/uvicorn/json
-latest_known_version: 0.57.0
+latest_known_version: 0.58.0
 latest_known_version_source: https://pypi.org/pypi/uvicorn/json
-latest_known_version_checked: 2026-12-15
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-03
 applicability:
   value: applicable

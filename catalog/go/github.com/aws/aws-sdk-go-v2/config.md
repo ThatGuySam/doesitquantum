@@ -2,9 +2,9 @@
 schema_version: 3
 description: The config package will load configuration from environment variables, AWS shared configuration file (~/.aws/config).
 description_source: https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/config
-latest_known_version: v1.34.0
+latest_known_version: v1.34.1
 latest_known_version_source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/config/@latest
-latest_known_version_checked: 2026-12-15
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-03
 applicability:
   value: applicable

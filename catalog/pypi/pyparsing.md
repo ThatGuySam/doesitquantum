@@ -2,9 +2,9 @@
 schema_version: 3
 description: Pyparsing.
 description_source: https://pypi.org/pypi/pyparsing/json
-latest_known_version: 3.3.3
+latest_known_version: 3.3.4
 latest_known_version_source: https://pypi.org/pypi/pyparsing/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-04
 applicability:
   value: not-applicable
