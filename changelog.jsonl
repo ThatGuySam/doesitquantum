@@ -4704,3 +4704,4 @@
 {"date":"2026-12-16","type":"corrected","ecosystem":"docker-images","id":"centos","summary":"Document end of life for every official image tag.","source":"https://hub.docker.com/_/centos"}
 {"date":"2026-12-16","type":"corrected","ecosystem":"crates","id":"native-tls","summary":"Cite Apple on the Secure Transport limitation.","source":"https://developer.apple.com/videos/play/wwdc2025/314/"}
 {"date":"2026-12-16","type":"corrected","ecosystem":"runtime","id":"dotnet","summary":"Document the non-Windows limit on ML-KEM for CMS messages.","source":"https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/libraries"}
+{"date":"2026-12-16","type":"corrected","ecosystem":"crates","id":"tokio","summary":"Replace the downloads ranking with versioned networking documentation.","source":"https://docs.rs/tokio/1.54.2/tokio/"}

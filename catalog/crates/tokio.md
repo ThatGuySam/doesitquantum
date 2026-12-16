@@ -206,24 +206,24 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
-      title: "crates.io publisher metadata for tokio"
+    - url: "https://docs.rs/tokio/1.54.2/tokio/"
+      title: "Tokio 1.54.2 runtime and I/O APIs"
       published: null
-      accessed: "2026-12-03"
-      quote: "An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications."
+      accessed: "2026-12-16"
+      quote: "APIs for performing asynchronous I/O, including TCP and UDP sockets,"
 signatures:
   status: "not-applicable"
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
-      title: "crates.io publisher metadata for tokio"
+    - url: "https://docs.rs/tokio/1.54.2/tokio/"
+      title: "Tokio 1.54.2 runtime and I/O APIs"
       published: null
-      accessed: "2026-12-03"
-      quote: "An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications."
+      accessed: "2026-12-16"
+      quote: "APIs for performing asynchronous I/O, including TCP and UDP sockets,"
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: "2026-12-16"
 confidence: "primary"
 ---
 
