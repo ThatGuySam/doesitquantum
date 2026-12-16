@@ -4707,3 +4707,4 @@
 {"date":"2026-12-16","type":"corrected","ecosystem":"crates","id":"tokio","summary":"Replace the downloads ranking with versioned networking documentation.","source":"https://docs.rs/tokio/1.54.2/tokio/"}
 {"date":"2026-12-16","type":"corrected","ecosystem":"pypi","id":"uvicorn","summary":"Pin SSLContext evidence to 0.57.0 and document the factory option.","source":"https://raw.githubusercontent.com/Kludex/uvicorn/0.57.0/uvicorn/config.py"}
 {"date":"2026-12-16","type":"corrected","ecosystem":"rubygems","id":"redis-client","summary":"Pin rediss and OpenSSL socket evidence to 0.32.0.","source":"https://raw.githubusercontent.com/redis-rb/redis-client/v0.32.0/lib/redis_client/ruby_connection.rb"}
+{"date":"2026-12-16","type":"corrected","ecosystem":"runtime","id":"rust","summary":"Repair the homepage link and pin std::net to 1.100.1.","source":"https://doc.rust-lang.org/1.100.1/std/net/"}
