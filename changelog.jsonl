@@ -4714,3 +4714,4 @@
 {"date":"2026-12-16","type":"corrected","ecosystem":"vpn","id":"wireguard","summary":"Distinguish the v2 investigation from the current handshake.","source":"https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html"}
 {"date":"2026-12-16","type":"corrected","ecosystem":"crates","id":"rustix","summary":"Replace the downloads ranking with the 1.1.6 API reference.","source":"https://docs.rs/rustix/1.1.6/rustix/"}
 {"date":"2026-12-16","type":"corrected","ecosystem":"pypi","id":"lxml","summary":"Distinguish optional parser networking from HTTPS build downloads.","source":"https://lxml.de/parsing.html"}
+{"date":"2026-12-16","type":"corrected","ecosystem":"pypi","id":"starlette","summary":"Document what the 1.10.0 HTTPS redirect middleware does.","source":"https://raw.githubusercontent.com/Kludex/starlette/1.10.0/starlette/middleware/httpsredirect.py"}
