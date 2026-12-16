@@ -51,12 +51,20 @@ signatures:
       accessed: "2026-12-03"
       quote: "Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s"
 summary: "WireGuard’s own key exchange (Curve25519) is not post-quantum. An optional 256-bit pre-shared key, distributed separately, can add post-quantum secrecy, and providers such as Mullvad and IVPN fill it from a post-quantum exchange."
-last_verified: 2026-12-10
+last_verified: 2026-12-16
 confidence: "primary"
 statement_hosts:
+  - "lists.zx2c4.com"
   - "git.zx2c4.com"
   - "www.wireguard.com"
 statements:
+  - url: https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html
+    title: WireGuard v2 investigation
+    publisher: WireGuard
+    published: 2026-12-02
+    accessed: 2026-12-16
+    kind: roadmap
+    quote: "Moving forward, I've already begun investigating updating the protocol\nfor a WireGuard v2."
   - url: https://git.zx2c4.com/wireguard-tools/refs/
     title: WireGuard tools release tags
     publisher: WireGuard
@@ -121,8 +129,11 @@ registry: mac-app-store/1451685025
 
 WireGuard’s own key exchange (Curve25519) is not post-quantum. An optional 256-bit pre-shared key, distributed separately, can add post-quantum secrecy, and providers such as Mullvad and IVPN fill it from a post-quantum exchange.
 
+On December 2, the project [announced that it was investigating WireGuard v2](https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html). The announcement gives no release date or choice of replacement algorithm.
+
 ## Official statements
 
+- [WireGuard v2 investigation](<https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html>) · 2026-12-02
 - [WireGuard tools release tags](<https://git.zx2c4.com/wireguard-tools/refs/>) · read 2026-12-08
 - [Protocol &#38; Cryptography - WireGuard](<https://www.wireguard.com/protocol/>) · read 2026-12-03
 - [Known Limitations](<https://www.wireguard.com/known-limitations/>) · read 2026-12-10
