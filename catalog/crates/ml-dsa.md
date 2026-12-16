@@ -138,8 +138,13 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "use ml_dsa::{MlDsa65, KeyGen, signature::{Keypair, Signer, Verifier}};"
+    - url: "https://docs.rs/ml-dsa/0.1.3/ml_dsa/"
+      title: "RustCrypto ml-dsa 0.1.3 signing example"
+      published: null
+      accessed: "2026-12-16"
+      quote: "let sk = SigningKey::<MlDsa65>::generate();"
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
-last_verified: "2026-12-08"
+last_verified: "2026-12-16"
 confidence: "primary"
 headline_scope: signing
 scope_sources:
@@ -184,3 +189,5 @@ scopes:
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.
+
+[The 0.1.3 example](https://docs.rs/ml-dsa/0.1.3/ml_dsa/) generates an ML-DSA-65 signing key with the getrandom feature enabled. The application selects the parameter set.
