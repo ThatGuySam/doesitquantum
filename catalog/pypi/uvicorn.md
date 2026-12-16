@@ -30,6 +30,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "The lightning-fast ASGI server."
+    - url: "https://uvicorn.dev/settings/"
+      title: "Uvicorn settings for custom TLS contexts"
+      published: null
+      accessed: "2026-12-16"
+      quote: "pass an ssl_context_factory to uvicorn.run() or Config."
 signatures:
   status: "unknown"
   since_version: null
@@ -42,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "The lightning-fast ASGI server."
 summary: "Check Python ssl and linked OpenSSL for the effective algorithms."
-last_verified: "2026-12-08"
+last_verified: "2026-12-16"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -59,17 +64,17 @@ scope_sources:
     quote: The lightning-fast ASGI server.
     id: signatures-1
   - id: provider-evidence
-    url: "https://raw.githubusercontent.com/Kludex/uvicorn/0.56.0/uvicorn/config.py"
-    title: "Uvicorn 0.56.0 Python SSLContext"
+    url: "https://raw.githubusercontent.com/Kludex/uvicorn/0.57.0/uvicorn/config.py"
+    title: "Uvicorn 0.57.0 Python SSLContext"
     published: null
-    accessed: "2026-12-08"
+    accessed: "2026-12-16"
     quote: "ctx = ssl.SSLContext(ssl_version)"
-  - url: "https://github.com/Kludex/uvicorn/releases/tag/0.56.0"
-    title: "Uvicorn 0.56.0 release notes"
+  - url: "https://github.com/Kludex/uvicorn/releases/tag/0.57.0"
+    title: "Uvicorn 0.57.0 release notes"
     published: null
-    accessed: "2026-12-08"
-    quote: "Version 0.56.0"
-    id: "release-0-56-0"
+    accessed: "2026-12-16"
+    quote: "Version 0.57.0"
+    id: "release-0-57-0"
 scopes:
   - id: tls
     label: Uvicorn HTTPS listener
@@ -154,3 +159,5 @@ dependencies:
 ---
 
 Check Python ssl and linked OpenSSL for the effective algorithms.
+
+[Uvicorn 0.57.0](https://raw.githubusercontent.com/Kludex/uvicorn/0.57.0/uvicorn/config.py) builds a Python SSLContext for HTTPS. Applications can also [supply their own context factory](https://uvicorn.dev/settings/).
