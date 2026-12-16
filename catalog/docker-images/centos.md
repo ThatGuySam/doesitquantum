@@ -4,7 +4,7 @@ description: null
 description_source: null
 latest_known_version: null
 latest_known_version_source: https://registry-1.docker.io/v2/library/centos/manifests/latest
-latest_known_version_checked: 2026-12-10
+latest_known_version_checked: 2026-12-16
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -31,10 +31,24 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: The registry did not publish a Linux/amd64 latest manifest at the time of review.
-last_verified: 2026-12-10
+summary: Docker Hub marks all CentOS official image tags as end of life. The registry has no latest manifest.
+last_verified: 2026-12-16
 confidence: unverified
+statement_hosts:
+  - hub.docker.com
+statements:
+  - url: https://hub.docker.com/_/centos
+    title: CentOS official image deprecation notice
+    publisher: Docker Hub
+    published: null
+    accessed: 2026-12-16
+    kind: status
+    quote: All tags of this image are EOL
 upstream_url: https://hub.docker.com/_/centos
 ---
 
-The registry did not publish a Linux/amd64 latest manifest at the time of review. [Registry response](https://registry-1.docker.io/v2/library/centos/manifests/latest).
+Docker Hub marks all CentOS official image tags as end of life. The registry has no latest manifest. [Registry response](https://registry-1.docker.io/v2/library/centos/manifests/latest).
+
+## Official statements
+
+- [CentOS official image deprecation notice](<https://hub.docker.com/_/centos>) · read 2026-12-16

@@ -272,7 +272,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Azure Container Apps GitHub Action Oryx&#43;&#43; bookworm build &#40;Docker image&#41;](catalog/docker-images/azure-container-apps-oryx-builder-bookworm.md) | ❓ | ❓ | ❓ | Azure Container Apps GitHub Action Oryx&#43;&#43; bookworm build. T… |
 | [Azure Container Apps GitHub Action Oryx&#43;&#43; bullseye build &#40;Docker image&#41;](catalog/docker-images/azure-container-apps-oryx-builder-bullseye.md) | ❓ | ❓ | ❓ | Azure Container Apps GitHub Action Oryx&#43;&#43; bullseye build. T… |
 | [Azure Container Apps GitHub Action Oryx CLI helper &#40;Docker image&#41;](catalog/docker-images/azure-container-apps-oryx-cli.md) | ❓ | ❓ | ❓ | Azure Container Apps GitHub Action Oryx CLI helper. The sou… |
-| [centos &#40;Docker image&#41;](catalog/docker-images/centos.md) | ❓ | ❓ | ❓ | The registry did not publish a Linux/amd64 latest manifest … |
+| [centos &#40;Docker image&#41;](catalog/docker-images/centos.md) | ❓ | ❓ | ❓ | Docker Hub marks all CentOS official image tags as end of l… |
 | [DigitalOcean App Platform buildpack build/run &#40;Docker image&#41;](catalog/docker-images/digitalocean-app-platform-ubuntu-22.md) | ❓ | ❓ | ❓ | DigitalOcean App Platform buildpack build/run. App Platform… |
 | [Fly.io Bridgetown build/run &#40;Docker image&#41;](catalog/docker-images/fly-bridgetown.md) | ❓ | ❓ | ❓ | Fly.io Bridgetown build/run. Fly Launch generates these sta… |
 | [Fly.io Bun framework build/run &#40;Docker image&#41;](catalog/docker-images/fly-bun.md) | ❓ | ❓ | ❓ | Fly.io Bun framework build/run. Fly Launch generates these … |
