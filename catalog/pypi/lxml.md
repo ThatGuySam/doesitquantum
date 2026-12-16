@@ -51,6 +51,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "Powerful and Pythonic XML processing library combining libxml2/libxslt with the ElementTree API."
+    - url: "https://lxml.de/parsing.html"
+      title: "lxml parser network features since 6.0"
+      published: null
+      accessed: "2026-12-16"
+      quote: "As of lxml 6.0, however, HTTP, FTP and zlib support have become optional features\nthat can be enabled and disabled at compile time in libxml2."
 signatures:
   status: "not-applicable"
   since_version: null
@@ -63,7 +68,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Powerful and Pythonic XML processing library combining libxml2/libxslt with the ElementTree API."
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-08"
+last_verified: "2026-12-16"
 confidence: "primary"
 scope_sources:
   - id: trace-provider-1
@@ -135,3 +140,5 @@ headline_scope: catalog-assessment
 ---
 
 No public-key cryptography in the package’s documented role.
+
+Since lxml 6.0, [HTTP and FTP support in the parser](https://lxml.de/parsing.html) depends on compile-time options in libxml2. The [static build script](https://raw.githubusercontent.com/lxml/lxml/lxml-6.2.1/buildlibxml.py) separately downloads dependencies over HTTPS.
