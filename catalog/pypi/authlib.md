@@ -2,9 +2,9 @@
 schema_version: 3
 description: The ultimate Python library in building OAuth and OpenID Connect servers and clients.
 description_source: https://pypi.org/pypi/authlib/json
-latest_known_version: 1.9.11
+latest_known_version: 1.9.12
 latest_known_version_source: https://pypi.org/pypi/authlib/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -25,10 +25,10 @@ key_exchange:
   algorithm: null
   note: "Authlib’s bundled JWE key management list is classical or symmetric."
   sources:
-    - url: "https://raw.githubusercontent.com/authlib/authlib/v1.9.11/authlib/jose/rfc7518/jwe_algs.py"
+    - url: "https://raw.githubusercontent.com/authlib/authlib/v1.9.12/authlib/jose/rfc7518/jwe_algs.py"
       title: "raw.githubusercontent.com · jwe_algs.py"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-17"
       quote: "RSAES OAEP using default parameters"
 signatures:
   status: "not-pq"
@@ -36,40 +36,46 @@ signatures:
   algorithm: null
   note: "Authlib’s bundled JWS algorithm list is classical or symmetric."
   sources:
-    - url: "https://raw.githubusercontent.com/authlib/authlib/v1.9.11/authlib/jose/rfc7518/jws_algs.py"
+    - url: "https://raw.githubusercontent.com/authlib/authlib/v1.9.12/authlib/jose/rfc7518/jws_algs.py"
       title: "raw.githubusercontent.com · jws_algs.py"
       published: null
-      accessed: "2026-12-03"
-      quote: "RSAAlgorithm(256), # RS256"
+      accessed: "2026-12-17"
+      quote: "RSAAlgorithm(256),  # RS256"
 summary: "Review the package’s key exchange and signature paths where it is used."
-last_verified: "2026-12-03"
+last_verified: "2026-12-17"
 confidence: "primary"
 headline_scope: file-encryption
 scope_sources:
-  - url: https://raw.githubusercontent.com/authlib/authlib/v1.9.11/authlib/jose/rfc7518/jwe_algs.py
+  - id: latest-release
+    url: https://pypi.org/pypi/authlib/json
+    title: Authlib 1.9.12 on PyPI
+    published: null
+    accessed: '2026-12-17'
+    quote: '"version":"1.9.12"'
+  - url: https://raw.githubusercontent.com/authlib/authlib/v1.9.12/authlib/jose/rfc7518/jwe_algs.py
     title: raw.githubusercontent.com · jwe_algs.py
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-17'
     quote: RSAES OAEP using default parameters
     id: key-exchange-1
-  - url: https://raw.githubusercontent.com/authlib/authlib/v1.9.11/authlib/jose/rfc7518/jws_algs.py
+  - url: https://raw.githubusercontent.com/authlib/authlib/v1.9.12/authlib/jose/rfc7518/jws_algs.py
     title: raw.githubusercontent.com · jws_algs.py
     published: null
-    accessed: '2026-12-03'
-    quote: 'RSAAlgorithm(256), # RS256'
+    accessed: '2026-12-17'
+    quote: 'RSAAlgorithm(256),  # RS256'
     id: signatures-1
   - id: registry-1
-    url: https://pypi.org/pypi/authlib/1.9.11/json
-    title: authlib 1.9.11 registry dependency declaration
+    url: https://pypi.org/pypi/authlib/1.9.12/json
+    title: authlib 1.9.12 registry dependency declaration
     quote: joserfc>=1.6.8
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-17'
   - id: registry-2
-    url: https://pypi.org/pypi/authlib/1.9.11/json
-    title: authlib 1.9.11 registry dependency declaration
+    url: https://pypi.org/pypi/authlib/1.9.12/json
+    title: authlib 1.9.12 registry dependency declaration
     quote: joserfc>=1.6.8
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-17'
 scopes:
   - id: file-encryption
     label: Authlib JOSE signing and encryption
@@ -120,7 +126,7 @@ scopes:
         selection: selected
         evaluation:
           status: unresolved
-          note: The 1.9.11 registry record declares this package. Check the installed version and selected configuration for the named operation.
+          note: The 1.9.12 registry record declares this package. Check the installed version and selected configuration for the named operation.
       - id: requirement-2
         role: local
         capability: signatures
@@ -134,17 +140,17 @@ scopes:
         selection: selected
         evaluation:
           status: unresolved
-          note: The 1.9.11 registry record declares this package. Check the installed version and selected configuration for the named operation.
+          note: The 1.9.12 registry record declares this package. Check the installed version and selected configuration for the named operation.
 dependencies:
   - target: pypi/cryptography
     constraint: ">=45.0.1"
     usage: runtime
-    source: https://pypi.org/pypi/authlib/1.9.11/json
+    source: https://pypi.org/pypi/authlib/1.9.12/json
     basis: declared
   - target: pypi/joserfc
     constraint: ">=1.6.8"
     usage: runtime
-    source: https://pypi.org/pypi/authlib/1.9.11/json
+    source: https://pypi.org/pypi/authlib/1.9.12/json
     basis: declared
 ---
 
