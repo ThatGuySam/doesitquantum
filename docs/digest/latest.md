@@ -1,24 +1,28 @@
 # Does It Quantum daily digest
 
-UTC window 2026-12-15T11:30:26.000Z to 2026-12-16T11:30:26.000Z
+UTC window 2026-12-16T11:31:02.000Z to 2026-12-17T11:31:02.000Z
 
-Run health: discover.images (partial), versions.coverage (partial), dependencies.coverage (partial), observe (skipped), mail (skipped), observe.apply (skipped)
+Run health: discover.images (partial), versions.coverage (partial), dependencies.coverage (partial), observe (skipped), mail (skipped), observe.apply (skipped), discover.winget (partial)
 
 ## Counts
 
-- 0 status changes · 0 new flags · 0 new entries · 65 version bumps · 62 corrections · 0 removals · 90 TLS observations
+- 0 status changes · 1 new flags · 0 new entries · 51 version bumps · 48 corrections · 0 removals · 90 TLS observations
 
-## Version bumps (65)
+## New flags
 
-- [golang.org/x/crypto](https://doesitquantum.com/go/golang.org/x/crypto/) · Record v0.62.0.
-- [google-auth](https://doesitquantum.com/pypi/google-auth/) · Record v2.63.7.
-- [google-api-core](https://doesitquantum.com/pypi/google-api-core/) · Record v2.46.2.
-- [botocore](https://doesitquantum.com/pypi/botocore/) · Record v1.45.1.
-- [aws-partitions](https://doesitquantum.com/rubygems/aws-partitions/) · Record v1.1321.0.
+- [Vercel CDN](https://doesitquantum.com/cloud/vercel/) · info · release-mentions-pq. ECDSA P-384 is now the default for TLS certificates on Vercel [Source](https://vercel.com/changelog/ecdsa-p-384-is-now-the-default-for-tls-certificates-on-vercel)
+
+## Version bumps (51)
+
+- [json](https://doesitquantum.com/rubygems/json/) · Record v3.3.1.
+- [opentelemetry-api](https://doesitquantum.com/pypi/opentelemetry-api/) · Record v1.46.2.
+- [signet](https://doesitquantum.com/rubygems/signet/) · Record v0.22.6.
+- [botocore](https://doesitquantum.com/pypi/botocore/) · Record v1.45.2.
+- [aws-partitions](https://doesitquantum.com/rubygems/aws-partitions/) · Record v1.1322.0.
 
 ## Corrections
 
-- 62 catalog corrections · [Changelog](https://github.com/ThatGuySam/doesitquantum/blob/main/changelog.jsonl)
+- 48 catalog corrections · [Changelog](https://github.com/ThatGuySam/doesitquantum/blob/main/changelog.jsonl)
 
 ## TLS observations (21 hostnames)
 
