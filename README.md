@@ -225,6 +225,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [github.com/btcsuite/btcd/btcec/v2](catalog/go/github.com/btcsuite/btcd/btcec/v2.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [ml-dsa &#40;Rust crate&#41;](catalog/crates/ml-dsa.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [github.com/cloudflare/circl](catalog/go/github.com/cloudflare/circl.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
+| [github.com/coreos/go-oidc/v3](catalog/go/github.com/coreos/go-oidc/v3.md) | ✅ | ✅ | 🔶 | v3.22.0 requires Go 1.25 and defaults to http.DefaultClient… |
 | [Go standard HTTP transport](catalog/go/net/http.md) | ❓ | ❓ | ❓ | The Go standard library HTTP transport uses crypto/tls for … |
 | [AWS Common Runtime for Node.js](catalog/npm/aws-crt.md) | ❌ | ➖ | ❌ | The AWS Common Runtime Node bindings expose native ECDSA P-… |
 | [npm make-fetch-happen](catalog/npm/make-fetch-happen.md) | ❓ | ❓ | ❓ | The make-fetch-happen library uses Minipass fetch for remot… |
@@ -394,7 +395,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [fips203](catalog/crates/fips203.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
 | [fips204](catalog/crates/fips204.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [jsonwebtoken &#40;Rust crate&#41;](catalog/crates/jsonwebtoken.md) | ❌ | ➖ | ❌ | Check JWT signing and verification where this dependency is… |
-| [k256](catalog/crates/k256.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 
 <!-- END GENERATED: infrastructure -->
 

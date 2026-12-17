@@ -14,14 +14,14 @@ aliases: []
 registry: npm/wrap-ansi
 dependencies:
   - target: npm/ansi-styles
-    constraint: ^6.2.3
+    constraint: ^7.0.0
     usage: runtime
-    source: https://registry.npmjs.org/wrap-ansi/10.0.2
+    source: https://registry.npmjs.org/wrap-ansi/11.0.0
     basis: declared
   - target: npm/string-width
-    constraint: ^8.2.0
+    constraint: ^9.0.0
     usage: runtime
-    source: https://registry.npmjs.org/wrap-ansi/10.0.2
+    source: https://registry.npmjs.org/wrap-ansi/11.0.0
     basis: declared
 id: "wrap-ansi"
 name: "wrap-ansi"

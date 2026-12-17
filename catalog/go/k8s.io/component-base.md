@@ -39,132 +39,132 @@ dependencies:
   - target: go/github.com/blang/semver/v4
     constraint: v4.0.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/go-logr/logr
-    constraint: v1.4.3
+    constraint: v1.4.4
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/go-logr/zapr
     constraint: v1.3.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/google/go-cmp
     constraint: v0.7.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/moby/term
     constraint: v0.5.2
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/prometheus/client_golang
-    constraint: v1.24.0
+    constraint: v1.25.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/prometheus/client_model
-    constraint: v0.6.2
+    constraint: v0.6.3
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/prometheus/common
-    constraint: v0.70.0
+    constraint: v0.73.1
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/prometheus/procfs
-    constraint: v0.21.1
+    constraint: v0.22.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/spf13/cobra
     constraint: v1.10.2
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/spf13/pflag
     constraint: v1.0.10
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/stretchr/testify
-    constraint: v1.11.1
+    constraint: v1.12.1
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp
-    constraint: v0.69.0
+    constraint: v0.73.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/go.opentelemetry.io/otel
-    constraint: v1.44.0
+    constraint: v1.48.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc
-    constraint: v1.44.0
+    constraint: v1.48.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/go.opentelemetry.io/otel/sdk
-    constraint: v1.44.0
+    constraint: v1.48.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/go.opentelemetry.io/otel/trace
-    constraint: v1.44.0
+    constraint: v1.48.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/go.uber.org/zap
     constraint: v1.27.1
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/go.yaml.in/yaml/v2
     constraint: v2.4.4
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/golang.org/x/sys
-    constraint: v0.49.0
+    constraint: v0.50.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/golang.org/x/text
-    constraint: v0.43.0
+    constraint: v0.44.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/k8s.io/apimachinery
-    constraint: v0.37.4
+    constraint: v0.38.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/k8s.io/client-go
-    constraint: v0.37.4
+    constraint: v0.38.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/k8s.io/klog/v2
     constraint: v2.140.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/k8s.io/utils
     constraint: v0.0.0-20260626114624-be93311217bd
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
   - target: go/sigs.k8s.io/json
     constraint: v0.0.0-20250730193827-2d320260d730
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/component-base/@v/v0.38.0.mod
     basis: declared
 ---
 

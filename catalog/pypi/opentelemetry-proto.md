@@ -39,7 +39,7 @@ dependencies:
   - target: pypi/protobuf
     constraint: <8.0,>=5.0
     usage: runtime
-    source: https://pypi.org/pypi/opentelemetry-proto/1.46.1/json
+    source: https://pypi.org/pypi/opentelemetry-proto/1.46.2/json
     basis: declared
 ---
 

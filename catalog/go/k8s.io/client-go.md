@@ -95,134 +95,144 @@ scopes:
     requirements: []
 dependencies:
   - target: go/github.com/go-logr/logr
-    constraint: v1.4.3
+    constraint: v1.4.4
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/google/gnostic-models
-    constraint: v0.7.0
+    constraint: v0.7.1
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/google/go-cmp
     constraint: v0.7.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/google/uuid
     constraint: v1.6.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/gorilla/websocket
     constraint: v1.5.4-0.20250319132907-e064f32e3674
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/munnerz/goautoneg
     constraint: v0.0.0-20191010083416-a7dc8b61c822
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
-  - target: go/github.com/peterbourgon/diskv
-    constraint: v2.0.1+incompatible
+  - target: go/github.com/onsi/gomega
+    constraint: v1.44.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
+    basis: declared
+  - target: go/github.com/peterbourgon/diskv/v3
+    constraint: v3.0.1
+    usage: runtime
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/spf13/pflag
     constraint: v1.0.10
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/stretchr/testify
-    constraint: v1.11.1
+    constraint: v1.12.1
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/go.uber.org/goleak
     constraint: v1.3.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/golang.org/x/net
-    constraint: v0.62.0
+    constraint: v0.63.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/golang.org/x/oauth2
-    constraint: v0.36.0
+    constraint: v0.37.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/golang.org/x/term
-    constraint: v0.47.0
+    constraint: v0.48.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/golang.org/x/time
-    constraint: v0.15.0
+    constraint: v0.16.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/google.golang.org/protobuf
-    constraint: v1.36.12-0.20260120151049-f2248ac996af
+    constraint: v1.36.12
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/gopkg.in/evanphx/json-patch.v4
     constraint: v4.13.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/k8s.io/api
-    constraint: v0.37.4
+    constraint: v0.38.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/k8s.io/apimachinery
-    constraint: v0.37.4
+    constraint: v0.38.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/k8s.io/klog/v2
     constraint: v2.140.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
+    basis: declared
+  - target: go/k8s.io/ktesting
+    constraint: v0.38.0
+    usage: runtime
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/k8s.io/kube-openapi
-    constraint: v0.0.0-20260721132016-d427ff9ee9ad
+    constraint: v0.0.0-20261014044854-ca3452a79603
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/k8s.io/streaming
-    constraint: v0.37.4
+    constraint: v0.38.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/k8s.io/utils
     constraint: v0.0.0-20260626114624-be93311217bd
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/sigs.k8s.io/json
     constraint: v0.0.0-20250730193827-2d320260d730
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/sigs.k8s.io/randfill
     constraint: v1.0.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
-  - target: go/sigs.k8s.io/structured-merge-diff/v6
-    constraint: v6.4.2
+  - target: go/sigs.k8s.io/structured-merge-diff/v7
+    constraint: v7.0.1
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
   - target: go/sigs.k8s.io/yaml
     constraint: v1.6.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/client-go/@v/v0.38.0.mod
     basis: declared
 ---
 

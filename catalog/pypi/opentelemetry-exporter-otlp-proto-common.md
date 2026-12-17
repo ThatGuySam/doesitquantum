@@ -37,9 +37,9 @@ confidence: unverified
 upstream_url: https://github.com/open-telemetry/opentelemetry-python
 dependencies:
   - target: pypi/opentelemetry-proto
-    constraint: ==1.46.1
+    constraint: ==1.46.2
     usage: runtime
-    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-common/1.46.1/json
+    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-common/1.46.2/json
     basis: declared
 ---
 

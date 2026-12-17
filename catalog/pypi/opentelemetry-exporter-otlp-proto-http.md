@@ -39,62 +39,62 @@ dependencies:
   - target: pypi/googleapis-common-protos
     constraint: ~=1.52
     usage: runtime
-    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.1/json
+    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.2/json
     basis: declared
   - target: pypi/opentelemetry-api
     constraint: ~=1.15
     usage: runtime
-    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.1/json
+    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.2/json
     basis: declared
   - target: pypi/opentelemetry-exporter-credential-provider-gcp
     constraint: '>=0.59b0; extra == "gcp-auth"'
     usage: possible
-    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.1/json
+    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.2/json
     basis: declared
   - target: pypi/opentelemetry-exporter-http-transport
-    constraint: "[requests]==0.67b1"
+    constraint: "[requests]==0.67b2"
     usage: runtime
-    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.1/json
+    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.2/json
     basis: declared
   - target: pypi/opentelemetry-exporter-http-transport
-    constraint: '[requests]==0.67b1; extra == "requests"'
+    constraint: '[requests]==0.67b2; extra == "requests"'
     usage: possible
-    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.1/json
+    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.2/json
     basis: declared
   - target: pypi/opentelemetry-exporter-otlp-common
-    constraint: ==0.67b1
+    constraint: ==0.67b2
     usage: runtime
-    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.1/json
+    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.2/json
     basis: declared
   - target: pypi/opentelemetry-exporter-otlp-proto-common
-    constraint: ==1.46.1
+    constraint: ==1.46.2
     usage: runtime
-    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.1/json
+    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.2/json
     basis: declared
   - target: pypi/opentelemetry-proto
-    constraint: ==1.46.1
+    constraint: ==1.46.2
     usage: runtime
-    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.1/json
+    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.2/json
     basis: declared
   - target: pypi/opentelemetry-sdk
-    constraint: ~=1.46.1
+    constraint: ~=1.46.2
     usage: runtime
-    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.1/json
+    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.2/json
     basis: declared
   - target: pypi/requests
     constraint: ~=2.7
     usage: runtime
-    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.1/json
+    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.2/json
     basis: declared
   - target: pypi/requests
     constraint: ~=2.7; extra == "requests"
     usage: possible
-    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.1/json
+    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.2/json
     basis: declared
   - target: pypi/typing-extensions
     constraint: ">=4.5.0"
     usage: runtime
-    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.1/json
+    source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-http/1.46.2/json
     basis: declared
 ---
 

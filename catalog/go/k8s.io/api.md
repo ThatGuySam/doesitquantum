@@ -13,15 +13,20 @@ applicability:
 aliases: []
 registry: go/k8s.io/api
 dependencies:
-  - target: go/k8s.io/apimachinery
-    constraint: v0.37.4
+  - target: go/github.com/google/go-cmp
+    constraint: v0.7.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/api/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/api/@v/v0.38.0.mod
+    basis: declared
+  - target: go/k8s.io/apimachinery
+    constraint: v0.38.0
+    usage: runtime
+    source: https://proxy.golang.org/k8s.io/api/@v/v0.38.0.mod
     basis: declared
   - target: go/k8s.io/klog/v2
     constraint: v2.140.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/api/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/api/@v/v0.38.0.mod
     basis: declared
 id: "k8s.io/api"
 name: "k8s.io/api"

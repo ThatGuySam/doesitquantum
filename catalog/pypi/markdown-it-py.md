@@ -16,142 +16,142 @@ dependencies:
   - target: pypi/coverage
     constraint: ; extra == "coverage"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/flit-core
     constraint: <5,>=3.4; extra == "testing"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/gprof2dot
     constraint: ; extra == "profiling"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/ipykernel
     constraint: ; extra == "rtd"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/jupyter-sphinx
     constraint: ; extra == "rtd"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/linkify-it-py
-    constraint: <3,>=1; extra == "linkify"
+    constraint: <3,>=2.2.1; extra == "linkify"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/markdown
     constraint: ~=3.4; extra == "compare"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/markdown-it-pyrs
     constraint: ; extra == "compare"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/mdit-py-plugins
     constraint: '>=0.5.0; extra == "plugins"'
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/mdit-py-plugins
     constraint: '>=0.5.0; extra == "rtd"'
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/mdurl
     constraint: ~=0.1
     usage: runtime
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/mistletoe
     constraint: ~=1.0; extra == "compare"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/mistune
     constraint: ~=3.0; extra == "compare"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/myst-parser
     constraint: ; extra == "rtd"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/panflute
-    constraint: ~=2.3; extra == "compare"
+    constraint: <4.0,>=2.3; extra == "compare"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/psutil
     constraint: ; extra == "benchmarking"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/pytest
     constraint: ; extra == "benchmarking"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/pytest
     constraint: ; extra == "testing"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/pytest-benchmark
     constraint: ; extra == "benchmarking"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/pytest-cov
     constraint: ; extra == "coverage"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/pytest-regressions
     constraint: ; extra == "testing"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/pytest-timeout
     constraint: ; extra == "testing"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/pyyaml
     constraint: ; extra == "rtd"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/requests
     constraint: ; extra == "testing"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/sphinx
     constraint: ; extra == "rtd"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/sphinx-book-theme
     constraint: ~=1.0; extra == "rtd"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/sphinx-copybutton
     constraint: ; extra == "rtd"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
   - target: pypi/sphinx-design
     constraint: ; extra == "rtd"
     usage: possible
-    source: https://pypi.org/pypi/markdown-it-py/4.3.0/json
+    source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
 id: "markdown-it-py"
 name: "markdown-it-py"

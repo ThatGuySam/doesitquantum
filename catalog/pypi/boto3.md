@@ -114,24 +114,24 @@ scopes:
           note: The 1.44.18 registry record declares this package. Check the installed version and selected configuration for the named operation.
 dependencies:
   - target: pypi/botocore
-    constraint: <1.46.0,>=1.45.1
+    constraint: <1.46.0,>=1.45.2
     usage: runtime
-    source: https://pypi.org/pypi/boto3/1.45.1/json
+    source: https://pypi.org/pypi/boto3/1.45.2/json
     basis: declared
   - target: pypi/botocore
     constraint: '[crt]<2.0a0,>=1.21.0; extra == "crt"'
     usage: possible
-    source: https://pypi.org/pypi/boto3/1.45.1/json
+    source: https://pypi.org/pypi/boto3/1.45.2/json
     basis: declared
   - target: pypi/jmespath
     constraint: <2.0.0,>=0.7.1
     usage: runtime
-    source: https://pypi.org/pypi/boto3/1.45.1/json
+    source: https://pypi.org/pypi/boto3/1.45.2/json
     basis: declared
   - target: pypi/s3transfer
     constraint: <0.20.0,>=0.19.0
     usage: runtime
-    source: https://pypi.org/pypi/boto3/1.45.1/json
+    source: https://pypi.org/pypi/boto3/1.45.2/json
     basis: declared
 ---
 

@@ -37,109 +37,109 @@ confidence: unverified
 upstream_url: https://github.com/kubernetes/cli-runtime
 dependencies:
   - target: go/github.com/google/gnostic-models
-    constraint: v0.7.0
+    constraint: v0.7.1
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/google/go-cmp
     constraint: v0.7.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/google/uuid
     constraint: v1.6.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/liggitt/tabwriter
     constraint: v0.0.0-20181228230101-89fcab3d43de
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/moby/term
     constraint: v0.5.2
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/spf13/cobra
     constraint: v1.10.2
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/spf13/pflag
     constraint: v1.0.10
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.38.0.mod
     basis: declared
   - target: go/github.com/stretchr/testify
-    constraint: v1.11.1
+    constraint: v1.12.1
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.38.0.mod
     basis: declared
   - target: go/go.yaml.in/yaml/v2
     constraint: v2.4.4
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.38.0.mod
     basis: declared
   - target: go/golang.org/x/sync
-    constraint: v0.24.0
+    constraint: v0.25.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.38.0.mod
     basis: declared
   - target: go/golang.org/x/text
-    constraint: v0.43.0
+    constraint: v0.44.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.38.0.mod
     basis: declared
   - target: go/gopkg.in/evanphx/json-patch.v4
     constraint: v4.13.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.38.0.mod
     basis: declared
   - target: go/k8s.io/api
-    constraint: v0.37.4
+    constraint: v0.38.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.38.0.mod
     basis: declared
   - target: go/k8s.io/apimachinery
-    constraint: v0.37.4
+    constraint: v0.38.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.38.0.mod
     basis: declared
   - target: go/k8s.io/client-go
-    constraint: v0.37.4
+    constraint: v0.38.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.38.0.mod
     basis: declared
   - target: go/k8s.io/klog/v2
     constraint: v2.140.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.38.0.mod
     basis: declared
   - target: go/k8s.io/kube-openapi
-    constraint: v0.0.0-20260721132016-d427ff9ee9ad
+    constraint: v0.0.0-20261014044854-ca3452a79603
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.38.0.mod
     basis: declared
   - target: go/k8s.io/utils
     constraint: v0.0.0-20260626114624-be93311217bd
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.38.0.mod
     basis: declared
   - target: go/sigs.k8s.io/kustomize/api
-    constraint: v0.21.1
+    constraint: v0.21.3
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.38.0.mod
     basis: declared
   - target: go/sigs.k8s.io/kustomize/kyaml
-    constraint: v0.21.1
+    constraint: v0.21.3
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.38.0.mod
     basis: declared
   - target: go/sigs.k8s.io/yaml
     constraint: v1.6.0
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.37.4.mod
+    source: https://proxy.golang.org/k8s.io/cli-runtime/@v/v0.38.0.mod
     basis: declared
 ---
 

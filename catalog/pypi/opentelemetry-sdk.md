@@ -37,24 +37,24 @@ confidence: unverified
 upstream_url: https://github.com/open-telemetry/opentelemetry-python
 dependencies:
   - target: pypi/opentelemetry-api
-    constraint: ==1.46.1
+    constraint: ==1.46.2
     usage: runtime
-    source: https://pypi.org/pypi/opentelemetry-sdk/1.46.1/json
+    source: https://pypi.org/pypi/opentelemetry-sdk/1.46.2/json
     basis: declared
   - target: pypi/opentelemetry-configuration
-    constraint: ==0.67b1; extra == "file-configuration"
+    constraint: ==0.67b2; extra == "file-configuration"
     usage: possible
-    source: https://pypi.org/pypi/opentelemetry-sdk/1.46.1/json
+    source: https://pypi.org/pypi/opentelemetry-sdk/1.46.2/json
     basis: declared
   - target: pypi/opentelemetry-semantic-conventions
-    constraint: ==0.67b1
+    constraint: ==0.67b2
     usage: runtime
-    source: https://pypi.org/pypi/opentelemetry-sdk/1.46.1/json
+    source: https://pypi.org/pypi/opentelemetry-sdk/1.46.2/json
     basis: declared
   - target: pypi/typing-extensions
     constraint: ">=4.5.0"
     usage: runtime
-    source: https://pypi.org/pypi/opentelemetry-sdk/1.46.1/json
+    source: https://pypi.org/pypi/opentelemetry-sdk/1.46.2/json
     basis: declared
 ---
 

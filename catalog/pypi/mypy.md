@@ -43,64 +43,64 @@ confidence: primary
 upstream_url: https://github.com/python/mypy
 dependencies:
   - target: pypi/ast-serialize
-    constraint: <1.0.0,>=0.12.1
+    constraint: <1.0.0,>=0.13.1
     usage: runtime
-    source: https://pypi.org/pypi/mypy/2.4.1/json
+    source: https://pypi.org/pypi/mypy/2.5.0/json
     basis: declared
   - target: pypi/librt
-    constraint: '>=0.16.0; platform_python_implementation != "PyPy"'
+    constraint: '>=0.17.0; platform_python_implementation != "PyPy"'
     usage: runtime
-    source: https://pypi.org/pypi/mypy/2.4.1/json
+    source: https://pypi.org/pypi/mypy/2.5.0/json
     basis: declared
   - target: pypi/lxml
     constraint: ; extra == "reports"
     usage: possible
-    source: https://pypi.org/pypi/mypy/2.4.1/json
+    source: https://pypi.org/pypi/mypy/2.5.0/json
     basis: declared
-  - target: pypi/mypy-extensions
-    constraint: ">=1.0.0"
-    usage: runtime
-    source: https://pypi.org/pypi/mypy/2.4.1/json
-    basis: declared
-  - target: pypi/orjson
+  - target: pypi/meteorjson
     constraint: ; extra == "faster-cache"
     usage: possible
-    source: https://pypi.org/pypi/mypy/2.4.1/json
+    source: https://pypi.org/pypi/mypy/2.5.0/json
+    basis: declared
+  - target: pypi/mypy-extensions
+    constraint: ">=1.2.0"
+    usage: runtime
+    source: https://pypi.org/pypi/mypy/2.5.0/json
     basis: declared
   - target: pypi/pathspec
     constraint: ">=1.0.0"
     usage: runtime
-    source: https://pypi.org/pypi/mypy/2.4.1/json
+    source: https://pypi.org/pypi/mypy/2.5.0/json
     basis: declared
   - target: pypi/pip
     constraint: ; extra == "install-types"
     usage: possible
-    source: https://pypi.org/pypi/mypy/2.4.1/json
+    source: https://pypi.org/pypi/mypy/2.5.0/json
     basis: declared
   - target: pypi/psutil
     constraint: '>=4.0; extra == "dmypy"'
     usage: possible
-    source: https://pypi.org/pypi/mypy/2.4.1/json
+    source: https://pypi.org/pypi/mypy/2.5.0/json
     basis: declared
   - target: pypi/setuptools
     constraint: '>=50; extra == "mypyc"'
     usage: possible
-    source: https://pypi.org/pypi/mypy/2.4.1/json
+    source: https://pypi.org/pypi/mypy/2.5.0/json
     basis: declared
   - target: pypi/tomli
     constraint: '>=1.1.0; python_version < "3.11"'
     usage: runtime
-    source: https://pypi.org/pypi/mypy/2.4.1/json
+    source: https://pypi.org/pypi/mypy/2.5.0/json
     basis: declared
   - target: pypi/typing-extensions
     constraint: '>=4.14.0; python_version >= "3.15"'
     usage: runtime
-    source: https://pypi.org/pypi/mypy/2.4.1/json
+    source: https://pypi.org/pypi/mypy/2.5.0/json
     basis: declared
   - target: pypi/typing-extensions
     constraint: '>=4.6.0; python_version < "3.15"'
     usage: runtime
-    source: https://pypi.org/pypi/mypy/2.4.1/json
+    source: https://pypi.org/pypi/mypy/2.5.0/json
     basis: declared
 scope_sources:
   - id: trace-provider-1

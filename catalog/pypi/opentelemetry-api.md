@@ -16,7 +16,7 @@ dependencies:
   - target: pypi/typing-extensions
     constraint: ">=4.5.0"
     usage: runtime
-    source: https://pypi.org/pypi/opentelemetry-api/1.46.1/json
+    source: https://pypi.org/pypi/opentelemetry-api/1.46.2/json
     basis: declared
 id: "opentelemetry-api"
 name: "opentelemetry-api"
