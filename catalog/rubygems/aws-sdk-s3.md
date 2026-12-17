@@ -2,9 +2,9 @@
 schema_version: 3
 description: Official AWS Ruby gem for Amazon Simple Storage Service (Amazon S3).
 description_source: https://rubygems.org/api/v1/gems/aws-sdk-s3.json
-latest_known_version: 1.248.1
+latest_known_version: 1.248.2
 latest_known_version_source: https://rubygems.org/api/v1/gems/aws-sdk-s3.json
-latest_known_version_checked: 2026-12-16
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -28,8 +28,13 @@ key_exchange:
     - url: "https://rubygems.org/api/v1/gems/aws-sdk-s3.json"
       title: "RubyGems publisher metadata for aws-sdk-s3"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-17"
       quote: "Official AWS Ruby gem for Amazon Simple Storage Service (Amazon S3). This gem is part of the AWS SDK for Ruby."
+    - url: "https://rubygems.org/api/v1/gems/aws-sdk-s3.json"
+      title: "RubyGems release metadata for aws-sdk-s3"
+      published: null
+      accessed: "2026-12-17"
+      quote: "\"version\":\"1.248.2\""
 signatures:
   status: "unknown"
   since_version: null
@@ -39,31 +44,31 @@ signatures:
     - url: "https://rubygems.org/api/v1/gems/aws-sdk-s3.json"
       title: "RubyGems publisher metadata for aws-sdk-s3"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-17"
       quote: "Official AWS Ruby gem for Amazon Simple Storage Service (Amazon S3). This gem is part of the AWS SDK for Ruby."
 summary: "Check aws-sdk-core transport for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-17"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
   - url: https://rubygems.org/api/v1/gems/aws-sdk-s3.json
     title: RubyGems publisher metadata for aws-sdk-s3
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-17'
     quote: Official AWS Ruby gem for Amazon Simple Storage Service (Amazon S3). This gem is part of the AWS SDK for Ruby.
     id: key-exchange-1
   - url: https://rubygems.org/api/v1/gems/aws-sdk-s3.json
     title: RubyGems publisher metadata for aws-sdk-s3
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-17'
     quote: Official AWS Ruby gem for Amazon Simple Storage Service (Amazon S3). This gem is part of the AWS SDK for Ruby.
     id: signatures-1
   - id: registry-1
-    url: https://rubygems.org/api/v2/rubygems/aws-sdk-s3/versions/1.246.1.json
-    title: aws-sdk-s3 1.246.1 registry dependency declaration
-    quote: '{"name":"aws-sdk-core","requirements":"~> 3, >= 3.269.0"}'
+    url: https://rubygems.org/api/v2/rubygems/aws-sdk-s3/versions/1.248.2.json
+    title: aws-sdk-s3 1.248.2 registry dependency declaration
+    quote: '{"name":"aws-sdk-core","requirements":"~> 3, >= 3.276.0"}'
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-17'
 scopes:
   - id: tls
     label: AWS S3 Ruby SDK HTTPS
@@ -93,7 +98,7 @@ scopes:
         capability: key_exchange
         group: aws-sdk-core
         target: rubygems/aws-sdk-core
-        version_constraint: ~> 3, >= 3.269.0
+        version_constraint: ~> 3, >= 3.276.0
         applies_when: Check aws-sdk-core transport for the effective algorithms.
         feature: Shared AWS API HTTPS transport
         source_refs:
@@ -101,22 +106,22 @@ scopes:
         selection: selected
         evaluation:
           status: unresolved
-          note: The 1.246.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
+          note: The 1.248.2 registry record declares this package. Check the installed version and selected configuration for the named operation.
 dependencies:
   - target: rubygems/aws-sdk-core
     constraint: ~> 3, >= 3.276.0
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/aws-sdk-s3/versions/1.248.1.json
+    source: https://rubygems.org/api/v2/rubygems/aws-sdk-s3/versions/1.248.2.json
     basis: declared
   - target: rubygems/aws-sdk-kms
     constraint: ~> 1
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/aws-sdk-s3/versions/1.248.1.json
+    source: https://rubygems.org/api/v2/rubygems/aws-sdk-s3/versions/1.248.2.json
     basis: declared
   - target: rubygems/aws-sigv4
     constraint: ~> 1.5
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/aws-sdk-s3/versions/1.248.1.json
+    source: https://rubygems.org/api/v2/rubygems/aws-sdk-s3/versions/1.248.2.json
     basis: declared
 ---
 
