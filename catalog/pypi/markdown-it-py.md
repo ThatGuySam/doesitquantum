@@ -2,9 +2,9 @@
 schema_version: 3
 description: Python port of markdown-it.
 description_source: https://pypi.org/pypi/markdown-it-py/json
-latest_known_version: 4.3.0
+latest_known_version: 4.4.0
 latest_known_version_source: https://pypi.org/pypi/markdown-it-py/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

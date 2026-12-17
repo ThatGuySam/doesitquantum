@@ -2,9 +2,9 @@
 schema_version: 3
 description: Signet is an OAuth 1.0 / OAuth 2.0 implementation.
 description_source: https://rubygems.org/api/v1/gems/signet.json
-latest_known_version: 0.22.4
+latest_known_version: 0.22.6
 latest_known_version_source: https://rubygems.org/api/v1/gems/signet.json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-03
 applicability:
   value: applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: "Implements: https://github.com/kubernetes/design-proposals-archive/blob/main/api-machinery/thirdpartyresources.md."
 description_source: https://pkg.go.dev/k8s.io/apiextensions-apiserver
-latest_known_version: v0.37.4
+latest_known_version: v0.38.0
 latest_known_version_source: https://proxy.golang.org/k8s.io/apiextensions-apiserver/@latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-09
 applicability:
   value: applicable

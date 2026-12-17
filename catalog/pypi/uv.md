@@ -2,9 +2,9 @@
 schema_version: 3
 description: An extremely fast Python package and project manager, written in Rust.
 description_source: https://pypi.org/pypi/uv/json
-latest_known_version: 0.13.16
+latest_known_version: 0.13.17
 latest_known_version_source: https://pypi.org/pypi/uv/json
-latest_known_version_checked: 2026-12-16
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-09
 applicability:
   value: applicable

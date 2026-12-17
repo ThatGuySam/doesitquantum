@@ -2,9 +2,9 @@
 schema_version: 3
 description: Wordwrap a string with ANSI escape codes.
 description_source: https://registry.npmjs.org/wrap-ansi/latest
-latest_known_version: 10.0.2
+latest_known_version: 11.0.0
 latest_known_version_source: https://registry.npmjs.org/wrap-ansi/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

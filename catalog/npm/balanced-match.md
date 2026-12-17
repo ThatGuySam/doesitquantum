@@ -2,9 +2,9 @@
 schema_version: 3
 description: Match balanced character pairs, like "{" and "}".
 description_source: https://registry.npmjs.org/balanced-match/latest
-latest_known_version: 5.0.1
+latest_known_version: 5.0.2
 latest_known_version_source: https://registry.npmjs.org/balanced-match/latest
-latest_known_version_checked: 2026-12-15
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

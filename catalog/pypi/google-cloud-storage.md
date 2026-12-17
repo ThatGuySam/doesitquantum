@@ -2,9 +2,9 @@
 schema_version: 3
 description: Google Cloud Storage API client library.
 description_source: https://pypi.org/pypi/google-cloud-storage/json
-latest_known_version: 3.18.1
+latest_known_version: 3.18.2
 latest_known_version_source: https://pypi.org/pypi/google-cloud-storage/json
-latest_known_version_checked: 2026-12-13
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-09
 applicability:
   value: applicable

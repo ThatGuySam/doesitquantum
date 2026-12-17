@@ -2,9 +2,9 @@
 schema_version: 3
 description: A streaming multipart parser for Python.
 description_source: https://pypi.org/pypi/python-multipart/json
-latest_known_version: 0.0.34
+latest_known_version: 0.0.35
 latest_known_version_source: https://pypi.org/pypi/python-multipart/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

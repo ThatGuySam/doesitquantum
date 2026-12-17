@@ -2,9 +2,9 @@
 schema_version: 3
 description: WebMock allows stubbing HTTP requests and setting expectations on HTTP requests.
 description_source: https://rubygems.org/api/v1/gems/webmock.json
-latest_known_version: 5.1.0
+latest_known_version: 5.1.1
 latest_known_version_source: https://rubygems.org/api/v1/gems/webmock.json
-latest_known_version_checked: 2026-12-13
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

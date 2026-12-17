@@ -2,9 +2,9 @@
 schema_version: 3
 description: AWS SDK for JavaScript S3 Client for Node.js, Browser and React Native.
 description_source: https://registry.npmjs.org/@aws-sdk%2Fclient-s3/latest
-latest_known_version: 3.1191.0
+latest_known_version: 3.1192.0
 latest_known_version_source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/latest
-latest_known_version_checked: 2026-12-16
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-11
 applicability:
   value: applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: Fast iterable JSON parser.
 description_source: https://pypi.org/pypi/jiter/json
-latest_known_version: 0.19.0
+latest_known_version: 0.20.1
 latest_known_version_source: https://pypi.org/pypi/jiter/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

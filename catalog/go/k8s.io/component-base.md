@@ -2,9 +2,9 @@
 schema_version: 3
 description: Shared code for kubernetes core components.
 description_source: https://pkg.go.dev/k8s.io/component-base
-latest_known_version: v0.37.4
+latest_known_version: v0.38.0
 latest_known_version_source: https://proxy.golang.org/k8s.io/component-base/@latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-09
 applicability:
   value: applicable

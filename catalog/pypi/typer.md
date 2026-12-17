@@ -2,9 +2,9 @@
 schema_version: 3
 description: Typer, build great CLIs.
 description_source: https://pypi.org/pypi/typer/json
-latest_known_version: 0.29.3
+latest_known_version: 0.29.4
 latest_known_version_source: https://pypi.org/pypi/typer/json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

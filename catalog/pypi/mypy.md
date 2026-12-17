@@ -2,9 +2,9 @@
 schema_version: 3
 description: Optional static typing for Python.
 description_source: https://pypi.org/pypi/mypy/json
-latest_known_version: 2.4.1
+latest_known_version: 2.5.0
 latest_known_version_source: https://pypi.org/pypi/mypy/json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-10
 applicability:
   value: applicable

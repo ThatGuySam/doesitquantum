@@ -2,9 +2,9 @@
 schema_version: 3
 description: The AWS SDK for Python (Boto3).
 description_source: https://pypi.org/pypi/boto3/json
-latest_known_version: 1.45.1
+latest_known_version: 1.45.2
 latest_known_version_source: https://pypi.org/pypi/boto3/json
-latest_known_version_checked: 2026-12-16
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-03
 applicability:
   value: applicable

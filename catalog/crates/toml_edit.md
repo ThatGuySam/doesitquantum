@@ -2,9 +2,9 @@
 schema_version: 3
 description: Yet another format-preserving TOML parser.
 description_source: https://crates.io/api/v1/crates/toml_edit
-latest_known_version: 0.25.21+spec-1.1.0
-latest_known_version_source: https://crates.io/api/v1/crates/toml_edit
-latest_known_version_checked: 2026-12-04
+latest_known_version: 0.25.22+spec-1.1.0
+latest_known_version_source: https://index.crates.io/to/ml/toml_edit
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: GenAI Python SDK.
 description_source: https://pypi.org/pypi/google-genai/json
-latest_known_version: 3.10.0
+latest_known_version: 3.11.1
 latest_known_version_source: https://pypi.org/pypi/google-genai/json
-latest_known_version_checked: 2026-12-16
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-09
 applicability:
   value: applicable

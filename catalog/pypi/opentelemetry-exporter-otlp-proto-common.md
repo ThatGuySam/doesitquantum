@@ -2,9 +2,9 @@
 schema_version: 3
 description: OpenTelemetry Protobuf encoding.
 description_source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-common/json
-latest_known_version: 1.46.1
+latest_known_version: 1.46.2
 latest_known_version_source: https://pypi.org/pypi/opentelemetry-exporter-otlp-proto-common/json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-09
 applicability:
   value: not-applicable
