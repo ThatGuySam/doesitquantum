@@ -2,13 +2,13 @@
   "version": 1,
   "source": "https://does-it-quantum-tls-observer.samcarlton.workers.dev/v1/observations",
   "generation": "5a228ddf300b0a9f71ca5968ce207e42",
-  "cursor": 225,
+  "cursor": 234,
   "updated": "2026-12-17",
   "hosts": {
     "api.cloudflare.com": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-16",
+      "last_checked": "2026-12-17",
       "preference": "unconfirmed",
       "confirmed_since": null,
       "classical_since": null,
@@ -94,12 +94,18 @@
     "github.com": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-16",
-      "preference": "unconfirmed",
+      "last_checked": "2026-12-17",
+      "preference": "classical-observed",
       "confirmed_since": null,
       "classical_since": null,
       "cadence_restored": null,
-      "vantages": []
+      "vantages": [
+        "cf-worker:LHR",
+        "cf-worker:MXP",
+        "cf-worker:NRT",
+        "cf-worker:SJC",
+        "tiki"
+      ]
     },
     "index.crates.io": {
       "cadence": "weekly",
@@ -121,7 +127,7 @@
     "js.stripe.com": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-16",
+      "last_checked": "2026-12-17",
       "preference": "unconfirmed",
       "confirmed_since": null,
       "classical_since": null,
@@ -131,7 +137,7 @@
     "kms.us-east-1.amazonaws.com": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-16",
+      "last_checked": "2026-12-17",
       "preference": "unconfirmed",
       "confirmed_since": null,
       "classical_since": null,
@@ -186,14 +192,20 @@
       ]
     },
     "registry-1.docker.io": {
-      "cadence": "daily",
+      "cadence": "weekly",
       "runner": "worker",
-      "last_checked": "2026-12-16",
-      "preference": "unconfirmed",
-      "confirmed_since": null,
+      "last_checked": "2026-12-17",
+      "preference": "hybrid-confirmed",
+      "confirmed_since": "2026-12-11",
       "classical_since": null,
       "cadence_restored": null,
-      "vantages": []
+      "vantages": [
+        "cf-worker:EWR",
+        "cf-worker:LHR",
+        "cf-worker:NRT",
+        "cf-worker:SJC",
+        "tiki"
+      ]
     },
     "registry.npmjs.org": {
       "cadence": "daily",
@@ -235,7 +247,7 @@
     "storage.googleapis.com": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-16",
+      "last_checked": "2026-12-17",
       "preference": "unconfirmed",
       "confirmed_since": null,
       "classical_since": null,
