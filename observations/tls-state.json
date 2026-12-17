@@ -2,7 +2,7 @@
   "version": 1,
   "source": "https://does-it-quantum-tls-observer.samcarlton.workers.dev/v1/observations",
   "generation": "5a228ddf300b0a9f71ca5968ce207e42",
-  "cursor": 216,
+  "cursor": 225,
   "updated": "2026-12-17",
   "hosts": {
     "api.cloudflare.com": {
@@ -56,14 +56,20 @@
       "vantages": []
     },
     "checkout.stripe.com": {
-      "cadence": "daily",
+      "cadence": "weekly",
       "runner": "worker",
-      "last_checked": "2026-12-16",
-      "preference": "unconfirmed",
-      "confirmed_since": null,
+      "last_checked": "2026-12-17",
+      "preference": "hybrid-confirmed",
+      "confirmed_since": "2026-12-11",
       "classical_since": null,
       "cadence_restored": null,
-      "vantages": []
+      "vantages": [
+        "cf-worker:EWR",
+        "cf-worker:MXP",
+        "cf-worker:NRT",
+        "cf-worker:SIN",
+        "tiki"
+      ]
     },
     "files.pythonhosted.org": {
       "cadence": "daily",
@@ -163,14 +169,21 @@
       "vantages": []
     },
     "pypi.org": {
-      "cadence": "daily",
+      "cadence": "weekly",
       "runner": "worker",
-      "last_checked": "2026-12-16",
-      "preference": "unconfirmed",
-      "confirmed_since": null,
+      "last_checked": "2026-12-17",
+      "preference": "hybrid-confirmed",
+      "confirmed_since": "2026-12-11",
       "classical_since": null,
       "cadence_restored": null,
-      "vantages": []
+      "vantages": [
+        "cf-worker:EWR",
+        "cf-worker:MXP",
+        "cf-worker:NRT",
+        "cf-worker:SIN",
+        "cf-worker:SJC",
+        "tiki"
+      ]
     },
     "registry-1.docker.io": {
       "cadence": "daily",
@@ -193,14 +206,21 @@
       "vantages": []
     },
     "rubygems.org": {
-      "cadence": "daily",
+      "cadence": "weekly",
       "runner": "worker",
-      "last_checked": "2026-12-16",
-      "preference": "unconfirmed",
-      "confirmed_since": null,
+      "last_checked": "2026-12-17",
+      "preference": "hybrid-confirmed",
+      "confirmed_since": "2026-12-11",
       "classical_since": null,
       "cadence_restored": null,
-      "vantages": []
+      "vantages": [
+        "cf-worker:EWR",
+        "cf-worker:MXP",
+        "cf-worker:NRT",
+        "cf-worker:SIN",
+        "cf-worker:SJC",
+        "tiki"
+      ]
     },
     "s3tables.us-east-2.amazonaws.com": {
       "cadence": "daily",
