@@ -3,8 +3,8 @@ schema_version: 3
 description: null
 description_source: null
 latest_known_version: pierrezemb/gostatic:latest
-latest_known_version_source: https://fly.io/docs/getting-started/get-started-by-framework/
-latest_known_version_checked: 2026-12-10
+latest_known_version_source: https://raw.githubusercontent.com/superfly/flyctl/v0.5.36/scanner/templates/static/Dockerfile
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -32,9 +32,9 @@ signatures:
   note: ""
   sources: []
 summary: Fly.io Static site run. Fly Launch generates these stages when it detects this project and finds no application Dockerfile. Default post-quantum TLS is undetermined for the workload.
-last_verified: 2026-12-10
+last_verified: 2026-12-17
 confidence: unverified
-upstream_url: https://fly.io/docs/getting-started/get-started-by-framework/
+upstream_url: https://docs.fly.io/getting-started/get-started-by-framework
 dependencies:
   - target: runtime/go
     constraint: "*"
@@ -49,6 +49,8 @@ Image or stack `pierrezemb/gostatic:latest`. The upstream scratch build serves H
 
 Base OS. scratch.
 
+The [flyctl v0.5.36 template](https://raw.githubusercontent.com/superfly/flyctl/v0.5.36/scanner/templates/static/Dockerfile) specifies `FROM pierrezemb/gostatic` (accessed 2026-12-17).
+
 Platform entry [`cloud/fly`](https://doesitquantum.com/cloud/fly/).
 
-Sources [fly-frameworks](https://fly.io/docs/getting-started/get-started-by-framework/), [fly-scanner--templates--static--Dockerfile](https://raw.githubusercontent.com/superfly/flyctl/8e06abcf0ebb479b35414eff82609e115c63ee4e/scanner/templates/static/Dockerfile), [fly-builder](https://fly.io/docs/reference/builders/), [gostatic](https://github.com/PierreZ/goStatic).
+Sources [fly-frameworks](https://docs.fly.io/getting-started/get-started-by-framework), [fly-scanner--templates--static--Dockerfile](https://raw.githubusercontent.com/superfly/flyctl/8e06abcf0ebb479b35414eff82609e115c63ee4e/scanner/templates/static/Dockerfile), [fly-builder](https://docs.fly.io/reference/builders), [gostatic](https://github.com/PierreZ/goStatic).
