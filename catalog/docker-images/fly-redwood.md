@@ -3,8 +3,8 @@ schema_version: 3
 description: null
 description_source: null
 latest_known_version: node:16.13.0-alpine
-latest_known_version_source: https://fly.io/docs/getting-started/get-started-by-framework/
-latest_known_version_checked: 2026-12-10
+latest_known_version_source: https://raw.githubusercontent.com/superfly/flyctl/v0.5.36/scanner/templates/redwood/Dockerfile
+latest_known_version_checked: 2026-12-17
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -32,9 +32,9 @@ signatures:
   note: ""
   sources: []
 summary: Fly.io RedwoodJS build/run. Fly Launch generates these stages when it detects this project and finds no application Dockerfile. Default post-quantum TLS is undetermined for the workload.
-last_verified: 2026-12-10
+last_verified: 2026-12-17
 confidence: unverified
-upstream_url: https://fly.io/docs/getting-started/get-started-by-framework/
+upstream_url: https://docs.fly.io/getting-started/get-started-by-framework
 dependencies:
   - target: os/alpine
     constraint: "*"
@@ -54,6 +54,8 @@ Image or stack `node:16.13.0-alpine`. The current checked-in generator pins Node
 
 Base OS. Alpine.
 
+The [flyctl v0.5.36 template](https://raw.githubusercontent.com/superfly/flyctl/v0.5.36/scanner/templates/redwood/Dockerfile) specifies `ARG BASE_IMAGE=node:16.13.0-alpine` (accessed 2026-12-17).
+
 Platform entry [`cloud/fly`](https://doesitquantum.com/cloud/fly/).
 
-Sources [fly-frameworks](https://fly.io/docs/getting-started/get-started-by-framework/), [fly-scanner--templates--redwood--Dockerfile](https://raw.githubusercontent.com/superfly/flyctl/8e06abcf0ebb479b35414eff82609e115c63ee4e/scanner/templates/redwood/Dockerfile), [fly-builder](https://fly.io/docs/reference/builders/), [fly-redwood-scanner](https://raw.githubusercontent.com/superfly/flyctl/8e06abcf0ebb479b35414eff82609e115c63ee4e/scanner/redwood.go), [node-tls](https://github.com/nodejs/node/blob/main/BUILDING.md).
+Sources [fly-frameworks](https://docs.fly.io/getting-started/get-started-by-framework), [fly-scanner--templates--redwood--Dockerfile](https://raw.githubusercontent.com/superfly/flyctl/8e06abcf0ebb479b35414eff82609e115c63ee4e/scanner/templates/redwood/Dockerfile), [fly-builder](https://docs.fly.io/reference/builders), [fly-redwood-scanner](https://raw.githubusercontent.com/superfly/flyctl/8e06abcf0ebb479b35414eff82609e115c63ee4e/scanner/redwood.go), [node-tls](https://github.com/nodejs/node/blob/main/BUILDING.md).
