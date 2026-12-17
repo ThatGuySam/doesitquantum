@@ -32,9 +32,9 @@ signatures:
   note: ""
   sources: []
 summary: Fly.io Ruby build/run. Fly Launch generates these stages when it detects this project and finds no application Dockerfile. Default post-quantum TLS is undetermined for the workload.
-last_verified: 2026-12-10
+last_verified: 2026-12-17
 confidence: unverified
-upstream_url: https://fly.io/docs/getting-started/get-started-by-framework/
+upstream_url: https://docs.fly.io/getting-started/get-started-by-framework
 dependencies:
   - target: os/debian
     constraint: "*"
@@ -62,6 +62,8 @@ Base OS. Debian.
 
 System crypto evidence. OpenSSL (tag-dependent library).
 
+The [flyctl v0.5.36 template](https://raw.githubusercontent.com/superfly/flyctl/v0.5.36/scanner/templates/ruby/Dockerfile) specifies `FROM ruby:$RUBY_VERSION-slim as base` (accessed 2026-12-17).
+
 Platform entry [`cloud/fly`](https://doesitquantum.com/cloud/fly/).
 
-Sources [fly-frameworks](https://fly.io/docs/getting-started/get-started-by-framework/), [fly-scanner--templates--ruby--Dockerfile](https://raw.githubusercontent.com/superfly/flyctl/8e06abcf0ebb479b35414eff82609e115c63ee4e/scanner/templates/ruby/Dockerfile), [fly-builder](https://fly.io/docs/reference/builders/), [gitlab-ruby-pkgs](https://packages.debian.org/bookworm/amd64/libssl3).
+Sources [fly-frameworks](https://docs.fly.io/getting-started/get-started-by-framework), [fly-scanner--templates--ruby--Dockerfile](https://raw.githubusercontent.com/superfly/flyctl/8e06abcf0ebb479b35414eff82609e115c63ee4e/scanner/templates/ruby/Dockerfile), [fly-builder](https://docs.fly.io/reference/builders), [gitlab-ruby-pkgs](https://packages.debian.org/bookworm/amd64/libssl3).
