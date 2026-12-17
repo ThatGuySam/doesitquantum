@@ -32,9 +32,9 @@ signatures:
   note: ""
   sources: []
 summary: Fly.io Node.js framework build/run. Fly Launch generates these stages when it detects this project and finds no application Dockerfile. Default post-quantum TLS is undetermined for the workload.
-last_verified: 2026-12-10
+last_verified: 2026-12-17
 confidence: unverified
-upstream_url: https://fly.io/docs/getting-started/get-started-by-framework/
+upstream_url: https://docs.fly.io/getting-started/get-started-by-framework
 dependencies:
   - target: tool/openssl
     constraint: "*"
@@ -53,6 +53,8 @@ Fly.io Node.js framework build/run. Fly Launch generates these stages when it de
 
 Image or stack `node:${NODE_VERSION}-<variant>`. The standard upstream Node binary bundles OpenSSL. Node version and OS variant follow the project and generator settings. Fly writes a Dockerfile at launch. Its floating base tags can change on rebuild. Refresh literal versions in that file to move to a different tag, then redeploy.
 
+The [Node.js template](https://raw.githubusercontent.com/fly-apps/dockerfile-node/aaa86cf918fcf0d87dc15aeac0246e463305004f/templates/Dockerfile.ejs) specifies `FROM node:${NODE_VERSION}-<%= variant %>` (accessed 2026-12-17).
+
 Platform entry [`cloud/fly`](https://doesitquantum.com/cloud/fly/).
 
-Sources [fly-frameworks](https://fly.io/docs/getting-started/get-started-by-framework/), [fly-node-templates--Dockerfile.ejs](https://raw.githubusercontent.com/fly-apps/dockerfile-node/aaa86cf918fcf0d87dc15aeac0246e463305004f/templates/Dockerfile.ejs), [fly-builder](https://fly.io/docs/reference/builders/), [fly-scanner--jsFramework.go](https://raw.githubusercontent.com/superfly/flyctl/8e06abcf0ebb479b35414eff82609e115c63ee4e/scanner/jsFramework.go), [node-tls](https://github.com/nodejs/node/blob/main/BUILDING.md).
+Sources [fly-frameworks](https://docs.fly.io/getting-started/get-started-by-framework), [fly-builder](https://docs.fly.io/reference/builders), [fly-scanner--jsFramework.go](https://raw.githubusercontent.com/superfly/flyctl/8e06abcf0ebb479b35414eff82609e115c63ee4e/scanner/jsFramework.go), [node-tls](https://github.com/nodejs/node/blob/main/BUILDING.md).
