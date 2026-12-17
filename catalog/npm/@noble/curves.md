@@ -25,10 +25,10 @@ key_exchange:
   algorithm: null
   note: "The agreement APIs use classical curves."
   sources:
-    - url: "https://raw.githubusercontent.com/paulmillr/noble-curves/main/README.md"
-      title: "raw.githubusercontent.com · README.md"
+    - url: "https://raw.githubusercontent.com/paulmillr/noble-curves/2.5.0/README.md"
+      title: "noble-curves 2.5.0 README"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-17"
       quote: "We provide ECDH over all Weierstrass curves, and over 2 Montgomery curves"
 signatures:
   status: "not-pq"
@@ -36,32 +36,32 @@ signatures:
   algorithm: null
   note: "The signature APIs in this package use classical curves."
   sources:
-    - url: "https://raw.githubusercontent.com/paulmillr/noble-curves/main/README.md"
-      title: "raw.githubusercontent.com · README.md"
+    - url: "https://raw.githubusercontent.com/paulmillr/noble-curves/2.5.0/README.md"
+      title: "noble-curves 2.5.0 README"
       published: null
-      accessed: "2026-12-03"
-      quote: "break elliptic curve cryptography (both ECDSA / EdDSA & ECDH)"
+      accessed: "2026-12-17"
+      quote: "ECDSA, EdDSA, Schnorr, BLS signatures"
     - url: "https://github.com/paulmillr/noble-curves/releases/tag/2.5.0"
       title: "noble-curves 2.5.0 release"
       published: null
       accessed: "2026-12-09"
       quote: "2.5.0"
 summary: "Uses classical elliptic curves for key agreement and signatures."
-last_verified: "2026-12-09"
+last_verified: "2026-12-17"
 confidence: "primary"
 headline_scope: primitive-api
 scope_sources:
-  - url: https://raw.githubusercontent.com/paulmillr/noble-curves/main/README.md
-    title: raw.githubusercontent.com · README.md
+  - url: https://raw.githubusercontent.com/paulmillr/noble-curves/2.5.0/README.md
+    title: noble-curves 2.5.0 README
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-17'
     quote: We provide ECDH over all Weierstrass curves, and over 2 Montgomery curves
     id: key-exchange-1
-  - url: https://raw.githubusercontent.com/paulmillr/noble-curves/main/README.md
-    title: raw.githubusercontent.com · README.md
+  - url: https://raw.githubusercontent.com/paulmillr/noble-curves/2.5.0/README.md
+    title: noble-curves 2.5.0 README
     published: null
-    accessed: '2026-12-03'
-    quote: break elliptic curve cryptography (both ECDSA / EdDSA & ECDH)
+    accessed: '2026-12-17'
+    quote: ECDSA, EdDSA, Schnorr, BLS signatures
     id: signatures-1
 scopes:
   - id: primitive-api
