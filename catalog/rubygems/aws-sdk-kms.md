@@ -39,15 +39,20 @@ signatures:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from AWS KMS and AWS SDK request signing."
+  note: "KMS supports ML-DSA key pairs for signing. The SDK’s HTTPS connection and request signing are separate operations."
   sources:
     - url: "https://rubygems.org/api/v1/gems/aws-sdk-kms.json"
       title: "RubyGems publisher metadata for aws-sdk-kms"
       published: null
       accessed: "2026-12-03"
       quote: "Official AWS Ruby gem for AWS Key Management Service (KMS). This gem is part of the AWS SDK for Ruby."
+    - url: "https://raw.githubusercontent.com/aws/aws-sdk-ruby/version-3/gems/aws-sdk-kms/CHANGELOG.md"
+      title: "AWS SDK for Ruby KMS changelog for 1.105.0"
+      published: null
+      accessed: "2026-12-17"
+      quote: "AWS KMS announces the support of ML-DSA key pairs that creates post-quantum safe digital signatures."
 summary: "Check aws-sdk-core transport and remote AWS KMS operations for the effective algorithms."
-last_verified: "2026-12-09"
+last_verified: "2026-12-17"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
