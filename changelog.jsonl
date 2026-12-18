@@ -4940,3 +4940,4 @@
 {"date":"2026-12-18","type":"corrected","ecosystem":"docker-images","id":"gcp-functions-php85","summary":"Update the documented stack to libssl3t64 3.0.13-0ubuntu3.18.","source":"https://docs.cloud.google.com/docs/buildpacks/stacks"}
 {"date":"2026-12-18","type":"corrected","ecosystem":"pypi","id":"mypy","summary":"Cite pip invocation in mypy 2.5.0.","source":"https://raw.githubusercontent.com/python/mypy/v2.5.0/mypy/main.py"}
 {"date":"2026-12-18","type":"corrected","ecosystem":"rubygems","id":"net-protocol","summary":"Cite the Net::HTTP 0.11.1 socket handoff.","source":"https://raw.githubusercontent.com/ruby/net-http/v0.11.1/lib/net/http.rb"}
+{"date":"2026-12-18","type":"corrected","ecosystem":"pypi","id":"s3transfer","summary":"Cite the 0.19.4 botocore requirement.","source":"https://pypi.org/pypi/s3transfer/0.19.4/json"}
