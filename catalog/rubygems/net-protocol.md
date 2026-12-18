@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: The package supplies shared socket I/O and TLS helpers to network clients.
-last_verified: 2026-12-10
+last_verified: 2026-12-18
 confidence: unverified
 upstream_url: https://github.com/ruby/net-protocol
 dependencies:
@@ -43,10 +43,10 @@ dependencies:
     basis: declared
 scope_sources:
   - id: trace-provider-1
-    url: https://raw.githubusercontent.com/ruby/net-http/v0.10.0/lib/net/http.rb
+    url: https://raw.githubusercontent.com/ruby/net-http/v0.11.1/lib/net/http.rb
     title: rubygems/net-protocol · upstream transport selection
     published: null
-    accessed: 2026-12-10
+    accessed: 2026-12-18
     quote: s = OpenSSL::SSL::SSLSocket.new(s, @ssl_context)
 scopes:
   - id: catalog-assessment
