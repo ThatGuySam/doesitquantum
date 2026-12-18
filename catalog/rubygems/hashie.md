@@ -39,7 +39,7 @@ dependencies:
   - target: rubygems/logger
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/hashie/versions/6.0.0.json
+    source: https://rubygems.org/api/v2/rubygems/hashie/versions/6.1.0.json
     basis: declared
 ---
 

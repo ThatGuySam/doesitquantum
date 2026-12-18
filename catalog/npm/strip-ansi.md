@@ -14,9 +14,9 @@ aliases: []
 registry: npm/strip-ansi
 dependencies:
   - target: npm/ansi-regex
-    constraint: ^6.2.2
+    constraint: ^6.6.0
     usage: runtime
-    source: https://registry.npmjs.org/strip-ansi/7.2.0
+    source: https://registry.npmjs.org/strip-ansi/8.0.0
     basis: declared
 id: "strip-ansi"
 name: "strip-ansi"

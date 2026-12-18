@@ -100,9 +100,9 @@ scopes:
     requirements: []
 dependencies:
   - target: npm/@noble/hashes
-    constraint: 2.5.0
+    constraint: 2.5.1
     usage: runtime
-    source: https://registry.npmjs.org/%40noble%2Fcurves/2.5.0
+    source: https://registry.npmjs.org/%40noble%2Fcurves/2.5.1
     basis: declared
 ---
 

@@ -42,39 +42,39 @@ confidence: unverified
 upstream_url: https://github.com/aws/aws-sdk-go-v2
 dependencies:
   - target: go/github.com/aws/aws-sdk-go-v2
-    constraint: v1.51.0
+    constraint: v1.51.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.22.1.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.22.2.mod
     basis: declared
   - target: go/github.com/aws/aws-sdk-go-v2/feature/ec2/imds
-    constraint: v1.20.15
+    constraint: v1.20.16
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.22.1.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.22.2.mod
     basis: declared
   - target: go/github.com/aws/aws-sdk-go-v2/service/signin
-    constraint: v1.16.1
+    constraint: v1.16.2
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.22.1.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.22.2.mod
     basis: declared
   - target: go/github.com/aws/aws-sdk-go-v2/service/sso
-    constraint: v1.41.1
+    constraint: v1.41.2
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.22.1.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.22.2.mod
     basis: declared
   - target: go/github.com/aws/aws-sdk-go-v2/service/ssooidc
-    constraint: v1.46.1
+    constraint: v1.46.2
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.22.1.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.22.2.mod
     basis: declared
   - target: go/github.com/aws/aws-sdk-go-v2/service/sts
-    constraint: v1.57.1
+    constraint: v1.57.2
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.22.1.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.22.2.mod
     basis: declared
   - target: go/github.com/aws/smithy-go
-    constraint: v1.31.0
+    constraint: v1.31.2
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.22.1.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/credentials/@v/v1.22.2.mod
     basis: declared
 ---
 

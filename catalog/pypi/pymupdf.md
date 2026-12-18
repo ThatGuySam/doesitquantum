@@ -45,42 +45,42 @@ dependencies:
   - target: pypi/networkx
     constraint: "*"
     usage: runtime
-    source: https://pypi.org/pypi/pymupdf/2.2/json
+    source: https://pypi.org/pypi/pymupdf/2.3/json
     basis: declared
   - target: pypi/numpy
     constraint: "*"
     usage: runtime
-    source: https://pypi.org/pypi/pymupdf/2.2/json
+    source: https://pypi.org/pypi/pymupdf/2.3/json
     basis: declared
   - target: pypi/onnxruntime
     constraint: "*"
     usage: runtime
-    source: https://pypi.org/pypi/pymupdf/2.2/json
+    source: https://pypi.org/pypi/pymupdf/2.3/json
     basis: declared
   - target: pypi/psutil
     constraint: "*"
     usage: runtime
-    source: https://pypi.org/pypi/pymupdf/2.2/json
+    source: https://pypi.org/pypi/pymupdf/2.3/json
     basis: declared
   - target: pypi/pymupdf-layout
-    constraint: ==2.2
+    constraint: ==2.3
     usage: runtime
-    source: https://pypi.org/pypi/pymupdf/2.2/json
+    source: https://pypi.org/pypi/pymupdf/2.3/json
     basis: declared
   - target: pypi/pymupdf4llm
-    constraint: ==2.2
+    constraint: ==2.3
     usage: runtime
-    source: https://pypi.org/pypi/pymupdf/2.2/json
+    source: https://pypi.org/pypi/pymupdf/2.3/json
     basis: declared
   - target: pypi/pyyaml
     constraint: "*"
     usage: runtime
-    source: https://pypi.org/pypi/pymupdf/2.2/json
+    source: https://pypi.org/pypi/pymupdf/2.3/json
     basis: declared
   - target: pypi/tabulate
     constraint: "*"
     usage: runtime
-    source: https://pypi.org/pypi/pymupdf/2.2/json
+    source: https://pypi.org/pypi/pymupdf/2.3/json
     basis: declared
 scope_sources:
   - id: trace-provider-1

@@ -39,127 +39,127 @@ dependencies:
   - target: pypi/arabic-reshaper
     constraint: ; extra == "full"
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/arabic-reshaper
     constraint: ; extra == "rtl-text"
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/brotli
     constraint: '>=1.2.0; extra == "brotli"'
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/brotli
     constraint: '>=1.2.0; extra == "full"'
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/cryptography
     constraint: '>=43; extra == "crypto"'
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/cryptography
     constraint: '>=43; extra == "full"'
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/flit
     constraint: ; extra == "dev"
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/fonttools
     constraint: ; extra == "fonts"
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/fonttools
     constraint: ; extra == "full"
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/myst-parser
     constraint: ; extra == "docs"
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/pillow
     constraint: '>=8.0.0; extra == "full"'
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/pillow
     constraint: '>=8.0.0; extra == "image"'
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/pip-tools
     constraint: ; extra == "dev"
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/pre-commit
     constraint: ; extra == "dev"
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/pycryptodome
     constraint: ; extra == "cryptodome"
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/pytest-cov
     constraint: ; extra == "dev"
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/pytest-socket
     constraint: ; extra == "dev"
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/pytest-timeout
     constraint: ; extra == "dev"
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/pytest-xdist
     constraint: ; extra == "dev"
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/python-bidi
     constraint: ; extra == "full"
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/python-bidi
     constraint: ; extra == "rtl-text"
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/sphinx
     constraint: ; extra == "docs"
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/sphinx-rtd-theme
     constraint: ; extra == "docs"
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/typing-extensions
     constraint: '>=4.0; python_version < "3.11"'
     usage: runtime
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
   - target: pypi/wheel
     constraint: ; extra == "dev"
     usage: possible
-    source: https://pypi.org/pypi/pypdf/7.4.0/json
+    source: https://pypi.org/pypi/pypdf/7.4.1/json
     basis: declared
 ---
 
