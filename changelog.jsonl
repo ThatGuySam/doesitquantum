@@ -4932,3 +4932,4 @@
 {"date":"2026-12-18","type":"corrected","ecosystem":"go","id":"github.com/aws/smithy-go","summary":"Record v1.31.2.","source":"https://proxy.golang.org/github.com/aws/smithy-go/@latest","field":"latest_known_version"}
 {"date":"2026-12-18","type":"corrected","ecosystem":"pypi","id":"google-auth","summary":"Record the April 2027 grpcio requirement.","source":"https://raw.githubusercontent.com/googleapis/google-cloud-python/google-auth-v2.63.7/packages/google-auth/google/auth/transport/grpc.py"}
 {"date":"2026-12-18","type":"corrected","ecosystem":"docker-images","id":"debian","summary":"Cite the public Docker Hub Linux/amd64 digest.","source":"https://hub.docker.com/v2/repositories/library/debian/tags/latest"}
+{"date":"2026-12-18","type":"corrected","ecosystem":"docker-images","id":"ubuntu","summary":"Cite the public Docker Hub Linux/amd64 digest.","source":"https://hub.docker.com/v2/repositories/library/ubuntu/tags/latest"}
