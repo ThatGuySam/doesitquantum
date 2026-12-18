@@ -26,9 +26,9 @@ key_exchange:
   algorithm: null
   note: A type-check run that uses already-installed stubs can work offline.
   sources:
-    - url: https://raw.githubusercontent.com/python/mypy/v2.4.1/mypy/main.py
-      title: mypy 2.4.1 network behavior
-      accessed: 2026-12-10
+    - url: https://raw.githubusercontent.com/python/mypy/v2.5.0/mypy/main.py
+      title: mypy 2.5.0 network behavior
+      accessed: 2026-12-18
       published: null
       quote: cmd = [options.python_executable, "-m", "pip", "install"] + packages
 signatures:
@@ -38,7 +38,7 @@ signatures:
   note: Public-key authentication for this path has not been assessed.
   sources: []
 summary: During development, the install-types option invokes pip to retrieve missing type stubs when an index is needed.
-last_verified: 2026-12-10
+last_verified: 2026-12-18
 confidence: primary
 upstream_url: https://github.com/python/mypy
 dependencies:
@@ -104,10 +104,10 @@ dependencies:
     basis: declared
 scope_sources:
   - id: trace-provider-1
-    url: https://raw.githubusercontent.com/python/mypy/v2.4.1/mypy/main.py
-    title: mypy 2.4.1 optional stub installation
+    url: https://raw.githubusercontent.com/python/mypy/v2.5.0/mypy/main.py
+    title: mypy 2.5.0 optional stub installation
     published: null
-    accessed: 2026-12-10
+    accessed: 2026-12-18
     quote: cmd = [options.python_executable, "-m", "pip", "install"] + packages
 scopes:
   - id: catalog-assessment
@@ -155,7 +155,7 @@ scopes:
         capability: key_exchange
         group: transport
         target: pypi/pip
-        version_constraint: mypy 2.4.1 --install-types
+        version_constraint: mypy 2.5.0 --install-types
         applies_when: The user runs mypy with --install-types and pip resolves missing stubs from an HTTPS package index.
         feature: Download missing type stubs
         source_refs:
@@ -169,7 +169,7 @@ scopes:
         capability: signatures
         group: transport
         target: pypi/pip
-        version_constraint: mypy 2.4.1 --install-types
+        version_constraint: mypy 2.5.0 --install-types
         applies_when: The user runs mypy with --install-types and pip resolves missing stubs from an HTTPS package index.
         feature: Download missing type stubs
         source_refs:
