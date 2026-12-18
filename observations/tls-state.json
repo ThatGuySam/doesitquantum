@@ -2,7 +2,7 @@
   "version": 1,
   "source": "https://does-it-quantum-tls-observer.samcarlton.workers.dev/v1/observations",
   "generation": "5a228ddf300b0a9f71ca5968ce207e42",
-  "cursor": 246,
+  "cursor": 249,
   "updated": "2026-12-18",
   "hosts": {
     "api.cloudflare.com": {
@@ -94,7 +94,7 @@
     "github.com": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "preference": "classical-observed",
       "confirmed_since": null,
       "classical_since": null,
