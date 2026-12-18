@@ -2,8 +2,8 @@
   "version": 1,
   "source": "https://does-it-quantum-tls-observer.samcarlton.workers.dev/v1/observations",
   "generation": "5a228ddf300b0a9f71ca5968ce207e42",
-  "cursor": 243,
-  "updated": "2026-12-17",
+  "cursor": 246,
+  "updated": "2026-12-18",
   "hosts": {
     "api.cloudflare.com": {
       "cadence": "daily",
@@ -38,7 +38,7 @@
     "api.stripe.com": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-16",
+      "last_checked": "2026-12-17",
       "preference": "unconfirmed",
       "confirmed_since": null,
       "classical_since": null,
@@ -84,7 +84,7 @@
     "firstdeploy-demo.onrender.com": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "preference": "unconfirmed",
       "confirmed_since": null,
       "classical_since": null,
@@ -157,7 +157,7 @@
     "mars-ticket-to-pr-console-6ms2v.ondigitalocean.app": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "preference": "unconfirmed",
       "confirmed_since": null,
       "classical_since": null,
@@ -237,7 +237,7 @@
     "s3tables.us-east-2.amazonaws.com": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-18",
       "preference": "unconfirmed",
       "confirmed_since": null,
       "classical_since": null,
