@@ -4934,3 +4934,4 @@
 {"date":"2026-12-18","type":"corrected","ecosystem":"docker-images","id":"debian","summary":"Cite the public Docker Hub Linux/amd64 digest.","source":"https://hub.docker.com/v2/repositories/library/debian/tags/latest"}
 {"date":"2026-12-18","type":"corrected","ecosystem":"docker-images","id":"ubuntu","summary":"Cite the public Docker Hub Linux/amd64 digest.","source":"https://hub.docker.com/v2/repositories/library/ubuntu/tags/latest"}
 {"date":"2026-12-18","type":"corrected","ecosystem":"docker-images","id":"buildpack-deps","summary":"Cite the public Docker Hub Linux/amd64 digest.","source":"https://hub.docker.com/v2/repositories/library/buildpack-deps/tags/latest"}
+{"date":"2026-12-18","type":"corrected","ecosystem":"docker-images","id":"gcp-functions-php82","summary":"Update the documented stack to libssl3 3.0.2-0ubuntu1.31.","source":"https://docs.cloud.google.com/docs/buildpacks/stacks"}
