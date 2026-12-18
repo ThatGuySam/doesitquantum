@@ -26,16 +26,16 @@ key_exchange:
   note: The local JWT signing operation does not exchange keys. OAuth HTTPS requests use a separate transport, such as AuthorizedSession over Requests, whose TLS algorithms depend on the configured client and peer.
   sources:
     - id: search-key-exchange-1
-      url: https://raw.githubusercontent.com/googleapis/google-cloud-python/google-auth-v2.63.4/packages/google-auth/google/auth/jwt.py
-      title: Google Auth 2.63.4 JWT encoder
+      url: https://raw.githubusercontent.com/googleapis/google-cloud-python/google-auth-v2.63.7/packages/google-auth/google/auth/jwt.py
+      title: Google Auth 2.63.7 JWT encoder
       published: null
-      accessed: 2026-12-11
+      accessed: 2026-12-18
       quote: signature = signer.sign(signing_input)
     - id: search-key-exchange-2
-      url: https://raw.githubusercontent.com/googleapis/google-cloud-python/google-auth-v2.63.4/packages/google-auth/google/auth/transport/requests.py
-      title: Google Auth 2.63.4 Requests transport
+      url: https://raw.githubusercontent.com/googleapis/google-cloud-python/google-auth-v2.63.7/packages/google-auth/google/auth/transport/requests.py
+      title: Google Auth 2.63.7 Requests transport
       published: null
-      accessed: 2026-12-11
+      accessed: 2026-12-18
       quote: "class AuthorizedSession(requests.Session):"
 signatures:
   status: "not-pq"
@@ -43,13 +43,13 @@ signatures:
   algorithm: null
   note: "The service-account JWT signer uses RSA or classical elliptic curves."
   sources:
-    - url: "https://raw.githubusercontent.com/googleapis/google-cloud-python/google-auth-v2.63.4/packages/google-auth/google/auth/crypt/rsa.py"
-      title: "Google Auth 2.63.4 RSA signer and verifier source"
+    - url: "https://raw.githubusercontent.com/googleapis/google-cloud-python/google-auth-v2.63.7/packages/google-auth/google/auth/crypt/rsa.py"
+      title: "Google Auth 2.63.7 RSA signer and verifier source"
       published: null
-      accessed: "2026-12-10"
+      accessed: "2026-12-18"
       quote: "RSA cryptography signer and verifier."
 summary: Google Auth signs service-account JWTs with classical algorithms. HTTPS key exchange depends on the configured transport.
-last_verified: 2026-12-11
+last_verified: 2026-12-18
 confidence: "primary"
 headline_scope: token-signing
 scope_sources:
@@ -59,10 +59,10 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Google Authentication Library
     id: key-exchange-1
-  - url: https://raw.githubusercontent.com/googleapis/google-cloud-python/google-auth-v2.63.4/packages/google-auth/google/auth/crypt/rsa.py
-    title: Google Auth 2.63.4 RSA signer and verifier source
+  - url: https://raw.githubusercontent.com/googleapis/google-cloud-python/google-auth-v2.63.7/packages/google-auth/google/auth/crypt/rsa.py
+    title: Google Auth 2.63.7 RSA signer and verifier source
     published: null
-    accessed: '2026-12-10'
+    accessed: '2026-12-18'
     quote: RSA cryptography signer and verifier.
     id: signatures-1
 scopes:
@@ -282,6 +282,22 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/google-auth/2.63.7/json
     basis: declared
+statement_hosts:
+  - raw.githubusercontent.com/googleapis
+statements:
+  - url: https://raw.githubusercontent.com/googleapis/google-cloud-python/google-auth-v2.63.7/packages/google-auth/google/auth/transport/grpc.py
+    title: Google Auth plans to require grpcio 1.83.0 in April 2027
+    publisher: Google
+    kind: roadmap
+    published: null
+    accessed: 2026-12-18
+    quote: "grpcio < 1.83.0 does not support Post-Quantum Cryptography (PQC). \"\n            \"Support for non-PQC environments is deprecated. In April 2027, \"\n            \"google-auth will raise its minimum requirements \"\n            \"to enforce grpcio >= 1.83.0."
 ---
 
 Google Auth signs service-account JWTs with classical algorithms. HTTPS key exchange depends on the configured transport.
+
+Google Auth 2.63.7 warns that its gRPC transport will require grpcio 1.83.0 or later in April 2027. The warning concerns transport security. The rating covers local JWT signing.
+
+## Official statements
+
+- [Google Auth plans to require grpcio 1.83.0 in April 2027](<https://raw.githubusercontent.com/googleapis/google-cloud-python/google-auth-v2.63.7/packages/google-auth/google/auth/transport/grpc.py>) · read 2026-12-18
