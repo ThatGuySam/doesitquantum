@@ -2,9 +2,9 @@
 schema_version: 3
 description: The Chromium network stack uses BoringSSL to handle TLS.
 description_source: https://new.chromium.org/developers/design-documents/network-stack/
-latest_known_version: 159.0.8154.107
+latest_known_version: 159.0.8154.112
 latest_known_version_source: https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json
-latest_known_version_checked: 2026-12-16
+latest_known_version_checked: 2026-12-18
 status_changed: 2026-12-13
 applicability:
   value: applicable

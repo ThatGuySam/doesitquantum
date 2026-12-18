@@ -2,9 +2,9 @@
 schema_version: 3
 description: TypeScript is a language for application scale JavaScript development.
 description_source: https://registry.npmjs.org/typescript/latest
-latest_known_version: 7.0.2
+latest_known_version: 7.1.2
 latest_known_version_source: https://registry.npmjs.org/typescript/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-18
 status_changed: 2026-12-04
 applicability:
   value: applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: This Go client library provides access to Google Cloud Storage.
 description_source: https://pkg.go.dev/cloud.google.com/go/storage
-latest_known_version: v1.71.1
+latest_known_version: v1.72.0
 latest_known_version_source: https://proxy.golang.org/cloud.google.com/go/storage/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-18
 status_changed: 2026-12-11
 applicability:
   value: applicable

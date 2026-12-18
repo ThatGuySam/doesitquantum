@@ -2,9 +2,9 @@
 schema_version: 3
 description: null
 description_source: null
-latest_known_version: 1.5.3
+latest_known_version: 1.5.4
 latest_known_version_source: https://registry.npmjs.org/%40radix-ui%2Freact-slot/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-18
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

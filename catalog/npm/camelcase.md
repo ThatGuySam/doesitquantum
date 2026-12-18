@@ -2,9 +2,9 @@
 schema_version: 3
 description: "Convert a dash/dot/underscore/space separated string to camelCase or PascalCase: `foo-bar` → `fooBar`."
 description_source: https://registry.npmjs.org/camelcase/latest
-latest_known_version: 10.0.0
+latest_known_version: 10.0.1
 latest_known_version_source: https://registry.npmjs.org/camelcase/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-18
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

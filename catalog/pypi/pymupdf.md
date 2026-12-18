@@ -2,9 +2,9 @@
 schema_version: 3
 description: A high performance Python library for data extraction, analysis, conversion & manipulation of PDF (and other) documents.
 description_source: https://pypi.org/pypi/pymupdf/json
-latest_known_version: "2.2"
+latest_known_version: "2.3"
 latest_known_version_source: https://pypi.org/pypi/pymupdf/json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-18
 status_changed: 2026-12-10
 applicability:
   value: applicable

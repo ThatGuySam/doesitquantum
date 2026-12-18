@@ -2,9 +2,9 @@
 schema_version: 3
 description: The Wasmtime WASI HTTP host can send guest HTTPS requests through Tokio Rustls.
 description_source: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v51.0.1/crates/wasi-http/src/default_send_request.rs
-latest_known_version: 51.0.1
+latest_known_version: 51.0.2
 latest_known_version_source: https://index.crates.io/wa/sm/wasmtime-wasi-http
-latest_known_version_checked: 2026-12-10
+latest_known_version_checked: 2026-12-18
 status_changed: 2026-12-10
 applicability:
   value: applicable

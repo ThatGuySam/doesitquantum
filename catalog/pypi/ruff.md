@@ -2,9 +2,9 @@
 schema_version: 3
 description: An extremely fast Python linter and code formatter, written in Rust.
 description_source: https://pypi.org/pypi/ruff/json
-latest_known_version: 0.17.7
+latest_known_version: 0.17.8
 latest_known_version_source: https://pypi.org/pypi/ruff/json
-latest_known_version_checked: 2026-12-13
+latest_known_version_checked: 2026-12-18
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

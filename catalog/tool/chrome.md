@@ -2,9 +2,9 @@
 schema_version: 3
 description: Chrome is Google's web browser.
 description_source: https://www.google.com/chrome/
-latest_known_version: 159.0.8154.107
+latest_known_version: 159.0.8154.112
 latest_known_version_source: https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json
-latest_known_version_checked: 2026-12-16
+latest_known_version_checked: 2026-12-18
 status_changed: 2026-12-09
 applicability:
   value: applicable

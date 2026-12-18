@@ -2,9 +2,9 @@
 schema_version: 3
 description: Hashie is a collection of classes and mixins that make hashes more powerful.
 description_source: https://rubygems.org/api/v1/gems/hashie.json
-latest_known_version: 6.0.0
+latest_known_version: 6.1.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/hashie.json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-18
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

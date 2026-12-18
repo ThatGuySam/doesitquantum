@@ -2,9 +2,9 @@
 schema_version: 3
 description: btcd is a full-node bitcoin implementation written in Go.
 description_source: https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=2
-latest_known_version: v0.27.0
+latest_known_version: v0.28.0
 latest_known_version_source: https://proxy.golang.org/github.com/btcsuite/btcd/@latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-18
 status_changed: 2026-12-09
 applicability:
   value: applicable

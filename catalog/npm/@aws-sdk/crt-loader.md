@@ -2,9 +2,9 @@
 schema_version: 3
 description: The SDK loader supplies the aws-crt package for native AWS Common Runtime signing.
 description_source: https://registry.npmjs.org/@aws-sdk%2Fcrt-loader/3.972.92
-latest_known_version: 3.972.94
+latest_known_version: 3.972.95
 latest_known_version_source: https://registry.npmjs.org/%40aws-sdk%2Fcrt-loader/latest
-latest_known_version_checked: 2026-12-17
+latest_known_version_checked: 2026-12-18
 status_changed: 2026-12-10
 applicability:
   value: applicable
