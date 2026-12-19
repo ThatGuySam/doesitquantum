@@ -9,7 +9,7 @@ status_changed: 2026-12-09
 applicability:
   value: applicable
   reason_code: dependency
-  reason: The manifest declares google.golang.org/grpc, a networking dependency that can perform requests when used.
+  reason: The OTLP HTTP trace exporter can pass configured TLS settings to its HTTP transport.
 aliases: []
 registry: go/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp
 id: go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp
@@ -31,8 +31,8 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: The manifest declares google.golang.org/grpc, a networking dependency that can perform requests when used.
-last_verified: 2026-12-09
+summary: The OTLP HTTP trace exporter can pass configured TLS settings to its HTTP transport.
+last_verified: 2026-12-19
 confidence: unverified
 upstream_url: https://github.com/open-telemetry/opentelemetry-go
 dependencies:
@@ -96,6 +96,20 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp/@v/v1.48.0.mod
     basis: declared
+statement_hosts:
+  - raw.githubusercontent.com/open-telemetry
+statements:
+  - url: https://raw.githubusercontent.com/open-telemetry/opentelemetry-go/v1.48.0/exporters/otlp/otlptrace/otlptracehttp/client.go
+    title: OpenTelemetry Go v1.48.0 HTTP trace client TLS configuration
+    publisher: OpenTelemetry
+    kind: documentation
+    published: null
+    accessed: 2026-12-19
+    quote: "clonedTransport.TLSClientConfig = cfg.Traces.TLSCfg"
 ---
 
-The manifest declares google.golang.org/grpc, a networking dependency that can perform requests when used.
+The OTLP HTTP trace exporter can pass configured TLS settings to its HTTP transport.
+
+## Official statements
+
+- [OpenTelemetry Go v1.48.0 HTTP trace client TLS configuration](<https://raw.githubusercontent.com/open-telemetry/opentelemetry-go/v1.48.0/exporters/otlp/otlptrace/otlptracehttp/client.go>) · read 2026-12-19
