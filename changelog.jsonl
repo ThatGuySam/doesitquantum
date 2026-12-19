@@ -5045,3 +5045,4 @@
 {"date":"2026-12-19","type":"corrected","ecosystem":"crates","id":"wasmtime-wasi-http","summary":"Cite the Wasmtime 51.0.2 HTTPS sender.","source":"https://raw.githubusercontent.com/bytecodealliance/wasmtime/v51.0.2/crates/wasi-http/src/default_send_request.rs"}
 {"date":"2026-12-19","type":"corrected","ecosystem":"crates","id":"h2","summary":"Cite the transport boundary in h2 0.4.21.","source":"https://docs.rs/h2/0.4.21/h2/"}
 {"date":"2026-12-19","type":"corrected","ecosystem":"go","id":"go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp","summary":"Cite HTTP client TLS configuration in v1.48.0.","source":"https://raw.githubusercontent.com/open-telemetry/opentelemetry-go/v1.48.0/exporters/otlp/otlptrace/otlptracehttp/client.go"}
+{"date":"2026-12-19","type":"corrected","ecosystem":"npm","id":"aws-crt","summary":"Cite native signing in aws-crt 1.33.6.","source":"https://raw.githubusercontent.com/awslabs/aws-crt-nodejs/v1.33.6/lib/native/auth.ts"}
