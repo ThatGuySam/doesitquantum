@@ -2,9 +2,9 @@
 schema_version: 3
 description: CLI arguments parser.
 description_source: https://registry.npmjs.org/argparse/latest
-latest_known_version: 3.0.4
+latest_known_version: 3.0.5
 latest_known_version_source: https://registry.npmjs.org/argparse/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

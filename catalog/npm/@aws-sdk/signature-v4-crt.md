@@ -2,9 +2,9 @@
 schema_version: 3
 description: The AWS SDK CRT signer delegates SigV4a signing to the AWS Common Runtime through its loader.
 description_source: https://raw.githubusercontent.com/aws/aws-sdk-js-v3/v3.1188.0/packages/signature-v4-crt/src/CrtSignerV4.ts
-latest_known_version: 3.1193.0
+latest_known_version: 3.1194.0
 latest_known_version_source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/latest
-latest_known_version_checked: 2026-12-18
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-10
 applicability:
   value: applicable

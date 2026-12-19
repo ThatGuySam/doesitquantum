@@ -2,9 +2,9 @@
 schema_version: 3
 description: Pythonic WebAuthn.
 description_source: https://pypi.org/pypi/webauthn/json
-latest_known_version: 3.0.1
+latest_known_version: 3.1.0
 latest_known_version_source: https://pypi.org/pypi/webauthn/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-04
 applicability:
   value: applicable

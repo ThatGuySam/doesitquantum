@@ -2,9 +2,9 @@
 schema_version: 3
 description: "AsyncSSH: Asynchronous SSHv2 client and server library."
 description_source: https://pypi.org/pypi/asyncssh/json
-latest_known_version: 2.24.2
+latest_known_version: 2.25.0
 latest_known_version_source: https://pypi.org/pypi/asyncssh/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-03
 applicability:
   value: applicable

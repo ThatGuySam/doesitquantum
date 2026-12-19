@@ -2,9 +2,9 @@
 schema_version: 3
 description: MessagePack is a binary-based efficient object serialization library.
 description_source: https://rubygems.org/api/v1/gems/msgpack.json
-latest_known_version: 1.8.7
+latest_known_version: 1.8.8
 latest_known_version_source: https://rubygems.org/api/v1/gems/msgpack.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

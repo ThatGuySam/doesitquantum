@@ -2,9 +2,9 @@
 schema_version: 3
 description: Protocol Buffers are Google's data interchange format.
 description_source: https://rubygems.org/api/v1/gems/google-protobuf.json
-latest_known_version: 4.37.0
+latest_known_version: 4.37.1
 latest_known_version_source: https://rubygems.org/api/v1/gems/google-protobuf.json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: OpenSSL bindings.
 description_source: https://crates.io/api/v1/crates/openssl
-latest_known_version: 0.10.82
-latest_known_version_source: https://crates.io/api/v1/crates/openssl
-latest_known_version_checked: 2026-12-04
+latest_known_version: 0.10.83
+latest_known_version_source: https://index.crates.io/op/en/openssl
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-03
 applicability:
   value: applicable

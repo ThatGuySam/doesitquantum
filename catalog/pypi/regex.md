@@ -2,9 +2,9 @@
 schema_version: 3
 description: Alternative regular expression module, to replace re.
 description_source: https://pypi.org/pypi/regex/json
-latest_known_version: 2026.12.10
+latest_known_version: 2026.12.19
 latest_known_version_source: https://pypi.org/pypi/regex/json
-latest_known_version_checked: 2026-12-13
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

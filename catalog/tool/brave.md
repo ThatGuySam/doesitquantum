@@ -2,9 +2,9 @@
 schema_version: 3
 description: Brave is a web browser with built-in controls for online tracking.
 description_source: https://brave.com/download/
-latest_known_version: v1.101.67
+latest_known_version: v1.102.72
 latest_known_version_source: https://github.com/brave/brave-browser/releases.atom
-latest_known_version_checked: 2026-12-18
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-11
 applicability:
   value: applicable

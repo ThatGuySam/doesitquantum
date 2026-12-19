@@ -2,9 +2,9 @@
 schema_version: 3
 description: This package provides Python support for Google's Protocol Buffers serialization format.
 description_source: https://protobuf.dev/reference/python/python-generated/
-latest_known_version: 7.37.0
+latest_known_version: 7.37.1
 latest_known_version_source: https://pypi.org/pypi/protobuf/json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

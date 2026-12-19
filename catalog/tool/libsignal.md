@@ -2,9 +2,9 @@
 schema_version: 3
 description: libsignal implements the Signal Protocol for the official Signal clients and servers.
 description_source: https://github.com/signalapp/libsignal
-latest_known_version: "0.109.3"
-latest_known_version_source: https://github.com/signalapp/libsignal/releases/tag/v0.109.3
-latest_known_version_checked: 2026-12-13
+latest_known_version: v0.110.0
+latest_known_version_source: https://github.com/signalapp/libsignal/releases.atom
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-13
 applicability:
   value: applicable

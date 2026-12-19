@@ -2,9 +2,9 @@
 schema_version: 3
 description: A platform independent file lock.
 description_source: https://pypi.org/pypi/filelock/json
-latest_known_version: 4.6.2
+latest_known_version: 4.7.0
 latest_known_version_source: https://pypi.org/pypi/filelock/json
-latest_known_version_checked: 2026-12-18
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: Turns an AST into code.
 description_source: https://registry.npmjs.org/%40babel%2Fgenerator/latest
-latest_known_version: 8.1.8
+latest_known_version: 8.1.9
 latest_known_version_source: https://registry.npmjs.org/%40babel%2Fgenerator/latest
-latest_known_version_checked: 2026-12-16
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

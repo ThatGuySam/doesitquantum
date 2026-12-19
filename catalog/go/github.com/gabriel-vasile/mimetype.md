@@ -2,9 +2,9 @@
 schema_version: 3
 description: Package mimetype uses magic number signatures to detect the MIME type of a file.
 description_source: https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=2
-latest_known_version: v1.4.16
+latest_known_version: v1.4.17
 latest_known_version_source: https://proxy.golang.org/github.com/gabriel-vasile/mimetype/@latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

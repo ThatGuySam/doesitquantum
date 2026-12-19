@@ -2,9 +2,9 @@
 schema_version: 3
 description: A pure-python PDF library capable of splitting, merging, cropping, and transforming PDF files.
 description_source: https://pypi.org/pypi/pypdf/json
-latest_known_version: 7.4.1
+latest_known_version: 7.4.2
 latest_known_version_source: https://pypi.org/pypi/pypdf/json
-latest_known_version_checked: 2026-12-18
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

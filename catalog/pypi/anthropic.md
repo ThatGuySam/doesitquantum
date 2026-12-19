@@ -2,9 +2,9 @@
 schema_version: 3
 description: The official Python library for the anthropic API.
 description_source: https://pypi.org/pypi/anthropic/json
-latest_known_version: 2.22.0
+latest_known_version: 2.23.0
 latest_known_version_source: https://pypi.org/pypi/anthropic/json
-latest_known_version_checked: 2026-12-17
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-09
 applicability:
   value: applicable

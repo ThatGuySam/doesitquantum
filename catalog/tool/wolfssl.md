@@ -2,9 +2,9 @@
 schema_version: 3
 description: wolfSSL is a TLS library used in embedded systems and other applications.
 description_source: https://github.com/wolfSSL/wolfssl
-latest_known_version: v5.9.4-stable
-latest_known_version_source: https://api.github.com/repos/wolfSSL/wolfssl/releases/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version: v5.9.6-stable
+latest_known_version_source: https://github.com/wolfSSL/wolfssl/releases.atom
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-03
 applicability:
   value: applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: Bun is a JavaScript runtime, bundler, package manager, and test runner.
 description_source: https://bun.com/docs
-latest_known_version: bun-v1.4.5
-latest_known_version_source: https://api.github.com/repos/oven-sh/bun/releases/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version: bun-v1.5.0
+latest_known_version_source: https://github.com/oven-sh/bun/releases.atom
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-03
 applicability:
   value: applicable

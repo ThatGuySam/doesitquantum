@@ -2,9 +2,9 @@
 schema_version: 3
 description: Official CORS gin's middleware.
 description_source: https://pkg.go.dev/github.com/gin-contrib/cors
-latest_known_version: v1.7.11
+latest_known_version: v1.7.12
 latest_known_version_source: https://proxy.golang.org/github.com/gin-contrib/cors/@latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

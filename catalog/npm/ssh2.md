@@ -2,9 +2,9 @@
 schema_version: 3
 description: SSH2 client and server modules written in pure JavaScript for node.js.
 description_source: https://registry.npmjs.org/ssh2/latest
-latest_known_version: 1.17.0
+latest_known_version: 2.0.0
 latest_known_version_source: https://registry.npmjs.org/ssh2/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-03
 applicability:
   value: applicable
