@@ -39,17 +39,17 @@ dependencies:
   - target: rubygems/ffi
     constraint: ~> 1
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/google-protobuf/versions/4.37.0.json
+    source: https://rubygems.org/api/v2/rubygems/google-protobuf/versions/4.37.1.json
     basis: declared
   - target: rubygems/ffi-compiler
     constraint: ~> 1
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/google-protobuf/versions/4.37.0.json
+    source: https://rubygems.org/api/v2/rubygems/google-protobuf/versions/4.37.1.json
     basis: declared
   - target: rubygems/rake
     constraint: ~> 13.3
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/google-protobuf/versions/4.37.0.json
+    source: https://rubygems.org/api/v2/rubygems/google-protobuf/versions/4.37.1.json
     basis: declared
 ---
 

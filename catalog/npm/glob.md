@@ -14,14 +14,14 @@ aliases: []
 registry: npm/glob
 dependencies:
   - target: npm/minimatch
-    constraint: ^11.0.16
+    constraint: ^11.0.19
     usage: runtime
-    source: https://registry.npmjs.org/glob/15.0.8
+    source: https://registry.npmjs.org/glob/15.0.9
     basis: declared
   - target: npm/path-scurry
-    constraint: ^4.1.2
+    constraint: ^4.1.4
     usage: runtime
-    source: https://registry.npmjs.org/glob/15.0.8
+    source: https://registry.npmjs.org/glob/15.0.9
     basis: declared
 id: "glob"
 name: "glob"

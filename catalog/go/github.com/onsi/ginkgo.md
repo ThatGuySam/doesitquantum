@@ -17,52 +17,52 @@ dependencies:
   - target: go/github.com/Masterminds/semver/v3
     constraint: v3.5.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.38.0.mod
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.39.0.mod
     basis: declared
   - target: go/github.com/gkampitakis/go-snaps
     constraint: v0.5.26
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.38.0.mod
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.39.0.mod
     basis: declared
   - target: go/github.com/go-logr/logr
     constraint: v1.4.4
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.38.0.mod
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.39.0.mod
     basis: declared
   - target: go/github.com/go-task/slim-sprig/v3
     constraint: v3.0.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.38.0.mod
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.39.0.mod
     basis: declared
   - target: go/github.com/google/pprof
     constraint: v0.0.0-20261211224611-a146631e369a
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.38.0.mod
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.39.0.mod
     basis: declared
   - target: go/github.com/joshdk/go-junit
     constraint: v1.0.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.38.0.mod
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.39.0.mod
     basis: declared
   - target: go/github.com/mfridman/tparse
     constraint: v0.20.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.38.0.mod
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.39.0.mod
     basis: declared
   - target: go/github.com/onsi/gomega
     constraint: v1.45.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.38.0.mod
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.39.0.mod
     basis: declared
   - target: go/golang.org/x/sys
     constraint: v0.51.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.38.0.mod
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.39.0.mod
     basis: declared
   - target: go/golang.org/x/tools
     constraint: v0.54.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.38.0.mod
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.39.0.mod
     basis: declared
 id: github.com/onsi/ginkgo
 name: Ginkgo

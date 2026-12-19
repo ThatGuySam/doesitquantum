@@ -56,12 +56,6 @@ dependencies:
     usage: runtime
     source: https://registry.npmjs.org/%40aws-sdk%2Fcrt-loader/3.972.95
     basis: declared
-  - target: npm/aws-crt
-    constraint: ^1.31.0 for native SigV4a signing
-    usage: possible
-    phase: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fcrt-loader/3.972.95
-    basis: declared
   - target: npm/tslib
     constraint: ^2.6.2
     usage: runtime

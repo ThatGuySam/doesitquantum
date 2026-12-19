@@ -16,7 +16,7 @@ dependencies:
   - target: npm/@babel/types
     constraint: ^8.1.8
     usage: runtime
-    source: https://registry.npmjs.org/%40babel%2Fparser/8.1.8
+    source: https://registry.npmjs.org/%40babel%2Fparser/8.1.9
     basis: declared
 id: "@babel/parser"
 name: "@babel/parser"

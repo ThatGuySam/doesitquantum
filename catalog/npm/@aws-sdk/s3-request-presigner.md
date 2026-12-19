@@ -16,32 +16,32 @@ dependencies:
   - target: npm/@aws-sdk/core
     constraint: ^3.982.2
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1193.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1194.0
     basis: declared
   - target: npm/@aws-sdk/signature-v4-multi-region
     constraint: ^3.996.53
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1193.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1194.0
     basis: declared
   - target: npm/@aws-sdk/types
     constraint: ^3.975.2
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1193.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1194.0
     basis: declared
   - target: npm/@smithy/core
     constraint: ^3.43.2
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1193.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1194.0
     basis: declared
   - target: npm/@smithy/types
     constraint: ^4.21.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1193.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1194.0
     basis: declared
   - target: npm/tslib
     constraint: ^2.6.2
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1193.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1194.0
     basis: declared
 id: "@aws-sdk/s3-request-presigner"
 name: "@aws-sdk/s3-request-presigner"

@@ -16,27 +16,27 @@ dependencies:
   - target: pypi/cbor2
     constraint: ">=6.1.2"
     usage: runtime
-    source: https://pypi.org/pypi/webauthn/3.0.1/json
+    source: https://pypi.org/pypi/webauthn/3.1.0/json
     basis: declared
   - target: pypi/cryptography
     constraint: ">=49.0.0"
     usage: runtime
-    source: https://pypi.org/pypi/webauthn/3.0.1/json
+    source: https://pypi.org/pypi/webauthn/3.1.0/json
     basis: declared
   - target: pypi/pyasn1
     constraint: ">=0.6.2"
     usage: runtime
-    source: https://pypi.org/pypi/webauthn/3.0.1/json
+    source: https://pypi.org/pypi/webauthn/3.1.0/json
     basis: declared
   - target: pypi/pyasn1-modules
     constraint: ">=0.4.2"
     usage: runtime
-    source: https://pypi.org/pypi/webauthn/3.0.1/json
+    source: https://pypi.org/pypi/webauthn/3.1.0/json
     basis: declared
   - target: pypi/pyopenssl
     constraint: ">=26.3.0"
     usage: runtime
-    source: https://pypi.org/pypi/webauthn/3.0.1/json
+    source: https://pypi.org/pypi/webauthn/3.1.0/json
     basis: declared
 id: "webauthn"
 name: webauthn (Python package)

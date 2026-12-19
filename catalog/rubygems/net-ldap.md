@@ -134,12 +134,12 @@ dependencies:
   - target: rubygems/base64
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/net-ldap/versions/0.21.0.json
+    source: https://rubygems.org/api/v2/rubygems/net-ldap/versions/0.22.0.json
     basis: declared
   - target: rubygems/ostruct
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/net-ldap/versions/0.21.0.json
+    source: https://rubygems.org/api/v2/rubygems/net-ldap/versions/0.22.0.json
     basis: declared
 ---
 

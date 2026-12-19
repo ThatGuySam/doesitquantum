@@ -39,62 +39,62 @@ dependencies:
   - target: go/github.com/go-openapi/jsonpointer
     constraint: v1.0.4
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.30.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.31.0.mod
     basis: declared
   - target: go/github.com/go-openapi/swag/cmdutils
-    constraint: v0.30.1
+    constraint: v0.31.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.30.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.31.0.mod
     basis: declared
   - target: go/github.com/go-openapi/swag/conv
-    constraint: v0.30.1
+    constraint: v0.31.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.30.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.31.0.mod
     basis: declared
   - target: go/github.com/go-openapi/swag/fileutils
-    constraint: v0.30.1
+    constraint: v0.31.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.30.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.31.0.mod
     basis: declared
   - target: go/github.com/go-openapi/swag/jsonutils
-    constraint: v0.30.1
+    constraint: v0.31.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.30.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.31.0.mod
     basis: declared
   - target: go/github.com/go-openapi/swag/loading
-    constraint: v0.30.1
+    constraint: v0.31.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.30.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.31.0.mod
     basis: declared
   - target: go/github.com/go-openapi/swag/mangling
-    constraint: v0.30.1
+    constraint: v0.31.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.30.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.31.0.mod
     basis: declared
   - target: go/github.com/go-openapi/swag/netutils
-    constraint: v0.30.1
+    constraint: v0.31.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.30.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.31.0.mod
     basis: declared
   - target: go/github.com/go-openapi/swag/stringutils
-    constraint: v0.30.1
+    constraint: v0.31.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.30.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.31.0.mod
     basis: declared
   - target: go/github.com/go-openapi/swag/typeutils
-    constraint: v0.30.1
+    constraint: v0.31.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.30.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.31.0.mod
     basis: declared
   - target: go/github.com/go-openapi/swag/yamlutils
-    constraint: v0.30.1
+    constraint: v0.31.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.30.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.31.0.mod
     basis: declared
   - target: go/github.com/go-openapi/testify/v2
     constraint: v2.9.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.30.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/@v/v0.31.0.mod
     basis: declared
 ---
 

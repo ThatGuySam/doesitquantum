@@ -202,13 +202,13 @@ dependencies:
     basis: declared
     phase: runtime
   - target: crates/openssl-macros
-    constraint: ^0.1.1
+    constraint: ^0.1.2
     usage: runtime
     source: https://index.crates.io/op/en/openssl
     basis: declared
     phase: runtime
   - target: crates/openssl-sys
-    constraint: ^0.9.118
+    constraint: ^0.9.119
     usage: runtime
     source: https://index.crates.io/op/en/openssl
     basis: declared

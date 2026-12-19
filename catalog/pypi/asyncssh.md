@@ -167,47 +167,47 @@ dependencies:
   - target: pypi/bcrypt
     constraint: '>=3.1.3; extra == "bcrypt"'
     usage: possible
-    source: https://pypi.org/pypi/asyncssh/2.24.2/json
+    source: https://pypi.org/pypi/asyncssh/2.25.0/json
     basis: declared
   - target: pypi/cryptography
     constraint: ">=48.0.1"
     usage: runtime
-    source: https://pypi.org/pypi/asyncssh/2.24.2/json
+    source: https://pypi.org/pypi/asyncssh/2.25.0/json
     basis: declared
   - target: pypi/fido2
     constraint: '>=2; extra == "fido2"'
     usage: possible
-    source: https://pypi.org/pypi/asyncssh/2.24.2/json
+    source: https://pypi.org/pypi/asyncssh/2.25.0/json
     basis: declared
   - target: pypi/gssapi
     constraint: '>=1.2.0; extra == "gssapi"'
     usage: possible
-    source: https://pypi.org/pypi/asyncssh/2.24.2/json
+    source: https://pypi.org/pypi/asyncssh/2.25.0/json
     basis: declared
   - target: pypi/ifaddr
     constraint: '>=0.2.0; extra == "ifaddr"'
     usage: possible
-    source: https://pypi.org/pypi/asyncssh/2.24.2/json
+    source: https://pypi.org/pypi/asyncssh/2.25.0/json
     basis: declared
   - target: pypi/pyopenssl
     constraint: '>=23.0.0; extra == "pyopenssl"'
     usage: possible
-    source: https://pypi.org/pypi/asyncssh/2.24.2/json
+    source: https://pypi.org/pypi/asyncssh/2.25.0/json
     basis: declared
   - target: pypi/python-pkcs11
     constraint: '>=0.7.0; extra == "pkcs11"'
     usage: possible
-    source: https://pypi.org/pypi/asyncssh/2.24.2/json
+    source: https://pypi.org/pypi/asyncssh/2.25.0/json
     basis: declared
   - target: pypi/pywin32
     constraint: '>=227; extra == "pywin32"'
     usage: possible
-    source: https://pypi.org/pypi/asyncssh/2.24.2/json
+    source: https://pypi.org/pypi/asyncssh/2.25.0/json
     basis: declared
   - target: pypi/typing-extensions
     constraint: ">=4.0.0"
     usage: runtime
-    source: https://pypi.org/pypi/asyncssh/2.24.2/json
+    source: https://pypi.org/pypi/asyncssh/2.25.0/json
     basis: declared
 ---
 

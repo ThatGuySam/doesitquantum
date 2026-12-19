@@ -39,12 +39,12 @@ dependencies:
   - target: go/github.com/gin-gonic/gin
     constraint: v1.12.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/gin-contrib/cors/@v/v1.7.11.mod
+    source: https://proxy.golang.org/github.com/gin-contrib/cors/@v/v1.7.12.mod
     basis: declared
   - target: go/github.com/stretchr/testify
-    constraint: v1.11.1
+    constraint: v1.12.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/gin-contrib/cors/@v/v1.7.11.mod
+    source: https://proxy.golang.org/github.com/gin-contrib/cors/@v/v1.7.12.mod
     basis: declared
 ---
 
