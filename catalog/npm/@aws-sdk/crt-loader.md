@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: The SDK loader supplies the aws-crt package for native AWS Common Runtime signing.
-description_source: https://registry.npmjs.org/@aws-sdk%2Fcrt-loader/3.972.92
+description_source: https://registry.npmjs.org/%40aws-sdk%2Fcrt-loader/3.972.95
 latest_known_version: 3.972.95
 latest_known_version_source: https://registry.npmjs.org/%40aws-sdk%2Fcrt-loader/latest
 latest_known_version_checked: 2026-12-18
@@ -25,10 +25,10 @@ key_exchange:
   algorithm: null
   note: This trace covers a signing operation.
   sources:
-    - url: https://registry.npmjs.org/@aws-sdk%2Fcrt-loader/3.972.92
+    - url: https://registry.npmjs.org/%40aws-sdk%2Fcrt-loader/3.972.95
       title: AWS SDK CRT loader npm dependencies
       published: null
-      accessed: 2026-12-10
+      accessed: 2026-12-19
       quote: '"aws-crt":"^1.31.0"'
 signatures:
   status: unknown
@@ -36,15 +36,15 @@ signatures:
   algorithm: null
   note: The SDK loader supplies the aws-crt package for native AWS Common Runtime signing.
   sources:
-    - url: https://registry.npmjs.org/@aws-sdk%2Fcrt-loader/3.972.92
+    - url: https://registry.npmjs.org/%40aws-sdk%2Fcrt-loader/3.972.95
       title: AWS SDK CRT loader npm dependencies
       published: null
-      accessed: 2026-12-10
+      accessed: 2026-12-19
       quote: '"aws-crt":"^1.31.0"'
 summary: The SDK loader supplies the aws-crt package for native AWS Common Runtime signing.
-last_verified: 2026-12-10
+last_verified: 2026-12-19
 confidence: primary
-upstream_url: https://registry.npmjs.org/@aws-sdk%2Fcrt-loader/3.972.92
+upstream_url: https://registry.npmjs.org/%40aws-sdk%2Fcrt-loader/3.972.95
 dependencies:
   - target: npm/@aws-sdk/core
     constraint: ^3.982.2
@@ -60,7 +60,7 @@ dependencies:
     constraint: ^1.31.0 for native SigV4a signing
     usage: possible
     phase: runtime
-    source: https://registry.npmjs.org/@aws-sdk%2Fcrt-loader/3.972.92
+    source: https://registry.npmjs.org/%40aws-sdk%2Fcrt-loader/3.972.95
     basis: declared
   - target: npm/tslib
     constraint: ^2.6.2
