@@ -3,7 +3,7 @@ import { assessEntry } from "../packages/cli/src/verdict"
 import { type CatalogItem, parseEntryFields } from "./markdown"
 
 export function statusChanged(root: string, item: CatalogItem, revision = "HEAD"): string {
-  const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8" })
+  const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })
   const log = git("log", "--first-parent", "--format=%H %cs", revision, "--", item.path)
   const current = assessEntry(item.entry).overallStatus
   let changed: string | undefined

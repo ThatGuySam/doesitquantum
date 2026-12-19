@@ -32,7 +32,7 @@ export function checkChangelog(root: string, items: CatalogItem[], base?: string
   const nextLog = parseChangelog(text)
   if (base === undefined) return
   if (!/^[a-f0-9]{40}$/.test(base)) throw new Error("CATALOG_BASE_SHA must be a full commit SHA")
-  const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8" })
+  const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })
   const previousText = git("show", `${base}:changelog.jsonl`)
   if (!text.startsWith(previousText)) throw new Error("changelog.jsonl is append-only")
   const oldLog = parseChangelog(previousText)
