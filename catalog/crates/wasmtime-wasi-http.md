@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: The Wasmtime WASI HTTP host can send guest HTTPS requests through Tokio Rustls.
-description_source: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v51.0.1/crates/wasi-http/src/default_send_request.rs
+description_source: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v51.0.2/crates/wasi-http/src/default_send_request.rs
 latest_known_version: 51.0.2
 latest_known_version_source: https://index.crates.io/wa/sm/wasmtime-wasi-http
 latest_known_version_checked: 2026-12-18
@@ -25,10 +25,10 @@ key_exchange:
   algorithm: null
   note: The Wasmtime WASI HTTP host can send guest HTTPS requests through Tokio Rustls.
   sources:
-    - url: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v51.0.1/crates/wasi-http/src/default_send_request.rs
-      title: Wasmtime v51.0.1 default WASI HTTP sender
+    - url: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v51.0.2/crates/wasi-http/src/default_send_request.rs
+      title: Wasmtime v51.0.2 default WASI HTTP sender
       published: null
-      accessed: 2026-12-10
+      accessed: 2026-12-19
       quote: let connector = tokio_rustls::TlsConnector::from(std::sync::Arc::new(config));
 signatures:
   status: unknown
@@ -36,15 +36,15 @@ signatures:
   algorithm: null
   note: The Wasmtime WASI HTTP host can send guest HTTPS requests through Tokio Rustls.
   sources:
-    - url: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v51.0.1/crates/wasi-http/src/default_send_request.rs
-      title: Wasmtime v51.0.1 default WASI HTTP sender
+    - url: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v51.0.2/crates/wasi-http/src/default_send_request.rs
+      title: Wasmtime v51.0.2 default WASI HTTP sender
       published: null
-      accessed: 2026-12-10
+      accessed: 2026-12-19
       quote: let connector = tokio_rustls::TlsConnector::from(std::sync::Arc::new(config));
 summary: The Wasmtime WASI HTTP host can send guest HTTPS requests through Tokio Rustls.
-last_verified: 2026-12-11
+last_verified: 2026-12-19
 confidence: primary
-upstream_url: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v51.0.1/crates/wasi-http/src/default_send_request.rs
+upstream_url: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v51.0.2/crates/wasi-http/src/default_send_request.rs
 dependencies:
   - target: crates/async-trait
     constraint: ^0.1.89
@@ -209,10 +209,10 @@ dependencies:
     basis: declared
     phase: runtime
   - target: tool/tokio-rustls-ring
-    constraint: 0.26.4 with ring for the v51.0.1 default HTTPS sender
+    constraint: 0.26.4 with ring for the v51.0.2 default HTTPS sender
     usage: possible
     phase: runtime
-    source: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v51.0.1/Cargo.toml
+    source: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v51.0.2/Cargo.toml
     basis: declared
 ---
 
