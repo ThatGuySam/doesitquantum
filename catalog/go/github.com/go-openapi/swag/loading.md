@@ -1,10 +1,10 @@
 ---
 schema_version: 3
 description: The loading module fetches remote OpenAPI documents with the Go standard HTTP client by default.
-description_source: https://pkg.go.dev/github.com/go-openapi/swag/loading@v0.29.3
-latest_known_version: v0.30.1
+description_source: https://pkg.go.dev/github.com/go-openapi/swag/loading@v0.31.0
+latest_known_version: v0.31.0
 latest_known_version_source: https://proxy.golang.org/github.com/go-openapi/swag/loading/@latest
-latest_known_version_checked: 2026-12-15
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -25,10 +25,10 @@ key_exchange:
   note: The installed transport, its settings and the peer determine the effective algorithm.
   since_version: null
   sources:
-    - url: https://pkg.go.dev/github.com/go-openapi/swag/loading@v0.29.3
-      title: go-openapi loading v0.29.3
+    - url: https://pkg.go.dev/github.com/go-openapi/swag/loading@v0.31.0
+      title: go-openapi loading v0.31.0
       published: null
-      accessed: 2026-12-10
+      accessed: 2026-12-19
       quote: Remote loading uses a standard net/http client.
 signatures:
   status: unknown
@@ -36,38 +36,52 @@ signatures:
   note: The installed transport, its settings and the peer determine the effective algorithm.
   since_version: null
   sources:
-    - url: https://pkg.go.dev/github.com/go-openapi/swag/loading@v0.29.3
-      title: go-openapi loading v0.29.3
+    - url: https://pkg.go.dev/github.com/go-openapi/swag/loading@v0.31.0
+      title: go-openapi loading v0.31.0
       published: null
-      accessed: 2026-12-10
+      accessed: 2026-12-19
       quote: Remote loading uses a standard net/http client.
 summary: The loading module fetches remote OpenAPI documents with the Go standard HTTP client by default.
-last_verified: 2026-12-10
+last_verified: 2026-12-19
 confidence: primary
 dependencies:
   - target: go/github.com/go-openapi/swag/yamlutils
-    constraint: v0.30.1
+    constraint: v0.31.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/loading/@v/v0.30.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/loading/@v/v0.31.0.mod
     basis: declared
   - target: go/github.com/go-openapi/testify/enable/go-yaml/v2
     constraint: v2.9.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/loading/@v/v0.30.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/loading/@v/v0.31.0.mod
     basis: declared
   - target: go/github.com/go-openapi/testify/v2
     constraint: v2.9.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/loading/@v/v0.30.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/loading/@v/v0.31.0.mod
     basis: declared
   - target: go/net/http
-    constraint: v0.29.2 and v0.29.3, selecting the standard client for an HTTPS URL
-    source: https://pkg.go.dev/github.com/go-openapi/swag/loading@v0.29.3
+    constraint: v0.31.0, selecting the standard client for an HTTPS URL
+    source: https://pkg.go.dev/github.com/go-openapi/swag/loading@v0.31.0
     basis: inferred
     phase: runtime
     usage: possible
+statement_hosts:
+  - proxy.golang.org
+statements:
+  - url: https://proxy.golang.org/github.com/go-openapi/swag/loading/@latest
+    title: go-openapi loading v0.31.0 on the Go module proxy
+    publisher: Go module proxy
+    kind: status
+    published: null
+    accessed: 2026-12-19
+    quote: "\"Version\":\"v0.31.0\""
 ---
 
 The loading module fetches remote OpenAPI documents with the Go standard HTTP client by default.
 
-[Upstream documentation](https://pkg.go.dev/github.com/go-openapi/swag/loading@v0.29.3)
+[Upstream documentation](https://pkg.go.dev/github.com/go-openapi/swag/loading@v0.31.0)
+
+## Official statements
+
+- [go-openapi loading v0.31.0 on the Go module proxy](<https://proxy.golang.org/github.com/go-openapi/swag/loading/@latest>) · read 2026-12-19

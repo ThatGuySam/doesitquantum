@@ -5035,3 +5035,4 @@
 {"date":"2026-12-18","type":"corrected","ecosystem":"rubygems","id":"hashie","summary":"Record declared dependencies for v6.1.0.","recorded_at":"2026-12-18T11:31:49.527Z","source":"https://rubygems.org/api/v2/rubygems/hashie/versions/6.1.0.json"}
 {"date":"2026-12-19","type":"corrected","ecosystem":"tool","id":"rustls-ring","summary":"Record 0.23.49.","source":"https://crates.io/api/v1/crates/rustls","field":"latest_known_version"}
 {"date":"2026-12-19","type":"corrected","ecosystem":"rubygems","id":"net-imap","summary":"Record 0.7.0.","source":"https://rubygems.org/api/v1/gems/net-imap.json","field":"latest_known_version"}
+{"date":"2026-12-19","type":"corrected","ecosystem":"go","id":"github.com/go-openapi/swag/loading","summary":"Record v0.31.0.","source":"https://proxy.golang.org/github.com/go-openapi/swag/loading/@latest","field":"latest_known_version"}
