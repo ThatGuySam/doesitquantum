@@ -25,11 +25,11 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://pypi.org/pypi/google-api-core/2.46.1/json
-      title: "Google API Core 2.46.1 registry record"
+    - url: https://pypi.org/pypi/google-api-core/2.46.2/json
+      title: "Google API Core 2.46.2 registry record"
       published: null
-      accessed: "2026-12-11"
-      quote: "\"version\":\"2.46.1\""
+      accessed: "2026-12-19"
+      quote: "\"version\":\"2.46.2\""
 
 signatures:
   status: unknown
@@ -38,7 +38,7 @@ signatures:
   note: ""
   sources: []
 summary: The documented interface implements a network client, network requests, or a transport.
-last_verified: 2026-12-11
+last_verified: 2026-12-19
 confidence: unverified
 upstream_url: https://github.com/googleapis/google-cloud-python
 dependencies:
@@ -112,6 +112,22 @@ dependencies:
     usage: runtime
     source: https://pypi.org/pypi/google-api-core/2.46.2/json
     basis: declared
+statement_hosts:
+  - raw.githubusercontent.com/googleapis
+statements:
+  - url: https://raw.githubusercontent.com/googleapis/google-cloud-python/google-api-core-v2.46.2/packages/google-api-core/google/api_core/_python_package_support.py
+    title: Google API Core plans to require grpcio 1.83.0 in April 2027
+    publisher: Google
+    kind: roadmap
+    published: null
+    accessed: 2026-12-19
+    quote: "Support for non-PQC environments is deprecated. In April 2027, \"\n    \"Google Cloud Python packages will raise their minimum requirements \"\n    \"(including google-api-core, grpcio, and grpcio-status) to enforce grpcio >= 1.83.0."
 ---
 
 The documented interface implements a network client, network requests, or a transport.
+
+Google API Core 2.46.2 warns that Google Cloud Python packages will require grpcio 1.83.0 or later in April 2027. The warning does not say which algorithms a connection negotiates today.
+
+## Official statements
+
+- [Google API Core plans to require grpcio 1.83.0 in April 2027](<https://raw.githubusercontent.com/googleapis/google-cloud-python/google-api-core-v2.46.2/packages/google-api-core/google/api_core/_python_package_support.py>) · read 2026-12-19
