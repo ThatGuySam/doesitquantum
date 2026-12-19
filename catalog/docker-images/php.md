@@ -2,9 +2,9 @@
 schema_version: 3
 description: null
 description_source: null
-latest_known_version: latest@sha256:262f3083f4ccfb92d40438212d2a0348a68be14f9f753af5e50e0a8da3397d8e
-latest_known_version_source: https://registry-1.docker.io/v2/library/php/manifests/sha256:262f3083f4ccfb92d40438212d2a0348a68be14f9f753af5e50e0a8da3397d8e
-latest_known_version_checked: 2026-12-10
+latest_known_version: latest@sha256:a9a1f010ff8aa612c25a4ac68bd39d395273b4a6607ffc016c813974673e945d
+latest_known_version_source: https://hub.docker.com/v2/repositories/library/php/tags/latest
+latest_known_version_checked: 2026-12-19
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: Post-quantum TLS for the default Linux/amd64 image has not been verified.
-last_verified: 2026-12-10
+last_verified: 2026-12-19
 confidence: unverified
 upstream_url: https://hub.docker.com/_/php
 dependencies:
@@ -40,7 +40,7 @@ dependencies:
     constraint: trixie-slim
     usage: possible
     basis: declared
-    source: https://raw.githubusercontent.com/docker-library/php/3b25f4162a9bd144d3f447d03cb8fe16c0d2c9cc/8.6/trixie/cli/Dockerfile
+    source: https://raw.githubusercontent.com/docker-library/php/2e2631b4be576f69de4b390f3d168a06580231cc/8.6/trixie/cli/Dockerfile
   - target: os/debian
     constraint: trixie
     usage: possible
@@ -50,9 +50,23 @@ dependencies:
     constraint: "*"
     usage: possible
     basis: inferred
-    source: https://raw.githubusercontent.com/docker-library/php/3b25f4162a9bd144d3f447d03cb8fe16c0d2c9cc/8.6/trixie/cli/Dockerfile
+    source: https://raw.githubusercontent.com/docker-library/php/2e2631b4be576f69de4b390f3d168a06580231cc/8.6/trixie/cli/Dockerfile
+statement_hosts:
+  - hub.docker.com
+statements:
+  - url: https://hub.docker.com/v2/repositories/library/php/tags/latest
+    title: Linux/amd64 digest for php latest
+    publisher: Docker Hub
+    kind: status
+    published: null
+    accessed: 2026-12-19
+    quote: "\"architecture\":\"amd64\",\"features\":\"\",\"variant\":null,\"digest\":\"sha256:a9a1f010ff8aa612c25a4ac68bd39d395273b4a6607ffc016c813974673e945d\",\"os\":\"linux\""
 ---
 
 Post-quantum TLS for the default Linux/amd64 image has not been verified.
 
-The PHP source build enables OpenSSL and derives shared-library dependencies. [Workload evidence](https://raw.githubusercontent.com/docker-library/php/3b25f4162a9bd144d3f447d03cb8fe16c0d2c9cc/8.6/trixie/cli/Dockerfile). The [distribution package index](https://packages.debian.org/trixie/amd64/libssl3t64) lists `3.5.10-1~deb13u1`. The installed patch version needs a digest-matched package inventory.
+The PHP source build enables OpenSSL and derives shared-library dependencies. [Workload evidence](https://raw.githubusercontent.com/docker-library/php/2e2631b4be576f69de4b390f3d168a06580231cc/8.6/trixie/cli/Dockerfile). The [distribution package index](https://packages.debian.org/trixie/amd64/libssl3t64) lists `3.5.10-1~deb13u1`. The installed patch version needs a digest-matched package inventory.
+
+## Official statements
+
+- [Linux/amd64 digest for php latest](<https://hub.docker.com/v2/repositories/library/php/tags/latest>) · read 2026-12-19
