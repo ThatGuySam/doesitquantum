@@ -47,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "aws-lc-rs = [\"rustls/aws_lc_rs\"]"
 summary: "Check rustls and its selected crypto provider for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-19"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -227,6 +227,22 @@ dependencies:
     source: https://index.crates.io/hy/pe/hyper-rustls
     basis: declared
     phase: runtime
+statement_hosts:
+  - github.com/rustls
+statements:
+  - url: https://github.com/rustls/hyper-rustls/releases/tag/v/0.27.11
+    title: hyper-rustls 0.27.11 deprecates implicit provider selection
+    publisher: hyper-rustls
+    kind: release-notes
+    published: null
+    accessed: 2026-12-19
+    quote: "this release deprecates API that depends on implicit CryptoProvider selection, because the ring provider does not support post-quantum algorithms."
 ---
 
 Check rustls and its selected crypto provider for the effective algorithms.
+
+hyper-rustls 0.27.11 deprecates APIs that rely on implicit provider selection because ring lacks post-quantum support.
+
+## Official statements
+
+- [hyper-rustls 0.27.11 deprecates implicit provider selection](<https://github.com/rustls/hyper-rustls/releases/tag/v/0.27.11>) · read 2026-12-19
