@@ -5041,3 +5041,4 @@
 {"date":"2026-12-19","type":"corrected","ecosystem":"docker-images","id":"eclipse-temurin","summary":"Cite the public Docker Hub Linux/amd64 digest.","source":"https://hub.docker.com/v2/repositories/library/eclipse-temurin/tags/latest"}
 {"date":"2026-12-19","type":"corrected","ecosystem":"pypi","id":"google-api-core","summary":"Record the April 2027 grpcio minimum.","source":"https://raw.githubusercontent.com/googleapis/google-cloud-python/google-api-core-v2.46.2/packages/google-api-core/google/api_core/_python_package_support.py"}
 {"date":"2026-12-19","type":"corrected","ecosystem":"crates","id":"hyper-rustls","summary":"Cite the deprecation of implicit provider selection.","source":"https://github.com/rustls/hyper-rustls/releases/tag/v/0.27.11"}
+{"date":"2026-12-19","type":"corrected","ecosystem":"crates","id":"quinn","summary":"Cite provider selection in quinn-proto 0.11.19.","source":"https://docs.rs/crate/quinn-proto/0.11.19/source/src/crypto/rustls.rs"}

@@ -50,10 +50,10 @@ key_exchange:
       accessed: 2026-12-11
       quote: The aws-lc-rs provider now prefers X25519MLKEM768 key exchange regardless of crate features.
     - id: search-20261210-key-exchange-5
-      url: https://docs.rs/crate/quinn-proto/0.11.18/source/src/crypto/rustls.rs
-      title: Quinn-proto 0.11.18 provider selection
+      url: https://docs.rs/crate/quinn-proto/0.11.19/source/src/crypto/rustls.rs
+      title: Quinn-proto 0.11.19 provider selection
       published: null
-      accessed: 2026-12-12
+      accessed: 2026-12-19
       quote: '#[cfg(all(feature = "rustls-aws-lc-rs", not(feature = "rustls-ring")))] let provider = rustls::crypto::aws_lc_rs::default_provider();'
   requires:
     - flag
@@ -88,16 +88,16 @@ signatures:
       accessed: 2026-12-11
       quote: Support for post-quantum secure ML-DSA certificates is now enabled by default in the aws-lc-rs crypto provider.
     - id: search-20261210-signatures-5
-      url: https://docs.rs/crate/quinn-proto/0.11.18/source/src/crypto/rustls.rs
-      title: Quinn-proto 0.11.18 provider selection
+      url: https://docs.rs/crate/quinn-proto/0.11.19/source/src/crypto/rustls.rs
+      title: Quinn-proto 0.11.19 provider selection
       published: null
-      accessed: 2026-12-12
+      accessed: 2026-12-19
       quote: '#[cfg(all(feature = "rustls-aws-lc-rs", not(feature = "rustls-ring")))] let provider = rustls::crypto::aws_lc_rs::default_provider();'
   requires:
     - flag
     - private-pki
 summary: Quinn 0.11.12 defaults to classical ring. For AWS-LC, disable rustls-ring and enable rustls-aws-lc-rs. With Rustls 0.23.48 and a compatible peer, this prefers hybrid X25519MLKEM768. ML-DSA also needs compatible credentials.
-last_verified: "2026-12-03"
+last_verified: "2026-12-19"
 confidence: "primary"
 headline_scope: quic
 scope_sources:
