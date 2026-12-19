@@ -5038,3 +5038,4 @@
 {"date":"2026-12-19","type":"corrected","ecosystem":"go","id":"github.com/go-openapi/swag/loading","summary":"Record v0.31.0.","source":"https://proxy.golang.org/github.com/go-openapi/swag/loading/@latest","field":"latest_known_version"}
 {"date":"2026-12-19","type":"corrected","ecosystem":"docker-images","id":"alpine","summary":"Record Linux/amd64 digest 4982316723c1.","source":"https://hub.docker.com/v2/repositories/library/alpine/tags/latest","field":"latest_known_version"}
 {"date":"2026-12-19","type":"corrected","ecosystem":"docker-images","id":"php","summary":"Record Linux/amd64 digest a9a1f010ff8a.","source":"https://hub.docker.com/v2/repositories/library/php/tags/latest","field":"latest_known_version"}
+{"date":"2026-12-19","type":"corrected","ecosystem":"docker-images","id":"eclipse-temurin","summary":"Cite the public Docker Hub Linux/amd64 digest.","source":"https://hub.docker.com/v2/repositories/library/eclipse-temurin/tags/latest"}
