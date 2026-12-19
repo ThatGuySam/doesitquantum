@@ -257,10 +257,10 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "FastAPI framework, high performance, easy to learn, fast to code, ready for production"
     - url: https://fastapi.tiangolo.com/release-notes/
-      title: "FastAPI 0.167.0 release notes"
-      published: "2026-12-10"
-      accessed: "2026-12-11"
-      quote: "0.167.0 (2026-12-10)"
+      title: "FastAPI 0.168.3 release notes"
+      published: "2026-12-17"
+      accessed: "2026-12-19"
+      quote: "0.168.3 (2026-12-17)"
 signatures:
   status: "not-applicable"
   since_version: null
@@ -273,7 +273,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "FastAPI framework, high performance, easy to learn, fast to code, ready for production"
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-11"
+last_verified: "2026-12-19"
 confidence: "primary"
 ---
 
