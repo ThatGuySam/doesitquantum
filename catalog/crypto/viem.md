@@ -2,9 +2,9 @@
 schema_version: 3
 description: viem is a TypeScript library for Ethereum RPC, wallets, and accounts.
 description_source: https://github.com/wevm/viem
-latest_known_version: viem@2.58.10
-latest_known_version_source: https://github.com/wevm/viem/releases/tag/viem%402.58.10
-latest_known_version_checked: 2026-12-10
+latest_known_version: viem@2.58.14
+latest_known_version_source: https://github.com/wevm/viem/releases/tag/viem%402.58.14
+latest_known_version_checked: 2026-12-20
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -24,10 +24,10 @@ key_exchange:
   note: Built-in HTTP transport delegates to fetch. The underlying runtime and RPC peer determine TLS key negotiation.
   since_version: null
   sources:
-    - url: https://raw.githubusercontent.com/wevm/viem/viem@2.58.10/src/clients/transports/http.ts
+    - url: https://raw.githubusercontent.com/wevm/viem/viem@2.58.14/src/clients/transports/http.ts
       title: http.ts
       published: null
-      accessed: 2026-12-10
+      accessed: 2026-12-20
       quote: Request configuration to pass to `fetch`.
 signatures:
   status: not-pq
@@ -35,17 +35,17 @@ signatures:
   note: The reviewed native private-key account signer uses secp256k1. External wallet accounts have independent policies.
   since_version: null
   sources:
-    - url: https://raw.githubusercontent.com/wevm/viem/viem@2.58.10/src/accounts/utils/sign.ts
+    - url: https://raw.githubusercontent.com/wevm/viem/viem@2.58.14/src/accounts/utils/sign.ts
       title: sign.ts
       published: null
-      accessed: 2026-12-10
+      accessed: 2026-12-20
       quote: const { r, s, recovery } = secp256k1.sign(
 summary: The reviewed native private-key account signer uses secp256k1. External wallet accounts have independent policies. Built-in HTTP transport delegates to fetch. The underlying runtime and RPC peer determine TLS key negotiation.
-last_verified: 2026-12-10
+last_verified: 2026-12-20
 confidence: primary
 upstream_url: https://github.com/wevm/viem
 ---
 
 The reviewed native private-key account signer uses secp256k1. External wallet accounts have independent policies. Built-in HTTP transport delegates to fetch. The underlying runtime and RPC peer determine TLS key negotiation.
 
-[Source repository](https://github.com/wevm/viem) · [License](https://raw.githubusercontent.com/wevm/viem/viem@2.58.10/src/LICENSE) (MIT) · [Release viem@2.58.10](https://github.com/wevm/viem/releases/tag/viem%402.58.10)
+[Source repository](https://github.com/wevm/viem) · [License](https://raw.githubusercontent.com/wevm/viem/viem@2.58.14/src/LICENSE) (MIT) · [Release viem@2.58.14](https://github.com/wevm/viem/releases/tag/viem%402.58.14)
