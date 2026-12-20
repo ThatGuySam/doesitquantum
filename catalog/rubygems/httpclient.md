@@ -4,7 +4,7 @@ description: Gives something like the functionality of libwww-perl (LWP) in Ruby
 description_source: https://rubygems.org/api/v1/gems/httpclient.json
 latest_known_version: 2.11.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/httpclient.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-20
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -42,7 +42,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "gives something like the functionality of libwww-perl (LWP) in Ruby"
 summary: "Check Ruby OpenSSL for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-20"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -59,11 +59,11 @@ scope_sources:
     quote: gives something like the functionality of libwww-perl (LWP) in Ruby
     id: signatures-1
   - id: trace-provider-3
-    url: https://raw.githubusercontent.com/nahi/httpclient/master/lib/httpclient/ssl_socket.rb
-    title: Ruby HTTPClient TLS transport
+    url: https://raw.githubusercontent.com/nahi/httpclient/v2.11.0/lib/httpclient/ssl_socket.rb
+    title: Ruby HTTPClient TLS transport in 2.11.0
     published: null
-    accessed: 2026-12-10
-    quote: OpenSSL::SSL::SSLSocket
+    accessed: 2026-12-20
+    quote: OpenSSL::SSL::SSLSocket.new(socket, ctx)
 scopes:
   - id: tls
     label: Outbound HTTPS client
