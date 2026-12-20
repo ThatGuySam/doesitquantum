@@ -335,7 +335,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [GitLab GitLab.com hosted Linux CI &#40;Docker image&#41;](catalog/docker-images/gitlab-ci-ruby-3-1.md) | 🟠 | 🟠 | ❓ | GitLab GitLab.com hosted Linux CI. GitLab.com hosted Linux … |
 | [Heroku 24 run base &#40;Docker image&#41;](catalog/docker-images/heroku-24.md) | ❓ | ❓ | ❓ | Heroku 24 run base. New Cedar buildpack apps use heroku-24.… |
 | [Heroku 24 build base &#40;Docker image&#41;](catalog/docker-images/heroku-24-build.md) | 🟠 | 🟠 | ❓ | Heroku 24 build base. Selected with the default Heroku-24 b… |
-| [Heroku 24 CNB builder &#40;Docker image&#41;](catalog/docker-images/heroku-24-cnb-builder.md) | ❓ | ❓ | ❓ | Heroku 24 CNB builder. Selected with the default Heroku-24 … |
+| [Heroku 24 CNB builder &#40;Docker image&#41;](catalog/docker-images/heroku-24-cnb-builder.md) | 🟠 | 🟠 | ❓ | Heroku 24 CNB builder. Selected with the default Heroku-24 … |
 | [Netlify managed build &#40;Docker image&#41;](catalog/docker-images/netlify-build-noble.md) | ❓ | ❓ | ❓ | Netlify managed build. Netlify documents Noble as the curre… |
 | [Railway Railpack builder &#40;Docker image&#41;](catalog/docker-images/railway-railpack-builder.md) | ❓ | ❓ | ❓ | Railway Railpack builder. Railpack auto-detects source proj… |
 | [Railway Railpack runtime &#40;Docker image&#41;](catalog/docker-images/railway-railpack-runtime.md) | ❓ | ❓ | ❓ | Railway Railpack runtime. Railpack auto-detects source proj… |

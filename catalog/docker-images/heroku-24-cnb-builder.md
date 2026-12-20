@@ -4,7 +4,7 @@ description: null
 description_source: null
 latest_known_version: heroku/builder:24
 latest_known_version_source: https://devcenter.heroku.com/articles/stack
-latest_known_version_checked: 2026-12-10
+latest_known_version_checked: 2026-12-20
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -23,8 +23,13 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "For Cloud Native Buildpacks, the builder selects the base image that supplies system OpenSSL. Heroku recommends heroku/builder:26 for OpenSSL 3.5."
+  sources:
+    - url: https://devcenter.heroku.com/articles/post-quantum-readiness
+      title: Heroku Post-Quantum TLS Readiness
+      published: null
+      accessed: 2026-12-20
+      quote: "OpenSSL comes from the base image that the builder sets in project.toml."
 signatures:
   status: unknown
   since_version: null
@@ -32,7 +37,7 @@ signatures:
   note: ""
   sources: []
 summary: Heroku 24 CNB builder. Selected with the default Heroku-24 buildpack stack. Default post-quantum TLS is undetermined for the workload.
-last_verified: 2026-12-10
+last_verified: 2026-12-20
 confidence: unverified
 upstream_url: https://devcenter.heroku.com/articles/stack
 dependencies:
@@ -52,6 +57,8 @@ dependencies:
 Heroku 24 CNB builder. Selected with the default Heroku-24 buildpack stack. Default post-quantum TLS is undetermined for the workload.
 
 Image or stack `heroku/builder:24`. Workload TLS varies by buildpack and language. Upstream Node normally bundles OpenSSL, Go includes crypto/tls and OpenJDK supplies JSSE. Heroku rolls out security fixes within the stack. Cedar overlays the slug on the latest base when a dyno starts, and Fir rebases the application image. Moving to another major stack requires a stack change and rebuild.
+
+For Cloud Native Buildpacks, the builder selects the base image that supplies system OpenSSL. Heroku recommends heroku/builder:26 for OpenSSL 3.5. [Heroku’s TLS guidance](https://devcenter.heroku.com/articles/post-quantum-readiness)
 
 Base OS. Ubuntu 24.04.
 
