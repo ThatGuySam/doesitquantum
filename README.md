@@ -249,7 +249,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [gunicorn](catalog/pypi/gunicorn.md) | ❓ | ❓ | ❓ | Gunicorn listens for HTTP requests and supports TLS through… |
 | [hpke](catalog/crates/hpke.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
 | [slh-dsa &#40;Rust crate&#41;](catalog/crates/slh-dsa.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
-| [ssh-key](catalog/crates/ssh-key.md) | 🔶 | ➖ | 🔶 | Version 0.7.0 supports opt-in composite ML-DSA signatures f… |
+| [ssh-key](catalog/crates/ssh-key.md) | 🔶 | ➖ | 🔶 | Composite ML-DSA signatures are optional since 0.7.0. Versi… |
 | [amazonlinux &#40;Docker image&#41;](catalog/docker-images/amazonlinux.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [AWS App Runner Corretto 11 both &#40;Docker image&#41;](catalog/docker-images/aws-app-runner-corretto11.md) | ❓ | ❓ | ❓ | AWS App Runner Corretto 11 both. AWS supplies the managed i… |
 | [AWS App Runner Corretto 8 both &#40;Docker image&#41;](catalog/docker-images/aws-app-runner-corretto8.md) | ❓ | ❓ | ❓ | AWS App Runner Corretto 8 both. AWS supplies the managed im… |

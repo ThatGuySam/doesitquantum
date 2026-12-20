@@ -2,9 +2,9 @@
 schema_version: 3
 description: This Rust crate reads and writes SSH keys and certificates and supports SSH signatures.
 description_source: https://crates.io/api/v1/crates/ssh-key
-latest_known_version: 0.7.0
+latest_known_version: 0.7.1
 latest_known_version_source: https://crates.io/api/v1/crates/ssh-key
-latest_known_version_checked: 2026-12-08
+latest_known_version_checked: 2026-12-20
 status_changed: 2026-12-08
 applicability:
   value: applicable
@@ -98,7 +98,7 @@ dependencies:
     basis: declared
     phase: runtime
   - target: crates/p521
-    constraint: ^0.14
+    constraint: ^0.14.1
     usage: possible
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
@@ -152,7 +152,7 @@ dependencies:
     basis: declared
     phase: runtime
   - target: crates/ssh-encoding
-    constraint: ^0.4
+    constraint: ^0.4.2
     usage: runtime
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
@@ -184,9 +184,21 @@ key_exchange:
 signatures:
   status: "pq-opt-in"
   since_version: "0.7.0"
-  algorithm: "ML-DSA-44 + Ed25519, ML-DSA-87 + P-384"
-  note: "Enable the mldsa44-ed25519 or mldsa87-p384 crate feature to sign and verify with the corresponding composite algorithm."
+  algorithm: "ML-DSA-44 + Ed25519, ML-DSA-87 + P-384, standalone ML-DSA-44/65/87 (0.7.1+)"
+  note: "Enable the mldsa44-ed25519 or mldsa87-p384 crate feature to sign and verify with the corresponding composite algorithm. From 0.7.1, enable mldsa-standalone for standalone ML-DSA-44, ML-DSA-65 or ML-DSA-87."
   sources:
+    - id: standalone-signatures
+      url: https://docs.rs/crate/ssh-key/0.7.1/source/CHANGELOG.md
+      title: RustCrypto ssh-key 0.7.1 changelog
+      published: null
+      accessed: 2026-12-20
+      quote: "Support standalone ML-DSA-44, ML-DSA-65, and ML-DSA-87 keys and signatures from `draft-sfluhrer-ssh-mldsa-08` with the `mldsa-standalone` feature."
+    - id: current-defaults
+      url: https://docs.rs/ssh-key/0.7.1/ssh_key/
+      title: ssh-key 0.7.1 default features
+      published: null
+      accessed: 2026-12-20
+      quote: "By default no SSH signature algorithms are enabled"
     - url: "https://docs.rs/crate/ssh-key/0.7.0/source/CHANGELOG.md"
       title: "RustCrypto ssh-key 0.7.0 changelog"
       published: null
@@ -207,8 +219,8 @@ signatures:
       published: null
       accessed: "2026-12-08"
       quote: "By default no SSH signature algorithms are enabled"
-summary: "Version 0.7.0 supports opt-in composite ML-DSA signatures for SSH keys, SSHSIG and certificates."
-last_verified: "2026-12-08"
+summary: "Composite ML-DSA signatures are optional since 0.7.0. Version 0.7.1 adds standalone ML-DSA signatures through the mldsa-standalone feature."
+last_verified: "2026-12-20"
 confidence: "primary"
 headline_scope: primitive-api
 scope_sources:
@@ -247,7 +259,7 @@ scopes:
     label: SSH key encoding and signing
     operation: primitive-api
     plane: data
-    applies_when: ssh-key 0.7.0 or later with the composite signing features enabled.
+    applies_when: ssh-key 0.7.0 or later with a composite signing feature, or 0.7.1 or later with mldsa-standalone.
     roles:
       - local
     role_coverage: complete
@@ -258,15 +270,17 @@ scopes:
       - role: local
         capability: signatures
         status: pq-opt-in
-        note: Enable the mldsa44-ed25519 or mldsa87-p384 crate feature to sign and verify with the corresponding composite algorithm.
+        note: Enable the mldsa44-ed25519 or mldsa87-p384 crate feature to sign and verify with the corresponding composite algorithm. From 0.7.1, enable mldsa-standalone for standalone ML-DSA-44, ML-DSA-65 or ML-DSA-87.
         basis: primary
         since_version: 0.7.0
-        algorithm: ML-DSA-44 + Ed25519, ML-DSA-87 + P-384
+        algorithm: ML-DSA-44 + Ed25519, ML-DSA-87 + P-384, standalone ML-DSA-44/65/87 (0.7.1+)
         source_refs:
           - signatures-1
           - signatures-2
           - signature-features
           - signature-defaults
+          - standalone-signatures
+          - current-defaults
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -435,4 +449,4 @@ versions:
               note: The 0.6.7 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
-Version 0.7.0 supports opt-in composite ML-DSA signatures for SSH keys, SSHSIG and certificates.
+Composite ML-DSA signatures are optional since 0.7.0. Version 0.7.1 adds standalone ML-DSA signatures through the mldsa-standalone feature.
