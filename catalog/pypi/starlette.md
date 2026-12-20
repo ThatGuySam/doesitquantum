@@ -16,47 +16,47 @@ dependencies:
   - target: pypi/anyio
     constraint: <5,>=4.0.0
     usage: runtime
-    source: https://pypi.org/pypi/starlette/1.11.1/json
+    source: https://pypi.org/pypi/starlette/1.11.2/json
     basis: declared
   - target: pypi/httpx
     constraint: <0.29.0,>=0.27.0; extra == "full"
     usage: possible
-    source: https://pypi.org/pypi/starlette/1.11.1/json
+    source: https://pypi.org/pypi/starlette/1.11.2/json
     basis: declared
   - target: pypi/httpx2
     constraint: '>=2.0.0; extra == "full"'
     usage: possible
-    source: https://pypi.org/pypi/starlette/1.11.1/json
+    source: https://pypi.org/pypi/starlette/1.11.2/json
     basis: declared
   - target: pypi/itsdangerous
     constraint: ; extra == "full"
     usage: possible
-    source: https://pypi.org/pypi/starlette/1.11.1/json
+    source: https://pypi.org/pypi/starlette/1.11.2/json
     basis: declared
   - target: pypi/jinja2
     constraint: ; extra == "full"
     usage: possible
-    source: https://pypi.org/pypi/starlette/1.11.1/json
+    source: https://pypi.org/pypi/starlette/1.11.2/json
     basis: declared
   - target: pypi/opentelemetry-api
     constraint: ; extra == "full"
     usage: possible
-    source: https://pypi.org/pypi/starlette/1.11.1/json
+    source: https://pypi.org/pypi/starlette/1.11.2/json
     basis: declared
   - target: pypi/python-multipart
     constraint: '>=0.0.18; extra == "full"'
     usage: possible
-    source: https://pypi.org/pypi/starlette/1.11.1/json
+    source: https://pypi.org/pypi/starlette/1.11.2/json
     basis: declared
   - target: pypi/pyyaml
     constraint: ; extra == "full"
     usage: possible
-    source: https://pypi.org/pypi/starlette/1.11.1/json
+    source: https://pypi.org/pypi/starlette/1.11.2/json
     basis: declared
   - target: pypi/typing-extensions
     constraint: '>=4.10.0; python_version < "3.13"'
     usage: runtime
-    source: https://pypi.org/pypi/starlette/1.11.1/json
+    source: https://pypi.org/pypi/starlette/1.11.2/json
     basis: declared
 id: "starlette"
 name: "starlette"

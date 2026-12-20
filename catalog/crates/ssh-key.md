@@ -127,6 +127,12 @@ dependencies:
     source: https://index.crates.io/ss/h-/ssh-key
     basis: declared
     phase: runtime
+  - target: crates/serde_test
+    constraint: ^1.0.177
+    usage: possible
+    source: https://index.crates.io/ss/h-/ssh-key
+    basis: declared
+    phase: build
   - target: crates/sha1
     constraint: ^0.11
     usage: possible
