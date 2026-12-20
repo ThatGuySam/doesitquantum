@@ -5135,3 +5135,4 @@
 {"date":"2026-12-20","type":"corrected","ecosystem":"tool","id":"libmysqlclient","summary":"Refresh OpenSSL linkage evidence for MySQL 8.4.13.1.","source":"https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.4.13.1/libmysql/CMakeLists.txt"}
 {"date":"2026-12-20","type":"corrected","ecosystem":"rubygems","id":"httpclient","summary":"Pin Ruby OpenSSL evidence to 2.11.0.","source":"https://raw.githubusercontent.com/nahi/httpclient/v2.11.0/lib/httpclient/ssl_socket.rb"}
 {"date":"2026-12-20","type":"corrected","ecosystem":"go","id":"github.com/lestrrat-go/jwx","summary":"Record v4.7.2 guidance for experimental HPKE.","source":"https://raw.githubusercontent.com/lestrrat-go/jwx/v4.7.2/docs/10-extensions.md"}
+{"date":"2026-12-20","type":"corrected","ecosystem":"rubygems","id":"gpgme","summary":"Add the GnuPG warning for CMS ML-KEM encryption.","source":"https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/000518.html"}

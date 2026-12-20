@@ -4,7 +4,7 @@ description: Ruby-GPGME is a Ruby language binding of GPGME (GnuPG Made Easy).
 description_source: https://rubygems.org/api/v1/gems/gpgme.json
 latest_known_version: 2.1.2
 latest_known_version_source: https://rubygems.org/api/v1/gems/gpgme.json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-20
 status_changed: 2026-12-11
 applicability:
   value: applicable
@@ -23,7 +23,7 @@ key_exchange:
   status: pq-opt-in
   since_version: null
   algorithm: Hybrid ML-KEM
-  note: For OpenPGP file encryption, use the GnuPG 2.5.24 engine in RFC 9980 mode with a compatible ML-KEM recipient key. The Ruby gem delegates to its installed GPGME engine.
+  note: For OpenPGP file encryption, use the GnuPG 2.5.24 engine in RFC 9980 mode with a compatible ML-KEM recipient key. The Ruby gem delegates to its installed GPGME engine. GnuPG advises against production use of gpgsm 2.5.25’s ML-KEM+ECC encryption and decryption for CMS.
   sources:
     - id: search-20261210-key-exchange-1
       url: https://raw.githubusercontent.com/ueno/ruby-gpgme/v2.1.2/lib/gpgme/ctx.rb
@@ -43,6 +43,12 @@ key_exchange:
       published: null
       accessed: 2026-12-11
       quote: In 9980 mode support PQC encryption using ML-KEM
+    - id: cms-encryption-warning
+      url: https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/000518.html
+      title: GnuPG 2.5.25 release announcement
+      published: null
+      accessed: 2026-12-20
+      quote: "gpgsm: Support for ML-KEM+ECC en- and decryption. Obviously this is not well tested and should not yet be used for production."
   requires:
     - setting
 signatures:
@@ -79,7 +85,7 @@ signatures:
     - setting
     - private-pki
 summary: GPGME can use ML-KEM for OpenPGP encryption with GnuPG 2.5.24 in RFC 9980 mode. ML-DSA signing requires CMS, gpgsm 2.5.25 and matching credentials.
-last_verified: "2026-12-03"
+last_verified: "2026-12-20"
 confidence: "primary"
 headline_scope: file-encryption
 scope_sources:
@@ -111,7 +117,7 @@ scopes:
       - role: local
         capability: key_exchange
         status: pq-opt-in
-        note: For OpenPGP file encryption, use the GnuPG 2.5.24 engine in RFC 9980 mode with a compatible ML-KEM recipient key. The Ruby gem delegates to its installed GPGME engine.
+        note: For OpenPGP file encryption, use the GnuPG 2.5.24 engine in RFC 9980 mode with a compatible ML-KEM recipient key. The Ruby gem delegates to its installed GPGME engine. GnuPG advises against production use of gpgsm 2.5.25’s ML-KEM+ECC encryption and decryption for CMS.
         basis: primary
         since_version: null
         algorithm: Hybrid ML-KEM
@@ -119,6 +125,7 @@ scopes:
           - search-20261210-key-exchange-1
           - search-20261210-key-exchange-2
           - search-20261210-key-exchange-3
+          - cms-encryption-warning
       - role: local
         capability: signatures
         status: pq-opt-in
