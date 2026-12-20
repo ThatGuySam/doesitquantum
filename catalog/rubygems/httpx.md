@@ -4,7 +4,7 @@ description: A client library for making HTTP requests from Ruby.
 description_source: https://rubygems.org/api/v1/gems/httpx.json
 latest_known_version: 1.9.5
 latest_known_version_source: https://rubygems.org/api/v1/gems/httpx.json
-latest_known_version_checked: 2026-12-15
+latest_known_version_checked: 2026-12-20
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -42,7 +42,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "A client library for making HTTP requests from Ruby."
 summary: "Check Ruby OpenSSL for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-20"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -59,10 +59,10 @@ scope_sources:
     quote: A client library for making HTTP requests from Ruby.
     id: signatures-1
   - id: trace-provider-3
-    url: https://gitlab.com/os85/httpx/-/raw/master/lib/httpx/io/ssl.rb
-    title: Ruby HTTPX TLS transport
+    url: https://gitlab.com/os85/httpx/-/raw/v1.9.5/lib/httpx/io/ssl.rb
+    title: Ruby HTTPX TLS transport in 1.9.5
     published: null
-    accessed: 2026-12-10
+    accessed: 2026-12-20
     quote: OpenSSL::SSL::SSLSocket.new(@io, @ctx)
 scopes:
   - id: tls
