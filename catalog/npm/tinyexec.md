@@ -2,9 +2,9 @@
 schema_version: 3
 description: A minimal library for executing processes in Node.
 description_source: https://registry.npmjs.org/tinyexec/latest
-latest_known_version: 1.5.1
+latest_known_version: 1.6.0
 latest_known_version_source: https://registry.npmjs.org/tinyexec/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-20
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

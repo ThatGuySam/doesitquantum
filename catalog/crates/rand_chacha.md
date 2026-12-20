@@ -2,9 +2,9 @@
 schema_version: 3
 description: ChaCha random number generator.
 description_source: https://crates.io/api/v1/crates/rand_chacha
-latest_known_version: 0.10.0
-latest_known_version_source: https://crates.io/api/v1/crates/rand_chacha
-latest_known_version_checked: 2026-12-04
+latest_known_version: 0.10.1
+latest_known_version_source: https://index.crates.io/ra/nd/rand_chacha
+latest_known_version_checked: 2026-12-20
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

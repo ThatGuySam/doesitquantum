@@ -2,9 +2,9 @@
 schema_version: 3
 description: DB-API 2.0 interface for SQLCipher 4.x.
 description_source: https://pypi.org/pypi/sqlcipher3/json
-latest_known_version: 0.6.5
+latest_known_version: 0.7.0
 latest_known_version_source: https://pypi.org/pypi/sqlcipher3/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-20
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

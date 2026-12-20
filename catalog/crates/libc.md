@@ -2,9 +2,9 @@
 schema_version: 3
 description: Raw FFI bindings to platform libraries like libc.
 description_source: https://crates.io/api/v1/crates/libc
-latest_known_version: 0.2.191
-latest_known_version_source: https://crates.io/api/v1/crates/libc
-latest_known_version_checked: 2026-12-04
+latest_known_version: 0.2.192
+latest_known_version_source: https://index.crates.io/li/bc/libc
+latest_known_version_checked: 2026-12-20
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

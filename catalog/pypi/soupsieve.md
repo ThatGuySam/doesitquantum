@@ -2,9 +2,9 @@
 schema_version: 3
 description: A modern CSS selector implementation for Beautiful Soup.
 description_source: https://pypi.org/pypi/soupsieve/json
-latest_known_version: 4.1.5
+latest_known_version: 4.1.6
 latest_known_version_source: https://pypi.org/pypi/soupsieve/json
-latest_known_version_checked: 2026-12-13
+latest_known_version_checked: 2026-12-20
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

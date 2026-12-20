@@ -2,9 +2,9 @@
 schema_version: 3
 description: The crypt configuration manager can connect to NATS through the NATS Go client.
 description_source: https://proxy.golang.org/github.com/sagikazarmark/crypt/@v/v0.31.0.mod
-latest_known_version: v0.31.0
+latest_known_version: v0.32.0
 latest_known_version_source: https://proxy.golang.org/github.com/sagikazarmark/crypt/@latest
-latest_known_version_checked: 2026-12-10
+latest_known_version_checked: 2026-12-20
 status_changed: 2026-12-10
 applicability:
   value: applicable

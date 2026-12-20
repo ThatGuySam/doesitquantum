@@ -2,9 +2,9 @@
 schema_version: 3
 description: Quic-go is an implementation of the QUIC protocol (RFC 9000, RFC 9001, RFC 9002) in Go.
 description_source: https://pkg.go.dev/github.com/quic-go/quic-go
-latest_known_version: v0.66.0
+latest_known_version: v0.67.0
 latest_known_version_source: https://proxy.golang.org/github.com/quic-go/quic-go/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-20
 status_changed: 2026-12-03
 applicability:
   value: applicable
