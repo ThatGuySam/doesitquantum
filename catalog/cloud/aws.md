@@ -34,6 +34,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "in alignment with the 2030 and 2031 deadlines outlined in the Executive Order."
+    - url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html
+      title: Amazon RDS Proxy hybrid key exchange limitations
+      published: null
+      accessed: 2026-12-20
+      quote: "RDS Proxy currently does not support hybrid post-quantum named groups."
 signatures:
   status: "unknown"
   since_version: null
@@ -46,7 +51,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "ACM supports these RSA and ECDSA public key algorithms"
 summary: "AWS is not fully post-quantum because RDS Proxy lacks hybrid key exchange and ACM public certificates use classical keys."
-last_verified: "2026-12-09"
+last_verified: "2026-12-20"
 confidence: "primary"
 statement_hosts:
   - "aws.amazon.com"
