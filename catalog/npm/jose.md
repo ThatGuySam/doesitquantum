@@ -4,7 +4,7 @@ description: JWA, JWS, JWE, JWT, JWK, JWKS for Node.js, Browser, Cloudflare Work
 description_source: https://registry.npmjs.org/jose/latest
 latest_known_version: 6.3.1
 latest_known_version_source: https://registry.npmjs.org/jose/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-20
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -23,12 +23,12 @@ key_exchange:
   status: "not-pq"
   since_version: null
   algorithm: null
-  note: "The built-in JWE key management table in 6.2.19 lists RSA, ECDH and symmetric options."
+  note: "The built-in JWE key management table in 6.3.1 lists RSA, ECDH and symmetric options."
   sources:
-    - url: "https://raw.githubusercontent.com/panva/jose/v6.2.19/src/lib/jwe_algorithms.ts"
-      title: "raw.githubusercontent.com · jwe_algorithms.ts"
+    - url: "https://raw.githubusercontent.com/panva/jose/v6.3.1/src/lib/jwe_algorithms.ts"
+      title: "jose 6.3.1 JWE algorithms"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-20"
       quote: "'ECDH-ES': ecdh('direct-key-agreement'),"
 signatures:
   status: "pq-opt-in"
@@ -41,8 +41,14 @@ signatures:
       published: "2025-08-27"
       accessed: "2026-12-03"
       quote: "support for the ML-DSA PQC Algorithm Identifiers"
+    - id: current-jws
+      url: https://raw.githubusercontent.com/panva/jose/v6.3.1/src/lib/jws_algorithms.ts
+      title: jose 6.3.1 JWS algorithms
+      published: null
+      accessed: 2026-12-20
+      quote: "'ML-DSA-44': mldsa(44), 'ML-DSA-65': mldsa(65), 'ML-DSA-87': mldsa(87),"
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
-last_verified: "2026-12-03"
+last_verified: "2026-12-20"
 confidence: "primary"
 statement_hosts:
   - "github.com/panva"
@@ -56,10 +62,10 @@ statements:
     quote: "support for the ML-DSA PQC Algorithm Identifiers"
 headline_scope: token-signing
 scope_sources:
-  - url: https://raw.githubusercontent.com/panva/jose/v6.2.19/src/lib/jwe_algorithms.ts
-    title: raw.githubusercontent.com · jwe_algorithms.ts
+  - url: https://raw.githubusercontent.com/panva/jose/v6.3.1/src/lib/jwe_algorithms.ts
+    title: jose 6.3.1 JWE algorithms
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-20'
     quote: '''ECDH-ES'': ecdh(''direct-key-agreement''),'
     id: key-exchange-1
   - url: https://github.com/panva/jose/releases/tag/v6.1.0
@@ -84,7 +90,7 @@ scopes:
       - role: local
         capability: key_exchange
         status: not-pq
-        note: The built-in JWE key management table in 6.2.19 lists RSA, ECDH and symmetric options.
+        note: The built-in JWE key management table in 6.3.1 lists RSA, ECDH and symmetric options.
         basis: primary
         since_version: null
         algorithm: null
@@ -99,6 +105,7 @@ scopes:
         algorithm: ML-DSA
         source_refs:
           - signatures-1
+          - current-jws
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
