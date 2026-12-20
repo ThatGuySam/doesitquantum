@@ -389,7 +389,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Railway Public Networking HTTPS](catalog/cloud/railway.md) | ✅ | ✅ | ❌ | Railway’s public HTTPS edge negotiates hybrid X25519MLKEM76… |
 | [Render Web Services HTTPS](catalog/cloud/render.md) | ✅ | ✅ | ❌ | A tested Render Web Service hostname used hybrid key exchan… |
 | [Scaleway Edge Services HTTPS](catalog/cloud/scaleway-edge-services.md) | 🟠 | 🟠 | 🟠 | Scaleway documents managed and imported certificates. Hybri… |
-| [Stripe public API TLS](catalog/cloud/stripe.md) | ❓ | ❓ | ❓ | A December 5 sample used classical X25519. Stripe expects t… |
+| [Stripe public API TLS](catalog/cloud/stripe.md) ⚑ | ❓ | ❓ | ❓ | A December 5 sample used classical X25519. Stripe expects t… |
 | [Vercel CDN](catalog/cloud/vercel.md) | ✅ | ✅ | ❌ | Use a current browser for the Vercel edge and verify any up… |
 | [age &#40;Rust crate&#41;](catalog/crates/age.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
 | [fips203](catalog/crates/fips203.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
