@@ -5131,3 +5131,4 @@
 {"date":"2026-12-20","type":"corrected","ecosystem":"rubygems","id":"httpx","summary":"Pin Ruby OpenSSL evidence to 1.9.5.","source":"https://gitlab.com/os85/httpx/-/raw/v1.9.5/lib/httpx/io/ssl.rb"}
 {"date":"2026-12-20","type":"corrected","ecosystem":"docker-images","id":"heroku-24-build","summary":"Distinguish inbound TLS from build stack selection.","source":"https://devcenter.heroku.com/articles/post-quantum-readiness"}
 {"date":"2026-12-20","type":"corrected","ecosystem":"docker-images","id":"heroku-24-cnb-builder","summary":"Cite Heroku guidance on builder selection and OpenSSL.","source":"https://devcenter.heroku.com/articles/post-quantum-readiness"}
+{"date":"2026-12-20","type":"corrected","ecosystem":"docker-images","id":"heroku-24","summary":"Document outbound TLS dependencies on Heroku.","source":"https://devcenter.heroku.com/articles/post-quantum-readiness"}
