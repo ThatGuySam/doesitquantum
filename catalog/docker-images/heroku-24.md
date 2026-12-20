@@ -38,7 +38,7 @@ signatures:
   sources: []
 summary: Heroku 24 run base. New Cedar buildpack apps use heroku-24. Fir defaults to the corresponding CNB base. Default post-quantum TLS is undetermined for the workload.
 last_verified: 2026-12-20
-confidence: unverified
+confidence: primary
 upstream_url: https://devcenter.heroku.com/articles/stack
 dependencies:
   - target: os/ubuntu

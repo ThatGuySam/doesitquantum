@@ -38,7 +38,7 @@ signatures:
   sources: []
 summary: Netlify managed build. Netlify documents Noble as the current build image. Docker Hub publishes the noble tag. Default post-quantum TLS is undetermined for the workload.
 last_verified: 2026-12-20
-confidence: unverified
+confidence: primary
 upstream_url: https://docs.netlify.com/build/configure-builds/available-software-at-build-time/
 dependencies:
   - target: os/ubuntu

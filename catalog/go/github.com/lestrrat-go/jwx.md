@@ -291,7 +291,7 @@ versions:
       status: pq-opt-in
       since_version: v4.0.0
       algorithm: ML-KEM and hybrids
-      note: For post-quantum JWE, v4.7.2 recommends the experimental hpkepq extension. Its keys and messages are incompatible with the mlkem extension.
+      note: Register the companion module and select a JWE algorithm.
       sources:
         - url: https://github.com/lestrrat-go/jwx/releases/tag/v4.0.0
           title: lestrrat-go/jwx v4.0.0 release notes
@@ -332,7 +332,7 @@ versions:
           - role: local
             capability: key_exchange
             status: pq-opt-in
-            note: For post-quantum JWE, v4.7.2 recommends the experimental hpkepq extension. Its keys and messages are incompatible with the mlkem extension.
+            note: Register the companion module and select a JWE algorithm.
             basis: primary
             since_version: v4.0.0
             algorithm: ML-KEM and hybrids

@@ -38,7 +38,7 @@ signatures:
   sources: []
 summary: Heroku 24 build base. Selected with the default Heroku-24 buildpack stack. Default post-quantum TLS is undetermined for the workload.
 last_verified: 2026-12-20
-confidence: unverified
+confidence: primary
 upstream_url: https://devcenter.heroku.com/articles/stack
 dependencies:
   - target: os/ubuntu
