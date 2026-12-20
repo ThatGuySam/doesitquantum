@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Oracle MySQL’s libmysqlclient provides TLS through its linked OpenSSL on OpenSSL-based builds.
-description_source: https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.4.8/libmysql/CMakeLists.txt
+description_source: https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.4.13.1/libmysql/CMakeLists.txt
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null
@@ -24,10 +24,10 @@ key_exchange:
   note: The selected TLS configuration and peer determine the result.
   since_version: null
   sources:
-    - url: https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.4.8/libmysql/CMakeLists.txt
-      title: MySQL native client library upstream source
+    - url: https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.4.13.1/libmysql/CMakeLists.txt
+      title: MySQL 8.4.13.1 native client build configuration
       published: null
-      accessed: 2026-12-10
+      accessed: 2026-12-20
       quote: LIST(APPEND LIBS_TO_LINK OpenSSL::SSL OpenSSL::Crypto)
 signatures:
   status: unknown
@@ -35,13 +35,13 @@ signatures:
   note: The selected TLS configuration and peer determine the result.
   since_version: null
   sources:
-    - url: https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.4.8/libmysql/CMakeLists.txt
-      title: MySQL native client library upstream source
+    - url: https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.4.13.1/libmysql/CMakeLists.txt
+      title: MySQL 8.4.13.1 native client build configuration
       published: null
-      accessed: 2026-12-10
+      accessed: 2026-12-20
       quote: LIST(APPEND LIBS_TO_LINK OpenSSL::SSL OpenSSL::Crypto)
 summary: Oracle MySQL’s libmysqlclient provides TLS through its linked OpenSSL on OpenSSL-based builds.
-last_verified: 2026-12-10
+last_verified: 2026-12-20
 confidence: primary
 dependencies:
   - target: tool/openssl
@@ -49,7 +49,7 @@ dependencies:
     phase: runtime
     usage: possible
     constraint: Oracle MySQL community libmysqlclient compiled with OpenSSL
-    source: https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.4.8/libmysql/CMakeLists.txt
+    source: https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.4.13.1/libmysql/CMakeLists.txt
 ---
 
 Oracle MySQL’s libmysqlclient provides TLS through its linked OpenSSL on OpenSSL-based builds.
