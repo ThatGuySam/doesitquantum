@@ -23,17 +23,27 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "The connect function calls libc::connect. Check the TLS implementation used by the caller."
+  sources:
+    - url: https://raw.githubusercontent.com/nix-rust/nix/v0.32.0/src/sys/socket/mod.rs
+      title: "nix 0.32.0 socket implementation"
+      published: null
+      accessed: "2026-12-21"
+      quote: "libc::connect(fd, addr.as_ptr(), addr.len())"
 signatures:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "The connect function calls libc::connect. Check the TLS implementation used by the caller."
+  sources:
+    - url: https://raw.githubusercontent.com/nix-rust/nix/v0.32.0/src/sys/socket/mod.rs
+      title: "nix 0.32.0 socket implementation"
+      published: null
+      accessed: "2026-12-21"
+      quote: "libc::connect(fd, addr.as_ptr(), addr.len())"
 summary: The crate exposes POSIX socket operations, including connect, bind, sendmsg and related system calls.
-last_verified: 2026-12-13
-confidence: unverified
+last_verified: 2026-12-21
+confidence: primary
 upstream_url: https://github.com/nix-rust/nix
 dependencies:
   - target: crates/assert-impl

@@ -5167,3 +5167,4 @@
 {"date":"2026-12-21","type":"corrected","ecosystem":"pypi","id":"urllib3","summary":"Cite the 2.8.1 TLS client context.","source":"https://raw.githubusercontent.com/urllib3/urllib3/2.8.1/src/urllib3/util/ssl_.py"}
 {"date":"2026-12-21","type":"corrected","ecosystem":"tool","id":"electron","summary":"Document the Chromium build in Electron 45.8.2.","source":"https://github.com/electron/electron/releases/tag/v45.8.2"}
 {"date":"2026-12-21","type":"corrected","ecosystem":"tool","id":"schannel","summary":"List the optional hybrid and pure ML-KEM groups for TLS 1.3.","source":"https://techcommunity.microsoft.com/blog/microsoft-security-blog/preparing-for-a-post-quantum-future-with-tls-in-windows/4572619"}
+{"date":"2026-12-21","type":"corrected","ecosystem":"crates","id":"nix","summary":"Cite the 0.32.0 socket implementation.","source":"https://raw.githubusercontent.com/nix-rust/nix/v0.32.0/src/sys/socket/mod.rs"}
