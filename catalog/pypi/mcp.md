@@ -23,17 +23,37 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "The Streamable HTTP client uses an httpx2.AsyncClient when no client is provided. Check the HTTP client and TLS configuration in use."
+  sources:
+    - url: https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/v2.4.0/src/mcp/shared/_httpx_utils.py
+      title: "MCP Python SDK 2.4.0 HTTP client factory"
+      published: null
+      accessed: "2026-12-21"
+      quote: "return httpx2.AsyncClient(**kwargs)"
+    - url: https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/v2.4.0/src/mcp/client/streamable_http.py
+      title: "MCP Python SDK 2.4.0 Streamable HTTP transport"
+      published: null
+      accessed: "2026-12-21"
+      quote: "client = create_mcp_http_client()"
 signatures:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "The Streamable HTTP client uses an httpx2.AsyncClient when no client is provided. Check the HTTP client and TLS configuration in use."
+  sources:
+    - url: https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/v2.4.0/src/mcp/shared/_httpx_utils.py
+      title: "MCP Python SDK 2.4.0 HTTP client factory"
+      published: null
+      accessed: "2026-12-21"
+      quote: "return httpx2.AsyncClient(**kwargs)"
+    - url: https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/v2.4.0/src/mcp/client/streamable_http.py
+      title: "MCP Python SDK 2.4.0 Streamable HTTP transport"
+      published: null
+      accessed: "2026-12-21"
+      quote: "client = create_mcp_http_client()"
 summary: The MCP SDK supports network connections over streamable HTTP and server-sent events.
-last_verified: 2026-12-09
-confidence: unverified
+last_verified: 2026-12-21
+confidence: primary
 upstream_url: https://github.com/modelcontextprotocol/python-sdk
 dependencies:
   - target: pypi/anyio
