@@ -23,26 +23,36 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from configured Faraday adapter, usually net-http."
+  note: "Faraday 2.16.0 defaults to the net_http adapter. Check the configured adapter and its TLS provider."
   sources:
     - url: "https://rubygems.org/api/v1/gems/faraday.json"
       title: "RubyGems publisher metadata for faraday"
       published: null
       accessed: "2026-12-03"
       quote: "HTTP/REST API client library."
+    - url: https://raw.githubusercontent.com/lostisland/faraday/v2.16.0/lib/faraday.rb
+      title: "Faraday 2.16.0 default adapter"
+      published: null
+      accessed: "2026-12-21"
+      quote: "self.default_adapter = :net_http"
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from configured Faraday adapter, usually net-http."
+  note: "Faraday 2.16.0 defaults to the net_http adapter. Check the configured adapter and its TLS provider."
   sources:
     - url: "https://rubygems.org/api/v1/gems/faraday.json"
       title: "RubyGems publisher metadata for faraday"
       published: null
       accessed: "2026-12-03"
       quote: "HTTP/REST API client library."
+    - url: https://raw.githubusercontent.com/lostisland/faraday/v2.16.0/lib/faraday.rb
+      title: "Faraday 2.16.0 default adapter"
+      published: null
+      accessed: "2026-12-21"
+      quote: "self.default_adapter = :net_http"
 summary: "Check configured Faraday adapter, usually net-http for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-21"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
