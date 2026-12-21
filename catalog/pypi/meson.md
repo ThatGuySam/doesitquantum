@@ -50,22 +50,22 @@ dependencies:
   - target: pypi/mypy
     constraint: ; extra == "typing"
     usage: possible
-    source: https://pypi.org/pypi/meson/1.12.1/json
+    source: https://pypi.org/pypi/meson/1.13.0/json
     basis: declared
   - target: pypi/ninja
     constraint: '>=1.8.2; extra == "ninja"'
     usage: possible
-    source: https://pypi.org/pypi/meson/1.12.1/json
+    source: https://pypi.org/pypi/meson/1.13.0/json
     basis: declared
   - target: pypi/tqdm
     constraint: ; extra == "progress"
     usage: possible
-    source: https://pypi.org/pypi/meson/1.12.1/json
+    source: https://pypi.org/pypi/meson/1.13.0/json
     basis: declared
   - target: pypi/typing-extensions
     constraint: ; python_version < "3.8" and extra == "typing"
     usage: possible
-    source: https://pypi.org/pypi/meson/1.12.1/json
+    source: https://pypi.org/pypi/meson/1.13.0/json
     basis: declared
   - target: runtime/python
     constraint: HTTPS wrap downloads using urllib with CPython TLS

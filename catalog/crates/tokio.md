@@ -68,7 +68,7 @@ dependencies:
     basis: declared
     phase: build
   - target: crates/mio
-    constraint: ^1.2.0
+    constraint: ^1.2.5
     usage: possible
     source: https://index.crates.io/to/ki/tokio
     basis: declared
@@ -86,13 +86,13 @@ dependencies:
     basis: declared
     phase: build
   - target: crates/nix
-    constraint: ^0.31.0
+    constraint: ^0.32.0
     usage: possible
     source: https://index.crates.io/to/ki/tokio
     basis: declared
     phase: build
   - target: crates/parking_lot
-    constraint: ^0.12.0
+    constraint: ^0.13.0
     usage: possible
     source: https://index.crates.io/to/ki/tokio
     basis: declared
@@ -110,7 +110,7 @@ dependencies:
     basis: declared
     phase: build
   - target: crates/rand
-    constraint: ^0.9
+    constraint: ^0.10.3
     usage: possible
     source: https://index.crates.io/to/ki/tokio
     basis: declared
@@ -187,12 +187,18 @@ dependencies:
     source: https://index.crates.io/to/ki/tokio
     basis: declared
     phase: build
-  - target: crates/windows-sys
-    constraint: ^0.61
+  - target: crates/windows-link
+    constraint: ^0.101
     usage: possible
     source: https://index.crates.io/to/ki/tokio
     basis: declared
-    phase: both
+    phase: runtime
+  - target: crates/windows-sys
+    constraint: ^0.101
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
+    phase: build
 id: "tokio"
 name: "tokio"
 kind: "package"

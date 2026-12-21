@@ -119,7 +119,7 @@ dependencies:
     basis: declared
     phase: runtime
   - target: crates/rustix
-    constraint: ^1.1.4
+    constraint: ^1.1.6
     usage: runtime
     source: https://index.crates.io/wa/sm/wasmtime-wasi-http
     basis: declared
@@ -179,25 +179,19 @@ dependencies:
     basis: declared
     phase: build
   - target: crates/wasm-compose
-    constraint: ^0.263.0
+    constraint: ^0.264.0
     usage: possible
     source: https://index.crates.io/wa/sm/wasmtime-wasi-http
     basis: declared
     phase: build
   - target: crates/wasmtime
-    constraint: ^51.0.2
+    constraint: ^52.0.0
     usage: runtime
     source: https://index.crates.io/wa/sm/wasmtime-wasi-http
     basis: declared
     phase: both
   - target: crates/wasmtime-wasi
-    constraint: ^51.0.2
-    usage: runtime
-    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
-    basis: declared
-    phase: runtime
-  - target: crates/wasmtime-wasi-io
-    constraint: ^51.0.2
+    constraint: ^52.0.0
     usage: runtime
     source: https://index.crates.io/wa/sm/wasmtime-wasi-http
     basis: declared

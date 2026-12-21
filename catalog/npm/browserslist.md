@@ -48,24 +48,24 @@ confidence: primary
 upstream_url: https://github.com/browserslist/browserslist
 dependencies:
   - target: npm/baseline-browser-mapping
-    constraint: ^2.11.37
+    constraint: ^2.11.45
     usage: runtime
-    source: https://registry.npmjs.org/browserslist/4.29.6
+    source: https://registry.npmjs.org/browserslist/4.30.0
     basis: declared
   - target: npm/caniuse-lite
-    constraint: ^1.0.30001826
+    constraint: ^1.0.30001835
     usage: runtime
-    source: https://registry.npmjs.org/browserslist/4.29.6
+    source: https://registry.npmjs.org/browserslist/4.30.0
     basis: declared
   - target: npm/electron-to-chromium
-    constraint: ^1.5.486
+    constraint: ^1.5.513
     usage: runtime
-    source: https://registry.npmjs.org/browserslist/4.29.6
+    source: https://registry.npmjs.org/browserslist/4.30.0
     basis: declared
   - target: npm/node-releases
-    constraint: ^2.0.64
+    constraint: ^2.0.70
     usage: runtime
-    source: https://registry.npmjs.org/browserslist/4.29.6
+    source: https://registry.npmjs.org/browserslist/4.30.0
     basis: declared
   - target: npm/update-browserslist-db
     constraint: ^1.4.0
@@ -76,7 +76,7 @@ dependencies:
   - target: npm/update-browserslist-db
     constraint: ^1.4.0
     usage: runtime
-    source: https://registry.npmjs.org/browserslist/4.29.6
+    source: https://registry.npmjs.org/browserslist/4.30.0
     basis: declared
 scope_sources:
   - id: trace-provider-1
