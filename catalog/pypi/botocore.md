@@ -23,19 +23,19 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: The standard botocore 1.44.22 HTTPS session uses urllib3 with a stdlib SSL context. The linked OpenSSL build and the target AWS endpoint or proxy's group selection are needed. AWS CRT paths require separate review.
+  note: The standard botocore 1.45.5 HTTPS session uses urllib3 with a stdlib SSL context. The linked OpenSSL build and the target AWS endpoint or proxy's group selection are needed. AWS CRT paths require separate review.
   sources:
     - id: search-key-exchange-1
-      url: https://raw.githubusercontent.com/boto/botocore/1.44.22/botocore/httpsession.py
-      title: botocore 1.44.22 HTTPS session
+      url: https://raw.githubusercontent.com/boto/botocore/1.45.5/botocore/httpsession.py
+      title: botocore 1.45.5 HTTPS session
       published: null
-      accessed: 2026-12-11
+      accessed: 2026-12-21
       quote: always use the std lib SSLContext instead of pyopenssl.
     - id: search-key-exchange-2
-      url: https://raw.githubusercontent.com/boto/botocore/1.44.22/botocore/httpsession.py
-      title: botocore 1.44.22 HTTPS session
+      url: https://raw.githubusercontent.com/boto/botocore/1.45.5/botocore/httpsession.py
+      title: botocore 1.45.5 HTTPS session
       published: null
-      accessed: 2026-12-11
+      accessed: 2026-12-21
       quote: self._manager = PoolManager(**self._get_pool_manager_kwargs())
     - id: search-key-exchange-3
       url: https://docs.python.org/3/library/ssl.html
@@ -50,16 +50,16 @@ signatures:
   note: The default botocore HTTPS session uses urllib3 with a stdlib SSL context. The linked OpenSSL build and endpoint or proxy certificate are needed. AWS CRT paths require separate review.
   sources:
     - id: search-signatures-1
-      url: https://raw.githubusercontent.com/boto/botocore/1.44.22/botocore/httpsession.py
-      title: botocore 1.44.22 HTTPS session
+      url: https://raw.githubusercontent.com/boto/botocore/1.45.5/botocore/httpsession.py
+      title: botocore 1.45.5 HTTPS session
       published: null
-      accessed: 2026-12-11
+      accessed: 2026-12-21
       quote: always use the std lib SSLContext instead of pyopenssl.
     - id: search-signatures-2
-      url: https://raw.githubusercontent.com/boto/botocore/1.44.22/botocore/httpsession.py
-      title: botocore 1.44.22 HTTPS session
+      url: https://raw.githubusercontent.com/boto/botocore/1.45.5/botocore/httpsession.py
+      title: botocore 1.45.5 HTTPS session
       published: null
-      accessed: 2026-12-11
+      accessed: 2026-12-21
       quote: self._manager = PoolManager(**self._get_pool_manager_kwargs())
     - id: search-signatures-3
       url: https://docs.python.org/3/library/ssl.html
@@ -67,8 +67,8 @@ signatures:
       published: null
       accessed: 2026-12-11
       quote: This module uses the OpenSSL library.
-summary: Botocore 1.44.22 delegates HTTPS to urllib3 and Python’s SSL context. Hybrid key exchange and certificate verification depend on the linked OpenSSL and AWS endpoint.
-last_verified: "2026-12-03"
+summary: Botocore 1.45.5 delegates HTTPS to urllib3 and Python’s SSL context. Hybrid key exchange and certificate verification depend on the linked OpenSSL and AWS endpoint.
+last_verified: "2026-12-21"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -110,7 +110,7 @@ scopes:
           - search-key-exchange-1
           - search-key-exchange-2
           - search-key-exchange-3
-        note: The standard botocore 1.44.22 HTTPS session uses urllib3 with a stdlib SSL context. The linked OpenSSL build and the target AWS endpoint or proxy's group selection are needed. AWS CRT paths require separate review.
+        note: The standard botocore 1.45.5 HTTPS session uses urllib3 with a stdlib SSL context. The linked OpenSSL build and the target AWS endpoint or proxy's group selection are needed. AWS CRT paths require separate review.
         status: unknown
       - role: client
         capability: signatures
@@ -161,4 +161,4 @@ dependencies:
     basis: declared
 ---
 
-Botocore 1.44.22 delegates HTTPS to urllib3 and Python’s SSL context. Hybrid key exchange and certificate verification depend on the linked OpenSSL and AWS endpoint.
+Botocore 1.45.5 delegates HTTPS to urllib3 and Python’s SSL context. Hybrid key exchange and certificate verification depend on the linked OpenSSL and AWS endpoint.

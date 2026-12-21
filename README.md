@@ -583,7 +583,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [tslib](catalog/npm/tslib.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [signet](catalog/rubygems/signet.md) | ❓ | ❓ | ❌ | Signet selects HS256 or RS256 for JWT assertions. HTTPS dep… |
 | [google.golang.org/genproto](catalog/go/google.golang.org/genproto.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [botocore](catalog/pypi/botocore.md) | ❓ | ❓ | ❓ | Botocore 1.44.22 delegates HTTPS to urllib3 and Python’s SS… |
+| [botocore](catalog/pypi/botocore.md) | ❓ | ❓ | ❓ | Botocore 1.45.5 delegates HTTPS to urllib3 and Python’s SSL… |
 | [actionpack](catalog/rubygems/actionpack.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [rich](catalog/pypi/rich.md) | ➖ | ➖ | ➖ | The package formats text and structured values for terminal… |
 | [faraday-net&#95;http](catalog/rubygems/faraday-net_http.md) | ❓ | ❓ | ❓ | Check net-http and Ruby OpenSSL for the effective algorithm… |

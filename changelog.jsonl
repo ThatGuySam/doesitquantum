@@ -5163,3 +5163,4 @@
 {"date":"2026-12-21","type":"corrected","ecosystem":"go","id":"golang.org/x/exp","summary":"Record the December 18 pseudo-version.","source":"https://proxy.golang.org/golang.org/x/exp/@v/v0.0.0-20261218190411-d2ce13eaf1d9.info"}
 {"date":"2026-12-21","type":"corrected","ecosystem":"cloud","id":"cloudflare","summary":"Record the revised 2027 migration target.","source":"https://blog.cloudflare.com/project-quantum-leap/"}
 {"date":"2026-12-21","type":"corrected","ecosystem":"standard","id":"rsa","summary":"Cite the NIST transition dates for RSA key establishment and signatures.","source":"https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=24"}
+{"date":"2026-12-21","type":"corrected","ecosystem":"pypi","id":"botocore","summary":"Pin HTTPS session evidence to botocore 1.45.5.","source":"https://raw.githubusercontent.com/boto/botocore/1.45.5/botocore/httpsession.py"}
