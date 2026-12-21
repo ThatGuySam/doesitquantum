@@ -23,26 +23,36 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from net-http and Ruby OpenSSL."
+  note: "The adapter enables SSL on Net::HTTP for HTTPS requests. Check Ruby OpenSSL and the peer."
   sources:
     - url: "https://rubygems.org/api/v1/gems/faraday-net_http.json"
       title: "RubyGems publisher metadata for faraday-net_http"
       published: null
       accessed: "2026-12-03"
       quote: "Faraday adapter for Net::HTTP"
+    - url: https://raw.githubusercontent.com/lostisland/faraday-net_http/v3.5.0/lib/faraday/adapter/net_http.rb
+      title: "Faraday Net::HTTP adapter 3.5.0"
+      published: null
+      accessed: "2026-12-21"
+      quote: "http.use_ssl = true if http.respond_to?(:use_ssl=)"
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from net-http and Ruby OpenSSL."
+  note: "The adapter enables SSL on Net::HTTP for HTTPS requests. Check Ruby OpenSSL and the peer."
   sources:
     - url: "https://rubygems.org/api/v1/gems/faraday-net_http.json"
       title: "RubyGems publisher metadata for faraday-net_http"
       published: null
       accessed: "2026-12-03"
       quote: "Faraday adapter for Net::HTTP"
+    - url: https://raw.githubusercontent.com/lostisland/faraday-net_http/v3.5.0/lib/faraday/adapter/net_http.rb
+      title: "Faraday Net::HTTP adapter 3.5.0"
+      published: null
+      accessed: "2026-12-21"
+      quote: "http.use_ssl = true if http.respond_to?(:use_ssl=)"
 summary: "Check net-http and Ruby OpenSSL for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-21"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
