@@ -23,26 +23,46 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from Go crypto/tls in HTTP/2 and other network packages."
+  note: "The HTTP/2 transport uses tls.Dial unless a custom TLS dialer is set. Go 1.26 enables SecP256r1MLKEM768 and SecP384r1MLKEM1024 by default. Check the Go version, TLS configuration and peer."
   sources:
     - url: "https://github.com/golang/net"
       title: "golang/net repository description"
       published: null
       accessed: "2026-12-03"
       quote: "[mirror] Go supplementary network libraries"
+    - url: https://pkg.go.dev/golang.org/x/net@v0.65.0/http2
+      title: "Go x/net v0.65.0 HTTP/2 transport"
+      published: null
+      accessed: "2026-12-21"
+      quote: "If DialTLSContext and DialTLS is nil, tls.Dial is used."
+    - url: https://go.dev/doc/go1.26
+      title: "Go 1.26 TLS defaults"
+      published: null
+      accessed: "2026-12-21"
+      quote: "The hybrid SecP256r1MLKEM768 and SecP384r1MLKEM1024 post-quantum key exchanges are now enabled by default."
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from Go crypto/tls in HTTP/2 and other network packages."
+  note: "Go 1.27 supports ML-DSA signatures in TLS 1.3. Check the HTTP/2 dialer, Go version and peer certificate."
   sources:
     - url: "https://github.com/golang/net"
       title: "golang/net repository description"
       published: null
       accessed: "2026-12-03"
       quote: "[mirror] Go supplementary network libraries"
+    - url: https://pkg.go.dev/golang.org/x/net@v0.65.0/http2
+      title: "Go x/net v0.65.0 HTTP/2 transport"
+      published: null
+      accessed: "2026-12-21"
+      quote: "If DialTLSContext and DialTLS is nil, tls.Dial is used."
+    - url: https://go.dev/doc/go1.27
+      title: "Go 1.27 TLS signatures"
+      published: null
+      accessed: "2026-12-21"
+      quote: "crypto/tls now supports ML-DSA signatures in TLS 1.3"
 summary: "Check Go crypto/tls in HTTP/2 and other network packages for the effective algorithms."
-last_verified: "2026-12-13"
+last_verified: "2026-12-21"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
