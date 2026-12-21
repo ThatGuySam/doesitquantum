@@ -21,8 +21,8 @@ uses_public_key_crypto: "yes"
 key_exchange:
   status: pq-opt-in
   since_version: null
-  algorithm: X25519MLKEM768
-  note: Microsoft lists KB5099536 for hybrid ML-KEM on Windows Server 2025. Administrators must enable the hybrid groups. Windows 11 uses Curve25519, NIST P-256 and NIST P-384 by default.
+  algorithm: X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, ML-KEM-512, ML-KEM-768, ML-KEM-1024
+  note: Microsoft lists KB5099536 for hybrid ML-KEM on Windows Server 2025. Administrators must enable the hybrid or pure ML-KEM groups for TLS 1.3. Windows 11 uses Curve25519, NIST P-256 and NIST P-384 by default.
   sources:
     - url: https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later
       title: TLS Supported Groups in Windows 11 versions 24H2, Windows Server 2025, and later - Win32 apps | Microsoft Learn
@@ -44,6 +44,41 @@ key_exchange:
       published: null
       accessed: "2026-12-13"
       quote: "For Windows Server 2025 use the patch from July 14, 2026-KB5099536 (OS Build 26100.33158)"
+    - url: https://techcommunity.microsoft.com/blog/microsoft-security-blog/preparing-for-a-post-quantum-future-with-tls-in-windows/4572619
+      title: "Microsoft on choosing pure ML-KEM for TLS"
+      published: 2026-11-17
+      accessed: "2026-12-21"
+      quote: "organizations can also use pure ML-KEM key exchange."
+    - url: https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later
+      title: "Microsoft Schannel supported groups"
+      published: null
+      accessed: "2026-12-21"
+      quote: "mlkem768 TLS 1.3"
+    - url: https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later
+      title: "Schannel TLS 1.3 supported groups"
+      published: null
+      accessed: "2026-12-21"
+      quote: "x25519_mlkem768 TLS 1.3"
+    - url: https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later
+      title: "Schannel TLS 1.3 supported groups"
+      published: null
+      accessed: "2026-12-21"
+      quote: "secp256r1_mlkem768 TLS 1.3"
+    - url: https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later
+      title: "Schannel TLS 1.3 supported groups"
+      published: null
+      accessed: "2026-12-21"
+      quote: "secp384r1_mlkem1024 TLS 1.3"
+    - url: https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later
+      title: "Schannel TLS 1.3 supported groups"
+      published: null
+      accessed: "2026-12-21"
+      quote: "mlkem512 TLS 1.3"
+    - url: https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later
+      title: "Schannel TLS 1.3 supported groups"
+      published: null
+      accessed: "2026-12-21"
+      quote: "mlkem1024 TLS 1.3"
 signatures:
   status: pq-opt-in
   since_version: null
@@ -71,7 +106,7 @@ signatures:
       accessed: 2026-12-13
       quote: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 summary: "Check Windows servicing level and the supported-groups policy."
-last_verified: "2026-12-13"
+last_verified: "2026-12-21"
 confidence: "primary"
 statement_hosts:
   - "techcommunity.microsoft.com"
