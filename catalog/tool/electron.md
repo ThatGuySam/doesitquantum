@@ -21,7 +21,7 @@ uses_public_key_crypto: indirect
 key_exchange:
   status: unknown
   algorithm: null
-  note: The selected TLS configuration and peer determine the result.
+  note: "Electron 45.8.2 bundles Chromium 156.0.8078.159. The selected TLS configuration and peer determine the result."
   since_version: null
   sources:
     - url: https://www.electronjs.org/docs/latest/api/net
@@ -34,6 +34,11 @@ key_exchange:
       published: null
       accessed: "2026-12-12"
       quote: "Release Notes for v45.7.0"
+    - url: https://github.com/electron/electron/releases/tag/v45.8.2
+      title: "Electron 45.8.2 release notes"
+      published: null
+      accessed: "2026-12-21"
+      quote: "Updated Chromium to 156.0.8078.159."
 signatures:
   status: unknown
   algorithm: null
@@ -46,7 +51,7 @@ signatures:
       accessed: 2026-12-10
       quote: uses Chromium's native networking library
 summary: Electron uses Chromium networking for electron.net and renderer HTTPS requests.
-last_verified: 2026-12-12
+last_verified: 2026-12-21
 confidence: primary
 dependencies:
   - target: tool/chromium
