@@ -25,11 +25,11 @@ key_exchange:
   algorithm: null
   note: "Ruby tests X25519MLKEM768 with ML-DSA-65 certificates on both peers in 0.11.0. The test requires a successful loopback handshake. Actual connections depend on Ruby OpenSSL and the peer."
   sources:
-    - url: "https://raw.githubusercontent.com/ruby/net-http/master/lib/net/http.rb"
+    - url: "https://raw.githubusercontent.com/ruby/net-http/v0.11.1/lib/net/http.rb"
       title: "raw.githubusercontent.com · http.rb"
       published: null
-      accessed: "2026-12-03"
-      quote: "OpenSSL::SSL::SSLSocket.new"
+      accessed: "2026-12-21"
+      quote: "s = OpenSSL::SSL::SSLSocket.new(s, @ssl_context)"
     - url: "https://github.com/ruby/net-http/releases/tag/v0.11.0"
       title: "Ruby net-http 0.11.0 release notes"
       published: null
@@ -46,32 +46,32 @@ signatures:
   algorithm: null
   note: "Ruby tests X25519MLKEM768 with ML-DSA-65 certificates on both peers in 0.11.0. The test requires a successful loopback handshake. Actual connections depend on Ruby OpenSSL and the peer."
   sources:
-    - url: "https://raw.githubusercontent.com/ruby/net-http/master/lib/net/http.rb"
+    - url: "https://raw.githubusercontent.com/ruby/net-http/v0.11.1/lib/net/http.rb"
       title: "raw.githubusercontent.com · http.rb"
       published: null
-      accessed: "2026-12-03"
-      quote: "OpenSSL::SSL::SSLSocket.new"
+      accessed: "2026-12-21"
+      quote: "s = OpenSSL::SSL::SSLSocket.new(s, @ssl_context)"
     - url: "https://github.com/ruby/net-http/pull/396"
       title: "Ruby net-http TLS test for client and server certificates"
       published: null
       accessed: "2026-12-13"
       quote: "The second commit adds a TLS test with an X25519MLKEM768 key exchange and ML-DSA-65 certificates on both the server and the client."
 summary: "Check Ruby OpenSSL for the effective algorithms."
-last_verified: "2026-12-13"
+last_verified: "2026-12-21"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
-  - url: https://raw.githubusercontent.com/ruby/net-http/master/lib/net/http.rb
+  - url: https://raw.githubusercontent.com/ruby/net-http/v0.11.1/lib/net/http.rb
     title: raw.githubusercontent.com · http.rb
     published: null
-    accessed: '2026-12-03'
-    quote: OpenSSL::SSL::SSLSocket.new
+    accessed: '2026-12-21'
+    quote: "s = OpenSSL::SSL::SSLSocket.new(s, @ssl_context)"
     id: key-exchange-1
-  - url: https://raw.githubusercontent.com/ruby/net-http/master/lib/net/http.rb
+  - url: https://raw.githubusercontent.com/ruby/net-http/v0.11.1/lib/net/http.rb
     title: raw.githubusercontent.com · http.rb
     published: null
-    accessed: '2026-12-03'
-    quote: OpenSSL::SSL::SSLSocket.new
+    accessed: '2026-12-21'
+    quote: "s = OpenSSL::SSL::SSLSocket.new(s, @ssl_context)"
     id: signatures-1
 scopes:
   - id: tls
