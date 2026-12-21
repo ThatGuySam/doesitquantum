@@ -5173,3 +5173,4 @@
 {"date":"2026-12-21","type":"corrected","ecosystem":"rubygems","id":"faraday-net_http","summary":"Cite SSL configuration in the 3.5.0 adapter.","source":"https://raw.githubusercontent.com/lostisland/faraday-net_http/v3.5.0/lib/faraday/adapter/net_http.rb"}
 {"date":"2026-12-21","type":"corrected","ecosystem":"rubygems","id":"faraday","summary":"Cite the default net_http adapter in 2.16.0.","source":"https://raw.githubusercontent.com/lostisland/faraday/v2.16.0/lib/faraday.rb"}
 {"date":"2026-12-21","type":"corrected","ecosystem":"npm","id":"form-data","summary":"Cite the Node HTTPS call in 4.0.7.","source":"https://raw.githubusercontent.com/form-data/form-data/v4.0.7/lib/form_data.js"}
+{"date":"2026-12-21","type":"corrected","ecosystem":"go","id":"k8s.io/component-base","summary":"Document the trace exporter transport option in v0.38.0.","source":"https://raw.githubusercontent.com/kubernetes/component-base/v0.38.0/tracing/utils.go"}

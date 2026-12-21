@@ -23,17 +23,47 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "The trace exporter sets WithInsecure, which disables gRPC transport security unless WithGRPCConn supplies a connection. Check the metrics server separately."
+  sources:
+    - url: https://raw.githubusercontent.com/kubernetes/component-base/v0.38.0/tracing/utils.go
+      title: "Kubernetes component-base v0.38.0 tracing provider"
+      published: null
+      accessed: "2026-12-21"
+      quote: "opts = append(opts, otlptracegrpc.WithInsecure())"
+    - url: https://pkg.go.dev/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@v1.48.0#WithInsecure
+      title: "OpenTelemetry Go v1.48.0 WithInsecure option"
+      published: null
+      accessed: "2026-12-21"
+      quote: "WithInsecure disables client transport security for the exporter's gRPC connection"
+    - url: https://pkg.go.dev/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@v1.48.0#WithInsecure
+      title: "OpenTelemetry Go v1.48.0 WithInsecure option"
+      published: null
+      accessed: "2026-12-21"
+      quote: "This option has no effect if WithGRPCConn is used."
 signatures:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "The trace exporter sets WithInsecure, which disables gRPC transport security unless WithGRPCConn supplies a connection. Check the metrics server separately."
+  sources:
+    - url: https://raw.githubusercontent.com/kubernetes/component-base/v0.38.0/tracing/utils.go
+      title: "Kubernetes component-base v0.38.0 tracing provider"
+      published: null
+      accessed: "2026-12-21"
+      quote: "opts = append(opts, otlptracegrpc.WithInsecure())"
+    - url: https://pkg.go.dev/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@v1.48.0#WithInsecure
+      title: "OpenTelemetry Go v1.48.0 WithInsecure option"
+      published: null
+      accessed: "2026-12-21"
+      quote: "WithInsecure disables client transport security for the exporter's gRPC connection"
+    - url: https://pkg.go.dev/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@v1.48.0#WithInsecure
+      title: "OpenTelemetry Go v1.48.0 WithInsecure option"
+      published: null
+      accessed: "2026-12-21"
+      quote: "This option has no effect if WithGRPCConn is used."
 summary: Kubernetes component utilities can export traces through OpenTelemetry and serve HTTP metrics.
-last_verified: 2026-12-09
-confidence: unverified
+last_verified: 2026-12-21
+confidence: primary
 upstream_url: https://github.com/kubernetes/component-base
 dependencies:
   - target: go/github.com/blang/semver/v4
