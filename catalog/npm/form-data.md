@@ -23,17 +23,27 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "For HTTPS submissions, form-data calls the Node.js HTTPS client. Check the runtime, request options and peer."
+  sources:
+    - url: https://raw.githubusercontent.com/form-data/form-data/v4.0.7/lib/form_data.js
+      title: "form-data 4.0.7 submit implementation"
+      published: null
+      accessed: "2026-12-21"
+      quote: "request = https.request(options);"
 signatures:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "For HTTPS submissions, form-data calls the Node.js HTTPS client. Check the runtime, request options and peer."
+  sources:
+    - url: https://raw.githubusercontent.com/form-data/form-data/v4.0.7/lib/form_data.js
+      title: "form-data 4.0.7 submit implementation"
+      published: null
+      accessed: "2026-12-21"
+      quote: "request = https.request(options);"
 summary: The package can submit multipart requests through the Node.js HTTP or HTTPS client.
-last_verified: 2026-12-09
-confidence: unverified
+last_verified: 2026-12-21
+confidence: primary
 upstream_url: https://github.com/form-data/form-data
 dependencies:
   - target: npm/asynckit
