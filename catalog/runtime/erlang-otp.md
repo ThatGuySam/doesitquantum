@@ -2,9 +2,9 @@
 schema_version: 3
 description: Erlang/OTP provides the Erlang runtime and libraries for concurrent and distributed programs.
 description_source: https://github.com/erlang/otp
-latest_known_version: OTP-29.2
+latest_known_version: OTP-29.2.1
 latest_known_version_source: https://github.com/erlang/otp/releases.atom
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-21
 status_changed: 2026-12-03
 applicability:
   value: applicable

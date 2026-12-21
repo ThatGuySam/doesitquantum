@@ -2,9 +2,9 @@
 schema_version: 3
 description: Python library for Apache Arrow.
 description_source: https://pypi.org/pypi/pyarrow/json
-latest_known_version: 26.0.1
+latest_known_version: 27.0.0
 latest_known_version_source: https://pypi.org/pypi/pyarrow/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-21
 status_changed: 2026-12-10
 applicability:
   value: applicable

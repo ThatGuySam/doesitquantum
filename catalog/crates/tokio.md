@@ -2,9 +2,9 @@
 schema_version: 3
 description: An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.
 description_source: https://crates.io/api/v1/crates/tokio
-latest_known_version: 1.54.2
+latest_known_version: 1.55.0
 latest_known_version_source: https://index.crates.io/to/ki/tokio
-latest_known_version_checked: 2026-12-13
+latest_known_version_checked: 2026-12-21
 status_changed: 2026-12-04
 applicability:
   value: applicable

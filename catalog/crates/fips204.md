@@ -2,9 +2,9 @@
 schema_version: 3
 description: "FIPS 204: Module-Lattice-Based Digital Signature Standard."
 description_source: https://crates.io/api/v1/crates/fips204
-latest_known_version: 0.5.1
+latest_known_version: 0.5.2
 latest_known_version_source: https://index.crates.io/fi/ps/fips204
-latest_known_version_checked: 2026-12-14
+latest_known_version_checked: 2026-12-21
 status_changed: 2026-12-03
 applicability:
   value: applicable

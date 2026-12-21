@@ -2,9 +2,9 @@
 schema_version: 3
 description: Share target browsers between different front-end tools, like Autoprefixer, Stylelint and babel-env-preset.
 description_source: https://registry.npmjs.org/browserslist/latest
-latest_known_version: 4.29.6
+latest_known_version: 4.30.0
 latest_known_version_source: https://registry.npmjs.org/browserslist/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-21
 status_changed: 2026-12-10
 applicability:
   value: applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: Cast provides functions for converting between Go types.
 description_source: https://pkg.go.dev/github.com/spf13/cast
-latest_known_version: v1.10.0
+latest_known_version: v1.11.0
 latest_known_version_source: https://proxy.golang.org/github.com/spf13/cast/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-21
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

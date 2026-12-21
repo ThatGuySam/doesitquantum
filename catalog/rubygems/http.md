@@ -2,9 +2,9 @@
 schema_version: 3
 description: This Ruby library sends HTTP requests.
 description_source: https://rubygems.org/api/v1/gems/http.json
-latest_known_version: 6.0.5
+latest_known_version: 6.0.6
 latest_known_version_source: https://rubygems.org/api/v1/gems/http.json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-21
 status_changed: 2026-12-03
 applicability:
   value: applicable

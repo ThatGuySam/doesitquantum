@@ -2,9 +2,9 @@
 schema_version: 3
 description: Package fasthttp provides fast HTTP server and client API.
 description_source: https://pkg.go.dev/github.com/valyala/fasthttp
-latest_known_version: v1.83.0
+latest_known_version: v1.84.0
 latest_known_version_source: https://proxy.golang.org/github.com/valyala/fasthttp/@latest
-latest_known_version_checked: 2026-12-14
+latest_known_version_checked: 2026-12-21
 status_changed: 2026-12-09
 applicability:
   value: applicable

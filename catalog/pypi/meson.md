@@ -2,9 +2,9 @@
 schema_version: 3
 description: Meson can fetch source archives over HTTPS through Python during build configuration.
 description_source: https://mesonbuild.com/Wrap-dependency-system-manual.html
-latest_known_version: 1.12.1
-latest_known_version_source: https://pypi.org/pypi/meson/1.12.1/json
-latest_known_version_checked: 2026-12-10
+latest_known_version: 1.13.0
+latest_known_version_source: https://pypi.org/pypi/meson/json
+latest_known_version_checked: 2026-12-21
 status_changed: 2026-12-10
 applicability:
   value: applicable
