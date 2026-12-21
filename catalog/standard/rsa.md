@@ -11,7 +11,7 @@ key_exchange:
   status: not-pq
   since_version: null
   algorithm: RSA
-  note: NIST IR 8547 identifies RSA key establishment and signatures as vulnerable to Shor’s algorithm.
+  note: NIST IR 8547 identifies RSA key establishment and signatures as vulnerable to Shor’s algorithm. NIST will deprecate both uses after 2030 and disallow them under its standards after 2035.
   sources:
     - url: https://www.rfc-editor.org/rfc/rfc8017.html#section-6
       title: IETF RFC 8017, Section 6
@@ -23,11 +23,21 @@ key_exchange:
       published: '2026-10-27'
       accessed: '2026-12-05'
       quote: vulnerable to Shor’s Algorithm
+    - url: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=24
+      title: "NIST IR 8547, RSA key establishment"
+      published: '2026-10-27'
+      accessed: '2026-12-21'
+      quote: "Deprecated after 2030"
+    - url: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=24
+      title: "NIST IR 8547, RSA key establishment"
+      published: '2026-10-27'
+      accessed: '2026-12-21'
+      quote: "Disallowed after 2035"
 signatures:
   status: not-pq
   since_version: null
   algorithm: RSA
-  note: NIST IR 8547 identifies RSA key establishment and signatures as vulnerable to Shor’s algorithm.
+  note: NIST IR 8547 identifies RSA key establishment and signatures as vulnerable to Shor’s algorithm. NIST will deprecate both uses after 2030 and disallow them under its standards after 2035.
   sources:
     - url: https://www.rfc-editor.org/rfc/rfc8017.html#section-8
       title: IETF RFC 8017, Section 8
@@ -39,8 +49,18 @@ signatures:
       published: '2026-10-27'
       accessed: '2026-12-05'
       quote: vulnerable to Shor’s Algorithm
+    - url: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=22
+      title: "NIST IR 8547, RSA signatures"
+      published: '2026-10-27'
+      accessed: '2026-12-21'
+      quote: "Deprecated after 2030"
+    - url: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=22
+      title: "NIST IR 8547, RSA signatures"
+      published: '2026-10-27'
+      accessed: '2026-12-21'
+      quote: "Disallowed after 2035"
 summary: This algorithm does not support post-quantum encryption or signatures.
-last_verified: '2026-12-12'
+last_verified: '2026-12-21'
 confidence: primary
 description: A public-key algorithm based on integer factorization for encryption and digital signatures.
 description_source: https://www.rfc-editor.org/rfc/rfc8017.html#section-6
@@ -57,4 +77,4 @@ aliases: []
 
 This algorithm does not support post-quantum encryption or signatures.
 
-NIST IR 8547 identifies RSA key establishment and signatures as vulnerable to Shor’s algorithm.
+NIST IR 8547 identifies RSA key establishment and signatures as vulnerable to Shor’s algorithm. NIST will deprecate both uses after 2030 and disallow them under its standards after 2035.
