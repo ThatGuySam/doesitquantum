@@ -5215,3 +5215,4 @@
 {"date":"2026-12-22","type":"corrected","ecosystem":"go","id":"github.com/onsi/ginkgo","summary":"Update Ginkgo to v2.40.0 and refresh its direct Go requirements.","source":"https://proxy.golang.org/github.com/onsi/ginkgo/v2/@latest","field":"latest_known_version"}
 {"date":"2026-12-22","type":"corrected","ecosystem":"tool","id":"edge-webview2","summary":"Record WebView2 Fixed Version Runtime 159.0.4402.78.","source":"https://developer.microsoft.com/en-us/microsoft-edge/webview2/","field":"latest_known_version"}
 {"date":"2026-12-22","type":"corrected","ecosystem":"crates","id":"mio","summary":"Document the TCP stream in mio 1.2.6.","source":"https://raw.githubusercontent.com/tokio-rs/mio/v1.2.6/src/net/tcp/stream.rs"}
+{"date":"2026-12-22","type":"corrected","ecosystem":"pypi","id":"requests","summary":"Pin the urllib3 pool manager evidence to Requests 2.34.2.","source":"https://raw.githubusercontent.com/psf/requests/v2.34.2/src/requests/adapters.py"}

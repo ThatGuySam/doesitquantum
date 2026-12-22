@@ -23,8 +23,13 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from urllib3 and Python ssl."
+  note: "The Requests 2.34.2 adapter imports PoolManager from urllib3. Check urllib3 and Python ssl for the negotiated TLS group."
   sources:
+    - url: https://raw.githubusercontent.com/psf/requests/v2.34.2/src/requests/adapters.py
+      title: Requests 2.34.2 HTTP adapter
+      published: null
+      accessed: 2026-12-22
+      quote: "from urllib3.poolmanager import PoolManager, proxy_from_url"
     - url: "https://raw.githubusercontent.com/psf/requests/main/src/requests/adapters.py"
       title: "raw.githubusercontent.com · adapters.py"
       published: null
@@ -42,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "from urllib3.poolmanager import PoolManager"
 summary: "Check urllib3 and Python ssl for the effective algorithms."
-last_verified: "2026-12-14"
+last_verified: "2026-12-22"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -81,7 +86,7 @@ scopes:
       - role: client
         capability: key_exchange
         status: unknown
-        note: Inherits from urllib3 and Python ssl.
+        note: The Requests 2.34.2 adapter imports PoolManager from urllib3. Check urllib3 and Python ssl for the negotiated TLS group.
         source_refs:
           - key-exchange-1
     dependency_review:
