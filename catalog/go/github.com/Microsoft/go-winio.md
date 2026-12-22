@@ -23,8 +23,13 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "DialPipe connects to a Windows named pipe by path."
+  sources:
+    - url: https://raw.githubusercontent.com/Microsoft/go-winio/v0.6.4/pipe.go
+      title: Go Windows I/O v0.6.4 named pipes
+      published: null
+      accessed: 2026-12-22
+      quote: "DialPipe connects to a named pipe by path"
 signatures:
   status: unknown
   since_version: null
@@ -32,8 +37,8 @@ signatures:
   note: ""
   sources: []
 summary: The package can open Windows named pipes using Win32 I/O APIs.
-last_verified: 2026-12-09
-confidence: unverified
+last_verified: 2026-12-22
+confidence: primary
 upstream_url: https://github.com/Microsoft/go-winio
 dependencies:
   - target: go/github.com/sirupsen/logrus
