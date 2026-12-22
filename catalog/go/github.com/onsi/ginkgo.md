@@ -2,9 +2,9 @@
 schema_version: 3
 description: The godoc documentation outlines Ginkgo's API.
 description_source: https://pkg.go.dev/github.com/onsi/ginkgo/v2
-latest_known_version: v2.39.1
+latest_known_version: v2.40.0
 latest_known_version_source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@latest
-latest_known_version_checked: 2026-12-20
+latest_known_version_checked: 2026-12-22
 status_changed: 2026-12-04
 applicability:
   value: applicable
@@ -17,52 +17,52 @@ dependencies:
   - target: go/github.com/Masterminds/semver/v3
     constraint: v3.5.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.39.1.mod
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.40.0.mod
     basis: declared
   - target: go/github.com/gkampitakis/go-snaps
     constraint: v0.5.26
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.39.1.mod
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.40.0.mod
     basis: declared
   - target: go/github.com/go-logr/logr
     constraint: v1.4.4
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.39.1.mod
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.40.0.mod
     basis: declared
   - target: go/github.com/go-task/slim-sprig/v3
     constraint: v3.0.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.39.1.mod
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.40.0.mod
     basis: declared
   - target: go/github.com/google/pprof
-    constraint: v0.0.0-20261211224611-a146631e369a
+    constraint: v0.0.0-20261213200306-ca7c90aa472b
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.39.1.mod
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.40.0.mod
     basis: declared
   - target: go/github.com/joshdk/go-junit
     constraint: v1.0.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.39.1.mod
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.40.0.mod
     basis: declared
   - target: go/github.com/mfridman/tparse
     constraint: v0.20.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.39.1.mod
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.40.0.mod
     basis: declared
   - target: go/github.com/onsi/gomega
-    constraint: v1.45.0
+    constraint: v1.47.2
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.39.1.mod
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.40.0.mod
     basis: declared
   - target: go/golang.org/x/sys
     constraint: v0.51.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.39.1.mod
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.40.0.mod
     basis: declared
   - target: go/golang.org/x/tools
     constraint: v0.54.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.39.1.mod
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.40.0.mod
     basis: declared
 id: github.com/onsi/ginkgo
 name: Ginkgo
@@ -82,6 +82,11 @@ key_exchange:
       published: null
       accessed: 2026-12-03
       quote: A Modern Testing Framework for Go
+    - url: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@latest
+      title: Ginkgo v2 release on the Go module proxy
+      published: null
+      accessed: 2026-12-22
+      quote: "\"Version\":\"v2.40.0\""
 signatures:
   status: not-applicable
   since_version: null
@@ -94,7 +99,7 @@ signatures:
       accessed: 2026-12-03
       quote: A Modern Testing Framework for Go
 summary: No public-key cryptography in the package’s documented role.
-last_verified: 2026-12-03
+last_verified: 2026-12-22
 confidence: primary
 versions:
   - version: v1.16.5
