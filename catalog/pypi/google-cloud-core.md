@@ -23,8 +23,13 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
+  note: "The Client constructor accepts an optional HTTP object for API requests."
   sources:
+    - url: https://docs.cloud.google.com/python/docs/reference/google-cloud-core/latest/google.cloud.client.Client
+      title: Google Cloud Python Client 2.9.2
+      published: null
+      accessed: 2026-12-22
+      quote: "(Optional) HTTP object to make requests."
     - url: https://docs.cloud.google.com/python/docs/reference/google-cloud-core/latest/changelog
       title: "Google Cloud Core Python changelog"
       published: null
@@ -37,7 +42,7 @@ signatures:
   note: ""
   sources: []
 summary: The documented interface implements a network client, network requests, or a transport.
-last_verified: 2026-12-12
+last_verified: 2026-12-22
 confidence: unverified
 dependencies:
   - target: pypi/google-api-core
