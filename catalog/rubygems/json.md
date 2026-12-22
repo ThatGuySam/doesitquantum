@@ -2,9 +2,9 @@
 schema_version: 3
 description: This is a JSON implementation as a Ruby extension in C.
 description_source: https://rubygems.org/api/v1/gems/json.json
-latest_known_version: 3.3.1
+latest_known_version: 3.3.2
 latest_known_version_source: https://rubygems.org/api/v1/gems/json.json
-latest_known_version_checked: 2026-12-17
+latest_known_version_checked: 2026-12-22
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

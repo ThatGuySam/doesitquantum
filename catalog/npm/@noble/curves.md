@@ -2,9 +2,9 @@
 schema_version: 3
 description: Audited and minimal JS implementation of elliptic curve cryptography.
 description_source: https://registry.npmjs.org/@noble%2Fcurves/latest
-latest_known_version: 2.5.1
+latest_known_version: 2.5.2
 latest_known_version_source: https://registry.npmjs.org/%40noble%2Fcurves/latest
-latest_known_version_checked: 2026-12-18
+latest_known_version_checked: 2026-12-22
 status_changed: 2026-12-03
 applicability:
   value: applicable

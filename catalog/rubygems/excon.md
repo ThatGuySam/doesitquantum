@@ -2,9 +2,9 @@
 schema_version: 3
 description: EXtended http(s) CONnections.
 description_source: https://rubygems.org/api/v1/gems/excon.json
-latest_known_version: 1.19.0
+latest_known_version: 1.20.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/excon.json
-latest_known_version_checked: 2026-12-21
+latest_known_version_checked: 2026-12-22
 status_changed: 2026-12-03
 applicability:
   value: applicable

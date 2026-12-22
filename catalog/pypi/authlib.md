@@ -2,9 +2,9 @@
 schema_version: 3
 description: The ultimate Python library in building OAuth and OpenID Connect servers and clients.
 description_source: https://pypi.org/pypi/authlib/json
-latest_known_version: 1.9.12
+latest_known_version: 1.10.0
 latest_known_version_source: https://pypi.org/pypi/authlib/json
-latest_known_version_checked: 2026-12-17
+latest_known_version_checked: 2026-12-22
 status_changed: 2026-12-03
 applicability:
   value: applicable

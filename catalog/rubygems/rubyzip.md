@@ -2,9 +2,9 @@
 schema_version: 3
 description: Rubyzip is a ruby module for reading and writing zip files.
 description_source: https://rubygems.org/api/v1/gems/rubyzip.json
-latest_known_version: 3.8.0
+latest_known_version: 3.9.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/rubyzip.json
-latest_known_version_checked: 2026-12-21
+latest_known_version_checked: 2026-12-22
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

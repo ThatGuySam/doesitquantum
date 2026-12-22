@@ -2,9 +2,9 @@
 schema_version: 3
 description: Low-level, data-driven core of boto 3.
 description_source: https://pypi.org/pypi/botocore/json
-latest_known_version: 1.45.5
+latest_known_version: 1.45.6
 latest_known_version_source: https://pypi.org/pypi/botocore/json
-latest_known_version_checked: 2026-12-19
+latest_known_version_checked: 2026-12-22
 status_changed: 2026-12-03
 applicability:
   value: applicable

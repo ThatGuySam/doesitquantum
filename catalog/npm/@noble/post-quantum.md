@@ -2,9 +2,9 @@
 schema_version: 3
 description: This JavaScript library implements key encapsulation and digital signature algorithms from NIST standards.
 description_source: https://registry.npmjs.org/@noble%2Fpost-quantum/latest
-latest_known_version: 0.8.0
-latest_known_version_source: https://registry.npmjs.org/@noble%2Fpost-quantum/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version: 0.8.1
+latest_known_version_source: https://registry.npmjs.org/%40noble%2Fpost-quantum/latest
+latest_known_version_checked: 2026-12-22
 status_changed: 2026-12-03
 applicability:
   value: applicable

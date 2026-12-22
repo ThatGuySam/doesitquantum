@@ -2,9 +2,9 @@
 schema_version: 3
 description: The Sodium cryptographic library compiled to pure JavaScript (wrappers).
 description_source: https://registry.npmjs.org/libsodium-wrappers/latest
-latest_known_version: 0.8.4
+latest_known_version: 0.9.0
 latest_known_version_source: https://registry.npmjs.org/libsodium-wrappers/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-22
 status_changed: 2026-12-03
 applicability:
   value: applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: null
 description_source: null
-latest_known_version: v0.0.33
+latest_known_version: v0.0.34
 latest_known_version_source: https://proxy.golang.org/github.com/mattn/go-runewidth/@latest
-latest_known_version_checked: 2026-12-13
+latest_known_version_checked: 2026-12-22
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

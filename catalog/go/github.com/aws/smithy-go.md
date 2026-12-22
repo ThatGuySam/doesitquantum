@@ -2,9 +2,9 @@
 schema_version: 3
 description: Package smithy provides the core components for a Smithy SDK.
 description_source: https://pkg.go.dev/github.com/aws/smithy-go
-latest_known_version: v1.31.2
+latest_known_version: v1.32.0
 latest_known_version_source: https://proxy.golang.org/github.com/aws/smithy-go/@latest
-latest_known_version_checked: 2026-12-18
+latest_known_version_checked: 2026-12-22
 status_changed: 2026-12-09
 applicability:
   value: applicable

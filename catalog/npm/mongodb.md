@@ -2,9 +2,9 @@
 schema_version: 3
 description: The official MongoDB driver for Node.js.
 description_source: https://registry.npmjs.org/mongodb/latest
-latest_known_version: 7.10.1
+latest_known_version: 8.0.0
 latest_known_version_source: https://registry.npmjs.org/mongodb/latest
-latest_known_version_checked: 2026-12-17
+latest_known_version_checked: 2026-12-22
 status_changed: 2026-12-11
 applicability:
   value: applicable

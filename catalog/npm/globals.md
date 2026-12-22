@@ -2,9 +2,9 @@
 schema_version: 3
 description: Global identifiers from different JavaScript environments.
 description_source: https://registry.npmjs.org/globals/latest
-latest_known_version: 17.15.0
+latest_known_version: 17.15.1
 latest_known_version_source: https://registry.npmjs.org/globals/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-22
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

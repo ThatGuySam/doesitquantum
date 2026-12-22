@@ -2,9 +2,9 @@
 schema_version: 3
 description: Pure-Python HTTP/2 framing.
 description_source: https://pypi.org/pypi/hyperframe/json
-latest_known_version: 6.2.0
+latest_known_version: 6.2.1
 latest_known_version_source: https://pypi.org/pypi/hyperframe/json
-latest_known_version_checked: 2026-12-21
+latest_known_version_checked: 2026-12-22
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

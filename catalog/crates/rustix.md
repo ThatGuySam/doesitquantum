@@ -2,9 +2,9 @@
 schema_version: 3
 description: Safe Rust bindings to POSIX/Unix/Linux/Winsock-like syscalls.
 description_source: https://crates.io/api/v1/crates/rustix
-latest_known_version: 1.1.6
-latest_known_version_source: https://crates.io/api/v1/crates/rustix
-latest_known_version_checked: 2026-12-04
+latest_known_version: 1.1.7
+latest_known_version_source: https://index.crates.io/ru/st/rustix
+latest_known_version_checked: 2026-12-22
 status_changed: 2026-12-04
 applicability:
   value: applicable

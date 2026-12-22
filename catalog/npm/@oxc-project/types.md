@@ -2,9 +2,9 @@
 schema_version: 3
 description: Types for Oxc AST nodes.
 description_source: https://registry.npmjs.org/%40oxc-project%2Ftypes/latest
-latest_known_version: 0.163.0
+latest_known_version: 0.164.0
 latest_known_version_source: https://registry.npmjs.org/%40oxc-project%2Ftypes/latest
-latest_known_version_checked: 2026-12-15
+latest_known_version_checked: 2026-12-22
 status_changed: 2026-12-09
 applicability:
   value: not-applicable
