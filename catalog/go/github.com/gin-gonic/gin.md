@@ -23,8 +23,13 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from Go net/http and crypto/tls when serving TLS."
+  note: "Gin v1.12.0 calls ListenAndServeTLS with the supplied certificate and key files. Check the Go TLS configuration for the enabled groups."
   sources:
+    - url: https://raw.githubusercontent.com/gin-gonic/gin/v1.12.0/gin.go
+      title: Gin v1.12.0 RunTLS
+      published: null
+      accessed: 2026-12-22
+      quote: "err = server.ListenAndServeTLS(certFile, keyFile)"
     - url: "https://github.com/gin-gonic/gin"
       title: "gin-gonic/gin repository description"
       published: null
@@ -42,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Gin is a high-performance HTTP web framework written in Go. It provides a Martini-like API but with significantly better performance—up to 40"
 summary: "Check Go net/http and crypto/tls when serving TLS for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-22"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -74,7 +79,7 @@ scopes:
       - role: server
         capability: key_exchange
         status: unknown
-        note: Inherits from Go net/http and crypto/tls when serving TLS.
+        note: Gin v1.12.0 calls ListenAndServeTLS with the supplied certificate and key files. Check the Go TLS configuration for the enabled groups.
         source_refs:
           - key-exchange-1
     dependency_review:
