@@ -23,17 +23,22 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "The OpenCensus ochttp client uses Go’s http.DefaultTransport by default."
+  sources:
+    - url: https://raw.githubusercontent.com/census-instrumentation/opencensus-go/v0.24.0/plugin/ochttp/client.go
+      title: OpenCensus v0.24.0 ochttp client
+      published: null
+      accessed: 2026-12-22
+      quote: "By default http.DefaultTransport is used."
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: ""
   sources: []
-summary: The manifest declares google.golang.org/grpc, a networking dependency that can perform requests when used.
-last_verified: 2026-12-09
-confidence: unverified
+summary: The OpenCensus ochttp client uses Go’s http.DefaultTransport by default.
+last_verified: 2026-12-22
+confidence: primary
 upstream_url: https://github.com/census-instrumentation/opencensus-go
 dependencies:
   - target: go/github.com/golang/groupcache
@@ -68,4 +73,4 @@ dependencies:
     basis: declared
 ---
 
-The manifest declares google.golang.org/grpc, a networking dependency that can perform requests when used.
+The OpenCensus ochttp client uses Go’s http.DefaultTransport by default.

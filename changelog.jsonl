@@ -5222,3 +5222,4 @@
 {"date":"2026-12-22","type":"corrected","ecosystem":"go","id":"github.com/go-openapi/spec","summary":"Document loader selection in go-openapi/spec v1.0.4.","source":"https://raw.githubusercontent.com/go-openapi/spec/v1.0.4/expander.go"}
 {"date":"2026-12-22","type":"corrected","ecosystem":"go","id":"github.com/Microsoft/go-winio","summary":"Document named pipe connections in go-winio v0.6.4.","source":"https://raw.githubusercontent.com/Microsoft/go-winio/v0.6.4/pipe.go"}
 {"date":"2026-12-22","type":"corrected","ecosystem":"go","id":"github.com/miekg/dns","summary":"Document the TLS client configuration in miekg/dns v1.1.74.","source":"https://raw.githubusercontent.com/miekg/dns/v1.1.74/client.go"}
+{"date":"2026-12-22","type":"corrected","ecosystem":"go","id":"go.opencensus.io","summary":"Document the default HTTP transport in OpenCensus v0.24.0.","source":"https://raw.githubusercontent.com/census-instrumentation/opencensus-go/v0.24.0/plugin/ochttp/client.go"}
