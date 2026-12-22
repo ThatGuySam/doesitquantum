@@ -23,8 +23,13 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from Go crypto/tls for DNS over TLS."
+  note: "The DNS client passes its TLSConfig to the Go TLS dialer for DNS over TLS."
   sources:
+    - url: https://raw.githubusercontent.com/miekg/dns/v1.1.74/client.go
+      title: DNS v1.1.74 client TLS dialer
+      published: null
+      accessed: 2026-12-22
+      quote: "Config:    c.TLSConfig,"
     - url: "https://github.com/miekg/dns"
       title: "miekg/dns repository description"
       published: null
@@ -42,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "ECDSAP256SHA256"
 summary: "Review the package’s key exchange and signature paths where it is used."
-last_verified: "2026-12-03"
+last_verified: "2026-12-22"
 confidence: "primary"
 headline_scope: dnssec
 scope_sources:
