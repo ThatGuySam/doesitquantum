@@ -21,6 +21,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-22 | [jwt](catalog/rubygems/jwt.md) | Signatures | ❌ → 🔶 | JWT 3.5.0 adds optional ML-DSA signing and verification with OpenSSL 3.5&#43; and the openssl gem 3.0&#43;. |
 | 2026-12-13 | [Chromium browser networking](catalog/tool/chromium.md) | Signatures | ❓ → 🔶 | Chromium 159 accepts ML-DSA signature schemes from servers; use needs a privately installed trust a… |
 | 2026-12-13 | [Chromium browser networking](catalog/tool/chromium.md) | Key exchange | ❓ → ✅ | Chromium&#39;s pinned source lists X25519MLKEM768 first in its default TLS groups; the ML-KEM group is … |
 | 2026-12-12 | [Secria VPN](catalog/vpn/secria-vpn.md) | Signatures | ❓ → ➖ | Signatures: unknown to not-applicable. The current Secria technical whitepaper specifies a WireGuar… |
@@ -35,7 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-12 | [Git &#40;HTTPS transport&#41;](catalog/tool/git.md) | Signatures | ❓ → 🔶 | Signatures: unknown to pq-opt-in. Git HTTPS can use OpenSSL 3.5 or newer through a compatible libcu… |
 | 2026-12-12 | [Git &#40;HTTPS transport&#41;](catalog/tool/git.md) | Key exchange | ❓ → 🔶 | Key exchange: unknown to pq-opt-in. Git HTTPS can use a libcurl build backed by OpenSSL 3.5 or newe… |
 | 2026-12-12 | [Ente Photos &#40;album casting&#41;](catalog/tool/ente-cast.md) | Signatures | ❓ → ➖ | Signatures: unknown to not-applicable. The Cast pairing flow coordinates via a PIN and opens a seal… |
-| 2026-12-12 | [Brave Browser](catalog/tool/brave.md) | Signatures | ❓ → 🔶 | Signatures: unknown to pq-opt-in. Brave 1.101.63 uses Chromium 159.0.8154.59, whose TLS verifier ad… |
 
 <!-- END GENERATED: recent -->
 
@@ -119,7 +119,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [mini&#95;portile2](catalog/rubygems/mini_portile2.md) | ❓ | ❓ | ❓ | During a build, MiniPortile downloads configured source arc… |
 | [hyper](catalog/crates/hyper.md) | 🟠 | 🟠 | ➖ | No public-key cryptography in the package’s documented role. |
 | [virtualenv](catalog/pypi/virtualenv.md) | ❓ | ❓ | ❓ | The tool can download updated seed wheels from PyPI. |
-| [jwt](catalog/rubygems/jwt.md) | ❌ | ➖ | ❌ | Check JWS signing and verification where this dependency is… |
+| [jwt](catalog/rubygems/jwt.md) | 🔶 | ➖ | 🔶 | JWT 3.5.0 adds optional ML-DSA signing and verification wit… |
 | [nix](catalog/crates/nix.md) | ❓ | ❓ | ❓ | The crate exposes POSIX socket operations, including connec… |
 | [h2](catalog/crates/h2.md) | ❓ | ❓ | ❓ | The crate implements HTTP/2 over a transport supplied by it… |
 | [execnet](catalog/pypi/execnet.md) | ❓ | ❓ | ❓ | Creates gateways to remote Python interpreters over sockets… |
@@ -450,7 +450,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [windows-sys](catalog/crates/windows-sys.md) | ➖ | ➖ | ➖ | The crate exposes generated Windows API declarations that a… |
 | [numpy](catalog/pypi/numpy.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [hashbrown](catalog/crates/hashbrown.md) | ➖ | ➖ | ➖ | The crate implements an in-memory hash table. |
-| [jwt](catalog/rubygems/jwt.md) | ❌ | ➖ | ❌ | Check JWS signing and verification where this dependency is… |
+| [jwt](catalog/rubygems/jwt.md) | 🔶 | ➖ | 🔶 | JWT 3.5.0 adds optional ML-DSA signing and verification wit… |
 | [nix](catalog/crates/nix.md) | ❓ | ❓ | ❓ | The crate exposes POSIX socket operations, including connec… |
 | [golang.org/x/tools](catalog/go/golang.org/x/tools.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [log](catalog/crates/log.md) | ➖ | ➖ | ➖ | The crate defines a logging facade and sends records to the… |

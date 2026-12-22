@@ -5,7 +5,7 @@ description_source: https://rubygems.org/api/v1/gems/jwt.json
 latest_known_version: 3.5.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/jwt.json
 latest_known_version_checked: 2026-12-20
-status_changed: 2026-12-03
+status_changed: 2026-12-22
 applicability:
   value: applicable
   reason_code: direct
@@ -37,33 +37,29 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "A pure ruby implementation of the RFC 7519 OAuth JSON Web Token (JWT) standard."
 signatures:
-  status: not-pq
-  since_version: null
-  algorithm: RSA, ECDSA
-  note: JWT 3.4.0 lists RSA and ECDSA signing. The development README also lists ML-DSA. This rating covers the published gem.
+  status: pq-opt-in
+  requires: [api-call]
+  since_version: 3.5.0
+  algorithm: ML-DSA
+  note: JWT 3.5.0 supports ML-DSA-44, ML-DSA-65 and ML-DSA-87. Select the algorithm and matching key with OpenSSL 3.5+ and the openssl gem 3.0+.
   sources:
-    - url: https://raw.githubusercontent.com/jwt/ruby-jwt/v3.4.0/README.md
-      title: raw.githubusercontent.com · README.md
+    - url: https://raw.githubusercontent.com/jwt/ruby-jwt/v3.5.0/CHANGELOG.md
+      title: Ruby JWT 3.5.0 changelog
       published: null
-      accessed: 2026-12-14
-      quote: RS256 - RSA using SHA-256 hash algorithm
-    - url: https://raw.githubusercontent.com/jwt/ruby-jwt/v3.4.0/README.md
-      title: JWT 3.4.0 native algorithms
+      accessed: 2026-12-22
+      quote: "Add the ML-DSA algorithms and the AKP key type (RFC 9964)"
+    - url: https://raw.githubusercontent.com/jwt/ruby-jwt/v3.5.0/README.md
+      title: Ruby JWT 3.5.0 ML-DSA requirements
       published: null
-      accessed: 2026-12-14
-      quote: The jwt gem natively supports the NONE, HMAC, RSASSA, ECDSA and RSASSA-PSS algorithms via the openssl library.
-    - url: https://raw.githubusercontent.com/jwt/ruby-jwt/v3.4.0/README.md
-      title: JWT ECDSA options
+      accessed: 2026-12-22
+      quote: "They require OpenSSL 3.5 or later, and version 3.0 or later of the openssl gem."
+    - url: https://raw.githubusercontent.com/jwt/ruby-jwt/v3.5.0/README.md
+      title: Ruby JWT 3.5.0 signing example
       published: null
-      accessed: 2026-12-14
-      quote: ES256 - ECDSA using P-256 and SHA-256
-    - url: https://raw.githubusercontent.com/jwt/ruby-jwt/main/README.md
-      title: JWT development README on main
-      published: null
-      accessed: 2026-12-14
-      quote: "RSASSA-PSS, and ML-DSA algorithms via the openssl library."
-summary: "Check JWS signing and verification where this dependency is used."
-last_verified: "2026-12-14"
+      accessed: 2026-12-22
+      quote: "token = JWT.encode(payload, ml_dsa_private, 'ML-DSA-87')"
+summary: "JWT 3.5.0 adds optional ML-DSA signing and verification with OpenSSL 3.5+ and the openssl gem 3.0+."
+last_verified: "2026-12-22"
 confidence: "primary"
 headline_scope: token-signing
 scope_sources:
@@ -73,24 +69,24 @@ scope_sources:
     accessed: '2026-12-03'
     quote: A pure ruby implementation of the RFC 7519 OAuth JSON Web Token (JWT) standard.
     id: key-exchange-1
-  - url: https://raw.githubusercontent.com/jwt/ruby-jwt/v3.4.0/README.md
-    title: raw.githubusercontent.com · README.md
+  - id: signatures-1
+    url: https://raw.githubusercontent.com/jwt/ruby-jwt/v3.5.0/CHANGELOG.md
+    title: Ruby JWT 3.5.0 changelog
     published: null
-    accessed: 2026-12-14
-    quote: RS256 - RSA using SHA-256 hash algorithm
-    id: signatures-1
-  - id: release-3-4-0
-    url: https://github.com/jwt/ruby-jwt/releases/tag/v3.4.0
-    title: Ruby JWT 3.4.0 release notes
-    published: '2026-12-05'
-    accessed: '2026-12-06'
-    quote: 3.4.0 (2026-12-05)
+    accessed: 2026-12-22
+    quote: "Add the ML-DSA algorithms and the AKP key type (RFC 9964)"
+  - id: runtime-1
+    url: https://raw.githubusercontent.com/jwt/ruby-jwt/v3.5.0/README.md
+    title: Ruby JWT 3.5.0 ML-DSA requirements
+    published: null
+    accessed: 2026-12-22
+    quote: "They require OpenSSL 3.5 or later, and version 3.0 or later of the openssl gem."
 scopes:
   - id: token-signing
     label: Local token signing and verification
     operation: token-signing
     plane: data
-    applies_when: Check JWS signing and verification where this dependency is used.
+    applies_when: JWT 3.5.0 adds optional ML-DSA signing and verification with OpenSSL 3.5+ and the openssl gem 3.0+.
     roles:
       - local
     role_coverage: complete
@@ -100,17 +96,18 @@ scopes:
     claims:
       - role: local
         capability: signatures
-        status: not-pq
-        note: The bundled algorithm list remains classical or symmetric. Applications can register a custom signer.
+        status: pq-opt-in
+        note: JWT 3.5.0 supports ML-DSA-44, ML-DSA-65 and ML-DSA-87. Select the algorithm and matching key with OpenSSL 3.5+ and the openssl gem 3.0+.
         basis: primary
-        since_version: null
-        algorithm: null
+        since_version: 3.5.0
+        algorithm: ML-DSA
         source_refs:
           - signatures-1
+          - runtime-1
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
 ---
 
-Check JWS signing and verification where this dependency is used.
+JWT 3.5.0 adds optional ML-DSA signing and verification with OpenSSL 3.5+ and the openssl gem 3.0+.
