@@ -2,9 +2,9 @@
 schema_version: 3
 description: The AWS SDK for Python (Boto3).
 description_source: https://pypi.org/pypi/boto3/json
-latest_known_version: 1.45.5
+latest_known_version: 1.45.6
 latest_known_version_source: https://pypi.org/pypi/boto3/json
-latest_known_version_checked: 2026-12-19
+latest_known_version_checked: 2026-12-22
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -30,6 +30,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "self._session = botocore.session.get_session()"
+    - url: https://pypi.org/pypi/boto3/1.45.6/json
+      title: Boto3 1.45.6 on PyPI
+      published: null
+      accessed: 2026-12-22
+      quote: "\"version\":\"1.45.6\""
 signatures:
   status: "unknown"
   since_version: null
@@ -42,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "self._session = botocore.session.get_session()"
 summary: "Check botocore and urllib3 for the effective algorithms."
-last_verified: "2026-12-06"
+last_verified: "2026-12-22"
 confidence: "primary"
 statement_hosts:
   - "docs.aws.amazon.com"
@@ -69,11 +74,11 @@ scope_sources:
     quote: self._session = botocore.session.get_session()
     id: signatures-1
   - id: registry-1
-    url: https://pypi.org/pypi/boto3/1.44.18/json
-    title: boto3 1.44.18 registry dependency declaration
-    quote: botocore<1.45.0,>=1.44.18
+    url: https://pypi.org/pypi/boto3/1.45.6/json
+    title: boto3 1.45.6 registry dependency declaration
+    quote: botocore<1.46.0,>=1.45.6
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-22'
 scopes:
   - id: tls
     label: Boto3 AWS API HTTPS
@@ -103,7 +108,7 @@ scopes:
         capability: key_exchange
         group: botocore
         target: pypi/botocore
-        version_constraint: botocore<1.45.0,>=1.44.18
+        version_constraint: botocore<1.46.0,>=1.45.6
         applies_when: Check botocore and urllib3 for the effective algorithms.
         feature: Service request and HTTPS transport
         source_refs:
@@ -111,27 +116,27 @@ scopes:
         selection: selected
         evaluation:
           status: unresolved
-          note: The 1.44.18 registry record declares this package. Check the installed version and selected configuration for the named operation.
+          note: The 1.45.6 registry record declares this package. Check the installed version and selected configuration for the named operation.
 dependencies:
   - target: pypi/botocore
-    constraint: <1.46.0,>=1.45.5
+    constraint: <1.46.0,>=1.45.6
     usage: runtime
-    source: https://pypi.org/pypi/boto3/1.45.5/json
+    source: https://pypi.org/pypi/boto3/1.45.6/json
     basis: declared
   - target: pypi/botocore
     constraint: '[crt]<2.0a0,>=1.21.0; extra == "crt"'
     usage: possible
-    source: https://pypi.org/pypi/boto3/1.45.5/json
+    source: https://pypi.org/pypi/boto3/1.45.6/json
     basis: declared
   - target: pypi/jmespath
     constraint: <2.0.0,>=0.7.1
     usage: runtime
-    source: https://pypi.org/pypi/boto3/1.45.5/json
+    source: https://pypi.org/pypi/boto3/1.45.6/json
     basis: declared
   - target: pypi/s3transfer
     constraint: <0.20.0,>=0.19.0
     usage: runtime
-    source: https://pypi.org/pypi/boto3/1.45.5/json
+    source: https://pypi.org/pypi/boto3/1.45.6/json
     basis: declared
 ---
 
