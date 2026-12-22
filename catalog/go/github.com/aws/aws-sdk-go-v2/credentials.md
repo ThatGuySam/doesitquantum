@@ -23,8 +23,13 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
+  note: "The endpoint credentials provider accepts an HTTP client for requests to the credentials endpoint."
   sources:
+    - url: https://raw.githubusercontent.com/aws/aws-sdk-go-v2/credentials/v1.22.2/credentials/endpointcreds/provider.go
+      title: AWS SDK for Go endpoint credentials v1.22.2
+      published: null
+      accessed: 2026-12-22
+      quote: "HTTPClient to handle sending HTTP requests to the target endpoint."
     - url: https://raw.githubusercontent.com/aws/aws-sdk-go-v2/main/credentials/CHANGELOG.md
       title: "AWS SDK for Go v2 credentials changelog"
       published: null
@@ -36,8 +41,8 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: The manifest declares github.com/aws/aws-sdk-go-v2, a networking dependency that can perform requests when used.
-last_verified: 2026-12-12
+summary: The endpoint credentials provider accepts an HTTP client for requests to the credentials endpoint.
+last_verified: 2026-12-22
 confidence: unverified
 upstream_url: https://github.com/aws/aws-sdk-go-v2
 dependencies:
@@ -78,4 +83,4 @@ dependencies:
     basis: declared
 ---
 
-The manifest declares github.com/aws/aws-sdk-go-v2, a networking dependency that can perform requests when used.
+The endpoint credentials provider accepts an HTTP client for requests to the credentials endpoint.
