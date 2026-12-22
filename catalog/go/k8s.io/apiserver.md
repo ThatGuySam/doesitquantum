@@ -23,17 +23,22 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "The API server copies configured curve preferences into its Go TLS configuration when the list is nonempty."
+  sources:
+    - url: https://raw.githubusercontent.com/kubernetes/apiserver/v0.38.0/pkg/server/secure_serving.go
+      title: Kubernetes API server v0.38.0 secure serving
+      published: null
+      accessed: 2026-12-22
+      quote: "tlsConfig.CurvePreferences = s.CurvePreferences"
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: ""
   sources: []
-summary: The manifest declares github.com/gorilla/websocket, a networking dependency that can perform requests when used.
-last_verified: 2026-12-09
-confidence: unverified
+summary: The API server copies configured curve preferences into its Go TLS configuration when the list is nonempty.
+last_verified: 2026-12-22
+confidence: primary
 upstream_url: https://github.com/kubernetes/apiserver
 dependencies:
   - target: go/cel.dev/cel-go
@@ -318,4 +323,4 @@ dependencies:
     basis: declared
 ---
 
-The manifest declares github.com/gorilla/websocket, a networking dependency that can perform requests when used.
+The API server copies configured curve preferences into its Go TLS configuration when the list is nonempty.
