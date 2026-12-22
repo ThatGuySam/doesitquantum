@@ -23,8 +23,13 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "PathLoader lets callers supply a document loader. Check the selected loader when resolving remote references."
+  sources:
+    - url: https://raw.githubusercontent.com/go-openapi/spec/v1.0.4/expander.go
+      title: Go OpenAPI v1.0.4 document expansion
+      published: null
+      accessed: 2026-12-22
+      quote: "PathLoader injects a document loading method."
 signatures:
   status: unknown
   since_version: null
@@ -32,8 +37,8 @@ signatures:
   note: ""
   sources: []
 summary: The OpenAPI resolver can retrieve remote reference documents through its loader.
-last_verified: 2026-12-14
-confidence: unverified
+last_verified: 2026-12-22
+confidence: primary
 upstream_url: https://github.com/go-openapi/spec
 dependencies:
   - target: go/github.com/go-openapi/jsonpointer
