@@ -116,17 +116,17 @@ dependencies:
   - target: rubygems/faraday-net_http
     constraint: ">= 2.0, < 3.6"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/faraday/versions/2.16.0.json
+    source: https://rubygems.org/api/v2/rubygems/faraday/versions/2.17.0.json
     basis: declared
   - target: rubygems/json
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/faraday/versions/2.16.0.json
+    source: https://rubygems.org/api/v2/rubygems/faraday/versions/2.17.0.json
     basis: declared
   - target: rubygems/logger
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/faraday/versions/2.16.0.json
+    source: https://rubygems.org/api/v2/rubygems/faraday/versions/2.17.0.json
     basis: declared
 ---
 

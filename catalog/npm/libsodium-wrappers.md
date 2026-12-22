@@ -108,9 +108,9 @@ scopes:
     requirements: []
 dependencies:
   - target: npm/libsodium
-    constraint: ^0.8.0
+    constraint: ^0.9.0
     usage: runtime
-    source: https://registry.npmjs.org/libsodium-wrappers/0.8.4
+    source: https://registry.npmjs.org/libsodium-wrappers/0.9.0
     basis: declared
 ---
 

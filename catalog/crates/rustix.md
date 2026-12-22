@@ -38,7 +38,7 @@ dependencies:
     basis: declared
     phase: build
   - target: crates/libc
-    constraint: ^0.2.182
+    constraint: ^0.2.192
     usage: possible
     source: https://index.crates.io/ru/st/rustix
     basis: declared
@@ -92,7 +92,7 @@ dependencies:
     basis: declared
     phase: build
   - target: crates/windows-sys
-    constraint: ">=0.52, <0.62"
+    constraint: ">=0.52, <0.102"
     usage: possible
     source: https://index.crates.io/ru/st/rustix
     basis: declared

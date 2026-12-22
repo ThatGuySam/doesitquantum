@@ -145,12 +145,17 @@ dependencies:
   - target: pypi/cryptography
     constraint: ">=45.0.1"
     usage: runtime
-    source: https://pypi.org/pypi/authlib/1.9.12/json
+    source: https://pypi.org/pypi/authlib/1.10.0/json
     basis: declared
   - target: pypi/joserfc
     constraint: ">=1.6.8"
     usage: runtime
-    source: https://pypi.org/pypi/authlib/1.9.12/json
+    source: https://pypi.org/pypi/authlib/1.10.0/json
+    basis: declared
+  - target: pypi/typing-extensions
+    constraint: '>=4.12; python_version < "3.13"'
+    usage: runtime
+    source: https://pypi.org/pypi/authlib/1.10.0/json
     basis: declared
 ---
 

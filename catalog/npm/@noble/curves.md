@@ -102,7 +102,7 @@ dependencies:
   - target: npm/@noble/hashes
     constraint: 2.5.1
     usage: runtime
-    source: https://registry.npmjs.org/%40noble%2Fcurves/2.5.1
+    source: https://registry.npmjs.org/%40noble%2Fcurves/2.5.2
     basis: declared
 ---
 
