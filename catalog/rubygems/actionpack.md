@@ -88,8 +88,10 @@ signatures:
       accessed: "2026-12-03"
       quote: "Web apps on Rails. Simple, battle-tested conventions for building and testing MVC web applications. Works with any Rack-compatible server."
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: "2026-12-23"
 confidence: "primary"
 ---
 
 No public-key cryptography in the package’s documented role.
+
+For signed cookies, Action Pack creates a verifier with a shared secret `@verifier = ActiveSupport::MessageVerifier.new(secret, digest: signed_cookie_digest, serializer: SERIALIZER)` ([Action Pack 8.1.4.1 cookie middleware](https://raw.githubusercontent.com/rails/rails/v8.1.4.1/actionpack/lib/action_dispatch/middleware/cookies.rb), accessed 2026-12-23). The [Rails verifier](https://raw.githubusercontent.com/rails/rails/v8.1.4.1/activesupport/lib/active_support/message_verifier.rb) computes `OpenSSL::HMAC.hexdigest(@digest, @secret, data)`.
