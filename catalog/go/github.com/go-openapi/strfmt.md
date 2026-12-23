@@ -39,37 +39,37 @@ dependencies:
   - target: go/github.com/go-openapi/errors
     constraint: v0.22.9
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.28.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.28.2.mod
     basis: declared
   - target: go/github.com/go-openapi/testify/v2
-    constraint: v2.8.2
+    constraint: v2.9.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.28.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.28.2.mod
     basis: declared
   - target: go/github.com/go-viper/mapstructure/v2
     constraint: v2.5.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.28.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.28.2.mod
     basis: declared
   - target: go/github.com/google/uuid
     constraint: v1.6.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.28.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.28.2.mod
     basis: declared
   - target: go/github.com/oklog/ulid/v2
     constraint: v2.1.2
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.28.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.28.2.mod
     basis: declared
   - target: go/golang.org/x/net
     constraint: v0.65.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.28.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.28.2.mod
     basis: declared
   - target: go/golang.org/x/text
     constraint: v0.45.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.28.1.mod
+    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.28.2.mod
     basis: declared
 ---
 

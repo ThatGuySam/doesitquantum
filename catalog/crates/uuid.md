@@ -145,7 +145,7 @@ dependencies:
     basis: declared
     phase: build
   - target: crates/uuid-rng-internal
-    constraint: ^1.29.3
+    constraint: ^1.30.0
     usage: possible
     source: https://index.crates.io/uu/id/uuid
     basis: declared

@@ -114,14 +114,14 @@ scopes:
           note: The 1.145.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
 dependencies:
   - target: rubygems/aws-sdk-core
-    constraint: ~> 3, >= 3.277.0
+    constraint: ~> 3, >= 3.278.0
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/aws-sdk-kms/versions/1.148.0.json
+    source: https://rubygems.org/api/v2/rubygems/aws-sdk-kms/versions/1.149.0.json
     basis: declared
   - target: rubygems/aws-sigv4
     constraint: ~> 1.5
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/aws-sdk-kms/versions/1.148.0.json
+    source: https://rubygems.org/api/v2/rubygems/aws-sdk-kms/versions/1.149.0.json
     basis: declared
 ---
 

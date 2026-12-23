@@ -14,14 +14,14 @@ aliases: []
 registry: go/github.com/tidwall/gjson
 dependencies:
   - target: go/github.com/tidwall/match
-    constraint: v1.2.0
+    constraint: v1.2.2
     usage: runtime
-    source: https://proxy.golang.org/github.com/tidwall/gjson/@v/v1.22.0.mod
+    source: https://proxy.golang.org/github.com/tidwall/gjson/@v/v1.22.1.mod
     basis: declared
   - target: go/github.com/tidwall/pretty
-    constraint: v1.3.1
+    constraint: v1.3.2
     usage: runtime
-    source: https://proxy.golang.org/github.com/tidwall/gjson/@v/v1.22.0.mod
+    source: https://proxy.golang.org/github.com/tidwall/gjson/@v/v1.22.1.mod
     basis: declared
 id: "github.com/tidwall/gjson"
 name: "github.com/tidwall/gjson"

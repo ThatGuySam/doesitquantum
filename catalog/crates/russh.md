@@ -363,6 +363,12 @@ dependencies:
     source: https://index.crates.io/ru/ss/russh
     basis: declared
     phase: runtime
+  - target: crates/libc
+    constraint: ^0.2
+    usage: possible
+    source: https://index.crates.io/ru/ss/russh
+    basis: declared
+    phase: runtime
   - target: crates/log
     constraint: ^0.4.11
     usage: runtime

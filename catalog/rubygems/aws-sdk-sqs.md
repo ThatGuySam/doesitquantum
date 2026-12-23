@@ -37,14 +37,14 @@ confidence: unverified
 upstream_url: https://github.com/aws/aws-sdk-ruby/tree/version-3/gems/aws-sdk-sqs
 dependencies:
   - target: rubygems/aws-sdk-core
-    constraint: ~> 3, >= 3.277.0
+    constraint: ~> 3, >= 3.278.0
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/aws-sdk-sqs/versions/1.134.0.json
+    source: https://rubygems.org/api/v2/rubygems/aws-sdk-sqs/versions/1.135.0.json
     basis: declared
   - target: rubygems/aws-sigv4
     constraint: ~> 1.5
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/aws-sdk-sqs/versions/1.134.0.json
+    source: https://rubygems.org/api/v2/rubygems/aws-sdk-sqs/versions/1.135.0.json
     basis: declared
 ---
 

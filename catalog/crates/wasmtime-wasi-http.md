@@ -185,13 +185,13 @@ dependencies:
     basis: declared
     phase: build
   - target: crates/wasmtime
-    constraint: ^52.0.0
+    constraint: ^52.0.1
     usage: runtime
     source: https://index.crates.io/wa/sm/wasmtime-wasi-http
     basis: declared
     phase: both
   - target: crates/wasmtime-wasi
-    constraint: ^52.0.0
+    constraint: ^52.0.1
     usage: runtime
     source: https://index.crates.io/wa/sm/wasmtime-wasi-http
     basis: declared

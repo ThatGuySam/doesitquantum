@@ -16,7 +16,7 @@ dependencies:
   - target: pypi/colorama
     constraint: '>=0.4.6; extra == "windows-terminal"'
     usage: possible
-    source: https://pypi.org/pypi/pygments/2.21.0/json
+    source: https://pypi.org/pypi/pygments/2.21.1/json
     basis: declared
 id: "pygments"
 name: "pygments"

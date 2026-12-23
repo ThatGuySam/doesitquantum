@@ -16,7 +16,7 @@ dependencies:
   - target: npm/@jridgewell/sourcemap-codec
     constraint: ^1.6.0
     usage: runtime
-    source: https://registry.npmjs.org/magic-string/1.5.2
+    source: https://registry.npmjs.org/magic-string/1.5.3
     basis: declared
 id: "magic-string"
 name: "magic-string"

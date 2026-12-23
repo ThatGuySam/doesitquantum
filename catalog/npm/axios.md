@@ -170,17 +170,17 @@ dependencies:
   - target: npm/follow-redirects
     constraint: ^1.16.2
     usage: runtime
-    source: https://registry.npmjs.org/axios/1.22.0
+    source: https://registry.npmjs.org/axios/1.23.0
     basis: declared
   - target: npm/form-data
     constraint: ^4.0.6
     usage: runtime
-    source: https://registry.npmjs.org/axios/1.22.0
+    source: https://registry.npmjs.org/axios/1.23.0
     basis: declared
   - target: npm/https-proxy-agent
     constraint: ^5.0.1
     usage: runtime
-    source: https://registry.npmjs.org/axios/1.22.0
+    source: https://registry.npmjs.org/axios/1.23.0
     basis: declared
 ---
 

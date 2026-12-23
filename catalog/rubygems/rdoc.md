@@ -39,22 +39,22 @@ dependencies:
   - target: rubygems/erb
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/rdoc/versions/8.1.0.json
+    source: https://rubygems.org/api/v2/rubygems/rdoc/versions/8.2.0.json
     basis: declared
   - target: rubygems/prism
     constraint: ">= 1.6.0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/rdoc/versions/8.1.0.json
+    source: https://rubygems.org/api/v2/rubygems/rdoc/versions/8.2.0.json
     basis: declared
   - target: rubygems/rbs
     constraint: ">= 4.0.0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/rdoc/versions/8.1.0.json
+    source: https://rubygems.org/api/v2/rubygems/rdoc/versions/8.2.0.json
     basis: declared
   - target: rubygems/tsort
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/rdoc/versions/8.1.0.json
+    source: https://rubygems.org/api/v2/rubygems/rdoc/versions/8.2.0.json
     basis: declared
 ---
 

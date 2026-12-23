@@ -142,22 +142,22 @@ dependencies:
   - target: pypi/awscrt
     constraint: ==0.38.3; extra == "crt"
     usage: possible
-    source: https://pypi.org/pypi/botocore/1.45.6/json
+    source: https://pypi.org/pypi/botocore/1.45.7/json
     basis: declared
   - target: pypi/jmespath
     constraint: <2.0.0,>=0.7.1
     usage: runtime
-    source: https://pypi.org/pypi/botocore/1.45.6/json
+    source: https://pypi.org/pypi/botocore/1.45.7/json
     basis: declared
   - target: pypi/python-dateutil
     constraint: <5,>=2.1
     usage: runtime
-    source: https://pypi.org/pypi/botocore/1.45.6/json
+    source: https://pypi.org/pypi/botocore/1.45.7/json
     basis: declared
   - target: pypi/urllib3
     constraint: "!=2.2.0,<3,>=1.25.4"
     usage: runtime
-    source: https://pypi.org/pypi/botocore/1.45.6/json
+    source: https://pypi.org/pypi/botocore/1.45.7/json
     basis: declared
 ---
 
