@@ -51,7 +51,7 @@ signatures:
       accessed: 2026-12-10
       quote: TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
 summary: "Migrate legacy Secure Transport clients to Network.framework or URLSession."
-last_verified: "2026-12-09"
+last_verified: "2026-12-23"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -99,3 +99,5 @@ scopes:
 ---
 
 Migrate legacy Secure Transport clients to Network.framework or URLSession.
+
+[Apple’s Secure Transport documentation](https://developer.apple.com/documentation/security/secure-transport.md), accessed 2026-12-23, lists “Transport Layer Security (TLS) versions 1.0 through 1.2”.
