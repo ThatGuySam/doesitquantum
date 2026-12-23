@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: The documented interface implements a network client, network requests, or a transport.
-last_verified: 2026-12-15
+last_verified: 2026-12-23
 confidence: unverified
 upstream_url: https://github.com/aws/aws-sdk-ruby/tree/version-3/gems/aws-sdk-resources
 dependencies:
@@ -2315,4 +2315,6 @@ dependencies:
 
 The documented interface implements a network client, network requests, or a transport.
 
-On 2026-12-15, [RubyGems](https://rubygems.org/api/v1/gems/aws-sdk-resources.json) reported `"version":"3.290.0"`.
+[RubyGems](https://rubygems.org/api/v1/gems/aws-sdk-resources.json), accessed 2026-12-23, lists `"version":"3.291.0"`.
+
+The [AWS SDK for Ruby resources gem specification](https://raw.githubusercontent.com/aws/aws-sdk-ruby/version-3/gems/aws-sdk-resources/aws-sdk-resources.gemspec), accessed 2026-12-23, describes the gem’s role. “Provides both resource oriented interfaces and API clients for AWS services.”
