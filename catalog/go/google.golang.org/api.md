@@ -42,7 +42,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Auto-generated Google APIs for Go."
 summary: "Check Go net/http or gRPC TLS for the effective algorithms."
-last_verified: "2026-12-15"
+last_verified: "2026-12-23"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -182,3 +182,5 @@ dependencies:
 Check Go net/http or gRPC TLS for the effective algorithms.
 
 On 2026-12-15, [the Go module proxy](https://proxy.golang.org/google.golang.org/api/@latest) reported `"Version":"v0.319.0"`.
+
+[Google API Go client v0.319.0 HTTP transport](https://raw.githubusercontent.com/googleapis/google-api-go-client/v0.319.0/transport/http/dial.go), accessed 2026-12-23, explains “If TLSCertificate is available, set TLSClientConfig as well.”
