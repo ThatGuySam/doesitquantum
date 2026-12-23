@@ -5287,3 +5287,4 @@
 {"date":"2026-12-23","type":"corrected","ecosystem":"docker-images","id":"node","summary":"Refresh the Linux/amd64 digest for Node.js 26.15.1.","source":"https://hub.docker.com/v2/repositories/library/node/tags/latest"}
 {"date":"2026-12-23","type":"corrected","ecosystem":"docker-images","id":"amazonlinux","summary":"Refresh the Linux/amd64 digest for 2023.12.20261217.0.","source":"https://hub.docker.com/v2/repositories/library/amazonlinux/tags/latest"}
 {"date":"2026-12-23","type":"corrected","ecosystem":"crates","id":"socket2","summary":"Cite the socket2 0.6.7 source for its socket API.","source":"https://raw.githubusercontent.com/rust-lang/socket2/v0.6.7/src/lib.rs"}
+{"date":"2026-12-23","type":"corrected","ecosystem":"go","id":"k8s.io/client-go","summary":"Document ML-DSA key handling in client-go v0.38.0.","source":"https://raw.githubusercontent.com/kubernetes/kubernetes/v1.38.0/CHANGELOG/CHANGELOG-1.38.md"}

@@ -30,10 +30,10 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "Go client for Kubernetes."
-    - url: "https://raw.githubusercontent.com/kubernetes/client-go/v0.37.4/transport/transport.go"
-      title: "k8s.io/client-go v0.37.4 TLS configuration"
+    - url: "https://raw.githubusercontent.com/kubernetes/client-go/v0.38.0/transport/transport.go"
+      title: "k8s.io/client-go v0.38.0 TLS configuration"
       published: null
-      accessed: "2026-12-15"
+      accessed: "2026-12-23"
       quote: "MinVersion:         tls.VersionTLS12,"
 signatures:
   status: "unknown"
@@ -47,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Go client for Kubernetes."
 summary: "Check Go net/http and crypto/tls for the effective algorithms."
-last_verified: "2026-12-15"
+last_verified: "2026-12-23"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -63,10 +63,10 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Go client for Kubernetes.
     id: signatures-1
-  - url: https://raw.githubusercontent.com/kubernetes/client-go/v0.37.4/transport/transport.go
-    title: k8s.io/client-go v0.37.4 TLS configuration
+  - url: https://raw.githubusercontent.com/kubernetes/client-go/v0.38.0/transport/transport.go
+    title: k8s.io/client-go v0.38.0 TLS configuration
     published: null
-    accessed: 2026-12-15
+    accessed: 2026-12-23
     quote: "MinVersion:         tls.VersionTLS12,"
     id: tls-config
 scopes:
@@ -238,6 +238,8 @@ dependencies:
 
 Check Go net/http and crypto/tls for the effective algorithms.
 
-[k8s.io/client-go v0.37.4 TLS configuration](https://raw.githubusercontent.com/kubernetes/client-go/v0.37.4/transport/transport.go) · When TLSConfigFor builds a TLS configuration, it sets TLS 1.2 as the minimum. The Go runtime, connection settings and peer determine which algorithms a TLS connection uses.
+[k8s.io/client-go v0.38.0 TLS configuration](https://raw.githubusercontent.com/kubernetes/client-go/v0.38.0/transport/transport.go) · When TLSConfigFor builds a TLS configuration, it sets TLS 1.2 as the minimum. The Go runtime, connection settings and peer determine which algorithms a TLS connection uses.
 
 [Go 1.26](https://go.dev/doc/go1.26) enables SecP256r1MLKEM768 and SecP384r1MLKEM1024 by default. The [Go 1.27 release notes](https://go.dev/doc/go1.27), accessed 2026-12-15, say “crypto/tls now supports ML-DSA signatures in TLS 1.3”.
+
+The [Kubernetes 1.38 release notes](https://raw.githubusercontent.com/kubernetes/kubernetes/v1.38.0/CHANGELOG/CHANGELOG-1.38.md), accessed 2026-12-23, say “Client-go: add support for ML-DSA keys from the crypto/mldsa package of Go 1.27”. The [v0.38.0 key utilities](https://raw.githubusercontent.com/kubernetes/client-go/v0.38.0/util/keyutil/key.go) read ML-DSA public and private keys. The TLS signature still depends on the configured certificates and peer.
