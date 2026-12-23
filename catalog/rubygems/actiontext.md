@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: Rich-text Rails component whose attachments go through Active Storage, which uploads to cloud storage services.
-last_verified: 2026-12-09
+last_verified: 2026-12-23
 confidence: unverified
 upstream_url: https://github.com/rails/rails/tree/v8.1.4.1/actiontext
 dependencies:
@@ -74,3 +74,5 @@ dependencies:
 ---
 
 Rich-text Rails component whose attachments go through Active Storage, which uploads to cloud storage services.
+
+The [Action Text 8.1.4.1 README](https://raw.githubusercontent.com/rails/rails/v8.1.4.1/actiontext/README.md), accessed 2026-12-23, says “Any embedded images (or other attachments) are automatically stored using Active Storage”. The storage service and client determine the TLS settings.
