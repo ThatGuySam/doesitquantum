@@ -1,35 +1,24 @@
 # Does It Quantum daily digest
 
-UTC window 2026-12-21T11:32:19.000Z to 2026-12-22T11:32:19.000Z
+UTC window 2026-12-22T11:33:03.000Z to 2026-12-23T11:33:03.000Z
 
-Run health: discover.images (partial), versions.coverage (partial), dependencies.coverage (partial), observe (skipped), mail (skipped), observe.apply (skipped), setup (failed), failed run in last 24h (failed)
-
-## Status changes
-
-- [jwt](https://doesitquantum.com/rubygems/jwt/) · Signatures · not-pq → pq-opt-in. JWT 3.5.0 adds optional ML-DSA signing and verification with OpenSSL 3.5+ and the openssl gem 3.0+. [Source](https://raw.githubusercontent.com/jwt/ruby-jwt/v3.5.0/CHANGELOG.md)
+Run health: discover.images (partial), versions.coverage (partial), dependencies.coverage (partial), observe (skipped), mail (skipped), observe.apply (skipped), discover.rubygems (partial)
 
 ## Counts
 
-- 1 status changes · 4 new flags · 0 new entries · 40 version bumps · 32 corrections · 0 removals · 48 TLS observations
+- 0 status changes · 0 new flags · 0 new entries · 48 version bumps · 51 corrections · 0 removals · 48 TLS observations
 
-## New flags
+## Version bumps (48)
 
-- [Aptos](https://doesitquantum.com/crypto/aptos/) · info · upgrade-candidate. aptos-features-107 reports true. [Source](https://fullnode.mainnet.aptoslabs.com/v1/accounts/0x1/resource/0x1::features::Features)
-- [ssh-mldsa44-ed25519](https://doesitquantum.com/standard/ssh-mldsa44-ed25519/) · info · upgrade-candidate. ietf-drafts reports 03. [Source](https://datatracker.ietf.org/api/v1/doc/document/draft-ietf-sshm-composite-sigs/?format=json)
-- [ssh-mldsa87-p384](https://doesitquantum.com/standard/ssh-mldsa87-p384/) · info · upgrade-candidate. ietf-drafts reports 03. [Source](https://datatracker.ietf.org/api/v1/doc/document/draft-ietf-sshm-composite-sigs/?format=json)
-- [IVPN \(WireGuard\)](https://doesitquantum.com/vpn/ivpn/) · info · release-mentions-pq. v3.17.1 [Source](https://github.com/ivpn/desktop-app/releases/tag/v3.17.1)
-
-## Version bumps (40)
-
-- [json](https://doesitquantum.com/rubygems/json/) · Record v3.3.2.
-- [rustix](https://doesitquantum.com/crates/rustix/) · Record v1.1.7.
-- [faraday](https://doesitquantum.com/rubygems/faraday/) · Record v2.17.0.
-- [botocore](https://doesitquantum.com/pypi/botocore/) · Record v1.45.6.
-- [aws-partitions](https://doesitquantum.com/rubygems/aws-partitions/) · Record v1.1325.0.
+- [pygments](https://doesitquantum.com/pypi/pygments/) · Record v2.21.1.
+- [thiserror](https://doesitquantum.com/crates/thiserror/) · Record v2.0.23.
+- [thiserror-impl](https://doesitquantum.com/crates/thiserror-impl/) · Record v2.0.23.
+- [drb](https://doesitquantum.com/rubygems/drb/) · Record v2.3.2.
+- [mcp](https://doesitquantum.com/pypi/mcp/) · Record v2.4.1.
 
 ## Corrections
 
-- 32 catalog corrections · [Changelog](https://github.com/ThatGuySam/doesitquantum/blob/main/changelog.jsonl)
+- 51 catalog corrections · [Changelog](https://github.com/ThatGuySam/doesitquantum/blob/main/changelog.jsonl)
 
 ## TLS observations (16 hostnames)
 
