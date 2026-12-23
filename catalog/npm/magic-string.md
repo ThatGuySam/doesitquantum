@@ -2,9 +2,9 @@
 schema_version: 3
 description: Modify strings, generate sourcemaps.
 description_source: https://registry.npmjs.org/magic-string/latest
-latest_known_version: 1.5.2
+latest_known_version: 1.5.3
 latest_known_version_source: https://registry.npmjs.org/magic-string/latest
-latest_known_version_checked: 2026-12-21
+latest_known_version_checked: 2026-12-23
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

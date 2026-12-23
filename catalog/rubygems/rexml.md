@@ -2,9 +2,9 @@
 schema_version: 3
 description: An XML toolkit for Ruby.
 description_source: https://rubygems.org/api/v1/gems/rexml.json
-latest_known_version: 3.5.1
+latest_known_version: 3.5.2
 latest_known_version_source: https://rubygems.org/api/v1/gems/rexml.json
-latest_known_version_checked: 2026-12-22
+latest_known_version_checked: 2026-12-23
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

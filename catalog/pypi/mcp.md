@@ -2,9 +2,9 @@
 schema_version: 3
 description: Model Context Protocol SDK.
 description_source: https://pypi.org/pypi/mcp/json
-latest_known_version: 2.4.0
+latest_known_version: 2.4.1
 latest_known_version_source: https://pypi.org/pypi/mcp/json
-latest_known_version_checked: 2026-12-19
+latest_known_version_checked: 2026-12-23
 status_changed: 2026-12-09
 applicability:
   value: applicable

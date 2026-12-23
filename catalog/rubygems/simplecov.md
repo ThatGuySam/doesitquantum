@@ -2,9 +2,9 @@
 schema_version: 3
 description: SimpleCov measures code coverage for Ruby and combines results across test suites.
 description_source: https://rubygems.org/api/v1/gems/simplecov.json
-latest_known_version: 1.3.2
+latest_known_version: 1.3.3
 latest_known_version_source: https://rubygems.org/api/v1/gems/simplecov.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-23
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

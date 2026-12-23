@@ -2,9 +2,9 @@
 schema_version: 3
 description: Boot large ruby/rails apps faster.
 description_source: https://rubygems.org/api/v1/gems/bootsnap.json
-latest_known_version: 1.27.0
+latest_known_version: 1.27.1
 latest_known_version_source: https://rubygems.org/api/v1/gems/bootsnap.json
-latest_known_version_checked: 2026-12-13
+latest_known_version_checked: 2026-12-23
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

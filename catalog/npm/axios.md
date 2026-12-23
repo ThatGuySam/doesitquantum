@@ -2,9 +2,9 @@
 schema_version: 3
 description: Promise based HTTP client for the browser and node.js.
 description_source: https://registry.npmjs.org/axios/latest
-latest_known_version: 1.22.0
+latest_known_version: 1.23.0
 latest_known_version_source: https://registry.npmjs.org/axios/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-23
 status_changed: 2026-12-11
 applicability:
   value: applicable

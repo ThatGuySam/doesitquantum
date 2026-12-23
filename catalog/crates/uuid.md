@@ -2,9 +2,9 @@
 schema_version: 3
 description: A library to generate and parse UUIDs.
 description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
-latest_known_version: 1.29.3
+latest_known_version: 1.30.0
 latest_known_version_source: https://index.crates.io/uu/id/uuid
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-23
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

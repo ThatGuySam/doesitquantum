@@ -2,9 +2,9 @@
 schema_version: 3
 description: walk paths fast and efficiently.
 description_source: https://registry.npmjs.org/path-scurry/latest
-latest_known_version: 4.1.4
+latest_known_version: 4.1.5
 latest_known_version_source: https://registry.npmjs.org/path-scurry/latest
-latest_known_version_checked: 2026-12-18
+latest_known_version_checked: 2026-12-23
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

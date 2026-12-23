@@ -2,9 +2,9 @@
 schema_version: 3
 description: Distributed object system for Ruby.
 description_source: https://rubygems.org/api/v1/gems/drb.json
-latest_known_version: 2.3.0
+latest_known_version: 2.3.2
 latest_known_version_source: https://rubygems.org/api/v1/gems/drb.json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-23
 status_changed: 2026-12-10
 applicability:
   value: applicable

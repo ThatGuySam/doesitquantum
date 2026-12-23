@@ -2,9 +2,9 @@
 schema_version: 3
 description: Official AWS Ruby gem for Amazon Simple Systems Manager (SSM) (Amazon SSM).
 description_source: https://rubygems.org/api/v1/gems/aws-sdk-ssm.json
-latest_known_version: 1.240.0
+latest_known_version: 1.241.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/aws-sdk-ssm.json
-latest_known_version_checked: 2026-12-18
+latest_known_version_checked: 2026-12-23
 status_changed: 2026-12-09
 applicability:
   value: applicable

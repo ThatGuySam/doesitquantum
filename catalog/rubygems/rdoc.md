@@ -2,9 +2,9 @@
 schema_version: 3
 description: RDoc produces HTML and command-line documentation for Ruby projects.
 description_source: https://rubygems.org/api/v1/gems/rdoc.json
-latest_known_version: 8.1.0
+latest_known_version: 8.2.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/rdoc.json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-23
 status_changed: 2026-12-09
 applicability:
   value: not-applicable
