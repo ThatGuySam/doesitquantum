@@ -5286,3 +5286,4 @@
 {"date":"2026-12-23","type":"corrected","ecosystem":"go","id":"github.com/onsi/gomega","summary":"Record Gomega v1.47.3.","source":"https://proxy.golang.org/github.com/onsi/gomega/@latest"}
 {"date":"2026-12-23","type":"corrected","ecosystem":"docker-images","id":"node","summary":"Refresh the Linux/amd64 digest for Node.js 26.15.1.","source":"https://hub.docker.com/v2/repositories/library/node/tags/latest"}
 {"date":"2026-12-23","type":"corrected","ecosystem":"docker-images","id":"amazonlinux","summary":"Refresh the Linux/amd64 digest for 2023.12.20261217.0.","source":"https://hub.docker.com/v2/repositories/library/amazonlinux/tags/latest"}
+{"date":"2026-12-23","type":"corrected","ecosystem":"crates","id":"socket2","summary":"Cite the socket2 0.6.7 source for its socket API.","source":"https://raw.githubusercontent.com/rust-lang/socket2/v0.6.7/src/lib.rs"}

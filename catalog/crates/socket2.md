@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Socket2 provides a Rust API for creating and configuring network sockets.
-description_source: https://crates.io/api/v1/crates/socket2
+description_source: https://raw.githubusercontent.com/rust-lang/socket2/v0.6.7/src/lib.rs
 latest_known_version: 0.6.7
 latest_known_version_source: https://index.crates.io/so/ck/socket2
 latest_known_version_checked: 2026-12-13
@@ -38,24 +38,24 @@ key_exchange:
   algorithm: null
   note: The package exposes network operations, and the source does not establish the negotiated key exchange.
   sources:
-    - url: https://crates.io/api/v1/crates/socket2
-      title: Crates.io publisher metadata
+    - url: https://raw.githubusercontent.com/rust-lang/socket2/v0.6.7/src/lib.rs
+      title: socket2 0.6.7 crate documentation
       published: null
-      accessed: 2026-12-07
-      quote: Utilities for handling networking sockets with a maximal amount of configuration
+      accessed: 2026-12-23
+      quote: Utilities for creating and using sockets.
 signatures:
   status: "not-applicable"
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates/socket2"
-      title: "Crates.io publisher metadata"
+    - url: "https://raw.githubusercontent.com/rust-lang/socket2/v0.6.7/src/lib.rs"
+      title: "socket2 0.6.7 crate documentation"
       published: null
-      accessed: "2026-12-07"
-      quote: "Utilities for handling networking sockets with a maximal amount of configuration"
+      accessed: "2026-12-23"
+      quote: "Utilities for creating and using sockets."
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-07"
+last_verified: "2026-12-23"
 confidence: "primary"
 ---
 
