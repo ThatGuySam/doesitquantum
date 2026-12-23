@@ -48,8 +48,10 @@ signatures:
       accessed: "2026-12-03"
       quote: "URIs for your models makes it easy to pass references around."
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: "2026-12-23"
 confidence: "primary"
 ---
 
 No public-key cryptography in the package’s documented role.
+
+SignedGlobalID calls its configured verifier to generate the signed value `@sgid ||= @verifier.generate(@uri.to_s, purpose: purpose, expires_at: expires_at)` ([GlobalID 1.5.0 SignedGlobalID](https://raw.githubusercontent.com/rails/globalid/v1.5.0/lib/global_id/signed_global_id.rb), accessed 2026-12-23).
