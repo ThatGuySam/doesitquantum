@@ -5284,3 +5284,4 @@
 {"date":"2026-12-22","type":"corrected","ecosystem":"rubygems","id":"async-http","summary":"Record declared dependencies for v0.106.0.","recorded_at":"2026-12-22T11:31:11.241Z","source":"https://rubygems.org/api/v2/rubygems/async-http/versions/0.106.0.json"}
 {"date":"2026-12-22","type":"corrected","ecosystem":"rubygems","id":"faraday","summary":"Record declared dependencies for v2.17.0.","recorded_at":"2026-12-22T11:31:11.241Z","source":"https://rubygems.org/api/v2/rubygems/faraday/versions/2.17.0.json"}
 {"date":"2026-12-23","type":"corrected","ecosystem":"go","id":"github.com/onsi/gomega","summary":"Record Gomega v1.47.3.","source":"https://proxy.golang.org/github.com/onsi/gomega/@latest"}
+{"date":"2026-12-23","type":"corrected","ecosystem":"docker-images","id":"node","summary":"Refresh the Linux/amd64 digest for Node.js 26.15.1.","source":"https://hub.docker.com/v2/repositories/library/node/tags/latest"}
