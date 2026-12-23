@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: Receives inbound email via HTTP ingress webhooks handled by Action Pack and stores mail through Active Storage.
-last_verified: 2026-12-09
+last_verified: 2026-12-23
 confidence: unverified
 upstream_url: https://github.com/rails/rails/tree/v8.1.4.1/actionmailbox
 dependencies:
@@ -69,3 +69,5 @@ dependencies:
 ---
 
 Receives inbound email via HTTP ingress webhooks handled by Action Pack and stores mail through Active Storage.
+
+The [Action Mailbox 8.1.4.1 README](https://raw.githubusercontent.com/rails/rails/v8.1.4.1/actionmailbox/README.md), accessed 2026-12-23, describes “storage of the original email on cloud storage via Active Storage”. The storage service and client determine the TLS settings.
