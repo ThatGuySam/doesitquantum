@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: The dataset utilities can download data over HTTPS.
-last_verified: 2026-12-09
+last_verified: 2026-12-23
 confidence: unverified
 upstream_url: https://github.com/scikit-learn/scikit-learn
 dependencies:
@@ -70,3 +70,5 @@ dependencies:
 ---
 
 The dataset utilities can download data over HTTPS.
+
+The [scikit-learn 1.10.0 dataset downloads](https://raw.githubusercontent.com/scikit-learn/scikit-learn/1.10.0/sklearn/datasets/_base.py) source, accessed 2026-12-23, calls `urlretrieve(remote.url, temp_file_path)`. The Python runtime handles TLS for HTTPS downloads.

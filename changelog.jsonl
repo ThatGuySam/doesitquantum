@@ -5294,3 +5294,4 @@
 {"date":"2026-12-23","type":"corrected","ecosystem":"rubygems","id":"railties","summary":"Identify the Rackup server used by the Rails command.","source":"https://raw.githubusercontent.com/rails/rails/v8.1.4.1/railties/lib/rails/commands/server/server_command.rb"}
 {"date":"2026-12-23","type":"corrected","ecosystem":"rubygems","id":"globalid","summary":"Document the configured verifier for signed IDs.","source":"https://raw.githubusercontent.com/rails/globalid/v1.5.0/lib/global_id/signed_global_id.rb"}
 {"date":"2026-12-23","type":"corrected","ecosystem":"go","id":"github.com/jackc/pgx/v5","summary":"Distinguish client certificates from TLS fallback.","source":"https://raw.githubusercontent.com/jackc/pgx/v5.13.0/pgconn/config.go"}
+{"date":"2026-12-23","type":"corrected","ecosystem":"pypi","id":"scikit-learn","summary":"Cite the urllib dataset download call.","source":"https://raw.githubusercontent.com/scikit-learn/scikit-learn/1.10.0/sklearn/datasets/_base.py"}
