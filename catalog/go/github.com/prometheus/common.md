@@ -2,9 +2,9 @@
 schema_version: 3
 description: This repository contains Go libraries that are shared across Prometheus components and libraries.
 description_source: https://pkg.go.dev/github.com/prometheus/common
-latest_known_version: v0.74.0
+latest_known_version: v0.75.0
 latest_known_version_source: https://proxy.golang.org/github.com/prometheus/common/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-24
 status_changed: 2026-12-03
 applicability:
   value: applicable

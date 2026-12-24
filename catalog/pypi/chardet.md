@@ -2,9 +2,9 @@
 schema_version: 3
 description: Universal character encoding detector.
 description_source: https://pypi.org/pypi/chardet/json
-latest_known_version: 7.7.0
+latest_known_version: 7.8.0
 latest_known_version_source: https://pypi.org/pypi/chardet/json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-24
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

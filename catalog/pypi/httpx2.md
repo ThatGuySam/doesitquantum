@@ -2,9 +2,9 @@
 schema_version: 3
 description: The next generation HTTP client.
 description_source: https://pypi.org/pypi/httpx2/json
-latest_known_version: 2.18.1
+latest_known_version: 2.18.2
 latest_known_version_source: https://pypi.org/pypi/httpx2/json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-24
 status_changed: 2026-12-03
 applicability:
   value: applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: A HTTP client and server library.
 description_source: https://rubygems.org/api/v1/gems/async-http.json
-latest_known_version: 0.106.0
+latest_known_version: 0.107.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/async-http.json
-latest_known_version_checked: 2026-12-22
+latest_known_version_checked: 2026-12-24
 status_changed: 2026-12-03
 applicability:
   value: applicable

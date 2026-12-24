@@ -2,9 +2,9 @@
 schema_version: 3
 description: PostgreSQL database adapter for Python -- C optimisation distribution.
 description_source: https://pypi.org/pypi/psycopg-binary/json
-latest_known_version: 3.3.10
+latest_known_version: 3.3.11
 latest_known_version_source: https://pypi.org/pypi/psycopg-binary/json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-24
 status_changed: 2026-12-09
 applicability:
   value: applicable

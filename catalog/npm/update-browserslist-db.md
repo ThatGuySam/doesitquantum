@@ -2,9 +2,9 @@
 schema_version: 3
 description: CLI tool to update caniuse-lite to refresh target browsers from Browserslist config.
 description_source: https://registry.npmjs.org/update-browserslist-db/latest
-latest_known_version: 1.4.0
+latest_known_version: 1.4.1
 latest_known_version_source: https://registry.npmjs.org/update-browserslist-db/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-24
 status_changed: 2026-12-09
 applicability:
   value: applicable

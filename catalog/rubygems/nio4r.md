@@ -2,9 +2,9 @@
 schema_version: 3
 description: New IO for Ruby.
 description_source: https://rubygems.org/api/v1/gems/nio4r.json
-latest_known_version: 2.7.5
+latest_known_version: 2.8.1
 latest_known_version_source: https://rubygems.org/api/v1/gems/nio4r.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-24
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

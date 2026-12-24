@@ -2,9 +2,9 @@
 schema_version: 3
 description: rspec-rails integrates the Rails testing helpers into RSpec.
 description_source: https://rubygems.org/api/v1/gems/rspec-rails.json
-latest_known_version: 8.1.0
+latest_known_version: 8.1.1
 latest_known_version_source: https://rubygems.org/api/v1/gems/rspec-rails.json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-24
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

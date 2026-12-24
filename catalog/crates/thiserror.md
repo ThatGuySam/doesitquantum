@@ -2,9 +2,9 @@
 schema_version: 3
 description: Derive(Error).
 description_source: https://crates.io/api/v1/crates/thiserror
-latest_known_version: 2.0.23
+latest_known_version: 2.0.24
 latest_known_version_source: https://index.crates.io/th/is/thiserror
-latest_known_version_checked: 2026-12-23
+latest_known_version_checked: 2026-12-24
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

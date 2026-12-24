@@ -2,9 +2,9 @@
 schema_version: 3
 description: Nokogiri parses and manipulates XML and HTML in Ruby.
 description_source: https://rubygems.org/api/v1/gems/nokogiri.json
-latest_known_version: 1.19.7
+latest_known_version: 1.19.8
 latest_known_version_source: https://rubygems.org/api/v1/gems/nokogiri.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-24
 status_changed: 2026-12-10
 applicability:
   value: applicable

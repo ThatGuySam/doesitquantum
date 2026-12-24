@@ -2,9 +2,9 @@
 schema_version: 3
 description: Native-ESM powered web dev build tool.
 description_source: https://registry.npmjs.org/vite/latest
-latest_known_version: 8.4.5
+latest_known_version: 8.4.6
 latest_known_version_source: https://registry.npmjs.org/vite/latest
-latest_known_version_checked: 2026-12-21
+latest_known_version_checked: 2026-12-24
 status_changed: 2026-12-09
 applicability:
   value: applicable
