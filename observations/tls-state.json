@@ -2,7 +2,7 @@
   "version": 1,
   "source": "https://does-it-quantum-tls-observer.presstoward.workers.dev/v1/observations",
   "generation": "5a228ddf300b0a9f71ca5968ce207e42",
-  "cursor": 357,
+  "cursor": 372,
   "updated": "2026-12-24",
   "hosts": {
     "api.cloudflare.com": {
@@ -58,7 +58,7 @@
     "checkout.stripe.com": {
       "cadence": "weekly",
       "runner": "worker",
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-24",
       "preference": "hybrid-confirmed",
       "confirmed_since": "2026-12-11",
       "classical_since": null,
@@ -101,7 +101,7 @@
     "github.com": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-23",
+      "last_checked": "2026-12-24",
       "preference": "classical-observed",
       "confirmed_since": null,
       "classical_since": null,
@@ -109,6 +109,7 @@
       "vantages": [
         "cf-worker:LHR",
         "cf-worker:MXP",
+        "cf-worker:SEA",
         "cf-worker:SJC",
         "tiki"
       ]
@@ -197,7 +198,7 @@
     "pypi.org": {
       "cadence": "weekly",
       "runner": "worker",
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-24",
       "preference": "hybrid-confirmed",
       "confirmed_since": "2026-12-11",
       "classical_since": null,
@@ -214,7 +215,7 @@
     "registry-1.docker.io": {
       "cadence": "weekly",
       "runner": "worker",
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-24",
       "preference": "hybrid-confirmed",
       "confirmed_since": "2026-12-11",
       "classical_since": null,
@@ -240,7 +241,7 @@
     "rubygems.org": {
       "cadence": "weekly",
       "runner": "worker",
-      "last_checked": "2026-12-17",
+      "last_checked": "2026-12-24",
       "preference": "hybrid-confirmed",
       "confirmed_since": "2026-12-11",
       "classical_since": null,
