@@ -5382,3 +5382,4 @@
 {"date":"2026-12-23","type":"corrected","ecosystem":"rubygems","id":"bootsnap","summary":"Record declared dependencies for v1.27.1.","recorded_at":"2026-12-23T11:31:22.871Z","source":"https://rubygems.org/api/v2/rubygems/bootsnap/versions/1.27.1.json"}
 {"date":"2026-12-23","type":"corrected","ecosystem":"rubygems","id":"http","summary":"Record declared dependencies for v6.0.7.","recorded_at":"2026-12-23T11:31:22.871Z","source":"https://rubygems.org/api/v2/rubygems/http/versions/6.0.7.json"}
 {"date":"2026-12-23","type":"corrected","ecosystem":"rubygems","id":"rdoc","summary":"Record declared dependencies for v8.2.0.","recorded_at":"2026-12-23T11:31:22.871Z","source":"https://rubygems.org/api/v2/rubygems/rdoc/versions/8.2.0.json"}
+{"date":"2026-12-24","type":"corrected","ecosystem":"os","id":"amazon-linux","summary":"Record Amazon Linux 2023.12.20261219.","source":"https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-2023.12.20261219.html"}
