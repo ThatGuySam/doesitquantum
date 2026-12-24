@@ -2,9 +2,9 @@
 schema_version: 3
 description: EXtended http(s) CONnections.
 description_source: https://rubygems.org/api/v1/gems/excon.json
-latest_known_version: 1.23.0
+latest_known_version: 1.24.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/excon.json
-latest_known_version_checked: 2026-12-23
+latest_known_version_checked: 2026-12-24
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -42,7 +42,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "EXtended http(s) CONnections"
 summary: "Check Ruby OpenSSL for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-24"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -59,11 +59,11 @@ scope_sources:
     quote: EXtended http(s) CONnections
     id: signatures-1
   - id: trace-provider-3
-    url: https://raw.githubusercontent.com/excon/excon/v1.13.0/lib/excon/ssl_socket.rb
+    url: https://raw.githubusercontent.com/excon/excon/v1.24.0/lib/excon/ssl_socket.rb
     title: Excon TLS transport
     published: null
-    accessed: 2026-12-10
-    quote: OpenSSL::SSL::SSLSocket.new
+    accessed: 2026-12-24
+    quote: OpenSSL::SSL::SSLSocket.new(@socket, ssl_context)
 scopes:
   - id: tls
     label: Outbound HTTPS client
@@ -134,3 +134,5 @@ dependencies: []
 ---
 
 Check Ruby OpenSSL for the effective algorithms.
+
+The [RubyGems release record](https://rubygems.org/api/v2/rubygems/excon/versions/1.24.0.json), accessed 2026-12-24, lists `"version":"1.24.0"`.
