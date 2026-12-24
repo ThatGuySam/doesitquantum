@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: Debugger that also offers a remote debugging server/client over TCP (Byebug.start_server, byebug -R).
-last_verified: 2026-12-09
+last_verified: 2026-12-24
 confidence: unverified
 upstream_url: https://github.com/deivid-rodriguez/byebug
 dependencies:
@@ -44,3 +44,5 @@ dependencies:
 ---
 
 Debugger that also offers a remote debugging server/client over TCP (Byebug.start_server, byebug -R).
+
+The [Byebug 13.0.0 remote server](https://raw.githubusercontent.com/deivid-rodriguez/byebug/v13.0.0/lib/byebug/remote/server.rb), accessed 2026-12-24, opens its listener with `server = TCPServer.new(host, port)`.
