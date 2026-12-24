@@ -93,15 +93,15 @@ signatures:
       accessed: "2026-12-03"
       quote: "Settings management using Pydantic"
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: "2026-12-24"
 confidence: "primary"
 scope_sources:
   - id: trace-provider-1
     url: https://raw.githubusercontent.com/pydantic/pydantic-settings/v2.16.4/pydantic_settings/sources/providers/aws.py
     title: pydantic-settings 2.16.4 AWS providers
     published: null
-    accessed: 2026-12-10
-    quote: self._secretsmanager_client = boto3_client(
+    accessed: 2026-12-24
+    quote: "self._secretsmanager_client = boto3_client('secretsmanager', region_name=region_name, endpoint_url=endpoint_url)"
 scopes:
   - id: catalog-assessment
     label: Existing catalog assessment
@@ -165,3 +165,5 @@ headline_scope: catalog-assessment
 ---
 
 No public-key cryptography in the package’s documented role.
+
+The [AWS Secrets Manager source](https://raw.githubusercontent.com/pydantic/pydantic-settings/v2.16.4/pydantic_settings/sources/providers/aws.py) in pydantic-settings 2.16.4 creates a Boto3 client.
