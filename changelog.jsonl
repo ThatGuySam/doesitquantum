@@ -5385,3 +5385,4 @@
 {"date":"2026-12-24","type":"corrected","ecosystem":"os","id":"amazon-linux","summary":"Record Amazon Linux 2023.12.20261219.","source":"https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-2023.12.20261219.html"}
 {"date":"2026-12-24","type":"corrected","ecosystem":"rubygems","id":"excon","summary":"Record Excon 1.24.0 and its Ruby OpenSSL transport.","source":"https://rubygems.org/api/v2/rubygems/excon/versions/1.24.0.json"}
 {"date":"2026-12-24","type":"corrected","ecosystem":"crates","id":"rustix","summary":"Cite rustix 1.1.7 system call wrappers.","source":"https://docs.rs/rustix/1.1.7/rustix/"}
+{"date":"2026-12-24","type":"corrected","ecosystem":"crates","id":"tokio","summary":"Cite Tokio 1.55.0 network bindings.","source":"https://raw.githubusercontent.com/tokio-rs/tokio/tokio-1.55.0/tokio/src/net/mod.rs"}
