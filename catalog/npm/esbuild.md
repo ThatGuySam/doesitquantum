@@ -162,6 +162,11 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
+    - url: "https://raw.githubusercontent.com/evanw/esbuild/v0.28.2/pkg/api/serve_other.go"
+      title: "esbuild 0.28.2 HTTPS server"
+      published: null
+      accessed: "2026-12-24"
+      quote: "err = server.ServeTLS(hack, serveOptions.Certfile, serveOptions.Keyfile)"
     - url: "https://registry.npmjs.org/esbuild/latest"
       title: "npm publisher metadata for esbuild"
       published: null
@@ -178,9 +183,11 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "An extremely fast JavaScript and CSS bundler and minifier."
-summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+summary: "The optional HTTPS server uses Go’s HTTP server for TLS."
+last_verified: "2026-12-24"
 confidence: "primary"
 ---
 
-No public-key cryptography in the package’s documented role.
+The optional HTTPS server uses Go’s HTTP server for TLS.
+
+[esbuild 0.28.2](https://raw.githubusercontent.com/evanw/esbuild/v0.28.2/pkg/api/serve_other.go) passes the configured certificate and key files to Go’s ServeTLS method.
