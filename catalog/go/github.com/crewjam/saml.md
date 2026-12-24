@@ -109,35 +109,40 @@ scopes:
       signatures: unreviewed
     requirements: []
 dependencies:
+  - target: go/code.dny.dev/ssrf
+    constraint: v0.3.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/crewjam/saml/@v/v0.6.5.mod
+    basis: declared
   - target: go/github.com/beevik/etree
     constraint: v1.8.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/crewjam/saml/@v/v0.6.3.mod
+    source: https://proxy.golang.org/github.com/crewjam/saml/@v/v0.6.5.mod
     basis: declared
   - target: go/github.com/golang-jwt/jwt/v5
-    constraint: v5.3.1
+    constraint: v5.4.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/crewjam/saml/@v/v0.6.3.mod
+    source: https://proxy.golang.org/github.com/crewjam/saml/@v/v0.6.5.mod
     basis: declared
   - target: go/github.com/google/go-cmp
     constraint: v0.7.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/crewjam/saml/@v/v0.6.3.mod
+    source: https://proxy.golang.org/github.com/crewjam/saml/@v/v0.6.5.mod
     basis: declared
   - target: go/github.com/russellhaering/goxmldsig
     constraint: v1.6.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/crewjam/saml/@v/v0.6.3.mod
+    source: https://proxy.golang.org/github.com/crewjam/saml/@v/v0.6.5.mod
     basis: declared
   - target: go/golang.org/x/crypto
-    constraint: v0.55.0
+    constraint: v0.62.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/crewjam/saml/@v/v0.6.3.mod
+    source: https://proxy.golang.org/github.com/crewjam/saml/@v/v0.6.5.mod
     basis: declared
   - target: go/gotest.tools/v3
     constraint: v3.5.2
     usage: runtime
-    source: https://proxy.golang.org/github.com/crewjam/saml/@v/v0.6.3.mod
+    source: https://proxy.golang.org/github.com/crewjam/saml/@v/v0.6.5.mod
     basis: declared
 ---
 

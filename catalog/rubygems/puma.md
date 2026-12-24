@@ -134,7 +134,7 @@ dependencies:
   - target: rubygems/nio4r
     constraint: ~> 2.0
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/puma/versions/8.2.0.json
+    source: https://rubygems.org/api/v2/rubygems/puma/versions/8.2.1.json
     basis: declared
 ---
 

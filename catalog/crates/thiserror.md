@@ -32,7 +32,7 @@ dependencies:
     basis: declared
     phase: build
   - target: crates/thiserror-impl
-    constraint: =2.0.23
+    constraint: =2.0.24
     usage: runtime
     source: https://index.crates.io/th/is/thiserror
     basis: declared

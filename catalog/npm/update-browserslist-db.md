@@ -44,17 +44,17 @@ dependencies:
   - target: npm/browserslist
     constraint: ">= 4.21.0"
     usage: possible
-    source: https://registry.npmjs.org/update-browserslist-db/1.4.0
+    source: https://registry.npmjs.org/update-browserslist-db/1.4.1
     basis: declared
   - target: npm/escalade
     constraint: ^3.2.0
     usage: runtime
-    source: https://registry.npmjs.org/update-browserslist-db/1.4.0
+    source: https://registry.npmjs.org/update-browserslist-db/1.4.1
     basis: declared
   - target: npm/picocolors
     constraint: ^1.1.1
     usage: runtime
-    source: https://registry.npmjs.org/update-browserslist-db/1.4.0
+    source: https://registry.npmjs.org/update-browserslist-db/1.4.1
     basis: declared
 scope_sources:
   - id: trace-provider-1

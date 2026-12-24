@@ -39,7 +39,7 @@ dependencies:
   - target: pypi/filelock
     constraint: ">=3.16.1"
     usage: runtime
-    source: https://pypi.org/pypi/python-discovery/1.9.15/json
+    source: https://pypi.org/pypi/python-discovery/1.9.16/json
     basis: declared
 ---
 

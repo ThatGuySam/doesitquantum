@@ -191,32 +191,32 @@ dependencies:
   - target: pypi/anyio
     constraint: <5.0,>=4.5.0; extra == "asyncio"
     usage: possible
-    source: https://pypi.org/pypi/httpcore2/2.18.1/json
+    source: https://pypi.org/pypi/httpcore2/2.18.2/json
     basis: declared
   - target: pypi/h11
     constraint: ">=0.16"
     usage: runtime
-    source: https://pypi.org/pypi/httpcore2/2.18.1/json
+    source: https://pypi.org/pypi/httpcore2/2.18.2/json
     basis: declared
   - target: pypi/h2
     constraint: <5,>=3; extra == "http2"
     usage: possible
-    source: https://pypi.org/pypi/httpcore2/2.18.1/json
+    source: https://pypi.org/pypi/httpcore2/2.18.2/json
     basis: declared
   - target: pypi/socksio
     constraint: ==1.*; extra == "socks"
     usage: possible
-    source: https://pypi.org/pypi/httpcore2/2.18.1/json
+    source: https://pypi.org/pypi/httpcore2/2.18.2/json
     basis: declared
   - target: pypi/trio
     constraint: <1.0,>=0.34.0; extra == "trio"
     usage: possible
-    source: https://pypi.org/pypi/httpcore2/2.18.1/json
+    source: https://pypi.org/pypi/httpcore2/2.18.2/json
     basis: declared
   - target: pypi/truststore
     constraint: ">=0.10"
     usage: runtime
-    source: https://pypi.org/pypi/httpcore2/2.18.1/json
+    source: https://pypi.org/pypi/httpcore2/2.18.2/json
     basis: declared
 ---
 
