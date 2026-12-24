@@ -76,10 +76,10 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "The little ASGI library that shines."
-    - url: "https://raw.githubusercontent.com/Kludex/starlette/1.10.0/starlette/middleware/httpsredirect.py"
-      title: "Starlette 1.10.0 HTTPS redirect middleware"
+    - url: "https://raw.githubusercontent.com/Kludex/starlette/1.11.2/starlette/middleware/httpsredirect.py"
+      title: "Starlette 1.11.2 HTTPS redirect middleware"
       published: null
-      accessed: "2026-12-16"
+      accessed: "2026-12-24"
       quote: "redirect_scheme = {\"http\": \"https\", \"ws\": \"wss\"}[url.scheme]"
 signatures:
   status: "not-applicable"
@@ -93,10 +93,10 @@ signatures:
       accessed: "2026-12-03"
       quote: "The little ASGI library that shines."
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-16"
+last_verified: "2026-12-24"
 confidence: "primary"
 ---
 
 No public-key cryptography in the package’s documented role.
 
-In 1.10.0, [HTTPSRedirectMiddleware](https://raw.githubusercontent.com/Kludex/starlette/1.10.0/starlette/middleware/httpsredirect.py) redirects HTTP to HTTPS and WS to WSS. Check the server or proxy that terminates TLS for the negotiated algorithms.
+In 1.11.2, [HTTPSRedirectMiddleware](https://raw.githubusercontent.com/Kludex/starlette/1.11.2/starlette/middleware/httpsredirect.py) redirects HTTP to HTTPS and WS to WSS. Check the server or proxy that terminates TLS for the negotiated algorithms.
