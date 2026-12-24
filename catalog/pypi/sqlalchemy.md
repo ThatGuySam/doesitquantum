@@ -208,15 +208,15 @@ signatures:
       accessed: "2026-12-03"
       quote: "Database Abstraction Library"
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: "2026-12-24"
 confidence: "primary"
 scope_sources:
   - id: trace-provider-1
     url: https://raw.githubusercontent.com/sqlalchemy/sqlalchemy/rel_2_1_10/lib/sqlalchemy/dialects/postgresql/psycopg.py
     title: SQLAlchemy 2.1.10 Psycopg dialect
     published: null
-    accessed: 2026-12-10
-    quote: ".. dialect:: postgresql+psycopg"
+    accessed: 2026-12-24
+    quote: ":dbapi: psycopg"
 scopes:
   - id: catalog-assessment
     label: Existing catalog assessment
@@ -280,3 +280,5 @@ headline_scope: catalog-assessment
 ---
 
 No public-key cryptography in the package’s documented role.
+
+SQLAlchemy 2.1.10 names [Psycopg as the database driver](https://raw.githubusercontent.com/sqlalchemy/sqlalchemy/rel_2_1_10/lib/sqlalchemy/dialects/postgresql/psycopg.py) for its postgresql+psycopg dialect.
