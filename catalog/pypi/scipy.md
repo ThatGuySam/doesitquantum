@@ -243,15 +243,15 @@ signatures:
       accessed: "2026-12-03"
       quote: "Fundamental algorithms for scientific computing in Python"
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: "2026-12-24"
 confidence: "primary"
 scope_sources:
   - id: trace-provider-1
     url: https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/datasets/_fetchers.py
     title: SciPy 1.18.1 dataset downloader
     published: null
-    accessed: 2026-12-10
-    quote: data_fetcher = pooch.create(
+    accessed: 2026-12-24
+    quote: "downloader = pooch.HTTPDownloader("
 scopes:
   - id: catalog-assessment
     label: Existing catalog assessment
@@ -315,3 +315,5 @@ headline_scope: catalog-assessment
 ---
 
 No public-key cryptography in the package’s documented role.
+
+SciPy 1.18.1 uses [Pooch’s HTTP downloader](https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/datasets/_fetchers.py) for dataset requests.

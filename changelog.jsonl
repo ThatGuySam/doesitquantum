@@ -5389,3 +5389,4 @@
 {"date":"2026-12-24","type":"corrected","ecosystem":"pypi","id":"starlette","summary":"Refresh Starlette 1.11.2 redirect evidence.","source":"https://raw.githubusercontent.com/Kludex/starlette/1.11.2/starlette/middleware/httpsredirect.py"}
 {"date":"2026-12-24","type":"corrected","ecosystem":"pypi","id":"uvicorn","summary":"Refresh Uvicorn 0.58.0 SSL context evidence.","source":"https://raw.githubusercontent.com/Kludex/uvicorn/0.58.0/uvicorn/config.py"}
 {"date":"2026-12-24","type":"corrected","ecosystem":"crates","id":"x-wing","summary":"Cite both components of X-Wing 0.1.1.","source":"https://docs.rs/x-wing/0.1.1/x_wing/"}
+{"date":"2026-12-24","type":"corrected","ecosystem":"pypi","id":"scipy","summary":"Document the SciPy dataset downloader.","source":"https://raw.githubusercontent.com/scipy/scipy/v1.18.1/scipy/datasets/_fetchers.py"}
