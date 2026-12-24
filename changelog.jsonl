@@ -5388,3 +5388,4 @@
 {"date":"2026-12-24","type":"corrected","ecosystem":"crates","id":"tokio","summary":"Cite Tokio 1.55.0 network bindings.","source":"https://raw.githubusercontent.com/tokio-rs/tokio/tokio-1.55.0/tokio/src/net/mod.rs"}
 {"date":"2026-12-24","type":"corrected","ecosystem":"pypi","id":"starlette","summary":"Refresh Starlette 1.11.2 redirect evidence.","source":"https://raw.githubusercontent.com/Kludex/starlette/1.11.2/starlette/middleware/httpsredirect.py"}
 {"date":"2026-12-24","type":"corrected","ecosystem":"pypi","id":"uvicorn","summary":"Refresh Uvicorn 0.58.0 SSL context evidence.","source":"https://raw.githubusercontent.com/Kludex/uvicorn/0.58.0/uvicorn/config.py"}
+{"date":"2026-12-24","type":"corrected","ecosystem":"crates","id":"x-wing","summary":"Cite both components of X-Wing 0.1.1.","source":"https://docs.rs/x-wing/0.1.1/x_wing/"}

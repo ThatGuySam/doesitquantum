@@ -35,6 +35,11 @@ key_exchange:
       published: "2026-10-01"
       accessed: "2026-12-03"
       quote: "Fallible `DecapsulationKeyRejectNonContrib` and `DecapsulationError`"
+    - url: "https://docs.rs/x-wing/0.1.1/x_wing/"
+      title: "RustCrypto X-Wing 0.1.1 key encapsulation"
+      published: null
+      accessed: "2026-12-24"
+      quote: "hybrid key encapsulation mechanism (PQ/T KEM) built on X25519 and ML-KEM-768."
 signatures:
   status: "not-applicable"
   since_version: null
@@ -47,7 +52,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Pure Rust implementation of the X-Wing Key Encapsulation Mechanism (draft 06)"
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
-last_verified: "2026-12-03"
+last_verified: "2026-12-24"
 confidence: "primary"
 headline_scope: kem
 scope_sources:
@@ -218,3 +223,5 @@ dependencies:
 ---
 
 Check the recorded algorithm, minimum version and provider for the feature you use.
+
+[X-Wing 0.1.1](https://docs.rs/x-wing/0.1.1/x_wing/) combines X25519 with ML-KEM-768 for key encapsulation.
