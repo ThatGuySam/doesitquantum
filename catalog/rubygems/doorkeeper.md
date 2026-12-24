@@ -42,13 +42,18 @@ signatures:
   algorithm: null
   note: ""
   sources:
+    - url: "https://raw.githubusercontent.com/doorkeeper-gem/doorkeeper/v5.9.10/lib/doorkeeper/config.rb"
+      title: "Doorkeeper 5.9.10 access token configuration"
+      published: null
+      accessed: "2026-12-24"
+      quote: "default: \"Doorkeeper::OAuth::Helpers::UniqueToken\""
     - url: "https://rubygems.org/api/v1/gems/doorkeeper.json"
       title: "RubyGems publisher metadata for doorkeeper"
       published: null
       accessed: "2026-12-03"
       quote: "Doorkeeper is an OAuth 2 provider for Rails and Grape."
 summary: "Provides OAuth server endpoints with opaque tokens by default."
-last_verified: "2026-12-03"
+last_verified: "2026-12-24"
 confidence: "primary"
 ---
 
