@@ -4,7 +4,7 @@ description: null
 description_source: null
 latest_known_version: google-24/go127
 latest_known_version_source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
-latest_known_version_checked: 2026-12-10
+latest_known_version_checked: 2026-12-25
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: Google Cloud Cloud Run functions go127. Google's default stack for this selected function runtime. Default post-quantum TLS is undetermined for the workload.
-last_verified: 2026-12-10
+last_verified: 2026-12-25
 confidence: unverified
 upstream_url: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
 dependencies:
@@ -56,6 +56,8 @@ dependencies:
 Google Cloud Cloud Run functions go127. Google's default stack for this selected function runtime. Default post-quantum TLS is undetermined for the workload.
 
 Image or stack `google-24/go127`. Standard Go HTTPS uses the compiled-in crypto/tls implementation. The source dependency graph can select other libraries. Managed runtime security updates are enabled by default for Cloud Run functions and services using this base-image path. Google also documents manual policies and source deploy flags. Runtime major upgrades require a new selection.
+
+The [Go 1.27 release notes](https://go.dev/doc/go1.27) state that “crypto/tls now supports ML-DSA signatures in TLS 1.3” (accessed 2026-12-25). Check the application’s TLS library and certificates before assuming a function uses ML-DSA.
 
 Base OS. Ubuntu 24.04.
 

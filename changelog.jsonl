@@ -5461,3 +5461,4 @@
 {"date":"2026-12-25","type":"corrected","ecosystem":"docker-images","id":"gcp-functions-dotnet8","summary":"Record the .NET 8 decommission date.","source":"https://docs.cloud.google.com/run/docs/runtimes/function-runtimes"}
 {"date":"2026-12-25","type":"corrected","ecosystem":"docker-images","id":"gcp-functions-go124","summary":"Record the Go 1.24 decommission date.","source":"https://docs.cloud.google.com/run/docs/runtimes/function-runtimes"}
 {"date":"2026-12-25","type":"corrected","ecosystem":"docker-images","id":"gcp-functions-go125","summary":"Record the Go 1.25 decommission date.","source":"https://docs.cloud.google.com/run/docs/runtimes/function-runtimes"}
+{"date":"2026-12-25","type":"corrected","ecosystem":"docker-images","id":"gcp-functions-go127","summary":"Cite Go 1.27 support for ML-DSA in TLS 1.3.","source":"https://go.dev/doc/go1.27"}
