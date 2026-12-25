@@ -188,7 +188,7 @@ dependencies:
     basis: declared
     phase: runtime
   - target: crates/s2n-tls-sys
-    constraint: =0.3.50
+    constraint: =0.3.51
     usage: runtime
     source: https://index.crates.io/s2/n-/s2n-tls
     basis: declared

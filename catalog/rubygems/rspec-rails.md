@@ -39,37 +39,37 @@ dependencies:
   - target: rubygems/actionpack
     constraint: ">= 7.2"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/rspec-rails/versions/8.1.1.json
+    source: https://rubygems.org/api/v2/rubygems/rspec-rails/versions/8.1.2.json
     basis: declared
   - target: rubygems/activesupport
     constraint: ">= 7.2"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/rspec-rails/versions/8.1.1.json
+    source: https://rubygems.org/api/v2/rubygems/rspec-rails/versions/8.1.2.json
     basis: declared
   - target: rubygems/railties
     constraint: ">= 7.2"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/rspec-rails/versions/8.1.1.json
+    source: https://rubygems.org/api/v2/rubygems/rspec-rails/versions/8.1.2.json
     basis: declared
   - target: rubygems/rspec-core
     constraint: ">= 3.13.0, < 5.0.0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/rspec-rails/versions/8.1.1.json
+    source: https://rubygems.org/api/v2/rubygems/rspec-rails/versions/8.1.2.json
     basis: declared
   - target: rubygems/rspec-expectations
     constraint: ">= 3.13.0, < 5.0.0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/rspec-rails/versions/8.1.1.json
+    source: https://rubygems.org/api/v2/rubygems/rspec-rails/versions/8.1.2.json
     basis: declared
   - target: rubygems/rspec-mocks
     constraint: ">= 3.13.0, < 5.0.0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/rspec-rails/versions/8.1.1.json
+    source: https://rubygems.org/api/v2/rubygems/rspec-rails/versions/8.1.2.json
     basis: declared
   - target: rubygems/rspec-support
     constraint: ">= 3.13.0, < 5.0.0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/rspec-rails/versions/8.1.1.json
+    source: https://rubygems.org/api/v2/rubygems/rspec-rails/versions/8.1.2.json
     basis: declared
 ---
 

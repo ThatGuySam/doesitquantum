@@ -13,38 +13,134 @@ applicability:
 aliases: []
 registry: crates/smallvec
 dependencies:
+  - target: crates/add-syntax
+    constraint: ^0.1
+    usage: possible
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
+    phase: runtime
   - target: crates/arbitrary
     constraint: ^1
     usage: possible
     source: https://index.crates.io/sm/al/smallvec
     basis: declared
     phase: runtime
-  - target: crates/bincode
-    constraint: ^1.0.1
-    usage: possible
-    source: https://index.crates.io/sm/al/smallvec
-    basis: declared
-    phase: build
-  - target: crates/bincode
-    constraint: ^2
+  - target: crates/arrayvec
+    constraint: ^0.7
     usage: possible
     source: https://index.crates.io/sm/al/smallvec
     basis: declared
     phase: runtime
+  - target: crates/borsh
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
+    phase: runtime
+  - target: crates/bytemuck
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
+    phase: runtime
+  - target: crates/bytes
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
+    phase: runtime
+  - target: crates/defmt
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
+    phase: runtime
+  - target: crates/encase
+    constraint: ^0.13
+    usage: possible
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
+    phase: runtime
+  - target: crates/equivalent
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
+    phase: runtime
+  - target: crates/heapless
+    constraint: ^0.9
+    usage: possible
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
+    phase: runtime
+  - target: crates/iai-callgrind
+    constraint: ^0.16
+    usage: possible
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
+    phase: build
   - target: crates/malloc_size_of
     constraint: ^0.1
     usage: possible
     source: https://index.crates.io/sm/al/smallvec
     basis: declared
     phase: runtime
-  - target: crates/serde
+  - target: crates/proptest
     constraint: ^1
     usage: possible
     source: https://index.crates.io/sm/al/smallvec
     basis: declared
     phase: runtime
-  - target: crates/unty
-    constraint: ^0.0.4
+  - target: crates/rayon
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
+    phase: runtime
+  - target: crates/rkyv
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
+    phase: runtime
+  - target: crates/schemars
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
+    phase: runtime
+  - target: crates/serde_core
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
+    phase: runtime
+  - target: crates/serde_test
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
+    phase: build
+  - target: crates/stable_deref_trait
+    constraint: ^1.2
+    usage: possible
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
+    phase: runtime
+  - target: crates/tinyvec
+    constraint: ^1.13
+    usage: possible
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
+    phase: runtime
+  - target: crates/zerocopy
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/sm/al/smallvec
+    basis: declared
+    phase: runtime
+  - target: crates/zeroize
+    constraint: ^1
     usage: possible
     source: https://index.crates.io/sm/al/smallvec
     basis: declared

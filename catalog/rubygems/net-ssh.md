@@ -132,12 +132,12 @@ dependencies:
   - target: rubygems/logger
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/net-ssh/versions/8.3.0.json
+    source: https://rubygems.org/api/v2/rubygems/net-ssh/versions/8.3.1.json
     basis: declared
   - target: rubygems/openssl
     constraint: ">= 3.2.0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/net-ssh/versions/8.3.0.json
+    source: https://rubygems.org/api/v2/rubygems/net-ssh/versions/8.3.1.json
     basis: declared
 ---
 

@@ -39,7 +39,7 @@ dependencies:
   - target: pypi/huggingface-hub
     constraint: <3.0,>=0.16.4
     usage: runtime
-    source: https://pypi.org/pypi/tokenizers/1.0.0/json
+    source: https://pypi.org/pypi/tokenizers/1.0.1/json
     basis: declared
 ---
 
