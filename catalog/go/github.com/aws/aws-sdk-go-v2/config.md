@@ -4,7 +4,7 @@ description: The config package will load configuration from environment variabl
 description_source: https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/config
 latest_known_version: v1.34.3
 latest_known_version_source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/config/@latest
-latest_known_version_checked: 2026-12-23
+latest_known_version_checked: 2026-12-25
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -42,7 +42,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "AWS SDK for the Go programming language."
 summary: "Check AWS credential and service clients using Go HTTPS for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-25"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -59,11 +59,11 @@ scope_sources:
     quote: AWS SDK for the Go programming language.
     id: signatures-1
   - id: registry-1
-    url: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/config/@v/v1.33.26.mod
-    title: github.com/aws/aws-sdk-go-v2/config v1.33.26 registry dependency declaration
-    quote: github.com/aws/aws-sdk-go-v2 v1.49.0
+    url: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/config/@v/v1.34.3.mod
+    title: github.com/aws/aws-sdk-go-v2/config v1.34.3 registry dependency declaration
+    quote: github.com/aws/aws-sdk-go-v2 v1.51.2
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-25'
 scopes:
   - id: tls
     label: AWS Go SDK credential and service HTTPS
@@ -93,7 +93,7 @@ scopes:
         capability: key_exchange
         group: aws-sdk-go-v2
         target: go/github.com/aws/aws-sdk-go-v2
-        version_constraint: v1.49.0
+        version_constraint: v1.51.2
         applies_when: Check AWS credential and service clients using Go HTTPS for the effective algorithms.
         feature: Shared AWS SDK request transport
         source_refs:
@@ -101,7 +101,7 @@ scopes:
         selection: selected
         evaluation:
           status: unresolved
-          note: The v1.33.26 registry record declares this package. Check the installed version and selected configuration for the named operation.
+          note: The v1.34.3 registry record declares this package. Check the installed version and selected configuration for the named operation.
 dependencies:
   - target: go/github.com/aws/aws-sdk-go-v2
     constraint: v1.51.2
