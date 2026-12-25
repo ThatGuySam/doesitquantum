@@ -5458,3 +5458,4 @@
 {"date":"2026-12-25","type":"corrected","ecosystem":"rubygems","id":"actioncable","summary":"Cite the WebSocket client adapter.","source":"https://raw.githubusercontent.com/rails/rails/v8.1.4.1/actioncable/app/javascript/action_cable/connection.js"}
 {"date":"2026-12-25","type":"corrected","ecosystem":"rubygems","id":"actionmailer","summary":"Cite the Mail SMTP delivery adapter.","source":"https://raw.githubusercontent.com/rails/rails/v8.1.4.1/actionmailer/lib/action_mailer/delivery_methods.rb"}
 {"date":"2026-12-25","type":"corrected","ecosystem":"go","id":"github.com/aws/aws-sdk-go-v2/config","summary":"Align the SDK requirement with config v1.34.3.","source":"https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/config/@v/v1.34.3.mod"}
+{"date":"2026-12-25","type":"corrected","ecosystem":"docker-images","id":"gcp-functions-dotnet8","summary":"Record the .NET 8 decommission date.","source":"https://docs.cloud.google.com/run/docs/runtimes/function-runtimes"}
