@@ -5452,3 +5452,4 @@
 {"date":"2026-12-25","type":"corrected","ecosystem":"rubygems","id":"activestorage","summary":"Cite the S3 client used for storage.","source":"https://raw.githubusercontent.com/rails/rails/v8.1.4.1/activestorage/lib/active_storage/service/s3_service.rb"}
 {"date":"2026-12-25","type":"corrected","ecosystem":"rubygems","id":"aws-sdk-kms","summary":"Document ML-DSA data key generation in 1.149.0.","source":"https://raw.githubusercontent.com/aws/aws-sdk-ruby/version-3/gems/aws-sdk-kms/CHANGELOG.md"}
 {"date":"2026-12-25","type":"corrected","ecosystem":"pypi","id":"authlib","summary":"Pin JOSE and registry evidence to 1.10.0.","source":"https://raw.githubusercontent.com/authlib/authlib/v1.10.0/authlib/jose/rfc7518/jwe_algs.py"}
+{"date":"2026-12-25","type":"corrected","ecosystem":"rubygems","id":"aws-sdk-s3","summary":"Pin 1.250.0 and its aws-sdk-core requirement.","source":"https://rubygems.org/api/v2/rubygems/aws-sdk-s3/versions/1.250.0.json"}
