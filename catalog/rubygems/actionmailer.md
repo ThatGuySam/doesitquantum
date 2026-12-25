@@ -4,7 +4,7 @@ description: Email on Rails.
 description_source: https://rubygems.org/api/v1/gems/actionmailer.json
 latest_known_version: 8.1.4.1
 latest_known_version_source: https://rubygems.org/api/v1/gems/actionmailer.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-25
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -23,13 +23,18 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from Mail and Net::SMTP using Ruby OpenSSL."
+  note: "Rails registers Mail::SMTP for SMTP delivery. Check the configured mail transport and its TLS settings."
   sources:
     - url: "https://rubygems.org/api/v1/gems/actionmailer.json"
       title: "RubyGems publisher metadata for actionmailer"
       published: null
       accessed: "2026-12-03"
       quote: "Email on Rails. Compose, deliver, and test emails using the familiar controller/view pattern. First-class support for multipart email and attachments."
+    - url: "https://raw.githubusercontent.com/rails/rails/v8.1.4.1/actionmailer/lib/action_mailer/delivery_methods.rb"
+      title: "Rails 8.1.4.1 SMTP delivery method"
+      published: null
+      accessed: "2026-12-25"
+      quote: "add_delivery_method :smtp, Mail::SMTP,"
 signatures:
   status: "unknown"
   since_version: null
@@ -42,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Email on Rails. Compose, deliver, and test emails using the familiar controller/view pattern. First-class support for multipart email and attachments."
 summary: "Check Mail and Net::SMTP using Ruby OpenSSL for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-25"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -64,6 +69,12 @@ scope_sources:
     quote: '{"name":"mail","requirements":">= 2.8.0"}'
     published: null
     accessed: '2026-12-03'
+  - id: implementation
+    url: https://raw.githubusercontent.com/rails/rails/v8.1.4.1/actionmailer/lib/action_mailer/delivery_methods.rb
+    title: Rails 8.1.4.1 SMTP delivery method
+    published: null
+    accessed: '2026-12-25'
+    quote: "add_delivery_method :smtp, Mail::SMTP,"
 scopes:
   - id: tls
     label: Action Mailer SMTP delivery
@@ -74,6 +85,7 @@ scopes:
       - client
     role_coverage: complete
     role_source_refs:
+      - implementation
       - key-exchange-1
       - signatures-1
       - registry-1
@@ -81,8 +93,9 @@ scopes:
       - role: client
         capability: key_exchange
         status: unknown
-        note: Inherits from Mail and Net::SMTP using Ruby OpenSSL.
+        note: Rails registers Mail::SMTP for SMTP delivery. Check the configured mail transport and its TLS settings.
         source_refs:
+          - implementation
           - key-exchange-1
     dependency_review:
       key_exchange: partial
