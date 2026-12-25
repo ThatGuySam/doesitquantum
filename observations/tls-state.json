@@ -2,7 +2,7 @@
   "version": 1,
   "source": "https://does-it-quantum-tls-observer.presstoward.workers.dev/v1/observations",
   "generation": "5a228ddf300b0a9f71ca5968ce207e42",
-  "cursor": 378,
+  "cursor": 381,
   "updated": "2026-12-25",
   "hosts": {
     "api.cloudflare.com": {
@@ -101,12 +101,13 @@
     "github.com": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-25",
       "preference": "classical-observed",
       "confirmed_since": null,
       "classical_since": null,
       "cadence_restored": null,
       "vantages": [
+        "cf-worker:EWR",
         "cf-worker:LHR",
         "cf-worker:MXP",
         "cf-worker:SEA",
