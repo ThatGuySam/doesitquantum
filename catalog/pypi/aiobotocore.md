@@ -4,7 +4,7 @@ description: Async client for aws services using botocore and aiohttp.
 description_source: https://pypi.org/pypi/aiobotocore/json
 latest_known_version: 3.10.0
 latest_known_version_source: https://pypi.org/pypi/aiobotocore/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-25
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -23,13 +23,18 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from aiohttp and Python ssl."
+  note: "The aiohttp session builds its SSL context with create_urllib3_context(). Check the Python SSL configuration for the negotiated group."
   sources:
     - url: "https://pypi.org/pypi/aiobotocore/json"
       title: "PyPI publisher metadata for aiobotocore"
       published: null
       accessed: "2026-12-03"
       quote: "Async client for aws services using botocore and aiohttp"
+    - url: "https://raw.githubusercontent.com/aio-libs/aiobotocore/3.10.0/aiobotocore/httpsession.py"
+      title: "aiobotocore 3.10.0 HTTPS session"
+      published: null
+      accessed: "2026-12-25"
+      quote: "return create_urllib3_context()"
 signatures:
   status: "unknown"
   since_version: null
@@ -42,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Async client for aws services using botocore and aiohttp"
 summary: "Check aiohttp and Python ssl for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-25"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -64,6 +69,12 @@ scope_sources:
     quote: aiohttp<4.0.0,>=3.14.0
     published: null
     accessed: '2026-12-03'
+  - id: implementation
+    url: https://raw.githubusercontent.com/aio-libs/aiobotocore/3.10.0/aiobotocore/httpsession.py
+    title: aiobotocore 3.10.0 HTTPS session
+    published: null
+    accessed: '2026-12-25'
+    quote: "return create_urllib3_context()"
 scopes:
   - id: tls
     label: aiobotocore default HTTP session
@@ -74,6 +85,7 @@ scopes:
       - client
     role_coverage: complete
     role_source_refs:
+      - implementation
       - key-exchange-1
       - signatures-1
       - registry-1
@@ -81,8 +93,9 @@ scopes:
       - role: client
         capability: key_exchange
         status: unknown
-        note: Inherits from aiohttp and Python ssl.
+        note: The aiohttp session builds its SSL context with create_urllib3_context(). Check the Python SSL configuration for the negotiated group.
         source_refs:
+          - implementation
           - key-exchange-1
     dependency_review:
       key_exchange: partial
