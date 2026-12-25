@@ -2,9 +2,9 @@
 schema_version: 3
 description: FrankenPHP is a PHP application server built on Caddy.
 description_source: https://github.com/php/frankenphp
-latest_known_version: v1.14.2
+latest_known_version: v1.14.3
 latest_known_version_source: https://github.com/php/frankenphp/releases.atom
-latest_known_version_checked: 2026-12-18
+latest_known_version_checked: 2026-12-25
 status_changed: 2026-12-03
 applicability:
   value: applicable

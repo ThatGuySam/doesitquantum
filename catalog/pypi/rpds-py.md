@@ -2,9 +2,9 @@
 schema_version: 3
 description: Python bindings to Rust's persistent data structures (rpds).
 description_source: https://pypi.org/pypi/rpds-py/json
-latest_known_version: 2026.9.1
+latest_known_version: 2026.12.2
 latest_known_version_source: https://pypi.org/pypi/rpds-py/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-25
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

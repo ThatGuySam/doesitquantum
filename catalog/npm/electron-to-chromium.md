@@ -2,9 +2,9 @@
 schema_version: 3
 description: Provides a list of electron-to-chromium version mappings.
 description_source: https://registry.npmjs.org/electron-to-chromium/latest
-latest_known_version: 1.5.514
+latest_known_version: 1.5.515
 latest_known_version_source: https://registry.npmjs.org/electron-to-chromium/latest
-latest_known_version_checked: 2026-12-22
+latest_known_version_checked: 2026-12-25
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

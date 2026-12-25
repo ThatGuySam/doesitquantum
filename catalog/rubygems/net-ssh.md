@@ -2,9 +2,9 @@
 schema_version: 3
 description: "Net::SSH: a pure-Ruby implementation of the SSH2 client protocol."
 description_source: https://rubygems.org/api/v1/gems/net-ssh.json
-latest_known_version: 8.3.0
+latest_known_version: 8.3.1
 latest_known_version_source: https://rubygems.org/api/v1/gems/net-ssh.json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-25
 status_changed: 2026-12-03
 applicability:
   value: applicable

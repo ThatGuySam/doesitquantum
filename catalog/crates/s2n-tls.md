@@ -2,9 +2,9 @@
 schema_version: 3
 description: A C99 implementation of the TLS/SSL protocols.
 description_source: https://crates.io/api/v1/crates/s2n-tls
-latest_known_version: 0.3.50
+latest_known_version: 0.3.51
 latest_known_version_source: https://index.crates.io/s2/n-/s2n-tls
-latest_known_version_checked: 2026-12-13
+latest_known_version_checked: 2026-12-25
 status_changed: 2026-12-03
 applicability:
   value: applicable
