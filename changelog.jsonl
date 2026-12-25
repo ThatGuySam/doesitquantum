@@ -5455,3 +5455,4 @@
 {"date":"2026-12-25","type":"corrected","ecosystem":"rubygems","id":"aws-sdk-s3","summary":"Pin 1.250.0 and its aws-sdk-core requirement.","source":"https://rubygems.org/api/v2/rubygems/aws-sdk-s3/versions/1.250.0.json"}
 {"date":"2026-12-25","type":"corrected","ecosystem":"npm","id":"@hpke/core","summary":"Clarify ML-KEM and X-Wing mode restrictions.","source":"https://raw.githubusercontent.com/dajiaji/hpke-js/a5720a2a0b7b2eee081cf14683262c2d4d8b949d/packages/core/README.md"}
 {"date":"2026-12-25","type":"corrected","ecosystem":"npm","id":"@noble/curves","summary":"Pin ECDH and signature citations to 2.5.2.","source":"https://raw.githubusercontent.com/paulmillr/noble-curves/2.5.2/README.md"}
+{"date":"2026-12-25","type":"corrected","ecosystem":"rubygems","id":"actioncable","summary":"Cite the WebSocket client adapter.","source":"https://raw.githubusercontent.com/rails/rails/v8.1.4.1/actioncable/app/javascript/action_cable/connection.js"}

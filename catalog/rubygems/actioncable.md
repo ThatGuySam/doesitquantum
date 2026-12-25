@@ -4,7 +4,7 @@ description: Structure many real-time application concerns into channels over a 
 description_source: https://rubygems.org/api/v1/gems/actioncable.json
 latest_known_version: 8.1.4.1
 latest_known_version_source: https://rubygems.org/api/v1/gems/actioncable.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-25
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -23,13 +23,18 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from configured WebSocket server and client adapters."
+  note: "The JavaScript client passes the URL and protocols to the WebSocket adapter. Check the adapter and server for TLS settings."
   sources:
     - url: "https://rubygems.org/api/v1/gems/actioncable.json"
       title: "RubyGems publisher metadata for actioncable"
       published: null
       accessed: "2026-12-03"
       quote: "Structure many real-time application concerns into channels over a single WebSocket connection."
+    - url: "https://raw.githubusercontent.com/rails/rails/v8.1.4.1/actioncable/app/javascript/action_cable/connection.js"
+      title: "Rails 8.1.4.1 Action Cable connection"
+      published: null
+      accessed: "2026-12-25"
+      quote: "this.webSocket = new adapters.WebSocket(this.consumer.url, socketProtocols)"
 signatures:
   status: "unknown"
   since_version: null
@@ -42,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Structure many real-time application concerns into channels over a single WebSocket connection."
 summary: "Check configured WebSocket server and client adapters for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-25"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -58,6 +63,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Structure many real-time application concerns into channels over a single WebSocket connection.
     id: signatures-1
+  - id: implementation
+    url: https://raw.githubusercontent.com/rails/rails/v8.1.4.1/actioncable/app/javascript/action_cable/connection.js
+    title: Rails 8.1.4.1 Action Cable connection
+    published: null
+    accessed: '2026-12-25'
+    quote: "this.webSocket = new adapters.WebSocket(this.consumer.url, socketProtocols)"
 scopes:
   - id: tls
     label: WebSocket transport
@@ -69,14 +80,16 @@ scopes:
       - server
     role_coverage: complete
     role_source_refs:
+      - implementation
       - key-exchange-1
       - signatures-1
     claims:
       - role: client
         capability: key_exchange
         status: unknown
-        note: Inherits from configured WebSocket server and client adapters.
+        note: The JavaScript client passes the URL and protocols to the WebSocket adapter. Check the adapter and server for TLS settings.
         source_refs:
+          - implementation
           - key-exchange-1
       - role: server
         capability: key_exchange
