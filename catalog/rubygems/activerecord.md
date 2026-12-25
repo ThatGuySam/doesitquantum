@@ -4,7 +4,7 @@ description: Databases on Rails.
 description_source: https://rubygems.org/api/v1/gems/activerecord.json
 latest_known_version: 8.1.4.1
 latest_known_version_source: https://rubygems.org/api/v1/gems/activerecord.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-25
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -23,13 +23,18 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from configured database adapter."
+  note: "The PostgreSQL adapter passes the connection parameters to PG.connect. Check the selected database driver and its TLS settings."
   sources:
     - url: "https://rubygems.org/api/v1/gems/activerecord.json"
       title: "RubyGems publisher metadata for activerecord"
       published: null
       accessed: "2026-12-03"
       quote: "Databases on Rails. Build a persistent domain model by mapping database tables to Ruby classes. Strong conventions for associations, validations, aggregations, migrations,"
+    - url: "https://raw.githubusercontent.com/rails/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/postgresql_adapter.rb"
+      title: "Rails 8.1.4.1 PostgreSQL adapter"
+      published: null
+      accessed: "2026-12-25"
+      quote: "PG.connect(**conn_params)"
 signatures:
   status: "unknown"
   since_version: null
@@ -42,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Databases on Rails. Build a persistent domain model by mapping database tables to Ruby classes. Strong conventions for associations, validations, aggregations, migrations,"
 summary: "Check configured database adapter for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-25"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -58,6 +63,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Databases on Rails. Build a persistent domain model by mapping database tables to Ruby classes. Strong conventions for associations, validations, aggregations, migrations,
     id: signatures-1
+  - id: implementation
+    url: https://raw.githubusercontent.com/rails/rails/v8.1.4.1/activerecord/lib/active_record/connection_adapters/postgresql_adapter.rb
+    title: Rails 8.1.4.1 PostgreSQL adapter
+    published: null
+    accessed: '2026-12-25'
+    quote: "PG.connect(**conn_params)"
 scopes:
   - id: tls
     label: Database client TLS
@@ -68,14 +79,16 @@ scopes:
       - client
     role_coverage: complete
     role_source_refs:
+      - implementation
       - key-exchange-1
       - signatures-1
     claims:
       - role: client
         capability: key_exchange
         status: unknown
-        note: Inherits from configured database adapter.
+        note: The PostgreSQL adapter passes the connection parameters to PG.connect. Check the selected database driver and its TLS settings.
         source_refs:
+          - implementation
           - key-exchange-1
     dependency_review:
       key_exchange: unreviewed
