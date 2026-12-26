@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: Google Cloud Cloud Run functions java21. Google's default stack for this selected function runtime. Default post-quantum TLS is undetermined for the workload.
-last_verified: 2026-12-10
+last_verified: 2026-12-26
 confidence: unverified
 upstream_url: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
 dependencies:
@@ -57,10 +57,12 @@ Google Cloud Cloud Run functions java21. Google's default stack for this selecte
 
 Image or stack `google-22/java21`. OpenJDK uses JSSE for standard Java TLS. Application-selected security providers may differ. Managed runtime security updates are enabled by default for Cloud Run functions and services using this base-image path. Google also documents manual policies and source deploy flags. Runtime major upgrades require a new selection.
 
+The [Java 21 JSSE guide](https://docs.oracle.com/en/java/javase/21/security/java-secure-socket-extension-jsse-reference-guide.html) says that an unset or empty `jdk.tls.namedGroups` uses “the implementation default groups and preferences” (accessed 2026-12-26).
+
 Base OS. Ubuntu 22.04.
 
 System crypto evidence. OpenSSL libssl3 3.0.2-0ubuntu1.31 (published stack package table, no runtime digest).
 
 Platform entry [`cloud/gcp`](https://doesitquantum.com/cloud/gcp/).
 
-Sources [google-lifecycle](https://docs.cloud.google.com/run/docs/runtimes/function-runtimes), [google-up-functions](https://docs.cloud.google.com/run/docs/configuring/services/runtime-base-images), [google-stacks](https://docs.cloud.google.com/docs/buildpacks/stacks), [java-tls](https://docs.oracle.com/en/java/javase/25/security/java-secure-socket-extension-jsse-reference-guide.html).
+Sources [google-lifecycle](https://docs.cloud.google.com/run/docs/runtimes/function-runtimes), [google-up-functions](https://docs.cloud.google.com/run/docs/configuring/services/runtime-base-images), [google-stacks](https://docs.cloud.google.com/docs/buildpacks/stacks), [java-tls](https://docs.oracle.com/en/java/javase/21/security/java-secure-socket-extension-jsse-reference-guide.html).
