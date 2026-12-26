@@ -5496,3 +5496,4 @@
 {"date":"2026-12-26","type":"corrected","ecosystem":"docker-images","id":"gcp-functions-nodejs24","summary":"Cite the Node.js 24 TLS group option.","source":"https://nodejs.org/docs/latest-v24.x/api/tls.html"}
 {"date":"2026-12-26","type":"corrected","ecosystem":"docker-images","id":"gcp-functions-nodejs26","summary":"Cite the Node.js 26 TLS group option.","source":"https://nodejs.org/docs/latest-v26.x/api/tls.html"}
 {"date":"2026-12-26","type":"corrected","ecosystem":"docker-images","id":"gcp-functions-nodejs22","summary":"Record the Node.js 22 decommission date.","source":"https://docs.cloud.google.com/run/docs/runtimes/function-runtimes"}
+{"date":"2026-12-26","type":"corrected","ecosystem":"docker-images","id":"gcp-functions-php82","summary":"Record the PHP 8.2 decommission date.","source":"https://docs.cloud.google.com/run/docs/runtimes/function-runtimes"}

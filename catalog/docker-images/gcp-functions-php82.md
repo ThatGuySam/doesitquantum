@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: Google Cloud Cloud Run functions php82. Google's default stack for this selected function runtime. Default post-quantum TLS is undetermined for the workload.
-last_verified: 2026-12-18
+last_verified: 2026-12-26
 confidence: unverified
 upstream_url: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
 dependencies:
@@ -66,6 +66,8 @@ statements:
 Google Cloud Cloud Run functions php82. Google's default stack for this selected function runtime. Default post-quantum TLS is undetermined for the workload.
 
 Image or stack `google-22-full/php82`. PHP's OpenSSL extension uses an external OpenSSL library when enabled. Image-specific linkage is unconfirmed. Managed runtime security updates are enabled by default for Cloud Run functions and services using this base-image path. Google also documents manual policies and source deploy flags. Runtime major upgrades require a new selection.
+
+Google’s [runtime schedule](https://docs.cloud.google.com/run/docs/runtimes/function-runtimes) lists 2026-12-31 for PHP 8.2 deprecation and “2027-06-30” for decommissioning (accessed 2026-12-26).
 
 Base OS. Ubuntu 22.04.
 
