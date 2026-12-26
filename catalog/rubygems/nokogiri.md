@@ -17,7 +17,7 @@ dependencies:
   - target: rubygems/mini_portile2
     constraint: ~> 2.8.2
     usage: runtime
-    source: https://raw.githubusercontent.com/sparklemotion/nokogiri/v1.19.7/ext/nokogiri/extconf.rb
+    source: https://raw.githubusercontent.com/sparklemotion/nokogiri/v1.19.8/ext/nokogiri/extconf.rb
     basis: declared
     phase: build
   - target: rubygems/mini_portile2
@@ -43,9 +43,9 @@ key_exchange:
   algorithm: null
   note: This refers to the packaged-library recipe when the archive is absent. Precompiled native gems, system libraries and local archives use different paths.
   sources:
-    - url: https://raw.githubusercontent.com/sparklemotion/nokogiri/v1.19.7/ext/nokogiri/extconf.rb
-      title: nokogiri 1.19.7 network behavior
-      accessed: 2026-12-10
+    - url: https://raw.githubusercontent.com/sparklemotion/nokogiri/v1.19.8/ext/nokogiri/extconf.rb
+      title: nokogiri 1.19.8 network behavior
+      accessed: 2026-12-26
       published: null
       quote: chdir_for_build { recipe.cook }
 signatures:
@@ -55,7 +55,7 @@ signatures:
   note: Public-key authentication for this path has not been assessed.
   sources: []
 summary: A Nokogiri source build can fetch libxml2 and libxslt through MiniPortile when source archives are missing.
-last_verified: 2026-12-10
+last_verified: 2026-12-26
 confidence: "primary"
 ---
 
