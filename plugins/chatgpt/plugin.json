@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "doesitquantum",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Check documented post-quantum cryptography support for software and cloud services.",
   "author": {
     "name": "Sam Carlton Creative LLC",
@@ -89,7 +89,29 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "Look up post-quantum support, compare key exchange and signatures, check reviewed software inventories, and show support cards."
+        "release_notes": "Look up post-quantum support, compare key exchange and signatures, check reviewed software inventories, and show support cards.",
+        "translations": {
+          "es-ES": {
+            "subtitle": "Soporte poscuántico",
+            "description": "Consulta el soporte documentado de criptografía poscuántica en software y servicios en la nube. Compara el intercambio de claves y las firmas, revisa la versión y la configuración que cubren las pruebas y genera una tarjeta visual de soporte. El acceso es de solo lectura y no requiere cuenta."
+          },
+          "fr-FR": {
+            "subtitle": "Compatibilité post-quantique",
+            "description": "Vérifiez la prise en charge documentée de la cryptographie post-quantique par les logiciels et les services cloud. Comparez l’échange de clés et les signatures, consultez la version et la configuration couvertes par les preuves et générez une fiche visuelle. L’accès est en lecture seule et ne nécessite aucun compte."
+          },
+          "de-DE": {
+            "subtitle": "Post-Quanten-Support prüfen",
+            "description": "Prüfe die dokumentierte Unterstützung von Post-Quanten-Kryptografie in Software und Cloud-Diensten. Vergleiche Schlüsselaustausch und Signaturen, sieh nach, für welche Version und Konfiguration die Belege gelten, und erstelle eine visuelle Übersichtskarte. Der Zugriff ist schreibgeschützt und erfordert kein Konto."
+          },
+          "pt-BR": {
+            "subtitle": "Suporte pós-quântico",
+            "description": "Consulte o suporte documentado à criptografia pós-quântica em softwares e serviços de nuvem. Compare a troca de chaves e as assinaturas, veja a versão e a configuração cobertas pelas evidências e gere um cartão visual de suporte. O acesso é somente leitura e não exige conta."
+          },
+          "ja-JP": {
+            "subtitle": "耐量子暗号の対応状況を確認",
+            "description": "ソフトウェアやクラウドサービスについて、文書で確認できる耐量子暗号の対応状況を調べます。鍵交換と署名を比較し、根拠が対象とするバージョンと設定を確認して、対応状況カードを生成できます。アクセスは読み取り専用で、アカウントは不要です。"
+          }
+        }
       }
     }
   }
