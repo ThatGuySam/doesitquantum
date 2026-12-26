@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Check documented post-quantum cryptography support for software and cloud services.",
   "author": {
-    "name": "Does It Quantum",
+    "name": "Sam Carlton Creative LLC",
     "url": "https://doesitquantum.com"
   },
   "homepage": "https://doesitquantum.com/mcp/",
@@ -17,7 +17,7 @@
         "displayName": "Does It Quantum",
         "shortDescription": "Post-quantum support lookup",
         "longDescription": "Check documented post-quantum cryptography support for software and cloud services. Compare key exchange and signatures, see the version and configuration scope covered by the evidence, and generate a visual support card. Access is read-only and requires no account.",
-        "developerName": "Does It Quantum",
+        "developerName": "Sam Carlton Creative LLC",
         "category": "Developer Tools",
         "capabilities": ["Search software and cloud services", "Check software inventories", "Show support cards"],
         "websiteURL": "https://doesitquantum.com",
