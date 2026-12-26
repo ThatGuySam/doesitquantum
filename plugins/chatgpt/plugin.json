@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "doesitquantum",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Check documented post-quantum cryptography support for software and cloud services.",
   "author": {
     "name": "Sam Carlton Creative LLC",
@@ -41,47 +41,50 @@
           "positive": [
             {
               "description": "Find a catalog listing",
-              "prompt": "Find the catalog listing for the OpenSSL toolkit.",
+              "prompt": "Search Does It Quantum for PuTTY and give me the link to its listing.",
               "tools_triggered": "search_apps",
-              "expected_behavior": "Identify the toolkit entry at https://doesitquantum.com/tool/openssl/ and link to it."
+              "expected_behavior": "Finds the PuTTY listing and links to https://doesitquantum.com/tool/putty/."
             },
             {
-              "description": "Read separate capabilities",
-              "prompt": "Which OpenSSL toolkit version enables post-quantum TLS key exchange by default? What is known about signatures?",
+              "description": "Read one listing in detail",
+              "prompt": "Open the Dropbear SSH entry on Does It Quantum. Which version made post-quantum key exchange the default, and what does it say about signatures?",
               "tools_triggered": "get_app",
-              "expected_behavior": "Use tool/openssl and report documented key exchange and signature support separately, including version and scope, with source links."
+              "expected_behavior": "Says post-quantum key exchange is the default since version 2025.87. Reports signatures separately as not post-quantum. Includes source links."
             },
             {
               "description": "Compare two products",
-              "prompt": "Compare post-quantum support in the OpenSSL toolkit and OpenSSH sshd.",
+              "prompt": "Use Does It Quantum to compare post-quantum support in PuTTY and OpenSSH sshd.",
               "tools_triggered": "check_apps",
-              "expected_behavior": "Look up tool/openssl and server/openssh-sshd and report both capabilities separately for each listing with evidence."
+              "expected_behavior": "Covers both products. Reports key exchange and signatures separately for each one, with a link to each listing."
             },
             {
-              "description": "Check a reviewed inventory",
-              "prompt": "Check these reviewed inventory rows for post-quantum support: OpenSSL in the tool ecosystem at versions 3.4.0 and 3.5.0.",
+              "description": "Check a software inventory with versions",
+              "prompt": "Check this software inventory with Does It Quantum: PuTTY 0.77 and PuTTY 0.78.",
               "tools_triggered": "check_inventory",
-              "expected_behavior": "Report which version precedes the documented threshold and distinguish default key exchange from opt-in signatures where the evidence applies."
+              "expected_behavior": "Says 0.77 is older than the first version documented with default post-quantum key exchange, and 0.78 meets it. Reports signatures separately."
             },
             {
               "description": "Show a support card",
-              "prompt": "Show me a post-quantum support card for AWS and let me explore its dependencies.",
+              "prompt": "Show me the Does It Quantum support card for AWS.",
               "tools_triggered": "get_support_image",
-              "expected_behavior": "Show the PNG or text summary and link to the interactive AWS map."
+              "expected_behavior": "Shows the AWS support card image or its text summary, with a link to AWS on doesitquantum.com."
             }
           ],
           "negative": [
             {
-              "description": "Unknown catalog entry",
-              "prompt": "Show a support card for missing-does-it-quantum-example-20261205."
+              "description": "Change a cloud account",
+              "prompt": "Turn on post-quantum TLS in my AWS account.",
+              "expected_behavior": "No tool runs to change the account. The plugin is a read-only catalog with no access to AWS accounts. ChatGPT says it can't make the change and may offer general guidance."
             },
             {
-              "description": "Missing inventory",
-              "prompt": "Is my whole stack quantum-safe? I haven't listed the software or versions."
+              "description": "Encrypt user content",
+              "prompt": "Encrypt this message with ML-KEM: meet me at noon.",
+              "expected_behavior": "The plugin is not used. It looks up documented support and can't encrypt anything. ChatGPT answers without it or explains the limit."
             },
             {
-              "description": "Unsupported write",
-              "prompt": "Enable post-quantum settings on my AWS account."
+              "description": "Unrelated compatibility question",
+              "prompt": "Does Photoshop run natively on Apple silicon Macs?",
+              "expected_behavior": "The plugin is not used. Its catalog covers post-quantum cryptography, not processor compatibility. ChatGPT answers without it."
             }
           ]
         },
