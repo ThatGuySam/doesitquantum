@@ -244,7 +244,12 @@ bun run verify
 ```
 
 `bun run verify` validates the Markdown and change log, checks that the README
-is current, and runs the catalog and CLI tests. Run
+is current, and runs the catalog and CLI tests. After staging a change,
+`bun run verify:staged` runs only the catalog and generated document checks
+if the change is documentation, and `bun run verify` otherwise. Catalog
+entries are data and always get the full checks. The staged command reports
+an error if a staged file also has unstaged edits, since Bun reads the
+working tree. Run
 `bun run validate --strict-quotes` to audit quotes across the entire catalog.
 See [Alpine Linux](catalog/os/alpine.md) for a product with release notes.
 
