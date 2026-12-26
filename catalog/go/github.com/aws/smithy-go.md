@@ -32,22 +32,22 @@ signatures:
   note: ""
   sources: []
 summary: Core Smithy SDK runtime including the HTTP transport middleware used by AWS SDK clients (net/http, crypto/tls).
-last_verified: 2026-12-18
+last_verified: 2026-12-26
 confidence: unverified
 upstream_url: https://github.com/aws/smithy-go
 dependencies: []
 scope_sources:
   - id: latest-release
     url: https://proxy.golang.org/github.com/aws/smithy-go/@latest
-    title: Smithy Go v1.31.2 on the Go module proxy
+    title: Smithy Go v1.32.1 on the Go module proxy
     published: null
-    accessed: 2026-12-18
-    quote: '"Version":"v1.31.2"'
+    accessed: 2026-12-26
+    quote: '"Version":"v1.32.1"'
   - id: trace-provider-1
-    url: https://raw.githubusercontent.com/aws/smithy-go/v1.31.2/transport/http/client.go
+    url: https://raw.githubusercontent.com/aws/smithy-go/v1.32.1/transport/http/client.go
     title: go/github.com/aws/smithy-go · upstream transport selection
     published: null
-    accessed: 2026-12-18
+    accessed: 2026-12-26
     quote: resp, err := client.Do(builtRequest)
 scopes:
   - id: catalog-assessment
