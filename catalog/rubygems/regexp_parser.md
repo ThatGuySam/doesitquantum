@@ -2,9 +2,9 @@
 schema_version: 3
 description: A library for tokenizing, lexing, and parsing Ruby regular expressions.
 description_source: https://rubygems.org/api/v1/gems/regexp_parser.json
-latest_known_version: 2.13.4
+latest_known_version: 2.14.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/regexp_parser.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-26
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

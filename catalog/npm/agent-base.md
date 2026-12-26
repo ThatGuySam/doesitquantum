@@ -2,9 +2,9 @@
 schema_version: 3
 description: Turn a function into an http.Agent instance.
 description_source: https://registry.npmjs.org/agent-base/latest
-latest_known_version: 9.0.0
+latest_known_version: 9.0.1
 latest_known_version_source: https://registry.npmjs.org/agent-base/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-26
 status_changed: 2026-12-10
 applicability:
   value: not-applicable

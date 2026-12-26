@@ -2,9 +2,9 @@
 schema_version: 3
 description: Doorkeeper is an OAuth 2 provider for Rails and Grape.
 description_source: https://rubygems.org/api/v1/gems/doorkeeper.json
-latest_known_version: 5.9.10
+latest_known_version: 6.0.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/doorkeeper.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-26
 status_changed: 2026-12-04
 applicability:
   value: applicable

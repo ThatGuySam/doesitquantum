@@ -2,9 +2,9 @@
 schema_version: 3
 description: Read key-value pairs from a .env file and set them as environment variables.
 description_source: https://pypi.org/pypi/python-dotenv/json
-latest_known_version: 1.2.4
+latest_known_version: 1.2.5
 latest_known_version_source: https://pypi.org/pypi/python-dotenv/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-26
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

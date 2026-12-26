@@ -2,9 +2,9 @@
 schema_version: 3
 description: A high-level IO library that provides validation, type conversion, and more for command-line interfaces.
 description_source: https://rubygems.org/api/v1/gems/highline.json
-latest_known_version: 3.1.2
+latest_known_version: 3.1.4
 latest_known_version_source: https://rubygems.org/api/v1/gems/highline.json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-26
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

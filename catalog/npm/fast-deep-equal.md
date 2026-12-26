@@ -2,9 +2,9 @@
 schema_version: 3
 description: Fast deep equal.
 description_source: https://registry.npmjs.org/fast-deep-equal/latest
-latest_known_version: 3.1.3
+latest_known_version: 3.1.5
 latest_known_version_source: https://registry.npmjs.org/fast-deep-equal/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-26
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

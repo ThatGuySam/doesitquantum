@@ -2,9 +2,9 @@
 schema_version: 3
 description: This crate provides Rust token and syntax types for libraries that work with procedural macros.
 description_source: https://crates.io/api/v1/crates/proc-macro2
-latest_known_version: 1.0.107
-latest_known_version_source: https://crates.io/api/v1/crates/proc-macro2
-latest_known_version_checked: 2026-12-04
+latest_known_version: 1.0.109
+latest_known_version_source: https://index.crates.io/pr/oc/proc-macro2
+latest_known_version_checked: 2026-12-26
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

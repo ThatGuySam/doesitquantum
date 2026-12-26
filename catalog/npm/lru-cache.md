@@ -2,9 +2,9 @@
 schema_version: 3
 description: A cache object that deletes the least-recently-used items.
 description_source: https://registry.npmjs.org/lru-cache/latest
-latest_known_version: 11.6.6
+latest_known_version: 11.6.8
 latest_known_version_source: https://registry.npmjs.org/lru-cache/latest
-latest_known_version_checked: 2026-12-22
+latest_known_version_checked: 2026-12-26
 status_changed: 2026-12-03
 applicability:
   value: not-applicable
