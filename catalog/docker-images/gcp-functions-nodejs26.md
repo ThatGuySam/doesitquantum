@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: Google Cloud Cloud Run functions nodejs26. Google's default stack for this selected function runtime. Default post-quantum TLS is undetermined for the workload.
-last_verified: 2026-12-10
+last_verified: 2026-12-26
 confidence: unverified
 upstream_url: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
 dependencies:
@@ -56,6 +56,8 @@ dependencies:
 Google Cloud Cloud Run functions nodejs26. Google's default stack for this selected function runtime. Default post-quantum TLS is undetermined for the workload.
 
 Image or stack `google-24/nodejs26`. Node normally bundles OpenSSL. The exact bundled revision depends on the Node binary. Managed runtime security updates are enabled by default for Cloud Run functions and services using this base-image path. Google also documents manual policies and source deploy flags. Runtime major upgrades require a new selection.
+
+The [Node.js 26 TLS guide](https://nodejs.org/docs/latest-v26.x/api/tls.html) lists `X25519MLKEM768` as an example for `ecdhCurve`. In TLS 1.3 this option controls which groups the application offers or accepts. The example leaves the managed image’s default unconfirmed (accessed 2026-12-26).
 
 Base OS. Ubuntu 24.04.
 
