@@ -21,6 +21,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-26 | [drb](catalog/rubygems/drb.md) | Signatures | ❓ → 🔶 | DRb documents how to configure an ML-DSA certificate and private key. |
 | 2026-12-22 | [jwt](catalog/rubygems/jwt.md) | Signatures | ❌ → 🔶 | JWT 3.5.0 adds optional ML-DSA signing and verification with OpenSSL 3.5&#43; and the openssl gem 3.0&#43;. |
 | 2026-12-13 | [Chromium browser networking](catalog/tool/chromium.md) | Signatures | ❓ → 🔶 | Chromium 159 accepts ML-DSA signature schemes from servers; use needs a privately installed trust a… |
 | 2026-12-13 | [Chromium browser networking](catalog/tool/chromium.md) | Key exchange | ❓ → ✅ | Chromium&#39;s pinned source lists X25519MLKEM768 first in its default TLS groups; the ML-KEM group is … |
@@ -35,7 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-12 | [I2P &#40;Java router&#41;](catalog/tool/i2p.md) | Signatures | ❓ → ❌ | Signatures: unknown to not-pq. The I2P low-level specification identifies Ed25519 as the default ro… |
 | 2026-12-12 | [Git &#40;HTTPS transport&#41;](catalog/tool/git.md) | Signatures | ❓ → 🔶 | Signatures: unknown to pq-opt-in. Git HTTPS can use OpenSSL 3.5 or newer through a compatible libcu… |
 | 2026-12-12 | [Git &#40;HTTPS transport&#41;](catalog/tool/git.md) | Key exchange | ❓ → 🔶 | Key exchange: unknown to pq-opt-in. Git HTTPS can use a libcurl build backed by OpenSSL 3.5 or newe… |
-| 2026-12-12 | [Ente Photos &#40;album casting&#41;](catalog/tool/ente-cast.md) | Signatures | ❓ → ➖ | Signatures: unknown to not-applicable. The Cast pairing flow coordinates via a PIN and opens a seal… |
 
 <!-- END GENERATED: recent -->
 
@@ -130,7 +130,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [github.com/go-sql-driver/mysql](catalog/go/github.com/go-sql-driver/mysql.md) | ❌ | ❌ | ❓ | The driver uses RSA-OAEP for RSA password wrapping. Go hand… |
 | [ring](catalog/crates/ring.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [reqwest](catalog/crates/reqwest.md) | 🟠 | 🟠 | ❓ | Check rustls or native-tls depending on version and feature… |
-| [drb](catalog/rubygems/drb.md) | 🔶 | 🔶 | ❓ | Distributed Ruby objects over TCP/UNIX sockets, with drb/ss… |
+| [drb](catalog/rubygems/drb.md) | 🔶 | 🔶 | 🔶 | With drb/ssl enabled, two OpenSSL 3.5 or later peers use hy… |
 | [google-api-core](catalog/pypi/google-api-core.md) | 🟠 | 🟠 | ❓ | The documented interface implements a network client, netwo… |
 | [werkzeug](catalog/pypi/werkzeug.md) | ❓ | ❓ | ❓ | The development server listens for HTTP requests and suppor… |
 | [uvloop](catalog/pypi/uvloop.md) | ❓ | ❓ | ❓ | The event loop implements TCP and UDP transports using libu… |
@@ -522,7 +522,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [fastrand](catalog/crates/fastrand.md) | ➖ | ➖ | ➖ | The crate produces pseudorandom values for local callers. |
 | [rake](catalog/rubygems/rake.md) | ➖ | ➖ | ➖ | This tool helps compile or package software during a build. |
 | [golang.org/x/time](catalog/go/golang.org/x/time.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [drb](catalog/rubygems/drb.md) | 🔶 | 🔶 | ❓ | Distributed Ruby objects over TCP/UNIX sockets, with drb/ss… |
+| [drb](catalog/rubygems/drb.md) | 🔶 | 🔶 | 🔶 | With drb/ssl enabled, two OpenSSL 3.5 or later peers use hy… |
 | [h11](catalog/pypi/h11.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [futures-core](catalog/crates/futures-core.md) | ➖ | ➖ | ➖ | The crate defines core future and stream interfaces. |
 | [parking&#95;lot](catalog/crates/parking_lot.md) | ➖ | ➖ | ➖ | The crate provides in-process synchronization primitives. |

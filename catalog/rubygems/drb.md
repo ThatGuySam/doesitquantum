@@ -23,10 +23,15 @@ key_exchange:
   status: pq-opt-in
   since_version: '2.3.0'
   algorithm: X25519MLKEM768
-  note: The drb/ssl example configures X25519MLKEM768 through a supplied OpenSSL context. The OpenSSL build must support the group.
+  note: With drb/ssl enabled, peers using OpenSSL 3.5 or later both get hybrid exchange by default. A custom SSLContext can set the groups.
   requires:
     - setting
   sources:
+    - url: https://raw.githubusercontent.com/ruby/drb/v2.3.2/lib/drb/ssl.rb
+      title: DRb 2.3.2 hybrid key exchange defaults
+      published: null
+      accessed: '2026-12-26'
+      quote: "If both sides use OpenSSL 3.5 or later, a hybrid PQC key exchange such\n  # as X25519MLKEM768 is used by default."
     - url: https://raw.githubusercontent.com/ruby/drb/v2.3.0/lib/drb/ssl.rb
       title: DRb 2.3.0 SSL context configuration example
       published: null
@@ -38,16 +43,23 @@ key_exchange:
       accessed: '2026-12-10'
       quote: 'Added support for :SSLContext config option to use OpenSSL::SSL::SSLContext as-is.'
 signatures:
-  status: unknown
+  status: pq-opt-in
   since_version: null
-  algorithm: null
-  note: ""
-  sources: []
-summary: Distributed Ruby objects over TCP/UNIX sockets, with drb/ssl using Ruby's openssl.
-last_verified: 2026-12-10
+  algorithm: ML-DSA
+  note: Configure an ML-DSA certificate and its private key with SSLCertificate and SSLPrivateKey.
+  requires:
+    - setting
+  sources:
+    - url: https://raw.githubusercontent.com/ruby/drb/v2.3.2/lib/drb/ssl.rb
+      title: DRb 2.3.2 ML-DSA certificate configuration
+      published: null
+      accessed: '2026-12-26'
+      quote: "You can use a PQC certificate\n  # such as ML-DSA by the :SSLCertificate and :SSLPrivateKey config\n  # options."
+summary: With drb/ssl enabled, two OpenSSL 3.5 or later peers use hybrid key exchange by default. ML-DSA certificates require setup.
+last_verified: 2026-12-26
 confidence: primary
 upstream_url: https://github.com/ruby/drb
 dependencies: []
 ---
 
-Distributed Ruby objects over TCP/UNIX sockets, with drb/ssl using Ruby's openssl.
+With drb/ssl enabled, two OpenSSL 3.5 or later peers use hybrid key exchange by default. ML-DSA certificates require setup.
