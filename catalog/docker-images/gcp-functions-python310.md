@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: Google Cloud Cloud Run functions python310. Google's default stack for this selected function runtime. Default post-quantum TLS is undetermined for the workload.
-last_verified: 2026-12-10
+last_verified: 2026-12-26
 confidence: unverified
 upstream_url: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
 dependencies:
@@ -56,6 +56,8 @@ dependencies:
 Google Cloud Cloud Run functions python310. Google's default stack for this selected function runtime. Default post-quantum TLS is undetermined for the workload.
 
 Image or stack `google-22/python310`. Python ssl uses OpenSSL. The package table alone leaves the managed binary's linkage and loaded version unverified. Managed runtime security updates are enabled by default for Cloud Run functions and services using this base-image path. Google also documents manual policies and source deploy flags. Runtime major upgrades require a new selection.
+
+Google’s [runtime schedule](https://docs.cloud.google.com/run/docs/runtimes/function-runtimes) lists 2026-10-04 for Python 3.10 deprecation and “2027-04-04” for decommissioning (accessed 2026-12-26).
 
 Base OS. Ubuntu 22.04.
 
