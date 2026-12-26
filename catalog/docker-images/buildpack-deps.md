@@ -2,9 +2,9 @@
 schema_version: 3
 description: null
 description_source: null
-latest_known_version: latest@sha256:418d00adcc0e5ec7b817bf01ce5f1395e38699d13276b22a09f1f704c17ba7bb
+latest_known_version: latest@sha256:12b4d0a69e0002629fb1cafcbee44d46724901150c1c48730c80a7c3fc301032
 latest_known_version_source: https://hub.docker.com/v2/repositories/library/buildpack-deps/tags/latest
-latest_known_version_checked: 2026-12-18
+latest_known_version_checked: 2026-12-26
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: Post-quantum TLS for the default Linux/amd64 image has not been verified.
-last_verified: 2026-12-18
+last_verified: 2026-12-26
 confidence: unverified
 upstream_url: https://hub.docker.com/_/buildpack-deps
 dependencies:
@@ -49,8 +49,8 @@ statements:
     publisher: Docker Hub
     kind: status
     published: null
-    accessed: 2026-12-18
-    quote: "\"architecture\":\"amd64\",\"features\":\"\",\"variant\":null,\"digest\":\"sha256:418d00adcc0e5ec7b817bf01ce5f1395e38699d13276b22a09f1f704c17ba7bb\",\"os\":\"linux\""
+    accessed: 2026-12-26
+    quote: "\"architecture\":\"amd64\",\"features\":\"\",\"variant\":null,\"digest\":\"sha256:12b4d0a69e0002629fb1cafcbee44d46724901150c1c48730c80a7c3fc301032\",\"os\":\"linux\""
 ---
 
 Post-quantum TLS for the default Linux/amd64 image has not been verified.
@@ -59,4 +59,4 @@ The distribution image or shell supplies a root filesystem or tools. Installed a
 
 ## Official statements
 
-- [Linux/amd64 digest for buildpack-deps latest](<https://hub.docker.com/v2/repositories/library/buildpack-deps/tags/latest>) · read 2026-12-18
+- [Linux/amd64 digest for buildpack-deps latest](<https://hub.docker.com/v2/repositories/library/buildpack-deps/tags/latest>) · read 2026-12-26

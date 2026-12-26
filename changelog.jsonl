@@ -5485,3 +5485,4 @@
 {"date":"2026-12-26","type":"corrected","ecosystem":"go","id":"google.golang.org/genproto/googleapis/api","summary":"Record v0.0.0-20261221170044-6871568f69e5 and its module requirements.","source":"https://proxy.golang.org/google.golang.org/genproto/googleapis/api/@latest"}
 {"date":"2026-12-26","type":"corrected","ecosystem":"go","id":"google.golang.org/genproto","summary":"Record v0.0.0-20261221170044-6871568f69e5 and its module requirements.","source":"https://proxy.golang.org/google.golang.org/genproto/@latest"}
 {"date":"2026-12-26","type":"corrected","ecosystem":"docker-images","id":"debian","summary":"Refresh the Linux/amd64 digest for latest.","source":"https://hub.docker.com/v2/repositories/library/debian/tags/latest"}
+{"date":"2026-12-26","type":"corrected","ecosystem":"docker-images","id":"buildpack-deps","summary":"Refresh the Linux/amd64 digest for latest.","source":"https://hub.docker.com/v2/repositories/library/buildpack-deps/tags/latest"}
