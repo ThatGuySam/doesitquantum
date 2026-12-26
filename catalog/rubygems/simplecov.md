@@ -12,7 +12,12 @@ applicability:
   reason: The documented operation does not open network connections or use public keys.
 aliases: []
 registry: rubygems/simplecov
-dependencies: []
+dependencies:
+  - target: rubygems/prism
+    constraint: ">= 1.5, < 3"
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/simplecov/versions/1.4.0.json
+    basis: declared
 id: "simplecov"
 name: "simplecov"
 kind: "package"

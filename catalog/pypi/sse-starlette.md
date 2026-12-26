@@ -39,52 +39,52 @@ dependencies:
   - target: pypi/aiosqlite
     constraint: '>=0.21.0; extra == "examples-db"'
     usage: possible
-    source: https://pypi.org/pypi/sse-starlette/4.0.1/json
+    source: https://pypi.org/pypi/sse-starlette/4.0.2/json
     basis: declared
   - target: pypi/anyio
     constraint: ">=4.7.0"
     usage: runtime
-    source: https://pypi.org/pypi/sse-starlette/4.0.1/json
+    source: https://pypi.org/pypi/sse-starlette/4.0.2/json
     basis: declared
   - target: pypi/daphne
     constraint: '>=4.2.0; extra == "daphne"'
     usage: possible
-    source: https://pypi.org/pypi/sse-starlette/4.0.1/json
+    source: https://pypi.org/pypi/sse-starlette/4.0.2/json
     basis: declared
   - target: pypi/fastapi
     constraint: '>=0.115.12; extra == "examples"'
     usage: possible
-    source: https://pypi.org/pypi/sse-starlette/4.0.1/json
+    source: https://pypi.org/pypi/sse-starlette/4.0.2/json
     basis: declared
   - target: pypi/granian
     constraint: '>=2.3.1; extra == "granian"'
     usage: possible
-    source: https://pypi.org/pypi/sse-starlette/4.0.1/json
+    source: https://pypi.org/pypi/sse-starlette/4.0.2/json
     basis: declared
   - target: pypi/pydantic
     constraint: '>=2; extra == "examples"'
     usage: possible
-    source: https://pypi.org/pypi/sse-starlette/4.0.1/json
+    source: https://pypi.org/pypi/sse-starlette/4.0.2/json
     basis: declared
   - target: pypi/sqlalchemy
     constraint: '[asyncio]>=2.0.41; extra == "examples-db"'
     usage: possible
-    source: https://pypi.org/pypi/sse-starlette/4.0.1/json
+    source: https://pypi.org/pypi/sse-starlette/4.0.2/json
     basis: declared
   - target: pypi/starlette
     constraint: ">=0.49.1"
     usage: runtime
-    source: https://pypi.org/pypi/sse-starlette/4.0.1/json
+    source: https://pypi.org/pypi/sse-starlette/4.0.2/json
     basis: declared
   - target: pypi/uvicorn
     constraint: '>=0.34.0; extra == "examples"'
     usage: possible
-    source: https://pypi.org/pypi/sse-starlette/4.0.1/json
+    source: https://pypi.org/pypi/sse-starlette/4.0.2/json
     basis: declared
   - target: pypi/uvicorn
     constraint: '>=0.34.0; extra == "uvicorn"'
     usage: possible
-    source: https://pypi.org/pypi/sse-starlette/4.0.1/json
+    source: https://pypi.org/pypi/sse-starlette/4.0.2/json
     basis: declared
 ---
 

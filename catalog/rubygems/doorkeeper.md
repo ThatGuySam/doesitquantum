@@ -16,7 +16,7 @@ dependencies:
   - target: rubygems/railties
     constraint: ">= 5"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/doorkeeper/versions/5.9.10.json
+    source: https://rubygems.org/api/v2/rubygems/doorkeeper/versions/6.0.0.json
     basis: declared
 id: "doorkeeper"
 name: "doorkeeper"

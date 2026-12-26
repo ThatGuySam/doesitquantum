@@ -142,19 +142,19 @@ scopes:
           note: Verify whether the proxy leg uses HTTPS and which Node TLS options it consumes.
 dependencies:
   - target: npm/agent-base
-    constraint: 9.0.0
+    constraint: 9.0.1
     usage: runtime
-    source: https://registry.npmjs.org/https-proxy-agent/9.1.0
+    source: https://registry.npmjs.org/https-proxy-agent/9.1.1
     basis: declared
   - target: npm/debug
     constraint: ^4.3.4
     usage: runtime
-    source: https://registry.npmjs.org/https-proxy-agent/9.1.0
+    source: https://registry.npmjs.org/https-proxy-agent/9.1.1
     basis: declared
   - target: npm/proxy-agent-negotiate
-    constraint: 1.1.0
+    constraint: 1.1.1
     usage: runtime
-    source: https://registry.npmjs.org/https-proxy-agent/9.1.0
+    source: https://registry.npmjs.org/https-proxy-agent/9.1.1
     basis: declared
 ---
 

@@ -16,7 +16,7 @@ dependencies:
   - target: pypi/click
     constraint: '>=5.0; extra == "cli"'
     usage: possible
-    source: https://pypi.org/pypi/python-dotenv/1.2.4/json
+    source: https://pypi.org/pypi/python-dotenv/1.2.5/json
     basis: declared
 id: "python-dotenv"
 name: "python-dotenv"

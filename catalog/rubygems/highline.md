@@ -39,7 +39,7 @@ dependencies:
   - target: rubygems/reline
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/highline/versions/3.1.2.json
+    source: https://rubygems.org/api/v2/rubygems/highline/versions/3.1.4.json
     basis: declared
 ---
 

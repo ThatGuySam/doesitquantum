@@ -16,22 +16,22 @@ dependencies:
   - target: go/github.com/google/go-cmp
     constraint: v0.7.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/gomega/@v/v1.47.4.mod
+    source: https://proxy.golang.org/github.com/onsi/gomega/@v/v1.47.5.mod
     basis: declared
   - target: go/go.yaml.in/yaml/v3
     constraint: v3.0.6
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/gomega/@v/v1.47.4.mod
+    source: https://proxy.golang.org/github.com/onsi/gomega/@v/v1.47.5.mod
     basis: declared
   - target: go/golang.org/x/net
     constraint: v0.65.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/gomega/@v/v1.47.4.mod
+    source: https://proxy.golang.org/github.com/onsi/gomega/@v/v1.47.5.mod
     basis: declared
   - target: go/google.golang.org/protobuf
     constraint: v1.36.12
     usage: runtime
-    source: https://proxy.golang.org/github.com/onsi/gomega/@v/v1.47.4.mod
+    source: https://proxy.golang.org/github.com/onsi/gomega/@v/v1.47.5.mod
     basis: declared
 id: "github.com/onsi/gomega"
 name: "github.com/onsi/gomega"

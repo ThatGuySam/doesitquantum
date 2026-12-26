@@ -14,14 +14,14 @@ aliases: []
 registry: npm/minimatch
 dependencies:
   - target: npm/@isaacs/nonrecursive-glob-match
-    constraint: ^1.1.11
+    constraint: ^1.1.13
     usage: runtime
-    source: https://registry.npmjs.org/minimatch/11.0.23
+    source: https://registry.npmjs.org/minimatch/11.0.27
     basis: declared
   - target: npm/brace-expansion
     constraint: ^5.1.6
     usage: runtime
-    source: https://registry.npmjs.org/minimatch/11.0.23
+    source: https://registry.npmjs.org/minimatch/11.0.27
     basis: declared
 id: "minimatch"
 name: "minimatch"
