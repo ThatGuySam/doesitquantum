@@ -2,9 +2,9 @@
 schema_version: 3
 description: null
 description_source: null
-latest_known_version: latest@sha256:1c2fd3096624441883bc13fd646c376664b3ee8a990fde0f6246e567349512e9
+latest_known_version: latest@sha256:44d3090379a2b9c3035efbb6c4176fcd8f10c4ee8cb929b545126f6dc320b02f
 latest_known_version_source: https://hub.docker.com/v2/repositories/library/debian/tags/latest
-latest_known_version_checked: 2026-12-18
+latest_known_version_checked: 2026-12-26
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: Post-quantum TLS for the default Linux/amd64 image has not been verified.
-last_verified: 2026-12-18
+last_verified: 2026-12-26
 confidence: unverified
 upstream_url: https://hub.docker.com/_/debian
 dependencies:
@@ -49,14 +49,14 @@ statements:
     publisher: Docker Hub
     kind: status
     published: null
-    accessed: 2026-12-18
-    quote: "\"architecture\":\"amd64\",\"features\":\"\",\"variant\":null,\"digest\":\"sha256:1c2fd3096624441883bc13fd646c376664b3ee8a990fde0f6246e567349512e9\",\"os\":\"linux\""
+    accessed: 2026-12-26
+    quote: "\"architecture\":\"amd64\",\"features\":\"\",\"variant\":null,\"digest\":\"sha256:44d3090379a2b9c3035efbb6c4176fcd8f10c4ee8cb929b545126f6dc320b02f\",\"os\":\"linux\""
 ---
 
 Post-quantum TLS for the default Linux/amd64 image has not been verified.
 
-The distribution image or shell supplies a root filesystem or tools. Installed applications select their TLS backend. [Workload evidence](https://raw.githubusercontent.com/debuerreotype/docker-debian-artifacts/865e49bb5782df1fa4b4c4d8d474e3583b67bfda/trixie/oci/index.json). The [distribution package index](https://packages.debian.org/trixie/amd64/libssl3t64) lists `3.5.10-1~deb13u1`. The installed patch version needs a digest-matched package inventory.
+The distribution image or shell supplies a root filesystem or tools. Installed applications select their TLS backend. [Workload evidence](https://raw.githubusercontent.com/debuerreotype/docker-debian-artifacts/487d9833dca11a746bb161bf9c7d7277a17c41b3/trixie/oci/index.json). The [distribution package index](https://packages.debian.org/trixie/amd64/libssl3t64) lists `3.5.10-1~deb13u1`. The installed patch version needs a digest-matched package inventory.
 
 ## Official statements
 
-- [Linux/amd64 digest for debian latest](<https://hub.docker.com/v2/repositories/library/debian/tags/latest>) · read 2026-12-18
+- [Linux/amd64 digest for debian latest](<https://hub.docker.com/v2/repositories/library/debian/tags/latest>) · read 2026-12-26
