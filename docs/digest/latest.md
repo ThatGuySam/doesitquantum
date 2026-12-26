@@ -1,12 +1,16 @@
 # Does It Quantum daily digest
 
-UTC window 2026-12-24T11:33:35.000Z to 2026-12-25T11:33:35.000Z
+UTC window 2026-12-25T11:30:33.000Z to 2026-12-26T11:30:33.000Z
 
-Run health: versions.coverage (partial), dependencies.coverage (partial), observe (skipped), mail (skipped), observe.apply (skipped), discover.npm (partial), discover.winget (partial), discover.images (partial)
+Run health: discover.npm (partial), discover.winget (partial), discover.images (partial), versions.coverage (partial), dependencies.coverage (partial), signals.apply (skipped), observe (skipped), mail (skipped), observe.apply (skipped)
+
+## Status changes
+
+- [drb](https://doesitquantum.com/rubygems/drb/) · Signatures · unknown → pq-opt-in. DRb documents how to configure an ML-DSA certificate and private key. [Source](https://raw.githubusercontent.com/ruby/drb/v2.3.2/lib/drb/ssl.rb)
 
 ## Counts
 
-- 0 status changes · 3 new flags · 0 new entries · 12 version bumps · 23 corrections · 0 removals · 48 TLS observations
+- 1 status changes · 3 new flags · 0 new entries · 23 version bumps · 38 corrections · 0 removals · 48 TLS observations
 
 ## New flags
 
@@ -14,17 +18,17 @@ Run health: versions.coverage (partial), dependencies.coverage (partial), observ
 - [ssh-mldsa44-ed25519](https://doesitquantum.com/standard/ssh-mldsa44-ed25519/) · info · upgrade-candidate. ietf-drafts reports 04. [Source](https://datatracker.ietf.org/api/v1/doc/document/draft-ietf-sshm-composite-sigs/?format=json)
 - [ssh-mldsa87-p384](https://doesitquantum.com/standard/ssh-mldsa87-p384/) · info · upgrade-candidate. ietf-drafts reports 04. [Source](https://datatracker.ietf.org/api/v1/doc/document/draft-ietf-sshm-composite-sigs/?format=json)
 
-## Version bumps (12)
+## Version bumps (23)
 
-- [smallvec](https://doesitquantum.com/crates/smallvec/) · Record v2.0.0.
-- [rexml](https://doesitquantum.com/rubygems/rexml/) · Record v3.5.3.
-- [minimatch](https://doesitquantum.com/npm/minimatch/) · Record v11.0.23.
-- [net-ssh](https://doesitquantum.com/rubygems/net-ssh/) · Record v8.3.1.
-- [rpds-py](https://doesitquantum.com/pypi/rpds-py/) · Record v2026.12.2.
+- [proc-macro2](https://doesitquantum.com/crates/proc-macro2/) · Record v1.0.109.
+- [cc](https://doesitquantum.com/crates/cc/) · Record v1.16.0.
+- [python-dotenv](https://doesitquantum.com/pypi/python-dotenv/) · Record v1.2.5.
+- [minimatch](https://doesitquantum.com/npm/minimatch/) · Record v11.0.27.
+- [github.com/onsi/gomega](https://doesitquantum.com/go/github.com/onsi/gomega/) · Record v1.47.5.
 
 ## Corrections
 
-- 23 catalog corrections · [Changelog](https://github.com/ThatGuySam/doesitquantum/blob/main/changelog.jsonl)
+- 38 catalog corrections · [Changelog](https://github.com/ThatGuySam/doesitquantum/blob/main/changelog.jsonl)
 
 ## TLS observations (13 hostnames)
 
