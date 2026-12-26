@@ -5489,3 +5489,4 @@
 {"date":"2026-12-26","type":"corrected","ecosystem":"go","id":"github.com/aws/smithy-go","summary":"Align release and HTTP client citations with v1.32.1.","source":"https://proxy.golang.org/github.com/aws/smithy-go/@latest"}
 {"date":"2026-12-26","type":"corrected","ecosystem":"pypi","id":"s3transfer","summary":"Cite the botocore requirement in 0.19.5.","source":"https://pypi.org/pypi/s3transfer/0.19.5/json"}
 {"date":"2026-12-26","type":"corrected","ecosystem":"rubygems","id":"nokogiri","summary":"Cite the 1.19.8 source build recipe.","source":"https://raw.githubusercontent.com/sparklemotion/nokogiri/v1.19.8/ext/nokogiri/extconf.rb"}
+{"date":"2026-12-26","type":"corrected","ecosystem":"pypi","id":"execnet","summary":"Quote all three documented gateway types.","source":"https://raw.githubusercontent.com/pytest-dev/execnet/v2.1.2/src/execnet/multi.py"}

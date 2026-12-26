@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: Creates gateways to remote Python interpreters over sockets and ssh (via the external ssh binary).
-last_verified: 2026-12-10
+last_verified: 2026-12-26
 confidence: unverified
 dependencies:
   - target: pypi/hatch
@@ -60,8 +60,8 @@ scope_sources:
     url: https://raw.githubusercontent.com/pytest-dev/execnet/v2.1.2/src/execnet/multi.py
     title: execnet external SSH transport
     published: null
-    accessed: 2026-12-10
-    quote: "ssh "
+    accessed: 2026-12-26
+    quote: "Valid types: ``popen``, ``ssh=hostname``, ``socket=host:port``."
 scopes:
   - id: catalog-assessment
     label: Existing catalog assessment
