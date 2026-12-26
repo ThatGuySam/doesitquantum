@@ -8,10 +8,14 @@ on:
 permissions:
   contents: read
 
+# Each push to main checks only its own range, so it gets its own group. A later
+# documentation push must not cancel unfinished code or data checks.
 concurrency:
-  group: catalog-${{ github.ref }}
+  group: catalog-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: true
 
+# Both jobs always report. A missing base runs full checks and invalid
+# classifier output fails the step.
 jobs:
   validate:
     name: Catalog validation
@@ -24,6 +28,16 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Select documentation or full checks
+        id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          scope="$(node scripts/verify-scope.mjs --base "$BASE")"
+          case "$scope" in docs|full) ;; *) exit 1 ;; esac
+          echo "Running $scope checks."
+          echo "scope=$scope" >> "$GITHUB_OUTPUT"
+
       - name: Set up Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
@@ -31,9 +45,18 @@ jobs:
           no-cache: true
 
       - name: Install pinned dependencies
-        run: bun install --frozen-lockfile --ignore-scripts
+        run: |
+          test -s bun.lock
+          bun install --frozen-lockfile --ignore-scripts
+
+      - name: Check the catalog and generated documents
+        if: steps.scope.outputs.scope == 'docs'
+        env:
+          CATALOG_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: bun run readme:check
 
       - name: Install the socket tracer
+        if: steps.scope.outputs.scope != 'docs'
         run: |
           if ! command -v strace >/dev/null; then
             sudo apt-get update
@@ -41,6 +64,7 @@ jobs:
           fi
 
       - name: Validate the catalog, README, and CLI
+        if: steps.scope.outputs.scope != 'docs'
         env:
           CATALOG_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           REQUIRE_SOCKET_TRACE: "1"
@@ -57,15 +81,30 @@ jobs:
       - name: Check out the scanner
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          fetch-depth: 0
           persist-credentials: false
 
+      # Selected here too, so the scanner starts alongside catalog validation.
+      - name: Select documentation or full checks
+        id: scope
+        working-directory: .
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          scope="$(node scripts/verify-scope.mjs --base "$BASE")"
+          case "$scope" in docs|full) ;; *) exit 1 ;; esac
+          echo "Running $scope checks."
+          echo "scope=$scope" >> "$GITHUB_OUTPUT"
+
       - name: Install the pinned Rust toolchain
+        if: steps.scope.outputs.scope != 'docs'
         run: |
           rustup toolchain install 1.99.1 --profile minimal --component clippy,rustfmt --target wasm32-unknown-unknown
           echo "RUSTUP_TOOLCHAIN=1.99.1" >> "$GITHUB_ENV"
           echo "SCANNER_PARITY_FIXTURES=$RUNNER_TEMP/diq-scanner-fixtures" >> "$GITHUB_ENV"
 
       - name: Install the socket tracer
+        if: steps.scope.outputs.scope != 'docs'
         run: |
           if ! command -v strace >/dev/null; then
             sudo apt-get update
@@ -73,6 +112,7 @@ jobs:
           fi
 
       - name: Build, test, and lint the scanner
+        if: steps.scope.outputs.scope != 'docs'
         env:
           REQUIRE_SOCKET_TRACE: "1"
         run: |
@@ -82,9 +122,11 @@ jobs:
           cargo clippy --locked -j 2 --all-targets -- -D warnings
 
       - name: Build the bounded Wasm scanner
+        if: steps.scope.outputs.scope != 'docs'
         run: bash scripts/build-web.sh
 
       - name: Verify JSON parity, cancellation, and no browser network traffic
+        if: steps.scope.outputs.scope != 'docs'
         run: |
           npm install --prefix "$RUNNER_TEMP/diq-scanner-browser" --no-package-lock --ignore-scripts --no-audit --no-fund playwright-core@1.58.2
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/diq-scanner-browser/node_modules/playwright-core/index.mjs"
