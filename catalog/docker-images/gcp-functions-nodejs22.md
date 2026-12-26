@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: Google Cloud Cloud Run functions nodejs22. Google's default stack for this selected function runtime. Default post-quantum TLS is undetermined for the workload.
-last_verified: 2026-12-10
+last_verified: 2026-12-26
 confidence: unverified
 upstream_url: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
 dependencies:
@@ -56,6 +56,8 @@ dependencies:
 Google Cloud Cloud Run functions nodejs22. Google's default stack for this selected function runtime. Default post-quantum TLS is undetermined for the workload.
 
 Image or stack `google-22/nodejs22`. Node normally bundles OpenSSL. The exact bundled revision depends on the Node binary. Managed runtime security updates are enabled by default for Cloud Run functions and services using this base-image path. Google also documents manual policies and source deploy flags. Runtime major upgrades require a new selection.
+
+Google’s [runtime schedule](https://docs.cloud.google.com/run/docs/runtimes/function-runtimes) lists 2027-04-30 for Node.js 22 deprecation and “2027-10-31” for decommissioning (accessed 2026-12-26).
 
 Base OS. Ubuntu 22.04.
 
