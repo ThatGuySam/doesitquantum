@@ -8,7 +8,7 @@
     "api.cloudflare.com": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-25",
+      "last_checked": "2026-12-26",
       "preference": "unconfirmed",
       "confirmed_since": null,
       "classical_since": null,
@@ -28,7 +28,7 @@
     "api.linear.app": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-25",
+      "last_checked": "2026-12-26",
       "preference": "unconfirmed",
       "confirmed_since": null,
       "classical_since": null,
@@ -48,7 +48,7 @@
     "art-aesthetic-computer.sfo3.cdn.digitaloceanspaces.com": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-25",
+      "last_checked": "2026-12-26",
       "preference": "unconfirmed",
       "confirmed_since": null,
       "classical_since": null,
@@ -151,7 +151,7 @@
     "kms.us-east-1.amazonaws.com": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-25",
+      "last_checked": "2026-12-26",
       "preference": "unconfirmed",
       "confirmed_since": null,
       "classical_since": null,
@@ -269,7 +269,7 @@
     "storage.googleapis.com": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-25",
+      "last_checked": "2026-12-26",
       "preference": "unconfirmed",
       "confirmed_since": null,
       "classical_since": null,
