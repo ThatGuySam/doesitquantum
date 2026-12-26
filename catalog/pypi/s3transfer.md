@@ -42,7 +42,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "An Amazon S3 Transfer Manager"
 summary: "Check botocore or AWS CRT for the effective algorithms."
-last_verified: "2026-12-18"
+last_verified: "2026-12-26"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -59,11 +59,11 @@ scope_sources:
     quote: An Amazon S3 Transfer Manager
     id: signatures-1
   - id: registry-1
-    url: https://pypi.org/pypi/s3transfer/0.19.4/json
-    title: s3transfer 0.19.4 registry dependency declaration
+    url: https://pypi.org/pypi/s3transfer/0.19.5/json
+    title: s3transfer 0.19.5 registry dependency declaration
     quote: botocore<2.0a.0,>=1.37.4
     published: null
-    accessed: '2026-12-18'
+    accessed: '2026-12-26'
 scopes:
   - id: tls
     label: S3 transfer API HTTPS
@@ -101,7 +101,7 @@ scopes:
         selection: selected
         evaluation:
           status: unresolved
-          note: The 0.19.4 registry record declares this package. Check the installed version and selected configuration for the named operation.
+          note: The 0.19.5 registry record declares this package. Check the installed version and selected configuration for the named operation.
 dependencies:
   - target: pypi/botocore
     constraint: <2.0a.0,>=1.37.4
