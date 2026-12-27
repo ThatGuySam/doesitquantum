@@ -9,7 +9,7 @@ status_changed: 2026-12-09
 applicability:
   value: applicable
   reason_code: dependency
-  reason: Deliverability checks perform DNS MX lookups through dnspython (plain DNS, no DNSSEC/TLS used).
+  reason: Deliverability checks ask the configured dnspython resolver for MX records.
 aliases: []
 registry: pypi/email-validator
 id: email-validator
@@ -23,17 +23,27 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "The deliverability check uses the supplied resolver or the dnspython default resolver."
+  sources:
+    - url: https://raw.githubusercontent.com/JoshData/python-email-validator/v2.4.0/email_validator/deliverability.py
+      title: email-validator 2.4.0 deliverability checks
+      published: null
+      accessed: 2026-12-27
+      quote: "response = dns_resolver.resolve(domain, \"MX\")"
+    - url: https://raw.githubusercontent.com/JoshData/python-email-validator/v2.4.0/email_validator/deliverability.py
+      title: email-validator 2.4.0 default resolver
+      published: null
+      accessed: 2026-12-27
+      quote: "dns_resolver = dns.resolver.get_default_resolver()"
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: ""
   sources: []
-summary: Deliverability checks perform DNS MX lookups through dnspython (plain DNS, no DNSSEC/TLS used).
-last_verified: 2026-12-09
-confidence: unverified
+summary: Deliverability checks ask the configured dnspython resolver for MX records.
+last_verified: 2026-12-27
+confidence: primary
 dependencies:
   - target: pypi/dnspython
     constraint: ">=2.0.0"
@@ -47,4 +57,4 @@ dependencies:
     basis: declared
 ---
 
-Deliverability checks perform DNS MX lookups through dnspython (plain DNS, no DNSSEC/TLS used).
+Deliverability checks ask the configured dnspython resolver for MX records.
