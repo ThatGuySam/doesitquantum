@@ -5550,3 +5550,4 @@
 {"date":"2026-12-27","type":"corrected","ecosystem":"pypi","id":"meson-python","summary":"Cite the Meson setup call in 0.22.1.","source":"https://raw.githubusercontent.com/mesonbuild/meson-python/0.22.1/mesonpy/__init__.py"}
 {"date":"2026-12-27","type":"corrected","ecosystem":"pypi","id":"email-validator","summary":"Scope the MX lookup to the selected resolver.","source":"https://raw.githubusercontent.com/JoshData/python-email-validator/v2.4.0/email_validator/deliverability.py"}
 {"date":"2026-12-27","type":"corrected","ecosystem":"pypi","id":"s3fs","summary":"Cite the aiobotocore session in s3fs 2026.9.0.","source":"https://raw.githubusercontent.com/fsspec/s3fs/2026.9.0/s3fs/core.py"}
+{"date":"2026-12-27","type":"corrected","ecosystem":"go","id":"go.etcd.io/etcd/client/v3","summary":"Show where the etcd client uses TLS credentials.","source":"https://raw.githubusercontent.com/etcd-io/etcd/v3.7.5/client/v3/client.go"}
