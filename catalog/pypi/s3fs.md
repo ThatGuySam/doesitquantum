@@ -9,7 +9,7 @@ status_changed: 2026-12-09
 applicability:
   value: applicable
   reason_code: dependency
-  reason: The manifest declares aiohttp, a networking dependency that can perform requests when used.
+  reason: When s3fs creates its own session, it uses aiobotocore.
 aliases: []
 registry: pypi/s3fs
 id: s3fs
@@ -23,17 +23,22 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "When s3fs creates its own session, it uses aiobotocore."
+  sources:
+    - url: https://raw.githubusercontent.com/fsspec/s3fs/2026.9.0/s3fs/core.py
+      title: s3fs 2026.9.0 session creation
+      published: null
+      accessed: 2026-12-27
+      quote: "self.session = aiobotocore.session.AioSession(**self.kwargs)"
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: ""
   sources: []
-summary: The manifest declares aiohttp, a networking dependency that can perform requests when used.
-last_verified: 2026-12-09
-confidence: unverified
+summary: When s3fs creates its own session, it uses aiobotocore.
+last_verified: 2026-12-27
+confidence: primary
 dependencies:
   - target: pypi/aiobotocore
     constraint: <4.0.0,>=2.19.0
@@ -52,4 +57,4 @@ dependencies:
     basis: declared
 ---
 
-The manifest declares aiohttp, a networking dependency that can perform requests when used.
+When s3fs creates its own session, it uses aiobotocore.
