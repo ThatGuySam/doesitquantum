@@ -5545,3 +5545,4 @@
 {"date":"2026-12-27","type":"corrected","ecosystem":"crates","id":"reqwest","summary":"Document the AWS-LC feature in reqwest 0.13.5.","source":"https://raw.githubusercontent.com/seanmonstar/reqwest/v0.13.5/Cargo.toml"}
 {"date":"2026-12-27","type":"corrected","ecosystem":"go","id":"net/http","summary":"Document Go TLS hybrid defaults and ML-DSA support.","source":"https://go.dev/doc/go1.26"}
 {"date":"2026-12-27","type":"corrected","ecosystem":"standard","id":"ffdhe","summary":"Record the NIST transition dates for finite-field DH.","source":"https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=11"}
+{"date":"2026-12-27","type":"corrected","ecosystem":"crates","id":"h2","summary":"Cite the caller’s role in establishing the connection.","source":"https://docs.rs/h2/0.4.21/h2/client/index.html"}
