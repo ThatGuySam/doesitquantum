@@ -37,9 +37,9 @@ confidence: unverified
 upstream_url: https://github.com/go-openapi/jsonpointer
 dependencies:
   - target: go/github.com/go-openapi/testify/v2
-    constraint: v2.8.1
+    constraint: v2.9.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/jsonpointer/@v/v1.0.4.mod
+    source: https://proxy.golang.org/github.com/go-openapi/jsonpointer/@v/v1.0.5.mod
     basis: declared
 ---
 

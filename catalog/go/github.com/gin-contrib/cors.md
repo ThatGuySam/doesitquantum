@@ -37,14 +37,14 @@ confidence: unverified
 upstream_url: https://github.com/gin-contrib/cors
 dependencies:
   - target: go/github.com/gin-gonic/gin
-    constraint: v1.12.0
+    constraint: v1.13.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/gin-contrib/cors/@v/v1.7.12.mod
+    source: https://proxy.golang.org/github.com/gin-contrib/cors/@v/v1.7.13.mod
     basis: declared
   - target: go/github.com/stretchr/testify
     constraint: v1.12.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/gin-contrib/cors/@v/v1.7.12.mod
+    source: https://proxy.golang.org/github.com/gin-contrib/cors/@v/v1.7.13.mod
     basis: declared
 ---
 

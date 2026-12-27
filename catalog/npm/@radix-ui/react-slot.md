@@ -39,22 +39,22 @@ dependencies:
   - target: npm/@radix-ui/react-compose-refs
     constraint: 1.1.7
     usage: runtime
-    source: https://registry.npmjs.org/%40radix-ui%2Freact-slot/1.5.5
+    source: https://registry.npmjs.org/%40radix-ui%2Freact-slot/1.5.6
     basis: declared
   - target: npm/@radix-ui/utils
-    constraint: 0.0.7
+    constraint: 0.0.8
     usage: runtime
-    source: https://registry.npmjs.org/%40radix-ui%2Freact-slot/1.5.5
+    source: https://registry.npmjs.org/%40radix-ui%2Freact-slot/1.5.6
     basis: declared
   - target: npm/@types/react
     constraint: "*"
     usage: possible
-    source: https://registry.npmjs.org/%40radix-ui%2Freact-slot/1.5.5
+    source: https://registry.npmjs.org/%40radix-ui%2Freact-slot/1.5.6
     basis: declared
   - target: npm/react
     constraint: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
     usage: possible
-    source: https://registry.npmjs.org/%40radix-ui%2Freact-slot/1.5.5
+    source: https://registry.npmjs.org/%40radix-ui%2Freact-slot/1.5.6
     basis: declared
 ---
 

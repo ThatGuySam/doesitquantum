@@ -159,12 +159,12 @@ dependencies:
   - target: pypi/pycryptodome-test-vectors
     constraint: ; extra == "test"
     usage: possible
-    source: https://pypi.org/pypi/pycryptodome/4.8.0/json
+    source: https://pypi.org/pypi/pycryptodome/4.8.1/json
     basis: declared
   - target: pypi/pytest
     constraint: ; extra == "test"
     usage: possible
-    source: https://pypi.org/pypi/pycryptodome/4.8.0/json
+    source: https://pypi.org/pypi/pycryptodome/4.8.1/json
     basis: declared
 ---
 

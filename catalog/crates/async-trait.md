@@ -79,7 +79,7 @@ dependencies:
     basis: declared
     phase: build
   - target: crates/trybuild
-    constraint: ^1.0.108
+    constraint: ^1.0.125
     usage: possible
     source: https://index.crates.io/as/yn/async-trait
     basis: declared
