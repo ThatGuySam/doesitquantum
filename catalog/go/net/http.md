@@ -22,7 +22,7 @@ uses_public_key_crypto: indirect
 key_exchange:
   status: unknown
   algorithm: null
-  note: The selected TLS configuration and peer determine the result.
+  note: Go 1.26 enabled SecP256r1MLKEM768 and SecP384r1MLKEM1024 by default in crypto/tls. The configuration and peer determine the negotiated group.
   since_version: null
   sources:
     - url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/net/http/transport.go
@@ -30,10 +30,15 @@ key_exchange:
       published: null
       accessed: 2026-12-10
       quote: tls.Client(plainConn, cfg)
+    - url: https://go.dev/doc/go1.26
+      title: Go 1.26 release notes on TLS defaults
+      published: null
+      accessed: 2026-12-27
+      quote: "The hybrid SecP256r1MLKEM768 and SecP384r1MLKEM1024 post-quantum key exchanges are now enabled by default."
 signatures:
   status: unknown
   algorithm: null
-  note: The selected TLS configuration and peer determine the result.
+  note: Go 1.27 supports ML-DSA signatures in TLS 1.3. The certificate and peer determine what is used.
   since_version: null
   sources:
     - url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/net/http/transport.go
@@ -41,8 +46,13 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: tls.Client(plainConn, cfg)
+    - url: https://go.dev/doc/go1.27
+      title: Go 1.27 release notes on TLS signatures
+      published: null
+      accessed: 2026-12-27
+      quote: "crypto/tls now supports ML-DSA signatures in TLS 1.3"
 summary: The Go standard library HTTP transport uses crypto/tls for HTTPS on the default TLS connection path.
-last_verified: 2026-12-10
+last_verified: 2026-12-27
 confidence: primary
 dependencies:
   - target: go/crypto/tls
