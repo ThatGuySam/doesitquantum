@@ -5540,3 +5540,4 @@
 {"date":"2026-12-27","type":"corrected","ecosystem":"crates","id":"wasmtime-wasi-http","summary":"Cite the 52.0.1 HTTPS sender and ring feature.","source":"https://raw.githubusercontent.com/bytecodealliance/wasmtime/v52.0.1/crates/wasi-http/src/default_send_request.rs"}
 {"date":"2026-12-27","type":"corrected","ecosystem":"pypi","id":"meson","summary":"Cite the 1.13.1 wrap downloader.","source":"https://raw.githubusercontent.com/mesonbuild/meson/1.13.1/mesonbuild/wrap/wrap.py"}
 {"date":"2026-12-27","type":"corrected","ecosystem":"tool","id":"tokio-rustls-ring","summary":"Align both ring feature citations with Tokio Rustls 0.26.6.","source":"https://raw.githubusercontent.com/rustls/tokio-rustls/v/0.26.6/Cargo.toml"}
+{"date":"2026-12-27","type":"corrected","ecosystem":"crates","id":"hyper-rustls","summary":"Refresh connector and registry evidence for 0.27.11.","source":"https://docs.rs/hyper-rustls/0.27.11/hyper_rustls/"}

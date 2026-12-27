@@ -47,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "aws-lc-rs = [\"rustls/aws_lc_rs\"]"
 summary: "Check rustls and its selected crypto provider for the effective algorithms."
-last_verified: "2026-12-19"
+last_verified: "2026-12-27"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -70,23 +70,23 @@ scope_sources:
     quote: aws-lc-rs = ["rustls/aws_lc_rs"]
     id: signatures-1
   - id: hyper-rustls-connector
-    url: https://docs.rs/hyper-rustls/0.27.10/hyper_rustls/
+    url: https://docs.rs/hyper-rustls/0.27.11/hyper_rustls/
     title: hyper-rustls HTTPS connector
     quote: A pure-Rust HTTPS connector for hyper, based on Rustls.
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-27'
   - id: registry-2
     url: https://index.crates.io/hy/pe/hyper-rustls
-    title: hyper-rustls 0.27.10 registry dependency declaration
+    title: hyper-rustls 0.27.11 registry dependency declaration
     quote: '"name":"rustls","req":"^0.23"'
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-27'
   - id: registry-3
     url: https://index.crates.io/hy/pe/hyper-rustls
-    title: hyper-rustls 0.27.10 registry dependency declaration
+    title: hyper-rustls 0.27.11 registry dependency declaration
     quote: '"name":"tokio-rustls","req":"^0.26"'
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-27'
 scopes:
   - id: tls
     label: hyper Rustls outbound HTTPS
@@ -132,7 +132,7 @@ scopes:
         selection: selected
         evaluation:
           status: unresolved
-          note: The 0.27.10 registry record declares this package. Check the installed version and selected configuration for the named operation.
+          note: The 0.27.11 registry record declares this package. Check the installed version and selected configuration for the named operation.
       - id: requirement-2
         role: client
         capability: key_exchange
@@ -147,7 +147,7 @@ scopes:
         selection: selected
         evaluation:
           status: unresolved
-          note: The 0.27.10 registry record declares this package. Check the installed version and selected configuration for the named operation.
+          note: The 0.27.11 registry record declares this package. Check the installed version and selected configuration for the named operation.
 dependencies:
   - target: crates/cfg-if
     constraint: ^1
