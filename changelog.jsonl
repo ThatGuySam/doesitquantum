@@ -5542,3 +5542,4 @@
 {"date":"2026-12-27","type":"corrected","ecosystem":"tool","id":"tokio-rustls-ring","summary":"Align both ring feature citations with Tokio Rustls 0.26.6.","source":"https://raw.githubusercontent.com/rustls/tokio-rustls/v/0.26.6/Cargo.toml"}
 {"date":"2026-12-27","type":"corrected","ecosystem":"crates","id":"hyper-rustls","summary":"Refresh connector and registry evidence for 0.27.11.","source":"https://docs.rs/hyper-rustls/0.27.11/hyper_rustls/"}
 {"date":"2026-12-27","type":"corrected","ecosystem":"crates","id":"hyper","summary":"Cite the 0.27.11 HTTPS connector for hyper.","source":"https://docs.rs/hyper-rustls/0.27.11/hyper_rustls/"}
+{"date":"2026-12-27","type":"corrected","ecosystem":"crates","id":"reqwest","summary":"Document the AWS-LC feature in reqwest 0.13.5.","source":"https://raw.githubusercontent.com/seanmonstar/reqwest/v0.13.5/Cargo.toml"}

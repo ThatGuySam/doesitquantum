@@ -23,13 +23,18 @@ key_exchange:
   status: "needs-info"
   since_version: null
   algorithm: null
-  note: "Reqwest 0.13.5 defaults to Rustls. The resolved feature set and TLS provider determine whether the hybrid is preferred."
+  note: "Reqwest 0.13.5 defaults to Rustls. Its rustls feature enables AWS-LC and rustls-platform-verifier. The resolved feature set and TLS provider determine whether the hybrid is preferred."
   sources:
     - url: "https://docs.rs/reqwest/0.13.5/reqwest/tls/"
       title: "reqwest 0.13.5 TLS documentation"
       published: null
       accessed: "2026-12-03"
       quote: "uses rustls"
+    - url: https://raw.githubusercontent.com/seanmonstar/reqwest/v0.13.5/Cargo.toml
+      title: reqwest 0.13.5 TLS feature definitions
+      published: null
+      accessed: 2026-12-27
+      quote: "rustls = [\"__rustls-aws-lc-rs\", \"dep:rustls-platform-verifier\", \"__rustls\"]"
 signatures:
   status: "unknown"
   since_version: null
@@ -42,7 +47,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "rustls"
 summary: "Check rustls or native-tls depending on version and features for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-27"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -70,6 +75,12 @@ scope_sources:
     quote: '"name":"native-tls-crate","req":"^0.2.16"'
     published: null
     accessed: '2026-12-03'
+  - id: reqwest-features
+    url: https://raw.githubusercontent.com/seanmonstar/reqwest/v0.13.5/Cargo.toml
+    title: reqwest 0.13.5 TLS feature definitions
+    published: null
+    accessed: '2026-12-27'
+    quote: 'rustls = ["__rustls-aws-lc-rs", "dep:rustls-platform-verifier", "__rustls"]'
 scopes:
   - id: tls
     label: Reqwest outbound HTTPS
@@ -88,12 +99,13 @@ scopes:
       - role: client
         capability: key_exchange
         status: needs-info
-        note: Reqwest 0.13.5 defaults to Rustls. The resolved feature set and TLS provider determine whether the hybrid is preferred.
+        note: Reqwest 0.13.5 defaults to Rustls. Its rustls feature enables AWS-LC and rustls-platform-verifier. The resolved feature set and TLS provider determine whether the hybrid is preferred.
         basis: primary
         since_version: null
         algorithm: null
         source_refs:
           - key-exchange-1
+          - reqwest-features
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
