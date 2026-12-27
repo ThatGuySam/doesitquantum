@@ -2,9 +2,9 @@
 schema_version: 3
 description: Code coverage measurement for Python.
 description_source: https://pypi.org/pypi/coverage/json
-latest_known_version: 7.18.0
+latest_known_version: 7.18.1
 latest_known_version_source: https://pypi.org/pypi/coverage/json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-27
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

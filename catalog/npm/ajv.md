@@ -2,9 +2,9 @@
 schema_version: 3
 description: Another JSON Schema Validator.
 description_source: https://registry.npmjs.org/ajv/latest
-latest_known_version: 8.20.0
+latest_known_version: 8.21.0
 latest_known_version_source: https://registry.npmjs.org/ajv/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-27
 status_changed: 2026-12-04
 applicability:
   value: not-applicable
