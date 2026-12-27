@@ -23,8 +23,13 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "The helper connects the SSL socket supplied by the caller."
+  sources:
+    - url: https://raw.githubusercontent.com/ruby/net-protocol/v0.4.0/lib/net/protocol.rb
+      title: net-protocol 0.4.0 socket helper
+      published: null
+      accessed: 2026-12-27
+      quote: "def ssl_socket_connect(s, timeout)"
 signatures:
   status: unknown
   since_version: null
@@ -32,8 +37,8 @@ signatures:
   note: ""
   sources: []
 summary: The package supplies shared socket I/O and TLS helpers to network clients.
-last_verified: 2026-12-18
-confidence: unverified
+last_verified: 2026-12-27
+confidence: primary
 upstream_url: https://github.com/ruby/net-protocol
 dependencies:
   - target: rubygems/timeout
