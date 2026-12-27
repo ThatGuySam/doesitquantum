@@ -5547,3 +5547,4 @@
 {"date":"2026-12-27","type":"corrected","ecosystem":"standard","id":"ffdhe","summary":"Record the NIST transition dates for finite-field DH.","source":"https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=11"}
 {"date":"2026-12-27","type":"corrected","ecosystem":"crates","id":"h2","summary":"Cite the caller’s role in establishing the connection.","source":"https://docs.rs/h2/0.4.21/h2/client/index.html"}
 {"date":"2026-12-27","type":"corrected","ecosystem":"rubygems","id":"net-protocol","summary":"Cite the TLS socket helper in net-protocol 0.4.0.","source":"https://raw.githubusercontent.com/ruby/net-protocol/v0.4.0/lib/net/protocol.rb"}
+{"date":"2026-12-27","type":"corrected","ecosystem":"pypi","id":"meson-python","summary":"Cite the Meson setup call in 0.22.1.","source":"https://raw.githubusercontent.com/mesonbuild/meson-python/0.22.1/mesonpy/__init__.py"}

@@ -31,6 +31,11 @@ key_exchange:
       published: null
       accessed: 2026-12-10
       quote: meson>=1.2.3
+    - url: https://raw.githubusercontent.com/mesonbuild/meson-python/0.22.1/mesonpy/__init__.py
+      title: meson-python 0.22.1 build configuration
+      published: null
+      accessed: 2026-12-27
+      quote: "self._run(self._meson + ['setup', *setup_args])"
 signatures:
   status: unknown
   since_version: null
@@ -43,7 +48,7 @@ signatures:
       accessed: 2026-12-10
       quote: meson>=1.2.3
 summary: The meson-python build backend invokes Meson to configure Python package builds.
-last_verified: 2026-12-11
+last_verified: 2026-12-27
 confidence: primary
 upstream_url: https://mesonbuild.com/meson-python/
 dependencies:
