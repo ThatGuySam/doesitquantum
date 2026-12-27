@@ -89,8 +89,8 @@ dependencies:
     basis: inferred
     phase: runtime
     usage: possible
-    constraint: Caller builds HTTPS requests using the hyper-rustls 0.27.10 connector
-    source: https://docs.rs/hyper-rustls/0.27.10/hyper_rustls/
+    constraint: Caller builds HTTPS requests using the hyper-rustls 0.27.11 connector
+    source: https://docs.rs/hyper-rustls/0.27.11/hyper_rustls/
   - target: crates/itoa
     constraint: ^1
     usage: possible
@@ -192,6 +192,11 @@ key_exchange:
       published: null
       accessed: 2026-12-04
       quote: A protective and efficient HTTP library for all.
+    - url: https://docs.rs/hyper-rustls/0.27.11/hyper_rustls/
+      title: hyper-rustls 0.27.11 HTTPS connector
+      published: null
+      accessed: 2026-12-27
+      quote: "A pure-Rust HTTPS connector for hyper, based on Rustls."
 signatures:
   status: "not-applicable"
   since_version: null
@@ -204,7 +209,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "A protective and efficient HTTP library for all."
 summary: "No public-key cryptography in the package’s documented role."
-last_verified: "2026-12-03"
+last_verified: "2026-12-27"
 confidence: "primary"
 ---
 
