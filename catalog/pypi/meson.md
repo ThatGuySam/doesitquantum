@@ -26,10 +26,10 @@ key_exchange:
   algorithm: null
   note: The selected build download transport and peer determine negotiation.
   sources:
-    - url: https://raw.githubusercontent.com/mesonbuild/meson/1.12.1/mesonbuild/wrap/wrap.py
-      title: Meson 1.12.1 wrap download implementation
+    - url: https://raw.githubusercontent.com/mesonbuild/meson/1.13.1/mesonbuild/wrap/wrap.py
+      title: Meson 1.13.1 wrap download implementation
       published: null
-      accessed: 2026-12-10
+      accessed: 2026-12-27
       quote: urllib.request.urlopen(req, timeout=REQ_TIMEOUT, context=ssl_truststore())
 signatures:
   status: unknown
@@ -37,13 +37,13 @@ signatures:
   algorithm: null
   note: The selected build download transport and peer determine negotiation.
   sources:
-    - url: https://raw.githubusercontent.com/mesonbuild/meson/1.12.1/mesonbuild/wrap/wrap.py
-      title: Meson 1.12.1 wrap download implementation
+    - url: https://raw.githubusercontent.com/mesonbuild/meson/1.13.1/mesonbuild/wrap/wrap.py
+      title: Meson 1.13.1 wrap download implementation
       published: null
-      accessed: 2026-12-10
+      accessed: 2026-12-27
       quote: urllib.request.urlopen(req, timeout=REQ_TIMEOUT, context=ssl_truststore())
 summary: Meson can fetch source archives over HTTPS through Python during build configuration.
-last_verified: 2026-12-11
+last_verified: 2026-12-27
 confidence: primary
 upstream_url: https://mesonbuild.com/Wrap-dependency-system-manual.html
 dependencies:
@@ -71,7 +71,7 @@ dependencies:
     constraint: HTTPS wrap downloads using urllib with CPython TLS
     usage: possible
     phase: runtime
-    source: https://raw.githubusercontent.com/mesonbuild/meson/1.12.1/mesonbuild/wrap/wrap.py
+    source: https://raw.githubusercontent.com/mesonbuild/meson/1.13.1/mesonbuild/wrap/wrap.py
     basis: inferred
 ---
 
