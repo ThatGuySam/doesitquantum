@@ -5536,3 +5536,4 @@
 {"date":"2026-12-26","type":"corrected","ecosystem":"rubygems","id":"doorkeeper","summary":"Record declared dependencies for v6.0.0.","recorded_at":"2026-12-26T11:29:55.801Z","source":"https://rubygems.org/api/v2/rubygems/doorkeeper/versions/6.0.0.json"}
 {"date":"2026-12-26","type":"corrected","ecosystem":"rubygems","id":"highline","summary":"Record declared dependencies for v3.1.4.","recorded_at":"2026-12-26T11:29:55.801Z","source":"https://rubygems.org/api/v2/rubygems/highline/versions/3.1.4.json"}
 {"date":"2026-12-26","type":"corrected","ecosystem":"rubygems","id":"simplecov","summary":"Record declared dependencies for v1.4.0.","recorded_at":"2026-12-26T11:29:55.801Z","source":"https://rubygems.org/api/v2/rubygems/simplecov/versions/1.4.0.json"}
+{"date":"2026-12-27","type":"corrected","ecosystem":"rubygems","id":"nokogiri","summary":"Update Nokogiri to 1.20.0 and check its build recipe.","source":"https://rubygems.org/api/v1/gems/nokogiri.json"}

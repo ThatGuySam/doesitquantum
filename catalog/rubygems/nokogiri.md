@@ -2,9 +2,9 @@
 schema_version: 3
 description: Nokogiri parses and manipulates XML and HTML in Ruby.
 description_source: https://rubygems.org/api/v1/gems/nokogiri.json
-latest_known_version: 1.19.8
+latest_known_version: 1.20.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/nokogiri.json
-latest_known_version_checked: 2026-12-24
+latest_known_version_checked: 2026-12-27
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -17,18 +17,18 @@ dependencies:
   - target: rubygems/mini_portile2
     constraint: ~> 2.8.2
     usage: runtime
-    source: https://raw.githubusercontent.com/sparklemotion/nokogiri/v1.19.8/ext/nokogiri/extconf.rb
+    source: https://raw.githubusercontent.com/sparklemotion/nokogiri/v1.20.0/ext/nokogiri/extconf.rb
     basis: declared
     phase: build
   - target: rubygems/mini_portile2
     constraint: ~> 2.8.2
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/nokogiri/versions/1.19.8.json
+    source: https://rubygems.org/api/v2/rubygems/nokogiri/versions/1.20.0.json
     basis: declared
   - target: rubygems/racc
     constraint: ~> 1.4
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/nokogiri/versions/1.19.8.json
+    source: https://rubygems.org/api/v2/rubygems/nokogiri/versions/1.20.0.json
     basis: declared
 id: "nokogiri"
 name: "nokogiri"
@@ -43,11 +43,16 @@ key_exchange:
   algorithm: null
   note: This refers to the packaged-library recipe when the archive is absent. Precompiled native gems, system libraries and local archives use different paths.
   sources:
-    - url: https://raw.githubusercontent.com/sparklemotion/nokogiri/v1.19.8/ext/nokogiri/extconf.rb
-      title: nokogiri 1.19.8 network behavior
-      accessed: 2026-12-26
+    - url: https://raw.githubusercontent.com/sparklemotion/nokogiri/v1.20.0/ext/nokogiri/extconf.rb
+      title: nokogiri 1.20.0 network behavior
+      accessed: 2026-12-27
       published: null
       quote: chdir_for_build { recipe.cook }
+    - url: https://rubygems.org/api/v2/rubygems/nokogiri/versions/1.20.0.json
+      title: Nokogiri 1.20.0 on RubyGems
+      published: null
+      accessed: 2026-12-27
+      quote: "\"version\":\"1.20.0\""
 signatures:
   status: unknown
   since_version: null
@@ -55,7 +60,7 @@ signatures:
   note: Public-key authentication for this path has not been assessed.
   sources: []
 summary: A Nokogiri source build can fetch libxml2 and libxslt through MiniPortile when source archives are missing.
-last_verified: 2026-12-26
+last_verified: 2026-12-27
 confidence: "primary"
 ---
 
