@@ -41,8 +41,13 @@ signatures:
       published: null
       accessed: 2026-12-19
       quote: '"aws-crt":"^1.31.0"'
+    - url: https://raw.githubusercontent.com/aws/aws-sdk-js-v3/v3.1197.0/packages-internal/crt-loader/src/index.ts
+      title: "AWS SDK for JavaScript CRT loader 3.972.95 exports"
+      published: null
+      accessed: 2026-12-28
+      quote: "export * from \"aws-crt\";"
 summary: The SDK loader supplies the aws-crt package for native AWS Common Runtime signing.
-last_verified: 2026-12-19
+last_verified: 2026-12-28
 confidence: primary
 upstream_url: https://registry.npmjs.org/%40aws-sdk%2Fcrt-loader/3.972.95
 dependencies:
