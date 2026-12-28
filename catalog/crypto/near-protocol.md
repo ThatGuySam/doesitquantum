@@ -29,6 +29,7 @@ key_exchange:
   sources: []
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "nearcore 2.13.0"
   algorithm: "ML-DSA-65 (optional), Ed25519 and ECDSA (secp256k1)"
   note: "NEAR supports ML-DSA-65 access keys for transactions. The August 24, 2026 roadmap targets post-quantum consensus readiness by the end of 2027."
@@ -43,6 +44,11 @@ signatures:
       published: "2026-08-24"
       accessed: "2026-12-03"
       quote: "The Near One team currently expects a solution to be ready in 12 months, with post-quantum consensus ready by the end of 2027."
+    - url: "https://raw.githubusercontent.com/near/nearcore/2.15.1/test-loop-tests/src/tests/ml_dsa_access_key.rs"
+      title: "NEAR 2.15.1 access key registration test"
+      published: null
+      accessed: "2026-12-28"
+      quote: "AddKey for the ML-DSA-65 pubkey, signed with the account's ed25519 key."
 headline_scope: transaction-signing
 scope_sources:
   - url: https://github.com/near/nearcore/blob/master/CHANGELOG.md#2130
@@ -63,6 +69,12 @@ scope_sources:
     accessed: 2026-12-10
     quote: let mut writer = tokio::io::BufWriter::with_capacity(WRITE_BUFFER_CAPACITY, tcp_send);
     id: mainnet-transport-1
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/near/nearcore/2.15.1/test-loop-tests/src/tests/ml_dsa_access_key.rs"
+    title: "NEAR 2.15.1 access key registration test"
+    published: null
+    accessed: "2026-12-28"
+    quote: "AddKey for the ML-DSA-65 pubkey, signed with the account's ed25519 key."
 scopes:
   - id: transaction-signing
     label: NEAR optional ML-DSA transaction signing
@@ -86,6 +98,7 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

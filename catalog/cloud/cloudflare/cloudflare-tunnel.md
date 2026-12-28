@@ -2,9 +2,9 @@
 schema_version: 3
 description: Cloudflare Tunnel connects services to Cloudflare through an outbound connector.
 description_source: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/
-latest_known_version: 2026.12.0
+latest_known_version: 2026.12.2
 latest_known_version_source: https://api.github.com/repos/cloudflare/cloudflared/releases/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-28
 status_changed: 2026-12-09
 applicability:
   value: applicable
@@ -12,7 +12,7 @@ applicability:
   reason: The product has documented network or public-key operations.
 aliases: []
 id: "cloudflare-tunnel"
-name: "cloudflared QUIC tunnel"
+name: "Cloudflare Tunnel (cloudflared)"
 kind: "cloud-service"
 ecosystem: "cloud"
 vendor: "Cloudflare"
@@ -22,32 +22,50 @@ key_exchange:
   status: pq-default
   since_version: null
   algorithm: X25519MLKEM768
-  note: Default hybrid key agreement with classical fallback; --post-quantum forbids fallback. From cloudflared 2026.5.0 it covers both quic and http2; earlier versions support it only over quic.
+  note: Hybrid key agreement can fall back to classical groups unless --post-quantum is set. Both QUIC and HTTP/2 support it from cloudflared 2026.5.0. Earlier versions support it only over QUIC.
   sources:
-    - url: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/
-      title: Tunnel run parameters · Cloudflare One docs
+    - url: "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/e2d5f6ce237f3e89c06d3bf93b4a8620d82577f0/src/content/docs/tunnel/configuration/index.mdx"
+      title: "Cloudflare Tunnel configuration and fallback"
       published: null
-      accessed: 2026-12-09
-      quote: By default, Cloudflare Tunnel connections are encrypted using post-quantum cryptography (PQC) but will fall back to non-PQ if there are issues connecting.
+      accessed: "2026-12-28"
+      quote: "By default, `cloudflared` prefers X25519MLKEM768 and falls back to classical encryption if a connection issue occurs."
+    - url: "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/e2d5f6ce237f3e89c06d3bf93b4a8620d82577f0/src/content/partials/cloudflare-one/tunnel/run-parameters.mdx"
+      title: "Cloudflare Tunnel run parameters for QUIC and HTTP/2"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Starting in `cloudflared` version 2026.5.0, post-quantum key agreements are supported over both the `quic` and `http2`"
 signatures:
-  status: "not-pq"
-  since_version: null
-  algorithm: null
-  note: ""
+  status: pq-opt-in
+  since_version: "2026.12.2"
+  algorithm: ML-DSA-44
+  requires:
+    - flag
+    - preview
+  note: "In the beta, cloudflared verifies the Cloudflare endpoint with a private ML-DSA-44 CA. Enable --pq on every replica. Downloading the connector and fetching its trust anchor still rely on the public WebPKI."
   sources:
-    - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/"
-      title: "Post-quantum between Cloudflare and origin servers · Cloudflare SSL/TLS docs"
+    - url: "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/e2d5f6ce237f3e89c06d3bf93b4a8620d82577f0/src/content/changelog/tunnel/2026-12-17-pq-mldsa-certificates.mdx"
+      title: "Cloudflare Tunnel ML-DSA-44 beta announcement"
+      published: "2026-12-17"
+      accessed: "2026-12-28"
+      quote: "The flag activates [ML-DSA-44 certificate authentication](https://csrc.nist.gov/pubs/fips/204/final) and requires post-quantum key agreement without classical fallback."
+    - url: "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/e2d5f6ce237f3e89c06d3bf93b4a8620d82577f0/src/content/partials/cloudflare-one/tunnel/run-parameters.mdx"
+      title: "Cloudflare Tunnel authentication flag and minimum version"
       published: null
-      accessed: "2026-12-03"
-      quote: "Post-quantum signatures are not yet used for authentication on that path."
-summary: "PQ key agreement is the default over QUIC, and over HTTP/2 from cloudflared 2026.5.0. Set --post-quantum if classical fallback is unacceptable."
-last_verified: "2026-12-09"
+      accessed: "2026-12-28"
+      quote: "Starting with [`cloudflared` version 2026.12.2](https://github.com/cloudflare/cloudflared/releases/tag/2026.12.2), `--post-quantum` (or `--pq`) also activates [ML-DSA-44 certificate authentication]"
+    - url: "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/e2d5f6ce237f3e89c06d3bf93b4a8620d82577f0/src/content/docs/tunnel/configuration/index.mdx"
+      title: "Cloudflare Tunnel trust bootstrap and firewall requirements"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Downloading `cloudflared` and retrieving the [ML-DSA](https://csrc.nist.gov/pubs/fips/204/final) trust anchor at startup still use certificates from the [public WebPKI](https://blog.cloudflare.com/pq-ca-with-mtcs/)."
+summary: "Cloudflare Tunnel prefers hybrid key exchange over QUIC and, since 2026.5.0, HTTP/2. From cloudflared 2026.12.2, --pq enables ML-DSA-44 endpoint authentication in beta and blocks classical key exchange fallback."
+last_verified: "2026-12-28"
 confidence: "primary"
 responsibility: "shared"
 responsibility_note: "Cloudflare manages its endpoint. The customer runs cloudflared and can choose the tunnel protocol."
 effective: "QUIC; HTTP/2 from cloudflared 2026.5.0"
 console_url: "https://dash.cloudflare.com/?to=/:account/tunnels"
-how_to_check: "Check that cloudflared is 2026.5.0 or later if it may use HTTP/2, and whether the fallback setting permits classical key exchange."
+how_to_check: "Check every replica for cloudflared 2026.12.2 or later, --pq or TUNNEL_POST_QUANTUM=true, and outbound HTTPS access to api.cftunnel.com on port 443."
 docs_url: "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/"
 docs_title: "Tunnel run parameters · Cloudflare One docs"
 statements:
@@ -60,24 +78,36 @@ statements:
     quote: By default, Cloudflare Tunnel connections are encrypted using post-quantum cryptography (PQC) but will fall back to non-PQ if there are issues connecting.
 headline_scope: quic
 scope_sources:
-  - url: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/
-    title: Tunnel run parameters · Cloudflare One docs
+  - url: "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/e2d5f6ce237f3e89c06d3bf93b4a8620d82577f0/src/content/docs/tunnel/configuration/index.mdx"
+    title: "Cloudflare Tunnel configuration and fallback"
     published: null
-    accessed: 2026-12-09
-    quote: By default, Cloudflare Tunnel connections are encrypted using post-quantum cryptography (PQC) but will fall back to non-PQ if there are issues connecting.
-    id: key-exchange-1
-  - url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/
-    title: Post-quantum between Cloudflare and origin servers · Cloudflare SSL/TLS docs
+    accessed: "2026-12-28"
+    quote: "By default, `cloudflared` prefers X25519MLKEM768 and falls back to classical encryption if a connection issue occurs."
+    id: "key-exchange-1"
+  - url: "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/e2d5f6ce237f3e89c06d3bf93b4a8620d82577f0/src/content/changelog/tunnel/2026-12-17-pq-mldsa-certificates.mdx"
+    title: "Cloudflare Tunnel ML-DSA-44 beta announcement"
+    published: "2026-12-17"
+    accessed: "2026-12-28"
+    quote: "The flag activates [ML-DSA-44 certificate authentication](https://csrc.nist.gov/pubs/fips/204/final) and requires post-quantum key agreement without classical fallback."
+    id: "signatures-1"
+  - url: "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/e2d5f6ce237f3e89c06d3bf93b4a8620d82577f0/src/content/partials/cloudflare-one/tunnel/run-parameters.mdx"
+    title: "Cloudflare Tunnel authentication flag and minimum version"
     published: null
-    accessed: 2026-12-03
-    quote: Post-quantum signatures are not yet used for authentication on that path.
-    id: signatures-1
-  - id: http2-transport
-    url: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/#post-quantum
-    title: Tunnel run parameters · Cloudflare One docs
-    quote: Starting in cloudflared version 2026.5.0, post-quantum key agreements are supported over both the quic and http2 protocols
+    accessed: "2026-12-28"
+    quote: "Starting with [`cloudflared` version 2026.12.2](https://github.com/cloudflare/cloudflared/releases/tag/2026.12.2), `--post-quantum` (or `--pq`) also activates [ML-DSA-44 certificate authentication]"
+    id: "signatures-2"
+  - url: "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/e2d5f6ce237f3e89c06d3bf93b4a8620d82577f0/src/content/docs/tunnel/configuration/index.mdx"
+    title: "Cloudflare Tunnel trust bootstrap and firewall requirements"
     published: null
-    accessed: 2026-12-09
+    accessed: "2026-12-28"
+    quote: "Downloading `cloudflared` and retrieving the [ML-DSA](https://csrc.nist.gov/pubs/fips/204/final) trust anchor at startup still use certificates from the [public WebPKI](https://blog.cloudflare.com/pq-ca-with-mtcs/)."
+    id: "signatures-3"
+  - url: "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/e2d5f6ce237f3e89c06d3bf93b4a8620d82577f0/src/content/partials/cloudflare-one/tunnel/run-parameters.mdx"
+    title: "Cloudflare Tunnel run parameters for QUIC and HTTP/2"
+    published: null
+    accessed: "2026-12-28"
+    quote: "Starting in `cloudflared` version 2026.5.0, post-quantum key agreements are supported over both the `quic` and `http2`"
+    id: "http2-transport"
 scopes:
   - id: quic
     label: cloudflared to edge over QUIC
@@ -91,6 +121,9 @@ scopes:
     role_source_refs:
       - key-exchange-1
       - signatures-1
+      - signatures-2
+      - signatures-3
+      - http2-transport
     claims:
       - role: client
         capability: key_exchange
@@ -103,13 +136,15 @@ scopes:
           - key-exchange-1
       - role: client
         capability: signatures
-        status: not-pq
-        note: The cloudflared connector and Cloudflare edge on QUIC. The default can fall back to non-PQ; the post-quantum flag forbids that fallback.
+        status: pq-opt-in
+        note: "In the beta, cloudflared verifies the Cloudflare endpoint with a private ML-DSA-44 CA. Enable --pq on every replica. Downloading the connector and fetching its trust anchor still rely on the public WebPKI."
         basis: primary
-        since_version: null
-        algorithm: null
+        since_version: "2026.12.2"
+        algorithm: ML-DSA-44
         source_refs:
           - signatures-1
+          - signatures-2
+          - signatures-3
       - role: server
         capability: key_exchange
         status: pq-default
@@ -121,13 +156,15 @@ scopes:
           - key-exchange-1
       - role: server
         capability: signatures
-        status: not-pq
-        note: The cloudflared connector and Cloudflare edge on QUIC. The default can fall back to non-PQ; the post-quantum flag forbids that fallback.
+        status: pq-opt-in
+        note: "In the beta, cloudflared verifies the Cloudflare endpoint with a private ML-DSA-44 CA. Enable --pq on every replica. Downloading the connector and fetching its trust anchor still rely on the public WebPKI."
         basis: primary
-        since_version: null
-        algorithm: null
+        since_version: "2026.12.2"
+        algorithm: ML-DSA-44
         source_refs:
           - signatures-1
+          - signatures-2
+          - signatures-3
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -144,6 +181,8 @@ scopes:
     role_source_refs:
       - key-exchange-1
       - signatures-1
+      - signatures-2
+      - signatures-3
       - http2-transport
     claims:
       - role: client
@@ -164,13 +203,35 @@ scopes:
         algorithm: X25519MLKEM768
         source_refs:
           - http2-transport
+      - role: client
+        capability: signatures
+        status: pq-opt-in
+        note: "In the beta, cloudflared verifies the Cloudflare endpoint with a private ML-DSA-44 CA. Enable --pq on every replica. Downloading the connector and fetching its trust anchor still rely on the public WebPKI."
+        basis: primary
+        since_version: "2026.12.2"
+        algorithm: ML-DSA-44
+        source_refs:
+          - signatures-1
+          - signatures-2
+          - signatures-3
+      - role: server
+        capability: signatures
+        status: pq-opt-in
+        note: "In the beta, cloudflared verifies the Cloudflare endpoint with a private ML-DSA-44 CA. Enable --pq on every replica. Downloading the connector and fetching its trust anchor still rely on the public WebPKI."
+        basis: primary
+        since_version: "2026.12.2"
+        algorithm: ML-DSA-44
+        source_refs:
+          - signatures-1
+          - signatures-2
+          - signatures-3
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
 ---
 
-PQ key agreement is the default over QUIC, and over HTTP/2 from cloudflared 2026.5.0. Set --post-quantum if classical fallback is unacceptable.
+Cloudflare Tunnel prefers hybrid key exchange over QUIC and, since 2026.5.0, HTTP/2. From cloudflared 2026.12.2, --pq enables ML-DSA-44 endpoint authentication in beta and blocks classical key exchange fallback.
 
 ## Official statements
 

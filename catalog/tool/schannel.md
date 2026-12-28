@@ -83,6 +83,7 @@ key_exchange:
       quote: "mlkem1024 TLS 1.3"
 signatures:
   status: pq-opt-in
+  requires: [setting]
   since_version: null
   algorithm: ML-DSA
   note: Windows 11 defaults include TLS 1.2 suites with ECDSA and RSA authentication. The October 2026 security update adds PQ TLS authentication with a suitable ML-DSA certificate and compatible peers.
@@ -107,6 +108,11 @@ signatures:
       published: null
       accessed: 2026-12-13
       quote: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+    - url: "https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/766062c97d25b51ec8961b5ddae27ddef76bd827/WindowsServerDocs/identity/ad-cs/ml-dsa-overview.md"
+      title: "Microsoft AD CS guidance on TLS authentication"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Configure Web Server, User, and Computer templates to issue ML-DSA certificates that authenticate servers and clients by using post-quantum signatures."
 summary: "Check Windows servicing level and the supported-groups policy."
 last_verified: "2026-12-21"
 confidence: "primary"
@@ -153,6 +159,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: X.509 certificates using ML-DSA
     id: signatures-2
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/766062c97d25b51ec8961b5ddae27ddef76bd827/WindowsServerDocs/identity/ad-cs/ml-dsa-overview.md"
+    title: "Microsoft AD CS guidance on TLS authentication"
+    published: null
+    accessed: "2026-12-28"
+    quote: "Configure Web Server, User, and Computer templates to issue ML-DSA certificates that authenticate servers and clients by using post-quantum signatures."
 scopes:
   - id: tls
     label: Windows Schannel TLS 1.3
@@ -189,6 +201,7 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
       - role: server
         capability: key_exchange
         status: pq-opt-in
@@ -209,6 +222,7 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

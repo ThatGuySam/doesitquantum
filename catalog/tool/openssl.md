@@ -51,6 +51,7 @@ key_exchange:
       quote: "The DEFAULT list selects X25519MLKEM768"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "3.5.0"
   algorithm: "ML-DSA, SLH-DSA"
   note: "3.5 adds explicit signing with PQ keys, including ML-DSA for TLS authentication."
@@ -65,6 +66,16 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,"
+    - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/doc/man7/EVP_SIGNATURE-ML-DSA.pod"
+      title: "OpenSSL 3.5.0 ML-DSA-65 signing example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "EVP_SIGNATURE_fetch(NULL, \"ML-DSA-65\", NULL)"
+    - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/doc/man7/EVP_SIGNATURE-SLH-DSA.pod"
+      title: "OpenSSL 3.5.0 SLH-DSA-SHA2-128s signing example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "EVP_SIGNATURE_fetch(NULL, \"SLH-DSA-SHA2-128s\", NULL)"
 summary: OpenSSL 3.5+ offers hybrid ML-KEM TLS key exchange by default with compatible peers. ML-DSA TLS authentication needs matching keys, certificates and application support. Check active providers and group overrides.
 last_verified: "2026-12-09"
 confidence: "primary"

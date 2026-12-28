@@ -41,6 +41,7 @@ key_exchange:
       quote: "kDefaultGroups[] = { SSL_GROUP_X25519_MLKEM768,"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: null
   algorithm: "ML-DSA"
   note: "The library supplies the signature primitive."
@@ -50,6 +51,11 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "ML-DSA-44 | 1312 | 2560 | 2420"
+    - url: "https://raw.githubusercontent.com/aws/aws-lc/v5.15.0/include/openssl/evp.h"
+      title: "AWS-LC 5.15.0 ML-DSA key import API"
+      published: null
+      accessed: "2026-12-28"
+      quote: "For ML-DSA use EVP_PKEY_pqdsa_new_raw_private_key."
 summary: "Check the consuming TLS stack for an explicit group list."
 last_verified: "2026-12-09"
 confidence: "primary"

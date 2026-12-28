@@ -36,9 +36,10 @@ key_exchange:
       quote: The two methods are enabled by default and placed last in the key exchange list
 signatures:
   status: pq-opt-in
-  since_version: "29.0"
+  requires: [setting]
+  since_version: "28.1"
   algorithm: ML-DSA or SLH-DSA (TLS)
-  note: TLS can use these signatures when the operator provisions a suitable certificate and the peer supports it. The signature rating applies to TLS. OTP 29.2 (ssh) adds ssh-mldsa-44/65/87 host keys and user authentication, disabled by default because the specification is still an Internet-Draft; they need crypto with OpenSSL 3.5 or later.
+  note: For TLS 1.3, configure a certificate and matching key for ML-DSA from OTP 28.1 or SLH-DSA from OTP 28.3. The peer must support the chosen scheme. OTP 29.2 (ssh) adds ssh-mldsa-44/65/87 host keys and user authentication, disabled by default because the specification is still an Internet-Draft; they need crypto with OpenSSL 3.5 or later.
   sources:
     - url: https://www.erlang.org/downloads/29
       title: Erlang/OTP 29 release
@@ -50,6 +51,16 @@ signatures:
       published: null
       accessed: 2026-12-09
       quote: Because their specification is still an Internet-Draft, the algorithms are disabled by default.
+    - url: "https://raw.githubusercontent.com/erlang/otp/OTP-29.0/lib/ssl/src/ssl.erl"
+      title: "Erlang/OTP 29 TLS credential selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "`{certs_keys, CertsKeys}`** - At least one certificate and key pair."
+    - url: "https://raw.githubusercontent.com/erlang/otp/OTP-28.3/lib/ssl/src/ssl.erl"
+      title: "Erlang/OTP 28.3 TLS signature scheme availability"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Supported in TLS-1.3 only. ML-DSA since 28.1, SLH-DSA since 28.3."
 summary: "OTP 29 prefers hybrid key exchange for TLS and SSH connections to compatible peers."
 last_verified: "2026-12-09"
 confidence: "primary"
@@ -90,6 +101,18 @@ scope_sources:
     accessed: 2026-12-09
     quote: The two methods are enabled by default and placed last in the key exchange list
     id: ssh-29-2-key-exchange
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/erlang/otp/OTP-29.0/lib/ssl/src/ssl.erl"
+    title: "Erlang/OTP 29 TLS credential selection"
+    published: null
+    accessed: "2026-12-28"
+    quote: "`{certs_keys, CertsKeys}`** - At least one certificate and key pair."
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/erlang/otp/OTP-28.3/lib/ssl/src/ssl.erl"
+    title: "Erlang/OTP 28.3 TLS signature scheme availability"
+    published: null
+    accessed: "2026-12-28"
+    quote: "Supported in TLS-1.3 only. ML-DSA since 28.1, SLH-DSA since 28.3."
 scopes:
   - id: tls
     label: OTP 29 TLS through ssl
@@ -116,12 +139,14 @@ scopes:
       - role: client
         capability: signatures
         status: pq-opt-in
-        note: TLS can use these signatures when the operator provisions a suitable certificate and the peer supports it. The signature rating applies to TLS.
+        note: For TLS 1.3, configure a certificate and matching key for ML-DSA from OTP 28.1 or SLH-DSA from OTP 28.3. The peer must support the chosen scheme.
         basis: primary
-        since_version: "29.0"
+        since_version: "28.1"
         algorithm: ML-DSA or SLH-DSA (TLS)
         source_refs:
           - signatures-1
+          - signatures-setup
+          - signatures-setup-2
       - role: server
         capability: key_exchange
         status: pq-default
@@ -134,12 +159,14 @@ scopes:
       - role: server
         capability: signatures
         status: pq-opt-in
-        note: TLS can use these signatures when the operator provisions a suitable certificate and the peer supports it. The signature rating applies to TLS.
+        note: For TLS 1.3, configure a certificate and matching key for ML-DSA from OTP 28.1 or SLH-DSA from OTP 28.3. The peer must support the chosen scheme.
         basis: primary
-        since_version: "29.0"
+        since_version: "28.1"
         algorithm: ML-DSA or SLH-DSA (TLS)
         source_refs:
           - signatures-1
+          - signatures-setup
+          - signatures-setup-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

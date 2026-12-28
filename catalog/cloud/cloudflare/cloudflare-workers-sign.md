@@ -31,6 +31,7 @@ key_exchange:
       quote: "ML-DSA signs and verifies data."
 signatures:
   status: "pq-opt-in"
+  requires: [flag]
   since_version: "2026-10-01 (webcrypto_modern_algorithms)"
   algorithm: "ML-DSA-44/65/87"
   note: ""
@@ -40,6 +41,11 @@ signatures:
       published: "2026-10-01"
       accessed: "2026-12-03"
       quote: "ML-DSA signs and verifies data."
+    - url: "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/e2d5f6ce237f3e89c06d3bf93b4a8620d82577f0/src/content/changelog/workers/2026-09-28-webcrypto-modern-algorithms.mdx"
+      title: "Cloudflare Workers Web Crypto compatibility flag"
+      published: "2026-10-01"
+      accessed: "2026-12-28"
+      quote: "Turn on the `webcrypto_modern_algorithms` compatibility flag to use these features"
 summary: "Enable webcrypto_modern_algorithms and explicitly choose an ML-DSA signing key."
 last_verified: "2026-12-09"
 confidence: "primary"
@@ -70,6 +76,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: ML-DSA signs and verifies data.
     id: signatures-1
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/e2d5f6ce237f3e89c06d3bf93b4a8620d82577f0/src/content/changelog/workers/2026-09-28-webcrypto-modern-algorithms.mdx"
+    title: "Cloudflare Workers Web Crypto compatibility flag"
+    published: "2026-10-01"
+    accessed: "2026-12-28"
+    quote: "Turn on the `webcrypto_modern_algorithms` compatibility flag to use these features"
 scopes:
   - id: signing
     label: Workers Web Crypto signing
@@ -101,6 +113,7 @@ scopes:
         algorithm: ML-DSA-44/65/87
         source_refs:
           - signatures-1
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

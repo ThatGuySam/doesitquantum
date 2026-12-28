@@ -41,6 +41,7 @@ key_exchange:
       quote: "The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares."
 signatures:
   status: "pq-opt-in"
+  requires: [setting]
   since_version: null
   algorithm: "ML-DSA"
   note: "inherits from: openssl >= 3.5 on the OpenSSL-backed TLS path with a matching certificate and enabled scheme."
@@ -55,6 +56,16 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,"
+    - url: "https://raw.githubusercontent.com/nginx/nginx/release-1.31.11/src/http/modules/ngx_http_ssl_module.c"
+      title: "NGINX 1.31.11 HTTPS credential directives"
+      published: null
+      accessed: "2026-12-28"
+      quote: "ngx_string(\"ssl_certificate\")"
+    - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c"
+      title: "OpenSSL 3.5.0 TLS signature selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Choose an appropriate signature algorithm based on available certificates"
 summary: "Check the nginx build and the ssl_ecdh_curve setting."
 last_verified: "2026-12-09"
 confidence: "primary"

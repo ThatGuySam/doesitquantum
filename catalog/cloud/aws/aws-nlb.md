@@ -22,6 +22,7 @@ parent: aws
 uses_public_key_crypto: yes
 key_exchange:
   status: pq-opt-in
+  requires: [setting]
   since_version: ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09
   algorithm: X25519MLKEM768
   note: Select a PQ policy explicitly when provisioning through the API, CLI or infrastructure as code. Check the policy on existing listeners.
@@ -31,6 +32,11 @@ key_exchange:
       published: null
       accessed: 2026-12-03
       quote: Security policies with PQ in their names offer hybrid post-quantum key exchange.
+    - url: "https://raw.githubusercontent.com/boto/botocore/a1a37e61ef9a4226b844441df81215ffb07c59ff/botocore/data/elbv2/2015-12-01/service-2.json"
+      title: "AWS Elastic Load Balancing v2 CreateListener SslPolicy"
+      published: null
+      accessed: "2026-12-28"
+      quote: "We recommend <code>ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09</code>, which supports TLS 1.3 and TLS 1.2 and offers hybrid post-quantum key exchange."
 signatures:
   status: not-pq
   since_version: null
@@ -81,6 +87,12 @@ scope_sources:
     quote: The default security policy is ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09
     published: null
     accessed: 2026-12-03
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/boto/botocore/a1a37e61ef9a4226b844441df81215ffb07c59ff/botocore/data/elbv2/2015-12-01/service-2.json"
+    title: "AWS Elastic Load Balancing v2 CreateListener SslPolicy"
+    published: null
+    accessed: "2026-12-28"
+    quote: "We recommend <code>ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09</code>, which supports TLS 1.3 and TLS 1.2 and offers hybrid post-quantum key exchange."
 scopes:
   - id: api-listener
     label: API, CLI or infrastructure as code listener
@@ -100,6 +112,7 @@ scopes:
         source_refs:
           - api-default-policy
           - hybrid-policy
+          - key-exchange-setup
         note: New listeners use ELBSecurityPolicy-2016-08 by default. Select a PQ policy explicitly and review the configured policy on existing listeners.
         since_version: ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09
         algorithm: X25519MLKEM768

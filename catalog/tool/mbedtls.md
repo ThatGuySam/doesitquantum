@@ -36,6 +36,7 @@ key_exchange:
       quote: MBEDTLS_SSL_IANA_TLS_GROUP_X25519        0x001D
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "3.3.0"
   algorithm: "LMS"
   note: "LMS verifies assets such as firmware. TF-PSA-Crypto 1.3.0 in Mbed TLS 4.3.0 documents experimental ML-DSA-87 in the driver layer. Its release notes say applications cannot access ML-DSA."
@@ -45,6 +46,11 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Signature verification is production-ready, but generation is for testing purposes only."
+    - url: "https://raw.githubusercontent.com/Mbed-TLS/TF-PSA-Crypto/tf-psa-crypto-1.3.0/include/mbedtls/lms.h"
+      title: "TF-PSA-Crypto 1.3.0 LMS verification API"
+      published: null
+      accessed: "2026-12-28"
+      quote: "int mbedtls_lms_verify(const mbedtls_lms_public_t *ctx,"
 summary: Stock Mbed TLS 4.3.0 uses classical TLS key exchange. Optional LMS signatures verify firmware. They do not provide post-quantum TLS certificate authentication.
 last_verified: 2026-12-11
 confidence: "primary"

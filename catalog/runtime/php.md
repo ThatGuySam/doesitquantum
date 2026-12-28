@@ -24,11 +24,11 @@ key_exchange:
   algorithm: "X25519MLKEM768"
   note: "inherits from: openssl >= 3.5 for compatible PHP 8.1–8.x builds; PHP 8.0 documents an OpenSSL upper bound below 3.0."
   sources:
-    - url: "https://www.php.net/manual/en/openssl.requirements.php"
-      title: "PHP: Requirements - Manual"
+    - url: "https://raw.githubusercontent.com/php/doc-en/176b4d9995f9448d66d521fb18f9c11ab83361ed/reference/openssl/setup.xml"
+      title: "PHP manual source for OpenSSL requirements"
       published: null
-      accessed: "2026-12-03"
-      quote: ">= 1.1.1, < 4.0"
+      accessed: "2026-12-28"
+      quote: "OpenSSL 4.0 is supported as of PHP 8.2.31, 8.3.31, 8.4.22, and 8.5.7"
     - url: "https://raw.githubusercontent.com/php/php-src/PHP-8.4/ext/openssl/xp_ssl.c"
       title: "raw.githubusercontent.com/php/php-src/PHP-8.4/ext/openssl/xp_ssl.c"
       published: null
@@ -50,11 +50,11 @@ signatures:
   algorithm: "ML-DSA"
   note: "inherits from: openssl >= 3.5 on the OpenSSL-backed TLS path with a matching certificate and enabled scheme."
   sources:
-    - url: "https://www.php.net/manual/en/openssl.requirements.php"
-      title: "PHP: Requirements - Manual"
+    - url: "https://raw.githubusercontent.com/php/doc-en/176b4d9995f9448d66d521fb18f9c11ab83361ed/reference/openssl/setup.xml"
+      title: "PHP manual source for OpenSSL requirements"
       published: null
-      accessed: "2026-12-03"
-      quote: ">= 1.1.1, < 4.0"
+      accessed: "2026-12-28"
+      quote: "OpenSSL 4.0 is supported as of PHP 8.2.31, 8.3.31, 8.4.22, and 8.5.7"
     - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c"
       title: "raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c"
       published: null
@@ -75,11 +75,11 @@ statements:
     kind: "release-notes"
 headline_scope: tls
 scope_sources:
-  - url: https://www.php.net/manual/en/openssl.requirements.php
-    title: 'PHP: Requirements - Manual'
+  - url: "https://raw.githubusercontent.com/php/doc-en/176b4d9995f9448d66d521fb18f9c11ab83361ed/reference/openssl/setup.xml"
+    title: "PHP manual source for OpenSSL requirements"
     published: null
-    accessed: '2026-12-03'
-    quote: '>= 1.1.1, < 4.0'
+    accessed: "2026-12-28"
+    quote: "OpenSSL 4.0 is supported as of PHP 8.2.31, 8.3.31, 8.4.22, and 8.5.7"
     id: key-exchange-1
   - url: https://raw.githubusercontent.com/php/php-src/PHP-8.4/ext/openssl/xp_ssl.c
     title: raw.githubusercontent.com/php/php-src/PHP-8.4/ext/openssl/xp_ssl.c
@@ -99,11 +99,11 @@ scope_sources:
     accessed: '2026-12-03'
     quote: PHP 7.1-8.0 requires OpenSSL >= 1.0.1, < 3.0.
     id: key-exchange-4
-  - url: https://www.php.net/manual/en/openssl.requirements.php
-    title: 'PHP: Requirements - Manual'
+  - url: "https://raw.githubusercontent.com/php/doc-en/176b4d9995f9448d66d521fb18f9c11ab83361ed/reference/openssl/setup.xml"
+    title: "PHP manual source for OpenSSL requirements"
     published: null
-    accessed: '2026-12-03'
-    quote: '>= 1.1.1, < 4.0'
+    accessed: "2026-12-28"
+    quote: "OpenSSL 4.0 is supported as of PHP 8.2.31, 8.3.31, 8.4.22, and 8.5.7"
     id: signatures-1
   - url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c
     title: raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c

@@ -29,6 +29,7 @@ key_exchange:
   sources: []
 signatures:
   status: pq-opt-in
+  requires: [api-call]
   since_version: protocol version 145
   algorithm: ML-DSA-65 (optional), Ed25519, ECDSA (secp256k1 and secp256r1)
   note: Sui mainnet accepts optional ML-DSA-65 account signatures from protocol version 145. On December 9, 2026 Sui's public GraphQL endpoint reported mainnet at protocol version 145 with the mldsa65_auth feature flag enabled. New addresses can use an ML-DSA-65 key, and existing addresses can move to one through address aliases. Ed25519 and ECDSA remain available and accounts are not switched automatically. Validator protocol keys stay BLS12-381 and network keys stay Ed25519; post-quantum validator keys are a separate effort. Sui targets mainnet quantum-safe vaults for the first half of 2027.
@@ -48,6 +49,11 @@ signatures:
       published: 2026-08-06
       accessed: 2026-12-09
       quote: quantum-safe vaults are targeted for Mainnet in H1 2027
+    - url: "https://raw.githubusercontent.com/MystenLabs/sui/mainnet-v1.85.3/crates/sui-e2e-tests/tests/rpc/v2/transaction_execution_service/mldsa65.rs"
+      title: "Sui mainnet 1.85.3 transaction execution test"
+      published: null
+      accessed: "2026-12-28"
+      quote: "let kp = SuiKeyPair::MLDSA65(MLDSA65KeyPair::generate(&mut rand::thread_rng()));"
 headline_scope: transaction-signing
 scope_sources:
   - url: https://docs.sui.io/develop/transactions/transaction-auth/post-quantum-signatures
@@ -74,6 +80,12 @@ scope_sources:
     accessed: 2026-12-10
     quote: anemo_config.quic.unwrap_or_default()
     id: mainnet-transport-1
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/MystenLabs/sui/mainnet-v1.85.3/crates/sui-e2e-tests/tests/rpc/v2/transaction_execution_service/mldsa65.rs"
+    title: "Sui mainnet 1.85.3 transaction execution test"
+    published: null
+    accessed: "2026-12-28"
+    quote: "let kp = SuiKeyPair::MLDSA65(MLDSA65KeyPair::generate(&mut rand::thread_rng()));"
 scopes:
   - id: transaction-signing
     label: Sui ordinary account authorization
@@ -97,6 +109,7 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

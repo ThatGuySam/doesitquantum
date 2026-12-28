@@ -56,15 +56,16 @@ key_exchange:
       quote: "// Primary XDH (RFC 7748) curves X25519,"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "24"
   algorithm: "ML-DSA"
   note: "Explicit Java signature API, available in 25 and 27; TLS certificate use needs separate evidence."
   sources:
-    - url: "https://openjdk.org/jeps/497"
-      title: "JEP 497: Quantum-Resistant Module-Lattice-Based Digital Signature Algorithm"
+    - url: "https://raw.githubusercontent.com/openjdk/jdk/jdk-24-ga/test/jdk/sun/security/provider/acvp/ML_DSA_Test.java"
+      title: "OpenJDK 24 ML-DSA signature tests"
       published: null
-      accessed: "2026-12-03"
-      quote: "Provide ML-DSA implementations of the KeyPairGenerator, Signature, and KeyFactory APIs"
+      accessed: "2026-12-28"
+      quote: "Signature.getInstance(\"ML-DSA\")"
 summary: "Check the JSSE provider, named groups and JDK update line."
 last_verified: "2026-12-09"
 confidence: "primary"
@@ -106,11 +107,11 @@ scope_sources:
     accessed: '2026-12-03'
     quote: // Hybrid key agreement X25519MLKEM768, // Primary XDH
     id: key-exchange-4
-  - url: https://openjdk.org/jeps/497
-    title: 'JEP 497: Quantum-Resistant Module-Lattice-Based Digital Signature Algorithm'
+  - url: "https://raw.githubusercontent.com/openjdk/jdk/jdk-24-ga/test/jdk/sun/security/provider/acvp/ML_DSA_Test.java"
+    title: "OpenJDK 24 ML-DSA signature tests"
     published: null
-    accessed: '2026-12-03'
-    quote: Provide ML-DSA implementations of the KeyPairGenerator, Signature, and KeyFactory APIs
+    accessed: "2026-12-28"
+    quote: "Signature.getInstance(\"ML-DSA\")"
     id: signatures-1
   - url: https://openjdk.org/jeps/527
     title: 'JEP 527: Post-Quantum Hybrid Key Exchange for TLS 1.3'

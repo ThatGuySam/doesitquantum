@@ -20,6 +20,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [setting]
   since_version: "6.0.0"
   algorithm: "ML-KEM plus classical IKEv2 KE"
   note: "Configure an additional IKE proposal such as x25519-ke1_mlkem768 on both gateways."
@@ -29,8 +30,14 @@ key_exchange:
       published: "2024-12-03"
       accessed: "2026-12-03"
       quote: "x25519-ke1_mlkem768 adds ML-KEM-768 as additional key exchange method"
+    - url: "https://raw.githubusercontent.com/strongswan/strongswan/6.2.0/testing/tests/botan/rw-ml-kem-dsa/hosts/carol/etc/swanctl/swanctl.conf"
+      title: "strongSwan 6.2.0 IKEv2 hybrid proposal example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "proposals = aes128-sha256-ecp384-ke1_mlkem768"
 signatures:
   status: pq-opt-in
+  requires: [setting]
   since_version: 6.2.0
   algorithm: ML-DSA; RFC 10073 composite ML-DSA with Ed25519/ECDSA
   note: strongSwan 6.2.0 (2026-12-07) authenticates IKEv2 with ML-DSA certificates via the botan, ml, openssl (OpenSSL 3.5+ or AWS-LC 5.6.0+), pkcs11 and wolfssl plugins; the compsigs plugin adds composite signatures. Both peers need ML-DSA certificates, and charon.max_packet may need raising.
@@ -45,6 +52,16 @@ signatures:
       published: 2026-12-07
       accessed: 2026-12-09
       quote: Added support for ML-DSA via the botan, ml, openssl, pkcs11 and wolfssl plugins.
+    - url: "https://raw.githubusercontent.com/strongswan/strongswan/6.2.0/testing/tests/botan/rw-ml-kem-dsa/hosts/carol/etc/swanctl/swanctl.conf"
+      title: "strongSwan 6.2.0 IKEv2 authentication configuration"
+      published: null
+      accessed: "2026-12-28"
+      quote: "auth = pubkey certs = carolCert.pem"
+    - url: "https://raw.githubusercontent.com/strongswan/strongswan/6.2.0/testing/tests/botan/rw-ml-kem-dsa/description.txt"
+      title: "strongSwan 6.2.0 IKEv2 example certificate type"
+      published: null
+      accessed: "2026-12-28"
+      quote: "authentication is based on <b>ML-DSA</b>-type X.509 certificates"
 summary: strongSwan 6.0+ supports opt-in hybrid ML-KEM IKEv2 key exchange. 6.2+ adds ML-DSA certificate authentication. Configure both peers, supporting plugins and certificates. Large signatures may require a higher packet limit.
 last_verified: "2026-12-09"
 confidence: "primary"
@@ -105,6 +122,24 @@ scope_sources:
     quote: OpenSSL or AWS-LC crypto library
     published: null
     accessed: 2026-12-03
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/strongswan/strongswan/6.2.0/testing/tests/botan/rw-ml-kem-dsa/hosts/carol/etc/swanctl/swanctl.conf"
+    title: "strongSwan 6.2.0 IKEv2 hybrid proposal example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "proposals = aes128-sha256-ecp384-ke1_mlkem768"
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/strongswan/strongswan/6.2.0/testing/tests/botan/rw-ml-kem-dsa/hosts/carol/etc/swanctl/swanctl.conf"
+    title: "strongSwan 6.2.0 IKEv2 authentication configuration"
+    published: null
+    accessed: "2026-12-28"
+    quote: "auth = pubkey certs = carolCert.pem"
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/strongswan/strongswan/6.2.0/testing/tests/botan/rw-ml-kem-dsa/description.txt"
+    title: "strongSwan 6.2.0 IKEv2 example certificate type"
+    published: null
+    accessed: "2026-12-28"
+    quote: "authentication is based on <b>ML-DSA</b>-type X.509 certificates"
 scopes:
   - id: ikev2
     label: strongSwan IKEv2 additional ML-KEM exchange
@@ -130,6 +165,7 @@ scopes:
         algorithm: ML-KEM plus classical IKEv2 KE
         source_refs:
           - key-exchange-1
+          - key-exchange-setup
       - role: peer
         capability: signatures
         status: pq-opt-in
@@ -140,6 +176,8 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
+          - signatures-setup-2
     dependency_review:
       key_exchange: partial
       signatures: unreviewed

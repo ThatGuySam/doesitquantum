@@ -36,6 +36,7 @@ key_exchange:
       quote: HYBRID_X25519_ML_KEM_768 (“x25519/ML-KEM-768”)
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "3.6.0"
   algorithm: "ML-DSA and SLH-DSA"
   note: "Callers select the signature algorithm and use compatible keys. This rating covers the cryptographic APIs."
@@ -45,6 +46,16 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Add support for FIPS 204 ML-DSA"
+    - url: "https://raw.githubusercontent.com/randombit/botan/3.14.1/src/lib/pubkey/pk_algs.cpp"
+      title: "Botan 3.14.1 signature key generation"
+      published: null
+      accessed: "2026-12-28"
+      quote: "return std::make_unique<ML_DSA_PrivateKey>(rng, mode);"
+    - url: "https://raw.githubusercontent.com/randombit/botan/3.14.1/src/lib/pubkey/pk_algs.cpp"
+      title: "Botan 3.14.1 SLH-DSA key generation"
+      published: null
+      accessed: "2026-12-28"
+      quote: "return std::make_unique<SLH_DSA_PrivateKey>(rng, slh_dsa_params);"
 summary: Botan 3.7+ enables hybrid ML-KEM TLS key exchange by default with compatible peers and policy. Its 3.6+ ML-DSA and SLH-DSA signature APIs require explicit algorithm and key selection. They do not imply TLS authentication.
 last_verified: "2026-12-09"
 confidence: "primary"

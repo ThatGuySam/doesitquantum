@@ -31,6 +31,7 @@ key_exchange:
       quote: "By default a wolfSSL client already sends a PQ/T hybrid key share"
 signatures:
   status: "pq-opt-in"
+  requires: [flag]
   since_version: null
   algorithm: "ML-DSA, SLH-DSA, LMS, XMSS"
   note: "Select the required build options."
@@ -40,6 +41,11 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "ML-DSA, SLH-DSA, LMS and XMSS are off by default."
+    - url: "https://raw.githubusercontent.com/wolfSSL/wolfssl/v5.9.6-stable/configure.ac"
+      title: "wolfSSL 5.9.6 ML-DSA configure switch"
+      published: null
+      accessed: "2026-12-28"
+      quote: "[--enable-mldsa],[Enable ML-DSA/Dilithium (default: disabled)]"
 summary: "Check the configure options used for the embedded build."
 last_verified: "2026-12-09"
 confidence: "primary"

@@ -31,6 +31,7 @@ key_exchange:
       quote: "create certificate authorities (CAs) and issue certificates"
 signatures:
   status: "pq-opt-in"
+  requires: [setting]
   since_version: "2025-11-10"
   algorithm: "ML-DSA"
   note: ""
@@ -40,6 +41,16 @@ signatures:
       published: "2025-11-10"
       accessed: "2026-12-03"
       quote: "issue certificates that use Module Lattice-based Digital Signature Algorithm (ML-DSA)"
+    - url: "https://raw.githubusercontent.com/aws/aws-sdk-go-v2/2b589ec64a15d278ac64cc9c66ba8045c2ff9c38/service/acmpca/types/types.go"
+      title: "AWS Private CA configuration for CreateCertificateAuthority"
+      published: null
+      accessed: "2026-12-28"
+      quote: "You must specify this information when you call the [CreateCertificateAuthority]action."
+    - url: "https://raw.githubusercontent.com/aws/aws-sdk-go-v2/2b589ec64a15d278ac64cc9c66ba8045c2ff9c38/service/acmpca/types/enums.go"
+      title: "AWS Private CA key algorithm options"
+      published: null
+      accessed: "2026-12-28"
+      quote: "KeyAlgorithmMlDsa65      KeyAlgorithm = \"ML_DSA_65\""
 summary: "Create an ML-DSA private CA and provision trust in every relying party."
 last_verified: "2026-12-09"
 confidence: "primary"
@@ -69,6 +80,18 @@ scope_sources:
     accessed: '2026-12-03'
     quote: issue certificates that use Module Lattice-based Digital Signature Algorithm (ML-DSA)
     id: signatures-1
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/aws/aws-sdk-go-v2/2b589ec64a15d278ac64cc9c66ba8045c2ff9c38/service/acmpca/types/types.go"
+    title: "AWS Private CA configuration for CreateCertificateAuthority"
+    published: null
+    accessed: "2026-12-28"
+    quote: "You must specify this information when you call the [CreateCertificateAuthority]action."
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/aws/aws-sdk-go-v2/2b589ec64a15d278ac64cc9c66ba8045c2ff9c38/service/acmpca/types/enums.go"
+    title: "AWS Private CA key algorithm options"
+    published: null
+    accessed: "2026-12-28"
+    quote: "KeyAlgorithmMlDsa65      KeyAlgorithm = \"ML_DSA_65\""
 scopes:
   - id: certificate-signing
     label: Private CA certificate issuance
@@ -100,6 +123,8 @@ scopes:
         algorithm: ML-DSA
         source_refs:
           - signatures-1
+          - signatures-setup
+          - signatures-setup-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

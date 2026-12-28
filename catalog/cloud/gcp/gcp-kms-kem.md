@@ -20,6 +20,7 @@ parent: "gcp"
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "2025-09-23 (preview)"
   algorithm: "ML-KEM-768/1024 or X-Wing"
   note: ""
@@ -29,6 +30,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "Cloud Key Management Service supports ML-KEM-768 and ML-KEM-1024"
+    - url: "https://raw.githubusercontent.com/googleapis/googleapis/c103646a1383cfaedcf3c4c8aa6a33f6c5b27bf5/google/cloud/kms/v1/service.proto"
+      title: "Cloud KMS v1 decapsulation operation"
+      published: null
+      accessed: "2026-12-28"
+      quote: "rpc Decapsulate(DecapsulateRequest) returns (DecapsulateResponse)"
 signatures:
   status: not-applicable
   since_version: null
@@ -70,6 +76,12 @@ scope_sources:
     accessed: 2026-12-09
     quote: Decapsulating a shared secret using the private key for a KEM key
     id: signatures-1
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/googleapis/googleapis/c103646a1383cfaedcf3c4c8aa6a33f6c5b27bf5/google/cloud/kms/v1/service.proto"
+    title: "Cloud KMS v1 decapsulation operation"
+    published: null
+    accessed: "2026-12-28"
+    quote: "rpc Decapsulate(DecapsulateRequest) returns (DecapsulateResponse)"
 scopes:
   - id: kem
     label: Cloud KMS server decapsulation
@@ -92,6 +104,7 @@ scopes:
         algorithm: ML-KEM-768/1024 or X-Wing
         source_refs:
           - key-exchange-1
+          - key-exchange-setup
       - role: server
         capability: signatures
         status: not-applicable

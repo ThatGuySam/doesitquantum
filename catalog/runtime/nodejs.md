@@ -56,6 +56,7 @@ key_exchange:
       quote: "MAJOR=3 MINOR=0 PATCH=19"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "24.6.0"
   algorithm: "ML-DSA"
   note: "Explicit node:crypto key-pair generation arrived after the OpenSSL upgrade."
@@ -65,6 +66,11 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "v24.6.0 Add support for ML-DSA key pairs."
+    - url: "https://raw.githubusercontent.com/nodejs/node/v24.6.0/test/parallel/test-crypto-pqc-keygen-ml-dsa.js"
+      title: "Node.js 24.6.0 ML-DSA key generation tests"
+      published: null
+      accessed: "2026-12-28"
+      quote: "generateKeyPair(asymmetricKeyType, { publicKeyEncoding }, common.mustSucceed(validate));"
 summary: "Check process.versions.openssl for the node:tls and node:https paths."
 last_verified: "2026-12-09"
 confidence: "primary"

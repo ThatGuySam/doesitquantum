@@ -24,11 +24,11 @@ key_exchange:
   algorithm: "X25519MLKEM768"
   note: "inherits from: openssl >= 3.5 across Python 3.10–3.14, including the Windows PCbuild dependency from 3.13.16 and 3.14.6."
   sources:
-    - url: "https://docs.python.org/3.10/library/ssl.html"
-      title: "ssl — TLS/SSL wrapper for socket objects — Python 3.10.22 documentation"
+    - url: "https://raw.githubusercontent.com/python/cpython/v3.10.22/Doc/library/ssl.rst"
+      title: "Python 3.10.22 ssl.OPENSSL_VERSION documentation"
       published: null
-      accessed: "2026-12-03"
-      quote: "OpenSSL library"
+      accessed: "2026-12-28"
+      quote: "The version string of the OpenSSL library loaded by the interpreter"
     - url: "https://docs.python.org/3.14/library/ssl.html"
       title: "ssl — TLS/SSL wrapper for socket objects — Python 3.14.10 documentation"
       published: null
@@ -70,11 +70,11 @@ signatures:
   algorithm: "ML-DSA"
   note: "inherits from: openssl >= 3.5 on the OpenSSL-backed TLS path with a matching certificate and enabled scheme."
   sources:
-    - url: "https://docs.python.org/3.10/library/ssl.html"
-      title: "ssl — TLS/SSL wrapper for socket objects — Python 3.10.22 documentation"
+    - url: "https://raw.githubusercontent.com/python/cpython/v3.10.22/Doc/library/ssl.rst"
+      title: "Python 3.10.22 ssl.OPENSSL_VERSION documentation"
       published: null
-      accessed: "2026-12-03"
-      quote: "OpenSSL library"
+      accessed: "2026-12-28"
+      quote: "The version string of the OpenSSL library loaded by the interpreter"
     - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c"
       title: "raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c"
       published: null
@@ -85,11 +85,11 @@ last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
-  - url: https://docs.python.org/3.10/library/ssl.html
-    title: ssl — TLS/SSL wrapper for socket objects — Python 3.10.22 documentation
+  - url: "https://raw.githubusercontent.com/python/cpython/v3.10.22/Doc/library/ssl.rst"
+    title: "Python 3.10.22 ssl.OPENSSL_VERSION documentation"
     published: null
-    accessed: '2026-12-03'
-    quote: OpenSSL library
+    accessed: "2026-12-28"
+    quote: "The version string of the OpenSSL library loaded by the interpreter"
     id: key-exchange-1
   - url: https://docs.python.org/3.14/library/ssl.html
     title: ssl — TLS/SSL wrapper for socket objects — Python 3.14.10 documentation
@@ -133,11 +133,11 @@ scope_sources:
     accessed: '2026-12-03'
     quote: openssl-3.5.7
     id: key-exchange-8
-  - url: https://docs.python.org/3.10/library/ssl.html
-    title: ssl — TLS/SSL wrapper for socket objects — Python 3.10.22 documentation
+  - url: "https://raw.githubusercontent.com/python/cpython/v3.10.22/Doc/library/ssl.rst"
+    title: "Python 3.10.22 ssl.OPENSSL_VERSION documentation"
     published: null
-    accessed: '2026-12-03'
-    quote: OpenSSL library
+    accessed: "2026-12-28"
+    quote: "The version string of the OpenSSL library loaded by the interpreter"
     id: signatures-1
   - url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c
     title: raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c

@@ -31,15 +31,26 @@ key_exchange:
       quote: "PQC) signing algorithms in General Availability"
 signatures:
   status: pq-opt-in
+  requires: [api-call]
   since_version: GA 2026-07-16
   algorithm: ML-DSA-44/65/87 or SLH-DSA-SHA2-128s
   note: ""
   sources:
-    - url: https://docs.cloud.google.com/kms/docs/digital-signatures
-      title: Digital signatures | Cloud Key Management Service | Google Cloud Documentation
+    - url: "https://raw.githubusercontent.com/googleapis/googleapis/c103646a1383cfaedcf3c4c8aa6a33f6c5b27bf5/google/cloud/kms/v1/resources.proto"
+      title: "Cloud KMS v1 signing algorithm identifiers"
       published: null
-      accessed: 2026-12-09
-      quote: ML-DSA-87 (or their external-μ variants) and SLH-DSA-SHA2-128s (or its pre-hash variant) with Cloud KMS
+      accessed: "2026-12-28"
+      quote: "PQ_SIGN_ML_DSA_87 = 69;"
+    - url: "https://raw.githubusercontent.com/googleapis/googleapis/c103646a1383cfaedcf3c4c8aa6a33f6c5b27bf5/google/cloud/kms/v1/resources.proto"
+      title: "Cloud KMS v1 SLH-DSA signing identifier"
+      published: null
+      accessed: "2026-12-28"
+      quote: "PQ_SIGN_SLH_DSA_SHA2_128S = 57;"
+    - url: "https://raw.githubusercontent.com/googleapis/googleapis/c103646a1383cfaedcf3c4c8aa6a33f6c5b27bf5/google/cloud/kms/v1/service.proto"
+      title: "Cloud KMS v1 signing operation"
+      published: null
+      accessed: "2026-12-28"
+      quote: "rpc AsymmetricSign(AsymmetricSignRequest) returns (AsymmetricSignResponse)"
 summary: "Create a PQ signing key and update consumers to verify the chosen algorithm."
 last_verified: "2026-12-09"
 confidence: "primary"
@@ -70,12 +81,24 @@ scope_sources:
     accessed: 2026-12-03
     quote: PQC) signing algorithms in General Availability
     id: key-exchange-1
-  - url: https://docs.cloud.google.com/kms/docs/digital-signatures
-    title: Digital signatures | Cloud Key Management Service | Google Cloud Documentation
+  - url: "https://raw.githubusercontent.com/googleapis/googleapis/c103646a1383cfaedcf3c4c8aa6a33f6c5b27bf5/google/cloud/kms/v1/resources.proto"
+    title: "Cloud KMS v1 signing algorithm identifiers"
     published: null
-    accessed: 2026-12-09
-    quote: ML-DSA-87 (or their external-μ variants) and SLH-DSA-SHA2-128s (or its pre-hash variant) with Cloud KMS
+    accessed: "2026-12-28"
+    quote: "PQ_SIGN_ML_DSA_87 = 69;"
     id: signatures-1
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/googleapis/googleapis/c103646a1383cfaedcf3c4c8aa6a33f6c5b27bf5/google/cloud/kms/v1/resources.proto"
+    title: "Cloud KMS v1 SLH-DSA signing identifier"
+    published: null
+    accessed: "2026-12-28"
+    quote: "PQ_SIGN_SLH_DSA_SHA2_128S = 57;"
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/googleapis/googleapis/c103646a1383cfaedcf3c4c8aa6a33f6c5b27bf5/google/cloud/kms/v1/service.proto"
+    title: "Cloud KMS v1 signing operation"
+    published: null
+    accessed: "2026-12-28"
+    quote: "rpc AsymmetricSign(AsymmetricSignRequest) returns (AsymmetricSignResponse)"
 scopes:
   - id: signing
     label: Cloud KMS server signing
@@ -107,6 +130,8 @@ scopes:
         algorithm: ML-DSA-44/65/87 or SLH-DSA-SHA2-128s
         source_refs:
           - signatures-1
+          - signatures-setup
+          - signatures-setup-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

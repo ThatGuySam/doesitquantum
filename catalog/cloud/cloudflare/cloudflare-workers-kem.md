@@ -20,6 +20,7 @@ parent: "cloudflare"
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [flag]
   since_version: "2026-10-01 (webcrypto_modern_algorithms)"
   algorithm: "ML-KEM-768/1024"
   note: ""
@@ -29,6 +30,11 @@ key_exchange:
       published: "2026-10-01"
       accessed: "2026-12-03"
       quote: "The Workers Web Crypto API now supports ML-KEM-768, ML-KEM-1024, ML-DSA-44, ML-DSA-65, and ML-DSA-87."
+    - url: "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/e2d5f6ce237f3e89c06d3bf93b4a8620d82577f0/src/content/changelog/workers/2026-09-28-webcrypto-modern-algorithms.mdx"
+      title: "Cloudflare Workers Web Crypto compatibility flag"
+      published: "2026-10-01"
+      accessed: "2026-12-28"
+      quote: "Turn on the `webcrypto_modern_algorithms` compatibility flag to use these features"
 signatures:
   status: "not-applicable"
   since_version: null
@@ -70,6 +76,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: ML-KEM establishes shared secrets
     id: signatures-1
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/e2d5f6ce237f3e89c06d3bf93b4a8620d82577f0/src/content/changelog/workers/2026-09-28-webcrypto-modern-algorithms.mdx"
+    title: "Cloudflare Workers Web Crypto compatibility flag"
+    published: "2026-10-01"
+    accessed: "2026-12-28"
+    quote: "Turn on the `webcrypto_modern_algorithms` compatibility flag to use these features"
 scopes:
   - id: kem
     label: Workers Web Crypto encapsulation
@@ -92,6 +104,7 @@ scopes:
         algorithm: ML-KEM-768/1024
         source_refs:
           - key-exchange-1
+          - key-exchange-setup
       - role: local
         capability: signatures
         status: not-applicable

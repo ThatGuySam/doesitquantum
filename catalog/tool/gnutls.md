@@ -20,6 +20,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [flag]
   since_version: "3.8.7"
   algorithm: "X25519MLKEM768"
   note: "3.8.7 offered draft Kyber via liboqs; 3.8.8 added final ML-KEM, 3.8.9 added leancrypto and 3.8.10 retained leancrypto only."
@@ -39,8 +40,14 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "this key exchange is disabled by default and can be enabled with the --with-liboqs configure option"
+    - url: "https://raw.githubusercontent.com/gnutls/gnutls/3.8.14/configure.ac"
+      title: "GnuTLS 3.8.14 leancrypto configure option"
+      published: null
+      accessed: "2026-12-28"
+      quote: "[--with-leancrypto], [enable leancrypto support]"
 signatures:
   status: "pq-opt-in"
+  requires: [flag]
   since_version: "3.8.9"
   algorithm: "ML-DSA"
   note: "Version 3.8.9 introduced experimental signing and 3.8.10 added TLS handshake signatures. Version 3.8.14 adds raw ML-DSA public key import and export."
@@ -55,6 +62,11 @@ signatures:
       published: null
       accessed: "2026-12-13"
       quote: "Add gnutls_pubkey_{import,export}_mldsa_raw()"
+    - url: "https://raw.githubusercontent.com/gnutls/gnutls/3.8.14/configure.ac"
+      title: "GnuTLS 3.8.14 leancrypto configure option"
+      published: null
+      accessed: "2026-12-28"
+      quote: "[--with-leancrypto], [enable leancrypto support]"
 summary: "Check the distribution build and effective priority string."
 last_verified: "2026-12-13"
 confidence: "primary"
@@ -94,6 +106,18 @@ scope_sources:
     accessed: '2026-12-03'
     quote: ML-DSA signatures can now be used in TLS
     id: signatures-1
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/gnutls/gnutls/3.8.14/configure.ac"
+    title: "GnuTLS 3.8.14 leancrypto configure option"
+    published: null
+    accessed: "2026-12-28"
+    quote: "[--with-leancrypto], [enable leancrypto support]"
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/gnutls/gnutls/3.8.14/configure.ac"
+    title: "GnuTLS 3.8.14 leancrypto configure option"
+    published: null
+    accessed: "2026-12-28"
+    quote: "[--with-leancrypto], [enable leancrypto support]"
 scopes:
   - id: tls
     label: GnuTLS 3.8.10 TLS with leancrypto
@@ -121,6 +145,7 @@ scopes:
           - key-exchange-1
           - key-exchange-2
           - key-exchange-3
+          - key-exchange-setup
       - role: client
         capability: signatures
         status: pq-opt-in
@@ -130,6 +155,7 @@ scopes:
         algorithm: ML-DSA
         source_refs:
           - signatures-1
+          - signatures-setup
       - role: server
         capability: key_exchange
         status: pq-opt-in
@@ -141,6 +167,7 @@ scopes:
           - key-exchange-1
           - key-exchange-2
           - key-exchange-3
+          - key-exchange-setup
       - role: server
         capability: signatures
         status: pq-opt-in
@@ -150,6 +177,7 @@ scopes:
         algorithm: ML-DSA
         source_refs:
           - signatures-1
+          - signatures-setup
     dependency_review:
       key_exchange: partial
       signatures: unreviewed

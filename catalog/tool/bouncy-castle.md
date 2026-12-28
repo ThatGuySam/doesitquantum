@@ -36,6 +36,7 @@ key_exchange:
       quote: "X25519MLKEM768 leads so that a TLS 1.3 peer that supports it negotiates a hybrid"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: null
   algorithm: "ML-DSA"
   note: "The 1.79 provider registers ML-DSA for explicit signing."
@@ -45,6 +46,11 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "addSignatureAlgorithm(provider, \"ML-DSA-44\""
+    - url: "https://raw.githubusercontent.com/bcgit/bc-java/r1rv87/prov/src/test/java/org/bouncycastle/pqc/jcajce/provider/test/MLDSATest.java"
+      title: "Bouncy Castle Java 1.87 ML-DSA tests"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Signature.getInstance(\"ML-DSA\", \"BC\")"
 summary: "Identify the installed Bouncy Castle provider and distinguish BCJSSE from SunJSSE."
 last_verified: "2026-12-09"
 confidence: "primary"

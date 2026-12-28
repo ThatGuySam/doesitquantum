@@ -41,6 +41,7 @@ key_exchange:
       quote: "The Cryptographic Message Syntax (CMS) API, EnvelopedCms, can encrypt and decrypt messages by using ML-KEM key encapsulation mechanism (KEM) recipients. Support is limited to the pure ML-KEM algorithm, and it's available only on non-Windows platforms."
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "10"
   algorithm: "ML-DSA, SLH-DSA"
   note: "Use supported System.Security.Cryptography types on a capable platform."
@@ -50,6 +51,16 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: ".NET 10 includes support for three new asymmetric algorithms: ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FIPS 205)."
+    - url: "https://raw.githubusercontent.com/dotnet/runtime/v10.0.0/src/libraries/Common/src/System/Security/Cryptography/MLDsa.cs"
+      title: ".NET 10 MLDsa key generation"
+      published: null
+      accessed: "2026-12-28"
+      quote: "public static MLDsa GenerateKey(MLDsaAlgorithm algorithm)"
+    - url: "https://raw.githubusercontent.com/dotnet/runtime/v10.0.0/src/libraries/Common/src/System/Security/Cryptography/SlhDsa.cs"
+      title: ".NET 10 SlhDsa key generation"
+      published: null
+      accessed: "2026-12-28"
+      quote: "public static SlhDsa GenerateKey(SlhDsaAlgorithm algorithm)"
 summary: "Check both the OS TLS provider and the PQ API’s IsSupported property."
 last_verified: "2026-12-16"
 confidence: "primary"

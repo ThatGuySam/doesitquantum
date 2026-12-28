@@ -20,6 +20,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "1.0.22"
   algorithm: "X-Wing, ML-KEM-768"
   note: "Select the new KEM API; the existing crypto_kx API uses X25519."
@@ -34,6 +35,16 @@ key_exchange:
       published: null
       accessed: "2026-12-04"
       quote: "crypto_kx uses X25519 and is not post-quantum secure."
+    - url: "https://raw.githubusercontent.com/jedisct1/libsodium/1.0.22-RELEASE/test/default/kem_xwing.c"
+      title: "libsodium 1.0.22 X-Wing API test"
+      published: null
+      accessed: "2026-12-28"
+      quote: "crypto_kem_xwing_enc(ct, ss_enc, pk)"
+    - url: "https://raw.githubusercontent.com/jedisct1/libsodium/1.0.22-RELEASE/test/default/kem_mlkem768.c"
+      title: "libsodium 1.0.22 ML-KEM-768 API test"
+      published: null
+      accessed: "2026-12-28"
+      quote: "crypto_kem_mlkem768_enc(ct, ss_enc, pk)"
 signatures:
   status: not-pq
   since_version: null
@@ -79,6 +90,18 @@ scope_sources:
     accessed: '2026-12-03'
     quote: This uses the Ed25519ph signature system
     id: signatures-2
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/jedisct1/libsodium/1.0.22-RELEASE/test/default/kem_xwing.c"
+    title: "libsodium 1.0.22 X-Wing API test"
+    published: null
+    accessed: "2026-12-28"
+    quote: "crypto_kem_xwing_enc(ct, ss_enc, pk)"
+  - id: "key-exchange-setup-2"
+    url: "https://raw.githubusercontent.com/jedisct1/libsodium/1.0.22-RELEASE/test/default/kem_mlkem768.c"
+    title: "libsodium 1.0.22 ML-KEM-768 API test"
+    published: null
+    accessed: "2026-12-28"
+    quote: "crypto_kem_mlkem768_enc(ct, ss_enc, pk)"
 scopes:
   - id: primitive-api
     label: libsodium X-Wing KEM and signature APIs
@@ -104,6 +127,8 @@ scopes:
         source_refs:
           - key-exchange-1
           - key-exchange-2
+          - key-exchange-setup
+          - key-exchange-setup-2
       - role: local
         capability: signatures
         status: not-pq

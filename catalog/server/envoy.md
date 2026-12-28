@@ -46,6 +46,7 @@ key_exchange:
       quote: Only ML-KEM-1024 for key agreement.
 signatures:
   status: pq-opt-in
+  requires: [setting]
   since_version: null
   algorithm: ML-DSA (downstream signer)
   note: Envoy 1.40.2 pins BoringSSL 0.20260929.0 for the ordinary build. Its TLS signer includes ML-DSA, so an operator can select it with an ML-DSA server credential and a capable client. The linked default verifier list is classical and the CNSA2_202603 profile restricts handshake signatures to classical ECDSA or RSA. This assesses non-FIPS downstream signing. The FIPS loader restricts the certificate key type to RSA or ECDSA.
@@ -55,11 +56,11 @@ signatures:
       published: null
       accessed: 2026-12-11
       quote: bazel_dep(name = "boringssl", version = "0.20260929.0")
-    - url: https://boringssl.googlesource.com/boringssl/+/refs/tags/0.20260929.0/ssl/extensions.cc?format=TEXT
-      title: Envoy-pinned BoringSSL TLS signature tables
+    - url: "https://raw.githubusercontent.com/google/boringssl/0.20260929.0/ssl/extensions.cc"
+      title: "BoringSSL 0.20260929.0 TLS signing preferences"
       published: null
-      accessed: 2026-12-11
-      quote: SSL_SIGN_ML_DSA_44, SSL_SIGN_ML_DSA_65, SSL_SIGN_ML_DSA_87,
+      accessed: "2026-12-28"
+      quote: "static const uint16_t kSignSignatureAlgorithms[] = { // List our preferred algorithms first. SSL_SIGN_ML_DSA_44, SSL_SIGN_ML_DSA_65, SSL_SIGN_ML_DSA_87,"
     - url: https://raw.githubusercontent.com/envoyproxy/envoy/v1.40.2/api/envoy/extensions/transport_sockets/tls/v3/common.proto
       title: Envoy 1.40.2 TLS parameters
       published: null
@@ -70,6 +71,11 @@ signatures:
       published: null
       accessed: 2026-12-11
       quote: SSL_CTX_use_PrivateKey(ssl_ctx_.get(), pkey.get())
+    - url: "https://raw.githubusercontent.com/envoyproxy/envoy/v1.40.2/api/envoy/extensions/transport_sockets/tls/v3/common.proto"
+      title: "Envoy 1.40.2 TLS certificate configuration"
+      published: null
+      accessed: "2026-12-28"
+      quote: "config.core.v3.DataSource certificate_chain = 1;"
 summary: Envoy 1.40.0+ offers hybrid X25519MLKEM768 by default for upstream and downstream TLS. Envoy 1.40.2’s non-FIPS build can sign downstream with ML-DSA when configured with a matching server credential and compatible client.
 last_verified: 2026-12-11
 confidence: "primary"
@@ -106,11 +112,11 @@ scope_sources:
     accessed: 2026-12-11
     quote: bazel_dep(name = "boringssl", version = "0.20260929.0")
   - id: search-signatures-2
-    url: https://boringssl.googlesource.com/boringssl/+/refs/tags/0.20260929.0/ssl/extensions.cc?format=TEXT
-    title: Envoy-pinned BoringSSL TLS signature tables
+    url: "https://raw.githubusercontent.com/google/boringssl/0.20260929.0/ssl/extensions.cc"
+    title: "BoringSSL 0.20260929.0 TLS signing preferences"
     published: null
-    accessed: 2026-12-11
-    quote: SSL_SIGN_ML_DSA_44, SSL_SIGN_ML_DSA_65, SSL_SIGN_ML_DSA_87,
+    accessed: "2026-12-28"
+    quote: "static const uint16_t kSignSignatureAlgorithms[] = { // List our preferred algorithms first. SSL_SIGN_ML_DSA_44, SSL_SIGN_ML_DSA_65, SSL_SIGN_ML_DSA_87,"
   - id: search-signatures-3
     url: https://raw.githubusercontent.com/envoyproxy/envoy/v1.40.2/api/envoy/extensions/transport_sockets/tls/v3/common.proto
     title: Envoy 1.40.2 TLS parameters

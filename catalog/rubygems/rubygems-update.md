@@ -32,6 +32,7 @@ key_exchange:
       quote: "A package (also known as a library) contains a set of functionality that can be invoked by a Ruby program, such as"
 signatures:
   status: "pq-opt-in"
+  requires: [flag]
   since_version: "4.1.0"
   algorithm: "ML-DSA"
   note: "Configure signed gems and a compatible provider and signing key."
@@ -41,6 +42,11 @@ signatures:
       published: "2026-11-16"
       accessed: "2026-12-03"
       quote: "Add PQC ML-DSA support for cryptographically signed gems workflow."
+    - url: "https://raw.githubusercontent.com/ruby/rubygems/v4.1.0/lib/rubygems/security.rb"
+      title: "RubyGems 4.1.0 gem cert key selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "--key-algorithm ALGORITHM    Select key algorithm for --build from #                                      RSA, DSA, EC, ML-DSA-44, ML-DSA-65, #                                      or ML-DSA-87. Defaults to RSA."
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
@@ -68,6 +74,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Add PQC ML-DSA support for cryptographically signed gems workflow.
     id: signatures-1
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/ruby/rubygems/v4.1.0/lib/rubygems/security.rb"
+    title: "RubyGems 4.1.0 gem cert key selection"
+    published: null
+    accessed: "2026-12-28"
+    quote: "--key-algorithm ALGORITHM    Select key algorithm for --build from #                                      RSA, DSA, EC, ML-DSA-44, ML-DSA-65, #                                      or ML-DSA-87. Defaults to RSA."
 scopes:
   - id: package-signing
     label: RubyGems package signing
@@ -90,6 +102,7 @@ scopes:
         algorithm: ML-DSA
         source_refs:
           - signatures-1
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

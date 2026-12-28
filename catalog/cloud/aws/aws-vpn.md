@@ -20,6 +20,7 @@ parent: "aws"
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [setting]
   since_version: "2026-11-19"
   algorithm: "DH + ML-KEM-512/768/1024"
   note: ""
@@ -29,6 +30,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "Site-to-Site VPN supports hybrid post-quantum key exchange for IKEv2 tunnels."
+    - url: "https://raw.githubusercontent.com/boto/botocore/a1a37e61ef9a4226b844441df81215ffb07c59ff/botocore/data/ec2/2016-11-15/service-2.json"
+      title: "AWS Site-to-Site VPN additional key exchange methods"
+      published: null
+      accessed: "2026-12-28"
+      quote: "If omitted or empty for an optional round, the round is disabled."
 signatures:
   status: "unknown"
   since_version: null
@@ -59,6 +65,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Site-to-Site VPN supports hybrid post-quantum key exchange for IKEv2 tunnels.
     id: key-exchange-1
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/boto/botocore/a1a37e61ef9a4226b844441df81215ffb07c59ff/botocore/data/ec2/2016-11-15/service-2.json"
+    title: "AWS Site-to-Site VPN additional key exchange methods"
+    published: null
+    accessed: "2026-12-28"
+    quote: "If omitted or empty for an optional round, the round is disabled."
 scopes:
   - id: ikev2
     label: Site-to-Site VPN IKEv2 tunnel
@@ -80,6 +92,7 @@ scopes:
         algorithm: DH + ML-KEM-512/768/1024
         source_refs:
           - key-exchange-1
+          - key-exchange-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

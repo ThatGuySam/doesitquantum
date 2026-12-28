@@ -31,34 +31,39 @@ signatures:
   status: pq-opt-in
   since_version: null
   algorithm: Winternitz one-time signatures (vault), Ed25519 (native)
-  note: Blueshift reports that its optional Winternitz vault runs on mainnet as a program. Its withdrawal authorization is separate from the native Ed25519 transaction signature. On December 3, 2026 the Solana Foundation targeted Q1 2027 for a native recovery-key program and the end of 2027 for Quantumglow consensus activation. On December 9, 2026 the Foundation announced a Post-Quantum Working Group and set March 31, 2027 as the target for post-quantum asset security on mainnet.
+  note: "Blueshift’s optional Winternitz vault runs as a mainnet program. Its withdrawal check is separate from the native Ed25519 transaction signature. On December 17, 2026, the Solana Foundation moved its targets for post-quantum asset security and consensus safety to February 2027. Quantumglow remains planned for the end of 2027."
   sources:
-    - url: https://solana.com/developers/docs/core/transactions/transaction-structure#signatures
+    - url: "https://raw.githubusercontent.com/solana-foundation/solana-com/7e2bec29e3685396fa4e2f08d56b8bd9e9482a78/apps/docs/content/docs/en/core/transactions/transaction-structure.mdx"
       title: Solana transaction structure
       published: null
-      accessed: 2026-12-03
+      accessed: "2026-12-28"
       quote: is a 64-byte Ed25519 signature of the serialized
     - url: https://blueshift.gg/research/quantum-proofing-solana
       title: "Blueshift: Quantum-Proofing Solana"
       published: 2026-04-27
       accessed: 2026-12-03
       quote: The vault operates as a standard Solana program. No SIMDs, no validator upgrades, no governance votes. It works today, on mainnet
-    - url: https://solana.com/news/solana-is-going-post-quantum
-      title: Solana Foundation's post-quantum roadmap
+    - url: "https://raw.githubusercontent.com/solana-foundation/solana-com/7e2bec29e3685396fa4e2f08d56b8bd9e9482a78/apps/media/content/posts/solana-is-going-post-quantum.mdx"
+      title: "Solana Foundation’s December 3 roadmap"
       published: 2026-12-03
-      accessed: 2026-12-03
+      accessed: "2026-12-28"
       quote: Quantumglow is planned to be live by the end of 2027.
-    - url: https://solana.com/news/announcing-solanas-post-quantum-working-group
-      title: "Solana Foundation: Announcing Solana's Post-Quantum Working Group"
+    - url: "https://raw.githubusercontent.com/solana-foundation/solana-com/7e2bec29e3685396fa4e2f08d56b8bd9e9482a78/apps/media/content/posts/announcing-solanas-post-quantum-working-group.mdx"
+      title: "Solana Foundation’s Post-Quantum Working Group announcement"
       published: 2026-12-09
-      accessed: 2026-12-09
+      accessed: "2026-12-28"
       quote: targeting post-quantum asset security on mainnet by March 31, 2027, and post-quantum consensus on mainnet by the end of 2027.
+    - url: "https://raw.githubusercontent.com/solana-foundation/solana-com/7e2bec29e3685396fa4e2f08d56b8bd9e9482a78/apps/media/content/posts/solana-accelerates-post-quantum-roadmap-to-february-including-consensus.mdx"
+      title: "Solana Foundation’s revised mainnet targets"
+      published: "2026-12-17"
+      accessed: "2026-12-28"
+      quote: "Solana core developers are now targeting February 2027 for both post-quantum asset security and consensus safety"
 headline_scope: transaction-signing
 scope_sources:
-  - url: https://solana.com/developers/docs/core/transactions/transaction-structure#signatures
+  - url: "https://raw.githubusercontent.com/solana-foundation/solana-com/7e2bec29e3685396fa4e2f08d56b8bd9e9482a78/apps/docs/content/docs/en/core/transactions/transaction-structure.mdx"
     title: Solana transaction structure
     published: null
-    accessed: 2026-12-03
+    accessed: "2026-12-28"
     quote: is a 64-byte Ed25519 signature of the serialized
     id: signatures-1
   - url: https://blueshift.gg/research/quantum-proofing-solana
@@ -67,16 +72,16 @@ scope_sources:
     accessed: 2026-12-03
     quote: The vault operates as a standard Solana program. No SIMDs, no validator upgrades, no governance votes. It works today, on mainnet
     id: signatures-2
-  - url: https://solana.com/news/solana-is-going-post-quantum
-    title: Solana Foundation's post-quantum roadmap
+  - url: "https://raw.githubusercontent.com/solana-foundation/solana-com/7e2bec29e3685396fa4e2f08d56b8bd9e9482a78/apps/media/content/posts/solana-is-going-post-quantum.mdx"
+    title: "Solana Foundation’s December 3 roadmap"
     published: 2026-12-03
-    accessed: 2026-12-03
+    accessed: "2026-12-28"
     quote: Quantumglow is planned to be live by the end of 2027.
     id: signatures-3
-  - url: https://solana.com/news/announcing-solanas-post-quantum-working-group
-    title: "Solana Foundation: Announcing Solana's Post-Quantum Working Group"
+  - url: "https://raw.githubusercontent.com/solana-foundation/solana-com/7e2bec29e3685396fa4e2f08d56b8bd9e9482a78/apps/media/content/posts/announcing-solanas-post-quantum-working-group.mdx"
+    title: "Solana Foundation’s Post-Quantum Working Group announcement"
     published: 2026-12-09
-    accessed: 2026-12-09
+    accessed: "2026-12-28"
     quote: targeting post-quantum asset security on mainnet by March 31, 2027, and post-quantum consensus on mainnet by the end of 2027.
     id: signatures-4
   - url: https://raw.githubusercontent.com/anza-xyz/agave/v4.5.0/tls-utils/src/crypto_provider.rs
@@ -91,6 +96,12 @@ scope_sources:
     accessed: 2026-12-10
     quote: tls_server_config_builder().with_single_cert
     id: mainnet-transport-2
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/solana-foundation/solana-com/7e2bec29e3685396fa4e2f08d56b8bd9e9482a78/apps/media/content/posts/solana-accelerates-post-quantum-roadmap-to-february-including-consensus.mdx"
+    title: "Solana Foundation’s revised mainnet targets"
+    published: "2026-12-17"
+    accessed: "2026-12-28"
+    quote: "Solana core developers are now targeting February 2027 for both post-quantum asset security and consensus safety"
 scopes:
   - id: transaction-signing
     label: Solana optional Winternitz vault verification
@@ -109,7 +120,7 @@ scopes:
       - role: local
         capability: signatures
         status: pq-opt-in
-        note: Blueshift reports that its optional Winternitz vault runs on mainnet as a program. Its withdrawal authorization is separate from the native Ed25519 transaction signature. On December 3, 2026 the Solana Foundation targeted Q1 2027 for a native recovery-key program and the end of 2027 for Quantumglow consensus activation. On December 9, 2026 the Foundation announced a Post-Quantum Working Group and set March 31, 2027 as the target for post-quantum asset security on mainnet.
+        note: "Blueshift’s optional Winternitz vault runs as a mainnet program. Its withdrawal check is separate from the native Ed25519 transaction signature. On December 17, 2026, the Solana Foundation moved its targets for post-quantum asset security and consensus safety to February 2027. Quantumglow remains planned for the end of 2027."
         basis: primary
         since_version: null
         algorithm: Winternitz one-time signatures (vault), Ed25519 (native)
@@ -118,6 +129,7 @@ scopes:
           - signatures-2
           - signatures-3
           - signatures-4
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

@@ -31,6 +31,7 @@ key_exchange:
       quote: "The private key is used for signing data, while the public key is used for verifying the signature."
 signatures:
   status: "pq-opt-in"
+  requires: [setting]
   since_version: "2025-06-13"
   algorithm: "ML-DSA-44/65/87"
   note: ""
@@ -40,6 +41,11 @@ signatures:
       published: "2025-06-13"
       accessed: "2026-12-03"
       quote: "AWS KMS adds support for post-quantum ML-DSA digital signatures"
+    - url: "https://raw.githubusercontent.com/boto/botocore/a1a37e61ef9a4226b844441df81215ffb07c59ff/botocore/data/kms/2014-11-01/service-2.json"
+      title: "AWS KMS CreateKey key usage for ML-DSA"
+      published: null
+      accessed: "2026-12-28"
+      quote: "For asymmetric KMS keys with ML-DSA key pairs, specify <code>SIGN_VERIFY</code>."
 summary: "Create an ML-DSA signing key and update verifiers before issuing production signatures."
 last_verified: "2026-12-09"
 confidence: "primary"
@@ -69,6 +75,12 @@ scope_sources:
     quote: The private key is used for signing data, while the public key is used for verifying the signature.
     published: null
     accessed: 2026-12-03
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/boto/botocore/a1a37e61ef9a4226b844441df81215ffb07c59ff/botocore/data/kms/2014-11-01/service-2.json"
+    title: "AWS KMS CreateKey key usage for ML-DSA"
+    published: null
+    accessed: "2026-12-28"
+    quote: "For asymmetric KMS keys with ML-DSA key pairs, specify <code>SIGN_VERIFY</code>."
 scopes:
   - id: kms-sign
     label: KMS Sign operation
@@ -89,6 +101,7 @@ scopes:
         source_refs:
           - kms-mldsa
           - kms-key-spec
+          - signatures-setup
         note: Select a matching ML-DSA key to use post-quantum signing in KMS.
         since_version: 2025-06-13
         algorithm: ML-DSA-44/65/87

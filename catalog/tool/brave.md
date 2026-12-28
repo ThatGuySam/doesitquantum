@@ -50,11 +50,11 @@ signatures:
       published: null
       accessed: 2026-12-11
       quote: Release v1.101.63 (Chromium 159.0.8154.59)
-    - url: https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/net/socket/ssl_client_socket_impl.cc?format=TEXT
-      title: Chromium 159.0.8154.59 SSL client
+    - url: "https://raw.githubusercontent.com/chromium/chromium/159.0.8154.59/net/socket/ssl_client_socket_impl.cc"
+      title: "Chromium 159.0.8154.59 TLS client verification preferences"
       published: null
-      accessed: 2026-12-11
-      quote: SSL_SIGN_ML_DSA_44, SSL_SIGN_ML_DSA_65, SSL_SIGN_ML_DSA_87,
+      accessed: "2026-12-28"
+      quote: "static const uint16_t kVerifyPrefs[] = { SSL_SIGN_ML_DSA_44, SSL_SIGN_ML_DSA_65, SSL_SIGN_ML_DSA_87,"
 summary: Brave desktop offers hybrid X25519MLKEM768 key exchange by default since 1.73.89, because Brave uses Chromium’s TLS implementation unmodified and Chromium 131 turns it on for desktop. On iOS the operating system handles TLS. ML-DSA certificates work only with a privately installed trust anchor.
 last_verified: 2026-12-11
 confidence: "primary"
@@ -85,11 +85,11 @@ scope_sources:
     accessed: 2026-12-11
     quote: Release v1.101.63 (Chromium 159.0.8154.59)
   - id: search-signatures-3
-    url: https://chromium.googlesource.com/chromium/src/+/refs/tags/159.0.8154.59/net/socket/ssl_client_socket_impl.cc?format=TEXT
-    title: Chromium 159.0.8154.59 SSL client
+    url: "https://raw.githubusercontent.com/chromium/chromium/159.0.8154.59/net/socket/ssl_client_socket_impl.cc"
+    title: "Chromium 159.0.8154.59 TLS client verification preferences"
     published: null
-    accessed: 2026-12-11
-    quote: SSL_SIGN_ML_DSA_44, SSL_SIGN_ML_DSA_65, SSL_SIGN_ML_DSA_87,
+    accessed: "2026-12-28"
+    quote: "static const uint16_t kVerifyPrefs[] = { SSL_SIGN_ML_DSA_44, SSL_SIGN_ML_DSA_65, SSL_SIGN_ML_DSA_87,"
   - id: brave-upstream-tls
     url: https://github.com/brave/brave-browser/wiki/TLS-Policy
     title: Brave browser wiki · TLS Policy

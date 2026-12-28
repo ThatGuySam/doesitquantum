@@ -21,6 +21,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-28 | [Cloudflare Tunnel &#40;cloudflared&#41;](catalog/cloud/cloudflare/cloudflare-tunnel.md) | Signatures | ❌ → 🔶 | Cloudflared 2026.12.2 adds beta ML-DSA-44 endpoint authentication with --pq on each replica. Trust … |
 | 2026-12-28 | [golang.org/x/mod](catalog/go/golang.org/x/mod.md) | Signatures | ➖ → 🔶 | The sumdb/note package supports ML-DSA-44 checkpoint cosignatures with explicitly configured keys o… |
 | 2026-12-26 | [drb](catalog/rubygems/drb.md) | Signatures | ❓ → 🔶 | DRb documents how to configure an ML-DSA certificate and private key. |
 | 2026-12-22 | [jwt](catalog/rubygems/jwt.md) | Signatures | ❌ → 🔶 | JWT 3.5.0 adds optional ML-DSA signing and verification with OpenSSL 3.5&#43; and the openssl gem 3.0&#43;. |
@@ -35,7 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-12 | [Mbed TLS](catalog/tool/mbedtls.md) | Key exchange | ❓ → ❌ | Key exchange: unknown to not-pq. The tagged Mbed TLS 4.3.0 TLS implementation builds its default gr… |
 | 2026-12-12 | [LibreSSL](catalog/tool/libressl.md) | Signatures | ❓ → ❌ | Signatures: unknown to not-pq. LibreSSL portable 4.4.1’s TLS signature implementation lists RSA and… |
 | 2026-12-12 | [I2P &#40;Java router&#41;](catalog/tool/i2p.md) | Signatures | ❓ → ❌ | Signatures: unknown to not-pq. The I2P low-level specification identifies Ed25519 as the default ro… |
-| 2026-12-12 | [Git &#40;HTTPS transport&#41;](catalog/tool/git.md) | Signatures | ❓ → 🔶 | Signatures: unknown to pq-opt-in. Git HTTPS can use OpenSSL 3.5 or newer through a compatible libcu… |
 
 <!-- END GENERATED: recent -->
 

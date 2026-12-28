@@ -20,6 +20,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: pq-opt-in
+  requires: [api-call]
   since_version: 0.11.0 (final ML-KEM)
   algorithm: ML-KEM
   note: Version 0.11.0 updated ML-KEM to FIPS 203 and retained pre-standard Kyber. Open Quantum Safe describes liboqs as a research and prototyping library. Its separate oqs-provider prototype integrates hybrid exchange with TLS 1.3.
@@ -44,8 +45,14 @@ key_exchange:
       published: null
       accessed: "2026-12-13"
       quote: "oqs-provider: A standalone prototype OpenSSL 3 provider enabling liboqs-based quantum-safe and hybrid key authentication and exchange for TLS 1.3"
+    - url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs/0.17.0/tests/example_kem.c"
+      title: "liboqs 0.17.0 key encapsulation example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "kem = OQS_KEM_new(OQS_KEM_alg_ml_kem_768);"
 signatures:
   status: pq-opt-in
+  requires: [api-call]
   since_version: 0.12.0 (final ML-DSA)
   algorithm: ML-DSA, SLH-DSA
   note: Version 0.12.0 updated ML-DSA to FIPS 204. Version 0.15.0 integrated SLH-DSA. Callers select the signature algorithm through the API.
@@ -65,6 +72,11 @@ signatures:
       published: null
       accessed: "2026-12-13"
       quote: "Integrated SLH-DSA implementation from pq-code-package/slhdsa-c"
+    - url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs/0.17.0/tests/example_sig.c"
+      title: "liboqs 0.17.0 signing example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "sig = OQS_SIG_new(OQS_SIG_alg_ml_dsa_65);"
 summary: "Choose the algorithm and check the integration that puts it on the wire."
 last_verified: "2026-12-13"
 confidence: "primary"
@@ -82,6 +94,12 @@ scope_sources:
     quote: This release updates ML-KEM implementations to their [final FIPS 203]
     published: 2024-09-27
     accessed: 2026-12-09
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs/0.17.0/tests/example_kem.c"
+    title: "liboqs 0.17.0 key encapsulation example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "kem = OQS_KEM_new(OQS_KEM_alg_ml_kem_768);"
 scopes:
   - id: primitive-api
     label: Primitive API
@@ -101,6 +119,7 @@ scopes:
         source_refs:
           - primitive-api
           - final-mlkem
+          - key-exchange-setup
         note: Choose an ML-KEM implementation through the API. The primitive library has no network endpoint in this operation.
         since_version: 0.11.0 (final ML-KEM)
         algorithm: ML-KEM

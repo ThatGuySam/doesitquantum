@@ -129,6 +129,7 @@ key_exchange:
       quote: "Pure Rust implementation of ML-DSA (formerly known as CRYSTALS-Dilithium) as described in FIPS-204 (final)"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "0.0.4"
   algorithm: "ML-DSA"
   note: "Select an ML-DSA parameter set with the library API."
@@ -138,10 +139,10 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "use ml_dsa::{MlDsa65, KeyGen, signature::{Keypair, Signer, Verifier}};"
-    - url: "https://docs.rs/ml-dsa/0.1.3/ml_dsa/"
+    - url: "https://raw.githubusercontent.com/RustCrypto/signatures/ml-dsa/v0.1.3/ml-dsa/src/lib.rs"
       title: "RustCrypto ml-dsa 0.1.3 signing example"
       published: null
-      accessed: "2026-12-16"
+      accessed: "2026-12-28"
       quote: "let sk = SigningKey::<MlDsa65>::generate();"
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-16"

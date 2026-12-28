@@ -46,6 +46,7 @@ key_exchange:
       quote: "Negotiated TLS1.3 group: X25519MLKEM768"
 signatures:
   status: "pq-opt-in"
+  requires: [flag]
   since_version: null
   algorithm: "ML-DSA-65 (OpenSSL)"
   note: "Verified local signing and verification with an explicitly generated ML-DSA-65 key in OpenSSL. This capability applies to applications choosing that key type. OS package signing and SSH host authentication are outside this claim."
@@ -60,6 +61,11 @@ signatures:
       published: "2026-12-03"
       accessed: "2026-12-03"
       quote: "Signature Verified Successfully"
+    - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.6.0/doc/man1/openssl-genpkey.pod.in"
+      title: "OpenSSL 3.6 genpkey example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "openssl genpkey -algorithm ML-DSA-65"
 summary: "On Omarchy 4.5.0, OpenSSL and OpenSSH prefer hybrid key exchange with compatible peers. Applications can opt into ML-DSA signatures through OpenSSL."
 last_verified: "2026-12-09"
 confidence: "observed"

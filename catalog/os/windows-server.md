@@ -41,6 +41,7 @@ key_exchange:
       quote: '"sshd.exe","9.5.6.4"'
 signatures:
   status: pq-opt-in
+  requires: [setting]
   since_version: null
   algorithm: ML-DSA
   note: The October 2026 security update supports PQ TLS authentication with a suitable certificate.
@@ -55,6 +56,11 @@ signatures:
       published: 2026-11-17
       accessed: 2026-12-03
       quote: X.509 certificates using ML-DSA
+    - url: "https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/766062c97d25b51ec8961b5ddae27ddef76bd827/WindowsServerDocs/identity/ad-cs/ml-dsa-overview.md"
+      title: "Microsoft AD CS guidance on TLS authentication"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Configure Web Server, User, and Computer templates to issue ML-DSA certificates that authenticate servers and clients by using post-quantum signatures."
 summary: Check the OS build, Schannel group policy and separately serviced OpenSSH feature.
 last_verified: 2026-12-09
 confidence: primary

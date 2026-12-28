@@ -46,6 +46,7 @@ key_exchange:
       quote: "SecP256r1MLKEM768 and SecP384r1MLKEM1024 post-quantum key exchanges are now enabled by default."
 signatures:
   status: "pq-opt-in"
+  requires: [setting]
   since_version: "1.27"
   algorithm: "ML-DSA"
   note: "TLS 1.3 authentication requires a compatible certificate."
@@ -55,6 +56,11 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "crypto/tls now supports ML-DSA signatures in TLS 1.3"
+    - url: "https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/common.go"
+      title: "Go 1.27.5 TLS Certificate.PrivateKey requirements"
+      published: null
+      accessed: "2026-12-28"
+      quote: "This must implement [crypto.Signer] with an RSA, ECDSA, Ed25519 // (TLS 1.2+), or ML-DSA (TLS 1.3) PublicKey."
 summary: "Read the toolchain version in the running Go binary."
 last_verified: "2026-12-09"
 confidence: "primary"
@@ -102,6 +108,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: crypto/tls now supports ML-DSA signatures in TLS 1.3
     id: signatures-1
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/common.go"
+    title: "Go 1.27.5 TLS Certificate.PrivateKey requirements"
+    published: null
+    accessed: "2026-12-28"
+    quote: "This must implement [crypto.Signer] with an RSA, ECDSA, Ed25519 // (TLS 1.2+), or ML-DSA (TLS 1.3) PublicKey."
 scopes:
   - id: tls
     label: Go crypto/tls with default groups
@@ -136,6 +148,7 @@ scopes:
         algorithm: ML-DSA
         source_refs:
           - signatures-1
+          - signatures-setup
       - role: server
         capability: key_exchange
         status: pq-default
@@ -155,6 +168,7 @@ scopes:
         algorithm: ML-DSA
         source_refs:
           - signatures-1
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

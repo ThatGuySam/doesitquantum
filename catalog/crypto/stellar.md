@@ -29,6 +29,7 @@ key_exchange:
   sources: []
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "Protocol 30"
   algorithm: "ML-DSA-44 and ML-DSA-65 (contract authorization), Ed25519 (native transactions)"
   note: "Under CAP-0087 a contract account can require an ML-DSA signature. The public Horizon API reported Protocol 30 on mainnet on December 3, 2026. The Stellar Development Foundation's plan targets a native signer type for classic accounts in 2027."
@@ -48,6 +49,11 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Add post-quantum signature verification to Soroban as native host functions, supporting ML-DSA-44 and ML-DSA-65"
+    - url: "https://raw.githubusercontent.com/stellar/stellar-docs/fd6567e438e59476b2ee4482d4807dc5377bbdd8/docs/build/smart-contracts/example-contracts/ml-dsa-account.mdx"
+      title: "Stellar Protocol 30 custom account example"
+      published: null
+      accessed: "2026-12-28"
+      quote: ".ml_dsa_65_verify(&public_key, &signature_payload.into(), &signature, &context);"
 headline_scope: transaction-signing
 scope_sources:
   - url: https://stellar.org/blog/developers/introducing-bell-protocol-30-on-stellar
@@ -74,6 +80,12 @@ scope_sources:
     accessed: 2026-12-10
     quote: curve25519DeriveSharedKey(mECDHSecretKey, mECDHPublicKey, remotePublic
     id: mainnet-transport-1
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/stellar/stellar-docs/fd6567e438e59476b2ee4482d4807dc5377bbdd8/docs/build/smart-contracts/example-contracts/ml-dsa-account.mdx"
+    title: "Stellar Protocol 30 custom account example"
+    published: null
+    accessed: "2026-12-28"
+    quote: ".ml_dsa_65_verify(&public_key, &signature_payload.into(), &signature, &context);"
 scopes:
   - id: transaction-signing
     label: Stellar Soroban contract account verification
@@ -99,6 +111,7 @@ scopes:
           - signatures-1
           - signatures-2
           - signatures-3
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

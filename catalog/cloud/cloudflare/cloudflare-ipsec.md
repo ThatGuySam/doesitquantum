@@ -20,6 +20,7 @@ parent: "cloudflare"
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [setting]
   since_version: null
   algorithm: "ML-KEM-768/1024 + DH group 20"
   note: ""
@@ -29,6 +30,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "supports post-quantum key agreement with compatible third-party network devices using standard IKEv2"
+    - url: "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/e2d5f6ce237f3e89c06d3bf93b4a8620d82577f0/src/content/docs/cloudflare-wan/reference/gre-ipsec-tunnels.mdx"
+      title: "Cloudflare WAN IKEv2 router settings"
+      published: null
+      accessed: "2026-12-28"
+      quote: "When configuring the first Additional Key Exchange, use the IANA-assigned Transform ID `36` for ML-KEM-768, or Transform ID `37` for ML-KEM-1024."
 signatures:
   status: "not-pq"
   since_version: null
@@ -72,6 +78,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Signatures Not yet
     id: signatures-1
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/e2d5f6ce237f3e89c06d3bf93b4a8620d82577f0/src/content/docs/cloudflare-wan/reference/gre-ipsec-tunnels.mdx"
+    title: "Cloudflare WAN IKEv2 router settings"
+    published: null
+    accessed: "2026-12-28"
+    quote: "When configuring the first Additional Key Exchange, use the IANA-assigned Transform ID `36` for ML-KEM-768, or Transform ID `37` for ML-KEM-1024."
 scopes:
   - id: ikev2
     label: Third-party IPsec IKEv2 tunnel
@@ -94,6 +106,7 @@ scopes:
         algorithm: ML-KEM-768/1024 + DH group 20
         source_refs:
           - key-exchange-1
+          - key-exchange-setup
       - role: peer
         capability: signatures
         status: not-pq

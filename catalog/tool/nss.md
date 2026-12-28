@@ -56,20 +56,31 @@ key_exchange:
       quote: "HYGROUP(mlkem768, x25519, 256, MLKEM768, X25519, PR_TRUE)"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: null
   algorithm: "ML-DSA"
   note: "NSS has signature and certificate support by 3.128; a compatible credential is required."
   sources:
-    - url: "https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_128.html"
-      title: "NSS 3.128 release notes — Firefox Source Docs documentation"
+    - url: "https://raw.githubusercontent.com/mozilla/nss/NSS_3_128_RTM/doc/src/releases/nss_3_128.md"
+      title: "NSS 3.128 release notes"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-28"
       quote: "ML-DSA tests for Sign/Verify, certificates and pkcs12."
     - url: "https://raw.githubusercontent.com/mozilla/nss/NSS_3_128_RTM/lib/ssl/ssl3con.c"
       title: "raw.githubusercontent.com/mozilla/nss/NSS_3_128_RTM/lib/ssl/ssl3con.c"
       published: null
       accessed: "2026-12-03"
       quote: "ssl_sig_mldsa44, ssl_sig_mldsa65, ssl_sig_mldsa87,"
+    - url: "https://raw.githubusercontent.com/mozilla/nss/NSS_3_128_RTM/lib/ssl/ssl.h"
+      title: "NSS 3.128 server certificate API"
+      published: null
+      accessed: "2026-12-28"
+      quote: "SSL_ConfigServerCert( PRFileDesc *fd, CERTCertificate *cert, SECKEYPrivateKey *key,"
+    - url: "https://raw.githubusercontent.com/mozilla/nss/NSS_3_128_RTM/gtests/ssl_gtest/tls_mldsa_unittest.cc"
+      title: "NSS 3.128 ML-DSA certificate test"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Reset(TlsAgent::kServerMlDsa65); Connect(); CheckKeys(ssl_auth_mldsa65, ssl_sig_mldsa65);"
 summary: "NSS added hybrid key exchange support in 3.105 and put it first in the default list in 3.118. Applications can change this order."
 last_verified: "2026-12-09"
 confidence: "primary"
@@ -111,10 +122,10 @@ scope_sources:
     accessed: '2026-12-03'
     quote: HYGROUP(mlkem768, x25519, 256, MLKEM768, X25519, PR_TRUE)
     id: key-exchange-6
-  - url: https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_128.html
-    title: NSS 3.128 release notes — Firefox Source Docs documentation
+  - url: "https://raw.githubusercontent.com/mozilla/nss/NSS_3_128_RTM/doc/src/releases/nss_3_128.md"
+    title: "NSS 3.128 release notes"
     published: null
-    accessed: '2026-12-03'
+    accessed: "2026-12-28"
     quote: ML-DSA tests for Sign/Verify, certificates and pkcs12.
     id: signatures-1
   - url: https://raw.githubusercontent.com/mozilla/nss/NSS_3_128_RTM/lib/ssl/ssl3con.c
