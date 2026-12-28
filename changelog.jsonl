@@ -5589,3 +5589,4 @@
 {"date":"2026-12-28","type":"corrected","ecosystem":"npm","id":"browserslist","summary":"Trace the optional database update in Browserslist 4.30.0.","source":"https://raw.githubusercontent.com/browserslist/browserslist/4.30.0/cli.js"}
 {"date":"2026-12-28","type":"corrected","ecosystem":"pypi","id":"flask","summary":"Document the development server certificate option.","source":"https://raw.githubusercontent.com/pallets/flask/3.1.3/src/flask/cli.py"}
 {"date":"2026-12-28","type":"corrected","ecosystem":"go","id":"github.com/nats-io/nats.go","summary":"Trace nonce signing to NKeys v0.4.16.","source":"https://raw.githubusercontent.com/nats-io/nkeys/v0.4.16/keypair.go"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"pypi","id":"s3transfer","summary":"Document the AWS CRT transfer TLS switch.","source":"https://raw.githubusercontent.com/boto/s3transfer/0.19.5/s3transfer/crt.py"}

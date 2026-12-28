@@ -23,13 +23,23 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from botocore or AWS CRT."
+  note: "The CRT client enables TLS by default through use_ssl. The selected client and its configuration determine the algorithms."
   sources:
     - url: "https://pypi.org/pypi/s3transfer/json"
       title: "PyPI publisher metadata for s3transfer"
       published: null
       accessed: "2026-12-03"
       quote: "An Amazon S3 Transfer Manager"
+    - url: https://raw.githubusercontent.com/boto/s3transfer/0.19.5/s3transfer/crt.py
+      title: "s3transfer 0.19.5 CRT client TLS mode"
+      published: null
+      accessed: 2026-12-28
+      quote: "S3RequestTlsMode.ENABLED if use_ssl else S3RequestTlsMode.DISABLED"
+    - url: https://raw.githubusercontent.com/boto/s3transfer/0.19.5/s3transfer/crt.py
+      title: "s3transfer 0.19.5 CRT client default"
+      published: null
+      accessed: 2026-12-28
+      quote: "By default, SSL is used."
 signatures:
   status: "unknown"
   since_version: null
@@ -42,7 +52,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "An Amazon S3 Transfer Manager"
 summary: "Check botocore or AWS CRT for the effective algorithms."
-last_verified: "2026-12-26"
+last_verified: "2026-12-28"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
