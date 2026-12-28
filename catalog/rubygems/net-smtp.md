@@ -23,8 +23,18 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "The default auto setting uses STARTTLS when the server supports it. The negotiated group depends on the TLS configuration and peer."
+  sources:
+    - url: https://raw.githubusercontent.com/ruby/net-smtp/v0.5.2/lib/net/smtp.rb
+      title: "net-smtp 0.5.2 STARTTLS behavior"
+      published: null
+      accessed: 2026-12-28
+      quote: "if +:auto+, use STARTTLS when the server supports it"
+    - url: https://raw.githubusercontent.com/ruby/net-smtp/v0.5.2/lib/net/smtp.rb
+      title: "net-smtp 0.5.2 connection defaults"
+      published: null
+      accessed: 2026-12-28
+      quote: "tls: false, starttls: :auto, tls_verify: true"
 signatures:
   status: unknown
   since_version: null
@@ -32,8 +42,8 @@ signatures:
   note: ""
   sources: []
 summary: SMTP client that opens connections; STARTTLS/SMTPS via Ruby's openssl.
-last_verified: 2026-12-09
-confidence: unverified
+last_verified: 2026-12-28
+confidence: primary
 upstream_url: https://github.com/ruby/net-smtp
 dependencies:
   - target: rubygems/net-protocol
