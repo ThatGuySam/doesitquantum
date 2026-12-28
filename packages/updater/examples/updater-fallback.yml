@@ -1,0 +1,87 @@
+name: Hosted updater fallback
+
+# Inactive example. A run reads the newest
+# desktop observation committed to the checkout. When it is older than the limit,
+# the job runs bounded version and dependency checks, dry-runs the proposals and
+# reports them in the run summary. It never applies, commits or publishes anything,
+# and it leaves TLS observation to the Worker import in observations.yml.
+
+on:
+  # Optional after separate schedule review. Scheduled pages rotate by UTC day.
+  # schedule:
+  #   - cron: "41 6 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Run the checks even when the desktop is current
+        type: boolean
+        default: false
+      checks:
+        description: Checks to run
+        type: choice
+        options: [all, versions, dependencies]
+        default: all
+      limit:
+        description: Entries per check, from 1 to 200
+        type: string
+        default: "50"
+      cursor:
+        description: Resume after this catalog key, as printed in an earlier summary
+        type: string
+        default: ""
+      max_age_hours:
+        description: Hours without a desktop observation before it counts as offline
+        type: string
+        default: "48"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: updater-fallback-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || 'schedule' }}
+  cancel-in-progress: true
+
+jobs:
+  fallback:
+    name: Read-only updater checks
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FALLBACK_FORCE: ${{ inputs.force }}
+      FALLBACK_CHECKS: ${{ inputs.checks }}
+      FALLBACK_LIMIT: ${{ inputs.limit }}
+      FALLBACK_CURSOR: ${{ inputs.cursor }}
+      FALLBACK_MAX_AGE_HOURS: ${{ inputs.max_age_hours }}
+    steps:
+      - name: Check out the catalog
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.4.5"
+          no-cache: true
+
+      - name: Read the desktop heartbeat
+        id: gate
+        run: bun --no-install --no-env-file packages/updater/src/fallback-run.ts gate
+
+      - name: Install pinned dependencies
+        if: steps.gate.outputs.run == 'true'
+        run: bun install --frozen-lockfile --ignore-scripts
+
+      - name: Run the checks and dry-run their proposals
+        if: steps.gate.outputs.run == 'true'
+        run: bun --no-install --no-env-file packages/updater/src/fallback-run.ts check "$RUNNER_TEMP"
+
+      - name: Confirm the checkout is unchanged
+        if: always() && steps.gate.outputs.run == 'true'
+        run: |
+          status=$(git status --porcelain)
+          if [ -n "$status" ]; then
+            echo "::error title=Updater fallback::A read-only check changed the checkout."
+            exit 1
+          fi
