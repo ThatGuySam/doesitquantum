@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This library parses and compares versions and checks version constraints in Go."
+description_source: https://raw.githubusercontent.com/hashicorp/go-version/v1.9.0/README.md
 latest_known_version: v1.9.0
 latest_known_version_source: https://proxy.golang.org/github.com/hashicorp/go-version/@latest
 latest_known_version_checked: 2026-12-09

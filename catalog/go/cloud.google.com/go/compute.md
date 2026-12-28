@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The Go client for the Google Compute Engine API manages compute resources."
+description_source: https://raw.githubusercontent.com/googleapis/google-cloud-go/compute/v1.77.0/compute/README.md
 latest_known_version: v1.77.0
 latest_known_version_source: https://proxy.golang.org/cloud.google.com/go/compute/@latest
 latest_known_version_checked: 2026-12-16

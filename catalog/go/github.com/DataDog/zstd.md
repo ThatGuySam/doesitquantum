@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This Go package wraps the Zstandard compression and decompression library."
+description_source: https://raw.githubusercontent.com/DataDog/zstd/v1.5.7/README.md
 latest_known_version: v1.5.7
 latest_known_version_source: https://proxy.golang.org/github.com/!data!dog/zstd/@latest
 latest_known_version_checked: 2026-12-09

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "On Windows, mousetrap checks whether a user launched a program from Explorer."
+description_source: https://raw.githubusercontent.com/inconshreveable/mousetrap/v1.1.0/README.md
 latest_known_version: v1.1.0
 latest_known_version_source: https://proxy.golang.org/github.com/inconshreveable/mousetrap/@latest
 latest_known_version_checked: 2026-12-09

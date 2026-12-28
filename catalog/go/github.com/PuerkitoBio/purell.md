@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Purell normalizes URLs in Go applications."
+description_source: https://raw.githubusercontent.com/PuerkitoBio/purell/v1.2.2/README.md
 latest_known_version: v1.2.2
 latest_known_version_source: https://proxy.golang.org/github.com/!puerkito!bio/purell/@latest
 latest_known_version_checked: 2026-12-09

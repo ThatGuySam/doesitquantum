@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "reflect2 provides reflection helpers for inspecting and modifying Go values."
+description_source: https://raw.githubusercontent.com/modern-go/reflect2/v1.0.2/README.md
 latest_known_version: v1.0.2
 latest_known_version_source: https://proxy.golang.org/github.com/modern-go/reflect2/@latest
 latest_known_version_checked: 2026-12-09

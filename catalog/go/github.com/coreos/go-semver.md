@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This library parses, sorts and compares semantic versions in Go."
+description_source: https://raw.githubusercontent.com/coreos/go-semver/v0.3.1/README.md
 latest_known_version: v0.3.1
 latest_known_version_source: https://proxy.golang.org/github.com/coreos/go-semver/@latest
 latest_known_version_checked: 2026-12-09

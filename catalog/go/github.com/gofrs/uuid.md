@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This Go library generates and parses universally unique identifiers."
+description_source: https://raw.githubusercontent.com/gofrs/uuid/v4.4.0/README.md
 latest_known_version: v4.4.0+incompatible
 latest_known_version_source: https://proxy.golang.org/github.com/gofrs/uuid/@latest
 latest_known_version_checked: 2026-12-09

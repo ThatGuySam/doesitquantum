@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Testcontainers for Go starts and cleans up containers for automated tests."
+description_source: https://raw.githubusercontent.com/testcontainers/testcontainers-go/v0.45.0/README.md
 latest_known_version: v0.45.0
 latest_known_version_source: https://proxy.golang.org/github.com/testcontainers/testcontainers-go/@latest
 latest_known_version_checked: 2026-12-09

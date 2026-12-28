@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "gRPC-Gateway generates an HTTP reverse proxy from Protocol Buffers service definitions."
+description_source: https://raw.githubusercontent.com/grpc-ecosystem/grpc-gateway/v1.16.0/README.md
 latest_known_version: v1.16.0
 latest_known_version_source: https://proxy.golang.org/github.com/grpc-ecosystem/grpc-gateway/@latest
 latest_known_version_checked: 2026-12-09

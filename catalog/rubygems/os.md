@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The OS gem identifies the operating system and its word size for Ruby programs."
+description_source: https://rubygems.org/api/v1/gems/os.json
 latest_known_version: 1.1.4
 latest_known_version_source: https://rubygems.org/api/v1/gems/os.json
 latest_known_version_checked: 2026-12-09

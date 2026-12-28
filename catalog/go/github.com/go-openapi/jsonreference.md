@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This Go library implements JSON Reference for referring to values in JSON documents."
+description_source: https://raw.githubusercontent.com/go-openapi/jsonreference/v1.0.5/README.md
 latest_known_version: v1.0.5
 latest_known_version_source: https://proxy.golang.org/github.com/go-openapi/jsonreference/@latest
 latest_known_version_checked: 2026-12-28

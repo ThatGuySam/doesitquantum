@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "fill-range creates ranges of letters or numbers and can generate regular expression patterns."
+description_source: https://registry.npmjs.org/fill-range/latest
 latest_known_version: 7.1.1
 latest_known_version_source: https://registry.npmjs.org/fill-range/latest
 latest_known_version_checked: 2026-12-09

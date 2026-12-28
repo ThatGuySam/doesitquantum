@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Hugging Face Tokenizers splits text into tokens for language models."
+description_source: https://pypi.org/pypi/tokenizers/json
 latest_known_version: 1.0.1
 latest_known_version_source: https://pypi.org/pypi/tokenizers/json
 latest_known_version_checked: 2026-12-25

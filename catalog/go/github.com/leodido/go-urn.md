@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This Go library parses Uniform Resource Names."
+description_source: https://raw.githubusercontent.com/leodido/go-urn/v1.5.0/README.md
 latest_known_version: v1.5.0
 latest_known_version_source: https://proxy.golang.org/github.com/leodido/go-urn/@latest
 latest_known_version_checked: 2026-12-09

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This Go library encodes and decodes data in formats including MessagePack, CBOR and JSON."
+description_source: https://raw.githubusercontent.com/ugorji/go/codec/v1.3.2/codec/README.md
 latest_known_version: v1.3.2
 latest_known_version_source: https://proxy.golang.org/github.com/ugorji/go/codec/@latest
 latest_known_version_checked: 2026-12-09

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This package provides the OpenTracing API for instrumenting Go applications."
+description_source: https://raw.githubusercontent.com/opentracing/opentracing-go/v1.2.0/README.md
 latest_known_version: v1.2.0
 latest_known_version_source: https://proxy.golang.org/github.com/opentracing/opentracing-go/@latest
 latest_known_version_checked: 2026-12-09

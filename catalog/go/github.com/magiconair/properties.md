@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This Go library reads and writes properties files and can load them from URLs."
+description_source: https://raw.githubusercontent.com/magiconair/properties/v1.19.0/README.md
 latest_known_version: v1.19.0
 latest_known_version_source: https://proxy.golang.org/github.com/magiconair/properties/@latest
 latest_known_version_checked: 2026-12-09

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This package implements server-sent events for Go applications."
+description_source: https://raw.githubusercontent.com/gin-contrib/sse/v1.2.1/README.md
 latest_known_version: v1.2.1
 latest_known_version_source: https://proxy.golang.org/github.com/gin-contrib/sse/@latest
 latest_known_version_checked: 2026-12-09

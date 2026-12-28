@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "StableDeref marks Rust containers whose target address stays fixed when the container moves."
+description_source: https://raw.githubusercontent.com/storyyeller/stable_deref_trait/30002b4228f7cdee309217b6bf6eee099dda0b00/src/lib.rs
 latest_known_version: 1.2.1
 latest_known_version_source: https://index.crates.io/st/ab/stable_deref_trait
 latest_known_version_checked: 2026-12-09

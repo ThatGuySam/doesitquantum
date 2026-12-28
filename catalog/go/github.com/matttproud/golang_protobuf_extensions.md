@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This library adds helpers for reading and writing length-delimited Protocol Buffers records in Go."
+description_source: https://raw.githubusercontent.com/matttproud/golang_protobuf_extensions/v1.0.4/README.md
 latest_known_version: v1.0.4
 latest_known_version_source: https://proxy.golang.org/github.com/matttproud/golang_protobuf_extensions/@latest
 latest_known_version_checked: 2026-12-09

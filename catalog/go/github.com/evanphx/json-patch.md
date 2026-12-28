@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This Go library applies JSON Patch and JSON Merge Patch operations to documents."
+description_source: https://raw.githubusercontent.com/evanphx/json-patch/v0.5.2/README.md
 latest_known_version: v0.5.2
 latest_known_version_source: https://proxy.golang.org/github.com/evanphx/json-patch/@latest
 latest_known_version_checked: 2026-12-09

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Go kit provides tools for building microservices and other Go applications."
+description_source: https://raw.githubusercontent.com/go-kit/kit/v0.13.0/README.md
 latest_known_version: v0.13.0
 latest_known_version_source: https://proxy.golang.org/github.com/go-kit/kit/@latest
 latest_known_version_checked: 2026-12-09

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Shoulda Matchers provides Rails test assertions for RSpec and Minitest."
+description_source: https://rubygems.org/api/v1/gems/shoulda-matchers.json
 latest_known_version: 8.0.1
 latest_known_version_source: https://rubygems.org/api/v1/gems/shoulda-matchers.json
 latest_known_version_checked: 2026-12-09

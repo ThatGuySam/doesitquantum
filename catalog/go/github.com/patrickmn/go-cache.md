@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "go-cache stores key-value pairs in memory with optional expiration times."
+description_source: https://raw.githubusercontent.com/patrickmn/go-cache/v2.1.0/README.md
 latest_known_version: v2.1.0+incompatible
 latest_known_version_source: https://proxy.golang.org/github.com/patrickmn/go-cache/@latest
 latest_known_version_checked: 2026-12-09

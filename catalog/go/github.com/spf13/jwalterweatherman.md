@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "jWalterWeatherman routes messages to the terminal and to a separate log writer."
+description_source: https://raw.githubusercontent.com/spf13/jwalterweatherman/v1.1.0/README.md
 latest_known_version: v1.1.0
 latest_known_version_source: https://proxy.golang.org/github.com/spf13/jwalterweatherman/@latest
 latest_known_version_checked: 2026-12-09

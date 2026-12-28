@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Babel Traverse walks syntax trees and lets callers add, replace or remove nodes."
+description_source: https://registry.npmjs.org/%40babel%2Ftraverse/latest
 latest_known_version: 8.1.8
 latest_known_version_source: https://registry.npmjs.org/%40babel%2Ftraverse/latest
 latest_known_version_checked: 2026-12-16

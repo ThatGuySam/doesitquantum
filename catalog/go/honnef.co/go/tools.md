@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Staticcheck analyzes Go code for bugs and suggests simplifications."
+description_source: https://raw.githubusercontent.com/dominikh/go-tools/v0.8.2/README.md
 latest_known_version: v0.8.2
 latest_known_version_source: https://proxy.golang.org/honnef.co/go/tools/@latest
 latest_known_version_checked: 2026-12-09

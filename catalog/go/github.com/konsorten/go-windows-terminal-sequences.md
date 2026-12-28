@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This Go package enables terminal color sequences in the Windows console."
+description_source: https://raw.githubusercontent.com/konsorten/go-windows-terminal-sequences/v1.0.3/README.md
 latest_known_version: v1.0.3
 latest_known_version_source: https://proxy.golang.org/github.com/konsorten/go-windows-terminal-sequences/@latest
 latest_known_version_checked: 2026-12-09

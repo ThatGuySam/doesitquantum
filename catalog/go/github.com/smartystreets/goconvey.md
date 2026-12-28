@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "GoConvey runs Go tests and displays their results in the terminal or a browser."
+description_source: https://raw.githubusercontent.com/smartystreets/goconvey/v1.8.1/README.md
 latest_known_version: v1.8.1
 latest_known_version_source: https://proxy.golang.org/github.com/smartystreets/goconvey/@latest
 latest_known_version_checked: 2026-12-09

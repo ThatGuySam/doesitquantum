@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This library uses Go generics to work with slices, maps and channels."
+description_source: https://raw.githubusercontent.com/samber/lo/v1.53.0/README.md
 latest_known_version: v1.53.0
 latest_known_version_source: https://proxy.golang.org/github.com/samber/lo/@latest
 latest_known_version_checked: 2026-12-09

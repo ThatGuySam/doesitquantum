@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "etcd stores configuration and service discovery data in a distributed key-value store."
+description_source: https://raw.githubusercontent.com/coreos/etcd/v2.3.8/README.md
 latest_known_version: v2.3.8+incompatible
 latest_known_version_source: https://proxy.golang.org/github.com/coreos/etcd/@latest
 latest_known_version_checked: 2026-12-09

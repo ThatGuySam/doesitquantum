@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "ruamel.yaml reads and writes YAML while preserving comments and key order."
+description_source: https://pypi.org/pypi/ruamel-yaml/json
 latest_known_version: 0.19.1
 latest_known_version_source: https://pypi.org/pypi/ruamel-yaml/json
 latest_known_version_checked: 2026-12-09

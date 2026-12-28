@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "ChildProcess starts and controls external programs from Ruby."
+description_source: https://rubygems.org/api/v1/gems/childprocess.json
 latest_known_version: 5.1.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/childprocess.json
 latest_known_version_checked: 2026-12-09

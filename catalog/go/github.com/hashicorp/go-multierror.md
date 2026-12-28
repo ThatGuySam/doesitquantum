@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This package combines several Go errors into a single error value."
+description_source: https://raw.githubusercontent.com/hashicorp/go-multierror/v1.1.1/README.md
 latest_known_version: v1.1.1
 latest_known_version_source: https://proxy.golang.org/github.com/hashicorp/go-multierror/@latest
 latest_known_version_checked: 2026-12-09

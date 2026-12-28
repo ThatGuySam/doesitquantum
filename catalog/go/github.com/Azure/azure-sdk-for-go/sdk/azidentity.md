@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Azure Identity supplies Microsoft Entra ID credentials to Azure SDK clients in Go."
+description_source: https://raw.githubusercontent.com/Azure/azure-sdk-for-go/sdk/azidentity/v1.15.0/sdk/azidentity/README.md
 latest_known_version: v1.15.0
 latest_known_version_source: https://proxy.golang.org/github.com/!azure/azure-sdk-for-go/sdk/azidentity/@latest
 latest_known_version_checked: 2026-12-09

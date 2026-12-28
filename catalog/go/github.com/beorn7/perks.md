@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Perks estimates quantiles over a stream of values in Go."
+description_source: https://raw.githubusercontent.com/beorn7/perks/v1.0.1/README.md
 latest_known_version: v1.0.1
 latest_known_version_source: https://proxy.golang.org/github.com/beorn7/perks/@latest
 latest_known_version_checked: 2026-12-09

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Zeroize clears sensitive values from memory in Rust programs."
+description_source: https://raw.githubusercontent.com/RustCrypto/utils/c66481d9952cb8f363e7140c7122e3d238581ca6/zeroize/src/lib.rs
 latest_known_version: 1.9.2
 latest_known_version_source: https://index.crates.io/ze/ro/zeroize
 latest_known_version_checked: 2026-12-09

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This library instruments Go applications and sends runtime metrics to configured outputs."
+description_source: https://raw.githubusercontent.com/armon/go-metrics/v0.4.1/README.md
 latest_known_version: v0.4.1
 latest_known_version_source: https://proxy.golang.org/github.com/armon/go-metrics/@v/v0.4.1.mod
 latest_known_version_checked: 2026-12-09

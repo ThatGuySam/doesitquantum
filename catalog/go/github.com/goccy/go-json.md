@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This library encodes and decodes JSON using an API compatible with Go’s encoding/json package."
+description_source: https://raw.githubusercontent.com/goccy/go-json/v0.12.0/README.md
 latest_known_version: v0.12.0
 latest_known_version_source: https://proxy.golang.org/github.com/goccy/go-json/@latest
 latest_known_version_checked: 2026-12-09

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Daemons runs Ruby scripts as background services."
+description_source: https://rubygems.org/api/v1/gems/daemons.json
 latest_known_version: 1.4.1
 latest_known_version_source: https://rubygems.org/api/v1/gems/daemons.json
 latest_known_version_checked: 2026-12-09

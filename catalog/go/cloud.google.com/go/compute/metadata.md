@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Go programs use this library to read instance metadata from the Google Cloud metadata service."
+description_source: https://raw.githubusercontent.com/googleapis/google-cloud-go/compute/metadata/v0.10.0/compute/metadata/README.md
 latest_known_version: v0.10.0
 latest_known_version_source: https://proxy.golang.org/cloud.google.com/go/compute/metadata/@latest
 latest_known_version_checked: 2026-12-09

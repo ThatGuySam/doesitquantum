@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "go-querystring encodes Go structs as URL query parameters."
+description_source: https://raw.githubusercontent.com/google/go-querystring/v1.2.0/README.md
 latest_known_version: v1.2.0
 latest_known_version_source: https://proxy.golang.org/github.com/google/go-querystring/@latest
 latest_known_version_checked: 2026-12-09

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This Go library compresses and decompresses Brotli data."
+description_source: https://raw.githubusercontent.com/andybalholm/brotli/v1.3.0/README.md
 latest_known_version: v1.3.0
 latest_known_version_source: https://proxy.golang.org/github.com/andybalholm/brotli/@latest
 latest_known_version_checked: 2026-12-09

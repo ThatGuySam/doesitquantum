@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This library provides locale data and plural rules for Go applications."
+description_source: https://raw.githubusercontent.com/go-playground/locales/v0.14.2/README.md
 latest_known_version: v0.14.2
 latest_known_version_source: https://proxy.golang.org/github.com/go-playground/locales/@latest
 latest_known_version_checked: 2026-12-09

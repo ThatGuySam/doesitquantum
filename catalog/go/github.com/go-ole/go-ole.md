@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "go-ole lets Go applications call Windows COM interfaces through shared libraries."
+description_source: https://raw.githubusercontent.com/go-ole/go-ole/v1.3.0/README.md
 latest_known_version: v1.3.0
 latest_known_version_source: https://proxy.golang.org/github.com/go-ole/go-ole/@latest
 latest_known_version_checked: 2026-12-09

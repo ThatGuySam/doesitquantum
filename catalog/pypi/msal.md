@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The Microsoft Authentication Library for Python helps applications obtain tokens for Microsoft cloud services."
+description_source: https://pypi.org/pypi/msal/json
 latest_known_version: 1.40.0
 latest_known_version_source: https://pypi.org/pypi/msal/json
 latest_known_version_checked: 2026-12-09

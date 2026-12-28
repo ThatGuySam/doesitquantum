@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Erubis processes templates that embed Ruby code in text."
+description_source: https://rubygems.org/api/v1/gems/erubis.json
 latest_known_version: 2.7.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/erubis.json
 latest_known_version_checked: 2026-12-09

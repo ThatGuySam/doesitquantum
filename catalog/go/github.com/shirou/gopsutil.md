@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "gopsutil exposes process and system statistics to Go applications."
+description_source: https://raw.githubusercontent.com/shirou/gopsutil/v2.21.11/README.md
 latest_known_version: v2.21.11+incompatible
 latest_known_version_source: https://proxy.golang.org/github.com/shirou/gopsutil/@latest
 latest_known_version_checked: 2026-12-09

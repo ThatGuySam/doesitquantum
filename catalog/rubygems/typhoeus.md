@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Typhoeus runs HTTP requests in parallel from Ruby."
+description_source: https://rubygems.org/api/v1/gems/typhoeus.json
 latest_known_version: 1.8.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/typhoeus.json
 latest_known_version_checked: 2026-12-09

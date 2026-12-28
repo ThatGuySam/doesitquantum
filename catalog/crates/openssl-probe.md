@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "openssl-probe finds system certificate files and directories for OpenSSL."
+description_source: https://raw.githubusercontent.com/rustls/openssl-probe/f5964f9e8994251dea150d3e82fcabca8433731c/src/lib.rs
 latest_known_version: 0.2.2
 latest_known_version_source: https://index.crates.io/op/en/openssl-probe
 latest_known_version_checked: 2026-12-09

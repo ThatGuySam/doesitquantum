@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This Go library compares text and produces unified and context diffs."
+description_source: https://raw.githubusercontent.com/pmezard/go-difflib/v1.0.0/README.md
 latest_known_version: v1.0.0
 latest_known_version_source: https://proxy.golang.org/github.com/pmezard/go-difflib/@latest
 latest_known_version_checked: 2026-12-09

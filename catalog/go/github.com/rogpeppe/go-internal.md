@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "go-internal makes selected internal Go tool packages available to other Go programs."
+description_source: https://raw.githubusercontent.com/rogpeppe/go-internal/v1.16.0/README.md
 latest_known_version: v1.16.0
 latest_known_version_source: https://proxy.golang.org/github.com/rogpeppe/go-internal/@latest
 latest_known_version_checked: 2026-12-09

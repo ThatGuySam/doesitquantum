@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The Cosmos SDK provides Go modules for building application-specific blockchains."
+description_source: https://raw.githubusercontent.com/cosmos/cosmos-sdk/v0.55.2/README.md
 latest_known_version: v0.55.2
 latest_known_version_source: https://proxy.golang.org/github.com/cosmos/cosmos-sdk/@latest
 latest_known_version_checked: 2026-12-09

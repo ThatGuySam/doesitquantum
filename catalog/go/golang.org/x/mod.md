@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The x/mod packages help Go tools work with modules and checksum databases."
+description_source: https://raw.githubusercontent.com/golang/mod/v0.44.0/README.md
 latest_known_version: v0.44.0
 latest_known_version_source: https://proxy.golang.org/golang.org/x/mod/@latest
 latest_known_version_checked: 2026-12-09

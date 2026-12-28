@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The OCI Image Specification defines the format of container images."
+description_source: https://raw.githubusercontent.com/opencontainers/image-spec/v1.1.1/README.md
 latest_known_version: v1.1.1
 latest_known_version_source: https://proxy.golang.org/github.com/opencontainers/image-spec/@latest
 latest_known_version_checked: 2026-12-09

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "GoDS implements data structures and algorithms for Go programs."
+description_source: https://raw.githubusercontent.com/emirpasic/gods/v1.18.1/README.md
 latest_known_version: v1.18.1
 latest_known_version_source: https://proxy.golang.org/github.com/emirpasic/gods/@latest
 latest_known_version_checked: 2026-12-09

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "go-colorable supports colored terminal output from Go programs on Windows."
+description_source: https://raw.githubusercontent.com/mattn/go-colorable/v0.1.16/README.md
 latest_known_version: v0.1.16
 latest_known_version_source: https://proxy.golang.org/github.com/mattn/go-colorable/@latest
 latest_known_version_checked: 2026-12-09

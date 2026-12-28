@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Factory Bot defines reusable factories for creating Ruby objects in tests."
+description_source: https://rubygems.org/api/v1/gems/factory_bot.json
 latest_known_version: 6.7.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/factory_bot.json
 latest_known_version_checked: 2026-12-09

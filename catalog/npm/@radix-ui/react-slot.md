@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Radix Slot merges its props with those of its React child element."
+description_source: https://raw.githubusercontent.com/radix-ui/primitives/main/packages/react/slot/src/slot.tsx
 latest_known_version: 1.5.6
 latest_known_version_source: https://registry.npmjs.org/%40radix-ui%2Freact-slot/latest
 latest_known_version_checked: 2026-12-27
