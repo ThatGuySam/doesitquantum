@@ -23,8 +23,13 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "The TLS transport calls wrap_bio on its Python SSL context."
+  sources:
+    - url: https://raw.githubusercontent.com/MagicStack/uvloop/v0.24.0/uvloop/sslproto.pyx
+      title: "uvloop 0.24.0 TLS protocol"
+      published: null
+      accessed: 2026-12-28
+      quote: "self._sslobj = self._sslcontext.wrap_bio("
 signatures:
   status: unknown
   since_version: null
@@ -32,8 +37,8 @@ signatures:
   note: ""
   sources: []
 summary: The event loop implements TCP and UDP transports using libuv.
-last_verified: 2026-12-09
-confidence: unverified
+last_verified: 2026-12-28
+confidence: primary
 upstream_url: https://github.com/MagicStack/uvloop
 dependencies:
   - target: pypi/aiohttp
