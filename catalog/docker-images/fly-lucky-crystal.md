@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Fly.io's Lucky template compiles the web server in an Alpine image with Crystal."
+description_source: https://raw.githubusercontent.com/superfly/flyctl/8e06abcf0ebb479b35414eff82609e115c63ee4e/scanner/templates/lucky/Dockerfile
 latest_known_version: crystallang/crystal:1.3.2-alpine
 latest_known_version_source: https://fly.io/docs/getting-started/get-started-by-framework/
 latest_known_version_checked: 2026-12-10

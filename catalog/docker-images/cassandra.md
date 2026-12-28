@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Apache Cassandra distributes a database across a cluster of servers."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/cassandra/content.md
 latest_known_version: latest@sha256:382facc92234327c9b0396372e068a82e57af3ecc6bc791175abb9f21df70ac9
 latest_known_version_source: https://registry-1.docker.io/v2/library/cassandra/manifests/sha256:382facc92234327c9b0396372e068a82e57af3ecc6bc791175abb9f21df70ac9
 latest_known_version_checked: 2026-12-10

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The PHP image runs PHP scripts for web applications and general programming tasks."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/php/content.md
 latest_known_version: latest@sha256:a9a1f010ff8aa612c25a4ac68bd39d395273b4a6607ffc016c813974673e945d
 latest_known_version_source: https://hub.docker.com/v2/repositories/library/php/tags/latest
 latest_known_version_checked: 2026-12-19

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "InfluxDB stores and processes time series data and events."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/influxdb/content.md
 latest_known_version: latest@sha256:c7e221886adfc18fd1ef5add0b14048bdcc06384d6ca1a39bca5c2e53f668c2e
 latest_known_version_source: https://registry-1.docker.io/v2/library/influxdb/manifests/sha256:c7e221886adfc18fd1ef5add0b14048bdcc06384d6ca1a39bca5c2e53f668c2e
 latest_known_version_checked: 2026-12-10

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Fly.io's Node.js template uses a versioned Node image as its application base."
+description_source: https://raw.githubusercontent.com/fly-apps/dockerfile-node/aaa86cf918fcf0d87dc15aeac0246e463305004f/templates/Dockerfile.ejs
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

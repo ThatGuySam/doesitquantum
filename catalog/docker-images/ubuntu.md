@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The Ubuntu image provides a Debian-based Linux environment for containers."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/ubuntu/content.md
 latest_known_version: latest@sha256:59ece4bf6b7ecc5850550e13c2703fd252715fa4b0108bddb402651f68274c4c
 latest_known_version_source: https://hub.docker.com/v2/repositories/library/ubuntu/tags/latest
 latest_known_version_checked: 2026-12-18

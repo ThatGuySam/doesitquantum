@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Bash provides the GNU command shell for interactive use and shell scripts."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/bash/content.md
 latest_known_version: latest@sha256:043b0a6d74d898e87d0d71b385d509d118efd291df5b549e392fb57fec94672a
 latest_known_version_source: https://registry-1.docker.io/v2/library/bash/manifests/sha256:043b0a6d74d898e87d0d71b385d509d118efd291df5b549e392fb57fec94672a
 latest_known_version_checked: 2026-12-10

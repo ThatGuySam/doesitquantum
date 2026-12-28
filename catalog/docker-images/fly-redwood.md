@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Fly.io's RedwoodJS template builds the web frontend and API in separate stages."
+description_source: https://raw.githubusercontent.com/superfly/flyctl/8e06abcf0ebb479b35414eff82609e115c63ee4e/scanner/templates/redwood/Dockerfile
 latest_known_version: node:16.13.0-alpine
 latest_known_version_source: https://raw.githubusercontent.com/superfly/flyctl/v0.5.36/scanner/templates/redwood/Dockerfile
 latest_known_version_checked: 2026-12-17

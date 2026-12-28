@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "RabbitMQ routes messages between applications using protocols such as AMQP."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/rabbitmq/content.md
 latest_known_version: latest@sha256:dea195907f1fe3a932dc5e9101c149657c208a6a4175d5d1615b2e7fbbf80797
 latest_known_version_source: https://registry-1.docker.io/v2/library/rabbitmq/manifests/sha256:dea195907f1fe3a932dc5e9101c149657c208a6a4175d5d1615b2e7fbbf80797
 latest_known_version_checked: 2026-12-10

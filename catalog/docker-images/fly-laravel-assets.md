@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Fly.io's Laravel template uses a Node.js build stage to prepare frontend assets."
+description_source: https://raw.githubusercontent.com/fly-apps/dockerfile-laravel/be2e480c93fe41b68ea7ffb4a4f609a6196dbda6/resources/views/dockerfile.blade.php
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

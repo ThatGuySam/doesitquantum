@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Oryx builds applications from source for Azure App Service on Linux."
+description_source: https://raw.githubusercontent.com/microsoft/Oryx/bc5857a2318e95320090f59a5c3cde0edc2e8526/doc/hosts/appservice.md
 latest_known_version: mcr.microsoft.com/oryx/build:latest
 latest_known_version_source: https://github.com/microsoft/Oryx
 latest_known_version_checked: 2026-12-10

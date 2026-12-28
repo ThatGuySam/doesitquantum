@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The Azure Container Apps deployment action can build apps with the Debian Bullseye Oryx builder."
+description_source: https://raw.githubusercontent.com/Azure/container-apps-deploy-action/d1726532651565ad15dd891e84d66d193e3eba41/src/ContainerAppHelper.ts
 latest_known_version: mcr.microsoft.com/oryx/builder:debian-bullseye-20240124.1
 latest_known_version_source: https://learn.microsoft.com/en-us/azure/container-apps/quickstart-repo-to-cloud
 latest_known_version_checked: 2026-12-10

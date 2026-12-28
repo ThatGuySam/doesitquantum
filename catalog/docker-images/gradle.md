@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Gradle automates software builds using a declarative language."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/gradle/content.md
 latest_known_version: latest@sha256:259f1b1bb8f65fcbf946a07641bedf54bcc7ca79c952db86fb7318c1cdcb6fb1
 latest_known_version_source: https://registry-1.docker.io/v2/library/gradle/manifests/sha256:259f1b1bb8f65fcbf946a07641bedf54bcc7ca79c952db86fb7318c1cdcb6fb1
 latest_known_version_checked: 2026-12-10

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "AWS App Runner's Corretto 8 image provides a managed environment for building and running Java web services."
+description_source: https://raw.githubusercontent.com/awsdocs/aws-app-runner-developer-guide/dbb4ef66b19acb850fa2f9e0505a61a4175a90d5/doc_source/service-source-code-java.md
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

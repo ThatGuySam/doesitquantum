@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Ghost publishes articles to a website and sends email newsletters."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/ghost/content.md
 latest_known_version: latest@sha256:fd2239324aa0825d013effb08b17d5ea3cb51b4fc705cb4ed88353e4002e7ef6
 latest_known_version_source: https://registry-1.docker.io/v2/library/ghost/manifests/sha256:fd2239324aa0825d013effb08b17d5ea3cb51b4fc705cb4ed88353e4002e7ef6
 latest_known_version_checked: 2026-12-10

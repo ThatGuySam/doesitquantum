@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "MongoDB stores application data in documents that resemble JSON."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/mongo/content.md
 latest_known_version: latest@sha256:d1abe5d5fdd87e8f4b69dc66cc7f969d56dc723de91cb17bb5a56ab428f06dd8
 latest_known_version_source: https://registry-1.docker.io/v2/library/mongo/manifests/sha256:d1abe5d5fdd87e8f4b69dc66cc7f969d56dc723de91cb17bb5a56ab428f06dd8
 latest_known_version_checked: 2026-12-10

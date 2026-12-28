@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Debian provides a Linux base made primarily from free and open-source software."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/debian/content.md
 latest_known_version: latest@sha256:44d3090379a2b9c3035efbb6c4176fcd8f10c4ee8cb929b545126f6dc320b02f
 latest_known_version_source: https://hub.docker.com/v2/repositories/library/debian/tags/latest
 latest_known_version_checked: 2026-12-26

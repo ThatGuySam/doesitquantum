@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "SapMachine packages SAP’s build of OpenJDK for Java applications."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/sapmachine/content.md
 latest_known_version: latest@sha256:ba212bd0f92158593856a18f454b0e2a70d326fb50df02b80e5df39be246e7bc
 latest_known_version_source: https://registry-1.docker.io/v2/library/sapmachine/manifests/sha256:ba212bd0f92158593856a18f454b0e2a70d326fb50df02b80e5df39be246e7bc
 latest_known_version_checked: 2026-12-10

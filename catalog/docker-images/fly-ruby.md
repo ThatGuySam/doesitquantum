@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Fly.io's Ruby template installs gems with Bundler and packages the application in a slim Ruby image."
+description_source: https://raw.githubusercontent.com/superfly/flyctl/8e06abcf0ebb479b35414eff82609e115c63ee4e/scanner/templates/ruby/Dockerfile
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

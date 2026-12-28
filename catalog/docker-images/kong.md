@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Kong Gateway routes API requests for distributed applications and microservices."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/kong/content.md
 latest_known_version: latest@sha256:5866385081be63f6a8b7fd88ccf4105254183e8223e4ff51eff769bda6e0ddae
 latest_known_version_source: https://registry-1.docker.io/v2/library/kong/manifests/sha256:5866385081be63f6a8b7fd88ccf4105254183e8223e4ff51eff769bda6e0ddae
 latest_known_version_checked: 2026-12-10

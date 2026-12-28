@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This Ubuntu 24.04 runtime image runs applications built with Google's google-24 buildpacks."
+description_source: https://raw.githubusercontent.com/GoogleCloudPlatform/buildpacks/6477ee955860e6def36218b82ba15125863e5644/builders/gcp/base/google.24.builder.toml
 latest_known_version: gcr.io/buildpacks/google-24/run
 latest_known_version_source: https://docs.cloud.google.com/docs/buildpacks/support-policy
 latest_known_version_checked: 2026-12-10

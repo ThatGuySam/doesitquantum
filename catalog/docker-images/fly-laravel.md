@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Fly.io's Laravel template uses Ubuntu 22.04 as the base for its PHP runtime."
+description_source: https://raw.githubusercontent.com/fly-apps/dockerfile-laravel/be2e480c93fe41b68ea7ffb4a4f609a6196dbda6/resources/views/dockerfile.blade.php
 latest_known_version: ubuntu:22.04
 latest_known_version_source: https://fly.io/docs/getting-started/get-started-by-framework/
 latest_known_version_checked: 2026-12-10

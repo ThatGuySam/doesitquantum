@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "BusyBox bundles common Unix commands into one small executable."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/busybox/content.md
 latest_known_version: latest@sha256:f97baa533a26513c453a362be331a43eb60214302f449c16571b23cea141dce4
 latest_known_version_source: https://registry-1.docker.io/v2/library/busybox/manifests/sha256:f97baa533a26513c453a362be331a43eb60214302f449c16571b23cea141dce4
 latest_known_version_checked: 2026-12-10

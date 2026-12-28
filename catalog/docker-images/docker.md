@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The Docker image supports running Docker inside a container for development."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/docker/content.md
 latest_known_version: latest@sha256:7cf9bd36769c77fbcdad6eb3d272dff7036ce951202b264ff24918e361d68671
 latest_known_version_source: https://registry-1.docker.io/v2/library/docker/manifests/sha256:7cf9bd36769c77fbcdad6eb3d272dff7036ce951202b264ff24918e361d68671
 latest_known_version_checked: 2026-12-10

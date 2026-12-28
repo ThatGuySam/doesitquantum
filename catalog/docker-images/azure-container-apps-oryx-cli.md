@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The Azure Container Apps deployment action uses the Oryx CLI image to detect an application's runtime."
+description_source: https://raw.githubusercontent.com/Azure/container-apps-deploy-action/d1726532651565ad15dd891e84d66d193e3eba41/src/ContainerAppHelper.ts
 latest_known_version: mcr.microsoft.com/oryx/cli:builder-debian-bullseye-20230926.1
 latest_known_version_source: https://raw.githubusercontent.com/Azure/container-apps-deploy-action/main/README.md
 latest_known_version_checked: 2026-12-10

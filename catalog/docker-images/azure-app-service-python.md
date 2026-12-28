@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Azure App Service runs Python applications in a Linux container."
+description_source: https://raw.githubusercontent.com/MicrosoftDocs/azure-docs/ca7acaf25d77328ebd434c1cf4369708095caddf/articles/app-service/configure-language-python.md
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The hello-world image prints a message to check that Docker can run a container."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/hello-world/content.md
 latest_known_version: latest@sha256:d1a8d0a4eeb63aff09f5f34d4d80505e0ba81905f36158cc3970d8e07179e59e
 latest_known_version_source: https://registry-1.docker.io/v2/library/hello-world/manifests/sha256:d1a8d0a4eeb63aff09f5f34d4d80505e0ba81905f36158cc3970d8e07179e59e
 latest_known_version_checked: 2026-12-10

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Redis provides data storage for caching, vector searches and NoSQL applications."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/redis/content.md
 latest_known_version: latest@sha256:4c66dca3c1a2ef28c0f5967e7a12302740a331785af5d39450e02d024b234177
 latest_known_version_source: https://registry-1.docker.io/v2/library/redis/manifests/sha256:4c66dca3c1a2ef28c0f5967e7a12302740a331785af5d39450e02d024b234177
 latest_known_version_checked: 2026-12-10

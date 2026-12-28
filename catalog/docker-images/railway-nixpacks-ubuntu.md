@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Nixpacks uses Ubuntu Noble as a base for building applications."
+description_source: https://raw.githubusercontent.com/railwayapp/nixpacks/144b4f9ab1c3943af4dfe76d3c79d91263f5b465/base/ubuntu/Dockerfile
 latest_known_version: ghcr.io/railwayapp/nixpacks:ubuntu-1745885067
 latest_known_version_source: https://nixpacks.com/docs/guides/configuring-builds
 latest_known_version_checked: 2026-12-10

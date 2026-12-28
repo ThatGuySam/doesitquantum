@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Fly.io's static site template serves files from the image with goStatic on port 8080."
+description_source: https://raw.githubusercontent.com/superfly/flyctl/8e06abcf0ebb479b35414eff82609e115c63ee4e/scanner/templates/static/Dockerfile
 latest_known_version: pierrezemb/gostatic:latest
 latest_known_version_source: https://raw.githubusercontent.com/superfly/flyctl/v0.5.36/scanner/templates/static/Dockerfile
 latest_known_version_checked: 2026-12-17

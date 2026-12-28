@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "GitLab.com's hosted Linux runners use Ruby 3.1 by default when a CI job omits its image."
+description_source: https://raw.githubusercontent.com/gitlabhq/gitlabhq/d7b9a6176ab4e279465ba3ee09922cde2b74de47/doc/ci/runners/hosted_runners/linux.md
 latest_known_version: docker.io/library/ruby:3.1
 latest_known_version_source: https://docs.gitlab.com/ci/runners/hosted_runners/linux/
 latest_known_version_checked: 2026-12-10

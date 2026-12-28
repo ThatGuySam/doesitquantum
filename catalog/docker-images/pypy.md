@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "PyPy runs Python programs with a just-in-time compiler."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/pypy/content.md
 latest_known_version: latest@sha256:3cb5249cc7347b6394ee4c9b3b3808e9a1534fdb4e007e393b42fcae5421634a
 latest_known_version_source: https://registry-1.docker.io/v2/library/pypy/manifests/sha256:3cb5249cc7347b6394ee4c9b3b3808e9a1534fdb4e007e393b42fcae5421634a
 latest_known_version_checked: 2026-12-10

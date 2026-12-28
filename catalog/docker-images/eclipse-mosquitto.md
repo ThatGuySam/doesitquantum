@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Eclipse Mosquitto runs a broker for MQTT messages."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/eclipse-mosquitto/content.md
 latest_known_version: latest@sha256:339bc867f81aff6a22c106563858b2b52612b38e4aa783d8a8e018202168d984
 latest_known_version_source: https://registry-1.docker.io/v2/library/eclipse-mosquitto/manifests/sha256:339bc867f81aff6a22c106563858b2b52612b38e4aa783d8a8e018202168d984
 latest_known_version_checked: 2026-12-10

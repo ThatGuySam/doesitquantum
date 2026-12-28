@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Composer installs and updates the PHP libraries that a project declares."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/composer/content.md
 latest_known_version: latest@sha256:c73e94fbda1133b3b6d46b19c77f6e99695438f900ae50969df12e19f0159eac
 latest_known_version_source: https://registry-1.docker.io/v2/library/composer/manifests/sha256:c73e94fbda1133b3b6d46b19c77f6e99695438f900ae50969df12e19f0159eac
 latest_known_version_checked: 2026-12-10

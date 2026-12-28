@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The Fedora image provides a base for containers that run Fedora Linux."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/fedora/content.md
 latest_known_version: latest@sha256:53d138f25f6738257c78553d51369b662efc0e0eb1cd1556a2fe0ad5a115be88
 latest_known_version_source: https://registry-1.docker.io/v2/library/fedora/manifests/sha256:53d138f25f6738257c78553d51369b662efc0e0eb1cd1556a2fe0ad5a115be88
 latest_known_version_checked: 2026-12-10

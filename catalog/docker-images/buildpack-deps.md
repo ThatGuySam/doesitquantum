@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The buildpack-deps image supplies development headers for packages such as Ruby gems and Python modules."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/buildpack-deps/content.md
 latest_known_version: latest@sha256:12b4d0a69e0002629fb1cafcbee44d46724901150c1c48730c80a7c3fc301032
 latest_known_version_source: https://hub.docker.com/v2/repositories/library/buildpack-deps/tags/latest
 latest_known_version_checked: 2026-12-26

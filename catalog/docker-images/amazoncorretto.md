@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Amazon Corretto provides an OpenJDK build with long-term support from Amazon."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/amazoncorretto/content.md
 latest_known_version: latest@sha256:ffdfd298af2cf5d6b4c179e7cd393749cf3b3a133708a866934d88c59922fd79
 latest_known_version_source: https://registry-1.docker.io/v2/library/amazoncorretto/manifests/sha256:ffdfd298af2cf5d6b4c179e7cd393749cf3b3a133708a866934d88c59922fd79
 latest_known_version_checked: 2026-12-10

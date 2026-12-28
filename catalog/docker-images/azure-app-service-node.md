@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Azure App Service provides a prebuilt Linux container for running Node.js applications."
+description_source: https://raw.githubusercontent.com/MicrosoftDocs/azure-docs/ca7acaf25d77328ebd434c1cf4369708095caddf/articles/app-service/configure-language-nodejs.md
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

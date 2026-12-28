@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Apache Solr uses Lucene to provide full-text, vector and geospatial search."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/solr/content.md
 latest_known_version: latest@sha256:a187b49893744f9c4b408657b3c6362c851859c93f2d021d6c3ea076be09035d
 latest_known_version_source: https://registry-1.docker.io/v2/library/solr/manifests/sha256:a187b49893744f9c4b408657b3c6362c851859c93f2d021d6c3ea076be09035d
 latest_known_version_checked: 2026-12-10

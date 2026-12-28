@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Apache CouchDB stores JSON documents and replicates data between systems."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/couchdb/content.md
 latest_known_version: latest@sha256:ab6a15465b006104bb3c54c59ea4250ed6534cbc15f4f4ff02c98e6188e7d2eb
 latest_known_version_source: https://registry-1.docker.io/v2/library/couchdb/manifests/sha256:ab6a15465b006104bb3c54c59ea4250ed6534cbc15f4f4ff02c98e6188e7d2eb
 latest_known_version_checked: 2026-12-10

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Fly.io's Go builder compiles the application into an executable for the runtime stage."
+description_source: https://raw.githubusercontent.com/superfly/flyctl/8e06abcf0ebb479b35414eff82609e115c63ee4e/scanner/templates/go/Dockerfile
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

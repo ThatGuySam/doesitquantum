@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The httpd image runs Apache HTTP Server to serve web content."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/httpd/content.md
 latest_known_version: latest@sha256:2b01acd4a9fd067b35b1afee5f92ab814d17ef0bd772ce617f9dee79adb93b0b
 latest_known_version_source: https://registry-1.docker.io/v2/library/httpd/manifests/sha256:2b01acd4a9fd067b35b1afee5f92ab814d17ef0bd772ce617f9dee79adb93b0b
 latest_known_version_checked: 2026-12-10

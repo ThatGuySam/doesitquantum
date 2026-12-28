@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This AWS Lambda base image runs containerized Java 8 functions on Amazon Linux 2."
+description_source: https://raw.githubusercontent.com/aws/aws-lambda-base-images/912a0051a3a89b8c89c3c750b43068ff67e8425b/README.md
 latest_known_version: public.ecr.aws/lambda/java:8.al2
 latest_known_version_source: https://docs.aws.amazon.com/lambda/latest/dg/java-image.html
 latest_known_version_checked: 2026-12-10

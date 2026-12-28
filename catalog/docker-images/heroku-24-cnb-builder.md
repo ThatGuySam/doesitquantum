@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The Heroku-24 builder bundles language buildpacks for AMD64 and ARM64 on Ubuntu 24.04."
+description_source: https://raw.githubusercontent.com/heroku/cnb-builder-images/eb97688581d935b6dd74cd2421a615400835a758/builder-24/builder.toml
 latest_known_version: heroku/builder:24
 latest_known_version_source: https://devcenter.heroku.com/articles/stack
 latest_known_version_checked: 2026-12-20

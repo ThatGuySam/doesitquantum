@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Neo4j stores and processes connected data as a graph."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/neo4j/content.md
 latest_known_version: latest@sha256:2bc859927b91dd0e4d8648684efdf111811c5b1a3f1ee9c7e2eae6d45afbd28a
 latest_known_version_source: https://registry-1.docker.io/v2/library/neo4j/manifests/sha256:2bc859927b91dd0e4d8648684efdf111811c5b1a3f1ee9c7e2eae6d45afbd28a
 latest_known_version_checked: 2026-12-10

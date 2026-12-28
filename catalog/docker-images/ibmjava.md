@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The ibmjava image packages IBM’s Java software development kit."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/ibmjava/content.md
 latest_known_version: latest@sha256:7d5ef7f3b57eb6444b70e35afd73b4ea2fb84e83378ce54470c15bd0ec88a01e
 latest_known_version_source: https://registry-1.docker.io/v2/library/ibmjava/manifests/sha256:7d5ef7f3b57eb6444b70e35afd73b4ea2fb84e83378ce54470c15bd0ec88a01e
 latest_known_version_checked: 2026-12-10

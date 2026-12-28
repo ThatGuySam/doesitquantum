@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Arch Linux provides a lightweight Linux base that users can customize."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/archlinux/content.md
 latest_known_version: latest@sha256:0324bd70c1c4b19f8fbaf4e3e288445ca85fda2b511567e8696e6c395e6c6917
 latest_known_version_source: https://registry-1.docker.io/v2/library/archlinux/manifests/sha256:0324bd70c1c4b19f8fbaf4e3e288445ca85fda2b511567e8696e6c395e6c6917
 latest_known_version_checked: 2026-12-10

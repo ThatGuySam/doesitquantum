@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Fly.io's command-line tool can use Depot to build deployment images remotely from a Dockerfile."
+description_source: https://raw.githubusercontent.com/superfly/flyctl/8e06abcf0ebb479b35414eff82609e115c63ee4e/internal/build/imgsrc/depot.go
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

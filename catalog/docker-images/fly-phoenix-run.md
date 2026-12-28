@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The Phoenix runtime stage copies the compiled release into a Debian image."
+description_source: https://raw.githubusercontent.com/phoenixframework/phoenix/ca9bbebf1714ed30ba86a00a5aeff00326dc25b1/priv/templates/phx.gen.release/Dockerfile.eex
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

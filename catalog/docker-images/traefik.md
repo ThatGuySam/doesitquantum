@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Traefik routes HTTP traffic to microservices as a reverse proxy and ingress controller."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/traefik/content.md
 latest_known_version: latest@sha256:e1d45b296671d073a266f249c184794d4eae5cfead1abdd91ac2625725f7cc97
 latest_known_version_source: https://registry-1.docker.io/v2/library/traefik/manifests/sha256:e1d45b296671d073a266f249c184794d4eae5cfead1abdd91ac2625725f7cc97
 latest_known_version_checked: 2026-12-10

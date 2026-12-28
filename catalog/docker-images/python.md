@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The Python image provides an interpreter for running Python applications."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/python/content.md
 latest_known_version: latest@sha256:78fdee7f4025af531d8d25dc5712ad17d1e7db548185122a5d25b97af4178f8e
 latest_known_version_source: https://registry-1.docker.io/v2/library/python/manifests/sha256:78fdee7f4025af531d8d25dc5712ad17d1e7db548185122a5d25b97af4178f8e
 latest_known_version_checked: 2026-12-10

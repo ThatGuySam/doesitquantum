@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "AlmaLinux provides a community-run enterprise Linux base for containers."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/almalinux/content.md
 latest_known_version: latest@sha256:c2c2bc66b35d7c160d5f36a2fdb101a14f1ef826fe484bc71ad2a913ce8fdc03
 latest_known_version_source: https://registry-1.docker.io/v2/library/almalinux/manifests/sha256:c2c2bc66b35d7c160d5f36a2fdb101a14f1ef826fe484bc71ad2a913ce8fdc03
 latest_known_version_checked: 2026-12-10

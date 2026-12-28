@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Kibana lets users search and visualize data stored in Elasticsearch."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/kibana/content.md
 latest_known_version: null
 latest_known_version_source: https://registry-1.docker.io/v2/library/kibana/manifests/latest
 latest_known_version_checked: 2026-12-10

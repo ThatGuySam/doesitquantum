@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The universal development container provides tools for several programming languages on Ubuntu."
+description_source: https://raw.githubusercontent.com/devcontainers/images/dd1c9cbbc29a4331bd79e3cc25a161bee2c99867/src/universal/README.md
 latest_known_version: mcr.microsoft.com/devcontainers/universal:linux
 latest_known_version_source: https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers
 latest_known_version_checked: 2026-12-10

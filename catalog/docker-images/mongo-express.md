@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The mongo-express image runs a web interface for managing MongoDB."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/mongo-express/content.md
 latest_known_version: latest@sha256:16ec1773958dcc4baa97c9256ef36cb537f6fa86343f4d8b2eb65e174bdd13c3
 latest_known_version_source: https://registry-1.docker.io/v2/library/mongo-express/manifests/sha256:16ec1773958dcc4baa97c9256ef36cb537f6fa86343f4d8b2eb65e174bdd13c3
 latest_known_version_checked: 2026-12-10

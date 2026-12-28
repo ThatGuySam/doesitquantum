@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Heroku's buildpacks use the Heroku-24 build image to prepare apps on Ubuntu 24.04."
+description_source: https://raw.githubusercontent.com/heroku/cnb-builder-images/eb97688581d935b6dd74cd2421a615400835a758/builder-24/builder.toml
 latest_known_version: heroku/heroku:24-build
 latest_known_version_source: https://devcenter.heroku.com/articles/stack
 latest_known_version_checked: 2026-12-20

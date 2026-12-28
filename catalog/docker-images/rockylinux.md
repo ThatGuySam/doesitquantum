@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Rocky Linux provides a community-supported distribution designed for compatibility with Red Hat Enterprise Linux."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/rockylinux/content.md
 latest_known_version: latest@sha256:aec7b43ad559a9374e65e18a201a3e837a77073e4cdc514b086b3cc717488e80
 latest_known_version_source: https://registry-1.docker.io/v2/library/rockylinux/manifests/sha256:aec7b43ad559a9374e65e18a201a3e837a77073e4cdc514b086b3cc717488e80
 latest_known_version_checked: 2026-12-10

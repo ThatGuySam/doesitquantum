@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Fly.io's Lucky template builds frontend assets with Node.js on Alpine Linux."
+description_source: https://raw.githubusercontent.com/superfly/flyctl/8e06abcf0ebb479b35414eff82609e115c63ee4e/scanner/templates/lucky/Dockerfile
 latest_known_version: node:alpine
 latest_known_version_source: https://fly.io/docs/getting-started/get-started-by-framework/
 latest_known_version_checked: 2026-12-10

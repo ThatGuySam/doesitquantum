@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Alpine Linux uses musl and BusyBox to provide a small base for container applications."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/alpine/content.md
 latest_known_version: latest@sha256:4982316723c1242097cdb63f1362899011d8f95168da8a619a774453b7d9e1c1
 latest_known_version_source: https://hub.docker.com/v2/repositories/library/alpine/tags/latest
 latest_known_version_checked: 2026-12-19

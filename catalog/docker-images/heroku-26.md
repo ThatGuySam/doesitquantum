@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The Heroku-26 runtime image runs apps built with Heroku's Ubuntu 26.04 buildpacks."
+description_source: https://raw.githubusercontent.com/heroku/cnb-builder-images/eb97688581d935b6dd74cd2421a615400835a758/builder-26/builder.toml
 latest_known_version: heroku/heroku:26
 latest_known_version_source: https://devcenter.heroku.com/articles/stack
 latest_known_version_checked: 2026-12-10

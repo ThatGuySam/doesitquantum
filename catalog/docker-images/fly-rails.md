@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Fly.io's minimal Rails example builds and serves a Rails application from a Ruby image."
+description_source: https://raw.githubusercontent.com/superfly/docs/6b4a41c75f8dd4a901ad4f9f2496c1cc88909318/rails/cookbooks/minimal/Dockerfile1
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

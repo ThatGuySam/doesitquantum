@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "MariaDB runs an open-source database server created by the original MySQL developers."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/mariadb/content.md
 latest_known_version: latest@sha256:430ac7555f97779cb7aed55773932ef4abda8c42463e650c8086b4f8b6947806
 latest_known_version_source: https://registry-1.docker.io/v2/library/mariadb/manifests/sha256:430ac7555f97779cb7aed55773932ef4abda8c42463e650c8086b4f8b6947806
 latest_known_version_checked: 2026-12-10

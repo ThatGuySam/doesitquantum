@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Percona Server for MySQL runs a relational database derived from MySQL."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/percona/content.md
 latest_known_version: latest@sha256:caab4e854bd75040d07802bf1862bfef1d2b4db0acbc9c4aaf5c21c698fdd393
 latest_known_version_source: https://registry-1.docker.io/v2/library/percona/manifests/sha256:caab4e854bd75040d07802bf1862bfef1d2b4db0acbc9c4aaf5c21c698fdd393
 latest_known_version_checked: 2026-12-10

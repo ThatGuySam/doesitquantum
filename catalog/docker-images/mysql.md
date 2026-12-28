@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "MySQL runs an open-source database server for websites and applications."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/mysql/content.md
 latest_known_version: latest@sha256:b5f2c1dd03f6fc3ff1d2dbcdcb2419e379453aec8e13cc36217244c4048b1a7b
 latest_known_version_source: https://registry-1.docker.io/v2/library/mysql/manifests/sha256:b5f2c1dd03f6fc3ff1d2dbcdcb2419e379453aec8e13cc36217244c4048b1a7b
 latest_known_version_checked: 2026-12-10

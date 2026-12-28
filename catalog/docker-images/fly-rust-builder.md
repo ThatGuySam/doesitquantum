@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Fly.io's Rust template uses Cargo Chef to prepare dependencies and Cargo to compile the release binary."
+description_source: https://raw.githubusercontent.com/superfly/flyctl/8e06abcf0ebb479b35414eff82609e115c63ee4e/scanner/templates/rust/Dockerfile
 latest_known_version: lukemathwalker/cargo-chef:latest-rust-1
 latest_known_version_source: https://raw.githubusercontent.com/superfly/flyctl/v0.5.36/scanner/templates/rust/Dockerfile
 latest_known_version_checked: 2026-12-17

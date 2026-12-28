@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Drupal provides a PHP framework for managing website content."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/drupal/content.md
 latest_known_version: latest@sha256:6c6954da541726676b10ee7369924d7050a5f68905d854ba509878537b368562
 latest_known_version_source: https://registry-1.docker.io/v2/library/drupal/manifests/sha256:6c6954da541726676b10ee7369924d7050a5f68905d854ba509878537b368562
 latest_known_version_checked: 2026-12-10

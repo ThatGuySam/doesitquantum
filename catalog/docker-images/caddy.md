@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Caddy serves websites and manages HTTPS automatically."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/caddy/content.md
 latest_known_version: latest@sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424
 latest_known_version_source: https://registry-1.docker.io/v2/library/caddy/manifests/sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424
 latest_known_version_checked: 2026-12-10

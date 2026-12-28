@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Eclipse Temurin packages OpenJDK binaries for Java applications."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/eclipse-temurin/content.md
 latest_known_version: latest@sha256:9732b1c9dff273bc6957727651d8ec17d8d9fd961d774539c54f5f67b0a54db6
 latest_known_version_source: https://hub.docker.com/v2/repositories/library/eclipse-temurin/tags/latest
 latest_known_version_checked: 2026-12-19

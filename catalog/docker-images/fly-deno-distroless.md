@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Fly.io's Deno template copies native libraries from a Distroless image into its Alpine runtime."
+description_source: https://raw.githubusercontent.com/superfly/flyctl/8e06abcf0ebb479b35414eff82609e115c63ee4e/scanner/templates/deno/Dockerfile
 latest_known_version: gcr.io/distroless/cc
 latest_known_version_source: https://fly.io/docs/getting-started/get-started-by-framework/
 latest_known_version_checked: 2026-12-10

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Telegraf collects and processes metrics before writing them to a destination."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/telegraf/content.md
 latest_known_version: latest@sha256:deb468edbd62e73eff3953115d5896d4edaa80df12b0ca5637b0c776886ebac1
 latest_known_version_source: https://registry-1.docker.io/v2/library/telegraf/manifests/sha256:deb468edbd62e73eff3953115d5896d4edaa80df12b0ca5637b0c776886ebac1
 latest_known_version_checked: 2026-12-10

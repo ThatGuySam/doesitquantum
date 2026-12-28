@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Adminer manages databases through a single PHP file."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/adminer/content.md
 latest_known_version: latest@sha256:bcc79c5da106063ed1ffa7ad41c4bd823d31f2402fd3d33b31e94f278dfcdf74
 latest_known_version_source: https://registry-1.docker.io/v2/library/adminer/manifests/sha256:bcc79c5da106063ed1ffa7ad41c4bd823d31f2402fd3d33b31e94f278dfcdf74
 latest_known_version_checked: 2026-12-10

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The registry image stores and distributes container images using the OCI Distribution specification."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/registry/content.md
 latest_known_version: latest@sha256:d7dbad838027a9f30bac9bf39cb9be62e47b2a90173fd103e81235bc63861309
 latest_known_version_source: https://registry-1.docker.io/v2/library/registry/manifests/sha256:d7dbad838027a9f30bac9bf39cb9be62e47b2a90173fd103e81235bc63861309
 latest_known_version_checked: 2026-12-10

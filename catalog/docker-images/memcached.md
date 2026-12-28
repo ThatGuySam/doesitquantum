@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Memcached caches data in memory across servers to reduce repeated database reads."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/memcached/content.md
 latest_known_version: latest@sha256:9685b0b082a391511f5a23fce944c97f1441a4d2d361b4766f7f7f2e1cdfe657
 latest_known_version_source: https://registry-1.docker.io/v2/library/memcached/manifests/sha256:9685b0b082a391511f5a23fce944c97f1441a4d2d361b4766f7f7f2e1cdfe657
 latest_known_version_checked: 2026-12-10

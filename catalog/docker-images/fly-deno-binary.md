@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "The binary stage supplies the Deno executable for Fly.io's Alpine runtime image."
+description_source: https://raw.githubusercontent.com/superfly/flyctl/8e06abcf0ebb479b35414eff82609e115c63ee4e/scanner/templates/deno/Dockerfile
 latest_known_version: denoland/deno:bin-2.4.5
 latest_known_version_source: https://fly.io/docs/getting-started/get-started-by-framework/
 latest_known_version_checked: 2026-12-10

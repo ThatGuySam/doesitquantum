@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Railpack builds applications in a Debian Trixie image with development tools."
+description_source: https://raw.githubusercontent.com/railwayapp/railpack/4aeabc639d0db4dd48ad8fcb51549d42f55e609a/images/debian/build/Dockerfile
 latest_known_version: ghcr.io/railwayapp/railpack-builder:mise-2026.12.3
 latest_known_version_source: https://docs.railway.com/builds/railpack
 latest_known_version_checked: 2026-12-10

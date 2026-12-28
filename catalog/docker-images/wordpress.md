@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "WordPress uses PHP and MySQL to manage websites and blogs."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/wordpress/content.md
 latest_known_version: latest@sha256:b7e75a20416ceefe24762ce6b007fb5fe22aaf10c4de72e5435a7f1a926c021f
 latest_known_version_source: https://registry-1.docker.io/v2/library/wordpress/manifests/sha256:b7e75a20416ceefe24762ce6b007fb5fe22aaf10c4de72e5435a7f1a926c021f
 latest_known_version_checked: 2026-12-10

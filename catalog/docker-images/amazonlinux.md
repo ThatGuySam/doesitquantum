@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Amazon Linux provides an operating system for applications running on AWS."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/amazonlinux/content.md
 latest_known_version: latest@sha256:2c31e8c003651b82e6aefae0b7cc4cd745d4bf63f6ee4dda5e5e6c083294fb6e
 latest_known_version_source: https://registry-1.docker.io/v2/library/amazonlinux/manifests/sha256:2c31e8c003651b82e6aefae0b7cc4cd745d4bf63f6ee4dda5e5e6c083294fb6e
 latest_known_version_checked: 2026-12-23

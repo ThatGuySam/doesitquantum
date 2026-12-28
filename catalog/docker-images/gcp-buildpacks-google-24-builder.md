@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Google's Ubuntu 24.04 builder bundles buildpacks for eight languages and frameworks."
+description_source: https://raw.githubusercontent.com/GoogleCloudPlatform/buildpacks/6477ee955860e6def36218b82ba15125863e5644/builders/gcp/base/google.24.builder.toml
 latest_known_version: gcr.io/buildpacks/builder:google-24
 latest_known_version_source: https://docs.cloud.google.com/docs/buildpacks/support-policy
 latest_known_version_checked: 2026-12-10

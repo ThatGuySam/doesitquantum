@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "AWS CodeBuild standard 8.0 provides an Ubuntu 24.04 environment for running builds."
+description_source: https://raw.githubusercontent.com/aws/aws-codebuild-docker-images/1fe317bb63472a330dace3f4c1d08ae30bff08d8/ubuntu/standard/8.0/Dockerfile
 latest_known_version: aws/codebuild/standard:8.0
 latest_known_version_source: https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-available.html
 latest_known_version_checked: 2026-12-10

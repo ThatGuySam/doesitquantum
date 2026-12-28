@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Apache Tomcat runs Java web applications and servlets."
+description_source: https://raw.githubusercontent.com/docker-library/docs/4924b5cccde0dd574fe4533760be9e972af8b67b/tomcat/content.md
 latest_known_version: latest@sha256:ab47b9c25227a5367185c0425dbb405c13a4a06fc618bb6f760a2fd2b92f8326
 latest_known_version_source: https://registry-1.docker.io/v2/library/tomcat/manifests/sha256:ab47b9c25227a5367185c0425dbb405c13a4a06fc618bb6f760a2fd2b92f8326
 latest_known_version_checked: 2026-12-10
