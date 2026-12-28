@@ -18,7 +18,7 @@ export function readCatalog(root: string, allowPendingSetupFor?: ReadonlySet<str
   const { items, problems } = loadMarkdownCatalog(root, allowPendingSetupFor === "scan" ? { allowPendingSetup: true } : { allowPendingSetupFor })
   const errors = [...problems, ...duplicateProblems(root, items)]
   if (errors.length) throw new Error(errors.join("\n"))
-  return items.map((item) => ({ ...item, key: entryKey(item.entry), text: readFileSync(join(root, item.path), "utf8") }))
+  return items.map((item) => ({ ...item, key: entryKey(item.entry) }))
 }
 
 type ReportLine = { line: number; path: string; status: "applied" | "skipped"; reason?: string; review?: true }

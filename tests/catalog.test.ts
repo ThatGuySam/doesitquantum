@@ -5,9 +5,9 @@ import { applyDependencyAssessments, dependencyIndex, dependencySummary } from "
 import { duplicateDisplayNameProblems, duplicateMatches } from "../scripts/duplicates"
 import { PACKAGE_ECOSYSTEMS, scoreImportance } from "../scripts/importance"
 import { checkStatusChanges } from "../scripts/changelog"
-import { describe as describeEntry } from "../packages/cli/src/cli"
+import { describe as describeEntry, lookupEntry } from "../packages/cli/src/cli"
 import { openFlags, type FlagRecord } from "../scripts/flags"
-import { entryFile, loadMarkdownCatalog, parseEntry, validateRelationships } from "../scripts/markdown"
+import { entryFile, loadMarkdownCatalog, parseCatalogItem, parseEntry, validateRelationships } from "../scripts/markdown"
 import { generateCatalogDocs, generateReadme, README_BUDGETS } from "../scripts/readme"
 import { checkApplicability, checkRegistryMetadata, type DirectDependency } from "../scripts/product"
 import type { Entry } from "../scripts/schema"
@@ -52,6 +52,29 @@ test("requires setup status whenever a capability declares a setup requirement",
     .warnings).toContain("key_exchange.requires: describe the setup needed to use this capability")
 })
 
+test.each(["unknown", "needs-info", "not-pq", "not-applicable"] as const)(
+  "rejects setup labels on %s even during a default-status scan", (status) => {
+    const key_exchange = { ...entry.key_exchange, status, requires: ["setting"] }
+    expect(() => parseEntry(document(entry, { key_exchange }), { allowPendingSetup: true }))
+      .toThrow("setup requirements need pq-opt-in")
+  },
+)
+
+test("former paths cannot shadow a current route or another alias after case folding", () => {
+  const first = { ...entry, ecosystem: "go", id: "example.com/Product", aliases: ["go/example.com/Old"] }
+  for (const alias of ["go/example.com/product", "go/example.com/OLD"]) {
+    const second = { ...entry, id: "other", aliases: [alias] }
+    const problems = validateRelationships([second, first].map(entry => ({ entry, path: entryFile(entry) })))
+    expect(problems).toContainEqual(expect.stringContaining("alias collides"))
+  }
+})
+
+test.each(["Official statements", "List credits"])("rejects repeated generated %s headings", (title) => {
+  const text = `${document()}\n## ${title}\n\nOld text\n\n## ${title}\n\nNew text\n`
+  expect(parseCatalogItem(entryFile(entry), text.replaceAll("\n", "\r\n")).problems)
+    .toContain(`duplicate ${title} section`)
+})
+
 test("requires quoted evidence and verified confidence for pq-default", () => {
   expect(() => parseEntry(document(entry, { confidence: "unverified" }))).toThrow("pq-default needs verified confidence")
   expect(parseEntry(document(entry, { confidence: "unverified" }), { reportGreenEvidence: true }).warnings)
@@ -59,6 +82,22 @@ test("requires quoted evidence and verified confidence for pq-default", () => {
   const sources = entry.key_exchange.sources.map(({ quote: _quote, ...source }) => source)
   expect(() => parseEntry(document(entry, { key_exchange: { ...entry.key_exchange, sources } })))
     .toThrow("pq-default needs a quoted source")
+})
+
+test("show accepts exact names and supported aliases, but never guesses a shared ID", () => {
+  const old = { ...entry, id: "new", name: "New library", aliases: ["npm/old", "npm/test"] }
+  const sameId = { ...entry, ecosystem: "tool", name: "Example CLI" }
+  const entries = [sameId, old]
+  expect(lookupEntry(entries, " New Library ")).toBe(old)
+  expect(lookupEntry(entries, "npm/OLD")).toBe(old)
+  expect(lookupEntry(entries, "old")).toBe(old)
+  expect(lookupEntry(entries, "TOOL/test")).toBe(sameId)
+  expect(lookupEntry(entries, "npm/test")).toBe(old)
+  expect(lookupEntry(entries, "unlisted")).toBeUndefined()
+  for (const candidates of [entries, entries.toReversed()]) {
+    expect(() => lookupEntry(candidates, "test")).toThrow("npm/new, tool/test")
+  }
+  expect(() => lookupEntry([entry, sameId], "test")).toThrow("npm/test, tool/test")
 })
 
 test("shows open review flags consistently in the export, catalog page, and CLI", () => {

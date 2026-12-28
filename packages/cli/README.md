@@ -19,7 +19,7 @@ sends no telemetry and performs no update check or catalog download.
 | Command | Reads or runs | Connects to |
 | --- | --- | --- |
 | `help` or `--help` | Built-in usage text. | No network. |
-| `show <ecosystem/id>` | The checkout's Markdown catalog. Prints the matching entry and source links. A bare ID also works. | No network. |
+| `show <ecosystem/id>` | The checkout's Markdown catalog. Prints the matching entry and source links. A unique bare ID, former ID or exact display name also works. Matches ignore case. Ambiguous input such as `openssl` lists the qualified IDs and exits with code 2. | No network. |
 | `list [status]` | The Markdown catalog and the optional status argument. | No network. |
 | `validate` | The Markdown catalog, including paths, schema, evidence fields, and provider relationships. | No network. |
 | `scan [dir]` | The Markdown catalog and dependency declarations under the supplied directory, which defaults to the current directory. It reads npm manifests and lockfiles, Cargo manifests and lockfiles, Python requirements and pyproject files, Gemfiles, Go modules, Dockerfiles, and image declarations in YAML. | No network. |

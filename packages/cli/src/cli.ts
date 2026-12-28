@@ -23,7 +23,7 @@ Usage:
   doesitquantum ssh <name[:port]>   Read what an SSH server you run offers, without logging in
   doesitquantum local               Check the OpenSSH, OpenSSL and runtimes installed on this machine
   doesitquantum observe <file.jsonl>  Summarize local HTTPS client observations
-  doesitquantum show <id>           Show one catalog entry with its evidence
+  doesitquantum show <id>           Show evidence. Use ecosystem/id for a shared name
   doesitquantum list [status]       List entries (yes, fully, setup, no, needs-info, unknown, not-applicable)
   doesitquantum validate            Check the Markdown catalog
 
@@ -251,6 +251,21 @@ function runLocal(entries: Entry[], json: boolean): number {
   return 0
 }
 
+/** Resolve an exact catalog identity. Never pick a verdict by sort order. */
+export function lookupEntry(entries: Entry[], input: string): Entry | undefined {
+  const target = input.trim().toLowerCase()
+  if (!target) return undefined
+  const qualified = entries.filter(entry =>
+    [entryKey(entry), ...entry.aliases ?? []].some(route => route.toLowerCase() === target))
+  const matches = qualified.length ? qualified : entries.filter(entry =>
+    entry.id.toLowerCase() === target || entry.name.toLowerCase() === target ||
+    entry.aliases?.some(alias => alias.slice(alias.indexOf("/") + 1).toLowerCase() === target))
+  if (matches.length > 1) {
+    throw new Error(`Ambiguous entry "${input}". Use one of: ${matches.map(entryKey).sort().join(", ")}.`)
+  }
+  return matches[0]
+}
+
 async function main(argv: string[]): Promise<number> {
   const flags = new Set(argv.filter((arg) => arg.startsWith("--")))
   const [command, target] = argv.filter((arg) => !arg.startsWith("--"))
@@ -297,10 +312,7 @@ async function main(argv: string[]): Promise<number> {
           : `${VERDICT_LABEL[verdict(entry)].padEnd(15)} ${entry.name}`)
     return 0
   }
-  const entry = entries.find((candidate) => `${candidate.ecosystem}/${candidate.id}` === target)
-    ?? entries.find((candidate) => candidate.id === target)
-    ?? entries.find((candidate) => candidate.aliases?.includes(target ?? ""))
-    ?? entries.find((candidate) => candidate.aliases?.some((alias) => alias.slice(alias.indexOf("/") + 1) === target))
+  const entry = lookupEntry(entries, target ?? "")
   if (entry === undefined) {
     throw new Error(`No entry "${target}". Unlisted means unknown.`)
   }

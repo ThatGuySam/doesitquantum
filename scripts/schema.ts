@@ -204,7 +204,8 @@ function checkCapability(label: string, value: unknown, problems: string[], allo
   if (requires !== undefined && (!Array.isArray(requires) || !requires.every(isSetupRequirement) ||
     new Set(requires).size !== requires.length)) {
     problems.push(`${label}.requires: expected unique values from ${SETUP_REQUIREMENTS.join(", ")}`)
-  } else if (!allowPendingSetup && status === "pq-default" && Array.isArray(requires) && requires.length > 0) {
+  } else if (status !== "pq-opt-in" && !(allowPendingSetup && status === "pq-default") &&
+    Array.isArray(requires) && requires.length > 0) {
     problems.push(`${label}.requires: setup requirements need pq-opt-in`)
   }
   for (const key of ["since_version", "algorithm"]) {

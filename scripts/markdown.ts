@@ -88,6 +88,12 @@ export function parseCatalogItem(path: string, text: string, options = {}) {
   const result = parseEntry(text, options)
   const problems: string[] = []
   const body = text.replace(/\r\n/g, "\n").trimEnd()
+  // A matching suffix alone also accepts a stale or duplicated generated block.
+  const prose = body.replace(/^---\n[\s\S]*?^---[ \t]*\n/m, "")
+  for (const title of ["Official statements", "List credits"]) {
+    const headings = prose.split("\n").filter((line) => line.trim() === `## ${title}`)
+    if (headings.length > 1) problems.push(`duplicate ${title} section`)
+  }
   const statements = result.entry.statements?.length
     ? `\n\n${renderStatements(result.entry.statements)}`
     : ""
@@ -136,11 +142,12 @@ export function validateRelationships(items: CatalogItem[]): string[] {
       byFoldedPath.set(foldedPath, relativePath)
     }
   }
-  const aliases = new Set<string>()
+  const routes = new Set([...byKey.keys()].map(key => key.toLowerCase()))
   for (const { entry, path } of items) {
     for (const alias of entry.aliases ?? []) {
-      if (byKey.has(alias) || aliases.has(alias)) problems.push(`${path}: alias collides with another route: ${alias}`)
-      aliases.add(alias)
+      const folded = alias.toLowerCase()
+      if (routes.has(folded)) problems.push(`${path}: alias collides with another route: ${alias}`)
+      routes.add(folded)
     }
     const seen = new Set([entryKey(entry)])
     let current = entry
@@ -168,7 +175,7 @@ export function validateRelationships(items: CatalogItem[]): string[] {
 
 export function loadMarkdownCatalog(dir: string, { allowPendingSetupFor, ...options }:
   NonNullable<Parameters<typeof parseEntry>[1]> & { allowPendingSetupFor?: ReadonlySet<string> } = {}) {
-  const items: CatalogItem[] = []
+  const items: (CatalogItem & { text: string })[] = []
   const problems: string[] = []
   const warnings: string[] = []
   if (!lstatSync(join(dir, "catalog")).isDirectory()) throw new Error("catalog must be a directory")
@@ -179,7 +186,7 @@ export function loadMarkdownCatalog(dir: string, { allowPendingSetupFor, ...opti
       const text = readEntryText(join(dir, path))
       const result = parseCatalogItem(path, text, { ...options, allowPendingSetup: allowPendingSetupFor?.has(path) ?? options.allowPendingSetup })
       problems.push(...result.problems.map((problem) => `${path}: ${problem}`))
-      items.push({ path, entry: result.entry })
+      items.push({ path, entry: result.entry, text })
       warnings.push(...result.warnings.map((warning) => `${path}: ${warning}`))
     } catch (error) {
       problems.push(`${path}: ${String(error)}`)
