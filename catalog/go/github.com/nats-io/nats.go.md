@@ -29,11 +29,26 @@ signatures:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "The built-in NKey nonce signer uses the NKeys library. The declared v0.4.16 key pair signs with Ed25519."
+  sources:
+    - url: https://raw.githubusercontent.com/nats-io/nkeys/v0.4.16/keypair.go
+      title: "NKeys v0.4.16 key pair signing"
+      published: null
+      accessed: 2026-12-28
+      quote: "return ed25519.Sign(priv, input), nil"
+    - url: https://proxy.golang.org/github.com/nats-io/nats.go/@v/v1.56.0.mod
+      title: "NATS Go v1.56.0 module requirements"
+      published: null
+      accessed: 2026-12-28
+      quote: "github.com/nats-io/nkeys v0.4.16"
+    - url: https://raw.githubusercontent.com/nats-io/nats.go/v1.56.0/nats.go
+      title: "NATS Go v1.56.0 nonce signing"
+      published: null
+      accessed: 2026-12-28
+      quote: "sig, _ := kp.Sign(nonce)"
 summary: NATS client; TLS via crypto/tls and NKey/JWT Ed25519 auth signing via nkeys.
-last_verified: 2026-12-09
-confidence: unverified
+last_verified: 2026-12-28
+confidence: primary
 upstream_url: https://github.com/nats-io/nats.go
 dependencies:
   - target: go/github.com/klauspost/compress
