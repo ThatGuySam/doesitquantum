@@ -2,9 +2,9 @@
 schema_version: 3
 description: Unicode Normalization Form support library for CRuby.
 description_source: https://rubygems.org/api/v1/gems/unf_ext.json
-latest_known_version: 0.0.9.1
+latest_known_version: 0.0.9.2
 latest_known_version_source: https://rubygems.org/api/v1/gems/unf_ext.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-28
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

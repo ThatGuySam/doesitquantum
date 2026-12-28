@@ -2,9 +2,9 @@
 schema_version: 3
 description: Implementation detail of the thiserror crate.
 description_source: https://crates.io/api/v1/crates/thiserror-impl
-latest_known_version: 2.0.24
+latest_known_version: 2.0.27
 latest_known_version_source: https://index.crates.io/th/is/thiserror-impl
-latest_known_version_checked: 2026-12-24
+latest_known_version_checked: 2026-12-28
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

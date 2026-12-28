@@ -2,9 +2,9 @@
 schema_version: 3
 description: Reusable constraint types to use with typing.Annotated.
 description_source: https://pypi.org/pypi/annotated-types/json
-latest_known_version: 0.8.0
+latest_known_version: 0.9.0
 latest_known_version_source: https://pypi.org/pypi/annotated-types/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-28
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

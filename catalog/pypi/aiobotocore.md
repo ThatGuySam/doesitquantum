@@ -2,9 +2,9 @@
 schema_version: 3
 description: Async client for aws services using botocore and aiohttp.
 description_source: https://pypi.org/pypi/aiobotocore/json
-latest_known_version: 3.10.0
+latest_known_version: 3.11.0
 latest_known_version_source: https://pypi.org/pypi/aiobotocore/json
-latest_known_version_checked: 2026-12-25
+latest_known_version_checked: 2026-12-28
 status_changed: 2026-12-03
 applicability:
   value: applicable

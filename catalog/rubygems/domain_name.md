@@ -2,9 +2,9 @@
 schema_version: 3
 description: This is a Domain Name manipulation library for Ruby.
 description_source: https://rubygems.org/api/v1/gems/domain_name.json
-latest_known_version: 0.7.20261117
+latest_known_version: 0.7.20261223
 latest_known_version_source: https://rubygems.org/api/v1/gems/domain_name.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-28
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

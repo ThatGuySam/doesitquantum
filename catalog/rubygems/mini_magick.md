@@ -2,9 +2,9 @@
 schema_version: 3
 description: Manipulate images with minimal use of memory via ImageMagick.
 description_source: https://rubygems.org/api/v1/gems/mini_magick.json
-latest_known_version: 5.4.1
+latest_known_version: 5.4.2
 latest_known_version_source: https://rubygems.org/api/v1/gems/mini_magick.json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-28
 status_changed: 2026-12-09
 applicability:
   value: applicable

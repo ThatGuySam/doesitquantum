@@ -2,9 +2,9 @@
 schema_version: 3
 description: This is a wrapper library to bring Unicode Normalization Form support to Ruby/JRuby.
 description_source: https://rubygems.org/api/v1/gems/unf.json
-latest_known_version: 0.2.0
+latest_known_version: 0.2.1
 latest_known_version_source: https://rubygems.org/api/v1/gems/unf.json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-28
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: Faraday adapter for Patron.
 description_source: https://rubygems.org/api/v1/gems/faraday-patron.json
-latest_known_version: 2.0.2
+latest_known_version: 3.0.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/faraday-patron.json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-28
 status_changed: 2026-12-09
 applicability:
   value: applicable

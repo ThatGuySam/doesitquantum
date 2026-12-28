@@ -2,9 +2,9 @@
 schema_version: 3
 description: DEFLATE compression and decompression exposed as Read/BufRead/Write streams.
 description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
-latest_known_version: 1.1.11
+latest_known_version: 1.2.0
 latest_known_version_source: https://index.crates.io/fl/at/flate2
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-28
 status_changed: 2026-12-09
 applicability:
   value: not-applicable
