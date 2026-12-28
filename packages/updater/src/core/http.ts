@@ -19,7 +19,7 @@ const appleHost = (host: string) => host === "itunes.apple.com" || host === "rss
 
 type HostState = { tail: Promise<unknown>; nextAt: number; failures: number }
 type ResponseInfo = { status: number; contentType: string }
-type RequestOptions = { json?: Record<string, unknown>; observeStatus?: boolean }
+type RequestOptions = { json?: Record<string, unknown>; observeStatus?: boolean; extendFinalTimeout?: boolean }
 type BodyReader<T> = (body: string, response: ResponseInfo) => T
 type ByteReader<T> = (body: Uint8Array<ArrayBuffer>, response: ResponseInfo) => T
 
@@ -101,7 +101,7 @@ export class HttpClient {
   }
 
   private async fetchBody(url: URL, accept: string, state: HostState, headers: Record<string, string> | undefined,
-    limit: number, options: RequestOptions) {
+    limit: number, options: RequestOptions, timeoutMs: number) {
     if (this.active >= 4) await new Promise<void>((resolve) => this.waiting.push(resolve))
     else this.active++
     try {
@@ -111,7 +111,7 @@ export class HttpClient {
           ...(options.json ? { "Content-Type": "application/json" } : {}), ...headers },
         ...(options.json ? { method: "POST", body: JSON.stringify(options.json) } : {}),
         // Workers reject the "error" redirect mode. With "manual", a 3xx is not ok and fails like any other refusal.
-        redirect: "manual", signal: AbortSignal.timeout(TIMEOUT_MS),
+        redirect: "manual", signal: AbortSignal.timeout(timeoutMs),
       })
       const observe = options.observeStatus && (response.status === 200 || response.status === 404)
       const body = observe ? new Uint8Array(0) : response.ok ? await readBytes(response, limit) : undefined
@@ -135,6 +135,8 @@ export class HttpClient {
 
     let status: number | null = null
     let message = "Request failed"
+    let timeouts = 0
+    const timeout = this.deps.timeoutMs ?? TIMEOUT_MS
     for (let attempt = 0; attempt < 3; attempt++) {
       const gap = state.nextAt - this.now()
       if (gap > 0) await this.wait(gap)
@@ -142,7 +144,8 @@ export class HttpClient {
       let body: Awaited<ReturnType<HttpClient["fetchBody"]>>["body"]
       let contentType = ""
       try {
-        const response = await this.fetchBody(url, accept, state, headers, limit, options)
+        const deadline = options.extendFinalTimeout && timeouts === 2 ? timeout * 2 : timeout
+        const response = await this.fetchBody(url, accept, state, headers, limit, options, deadline)
         status = response.status
         body = response.body
         contentType = response.contentType
@@ -159,9 +162,10 @@ export class HttpClient {
         }
       } catch (error) {
         message = error instanceof Error ? error.message : String(error)
+        if (error instanceof Error && error.name === "TimeoutError") timeouts++
         if (error instanceof BodyLimitError) {
           state.failures = 0
-          return failure(200, message)
+          return { error: { ...failure(200, message).error, kind: "body-limit" } }
         }
       }
       if (!body) continue

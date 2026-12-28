@@ -78,6 +78,7 @@ export interface AppendObservationsChange extends ChangeBase {
 export type Change = AppendObservationsChange | SetChange | AddEntryChange | RemoveEntryChange | WriteFileChange | FlagChange | RevokeChange
 
 export interface SourceError {
+  kind?: "body-limit"
   host: string
   url: string
   status: number | null
@@ -98,6 +99,8 @@ export interface RunDeps {
   now?: () => number
   wait?: (ms: number) => Promise<void>
   log?: (event: object) => void
+  /** Base HTTP timeout in milliseconds. Defaults to 15 seconds. */
+  timeoutMs?: number
 }
 
 export interface RunResult {

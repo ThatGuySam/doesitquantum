@@ -13,7 +13,8 @@ export function windowsChart(body: string, offset: number) {
   const span = /Showing (\d+) - (\d+) of (\d+) items/.exec(body)
   const cards = [...body.matchAll(/data-bi-pid="([a-z0-9]+)"\s+data-bi-prdname="([^"]+)"/gi)]
     .map((match, i) => ({ id: match[1]!.toUpperCase(), name: decodeHTML(match[2]!), position: offset + i + 1 }))
-  if (!span || Number(span[1]) !== offset + 1 || Number(span[2]) !== offset + cards.length ||
+  if (!span || !cards.length || Number(span[1]) !== offset + 1 || Number(span[2]) !== offset + cards.length ||
+    Number(span[2]) > Number(span[3]) ||
     new Set(cards.map(({ id }) => id)).size !== cards.length) throw new Error("Invalid Microsoft Store chart pagination")
   return cards
 }
@@ -62,9 +63,12 @@ export async function readWinget(client: HttpClient, count: number): Promise<Sto
   const cards = new Map<string, ReturnType<typeof windowsChart>[number] & { evidence: Evidence[] }>()
   const pages = new Map<number, ReturnType<typeof windowsChart>>()
   for (const offset of [0, 49, 50, 100]) {
-    if (cards.size >= count && (offset > 50 || count <= 49)) break
+    if (cards.size >= count && (offset !== 50 || !pages.has(49))) break
     const url = offset ? `${WINDOWS_CHART}?skipitems=${offset}` : WINDOWS_CHART
-    const page = await client.get(url, (body) => windowsChart(body, offset), "text/html")
+    // If both 15-second attempts expire, allow the final chart attempt 30 seconds.
+    // Keep the three-attempt cap and the normal budget for metadata and other hosts.
+    const page = await client.get(url, (body) => windowsChart(body, offset), "text/html",
+      undefined, undefined, { extendFinalTimeout: true })
     if ("error" in page) {
       list.errors.push(page.error)
       return list
@@ -90,7 +94,14 @@ export async function readWinget(client: HttpClient, count: number): Promise<Sto
     const query = new URLSearchParams({ bigIds: ids.join(","), market: "US", languages: "en-us" })
     const result = await client.get(`${DISPLAY_CATALOG}?${query}`, (body) => windowsMetadata(body, new Set(ids)))
     if ("error" in result) list.errors.push(result.error)
-    else list.sources.push(result.evidence)
+    else {
+      list.sources.push(result.evidence)
+      if (result.value.length !== ids.length) {
+        const missing = ids.filter((id) => !result.value.some((product) => product.id === id))
+        list.errors.push({ host: new URL(DISPLAY_CATALOG).hostname, url: result.evidence.url, status: 200,
+          message: `Missing DisplayCatalog products: ${missing.join(", ")}` })
+      }
+    }
     for (const [index, { id, name, position, evidence }] of batch.entries()) {
       const product = "value" in result ? result.value.find((value) => value.id === id) : undefined
       list.rows.push({ id, name, rank: i + index + 1, sourcePosition: position, vendor: product?.vendor ?? null,

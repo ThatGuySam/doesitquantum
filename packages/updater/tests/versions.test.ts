@@ -2,12 +2,15 @@ import { expect, test } from "bun:test"
 import { entryFile, entryKey, parseEntryFields } from "../../../scripts/entry-text"
 import { updateVersions } from "../src/core/commands/versions"
 import { PACKAGE_ECOSYSTEMS, type PackageEcosystem } from "../src/core/map"
+import { goModuleUrl } from "../src/core/sources/go"
 import { encodeChanges, type CatalogInput } from "../src/core/types"
 import entries from "./fixtures/registry-versions.json"
 import manifests from "./fixtures/declared-dependencies.json"
 import qa from "./fixtures/qa-releases.json"
 
-const goManifest = Object.values(manifests).find(({ url }) => url.includes("/!proton!mail/go-crypto/"))!
+const goFixture = Object.values(manifests).find(({ url }) => url.includes("/!proton!mail/go-crypto/"))
+if (!goFixture || typeof goFixture.body !== "string") throw new Error("Expected a recorded Go manifest with a text body")
+const goManifest = { url: goFixture.url, body: goFixture.body }
 
 const date = "2026-12-09"
 const base = parseEntryFields(await Bun.file(new URL("./fixtures/catalog/npm/axios.md", import.meta.url)).text()).entry
@@ -19,9 +22,9 @@ function item(ecosystem: PackageEcosystem, id: string, version: string, checked 
   return { entry, key: entryKey(entry), path: entryFile(entry), text: "" }
 }
 
-test.each(PACKAGE_ECOSYSTEMS)("checks %s with recorded stable and prerelease metadata", async (ecosystem) => {
+test.each([...PACKAGE_ECOSYSTEMS])("checks %s with recorded stable and prerelease metadata", async (ecosystem) => {
   const recorded = entries[ecosystem]
-  const preview = entries[`${ecosystem}-preview`]
+  const preview = entries[`${ecosystem}-preview` as const]
   const version = versions[ecosystem]
   const target = item(ecosystem, recorded.name, "0.0.0")
   let now = Date.parse(recorded.retrieved_at)
@@ -61,7 +64,7 @@ test.each(PACKAGE_ECOSYSTEMS)("checks %s with recorded stable and prerelease met
   expect(unstable.skipped.map(({ reason }) => reason)).toEqual(["prerelease"])
 })
 
-test.each(PACKAGE_ECOSYSTEMS)("retries a %s rate limit and respects Retry-After", async (ecosystem) => {
+test.each([...PACKAGE_ECOSYSTEMS])("retries a %s rate limit and respects Retry-After", async (ecosystem) => {
   const recorded = entries[ecosystem]
   let now = Date.parse(recorded.retrieved_at)
   let attempts = 0
@@ -141,15 +144,21 @@ test("skips absent registry versions and can still read a scoped npm coordinate 
 
 test("rejects @latest when the versioned Go manifest declares a successor module", async () => {
   const { name, url, body, manifest, mod, retrieved_at } = qa["renamed-go"]
+  const list = `${goModuleUrl(name)}/@v/list`
+  const requested: string[] = []
   const result = await updateVersions({ catalog: [item("go", name, "v0.4.1")], date }, {
     now: () => Date.parse(retrieved_at),
     wait: async () => {},
+    // HttpClient catches anything thrown in fetch, so requests are recorded and checked after the run.
     fetch: async (request) => {
+      requested.push(String(request))
       if (String(request) === url) return new Response(body)
-      expect(String(request)).toBe(manifest)
-      return new Response(mod)
+      if (String(request) === manifest) return new Response(mod)
+      // The release list is absent here, so the legacy lookup cannot finish and the strict error stands.
+      return new Response(null, { status: 404 })
     },
   })
+  expect(requested).toEqual([url, manifest, list])
   expect(result.changes).toEqual([])
   expect(result.errors).toMatchObject([{ url: manifest, message: "Manifest does not match the requested Go module" }])
 })
@@ -191,9 +200,12 @@ test("reads a verified Go subpackage release from its containing module only", a
     fields: { latest_known_version: "v0.61.0", latest_known_version_source: latest },
     evidence: [{ url: latest }, { url: manifest }] }])
   // The parent manifest must still declare exactly the mapped module.
-  const wrong = await run([target], "module golang.org/x/crypto/ssh\n", [])
+  const wrongRequests: string[] = []
+  const wrong = await run([target], "module golang.org/x/crypto/ssh\n", wrongRequests)
   expect(wrong.changes).toEqual([])
   expect(wrong.errors).toMatchObject([{ url: manifest, message: "Manifest does not match the requested Go module" }])
+  // The mapped package keeps the plain identity error and never starts a legacy lookup.
+  expect(wrongRequests).toEqual([latest, manifest])
   // Unlisted sibling packages are not rewritten to the parent module.
   const sibling = item("go", "golang.org/x/crypto/acme", "v0.60.0")
   const siblingRequests: string[] = []
@@ -201,4 +213,86 @@ test("reads a verified Go subpackage release from its containing module only", a
   expect(siblingRequests).toEqual(["https://proxy.golang.org/golang.org/x/crypto/acme/@latest"])
   expect(unlisted.changes).toEqual([])
   expect(unlisted.skipped).toEqual([{ key: sibling.key, reason: "HTTP 404" }])
+})
+
+// Synthetic module paths and go.mod bodies. They model canonical path changes; none
+// is a claim about where github.com/charmbracelet/ssh actually lives today.
+const SSH = "github.com/charmbracelet/ssh"
+const goLatestUrl = (name: string) => `${goModuleUrl(name)}/@latest`
+const goModUrl = (name: string, version: string) => `${goModuleUrl(name)}/@v/${version}.mod`
+const renamed = "Manifest does not match the requested Go module"
+
+function goProxy(modules: Record<string, { version: string, mod: string }>, requested: string[] = []) {
+  return {
+    now: () => Date.parse("2026-12-09T00:00:00Z"),
+    wait: async () => {},
+    fetch: async (request: URL | Request | string) => {
+      const url = String(request)
+      requested.push(url)
+      for (const [name, { version, mod }] of Object.entries(modules)) {
+        if (url === goLatestUrl(name)) return new Response(JSON.stringify({ Version: version, Time: "2026-12-08T00:00:00Z" }))
+        if (url === goModUrl(name, version)) return new Response(mod)
+      }
+      return new Response(null, { status: 404 })
+    },
+  }
+}
+
+test.each([
+  ["vanity domain", SSH, "module charm.land/ssh\n", true],
+  ["GitHub owner transfer", SSH, "module github.com/charm-labs/ssh\n", true],
+  ["major suffix", SSH, "module github.com/charmbracelet/ssh/v2\n", true],
+  ["quoted successor", SSH, "module \"github.com/charmbracelet/wish/ssh\" // moved\n", true],
+  ["missing module directive", SSH, "go 1.24.0\n", false],
+  ["repeated module directive", SSH, `module ${SSH}\nmodule charm.land/ssh\n`, false],
+  ["malformed module directive", SSH, `module "${SSH}" wrong\n`, false],
+  ["subdirectory case", "github.com/example/mono/Sub", "module github.com/example/mono/sub\n", true],
+] as [string, string, string, boolean][])("reports a Go %s rename without following it or touching stale data", async (_, name, mod, named) => {
+  // A newer @latest must not be recorded, and an old same-version check must not be refreshed.
+  for (const [current, checked] of [["v0.4.3", date], ["v0.4.4", "2026-11-01"]] as const) {
+    const requested: string[] = []
+    const result = await updateVersions({ catalog: [item("go", name, current, checked)], date },
+      goProxy({ [name]: { version: "v0.4.4", mod } }, requested))
+    // A usable successor path adds one legacy @v/list read (404 here). Nothing is read from the successor's own path.
+    // A manifest without a module directive names no successor, so no lookup happens.
+    const lookup = named ? [`${goModuleUrl(name)}/@v/list`] : []
+    expect(requested).toEqual([goLatestUrl(name), goModUrl(name, "v0.4.4"), ...lookup])
+    expect(result.changes).toEqual([])
+    expect(result.skipped).toEqual([])
+    expect(result.sources_succeeded).toBe(0)
+    expect(result.errors).toHaveLength(1)
+    expect(result.errors).toMatchObject([{ url: goModUrl(name, "v0.4.4"), status: 200, message: renamed }])
+  }
+})
+
+test("rejects noncanonical stable Go releases before requesting a manifest", async () => {
+  const requests: string[] = []
+  const result = await updateVersions({ catalog: [item("go", SSH, "v0.4.3")], date },
+    goProxy({ [SSH]: { version: "v0.04.4", mod: `module ${SSH}\n` } }, requests))
+  expect(requests).toEqual([goLatestUrl(SSH)])
+  expect(result.changes).toEqual([])
+  expect(result.errors).toMatchObject([{ message: "Expected a canonical Go release tag" }])
+})
+
+test("accepts a GitHub owner and repository case change and keeps the manifest as evidence", async () => {
+  const result = await updateVersions({ catalog: [item("go", SSH, "v0.4.3")], date },
+    goProxy({ [SSH]: { version: "v0.4.4", mod: "module github.com/CharmBracelet/SSH\n" } }))
+  expect(result.errors).toEqual([])
+  expect(result.changes).toMatchObject([{ fields: { latest_known_version: "v0.4.4", latest_known_version_source: goLatestUrl(SSH) },
+    evidence: [{ url: goLatestUrl(SSH) }, { url: goModUrl(SSH, "v0.4.4") }] }])
+})
+
+test("keeps a renamed Go module in errors while the rest of the batch updates", async () => {
+  const healthy = "github.com/example/healthy"
+  const catalog = [item("go", SSH, "v0.4.3", "2026-11-01"), item("go", healthy, "v1.0.0")]
+  const result = await updateVersions({ catalog, date }, goProxy({
+    [SSH]: { version: "v0.4.4", mod: "module charm.land/ssh\n" },
+    [healthy]: { version: "v1.1.0", mod: `module ${healthy}\n` },
+  }))
+  expect(result.changes.map(({ key }) => key)).toEqual([catalog[1]!.key])
+  expect(result.skipped).toEqual([])
+  expect(result.errors).toHaveLength(1)
+  expect(result.errors).toMatchObject([{ url: goModUrl(SSH, "v0.4.4"), message: renamed }])
+  expect(result.sources_succeeded).toBe(1)
+  expect(result.cursor).toBeNull()
 })

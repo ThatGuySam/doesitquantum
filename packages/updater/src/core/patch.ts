@@ -1,7 +1,7 @@
 import { digestEnd, digestPath } from "./digest"
 import { parseSignals } from "./signal-registry"
 import { isMap, isScalar, parseDocument, stringify } from "yaml"
-import { entryFile, entryKey, generatedEntrySections, parseEntryFields } from "../../../../scripts/entry-text"
+import { entryFile, entryKey, generatedEntrySections, parseEntryFields, renderListCredits, renderStatements } from "../../../../scripts/entry-text"
 import { DEPENDENCY_INFERENCE_METHOD, isFlagDetails, isFlagId } from "../../../../scripts/flags"
 import { catalogKey } from "../../../../scripts/product"
 import { calendarDate, entryProblems, greenEvidenceProblems, httpsUrl, isEntry, isRecord, isStatus, nonEmpty, sameValue, type Entry } from "../../../../scripts/schema"
@@ -166,6 +166,28 @@ function patchYaml(yaml: string, document: ReturnType<typeof parseDocument>, fie
   return yaml
 }
 
+// Reviews may supply a rendered body instead of just prose. Strip only exact
+// generated footers. A different heading's content needs explicit review.
+function entryProse(body: string, entry: Entry, before = entry): string {
+  let prose = body.replaceAll("\r\n", "\n").trimEnd()
+  const footers = [...new Set([entry, before])].flatMap(({ statements, list_credits }) => [
+    ...(statements?.length ? [renderStatements(statements)] : []),
+    ...(list_credits ? [renderListCredits(list_credits)] : []),
+  ])
+  for (;;) {
+    const match = footers.find((footer) => prose.endsWith(`\n${footer}`) || prose === footer)
+    if (!match) break
+    prose = prose.slice(0, -match.length).trimEnd()
+  }
+  if ((before.statements?.length || entry.statements?.length) && /^ {0,3}##[ \t]+Official statements[ \t]*$/m.test(prose)) {
+    throw new Error("Review conflicting Official statements before updating the body")
+  }
+  if ((before.list_credits || entry.list_credits) && /^ {0,3}##[ \t]+List credits[ \t]*$/m.test(prose)) {
+    throw new Error("Review conflicting List credits before updating the body")
+  }
+  return prose
+}
+
 function patchEntry(text: string, change: SetChange, allowPendingSetup: boolean,
   additionalStatusNote?: ChangelogNote, validatedInference = false): PatchResult {
   const before = validateEntry(text, change, { allowPendingSetup })
@@ -199,9 +221,8 @@ function patchEntry(text: string, change: SetChange, allowPendingSetup: boolean,
   const oldSections = generatedEntrySections(before)
   const newSections = generatedEntrySections(entry)
   if (change.body !== undefined || oldSections !== newSections) {
-    const body = previousBody.replaceAll("\r\n", "\n").trimEnd()
-    const prose = body.endsWith(oldSections) && oldSections ? body.slice(0, -oldSections.length) : body
-    const rendered = `\n${(change.body ?? prose).replaceAll("\r\n", "\n").trim()}${newSections}\n`
+    const prose = entryProse(change.body ?? previousBody, entry, before)
+    const rendered = `\n${prose.trimStart()}${newSections}\n`
     next = prefix + rendered.replaceAll("\n", newline)
   }
   if (next === text) return { state: "unchanged" }
@@ -282,7 +303,7 @@ export function applyChange(text: string | undefined, change: Change,
       throw new Error("New entries cannot include dependency inference provenance")
     }
     if (text !== undefined) return { state: "exists" }
-    const rendered = renderNewEntry(change.entry, change.body)
+    const rendered = renderNewEntry(change.entry, entryProse(change.body ?? change.entry.summary, change.entry))
     const entry = validateEntry(rendered, change)
     const green = greenEvidenceProblems(entry)
     if (green.length) throw new Error(green.join("\n"))

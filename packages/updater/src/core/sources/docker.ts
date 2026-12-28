@@ -5,14 +5,16 @@ import { installedCrypto, layerMetadata, type LayerMetadata } from "./docker-lay
 
 const HUB = "https://hub.docker.com/v2/namespaces/library/repositories"
 const REGISTRY = "https://registry-1.docker.io/v2"
+const imageManifests = ["application/vnd.oci.image.manifest.v1+json", "application/vnd.docker.distribution.manifest.v2+json"]
 const ACCEPT = [
-  "application/vnd.oci.image.index.v1+json", "application/vnd.oci.image.manifest.v1+json",
-  "application/vnd.docker.distribution.manifest.list.v2+json", "application/vnd.docker.distribution.manifest.v2+json",
+  "application/vnd.oci.image.index.v1+json", "application/vnd.docker.distribution.manifest.list.v2+json", ...imageManifests,
 ].join(", ")
 const compressedLimit = 8 * 1024 * 1024
 const digestPattern = /^sha256:[a-f0-9]{64}$/
 
 export const imageName = /^[a-z0-9]+(?:[._-][a-z0-9]+)*$/
+// Docker reserves `scratch` as the empty base image. Hub lists the repository, and the registry has no manifest to pull.
+export const RESERVED_IMAGES: ReadonlySet<string> = new Set(["scratch"])
 
 export function officialImages(client: HttpClient, page: number) {
   return client.get(`${HUB}?page_size=100&page=${page}&ordering=-pull_count`, (text) => {
@@ -50,6 +52,35 @@ export interface ImageInspection {
   evidence: Evidence[]
 }
 
+// Only a complete list of identified, incompatible platforms proves there is no matching image.
+function linuxManifestDigest(manifests: unknown[]): string | undefined {
+  let selected: string | undefined
+  let ambiguous = !manifests.length
+  for (const item of manifests) {
+    const { digest, mediaType } = descriptor(item)
+    if (!imageManifests.includes(mediaType) || !isRecord(item) || !isRecord(item.platform)) {
+      throw new Error("Expected a platform-specific image manifest")
+    }
+    const { os, architecture, variant } = item.platform
+    if (typeof os !== "string" || typeof architecture !== "string" ||
+      !/^[a-z0-9_]+$/.test(os) || !/^[a-z0-9_]+$/.test(architecture) ||
+      (variant !== undefined && typeof variant !== "string")) {
+      throw new Error("Invalid Docker image platform")
+    }
+    // Attestation descriptors can accompany a valid image with an unknown platform.
+    if (os === "unknown" || architecture === "unknown") ambiguous = true
+    if (os !== "linux" || architecture !== "amd64") continue
+    if (variant) {
+      ambiguous = true
+      continue
+    }
+    if (selected) throw new Error("Expected exactly one Linux/amd64 manifest")
+    selected = digest
+  }
+  if (!selected && ambiguous) throw new Error("Expected exactly one Linux/amd64 manifest")
+  return selected
+}
+
 function verifyDigest(result: { evidence: Evidence }, expected: string) {
   if (`sha256:${result.evidence.sha256}` !== expected) throw new Error("Docker response digest does not match its descriptor")
 }
@@ -75,7 +106,7 @@ export function dockerClient(deps: RunDeps): HttpClient {
   } })
 }
 
-export async function inspectImage(client: HttpClient, name: string): Promise<SourceResult<ImageInspection>> {
+export async function inspectImage(client: HttpClient, name: string): Promise<SourceResult<ImageInspection | { skipped: string }>> {
   if (!imageName.test(name)) throw new Error("Expected an Official Image repository name")
   const base = `${REGISTRY}/library/${name}`
   const url = `${base}/manifests/latest`
@@ -93,10 +124,11 @@ export async function inspectImage(client: HttpClient, name: string): Promise<So
     let manifest = top
     let digest = `sha256:${top.evidence.sha256}`
     if (Array.isArray(top.value.manifests)) {
-      const candidates = top.value.manifests.filter((item: unknown) => isRecord(item) && isRecord(item.platform) &&
-        item.platform.os === "linux" && item.platform.architecture === "amd64" && !item.platform.variant)
-      if (candidates.length !== 1) throw new Error("Expected exactly one Linux/amd64 manifest")
-      digest = descriptor(candidates[0]).digest
+      const selected = linuxManifestDigest(top.value.manifests)
+      if (!selected) {
+        return { value: { skipped: "no Linux/amd64 image in the latest platform index" }, evidence: top.evidence }
+      }
+      digest = selected
       const platform = await client.get(`${base}/manifests/${digest}`, jsonObject, ACCEPT, headers)
       if ("error" in platform) return platform
       verifyDigest(platform, digest)

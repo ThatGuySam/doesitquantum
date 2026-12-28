@@ -2,7 +2,7 @@ import { expect, test } from "bun:test"
 import { cpSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { parseEntryFields } from "../../../scripts/entry-text"
+import { generatedEntrySections, parseEntryFields } from "../../../scripts/entry-text"
 import { applyJsonl } from "../src/local"
 import { appendChangelog, changelogLine } from "../src/core/changelog"
 import { encodeChanges } from "../src/core/types"
@@ -98,7 +98,47 @@ test("updates agent prose and regenerates official statements idempotently", () 
   expect(report.results[0]).toMatchObject({ status: "applied" })
   const content = readFileSync(join(root, path), "utf8")
   expect(content).toContain("Updated Markdown.\n\n## Official statements\n\n- [Release announcement]")
+  const body = content.slice(content.indexOf("Updated Markdown.")).trim()
+  const replay = { ...change, body: body.replaceAll("\n", "\r\n") }
+  expect(applyJsonl(root, JSON.stringify(replay), { date, dryRun: false }).files).toEqual([])
+  const conflict = { ...change, body: body.replace("Release announcement", "Different source") }
+  const refused = applyJsonl(root, JSON.stringify(conflict), { date, dryRun: false })
+  expect(refused.results[0]?.reason).toContain("conflicting Official statements")
+  expect(readFileSync(join(root, path), "utf8")).toBe(content)
   expect(applyJsonl(root, JSON.stringify(change), { date, dryRun: false }).files).toEqual([])
+}))
+
+test("writes one generated footer on additions and refuses edited credits", () => withCatalog((root) => {
+  const entry = {
+    ...parseEntryFields(legacy).entry, id: "footer-fixture", registry: "npm/footer-fixture", name: "Footer fixture",
+    statement_hosts: ["registry.npmjs.org"],
+    statements: [{ url: evidence[0]!.url, title: "Release", publisher: "Fixture", kind: "release-notes" as const,
+      quote: "Example announcement.", accessed: date, published: date }],
+    list_credits: { tracker: {
+      name: "Example Tracker", publisher: "Example Publisher", url: "https://tracker.example/list",
+      license: "CC BY 4.0", license_url: "https://creativecommons.org/licenses/by/4.0/",
+      terms_url: "https://tracker.example/terms", notice: "Fixture notice",
+      snapshot: { url: "https://tracker.example/archive", date, sha256: "0".repeat(64) },
+      record: { key: "fixture", scope: "Fixture listing", observed: date, accessed: date,
+        method: "Recorded fixture", normalization: "Parsed rank as an integer", fields: { rank: 1 } },
+    } },
+  }
+  const footer = generatedEntrySections(entry)
+  const change = { op: "add-entry", key: entry.registry, path: "catalog/npm/footer-fixture.md", entry,
+    body: `My notes.${footer}${footer}`, method: "agent:review addition", evidence,
+    changelog: { type: "added", summary: "Add fixture." } }
+  const conflict = { ...change, body: change.body.replace("Fixture notice", "Conflicting notice") }
+  const report = applyJsonl(root, JSON.stringify(conflict), { date, dryRun: false })
+  expect(report.results[0]?.reason).toContain("conflicting List credits")
+  expect(report.files).toEqual([])
+  expect(applyJsonl(root, JSON.stringify(change), { date, dryRun: false }).results[0]?.status).toBe("applied")
+  const saved = readFileSync(join(root, change.path), "utf8")
+  expect(saved.slice(saved.indexOf("My notes."))).toBe(`My notes.${footer}\n`)
+  const edit = { op: "set", key: change.key, path: change.path, method: change.method, evidence,
+    fields: { statements: [{ ...entry.statements[0], title: "Revised release" }] } }
+  expect(applyJsonl(root, JSON.stringify(edit), { date, dryRun: false }).results[0]?.status).toBe("applied")
+  const updated = readFileSync(join(root, change.path), "utf8")
+  expect(updated.slice(updated.indexOf("My notes."))).toBe(`My notes.${footer.replace("[Release]", "[Revised release]")}\n`)
 }))
 
 test("applies a new entry once and de-duplicates sorted log rows", () => withCatalog((root) => {

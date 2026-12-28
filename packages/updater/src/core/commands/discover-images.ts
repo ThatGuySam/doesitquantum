@@ -1,7 +1,7 @@
 import { entryFile } from "../../../../../scripts/entry-text"
 import type { DirectDependency } from "../../../../../scripts/product"
 import { calendarDate, type Capability, type Entry } from "../../../../../scripts/schema"
-import { dockerClient, imageName, inspectImage, officialImages, type ImageInspection } from "../sources/docker"
+import { dockerClient, imageName, inspectImage, officialImages, RESERVED_IMAGES, type ImageInspection } from "../sources/docker"
 import { compareText, type AddEntryChange, type Evidence, type RunDeps, type RunInput, type RunResult } from "../types"
 
 const ECOSYSTEM = "docker-images"
@@ -66,9 +66,15 @@ export async function discoverImages(input: RunInput<{ image?: string }>, deps: 
       result.cursor = String(start + names.length >= roster.value.names.length ? page * 100 : offset + names.length)
     }
   }
-  const existing = new Set(catalog.flatMap(({ entry, key }) => [key, entry.registry]))
+  const existing = new Set(catalog.flatMap(({ entry, key }) => [
+    key, entry.registry, ...(entry.aliases ?? []), ...(entry.versions ?? []).map(({ registry }) => registry),
+  ]))
   for (const name of names) {
     const key = `${ECOSYSTEM}/${name}`
+    if (RESERVED_IMAGES.has(name)) {
+      result.skipped.push({ key, reason: "reserved empty base image with no manifest to pull" })
+      continue
+    }
     if (existing.has(key) || existing.has(`docker-hub/library/${name}`)) {
       result.skipped.push({ key, reason: "already cataloged" })
       continue
@@ -76,7 +82,11 @@ export async function discoverImages(input: RunInput<{ image?: string }>, deps: 
     const response = await inspectImage(client, name)
     if ("error" in response) result.errors.push(response.error)
     else {
-      result.changes.push(proposeImage(name, response.value, date))
+      if ("skipped" in response.value) result.skipped.push({ key, reason: response.value.skipped })
+      else {
+        result.changes.push(proposeImage(name, response.value, date))
+        existing.add(key)
+      }
       result.sources_succeeded++
     }
   }

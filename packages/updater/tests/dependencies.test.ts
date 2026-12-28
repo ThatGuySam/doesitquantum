@@ -30,7 +30,7 @@ function replay(fixture: { url: string; retrieved_at: string; body: unknown }) {
   }
 }
 
-test.each(PACKAGE_ECOSYSTEMS)("reads %s dependencies for the exact release and preserves observations", async (ecosystem) => {
+test.each([...PACKAGE_ECOSYSTEMS])("reads %s dependencies for the exact release and preserves observations", async (ecosystem) => {
   const fixture = fixtures[ecosystem]
   const manual: DirectDependency = {
     target: "standard/x25519", constraint: "*", usage: "possible", basis: "declared",
@@ -159,6 +159,16 @@ test("replaces legacy Cargo API edges only for the refreshed crate", async () =>
   if (change?.op !== "set") throw new Error("Expected dependency change")
   expect(change.fields.dependencies).not.toContainEqual(old)
   expect(change.fields.dependencies).toContainEqual(other)
+})
+
+test("refuses to overwrite Go dependencies from a truncated requirement block", async () => {
+  const fixture = fixtures.go
+  const target = item({ ecosystem: "go", id: fixture.name, registry: `go/${fixture.name}`,
+    latest_known_version: fixture.version, dependencies: [recordedEdge] })
+  const body = `module ${fixture.name}\nrequire ( // direct\n  example.com/lib v1.2.3\n`
+  const result = await updateDependencies({ date, catalog: [target] }, replay({ ...fixture, body }))
+  expect(result.errors).toMatchObject([{ url: fixture.url, message: "Incomplete Go module require block" }])
+  expect(result.changes).toEqual([])
 })
 
 test("does not record a containing module's requirements as a Go subpackage's dependencies", async () => {

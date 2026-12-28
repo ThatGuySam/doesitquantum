@@ -40,6 +40,8 @@ for (const [distro, files] of Object.entries(packages)) {
           platform: { os: "linux", architecture: "amd64" } },
         { digest: manifestHash, size: manifest.length, mediaType: "application/vnd.oci.image.manifest.v1+json",
           platform: { os: "linux", architecture: "arm64" } },
+        { digest: manifestHash, size: manifest.length, mediaType: "application/vnd.oci.image.manifest.v1+json",
+          platform: { os: "unknown", architecture: "unknown" } },
       ] }),
       [`${base}/manifests/${manifestHash}`]: manifest,
       [`${base}/blobs/${configHash}`]: config,
@@ -71,6 +73,78 @@ for (const [distro, files] of Object.entries(packages)) {
 test("restricts the reviewed scratch exception to the exact hello-world manifest", () => {
   const manifest = { url: "https://registry-1.docker.io/v2/library/hello-world/manifests/latest", retrieved_at: `${date}T00:00:00Z` }
   const image = { digest: "sha256:d1a8d0a4eeb63aff09f5f34d4d80505e0ba81905f36158cc3970d8e07179e59e", manifest, evidence: [manifest] }
-  expect(proposeImage("hello-world", image, date).entry.applicability.value).toBe("not-applicable")
-  expect(proposeImage("hello-world", { ...image, digest: `sha256:${"0".repeat(64)}` }, date).entry.applicability.value).toBe("applicable")
+  expect(proposeImage("hello-world", image, date).entry.applicability?.value).toBe("not-applicable")
+  expect(proposeImage("hello-world", { ...image, digest: `sha256:${"0".repeat(64)}` }, date).entry.applicability?.value).toBe("applicable")
+})
+
+test("skips the reserved scratch image without asking the registry for a manifest", async () => {
+  const roster = "https://hub.docker.com/v2/namespaces/library/repositories?page_size=100&page=1&ordering=-pull_count"
+  const requests: string[] = []
+  const deps = {
+    now: () => Date.parse(date), wait: async () => {},
+    fetch: async (url: string | URL | Request) => {
+      requests.push(String(url))
+      if (String(url) !== roster) return new Response(null, { status: 404 })
+      return Response.json({ next: null, results: [{ name: "scratch", namespace: "library" }] })
+    },
+  }
+  const listed = await discoverImages({ catalog: [], date }, deps)
+  expect(listed).toEqual({ changes: [], errors: [], cursor: null, sources_succeeded: 1,
+    skipped: [{ key: "docker-images/scratch", reason: "reserved empty base image with no manifest to pull" }] })
+  expect(requests).toEqual([roster])
+  const named = await discoverImages({ catalog: [], date, options: { image: "scratch" } }, deps)
+  expect(named.errors).toEqual([])
+  expect(named.skipped.map(({ key }) => key)).toEqual(["docker-images/scratch"])
+  expect(requests).toEqual([roster])
+})
+
+const linuxManifest = (architecture: string) => ({
+  digest: "sha256:" + "a".repeat(64), size: 420, mediaType: "application/vnd.oci.image.manifest.v1+json",
+  platform: { os: "linux", architecture },
+})
+
+async function discoverIndex(manifests: unknown[]) {
+  const requests: string[] = []
+  const result = await discoverImages({ catalog: [], date, options: { image: "clefos" } }, {
+    now: () => Date.parse(date), wait: async () => {},
+    fetch: async (url) => {
+      requests.push(String(url))
+      if (String(url).startsWith("https://auth.docker.io/")) return Response.json({ token: "fixture" })
+      return Response.json({ manifests })
+    },
+  })
+  expect(requests).toHaveLength(2)
+  expect(result.changes).toEqual([])
+  return result
+}
+
+test("reports a non-amd64 index as an explicit skip without reading image layers", async () => {
+  const result = await discoverIndex([linuxManifest("s390x")])
+  expect(result.errors).toEqual([])
+  expect(result.skipped).toEqual([{ key: "docker-images/clefos", reason: "no Linux/amd64 image in the latest platform index" }])
+})
+
+test("does not treat ambiguous or incomplete image indexes as unsupported platforms", async () => {
+  const amd = linuxManifest("amd64")
+  for (const manifests of [
+    [], [amd, amd], [{}], [linuxManifest("unknown")], [{ ...linuxManifest("s390x"), digest: "broken" }],
+    [amd, {}], [{ ...amd, mediaType: "application/octet-stream" }],
+    [{ ...amd, platform: { ...amd.platform, variant: false } }], [{ ...amd, platform: { ...amd.platform, variant: "v3" } }],
+  ]) {
+    const result = await discoverIndex(manifests)
+    expect(result.errors).toHaveLength(1)
+    expect(result.skipped).toEqual([])
+  }
+})
+
+test("skips a retired Docker catalog alias without pulling its manifest", async () => {
+  const manifest = { url: "https://registry-1.docker.io/v2/library/new-name/manifests/latest", retrieved_at: `${date}T00:00:00Z` }
+  const current = proposeImage("new-name", { manifest, evidence: [manifest], digest: linuxManifest("amd64").digest }, date)
+  current.entry.aliases = ["docker-images/old-name"]
+  let requests = 0
+  const result = await discoverImages({ catalog: [{ ...current, text: "" }], date, options: { image: "old-name" } }, {
+    wait: async () => {}, fetch: async () => { requests++; return new Response(null, { status: 404 }) },
+  })
+  expect(requests).toBe(0)
+  expect(result.skipped).toEqual([{ key: "docker-images/old-name", reason: "already cataloged" }])
 })

@@ -38,7 +38,7 @@ export async function discoverPackages(input: RunInput<{ registry: PackageEcosys
   }
 
   const client = new HttpClient(deps)
-  const { rows, sources, errors } = await readPackageRanking(client, ecosystem)
+  const { rows, sources, errors, complete } = await readPackageRanking(client, ecosystem)
   const known = new Set(input.catalog.flatMap(({ entry }) => entryIdentities(entry).map(rankingIdentity)))
   const applicable = new Set(input.catalog.flatMap(({ entry }) =>
     entry.applicability?.value === "not-applicable" ? [] : entryIdentities(entry)))
@@ -57,7 +57,7 @@ export async function discoverPackages(input: RunInput<{ registry: PackageEcosys
     sources_succeeded++
     if (latest.value.skipped) return latest.value.skipped
     const { version, upstream, keywords } = latest.value
-    const evidence: Evidence[] = [row.evidence, latest.evidence]
+    const evidence: Evidence[] = [row.evidence, latest.evidence, ...(latest.relatedEvidence ?? [])]
     let dependencies = latest.value.dependencies
     if (!dependencies) {
       const declared = await registryDependencies[ecosystem](client, row.name, version)
@@ -113,7 +113,8 @@ export async function discoverPackages(input: RunInput<{ registry: PackageEcosys
       skipped.push({ key, reason: error instanceof Error ? error.message : String(error) })
     }
   }
-  if (rows.length) {
+  // Keep candidates from verified pages, but never replace a dated snapshot with a partial ranking.
+  if (rows.length && complete) {
     const items = rows.map(({ rank, name, metric, value }) => ({ rank, name, metric, value }))
     const snapshot = {
       feed_url: sources[0].url, retrieved_at: sources.at(-1)?.retrieved_at,
