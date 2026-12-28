@@ -23,8 +23,13 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "The HTTP span exporter accepts a Requests session for trace exports."
+  sources:
+    - url: https://raw.githubusercontent.com/open-telemetry/opentelemetry-python/v1.46.2/exporter/opentelemetry-exporter-otlp-proto-http/src/opentelemetry/exporter/otlp/proto/http/trace_exporter/__init__.py
+      title: "OpenTelemetry Python 1.46.2 HTTP span exporter"
+      published: null
+      accessed: 2026-12-28
+      quote: "session: Requests session to use at export."
 signatures:
   status: unknown
   since_version: null
@@ -32,8 +37,8 @@ signatures:
   note: ""
   sources: []
 summary: The manifest declares requests, a networking dependency that can perform requests when used.
-last_verified: 2026-12-09
-confidence: unverified
+last_verified: 2026-12-28
+confidence: primary
 upstream_url: https://github.com/open-telemetry/opentelemetry-python
 dependencies:
   - target: pypi/googleapis-common-protos
