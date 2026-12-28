@@ -21,6 +21,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "47.0.0"
   algorithm: "ML-KEM"
   note: "First shipped for AWS-LC and BoringSSL and available on upstream OpenSSL wheels from 48.0.0."
@@ -35,8 +36,14 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "post-quantum algorithms are now available to users of our wheels."
+    - url: "https://raw.githubusercontent.com/pyca/cryptography/51.0.1/docs/hazmat/primitives/asymmetric/mlkem.rst"
+      title: "PyCA ML-KEM key generation"
+      published: null
+      accessed: "2026-12-28"
+      quote: "private_key = MLKEM768PrivateKey.generate()"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "47.0.0"
   algorithm: "ML-DSA and ML-DSA-44/Ed25519 composite"
   note: "OpenSSL wheels support ML-DSA from 48.0.0. Since 50.0.0 the X.509 verification APIs accept ML-DSA-44, ML-DSA-65 and ML-DSA-87 by default. Version 51.0.0 adds composite OpenSSH keys."
@@ -61,7 +68,12 @@ signatures:
       published: null
       accessed: "2026-12-13"
       quote: "The X.509 verification APIs now\npermit ML-DSA-44, ML-DSA-65, and ML-DSA-87 (RFC 9881) public keys and\nsignatures by default."
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+    - url: "https://raw.githubusercontent.com/pyca/cryptography/51.0.1/docs/hazmat/primitives/asymmetric/mldsa.rst"
+      title: "PyCA ML-DSA key generation"
+      published: null
+      accessed: "2026-12-28"
+      quote: "private_key = MLDSA65PrivateKey.generate()"
+summary: "Use the ML-KEM and ML-DSA APIs in a compatible cryptography build. Upstream OpenSSL wheels support both from version 48.0.0."
 last_verified: "2026-12-13"
 confidence: "primary"
 statement_hosts:
@@ -113,6 +125,18 @@ scope_sources:
     accessed: '2026-12-03'
     quote: composite ML-DSA-44 and Ed25519 keys for OpenSSH ssh-mldsa44-ed25519 keys.
     id: signatures-3
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/pyca/cryptography/51.0.1/docs/hazmat/primitives/asymmetric/mlkem.rst"
+    title: "PyCA ML-KEM key generation"
+    published: null
+    accessed: "2026-12-28"
+    quote: "private_key = MLKEM768PrivateKey.generate()"
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/pyca/cryptography/51.0.1/docs/hazmat/primitives/asymmetric/mldsa.rst"
+    title: "PyCA ML-DSA key generation"
+    published: null
+    accessed: "2026-12-28"
+    quote: "private_key = MLDSA65PrivateKey.generate()"
 scopes:
   - id: primitive-api
     label: Local public-key cryptography APIs
@@ -139,6 +163,7 @@ scopes:
         source_refs:
           - key-exchange-1
           - key-exchange-2
+          - key-exchange-setup
       - role: local
         capability: signatures
         status: pq-opt-in
@@ -150,6 +175,7 @@ scopes:
           - signatures-1
           - signatures-2
           - signatures-3
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -177,7 +203,7 @@ dependencies:
     basis: declared
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Use the ML-KEM and ML-DSA APIs in a compatible cryptography build. Upstream OpenSSL wheels support both from version 48.0.0.
 
 ## Official statements
 

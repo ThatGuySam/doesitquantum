@@ -21,6 +21,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: null
   algorithm: "ML-KEM"
   note: "Select an enabled KEM from the loaded liboqs 0.11.0 or later for final ML-KEM."
@@ -30,8 +31,19 @@ key_exchange:
       published: "2024-09-27"
       accessed: "2026-12-03"
       quote: "This release updates ML-KEM implementations to their"
+    - url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/kem.py"
+      title: "Python liboqs ML-KEM example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "with oqs.KeyEncapsulation(kemalg) as client:"
+    - url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/kem.py"
+      title: "Python liboqs parameter selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "kemalg = \"ML-KEM-512\""
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: null
   algorithm: "ML-DSA"
   note: "Select an enabled algorithm from liboqs 0.12.0 or later for final ML-DSA."
@@ -41,7 +53,17 @@ signatures:
       published: "2024-12-10"
       accessed: "2026-12-03"
       quote: "This release updates the ML-DSA implementation to the"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+    - url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/sig.py"
+      title: "Python liboqs ML-DSA example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "with oqs.Signature(sigalg) as signer, oqs.Signature(sigalg) as verifier:"
+    - url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/sig.py"
+      title: "Python liboqs signing algorithm selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "sigalg = \"ML-DSA-44\""
+summary: "Select an algorithm enabled by the loaded liboqs library. Check its version for final ML-KEM and ML-DSA support."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: primitive-api
@@ -58,6 +80,30 @@ scope_sources:
     accessed: '2026-12-03'
     quote: This release updates the ML-DSA implementation to the
     id: signatures-1
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/kem.py"
+    title: "Python liboqs ML-KEM example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "with oqs.KeyEncapsulation(kemalg) as client:"
+  - id: "key-exchange-setup-2"
+    url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/kem.py"
+    title: "Python liboqs parameter selection"
+    published: null
+    accessed: "2026-12-28"
+    quote: "kemalg = \"ML-KEM-512\""
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/sig.py"
+    title: "Python liboqs ML-DSA example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "with oqs.Signature(sigalg) as signer, oqs.Signature(sigalg) as verifier:"
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/sig.py"
+    title: "Python liboqs signing algorithm selection"
+    published: null
+    accessed: "2026-12-28"
+    quote: "sigalg = \"ML-DSA-44\""
 scopes:
   - id: primitive-api
     label: Python liboqs KEM and signature wrapper
@@ -80,6 +126,8 @@ scopes:
         algorithm: ML-KEM
         source_refs:
           - key-exchange-1
+          - key-exchange-setup
+          - key-exchange-setup-2
       - role: local
         capability: signatures
         status: pq-opt-in
@@ -89,6 +137,8 @@ scopes:
         algorithm: ML-DSA
         source_refs:
           - signatures-1
+          - signatures-setup
+          - signatures-setup-2
     dependency_review:
       key_exchange: partial
       signatures: partial
@@ -169,4 +219,4 @@ dependencies:
     basis: declared
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Select an algorithm enabled by the loaded liboqs library. Check its version for final ML-KEM and ML-DSA support.

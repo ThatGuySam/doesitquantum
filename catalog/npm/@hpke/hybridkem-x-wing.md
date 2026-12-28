@@ -21,6 +21,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call, preview]
   since_version: "0.1.0"
   algorithm: "X-Wing"
   note: "Install the extension and select X-Wing explicitly. Later versions track revisions of the wire format."
@@ -30,6 +31,16 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "general-purpose hybrid post-quantum KEM."
+    - url: "https://raw.githubusercontent.com/dajiaji/hpke-js/abc6c39399e50d7d99c4b5b2feb2f0e0cf0632b3/packages/hybridkem-x-wing/README.md"
+      title: "HPKE X-Wing cipher suite example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "kem: new XWing(),"
+    - url: "https://raw.githubusercontent.com/dajiaji/hpke-js/a5720a2a0b7b2eee081cf14683262c2d4d8b949d/README.md"
+      title: "HPKE experimental X-Wing extension"
+      published: null
+      accessed: "2026-12-28"
+      quote: "**EXPERIMENTAL AND NOT STANDARDIZED**<br/>The HPKE module extension for [X-Wing: general-purpose hybrid post-quantum KEM]"
 signatures:
   status: "not-applicable"
   since_version: null
@@ -58,6 +69,18 @@ scope_sources:
     accessed: '2026-12-03'
     quote: 'A Hybrid Public Key Encryption (HPKE) module extension for X-Wing: general-purpose hybrid post-quantum KEM.'
     id: signatures-1
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/dajiaji/hpke-js/abc6c39399e50d7d99c4b5b2feb2f0e0cf0632b3/packages/hybridkem-x-wing/README.md"
+    title: "HPKE X-Wing cipher suite example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "kem: new XWing(),"
+  - id: "key-exchange-setup-2"
+    url: "https://raw.githubusercontent.com/dajiaji/hpke-js/a5720a2a0b7b2eee081cf14683262c2d4d8b949d/README.md"
+    title: "HPKE experimental X-Wing extension"
+    published: null
+    accessed: "2026-12-28"
+    quote: "**EXPERIMENTAL AND NOT STANDARDIZED**<br/>The HPKE module extension for [X-Wing: general-purpose hybrid post-quantum KEM]"
 scopes:
   - id: kem
     label: HPKE key establishment API
@@ -80,6 +103,8 @@ scopes:
         algorithm: X-Wing
         source_refs:
           - key-exchange-1
+          - key-exchange-setup
+          - key-exchange-setup-2
       - role: local
         capability: signatures
         status: not-applicable

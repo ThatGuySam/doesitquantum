@@ -21,6 +21,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call, preview]
   since_version: null
   algorithm: "ML-KEM and X-Wing"
   note: "Install the corresponding HPKE KEM extension and choose its cipher suite."
@@ -30,6 +31,16 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "ML-KEM-768"
+    - url: "https://raw.githubusercontent.com/dajiaji/hpke-js/496c30baf48db70938049e44006ceb17eb49913a/packages/hybridkem-x-wing/README.md"
+      title: "hpke-js project X-Wing extension example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "kem: new XWing(),"
+    - url: "https://raw.githubusercontent.com/dajiaji/hpke-js/496c30baf48db70938049e44006ceb17eb49913a/README.md"
+      title: "hpke-js experimental ML-KEM extension"
+      published: null
+      accessed: "2026-12-28"
+      quote: "**EXPERIMENTAL AND NOT STANDARDIZED**<br/>The HPKE module extension for [ML-KEM]"
 signatures:
   status: "not-applicable"
   since_version: null
@@ -41,7 +52,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "A Hybrid Public Key Encryption (HPKE) module for various JavaScript runtimes"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+summary: "Select the ML-KEM or X-Wing extension explicitly and use a compatible Base or PSK cipher suite."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: kem
@@ -58,6 +69,18 @@ scope_sources:
     accessed: '2026-12-03'
     quote: A Hybrid Public Key Encryption (HPKE) module for various JavaScript runtimes
     id: signatures-1
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/dajiaji/hpke-js/496c30baf48db70938049e44006ceb17eb49913a/packages/hybridkem-x-wing/README.md"
+    title: "hpke-js project X-Wing extension example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "kem: new XWing(),"
+  - id: "key-exchange-setup-2"
+    url: "https://raw.githubusercontent.com/dajiaji/hpke-js/496c30baf48db70938049e44006ceb17eb49913a/README.md"
+    title: "hpke-js experimental ML-KEM extension"
+    published: null
+    accessed: "2026-12-28"
+    quote: "**EXPERIMENTAL AND NOT STANDARDIZED**<br/>The HPKE module extension for [ML-KEM]"
 scopes:
   - id: kem
     label: HPKE key establishment API
@@ -80,6 +103,8 @@ scopes:
         algorithm: ML-KEM and X-Wing
         source_refs:
           - key-exchange-1
+          - key-exchange-setup
+          - key-exchange-setup-2
       - role: local
         capability: signatures
         status: not-applicable
@@ -121,4 +146,4 @@ dependencies:
     basis: declared
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Select the ML-KEM or X-Wing extension explicitly and use a compatible Base or PSK cipher suite.

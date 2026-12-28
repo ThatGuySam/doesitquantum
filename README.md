@@ -109,7 +109,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | Name | Status | Key exchange | Signatures | Reason |
 | --- | --- | --- | --- | --- |
 | [golang.org/x/crypto](catalog/go/golang.org/x/crypto.md) | ✅ | ✅ | 🔶 | Go 1.27 or later can use an ML-DSA SSH signer. Provision a … |
-| [cryptography](catalog/pypi/cryptography.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
+| [cryptography](catalog/pypi/cryptography.md) | 🔶 | 🔶 | 🔶 | Use the ML-KEM and ML-DSA APIs in a compatible cryptography… |
 | [requests](catalog/pypi/requests.md) | ❓ | ❓ | ❓ | Check urllib3 and Python ssl for the effective algorithms. |
 | [golang.org/x/oauth2](catalog/go/golang.org/x/oauth2.md) | ✅ | ✅ | ❌ | v0.38.0 requires Go 1.26. By default, HTTPS token requests … |
 | [socket2](catalog/crates/socket2.md) | 🟠 | 🟠 | ➖ | No public-key cryptography in the package’s documented role. |
@@ -169,7 +169,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [rsa &#40;Python package&#41;](catalog/pypi/rsa.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [google-cloud-core](catalog/pypi/google-cloud-core.md) | 🟠 | 🟠 | ❓ | The documented interface implements a network client, netwo… |
 | [aws-sdk](catalog/rubygems/aws-sdk.md) | ❓ | ❓ | ❓ | Meta gem for the AWS SDK; aws-sdk-core sends HTTPS requests… |
-| [jose](catalog/npm/jose.md) | ❌ | ❌ | 🔶 | Check the recorded algorithm, minimum version and provider … |
+| [jose](catalog/npm/jose.md) | ❌ | ❌ | 🔶 | Choose an ML-DSA algorithm explicitly. The runtime must sup… |
 | [selenium-webdriver](catalog/rubygems/selenium-webdriver.md) | ❓ | ❓ | ❓ | The package communicates over WebDriver HTTP and WebSocket … |
 | [Node.js](catalog/runtime/nodejs.md) | ✅ | ✅ | 🔶 | Check process.versions.openssl for the node:tls and node:ht… |
 | [github.com/docker/distribution](catalog/go/github.com/docker/distribution.md) | ❓ | ❓ | ❓ | The module includes an HTTP registry server and a client fo… |
@@ -407,7 +407,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | Name | Status | Key exchange | Signatures | Reason |
 | --- | --- | --- | --- | --- |
 | [golang.org/x/crypto](catalog/go/golang.org/x/crypto.md) | ✅ | ✅ | 🔶 | Go 1.27 or later can use an ML-DSA SSH signer. Provision a … |
-| [cryptography](catalog/pypi/cryptography.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
+| [cryptography](catalog/pypi/cryptography.md) | 🔶 | 🔶 | 🔶 | Use the ML-KEM and ML-DSA APIs in a compatible cryptography… |
 | [requests](catalog/pypi/requests.md) | ❓ | ❓ | ❓ | Check urllib3 and Python ssl for the effective algorithms. |
 | [golang.org/x/oauth2](catalog/go/golang.org/x/oauth2.md) | ✅ | ✅ | ❌ | v0.38.0 requires Go 1.26. By default, HTTPS token requests … |
 | [socket2](catalog/crates/socket2.md) | 🟠 | 🟠 | ➖ | No public-key cryptography in the package’s documented role. |

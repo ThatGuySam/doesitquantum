@@ -21,6 +21,7 @@ parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: null
   algorithm: "X25519MLKEM768"
   note: "Use TLS channel credentials. The reviewed grpcio 1.86.0 source defaults to bundled BoringSSL, which prefers the hybrid. System OpenSSL builds and explicit group overrides can differ."
@@ -35,6 +36,16 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "BoringSSL: {X25519MLKEM768, X25519, P-256, P-384, P-521}"
+    - url: "https://raw.githubusercontent.com/grpc/grpc/v1.86.1/src/python/grpcio/grpc/__init__.py"
+      title: "gRPC Python channel credentials"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Creates a ChannelCredentials for use with an SSL-enabled Channel."
+    - url: "https://raw.githubusercontent.com/grpc/grpc/v1.86.1/src/python/grpcio/grpc/__init__.py"
+      title: "gRPC Python TLS constructor"
+      published: null
+      accessed: "2026-12-28"
+      quote: "def ssl_channel_credentials("
 signatures:
   status: not-pq
   since_version: null
@@ -88,6 +99,18 @@ scope_sources:
     accessed: '2026-12-03'
     quote: HTTP/2-based RPC framework
     id: signatures-1
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/grpc/grpc/v1.86.1/src/python/grpcio/grpc/__init__.py"
+    title: "gRPC Python channel credentials"
+    published: null
+    accessed: "2026-12-28"
+    quote: "Creates a ChannelCredentials for use with an SSL-enabled Channel."
+  - id: "key-exchange-setup-2"
+    url: "https://raw.githubusercontent.com/grpc/grpc/v1.86.1/src/python/grpcio/grpc/__init__.py"
+    title: "gRPC Python TLS constructor"
+    published: null
+    accessed: "2026-12-28"
+    quote: "def ssl_channel_credentials("
 scopes:
   - id: tls
     label: grpcio 1.86.0 bundled BoringSSL TLS
@@ -113,6 +136,8 @@ scopes:
         source_refs:
           - key-exchange-1
           - key-exchange-2
+          - key-exchange-setup
+          - key-exchange-setup-2
       - role: server
         capability: key_exchange
         status: pq-opt-in
@@ -123,6 +148,8 @@ scopes:
         source_refs:
           - key-exchange-1
           - key-exchange-2
+          - key-exchange-setup
+          - key-exchange-setup-2
       - role: client
         capability: signatures
         source_refs:

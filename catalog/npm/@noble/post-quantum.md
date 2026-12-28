@@ -21,6 +21,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "0.2.0"
   algorithm: "ML-KEM"
   note: "The 0.1.0 README cites the draft and the 0.2.0 README documents the finalized family."
@@ -35,8 +36,14 @@ key_exchange:
       published: "2024-08-22"
       accessed: "2026-12-03"
       quote: "Update to final FIPS 203, 204, 205 specifications."
+    - url: "https://raw.githubusercontent.com/paulmillr/noble-post-quantum/0.8.1/README.md"
+      title: "Noble ML-KEM example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "const { cipherText, sharedSecret: bobShared } = ml_kem768.encapsulate(aliceKeys.publicKey);"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "0.2.0"
   algorithm: "ML-DSA and SLH-DSA"
   note: "Call the named signature API. The 0.1.0 README cites the draft."
@@ -56,6 +63,11 @@ signatures:
       published: null
       accessed: "2026-12-09"
       quote: "Massive speed-up of ML-KEM, ML-DSA and SLH-DSA: up to 15x!"
+    - url: "https://raw.githubusercontent.com/paulmillr/noble-post-quantum/0.8.1/README.md"
+      title: "Noble ML-DSA example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "const sig = ml_dsa65.sign(msg, keys.secretKey);"
 summary: "Select the ML-KEM, ML-DSA or SLH-DSA API for the cryptographic operation."
 last_verified: "2026-12-09"
 confidence: "primary"
@@ -85,6 +97,18 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Update to final FIPS 203, 204, 205 specifications.
     id: signatures-2
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/paulmillr/noble-post-quantum/0.8.1/README.md"
+    title: "Noble ML-KEM example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "const { cipherText, sharedSecret: bobShared } = ml_kem768.encapsulate(aliceKeys.publicKey);"
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/paulmillr/noble-post-quantum/0.8.1/README.md"
+    title: "Noble ML-DSA example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "const sig = ml_dsa65.sign(msg, keys.secretKey);"
 scopes:
   - id: primitive-api
     label: Local public-key cryptography APIs
@@ -110,6 +134,7 @@ scopes:
         source_refs:
           - key-exchange-1
           - key-exchange-2
+          - key-exchange-setup
       - role: local
         capability: signatures
         status: pq-opt-in
@@ -120,6 +145,7 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

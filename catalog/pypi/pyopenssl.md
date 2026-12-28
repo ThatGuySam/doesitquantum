@@ -32,6 +32,7 @@ key_exchange:
       quote: "The default TLS keyshares have been changed to offer X25519MLKEM768"
 signatures:
   status: pq-opt-in
+  requires: [api-call]
   since_version: null
   algorithm: ML-DSA
   note: For TLS 1.3 server authentication, configure an ML-DSA certificate and matching key on a pyOpenSSL context backed by a provider with ML-DSA TLS support, such as OpenSSL 3.5 or later. The TLS client must accept ML-DSA and trust the certificate.
@@ -54,6 +55,16 @@ signatures:
       published: null
       accessed: 2026-12-11
       quote: /* Default sigalg schemes */ static const uint16_t tls12_sigalgs[] = { TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,
+    - url: "https://raw.githubusercontent.com/pyca/pyopenssl/26.5.1/src/OpenSSL/SSL.py"
+      title: "pyOpenSSL TLS certificate configuration"
+      published: null
+      accessed: "2026-12-28"
+      quote: "def use_certificate(self, cert: X509 | x509.Certificate) -> None:"
+    - url: "https://raw.githubusercontent.com/pyca/pyopenssl/26.5.1/src/OpenSSL/SSL.py"
+      title: "pyOpenSSL TLS private key configuration"
+      published: null
+      accessed: "2026-12-28"
+      quote: "def use_privatekey(self, pkey: _PrivateKey | PKey) -> None:"
 summary: pyOpenSSL inherits hybrid TLS defaults when linked to OpenSSL 3.5 with default groups. ML-DSA server authentication requires a matching certificate, key and client.
 last_verified: 2026-12-11
 confidence: "primary"
@@ -83,6 +94,18 @@ scope_sources:
     quote: cryptography<52,>=49.0.0
     published: null
     accessed: '2026-12-03'
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/pyca/pyopenssl/26.5.1/src/OpenSSL/SSL.py"
+    title: "pyOpenSSL TLS certificate configuration"
+    published: null
+    accessed: "2026-12-28"
+    quote: "def use_certificate(self, cert: X509 | x509.Certificate) -> None:"
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/pyca/pyopenssl/26.5.1/src/OpenSSL/SSL.py"
+    title: "pyOpenSSL TLS private key configuration"
+    published: null
+    accessed: "2026-12-28"
+    quote: "def use_privatekey(self, pkey: _PrivateKey | PKey) -> None:"
 scopes:
   - id: tls
     label: pyOpenSSL TLS with loaded provider
@@ -125,6 +148,8 @@ scopes:
           - search-signatures-1
           - search-signatures-2
           - search-signatures-3
+          - signatures-setup
+          - signatures-setup-2
         note: For TLS 1.3 server authentication, configure an ML-DSA certificate and matching key on a pyOpenSSL context backed by a provider with ML-DSA TLS support, such as OpenSSL 3.5 or later. The TLS client must accept ML-DSA and trust the certificate.
         status: pq-opt-in
         basis: primary

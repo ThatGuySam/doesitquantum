@@ -21,6 +21,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call, preview]
   since_version: null
   algorithm: "ML-KEM and X-Wing"
   note: "Install the ML-KEM or X-Wing extension and select Base or PSK mode. Version 1.10.1 rejects Auth and AuthPSK for these KEMs."
@@ -35,6 +36,16 @@ key_exchange:
       published: null
       accessed: "2026-12-25"
       quote: "ML-KEM, X-Wing\nand X25519-Kyber768 support only Base and PSK modes"
+    - url: "https://raw.githubusercontent.com/dajiaji/hpke-js/a5720a2a0b7b2eee081cf14683262c2d4d8b949d/packages/ml-kem/README.md"
+      title: "HPKE core with the ML-KEM extension"
+      published: null
+      accessed: "2026-12-28"
+      quote: "kem: new MlKem768(),"
+    - url: "https://raw.githubusercontent.com/dajiaji/hpke-js/a5720a2a0b7b2eee081cf14683262c2d4d8b949d/README.md"
+      title: "HPKE experimental extensions"
+      published: null
+      accessed: "2026-12-28"
+      quote: "**EXPERIMENTAL AND NOT STANDARDIZED**<br/>The HPKE module extension for [ML-KEM]"
 signatures:
   status: "not-applicable"
   since_version: null
@@ -69,6 +80,18 @@ scope_sources:
     published: null
     accessed: '2026-12-25'
     quote: "ML-KEM, X-Wing\nand X25519-Kyber768 support only Base and PSK modes"
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/dajiaji/hpke-js/a5720a2a0b7b2eee081cf14683262c2d4d8b949d/packages/ml-kem/README.md"
+    title: "HPKE core with the ML-KEM extension"
+    published: null
+    accessed: "2026-12-28"
+    quote: "kem: new MlKem768(),"
+  - id: "key-exchange-setup-2"
+    url: "https://raw.githubusercontent.com/dajiaji/hpke-js/a5720a2a0b7b2eee081cf14683262c2d4d8b949d/README.md"
+    title: "HPKE experimental extensions"
+    published: null
+    accessed: "2026-12-28"
+    quote: "**EXPERIMENTAL AND NOT STANDARDIZED**<br/>The HPKE module extension for [ML-KEM]"
 scopes:
   - id: kem
     label: HPKE key establishment API
@@ -93,6 +116,8 @@ scopes:
         source_refs:
           - implementation
           - key-exchange-1
+          - key-exchange-setup
+          - key-exchange-setup-2
       - role: local
         capability: signatures
         status: not-applicable

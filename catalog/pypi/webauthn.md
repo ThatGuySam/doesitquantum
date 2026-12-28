@@ -58,6 +58,7 @@ key_exchange:
       quote: "Pythonic WebAuthn"
 signatures:
   status: "pq-opt-in"
+  requires: [setting]
   since_version: "3.0.0"
   algorithm: "ML-DSA-44, ML-DSA-65, ML-DSA-87"
   note: "Register and verify using configured ML-DSA algorithms, a compatible backend and a supporting authenticator. The release supports credential verification, with classical defaults for registration."
@@ -72,6 +73,16 @@ signatures:
       published: "2026-06-29"
       accessed: "2026-12-03"
       quote: "now support use of PQC ML-DSA-44, ML-DSA-65, and ML-DSA-87 algorithms for credential public key signature verification"
+    - url: "https://raw.githubusercontent.com/duo-labs/py_webauthn/v3.1.0/webauthn/registration/generate_registration_options.py"
+      title: "Python WebAuthn registration algorithm configuration"
+      published: null
+      accessed: "2026-12-28"
+      quote: "pub_key_cred_params = _generate_pub_key_cred_params(supported_pub_key_algs)"
+    - url: "https://raw.githubusercontent.com/duo-labs/py_webauthn/v3.1.0/webauthn/helpers/cose.py"
+      title: "Python WebAuthn ML-DSA COSE identifiers"
+      published: null
+      accessed: "2026-12-28"
+      quote: "ML_DSA_44 = -48\n    ML_DSA_65 = -49\n    ML_DSA_87 = -50"
 summary: "Check WebAuthn credential and attestation signatures where this dependency is used."
 last_verified: "2026-12-03"
 confidence: "primary"
@@ -111,6 +122,18 @@ scope_sources:
     quote: cryptography>=49.0.0
     published: null
     accessed: '2026-12-03'
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/duo-labs/py_webauthn/v3.1.0/webauthn/registration/generate_registration_options.py"
+    title: "Python WebAuthn registration algorithm configuration"
+    published: null
+    accessed: "2026-12-28"
+    quote: "pub_key_cred_params = _generate_pub_key_cred_params(supported_pub_key_algs)"
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/duo-labs/py_webauthn/v3.1.0/webauthn/helpers/cose.py"
+    title: "Python WebAuthn ML-DSA COSE identifiers"
+    published: null
+    accessed: "2026-12-28"
+    quote: "ML_DSA_44 = -48\n    ML_DSA_65 = -49\n    ML_DSA_87 = -50"
 scopes:
   - id: webauthn
     label: Python WebAuthn relying-party verification
@@ -136,6 +159,8 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
+          - signatures-setup-2
     dependency_review:
       key_exchange: unreviewed
       signatures: partial

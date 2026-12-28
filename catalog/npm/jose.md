@@ -32,6 +32,7 @@ key_exchange:
       quote: "'ECDH-ES': ecdh('direct-key-agreement'),"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "6.1.0"
   algorithm: "ML-DSA"
   note: "Select an ML-DSA JWS algorithm and use a runtime with the corresponding Web Crypto support."
@@ -47,7 +48,12 @@ signatures:
       published: null
       accessed: 2026-12-20
       quote: "'ML-DSA-44': mldsa(44), 'ML-DSA-65': mldsa(65), 'ML-DSA-87': mldsa(87),"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+    - url: "https://raw.githubusercontent.com/panva/jose/v6.3.1/src/key/generate_key_pair.ts"
+      title: "jose ML-DSA key generation example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "const { publicKey, privateKey } = await jose.generateKeyPair('ML-DSA-44')"
+summary: "Choose an ML-DSA algorithm explicitly. The runtime must support the corresponding Web Crypto operations."
 last_verified: "2026-12-20"
 confidence: "primary"
 statement_hosts:
@@ -74,6 +80,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: support for the ML-DSA PQC Algorithm Identifiers
     id: signatures-1
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/panva/jose/v6.3.1/src/key/generate_key_pair.ts"
+    title: "jose ML-DSA key generation example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "const { publicKey, privateKey } = await jose.generateKeyPair('ML-DSA-44')"
 scopes:
   - id: token-signing
     label: JOSE token signing and encryption
@@ -106,6 +118,7 @@ scopes:
         source_refs:
           - signatures-1
           - current-jws
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -113,7 +126,7 @@ scopes:
 dependencies: []
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Choose an ML-DSA algorithm explicitly. The runtime must support the corresponding Web Crypto operations.
 
 ## Official statements
 

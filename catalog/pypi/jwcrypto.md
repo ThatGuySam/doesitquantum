@@ -32,6 +32,7 @@ key_exchange:
       quote: "'ECDH-ES': _EcdhEs,"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "1.5.9"
   algorithm: "ML-DSA"
   note: "Select an ML-DSA JWS algorithm. From 1.6.2, ML-DSA is exposed only when the installed cryptography backend provides it."
@@ -46,7 +47,17 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Make ML-DSA optional"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+    - url: "https://raw.githubusercontent.com/latchset/jwcrypto/v1.6.4/jwcrypto/jws.py"
+      title: "jwcrypto JWS signature selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "def add_signature(self, key, alg=None, protected=None, header=None):"
+    - url: "https://raw.githubusercontent.com/latchset/jwcrypto/v1.6.4/jwcrypto/jwa.py"
+      title: "jwcrypto 1.6.4 ML-DSA backend requirement"
+      published: null
+      accessed: "2026-12-28"
+      quote: "{self._alg_name} requires cryptography >= 49.0.0"
+summary: "Choose an ML-DSA JWS algorithm with a matching key. The ML-DSA path in jwcrypto 1.6.4 requires cryptography 49.0.0 or later."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: file-encryption
@@ -81,6 +92,18 @@ scope_sources:
     quote: cryptography>=39.0.0
     published: null
     accessed: '2026-12-03'
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/latchset/jwcrypto/v1.6.4/jwcrypto/jws.py"
+    title: "jwcrypto JWS signature selection"
+    published: null
+    accessed: "2026-12-28"
+    quote: "def add_signature(self, key, alg=None, protected=None, header=None):"
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/latchset/jwcrypto/v1.6.4/jwcrypto/jwa.py"
+    title: "jwcrypto 1.6.4 ML-DSA backend requirement"
+    published: null
+    accessed: "2026-12-28"
+    quote: "{self._alg_name} requires cryptography >= 49.0.0"
 scopes:
   - id: file-encryption
     label: JWE and JWS cryptographic operations
@@ -116,6 +139,8 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
+          - signatures-setup-2
     dependency_review:
       key_exchange: partial
       signatures: partial
@@ -161,4 +186,4 @@ dependencies:
     basis: declared
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Choose an ML-DSA JWS algorithm with a matching key. The ML-DSA path in jwcrypto 1.6.4 requires cryptography 49.0.0 or later.

@@ -32,6 +32,7 @@ key_exchange:
       quote: "Low-Level OAuth 2 / OpenID Connect Client API for JavaScript Runtimes"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "3.8.0"
   algorithm: "ML-DSA"
   note: "Choose the ML-DSA JWS algorithm using a compatible Web Crypto runtime. Version 3.8.1 corrects the DPoP header JWK for ML-DSA keys."
@@ -46,7 +47,17 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "add header JWK alg and pub when using ML-DSA keys"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+    - url: "https://raw.githubusercontent.com/panva/oauth4webapi/v3.8.9/src/index.ts"
+      title: "OAuth key generation algorithm parameter"
+      published: null
+      accessed: "2026-12-28"
+      quote: "export async function generateKeyPair(\n  alg: string,\n  options?: GenerateKeyPairOptions,\n): Promise<CryptoKeyPair> {"
+    - url: "https://raw.githubusercontent.com/panva/oauth4webapi/v3.8.9/src/index.ts"
+      title: "OAuth JWS to Web Crypto algorithm mapping"
+      published: null
+      accessed: "2026-12-28"
+      quote: "case 'ML-DSA-44':\n    case 'ML-DSA-65':\n    case 'ML-DSA-87':\n      return alg"
+summary: "Choose ML-DSA when generating the JWS key pair. Both the Web Crypto runtime and the verifier need support."
 last_verified: "2026-12-03"
 confidence: "primary"
 statement_hosts:
@@ -79,6 +90,18 @@ scope_sources:
     accessed: '2026-12-03'
     quote: add header JWK alg and pub when using ML-DSA keys
     id: signatures-2
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/panva/oauth4webapi/v3.8.9/src/index.ts"
+    title: "OAuth key generation algorithm parameter"
+    published: null
+    accessed: "2026-12-28"
+    quote: "export async function generateKeyPair(\n  alg: string,\n  options?: GenerateKeyPairOptions,\n): Promise<CryptoKeyPair> {"
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/panva/oauth4webapi/v3.8.9/src/index.ts"
+    title: "OAuth JWS to Web Crypto algorithm mapping"
+    published: null
+    accessed: "2026-12-28"
+    quote: "case 'ML-DSA-44':\n    case 'ML-DSA-65':\n    case 'ML-DSA-87':\n      return alg"
 scopes:
   - id: token-signing
     label: OAuth client token operations
@@ -103,6 +126,8 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
+          - signatures-setup-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -110,7 +135,7 @@ scopes:
 dependencies: []
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Choose ML-DSA when generating the JWS key pair. Both the Web Crypto runtime and the verifier need support.
 
 ## Official statements
 

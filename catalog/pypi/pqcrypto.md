@@ -21,6 +21,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "0.3.0"
   algorithm: "ML-KEM"
   note: "Use an ML-KEM module explicitly."
@@ -30,8 +31,14 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "- ml_kem_768"
+    - url: "https://raw.githubusercontent.com/backbone-hq/pqcrypto/v1.0.0/README.md"
+      title: "pqcrypto ML-KEM module example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "from pqcrypto.kem.ml_kem_512 import keygen, encaps, decaps"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "0.3.0"
   algorithm: "ML-DSA"
   note: "Use an ML-DSA module explicitly."
@@ -41,7 +48,12 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "- ml_dsa_65"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+    - url: "https://raw.githubusercontent.com/backbone-hq/pqcrypto/v1.0.0/README.md"
+      title: "pqcrypto ML-DSA module example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "from pqcrypto.sign.ml_dsa_44 import keygen, sign, verify"
+summary: "Import the module for the desired parameter set. ML-KEM encapsulation and ML-DSA signing use separate APIs."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: primitive-api
@@ -58,6 +70,18 @@ scope_sources:
     accessed: '2026-12-03'
     quote: '- ml_dsa_65'
     id: signatures-1
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/backbone-hq/pqcrypto/v1.0.0/README.md"
+    title: "pqcrypto ML-KEM module example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "from pqcrypto.kem.ml_kem_512 import keygen, encaps, decaps"
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/backbone-hq/pqcrypto/v1.0.0/README.md"
+    title: "pqcrypto ML-DSA module example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "from pqcrypto.sign.ml_dsa_44 import keygen, sign, verify"
 scopes:
   - id: primitive-api
     label: Local public-key cryptography APIs
@@ -80,6 +104,7 @@ scopes:
         algorithm: ML-KEM
         source_refs:
           - key-exchange-1
+          - key-exchange-setup
       - role: local
         capability: signatures
         status: pq-opt-in
@@ -89,6 +114,7 @@ scopes:
         algorithm: ML-DSA
         source_refs:
           - signatures-1
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -101,4 +127,4 @@ dependencies:
     basis: declared
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Import the module for the desired parameter set. ML-KEM encapsulation and ML-DSA signing use separate APIs.
