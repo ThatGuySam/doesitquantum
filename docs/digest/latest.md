@@ -1,24 +1,24 @@
 # Does It Quantum daily digest
 
-UTC window 2026-12-26T11:29:59.000Z to 2026-12-27T11:29:59.000Z
+UTC window 2026-12-27T11:32:58.000Z to 2026-12-28T11:32:58.000Z
 
-Run health: discover.images (partial), versions.coverage (partial), dependencies.coverage (partial), observe (skipped), mail (skipped), observe.apply (skipped), observe (failed), setup (failed), failed run in last 24h (failed)
+Run health: versions.coverage (partial), dependencies.coverage (partial), observe (skipped), mail (skipped), observe.apply (skipped), observe.publish (failed), observe.batch (skipped), failed run in last 24h (failed), discover.rubygems (partial), discover.images (partial)
 
 ## Counts
 
-- 0 status changes · 0 new flags · 0 new entries · 18 version bumps · 27 corrections · 0 removals · 45 TLS observations
+- 0 status changes · 0 new flags · 0 new entries · 28 version bumps · 32 corrections · 0 removals · 45 TLS observations
 
-## Version bumps (18)
+## Version bumps (28)
 
-- [proc-macro2](https://doesitquantum.com/crates/proc-macro2/) · Record v1.0.112.
-- [coverage](https://doesitquantum.com/pypi/coverage/) · Record v7.18.1.
-- [minimatch](https://doesitquantum.com/npm/minimatch/) · Record v11.0.28.
-- [parallel](https://doesitquantum.com/rubygems/parallel/) · Record v2.3.1.
-- [github.com/go-openapi/jsonpointer](https://doesitquantum.com/go/github.com/go-openapi/jsonpointer/) · Record v1.0.5.
+- [syn](https://doesitquantum.com/crates/syn/) · Record v3.0.12.
+- [proc-macro2](https://doesitquantum.com/crates/proc-macro2/) · Record v1.0.113.
+- [thiserror](https://doesitquantum.com/crates/thiserror/) · Record v2.0.27.
+- [tokio](https://doesitquantum.com/crates/tokio/) · Record v1.55.1.
+- [thiserror-impl](https://doesitquantum.com/crates/thiserror-impl/) · Record v2.0.27.
 
 ## Corrections
 
-- 27 catalog corrections · [Changelog](https://github.com/ThatGuySam/doesitquantum/blob/main/changelog.jsonl)
+- 32 catalog corrections · [Changelog](https://github.com/ThatGuySam/doesitquantum/blob/main/changelog.jsonl)
 
 ## TLS observations (13 hostnames)
 
