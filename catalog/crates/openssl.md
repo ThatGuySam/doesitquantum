@@ -37,6 +37,7 @@ key_exchange:
       quote: "Add bindings for ML-KEM"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "0.10.79"
   algorithm: "ML-DSA"
   note: "This release documents named ML-DSA key import and signing context support with OpenSSL 3.5 or later."
@@ -46,7 +47,12 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "which binds a context string to an ML-DSA signing or verification operation."
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+    - url: "https://raw.githubusercontent.com/rust-openssl/rust-openssl/bf869697a7b704856c3c4b15dd6c1bafbac77fd4/openssl/src/pkey.rs"
+      title: "Rust OpenSSL binding test for ML-DSA keys"
+      published: null
+      accessed: "2026-12-28"
+      quote: "let key = PKey::private_key_from_seed(None, KeyType::ML_DSA_65, None, &xi).unwrap();"
+summary: "Check which OpenSSL library the Rust application loads. Importing an ML-DSA key requires a compatible provider."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -215,4 +221,4 @@ dependencies:
     phase: runtime
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Check which OpenSSL library the Rust application loads. Importing an ML-DSA key requires a compatible provider.

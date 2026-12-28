@@ -21,6 +21,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [setting]
   since_version: "v1.7.0"
   algorithm: "X25519MLKEM768"
   note: "Uses profiles that advertise the ML-KEM group, including Chrome 131."
@@ -30,6 +31,16 @@ key_exchange:
       published: "2025-04-20"
       accessed: "2026-12-03"
       quote: "Add Chrome 131 parrot and ML-KEM support"
+    - url: "https://raw.githubusercontent.com/refraction-networking/utls/v1.8.2/u_parrots.go"
+      title: "uTLS Chrome 131 key share selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "{Group: X25519MLKEM768},"
+    - url: "https://raw.githubusercontent.com/refraction-networking/utls/v1.8.2/u_parrots.go"
+      title: "uTLS profile selector"
+      published: null
+      accessed: "2026-12-28"
+      quote: "case HelloChrome_131:"
 signatures:
   status: not-pq
   since_version: null
@@ -77,6 +88,18 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Fork of the Go standard TLS library, providing low-level access to the ClientHello for mimicry purposes.
     id: signatures-1
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/refraction-networking/utls/v1.8.2/u_parrots.go"
+    title: "uTLS Chrome 131 key share selection"
+    published: null
+    accessed: "2026-12-28"
+    quote: "{Group: X25519MLKEM768},"
+  - id: "key-exchange-setup-2"
+    url: "https://raw.githubusercontent.com/refraction-networking/utls/v1.8.2/u_parrots.go"
+    title: "uTLS profile selector"
+    published: null
+    accessed: "2026-12-28"
+    quote: "case HelloChrome_131:"
 scopes:
   - id: tls
     label: uTLS outbound ClientHello profiles
@@ -99,6 +122,8 @@ scopes:
         algorithm: X25519MLKEM768
         source_refs:
           - key-exchange-1
+          - key-exchange-setup
+          - key-exchange-setup-2
       - role: client
         capability: signatures
         status: not-pq

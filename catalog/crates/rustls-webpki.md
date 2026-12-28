@@ -105,6 +105,7 @@ key_exchange:
       quote: "Web PKI X.509 Certificate Verification."
 signatures:
   status: "pq-opt-in"
+  requires: [flag]
   since_version: "0.103.4"
   algorithm: "ML-DSA"
   note: "First verified behind aws-lc-rs-unstable. The 0.103.14 release supports the stable provider APIs."
@@ -119,7 +120,12 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Support stable ML-DSA"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+    - url: "https://raw.githubusercontent.com/rustls/webpki/7d4f8d83cc13d3f4169ef774aebb6319a376e000/src/lib.rs"
+      title: "rustls-webpki verification algorithms by Cargo feature"
+      published: null
+      accessed: "2026-12-28"
+      quote: "#[cfg(feature = \"aws-lc-rs\")]\n    aws_lc_rs::ML_DSA_44,\n    #[cfg(feature = \"aws-lc-rs\")]\n    aws_lc_rs::ML_DSA_65,\n    #[cfg(feature = \"aws-lc-rs\")]\n    aws_lc_rs::ML_DSA_87,"
+summary: "Enable the aws-lc-rs feature for ML-DSA certificate signature verification. The verifier does not issue certificates."
 last_verified: "2026-12-13"
 confidence: "primary"
 statement_hosts:
@@ -158,6 +164,12 @@ scope_sources:
     quote: '"name":"aws-lc-rs","req":"^1.18"'
     published: null
     accessed: '2026-12-03'
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/rustls/webpki/7d4f8d83cc13d3f4169ef774aebb6319a376e000/src/lib.rs"
+    title: "rustls-webpki verification algorithms by Cargo feature"
+    published: null
+    accessed: "2026-12-28"
+    quote: "#[cfg(feature = \"aws-lc-rs\")]\n    aws_lc_rs::ML_DSA_44,\n    #[cfg(feature = \"aws-lc-rs\")]\n    aws_lc_rs::ML_DSA_65,\n    #[cfg(feature = \"aws-lc-rs\")]\n    aws_lc_rs::ML_DSA_87,"
 scopes:
   - id: certificate-signing
     label: WebPKI certificate verification
@@ -183,6 +195,7 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: partial
@@ -203,7 +216,7 @@ scopes:
           note: The 0.103.17 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Enable the aws-lc-rs feature for ML-DSA certificate signature verification. The verifier does not issue certificates.
 
 ## Official statements
 

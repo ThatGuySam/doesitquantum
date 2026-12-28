@@ -21,6 +21,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "0.2.0"
   algorithm: "ML-KEM"
   note: "Use the ML-KEM API explicitly. Version 0.2.0 updates the implementation to final FIPS 203."
@@ -30,6 +31,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "Update to FIPS 203 final"
+    - url: "https://raw.githubusercontent.com/RustCrypto/KEMs/9bcd024f0d18641e967ce1e05e86acad31b4ddaf/ml-kem/src/lib.rs"
+      title: "RustCrypto ML-KEM key generation example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "let (dk, ek) = MlKem768::generate_keypair();"
 signatures:
   status: "not-applicable"
   since_version: null
@@ -41,7 +47,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Pure Rust implementation of the Module-Lattice-Based Key-Encapsulation Mechanism Standard (formerly known as Kyber) as described in FIPS 203"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+summary: "Choose an ML-KEM parameter set in the RustCrypto API. The crate implements key encapsulation."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: kem
@@ -58,6 +64,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Pure Rust implementation of the Module-Lattice-Based Key-Encapsulation Mechanism Standard (formerly known as Kyber) as described in FIPS 203
     id: signatures-1
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/RustCrypto/KEMs/9bcd024f0d18641e967ce1e05e86acad31b4ddaf/ml-kem/src/lib.rs"
+    title: "RustCrypto ML-KEM key generation example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "let (dk, ek) = MlKem768::generate_keypair();"
 scopes:
   - id: kem
     label: Local KEM or key agreement API
@@ -80,6 +92,7 @@ scopes:
         algorithm: ML-KEM
         source_refs:
           - key-exchange-1
+          - key-exchange-setup
       - role: local
         capability: signatures
         status: not-applicable
@@ -204,4 +217,4 @@ dependencies:
     phase: runtime
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Choose an ML-KEM parameter set in the RustCrypto API. The crate implements key encapsulation.

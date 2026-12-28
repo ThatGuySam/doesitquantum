@@ -32,6 +32,7 @@ key_exchange:
       quote: "Package mldsa implements the post-quantum ML-DSA signature scheme"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "1.27"
   algorithm: "ML-DSA"
   note: "Go applications must call the ML-DSA API."
@@ -41,7 +42,12 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "package implements the post-quantum ML-DSA signature"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+    - url: "https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/mldsa/example_test.go"
+      title: "Go 1.27.5 ML-DSA signing example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "sk, err := mldsa.GenerateKey(mldsa.MLDSA44())"
+summary: "Call crypto/mldsa with the desired parameter set. Applications still choose where to use the signing keys."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: primitive-api
@@ -58,6 +64,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: package implements the post-quantum ML-DSA signature
     id: signatures-1
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/mldsa/example_test.go"
+    title: "Go 1.27.5 ML-DSA signing example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "sk, err := mldsa.GenerateKey(mldsa.MLDSA44())"
 scopes:
   - id: primitive-api
     label: Local public-key cryptography APIs
@@ -89,10 +101,11 @@ scopes:
         algorithm: ML-DSA
         source_refs:
           - signatures-1
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Call crypto/mldsa with the desired parameter set. Applications still choose where to use the signing keys.

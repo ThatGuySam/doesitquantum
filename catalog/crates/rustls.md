@@ -42,6 +42,7 @@ key_exchange:
       quote: "The aws-lc-rs provider now prefers X25519MLKEM768 key exchange regardless of crate features."
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "0.23.44"
   algorithm: "ML-DSA"
   note: "The default aws-lc-rs provider supports ML-DSA. Authentication requires configuring certificates and trust in a private hierarchy."
@@ -51,7 +52,12 @@ signatures:
       published: "2026-09-07"
       accessed: "2026-12-03"
       quote: "Support for post-quantum secure ML-DSA certificates is now enabled by default"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+    - url: "https://raw.githubusercontent.com/rustls/rustls/b2228364e2f5165f81be82d9d1e8f871a22cf190/rustls/src/builder.rs"
+      title: "rustls server certificate builder"
+      published: null
+      accessed: "2026-12-28"
+      quote: ".with_single_cert(certs, private_key)"
+summary: "Select compatible credentials to authenticate with ML-DSA. The TLS key exchange preference is configured independently."
 last_verified: "2026-12-03"
 confidence: "primary"
 statement_hosts:
@@ -129,6 +135,12 @@ scope_sources:
     quote: '"name":"webpki","req":"^0.103.14"'
     published: null
     accessed: '2026-12-03'
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/rustls/rustls/b2228364e2f5165f81be82d9d1e8f871a22cf190/rustls/src/builder.rs"
+    title: "rustls server certificate builder"
+    published: null
+    accessed: "2026-12-28"
+    quote: ".with_single_cert(certs, private_key)"
 scopes:
   - id: tls
     label: Rustls 0.23 TLS using AWS-LC
@@ -168,6 +180,7 @@ scopes:
         algorithm: ML-DSA
         source_refs:
           - signatures-1
+          - signatures-setup
       - role: server
         capability: key_exchange
         status: pq-default
@@ -188,6 +201,7 @@ scopes:
         algorithm: ML-DSA
         source_refs:
           - signatures-1
+          - signatures-setup
     dependency_review:
       key_exchange: partial
       signatures: partial
@@ -388,7 +402,7 @@ dependencies:
     source: https://raw.githubusercontent.com/rustls/rustls/v/0.23.40/rustls/src/crypto/aws_lc_rs/mod.rs
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Select compatible credentials to authenticate with ML-DSA. The TLS key exchange preference is configured independently.
 
 ## Official statements
 

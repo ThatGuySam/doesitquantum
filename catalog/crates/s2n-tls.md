@@ -21,6 +21,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "0.3.5"
   algorithm: "hybrid ML-KEM"
   note: "Upstream native v1.5.6 added ML-KEM security policies and coincides with Rust 0.3.5. Select a compatible policy and provider."
@@ -30,8 +31,14 @@ key_exchange:
       published: "2024-10-23"
       accessed: "2026-12-03"
       quote: "Add new MLKEM TLS Policies"
+    - url: "https://raw.githubusercontent.com/aws/s2n-tls/04347be886c0ab037ae8501175c3255d34c66ab0/bindings/rust/extended/s2n-tls/src/config.rs"
+      title: "s2n-tls Rust security policy configuration"
+      published: null
+      accessed: "2026-12-28"
+      quote: "pub fn set_security_policy(&mut self, policy: &security::Policy) -> Result<&mut Self, Error> {"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "0.3.20"
   algorithm: "ML-DSA"
   note: "Select a compatible provider and certificate policy. Native s2n-tls v1.5.19 added the support."
@@ -46,7 +53,12 @@ signatures:
       published: "2025-05-22"
       accessed: "2026-12-03"
       quote: "Adds support for post-quantum ML-DSA certificates"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+    - url: "https://raw.githubusercontent.com/aws/s2n-tls/04347be886c0ab037ae8501175c3255d34c66ab0/bindings/rust/extended/s2n-tls/src/config.rs"
+      title: "s2n-tls Rust certificate configuration"
+      published: null
+      accessed: "2026-12-28"
+      quote: "pub fn load_pem(&mut self, certificate: &[u8], private_key: &[u8]) -> Result<&mut Self, Error> {"
+summary: "Check the native s2n-tls library and its provider. Choose a compatible security policy for hybrid exchange and credentials for ML-DSA."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,6 +81,18 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Adds support for post-quantum ML-DSA certificates
     id: signatures-2
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/aws/s2n-tls/04347be886c0ab037ae8501175c3255d34c66ab0/bindings/rust/extended/s2n-tls/src/config.rs"
+    title: "s2n-tls Rust security policy configuration"
+    published: null
+    accessed: "2026-12-28"
+    quote: "pub fn set_security_policy(&mut self, policy: &security::Policy) -> Result<&mut Self, Error> {"
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/aws/s2n-tls/04347be886c0ab037ae8501175c3255d34c66ab0/bindings/rust/extended/s2n-tls/src/config.rs"
+    title: "s2n-tls Rust certificate configuration"
+    published: null
+    accessed: "2026-12-28"
+    quote: "pub fn load_pem(&mut self, certificate: &[u8], private_key: &[u8]) -> Result<&mut Self, Error> {"
 scopes:
   - id: tls
     label: s2n TLS configured hybrid policy
@@ -93,6 +117,7 @@ scopes:
         algorithm: hybrid ML-KEM
         source_refs:
           - key-exchange-1
+          - key-exchange-setup
       - role: client
         capability: signatures
         status: pq-opt-in
@@ -103,6 +128,7 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
       - role: server
         capability: key_exchange
         status: pq-opt-in
@@ -112,6 +138,7 @@ scopes:
         algorithm: hybrid ML-KEM
         source_refs:
           - key-exchange-1
+          - key-exchange-setup
       - role: server
         capability: signatures
         status: pq-opt-in
@@ -122,6 +149,7 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -201,4 +229,4 @@ dependencies:
     phase: build
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Check the native s2n-tls library and its provider. Choose a compatible security policy for hybrid exchange and credentials for ML-DSA.

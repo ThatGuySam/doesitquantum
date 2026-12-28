@@ -21,6 +21,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "0.1.0"
   algorithm: "X-Wing"
   note: "Select X-Wing for encapsulation. Version 0.1.1 adds a fallible decapsulation API for rejecting non-contributory inputs."
@@ -40,6 +41,11 @@ key_exchange:
       published: null
       accessed: "2026-12-24"
       quote: "hybrid key encapsulation mechanism (PQ/T KEM) built on X25519 and ML-KEM-768."
+    - url: "https://raw.githubusercontent.com/RustCrypto/KEMs/086c295975026cc9fcecc508f38cdcb9a08d4906/x-wing/src/lib.rs"
+      title: "RustCrypto X-Wing encapsulation example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "let (sk, pk) = XWingKem::generate_keypair();"
 signatures:
   status: "not-applicable"
   since_version: null
@@ -51,7 +57,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Pure Rust implementation of the X-Wing Key Encapsulation Mechanism (draft 06)"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+summary: "Call the X-Wing API to use hybrid encapsulation. Applications choose the protocol that carries those keys."
 last_verified: "2026-12-24"
 confidence: "primary"
 headline_scope: kem
@@ -86,6 +92,12 @@ scope_sources:
     quote: '"name":"x25519-dalek","req":"^3"'
     published: null
     accessed: '2026-12-03'
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/RustCrypto/KEMs/086c295975026cc9fcecc508f38cdcb9a08d4906/x-wing/src/lib.rs"
+    title: "RustCrypto X-Wing encapsulation example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "let (sk, pk) = XWingKem::generate_keypair();"
 scopes:
   - id: kem
     label: Rust X-Wing KEM API
@@ -112,6 +124,7 @@ scopes:
         source_refs:
           - key-exchange-1
           - key-exchange-2
+          - key-exchange-setup
       - role: local
         capability: signatures
         status: not-applicable
@@ -222,6 +235,6 @@ dependencies:
     phase: runtime
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Call the X-Wing API to use hybrid encapsulation. Applications choose the protocol that carries those keys.
 
 [X-Wing 0.1.1](https://docs.rs/x-wing/0.1.1/x_wing/) combines X25519 with ML-KEM-768 for key encapsulation.

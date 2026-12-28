@@ -32,6 +32,7 @@ key_exchange:
       quote: "mlkem768x25519-sha256"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "v0.58.0"
   algorithm: "ssh-mldsa-44, ssh-mldsa-65 and ssh-mldsa-87"
   note: "Go 1.27 or later supports ML-DSA with explicitly provisioned credentials. The default preferences put classical keys first."
@@ -41,7 +42,12 @@ signatures:
       published: "2026-09-29"
       accessed: "2026-12-03"
       quote: "They require Go 1.27 and come last in the preference lists,"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+    - url: "https://raw.githubusercontent.com/golang/crypto/v0.62.0/ssh/mldsa_test.go"
+      title: "Go SSH ML-DSA signer example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "signer, err := NewSignerFromKey(mldsaTestKey(t, algo))"
+summary: "Go 1.27 or later can use an ML-DSA SSH signer. Provision a compatible key and check the peer’s authentication policy separately from key exchange."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: ssh
@@ -58,6 +64,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: They require Go 1.27 and come last in the preference lists,
     id: signatures-1
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/golang/crypto/v0.62.0/ssh/mldsa_test.go"
+    title: "Go SSH ML-DSA signer example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "signer, err := NewSignerFromKey(mldsaTestKey(t, algo))"
 scopes:
   - id: ssh
     label: Go SSH client and server transport
@@ -90,6 +102,7 @@ scopes:
         algorithm: ssh-mldsa-44, ssh-mldsa-65 and ssh-mldsa-87
         source_refs:
           - signatures-1
+          - signatures-setup
       - role: server
         capability: key_exchange
         status: pq-default
@@ -108,10 +121,11 @@ scopes:
         algorithm: ssh-mldsa-44, ssh-mldsa-65 and ssh-mldsa-87
         source_refs:
           - signatures-1
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Go 1.27 or later can use an ML-DSA SSH signer. Provision a compatible key and check the peer’s authentication policy separately from key exchange.

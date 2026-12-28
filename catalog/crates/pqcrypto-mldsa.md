@@ -87,6 +87,7 @@ key_exchange:
       quote: "Post-Quantum Signature Scheme mldsa"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "0.1.0"
   algorithm: "ML-DSA"
   note: "Use an ML-DSA module explicitly."
@@ -96,7 +97,12 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Post-Quantum Signature Scheme mldsa"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+    - url: "https://raw.githubusercontent.com/rustpq/pqcrypto/ea05906fb47c99411b21ce3c2ead3fcffe4a365a/pqcrypto-mldsa/src/lib.rs"
+      title: "pqcrypto ML-DSA detached signature API"
+      published: null
+      accessed: "2026-12-28"
+      quote: "detached_sign as mldsa44_detached_sign"
+summary: "Choose an ML-DSA module for the desired parameter set and call its signing or verification function."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: signing
@@ -113,6 +119,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Post-Quantum Signature Scheme mldsa
     id: signatures-1
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/rustpq/pqcrypto/ea05906fb47c99411b21ce3c2ead3fcffe4a365a/pqcrypto-mldsa/src/lib.rs"
+    title: "pqcrypto ML-DSA detached signature API"
+    published: null
+    accessed: "2026-12-28"
+    quote: "detached_sign as mldsa44_detached_sign"
 scopes:
   - id: signing
     label: Local signature API
@@ -135,10 +147,11 @@ scopes:
         algorithm: ML-DSA
         source_refs:
           - signatures-1
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Choose an ML-DSA module for the desired parameter set and call its signing or verification function.

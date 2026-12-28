@@ -21,6 +21,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "v1.5.0"
   algorithm: "OpenPGP ML-KEM hybrids"
   note: "First regular release with RFC 9980 support. The v1.1.3-proton tag shipped an earlier wire-format draft."
@@ -35,8 +36,19 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "parseMlkemEcdh parses a ML-KEM + ECC public key"
+    - url: "https://raw.githubusercontent.com/ProtonMail/go-crypto/v1.5.2/openpgp/keys_test.go"
+      title: "Go OpenPGP hybrid encryption subkey test"
+      published: null
+      accessed: "2026-12-28"
+      quote: "err = entity.AddEncryptionSubkey(kyberConfig)"
+    - url: "https://raw.githubusercontent.com/ProtonMail/go-crypto/v1.5.2/openpgp/keys_test.go"
+      title: "Go OpenPGP hybrid encryption parameter selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "\"Mlkem768_X25519\": packet.PubKeyAlgoMlkem768X25519,"
 signatures:
   status: "pq-opt-in"
+  requires: [setting]
   since_version: "v1.5.0"
   algorithm: "OpenPGP ML-DSA hybrids and SLH-DSA"
   note: "First regular release with RFC 9980 support. The v1.1.3-proton tag shipped an earlier wire-format draft."
@@ -51,6 +63,11 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "parseMldsaEddsa parses a ML-DSA + EdDSA public key"
+    - url: "https://raw.githubusercontent.com/ProtonMail/go-crypto/v1.5.2/openpgp/benchmark_v6_test.go"
+      title: "Go OpenPGP v6 hybrid signing configuration"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Algorithm: packet.PubKeyAlgoMldsa65Ed25519,"
 summary: "Version 1.5.0 adds opt-in OpenPGP ML-KEM, ML-DSA and SLH-DSA."
 last_verified: "2026-12-03"
 confidence: "primary"
@@ -90,6 +107,24 @@ scope_sources:
     accessed: '2026-12-03'
     quote: parseMldsaEddsa parses a ML-DSA + EdDSA public key
     id: signatures-2
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/ProtonMail/go-crypto/v1.5.2/openpgp/keys_test.go"
+    title: "Go OpenPGP hybrid encryption subkey test"
+    published: null
+    accessed: "2026-12-28"
+    quote: "err = entity.AddEncryptionSubkey(kyberConfig)"
+  - id: "key-exchange-setup-2"
+    url: "https://raw.githubusercontent.com/ProtonMail/go-crypto/v1.5.2/openpgp/keys_test.go"
+    title: "Go OpenPGP hybrid encryption parameter selection"
+    published: null
+    accessed: "2026-12-28"
+    quote: "\"Mlkem768_X25519\": packet.PubKeyAlgoMlkem768X25519,"
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/ProtonMail/go-crypto/v1.5.2/openpgp/benchmark_v6_test.go"
+    title: "Go OpenPGP v6 hybrid signing configuration"
+    published: null
+    accessed: "2026-12-28"
+    quote: "Algorithm: packet.PubKeyAlgoMldsa65Ed25519,"
 scopes:
   - id: file-encryption
     label: Local file encryption
@@ -115,6 +150,8 @@ scopes:
         source_refs:
           - key-exchange-1
           - key-exchange-2
+          - key-exchange-setup
+          - key-exchange-setup-2
       - role: local
         capability: signatures
         status: pq-opt-in
@@ -125,6 +162,7 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

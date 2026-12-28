@@ -21,6 +21,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "1.24"
   algorithm: "ML-KEM-768 and ML-KEM-1024"
   note: "Go applications must call the ML-KEM API."
@@ -30,6 +31,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "ML-KEM-768 and ML-KEM-1024."
+    - url: "https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/mlkem/mlkem.go"
+      title: "Go 1.27.5 ML-KEM key API"
+      published: null
+      accessed: "2026-12-28"
+      quote: "func GenerateKey768() (*DecapsulationKey768, error) {"
 signatures:
   status: "not-applicable"
   since_version: null
@@ -41,7 +47,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Package mlkem implements the quantum-resistant key encapsulation method"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+summary: "Call the ML-KEM-768 or ML-KEM-1024 API to generate a decapsulation key and obtain its encapsulation key."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: primitive-api
@@ -58,6 +64,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Package mlkem implements the quantum-resistant key encapsulation method
     id: signatures-1
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/mlkem/mlkem.go"
+    title: "Go 1.27.5 ML-KEM key API"
+    published: null
+    accessed: "2026-12-28"
+    quote: "func GenerateKey768() (*DecapsulationKey768, error) {"
 scopes:
   - id: primitive-api
     label: Local public-key cryptography APIs
@@ -80,6 +92,7 @@ scopes:
         algorithm: ML-KEM-768 and ML-KEM-1024
         source_refs:
           - key-exchange-1
+          - key-exchange-setup
       - role: local
         capability: signatures
         status: not-applicable
@@ -95,4 +108,4 @@ scopes:
     requirements: []
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Call the ML-KEM-768 or ML-KEM-1024 API to generate a decapsulation key and obtain its encapsulation key.

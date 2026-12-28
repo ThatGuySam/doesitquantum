@@ -78,6 +78,7 @@ key_exchange:
       quote: "FIDO2 Conformant WebAuthn and Passkey backend library for golang"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "v0.18.0"
   algorithm: "ML-DSA-44, ML-DSA-65 and ML-DSA-87"
   note: "Requires Go 1.27 and a compatible authenticator and credential policy."
@@ -87,7 +88,12 @@ signatures:
       published: "2026-08-27"
       accessed: "2026-12-03"
       quote: "Cryptography with support for ML-DSA-44, ML-DSA-65, and ML-DSA-87 when used with go 1.27."
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+    - url: "https://raw.githubusercontent.com/go-webauthn/webauthn/v0.18.2/webauthn/registration_credential_parameters_mldsa.go"
+      title: "go-webauthn credential algorithm selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "func CredentialParametersPQCRecommendedL3() []protocol.CredentialParameter {"
+summary: "The opt-in credential list prefers ML-DSA and includes classical fallbacks. Check the authenticator and enforce the intended registration policy."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: webauthn
@@ -104,6 +110,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Cryptography with support for ML-DSA-44, ML-DSA-65, and ML-DSA-87 when used with go 1.27.
     id: signatures-1
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/go-webauthn/webauthn/v0.18.2/webauthn/registration_credential_parameters_mldsa.go"
+    title: "go-webauthn credential algorithm selection"
+    published: null
+    accessed: "2026-12-28"
+    quote: "func CredentialParametersPQCRecommendedL3() []protocol.CredentialParameter {"
 scopes:
   - id: webauthn
     label: Go WebAuthn relying-party verification
@@ -126,10 +138,11 @@ scopes:
         algorithm: ML-DSA-44, ML-DSA-65 and ML-DSA-87
         source_refs:
           - signatures-1
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+The opt-in credential list prefers ML-DSA and includes classical fallbacks. Check the authenticator and enforce the intended registration policy.

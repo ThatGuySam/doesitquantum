@@ -21,6 +21,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "v1.4.0"
   algorithm: "ML-KEM"
   note: "Callers select the KEM explicitly. CIRCL added X25519MLKEM768 in v1.5.0 and X-Wing in v1.6.0."
@@ -40,8 +41,14 @@ key_exchange:
       published: null
       accessed: "2026-12-13"
       quote: "X-Wing: general-purpose hybrid post-quantum KEM"
+    - url: "https://raw.githubusercontent.com/cloudflare/circl/v1.6.5/kem/schemes/schemes.go"
+      title: "CIRCL key encapsulation scheme registry"
+      published: null
+      accessed: "2026-12-28"
+      quote: "mlkem768.Scheme(),"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "v1.5.0"
   algorithm: "ML-DSA"
   note: "Use the signing API explicitly. SLH-DSA was added in v1.6.2."
@@ -56,7 +63,12 @@ signatures:
       published: null
       accessed: "2026-12-13"
       quote: "New SLH-DSA, improvements in ML-DSA for arm64."
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+    - url: "https://raw.githubusercontent.com/cloudflare/circl/v1.6.5/sign/schemes/schemes.go"
+      title: "CIRCL signature scheme registry"
+      published: null
+      accessed: "2026-12-28"
+      quote: "mldsa65.Scheme(),"
+summary: "Select the desired KEM or signature scheme in CIRCL. Support in the library does not establish an application default."
 last_verified: "2026-12-13"
 confidence: "primary"
 headline_scope: primitive-api
@@ -73,6 +85,18 @@ scope_sources:
     accessed: '2026-12-13'
     quote: ML-DSA, Module-Lattice-based Digital Signature Algorithm.
     id: signatures-1
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/cloudflare/circl/v1.6.5/kem/schemes/schemes.go"
+    title: "CIRCL key encapsulation scheme registry"
+    published: null
+    accessed: "2026-12-28"
+    quote: "mlkem768.Scheme(),"
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/cloudflare/circl/v1.6.5/sign/schemes/schemes.go"
+    title: "CIRCL signature scheme registry"
+    published: null
+    accessed: "2026-12-28"
+    quote: "mldsa65.Scheme(),"
 scopes:
   - id: primitive-api
     label: Local public-key cryptography APIs
@@ -95,6 +119,7 @@ scopes:
         algorithm: ML-KEM
         source_refs:
           - key-exchange-1
+          - key-exchange-setup
       - role: local
         capability: signatures
         status: pq-opt-in
@@ -104,6 +129,7 @@ scopes:
         algorithm: ML-DSA
         source_refs:
           - signatures-1
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -126,4 +152,4 @@ dependencies:
     basis: declared
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Select the desired KEM or signature scheme in CIRCL. Support in the library does not establish an application default.

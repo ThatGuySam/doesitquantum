@@ -21,6 +21,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: null
   algorithm: "ML-KEM"
   note: "Select the KEM via the Go wrapper and a liboqs build with final FIPS 203 support."
@@ -30,8 +31,19 @@ key_exchange:
       published: "2024-09-27"
       accessed: "2026-12-03"
       quote: "This release updates ML-KEM implementations to their"
+    - url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/kem/kem.go"
+      title: "liboqs-go ML-KEM example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "if err := client.Init(kemName, nil); err != nil {"
+    - url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/kem/kem.go"
+      title: "liboqs-go selected KEM"
+      published: null
+      accessed: "2026-12-28"
+      quote: "kemName := \"ML-KEM-512\""
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: null
   algorithm: "ML-DSA"
   note: "Select the signature algorithm via the Go wrapper and liboqs 0.12.0 or later."
@@ -41,7 +53,17 @@ signatures:
       published: "2024-12-10"
       accessed: "2026-12-03"
       quote: "This release updates the ML-DSA implementation to the"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+    - url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/sig/sig.go"
+      title: "liboqs-go ML-DSA example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "if err := signer.Init(sigName, nil); err != nil {"
+    - url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/sig/sig.go"
+      title: "liboqs-go selected signature scheme"
+      published: null
+      accessed: "2026-12-28"
+      quote: "sigName := \"ML-DSA-44\""
+summary: "Select an enabled KEM or signature scheme by name. Check the linked liboqs version for the final ML-KEM and ML-DSA algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: primitive-api
@@ -58,6 +80,30 @@ scope_sources:
     accessed: '2026-12-03'
     quote: This release updates the ML-DSA implementation to the
     id: signatures-1
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/kem/kem.go"
+    title: "liboqs-go ML-KEM example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "if err := client.Init(kemName, nil); err != nil {"
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/sig/sig.go"
+    title: "liboqs-go ML-DSA example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "if err := signer.Init(sigName, nil); err != nil {"
+  - id: "key-exchange-setup-2"
+    url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/kem/kem.go"
+    title: "liboqs-go selected KEM"
+    published: null
+    accessed: "2026-12-28"
+    quote: "kemName := \"ML-KEM-512\""
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/sig/sig.go"
+    title: "liboqs-go selected signature scheme"
+    published: null
+    accessed: "2026-12-28"
+    quote: "sigName := \"ML-DSA-44\""
 scopes:
   - id: primitive-api
     label: Go native liboqs wrapper
@@ -80,6 +126,8 @@ scopes:
         algorithm: ML-KEM
         source_refs:
           - key-exchange-1
+          - key-exchange-setup
+          - key-exchange-setup-2
       - role: local
         capability: signatures
         status: pq-opt-in
@@ -89,6 +137,8 @@ scopes:
         algorithm: ML-DSA
         source_refs:
           - signatures-1
+          - signatures-setup
+          - signatures-setup-2
     dependency_review:
       key_exchange: partial
       signatures: partial
@@ -124,4 +174,4 @@ scopes:
 dependencies: []
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Select an enabled KEM or signature scheme by name. Check the linked liboqs version for the final ML-KEM and ML-DSA algorithms.

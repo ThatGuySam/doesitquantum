@@ -21,17 +21,34 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "0.2.0"
   algorithm: "X25519MLKEM768 and ML-KEM-768"
-  note: "Select the provider. The earlier 0.1.0 release used draft Kyber."
+  note: "Select the provider for earlier versions. Since rustls 0.23.22 the ML-KEM groups live in rustls itself. Its prefer-post-quantum feature controls ordering. Version 0.1.0 of this extension used draft Kyber."
   sources:
     - url: "https://github.com/rustls/rustls/releases/tag/rustls-post-quantum-v%2F0.2.0"
       title: "rustls/rustls rustls-post-quantum-v/0.2.0 release notes"
       published: "2024-12-11"
       accessed: "2026-12-03"
       quote: "Support MLKEM768 separately"
+    - url: "https://raw.githubusercontent.com/rustls/rustls/9198bbd1446ee1b4ef3fd6fcf27d421c40080c61/rustls-post-quantum/README.md"
+      title: "rustls migration of the ML-KEM key exchanges"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Before rustls 0.23.22, this crate additionally provided support for the ML-KEM key exchange\n(both \"pure\" and hybrid variants), but these have been moved to the rustls crate itself."
+    - url: "https://raw.githubusercontent.com/rustls/rustls/9198bbd1446ee1b4ef3fd6fcf27d421c40080c61/rustls-post-quantum/src/lib.rs"
+      title: "rustls-post-quantum provider constructor"
+      published: null
+      accessed: "2026-12-28"
+      quote: "pub fn provider() -> CryptoProvider {"
+    - url: "https://raw.githubusercontent.com/rustls/rustls/9198bbd1446ee1b4ef3fd6fcf27d421c40080c61/rustls-post-quantum/README.md"
+      title: "rustls key exchange preference feature"
+      published: null
+      accessed: "2026-12-28"
+      quote: "In rustls 0.23.22 and later, you can use rustls' `prefer-post-quantum` feature to determine\nwhether the ML-KEM key exchange is preferred over non-post-quantum key exchanges."
 signatures:
   status: "pq-opt-in"
+  requires: [flag, preview]
   since_version: "0.2.3"
   algorithm: "ML-DSA"
   note: "Experimental ML-DSA verification arrived in 0.2.3. Signing followed in 0.2.4 with aws-lc-rs-unstable."
@@ -46,7 +63,12 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Add unstable support for verifying experimental post-quantum ML-DSA signature schemes."
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+    - url: "https://raw.githubusercontent.com/rustls/rustls/9198bbd1446ee1b4ef3fd6fcf27d421c40080c61/rustls-post-quantum/README.md"
+      title: "rustls-post-quantum experimental signature feature"
+      published: null
+      accessed: "2026-12-28"
+      quote: "`aws-lc-rs-unstable`: adds support for three variants of the experimental ML-DSA signature\n  algorithm."
+summary: "Use rustls itself for ML-KEM from 0.23.22. The extension provides experimental ML-DSA through a separate feature."
 last_verified: "2026-12-03"
 confidence: "primary"
 statement_hosts:
@@ -97,6 +119,30 @@ scope_sources:
     quote: '"name":"webpki","req":"^0.103.5"'
     published: null
     accessed: '2026-12-03'
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/rustls/rustls/9198bbd1446ee1b4ef3fd6fcf27d421c40080c61/rustls-post-quantum/README.md"
+    title: "rustls migration of the ML-KEM key exchanges"
+    published: null
+    accessed: "2026-12-28"
+    quote: "Before rustls 0.23.22, this crate additionally provided support for the ML-KEM key exchange\n(both \"pure\" and hybrid variants), but these have been moved to the rustls crate itself."
+  - id: "key-exchange-setup-2"
+    url: "https://raw.githubusercontent.com/rustls/rustls/9198bbd1446ee1b4ef3fd6fcf27d421c40080c61/rustls-post-quantum/src/lib.rs"
+    title: "rustls-post-quantum provider constructor"
+    published: null
+    accessed: "2026-12-28"
+    quote: "pub fn provider() -> CryptoProvider {"
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/rustls/rustls/9198bbd1446ee1b4ef3fd6fcf27d421c40080c61/rustls-post-quantum/README.md"
+    title: "rustls-post-quantum experimental signature feature"
+    published: null
+    accessed: "2026-12-28"
+    quote: "`aws-lc-rs-unstable`: adds support for three variants of the experimental ML-DSA signature\n  algorithm."
+  - id: "key-exchange-setup-3"
+    url: "https://raw.githubusercontent.com/rustls/rustls/9198bbd1446ee1b4ef3fd6fcf27d421c40080c61/rustls-post-quantum/README.md"
+    title: "rustls key exchange preference feature"
+    published: null
+    accessed: "2026-12-28"
+    quote: "In rustls 0.23.22 and later, you can use rustls' `prefer-post-quantum` feature to determine\nwhether the ML-KEM key exchange is preferred over non-post-quantum key exchanges."
 scopes:
   - id: tls
     label: Explicit Rustls post-quantum provider
@@ -118,12 +164,15 @@ scopes:
       - role: client
         capability: key_exchange
         status: pq-opt-in
-        note: Select the provider. The earlier 0.1.0 release used draft Kyber.
+        note: "Select the provider for earlier versions. Since rustls 0.23.22 the ML-KEM groups live in rustls itself. Its prefer-post-quantum feature controls ordering. Version 0.1.0 of this extension used draft Kyber."
         basis: primary
         since_version: 0.2.0
         algorithm: X25519MLKEM768 and ML-KEM-768
         source_refs:
           - key-exchange-1
+          - key-exchange-setup
+          - key-exchange-setup-2
+          - key-exchange-setup-3
       - role: client
         capability: signatures
         status: pq-opt-in
@@ -134,15 +183,19 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
       - role: server
         capability: key_exchange
         status: pq-opt-in
-        note: Select the provider. The earlier 0.1.0 release used draft Kyber.
+        note: "Select the provider for earlier versions. Since rustls 0.23.22 the ML-KEM groups live in rustls itself. Its prefer-post-quantum feature controls ordering. Version 0.1.0 of this extension used draft Kyber."
         basis: primary
         since_version: 0.2.0
         algorithm: X25519MLKEM768 and ML-KEM-768
         source_refs:
           - key-exchange-1
+          - key-exchange-setup
+          - key-exchange-setup-2
+          - key-exchange-setup-3
       - role: server
         capability: signatures
         status: pq-opt-in
@@ -153,6 +206,7 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
     dependency_review:
       key_exchange: partial
       signatures: partial
@@ -244,7 +298,7 @@ dependencies:
     phase: build
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Use rustls itself for ML-KEM from 0.23.22. The extension provides experimental ML-DSA through a separate feature.
 
 ## Official statements
 

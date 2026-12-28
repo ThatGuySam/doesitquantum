@@ -99,6 +99,7 @@ key_exchange:
       quote: "FIPS 204: Module-Lattice-Based Digital Signature Standard"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "0.4.0"
   algorithm: "ML-DSA"
   note: "Select the parameter set with the library API."
@@ -108,7 +109,12 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Module-Lattice-Based Digital Signature"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+    - url: "https://raw.githubusercontent.com/integritychain/fips204/efc34cf316af5b28953ae9b1933bfafbfce491ff/src/lib.rs"
+      title: "fips204 signing example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "let (pk1, sk) = ml_dsa_44::try_keygen()?;"
+summary: "Select the ML-DSA parameter set when generating the signing and verification keys."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: signing
@@ -125,6 +131,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Module-Lattice-Based Digital Signature
     id: signatures-1
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/integritychain/fips204/efc34cf316af5b28953ae9b1933bfafbfce491ff/src/lib.rs"
+    title: "fips204 signing example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "let (pk1, sk) = ml_dsa_44::try_keygen()?;"
 scopes:
   - id: signing
     label: Local signature API
@@ -147,10 +159,11 @@ scopes:
         algorithm: ML-DSA
         source_refs:
           - signatures-1
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Select the ML-DSA parameter set when generating the signing and verification keys.

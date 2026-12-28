@@ -21,6 +21,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "0.4.0"
   algorithm: "ML-KEM"
   note: "Select the parameter set with the library API."
@@ -30,6 +31,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "Module-Lattice-Based Key-Encapsulation Mechanism"
+    - url: "https://raw.githubusercontent.com/integritychain/fips203/5564559d13accac0a428adc496186d072aa61c58/README.md"
+      title: "fips203 key generation example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "let (alice_ek, alice_dk) = ml_kem_512::KG::try_keygen().unwrap();"
 signatures:
   status: "not-applicable"
   since_version: null
@@ -41,7 +47,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+summary: "Select an ML-KEM parameter set in the Rust API to generate encapsulation and decapsulation keys."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: kem
@@ -58,6 +64,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: 'FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard'
     id: signatures-1
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/integritychain/fips203/5564559d13accac0a428adc496186d072aa61c58/README.md"
+    title: "fips203 key generation example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "let (alice_ek, alice_dk) = ml_kem_512::KG::try_keygen().unwrap();"
 scopes:
   - id: kem
     label: Local KEM or key agreement API
@@ -80,6 +92,7 @@ scopes:
         algorithm: ML-KEM
         source_refs:
           - key-exchange-1
+          - key-exchange-setup
       - role: local
         capability: signatures
         status: not-applicable
@@ -168,4 +181,4 @@ dependencies:
     phase: runtime
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Select an ML-KEM parameter set in the Rust API to generate encapsulation and decapsulation keys.

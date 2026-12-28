@@ -24,6 +24,7 @@ parent: null
 uses_public_key_crypto: yes
 key_exchange:
   status: pq-opt-in
+  requires: [api-call, preview]
   since_version: v4.0.0
   algorithm: ML-KEM and hybrids
   note: For post-quantum JWE, v4.7.2 recommends the experimental hpkepq extension. Its keys and messages are incompatible with the mlkem extension.
@@ -45,8 +46,14 @@ key_exchange:
       published: null
       accessed: 2026-12-20
       quote: "Both extensions are experimental, and their keys and messages are incompatible."
+    - url: "https://raw.githubusercontent.com/lestrrat-go/jwx/v4.8.0/docs/10-extensions.md"
+      title: "jwx experimental HPKE extension example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "encrypted, _ := jwe.Encrypt(payload, jwe.WithKey(hpkepq.HPKE9KE(), sk.PublicKey()))"
 signatures:
   status: pq-opt-in
+  requires: [api-call]
   since_version: v4.0.0
   algorithm: ML-DSA
   note: Register the companion module or use the native implementation introduced in v4.4.0 on Go 1.27.
@@ -61,7 +68,12 @@ signatures:
       published: 2026-08-20
       accessed: 2026-12-03
       quote: implement ML-DSA natively on Go 1.27
-summary: Check the recorded algorithm, minimum version and provider for the feature you use.
+    - url: "https://raw.githubusercontent.com/lestrrat-go/jwx/v4.8.0/jws/mldsa_test.go"
+      title: "jwx ML-DSA JWS example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "signed, err := jws.Sign(payload, jws.WithKey(jwa.MLDSA65(), signer))"
+summary: "Choose a compatible JWE extension for post-quantum encryption. On Go 1.27 the library supports ML-DSA signatures natively."
 last_verified: 2026-12-20
 confidence: primary
 headline_scope: file-encryption
@@ -84,6 +96,18 @@ scope_sources:
     accessed: 2026-12-03
     quote: implement ML-DSA natively on Go 1.27
     id: signatures-2
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/lestrrat-go/jwx/v4.8.0/docs/10-extensions.md"
+    title: "jwx experimental HPKE extension example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "encrypted, _ := jwe.Encrypt(payload, jwe.WithKey(hpkepq.HPKE9KE(), sk.PublicKey()))"
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/lestrrat-go/jwx/v4.8.0/jws/mldsa_test.go"
+    title: "jwx ML-DSA JWS example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "signed, err := jws.Sign(payload, jws.WithKey(jwa.MLDSA65(), signer))"
 scopes:
   - id: file-encryption
     label: Local JOSE encryption and signatures
@@ -109,6 +133,7 @@ scopes:
           - key-exchange-1
           - hpke-guide
           - hpke-compat
+          - key-exchange-setup
       - role: local
         capability: signatures
         status: pq-opt-in
@@ -119,6 +144,7 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -395,4 +421,4 @@ dependencies:
     basis: declared
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Choose a compatible JWE extension for post-quantum encryption. On Go 1.27 the library supports ML-DSA signatures natively.

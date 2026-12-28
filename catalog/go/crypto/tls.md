@@ -53,6 +53,7 @@ key_exchange:
       quote: SecP256r1MLKEM768 and SecP384r1MLKEM1024 post-quantum key exchanges are now enabled by default.
 signatures:
   status: pq-opt-in
+  requires: [setting]
   since_version: "1.27"
   algorithm: ML-DSA-44, ML-DSA-65 and ML-DSA-87
   note: Go supports ML-DSA in TLS 1.3. Authentication requires configuring an ML-DSA certificate and its trust path.
@@ -77,6 +78,11 @@ signatures:
       published: null
       accessed: 2026-12-03
       quote: crypto/tls now supports ML-DSA signatures in TLS 1.3
+    - url: "https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/common.go"
+      title: "Go TLS credential configuration"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Server configurations must set one of Certificates, GetCertificate or\n\t// GetConfigForClient. Clients doing client-authentication may set either\n\t// Certificates or GetClientCertificate."
 summary: Check CurvePreferences, GODEBUG and the Go version embedded in the binary.
 last_verified: 2026-12-03
 confidence: primary
@@ -141,6 +147,12 @@ scope_sources:
     accessed: 2026-12-03
     quote: crypto/tls now supports ML-DSA signatures in TLS 1.3
     id: history-signatures-1
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/common.go"
+    title: "Go TLS credential configuration"
+    published: null
+    accessed: "2026-12-28"
+    quote: "Server configurations must set one of Certificates, GetCertificate or\n\t// GetConfigForClient. Clients doing client-authentication may set either\n\t// Certificates or GetClientCertificate."
 scopes:
   - id: tls
     label: Go standard library TLS handshake
@@ -177,6 +189,7 @@ scopes:
           - signatures-1
           - signatures-2
           - signatures-3
+          - signatures-setup
       - role: server
         capability: key_exchange
         status: pq-default
@@ -197,6 +210,7 @@ scopes:
           - signatures-1
           - signatures-2
           - signatures-3
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

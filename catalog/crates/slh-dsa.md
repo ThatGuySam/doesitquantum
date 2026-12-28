@@ -177,6 +177,7 @@ key_exchange:
       quote: "Pure Rust implementation of SLH-DSA (aka SPHINCS+) as described in the FIPS-205 standard"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "0.1.0"
   algorithm: "SLH-DSA"
   note: "Select a parameter set. Version 0.1.0 updates the implementation to final FIPS 205."
@@ -186,7 +187,12 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Implement changes from FIP 205 Initial Public Draft -> FIPS 205 Final"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+    - url: "https://raw.githubusercontent.com/RustCrypto/signatures/69d25bc5ba2f1512104e0341e1155801af28d053/slh-dsa/src/lib.rs"
+      title: "RustCrypto SLH-DSA signing example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "let sk = SigningKey::<Shake128f>::new(&mut rng);"
+summary: "Select the SLH-DSA parameter set when creating a signing key. The crate also verifies signatures."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: signing
@@ -203,6 +209,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Implement changes from FIP 205 Initial Public Draft -> FIPS 205 Final
     id: signatures-1
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/RustCrypto/signatures/69d25bc5ba2f1512104e0341e1155801af28d053/slh-dsa/src/lib.rs"
+    title: "RustCrypto SLH-DSA signing example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "let sk = SigningKey::<Shake128f>::new(&mut rng);"
 scopes:
   - id: signing
     label: Local signature API
@@ -225,10 +237,11 @@ scopes:
         algorithm: SLH-DSA
         source_refs:
           - signatures-1
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Select the SLH-DSA parameter set when creating a signing key. The crate also verifies signatures.

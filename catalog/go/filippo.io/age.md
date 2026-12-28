@@ -21,6 +21,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "v1.3.0"
   algorithm: "X-Wing"
   note: "Use a post-quantum recipient in the library. The age-keygen command defaults to them from v1.4.0."
@@ -35,6 +36,11 @@ key_exchange:
       published: "2026-12-01"
       accessed: "2026-12-03"
       quote: "now defaults to post-quantum keys."
+    - url: "https://raw.githubusercontent.com/FiloSottile/age/v1.4.0/pq.go"
+      title: "age hybrid recipient API"
+      published: null
+      accessed: "2026-12-28"
+      quote: "func ParseHybridRecipient(s string) (*HybridRecipient, error) {"
 signatures:
   status: "not-applicable"
   since_version: null
@@ -46,7 +52,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "A simple, modern and secure encryption tool (and Go library) with small explicit keys, no config options, and UNIX-style composability."
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+summary: "Choose a hybrid recipient when calling the library. The command-line key generator creates hybrid identities by default from v1.4.0."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: file-encryption
@@ -69,6 +75,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: A simple, modern and secure encryption tool (and Go library) with small explicit keys, no config options, and UNIX-style composability.
     id: signatures-1
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/FiloSottile/age/v1.4.0/pq.go"
+    title: "age hybrid recipient API"
+    published: null
+    accessed: "2026-12-28"
+    quote: "func ParseHybridRecipient(s string) (*HybridRecipient, error) {"
 scopes:
   - id: file-encryption
     label: Local file encryption
@@ -93,6 +105,7 @@ scopes:
         source_refs:
           - key-exchange-1
           - key-exchange-2
+          - key-exchange-setup
       - role: local
         capability: signatures
         status: not-applicable
@@ -149,4 +162,4 @@ dependencies:
     basis: declared
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Choose a hybrid recipient when calling the library. The command-line key generator creates hybrid identities by default from v1.4.0.

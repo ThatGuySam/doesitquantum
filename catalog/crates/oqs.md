@@ -21,6 +21,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "0.10.0"
   algorithm: "ML-KEM"
   note: "Choose an ML-KEM mechanism supported by the liboqs build."
@@ -30,8 +31,14 @@ key_exchange:
       published: "2024-12-17"
       accessed: "2026-12-03"
       quote: "New algorithms: ML-KEM (FIPS 203), ML-DSA (FIPS 204)"
+    - url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-rust/a67875eee773cf894dc355eafe74c40553ad7203/oqs/src/lib.rs"
+      title: "oqs encapsulation example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "let kemalg = kem::Kem::new(kem::Algorithm::MlKem512)?;"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "0.10.0"
   algorithm: "ML-DSA"
   note: "Choose an ML-DSA mechanism supported by the liboqs build."
@@ -41,7 +48,12 @@ signatures:
       published: "2024-12-17"
       accessed: "2026-12-03"
       quote: "New algorithms: ML-KEM (FIPS 203), ML-DSA (FIPS 204)"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+    - url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-rust/a67875eee773cf894dc355eafe74c40553ad7203/oqs/src/lib.rs"
+      title: "oqs signing example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "let sigalg = sig::Sig::new(sig::Algorithm::MlDsa44)?;"
+summary: "Select a KEM and a signature algorithm independently. Both must be present in the linked liboqs build."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: primitive-api
@@ -64,6 +76,18 @@ scope_sources:
     quote: Friendly bindings to liboqs
     published: null
     accessed: '2026-12-03'
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-rust/a67875eee773cf894dc355eafe74c40553ad7203/oqs/src/lib.rs"
+    title: "oqs encapsulation example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "let kemalg = kem::Kem::new(kem::Algorithm::MlKem512)?;"
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-rust/a67875eee773cf894dc355eafe74c40553ad7203/oqs/src/lib.rs"
+    title: "oqs signing example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "let sigalg = sig::Sig::new(sig::Algorithm::MlDsa44)?;"
 scopes:
   - id: primitive-api
     label: oqs KEM and signature binding
@@ -87,6 +111,7 @@ scopes:
         algorithm: ML-KEM
         source_refs:
           - key-exchange-1
+          - key-exchange-setup
       - role: local
         capability: signatures
         status: pq-opt-in
@@ -96,6 +121,7 @@ scopes:
         algorithm: ML-DSA
         source_refs:
           - signatures-1
+          - signatures-setup
     dependency_review:
       key_exchange: partial
       signatures: unreviewed
@@ -142,4 +168,4 @@ dependencies:
     phase: runtime
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Select a KEM and a signature algorithm independently. Both must be present in the linked liboqs build.

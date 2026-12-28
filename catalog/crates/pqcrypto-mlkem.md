@@ -21,6 +21,7 @@ parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "0.1.0"
   algorithm: "ML-KEM"
   note: "Use an ML-KEM module explicitly."
@@ -30,6 +31,11 @@ key_exchange:
       published: null
       accessed: "2026-12-03"
       quote: "Post-Quantum Key-Encapsulation Mechanism mlkem"
+    - url: "https://raw.githubusercontent.com/rustpq/pqcrypto/ea05906fb47c99411b21ce3c2ead3fcffe4a365a/pqcrypto-mlkem/src/lib.rs"
+      title: "pqcrypto ML-KEM encapsulation API"
+      published: null
+      accessed: "2026-12-28"
+      quote: "encapsulate as mlkem768_encapsulate, keypair as mlkem768_keypair,"
 signatures:
   status: "not-applicable"
   since_version: null
@@ -41,7 +47,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Post-Quantum Key-Encapsulation Mechanism mlkem"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+summary: "Choose the ML-KEM parameter set in the function name or import its module directly."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: kem
@@ -58,6 +64,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: Post-Quantum Key-Encapsulation Mechanism mlkem
     id: signatures-1
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/rustpq/pqcrypto/ea05906fb47c99411b21ce3c2ead3fcffe4a365a/pqcrypto-mlkem/src/lib.rs"
+    title: "pqcrypto ML-KEM encapsulation API"
+    published: null
+    accessed: "2026-12-28"
+    quote: "encapsulate as mlkem768_encapsulate, keypair as mlkem768_keypair,"
 scopes:
   - id: kem
     label: Local KEM or key agreement API
@@ -80,6 +92,7 @@ scopes:
         algorithm: ML-KEM
         source_refs:
           - key-exchange-1
+          - key-exchange-setup
       - role: local
         capability: signatures
         status: not-applicable
@@ -138,4 +151,4 @@ dependencies:
     phase: runtime
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Choose the ML-KEM parameter set in the function name or import its module directly.
