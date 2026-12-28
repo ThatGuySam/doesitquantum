@@ -21,6 +21,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-28 | [asyncssh](catalog/pypi/asyncssh.md) | Key exchange | 🔶 → ✅ | AsyncSSH 2.24.0 and later offer hybrid ML-KEM by default with standard PyCA wheels. A compatible SS… |
 | 2026-12-28 | [Cloudflare Tunnel &#40;cloudflared&#41;](catalog/cloud/cloudflare/cloudflare-tunnel.md) | Signatures | ❌ → 🔶 | Cloudflared 2026.12.2 adds beta ML-DSA-44 endpoint authentication with --pq on each replica. Trust … |
 | 2026-12-28 | [golang.org/x/mod](catalog/go/golang.org/x/mod.md) | Signatures | ➖ → 🔶 | The sumdb/note package supports ML-DSA-44 checkpoint cosignatures with explicitly configured keys o… |
 | 2026-12-26 | [drb](catalog/rubygems/drb.md) | Signatures | ❓ → 🔶 | DRb documents how to configure an ML-DSA certificate and private key. |
@@ -35,7 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-12 | [Tectia SSH Client &#40;Quantum Safe Edition&#41;](catalog/tool/tectia-quantum-safe-client.md) | Signatures | ❓ → ❌ | Signatures: unknown to not-pq. The Tectia Client 7.0 manual lists RSA, DSA, ECDSA and Ed25519 for s… |
 | 2026-12-12 | [Mbed TLS](catalog/tool/mbedtls.md) | Key exchange | ❓ → ❌ | Key exchange: unknown to not-pq. The tagged Mbed TLS 4.3.0 TLS implementation builds its default gr… |
 | 2026-12-12 | [LibreSSL](catalog/tool/libressl.md) | Signatures | ❓ → ❌ | Signatures: unknown to not-pq. LibreSSL portable 4.4.1’s TLS signature implementation lists RSA and… |
-| 2026-12-12 | [I2P &#40;Java router&#41;](catalog/tool/i2p.md) | Signatures | ❓ → ❌ | Signatures: unknown to not-pq. The I2P low-level specification identifies Ed25519 as the default ro… |
 
 <!-- END GENERATED: recent -->
 
