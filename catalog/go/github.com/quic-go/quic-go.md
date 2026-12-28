@@ -23,13 +23,23 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from Go crypto/tls for QUIC."
+  note: "Both the client and server use Go crypto/tls with a TLS configuration. The configured groups and peer determine the negotiated exchange."
   sources:
     - url: "https://github.com/quic-go/quic-go"
       title: "quic-go/quic-go repository description"
       published: null
       accessed: "2026-12-03"
       quote: "A production-ready QUIC implementation in pure Go"
+    - url: https://raw.githubusercontent.com/quic-go/quic-go/v0.67.0/internal/handshake/crypto_setup.go
+      title: "quic-go v0.67.0 client handshake"
+      published: null
+      accessed: 2026-12-28
+      quote: "cs.conn = tls.QUICClient(&tls.QUICConfig{"
+    - url: https://raw.githubusercontent.com/quic-go/quic-go/v0.67.0/internal/handshake/crypto_setup.go
+      title: "quic-go v0.67.0 server handshake"
+      published: null
+      accessed: 2026-12-28
+      quote: "cs.conn = tls.QUICServer(getQUICConfig(tlsConf, localAddr, remoteAddr))"
 signatures:
   status: "unknown"
   since_version: null
@@ -42,7 +52,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "A production-ready QUIC implementation in pure Go"
 summary: "Check Go crypto/tls for QUIC for the effective algorithms."
-last_verified: "2026-12-03"
+last_verified: "2026-12-28"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
