@@ -5584,3 +5584,4 @@
 {"date":"2026-12-28","type":"corrected","ecosystem":"go","id":"github.com/aws/smithy-go","summary":"Update Smithy Go to v1.33.0 and verify its HTTP client call.","source":"https://proxy.golang.org/github.com/aws/smithy-go/@latest"}
 {"date":"2026-12-28","type":"corrected","ecosystem":"pypi","id":"fastapi","summary":"Update FastAPI to 0.169.1 and record its optional MCP dependency.","source":"https://fastapi.tiangolo.com/release-notes/"}
 {"date":"2026-12-28","type":"corrected","ecosystem":"npm","id":"minipass-fetch","summary":"Pin the Node HTTPS request selection to 6.0.1.","source":"https://raw.githubusercontent.com/npm/minipass-fetch/v6.0.1/lib/index.js"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"npm","id":"make-fetch-happen","summary":"Pin the Minipass transport citation to 16.0.2.","source":"https://raw.githubusercontent.com/npm/make-fetch-happen/v16.0.2/lib/remote.js"}

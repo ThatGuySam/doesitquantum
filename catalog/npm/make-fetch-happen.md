@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: The make-fetch-happen library uses Minipass fetch for remote requests.
-description_source: https://raw.githubusercontent.com/npm/make-fetch-happen/main/lib/remote.js
+description_source: https://raw.githubusercontent.com/npm/make-fetch-happen/v16.0.2/lib/remote.js
 latest_known_version: "16.0.2"
 latest_known_version_source: https://registry.npmjs.org/make-fetch-happen/latest
 latest_known_version_checked: 2026-12-11
@@ -25,11 +25,11 @@ key_exchange:
   note: The selected TLS configuration and peer determine the result.
   since_version: null
   sources:
-    - url: https://raw.githubusercontent.com/npm/make-fetch-happen/main/lib/remote.js
-      title: npm make-fetch-happen upstream source
+    - url: https://raw.githubusercontent.com/npm/make-fetch-happen/v16.0.2/lib/remote.js
+      title: make-fetch-happen 16.0.2 remote requests
       published: null
-      accessed: 2026-12-10
-      quote: const fetch = require('minipass-fetch')
+      accessed: 2026-12-28
+      quote: "const fetch = require('minipass-fetch')"
     - url: https://registry.npmjs.org/make-fetch-happen/16.0.2
       title: "make-fetch-happen 16.0.2 registry record"
       published: null
@@ -41,13 +41,13 @@ signatures:
   note: The selected TLS configuration and peer determine the result.
   since_version: null
   sources:
-    - url: https://raw.githubusercontent.com/npm/make-fetch-happen/main/lib/remote.js
-      title: npm make-fetch-happen upstream source
+    - url: https://raw.githubusercontent.com/npm/make-fetch-happen/v16.0.2/lib/remote.js
+      title: make-fetch-happen 16.0.2 remote requests
       published: null
-      accessed: 2026-12-10
-      quote: const fetch = require('minipass-fetch')
+      accessed: 2026-12-28
+      quote: "const fetch = require('minipass-fetch')"
 summary: The make-fetch-happen library uses Minipass fetch for remote requests.
-last_verified: 2026-12-11
+last_verified: 2026-12-28
 confidence: primary
 dependencies:
   - target: npm/@gar/promise-retry
@@ -85,7 +85,7 @@ dependencies:
     phase: runtime
     usage: possible
     constraint: Minipass fetch selected by the installed package
-    source: https://raw.githubusercontent.com/npm/make-fetch-happen/main/lib/remote.js
+    source: https://raw.githubusercontent.com/npm/make-fetch-happen/v16.0.2/lib/remote.js
   - target: npm/minipass-fetch
     constraint: ^6.0.0
     usage: runtime
