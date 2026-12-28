@@ -23,8 +23,18 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "The exporter requires client transport security by default. WithInsecure disables it for connections the exporter creates."
+  sources:
+    - url: https://raw.githubusercontent.com/open-telemetry/opentelemetry-go/v1.48.0/exporters/otlp/otlptrace/otlptracegrpc/options.go
+      title: "OpenTelemetry Go v1.48.0 gRPC transport options"
+      published: null
+      accessed: 2026-12-28
+      quote: "default, client security is required unless WithInsecure is used."
+    - url: https://raw.githubusercontent.com/open-telemetry/opentelemetry-go/v1.48.0/exporters/otlp/otlptrace/otlptracegrpc/options.go
+      title: "OpenTelemetry Go v1.48.0 TLS credentials option"
+      published: null
+      accessed: 2026-12-28
+      quote: "func WithTLSCredentials(creds credentials.TransportCredentials) Option {"
 signatures:
   status: unknown
   since_version: null
@@ -32,8 +42,8 @@ signatures:
   note: ""
   sources: []
 summary: The manifest declares google.golang.org/grpc, a networking dependency that can perform requests when used.
-last_verified: 2026-12-09
-confidence: unverified
+last_verified: 2026-12-28
+confidence: primary
 upstream_url: https://github.com/open-telemetry/opentelemetry-go
 dependencies:
   - target: go/github.com/cenkalti/backoff/v7
