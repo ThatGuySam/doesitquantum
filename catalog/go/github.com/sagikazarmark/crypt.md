@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: The crypt configuration manager can connect to NATS through the NATS Go client.
-description_source: https://proxy.golang.org/github.com/sagikazarmark/crypt/@v/v0.31.0.mod
+description_source: https://proxy.golang.org/github.com/sagikazarmark/crypt/@v/v0.32.0.mod
 latest_known_version: v0.32.0
 latest_known_version_source: https://proxy.golang.org/github.com/sagikazarmark/crypt/@latest
 latest_known_version_checked: 2026-12-20
@@ -25,26 +25,26 @@ key_exchange:
   algorithm: null
   note: The crypt configuration manager can connect to NATS through the NATS Go client.
   sources:
-    - url: https://proxy.golang.org/github.com/sagikazarmark/crypt/@v/v0.31.0.mod
-      title: crypt 0.31.0 dependencies
+    - url: https://proxy.golang.org/github.com/sagikazarmark/crypt/@v/v0.32.0.mod
+      title: crypt 0.32.0 dependencies
       published: null
-      accessed: 2026-12-10
-      quote: github.com/nats-io/nats.go v1.45.0
+      accessed: 2026-12-28
+      quote: github.com/nats-io/nats.go v1.56.0
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: The crypt configuration manager can connect to NATS through the NATS Go client.
   sources:
-    - url: https://proxy.golang.org/github.com/sagikazarmark/crypt/@v/v0.31.0.mod
-      title: crypt 0.31.0 dependencies
+    - url: https://proxy.golang.org/github.com/sagikazarmark/crypt/@v/v0.32.0.mod
+      title: crypt 0.32.0 dependencies
       published: null
-      accessed: 2026-12-10
-      quote: github.com/nats-io/nats.go v1.45.0
+      accessed: 2026-12-28
+      quote: github.com/nats-io/nats.go v1.56.0
 summary: The crypt configuration manager can connect to NATS through the NATS Go client.
-last_verified: 2026-12-10
+last_verified: 2026-12-28
 confidence: primary
-upstream_url: https://proxy.golang.org/github.com/sagikazarmark/crypt/@v/v0.31.0.mod
+upstream_url: https://proxy.golang.org/github.com/sagikazarmark/crypt/@v/v0.32.0.mod
 dependencies:
   - target: go/cloud.google.com/go/firestore
     constraint: v1.30.0
