@@ -5587,3 +5587,4 @@
 {"date":"2026-12-28","type":"corrected","ecosystem":"npm","id":"make-fetch-happen","summary":"Pin the Minipass transport citation to 16.0.2.","source":"https://raw.githubusercontent.com/npm/make-fetch-happen/v16.0.2/lib/remote.js"}
 {"date":"2026-12-28","type":"corrected","ecosystem":"go","id":"github.com/sagikazarmark/crypt","summary":"Match the NATS dependency citation to crypt v0.32.0.","source":"https://proxy.golang.org/github.com/sagikazarmark/crypt/@v/v0.32.0.mod"}
 {"date":"2026-12-28","type":"corrected","ecosystem":"npm","id":"browserslist","summary":"Trace the optional database update in Browserslist 4.30.0.","source":"https://raw.githubusercontent.com/browserslist/browserslist/4.30.0/cli.js"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"pypi","id":"flask","summary":"Document the development server certificate option.","source":"https://raw.githubusercontent.com/pallets/flask/3.1.3/src/flask/cli.py"}

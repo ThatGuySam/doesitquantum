@@ -23,8 +23,13 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "The development command passes the certificate option to Werkzeug as the SSL context."
+  sources:
+    - url: https://raw.githubusercontent.com/pallets/flask/3.1.3/src/flask/cli.py
+      title: "Flask 3.1.3 development server command"
+      published: null
+      accessed: 2026-12-28
+      quote: "ssl_context=cert,"
 signatures:
   status: unknown
   since_version: null
@@ -32,8 +37,8 @@ signatures:
   note: ""
   sources: []
 summary: The framework can serve HTTP requests through its Werkzeug development server.
-last_verified: 2026-12-09
-confidence: unverified
+last_verified: 2026-12-28
+confidence: primary
 upstream_url: https://github.com/pallets/flask/
 dependencies:
   - target: pypi/asgiref
