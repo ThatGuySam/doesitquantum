@@ -20,7 +20,7 @@ const root = join(import.meta.dir, "../../..")
 const HELP = `Does It Quantum catalog updater
 
 Usage
-  diq-update coverage [--out FILE]
+  diq-update coverage [--date YYYY-MM-DD] [--max-age-days N] [--limit N] [--out FILE]
   diq-update flags [--open] [--out FILE]
   diq-update apply <changes.jsonl> [--dry-run] [--date YYYY-MM-DD]
   diq-update apply --generated-docs
@@ -34,7 +34,13 @@ Usage
   diq-update update dependency-inference [--out FILE] [--date YYYY-MM-DD]
   diq-update discover packages --registry E [--count N] [--limit N] [--cursor RANK] [--out FILE] [--date YYYY-MM-DD]
   diq-update discover images [--image NAME] [--limit N] [--cursor OFFSET] [--out FILE] [--date YYYY-MM-DD]
-  diq-update discover apps --store ios|mas|play|winget [--count N] [--country CC] [--out FILE] [--date YYYY-MM-DD]`
+  diq-update discover apps --store ios|mas|play|winget [--count N] [--country CC] [--out FILE] [--date YYYY-MM-DD]
+
+Coverage reports recorded dates older than 30 days by default, missing evidence
+and unlisted dependencies. Discovery ranks by distinct consumers, considering
+runtime use first, then possible, build and contextual references. --limit caps
+each review list for evidence and discovery without changing the totals.
+The report makes no network requests.`
 
 async function writeResult(result: RunResult, out?: string): Promise<number> {
   const { changes, ...report } = result
@@ -57,6 +63,7 @@ async function main(args: string[]): Promise<number> {
     args, allowPositionals: true,
     options: {
       "generated-docs": { type: "boolean" },
+      "max-age-days": { type: "string" },
       "dry-run": { type: "boolean" }, date: { type: "string" }, help: { type: "boolean", short: "h" },
       open: { type: "boolean" }, initial: { type: "boolean" }, import: { type: "string" }, state: { type: "string" }, implementation: { type: "string" },
       since: { type: "string" }, end: { type: "string" }, format: { type: "string" }, proposals: { type: "boolean" },
@@ -75,7 +82,7 @@ async function main(args: string[]): Promise<number> {
       { stdin: "inherit", stdout: "inherit", stderr: "inherit" }).exitCode
   }
   const selection: Record<string, string[]> = {
-    coverage: ["out"],
+    coverage: ["date", "max-age-days", "limit", "out"],
     flags: ["open", "out"],
     apply: ["date", "dry-run"],
     "classify dev-tools": ["date", "out"],
@@ -94,7 +101,10 @@ async function main(args: string[]): Promise<number> {
   if (!accepted || positionals.length !== (route === "coverage" || route === "flags" ? 1 : 2) ||
     Object.keys(values).some((key) => !accepted.includes(key))) throw new Error(HELP)
   if (route === "coverage") {
-    const result = `${JSON.stringify(catalogCoverage(readCatalog(root)), null, 2)}\n`
+    if (values.date !== undefined && !calendarDate(values.date)) throw new Error("Use --date YYYY-MM-DD")
+    const options = { date: values.date, maxAgeDays: positiveNumber(values["max-age-days"], "max-age-days"),
+      limit: positiveNumber(values.limit, "limit") }
+    const result = `${JSON.stringify(catalogCoverage(readCatalog(root), options), null, 2)}\n`
     if (values.out) await Bun.write(values.out, result)
     else process.stdout.write(result)
     return 0

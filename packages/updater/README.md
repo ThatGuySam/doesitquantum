@@ -12,7 +12,7 @@ Run `bun run update` from the catalog checkout. The `diq-update` executable expo
 | `discover packages --registry E [--count N]` | Proposes up to 100 new packages by default and a snapshot of up to 300 ranks. |
 | `discover images [--image NAME] [--limit N] [--cursor OFFSET]` | Proposes Docker Official Images scoped to the Linux/amd64 `latest` manifest. Bounded layer inspection observes installed libraries when the image fits the inspection budget. |
 | `discover apps --store ios\|mas\|play\|winget [--country CC] [--count N]` | Proposes entries and a chart snapshot for up to 100 free apps in one store. The default country is `us`. Windows ranks come from the Microsoft Store US top-free PC chart and use Microsoft Store IDs in WinGet. Android ranks come from AppGoat’s US Google Play chart. |
-| `coverage [--out FILE]` | Returns the commands available for each catalog entry and counts by command and ecosystem. |
+| `coverage [--date YYYY-MM-DD] [--max-age-days N] [--limit N] [--out FILE]` | Reports command coverage, review dates and unlisted dependencies offline. |
 | `apply changes.jsonl [--dry-run]` | Validates each proposal against the current checkout and reports the result. With `--dry-run`, `applied` means the proposal can be applied. |
 
 The package registries are `npm`, `crates`, `pypi`, `rubygems`, and `go`. Version checks also accept `tool`, `server`, and `runtime` and use their existing citations to select machine endpoints. GitHub checks read Atom first. Set `DIQ_GITHUB_TOKEN` to enable the API fallback. Dependency checks accept `tool` for mapped Homebrew formulae.
@@ -173,8 +173,8 @@ claim. The fixture covers the socket contract and early TLS reply.
 
 ### Review leads
 
-`bun run update coverage` includes two lists under `review`. The scheduled
-observation workflow copies them to the GitHub Actions summary.
+`bun run update coverage` returns a `review` object. The scheduled observation
+workflow copies two of its lists to the GitHub Actions summary.
 
 - `suppliers` lists indirect providers referenced by a scope with neither a
   resolved rating nor a further scoped requirement. Check which backend the
@@ -183,4 +183,24 @@ observation workflow copies them to the GitHub Actions summary.
   or build dependency on an applicable component. Check whether the product
   actually invokes that component's cryptographic functionality.
 
-These lists include low-priority entries. They never change a rating.
+These two lists include low-priority entries. A documented `context` edge
+with a nonempty scope does not count as a contradiction for that dependency.
+
+Two more reports focus on active entries. Neither changes the catalog or
+contacts an upstream source.
+
+- `review.evidence` checks recorded verification and access dates, missing
+  citations and missing excerpts. The default threshold is strictly older
+  than 30 days as of the UTC date. A missing citation on an unknown capability
+  is a research lead. An overdue date says nothing about whether a quote changed.
+- `review.discovery` ranks unlisted dependencies by distinct consumers.
+  Runtime references come first, followed by possible, build and contextual
+  uses. Several constraints on the same dependency count once per consumer.
+  The report recognizes existing aliases and registry coordinates.
+
+For a reproducible review, run
+`bun run update coverage --date 2026-12-28 --max-age-days 30 --limit 20`.
+The limit caps each of the two reports while preserving totals.
+
+The [hosted fallback example](examples/README.md) includes an offline
+heartbeat check and a bounded, read-only preview. It has no active schedule.

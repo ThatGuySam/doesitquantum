@@ -1,11 +1,13 @@
+import { nonEmpty } from "../../../../../scripts/schema"
 import { entryIdentities, normalizeKey } from "../map"
 import { compareText, type CatalogInput } from "../types"
 import { dependencyTarget } from "./dependencies"
+import { maintenanceReview, type ReviewOptions } from "./maintenance"
 import { versionTarget } from "./versions"
 
 type Command = "update versions" | "update dependencies" | "discover apps"
 
-export function catalogCoverage(catalog: CatalogInput[]) {
+export function catalogCoverage(catalog: CatalogInput[], options: ReviewOptions = {}) {
   const eligible = catalog.filter(({ entry }) => entry.priority !== "low")
   const counts = { entries: eligible.length, automated: 0, agent: 0 }
   const commands: Record<Command, number> = { "update versions": 0, "update dependencies": 0, "discover apps": 0 }
@@ -29,9 +31,11 @@ export function catalogCoverage(catalog: CatalogInput[]) {
     entry.applicability?.value === "applicable" ? entryIdentities(entry) : []))
   const required = new Set(catalog.flatMap(({ entry }) =>
     entry.scopes?.flatMap(scope => scope.requirements.flatMap(edge => "target" in edge ? [normalizeKey(edge.target)] : [])) ?? []))
-  const review = { applicability: [] as string[], suppliers: [] as string[] }
+  const review = { applicability: [] as string[], suppliers: [] as string[], ...maintenanceReview(catalog, options) }
   for (const { entry, key } of catalog) {
     if (entry.applicability?.value === "not-applicable" && entry.dependencies?.some(edge =>
+      // A reviewed context note can isolate a local import within a network-capable module.
+      !(edge.relationship === "context" && nonEmpty(edge.scope)) &&
       (edge.usage === "runtime" || edge.phase === "build" || edge.phase === "both") &&
       applicable.has(normalizeKey(edge.target)))) review.applicability.push(key)
     if (entry.uses_public_key_crypto === "indirect" && !entry.scopes?.some(scope => scope.requirements.length) &&
