@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Minipass fetch uses Node.js HTTP and HTTPS client APIs.
-description_source: https://raw.githubusercontent.com/npm/minipass-fetch/main/lib/index.js
+description_source: https://raw.githubusercontent.com/npm/minipass-fetch/v6.0.1/lib/index.js
 latest_known_version: "6.0.1"
 latest_known_version_source: https://registry.npmjs.org/minipass-fetch/latest
 latest_known_version_checked: 2026-12-11
@@ -25,11 +25,11 @@ key_exchange:
   note: The selected TLS configuration and peer determine the result.
   since_version: null
   sources:
-    - url: https://raw.githubusercontent.com/npm/minipass-fetch/main/lib/index.js
-      title: Minipass fetch transport upstream source
+    - url: https://raw.githubusercontent.com/npm/minipass-fetch/v6.0.1/lib/index.js
+      title: Minipass fetch 6.0.1 HTTP and HTTPS selection
       published: null
-      accessed: 2026-12-10
-      quote: const https = require('https')
+      accessed: 2026-12-28
+      quote: "const send = (options.protocol === 'https:' ? https : http).request"
     - url: https://registry.npmjs.org/minipass-fetch/6.0.1
       title: "Minipass fetch 6.0.1 registry record"
       published: null
@@ -41,13 +41,13 @@ signatures:
   note: The selected TLS configuration and peer determine the result.
   since_version: null
   sources:
-    - url: https://raw.githubusercontent.com/npm/minipass-fetch/main/lib/index.js
-      title: Minipass fetch transport upstream source
+    - url: https://raw.githubusercontent.com/npm/minipass-fetch/v6.0.1/lib/index.js
+      title: Minipass fetch 6.0.1 HTTP and HTTPS selection
       published: null
-      accessed: 2026-12-10
-      quote: const https = require('https')
+      accessed: 2026-12-28
+      quote: "const send = (options.protocol === 'https:' ? https : http).request"
 summary: Minipass fetch uses Node.js HTTP and HTTPS client APIs.
-last_verified: 2026-12-11
+last_verified: 2026-12-28
 confidence: primary
 dependencies:
   - target: npm/iconv-lite
@@ -75,7 +75,7 @@ dependencies:
     phase: runtime
     usage: possible
     constraint: Native Node HTTPS requests
-    source: https://raw.githubusercontent.com/npm/minipass-fetch/main/lib/index.js
+    source: https://raw.githubusercontent.com/npm/minipass-fetch/v6.0.1/lib/index.js
 ---
 
 Minipass fetch uses Node.js HTTP and HTTPS client APIs.
