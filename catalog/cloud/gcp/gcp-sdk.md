@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: null
   algorithm: "X25519MLKEM768"
-  note: "Earlier catalog scope and release details include standard releases from 2026-01-28."
+  note: "This applies to standard releases from January 28, 2026, when connecting to supported Google Cloud services."
   sources:
     - url: "https://docs.cloud.google.com/rust/docs/post-quantum-cryptography"
       title: "Post-quantum cryptography (PQC) support | Rust | Google Cloud Documentation"

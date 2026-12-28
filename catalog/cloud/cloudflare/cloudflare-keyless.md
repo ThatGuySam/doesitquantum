@@ -136,7 +136,3 @@ Cloudflare Keyless SSL delegates classical RSA or ECDSA signing. The visitor’s
 ## Official statements
 
 - [Keyless SSL supports TLS 1.3 with ECDSA certificates · Changelog](<https://developers.cloudflare.com/changelog/post/2026-10-30-keyless-ssl-tls13-ecdsa/>) · 2026-10-30
-
-## Official statements
-
-- [Keyless SSL supports TLS 1.3 with ECDSA certificates · Changelog](<https://developers.cloudflare.com/changelog/post/2026-10-30-keyless-ssl-tls13-ecdsa/>) · 2026-10-30

@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: null
   algorithm: "X25519MLKEM768"
-  note: "Earlier catalog scope and release details include Go 1.24."
+  note: "Go 1.24 enabled hybrid key exchange by default when CurvePreferences is nil."
   sources:
     - url: "https://go.dev/doc/go1.24"
       title: "Go 1.24 Release Notes - The Go Programming Language"

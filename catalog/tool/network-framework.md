@@ -98,7 +98,3 @@ Apple’s Network framework offers hybrid ML-KEM by default for system TLS clien
 ## Official statements
 
 - [Prepare your network for quantum-secure encryption in TLS - Apple Support](<https://support.apple.com/en-us/122756>) · 2026-06-18
-
-## Official statements
-
-- [Prepare your network for quantum-secure encryption in TLS - Apple Support](<https://support.apple.com/en-us/122756>) · 2026-06-18

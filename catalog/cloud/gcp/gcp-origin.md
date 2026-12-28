@@ -205,7 +205,3 @@ Google Cloud’s documented load-balancer backend path uses classical key exchan
 ## Official statements
 
 - [Post-quantum TLS &#124; Cloud Load Balancing &#124; Google Cloud Documentation](<https://docs.cloud.google.com/load-balancing/docs/post-quantum-tls>) · read 2026-12-03
-
-## Official statements
-
-- [Post-quantum TLS &#124; Cloud Load Balancing &#124; Google Cloud Documentation](<https://docs.cloud.google.com/load-balancing/docs/post-quantum-tls>) · read 2026-12-03

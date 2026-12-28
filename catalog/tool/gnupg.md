@@ -19,6 +19,8 @@ vendor: "GnuPG Project"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
+  requires:
+    - flag
   status: "pq-opt-in"
   since_version: "2.5.0"
   algorithm: "hybrid Kyber / ML-KEM + ECC"

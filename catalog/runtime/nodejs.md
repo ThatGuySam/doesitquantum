@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: "24.5.0"
   algorithm: "X25519MLKEM768"
-  note: "inherits from: openssl >= 3.5; the 20.x branch ended on 3.0, 22.20 and 24.5 upgraded, and 26.0 bundled 3.5.5. Earlier catalog scope and release details include 22.20.0 / 24.5.0."
+  note: "inherits from: openssl >= 3.5; the 20.x branch ended on 3.0, 22.20 and 24.5 upgraded, and 26.0 bundled 3.5.5. The corresponding Node.js releases are 22.20.0 and 24.5.0."
   sources:
     - url: "https://nodejs.org/en/blog/release/v22.20.0"
       title: "Node.js — Node.js 22.20.0 (LTS)"

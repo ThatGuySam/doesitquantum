@@ -40,7 +40,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "libcurl can use different TLS backends, selected at both build-time and runtime."
-summary: "Read curl -V to identify the TLS backend before assigning a default."
+summary: "Hybrid key exchange depends on the TLS backend and version in your build. Run curl -V to identify them."
 last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: tls
@@ -229,4 +229,4 @@ dependencies:
     basis: declared
 ---
 
-Read curl -V to identify the TLS backend before assigning a default.
+Hybrid key exchange depends on the TLS backend and version in your build. Run curl -V to identify them.

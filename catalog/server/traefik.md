@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: "2.11.26"
   algorithm: "X25519MLKEM768"
-  note: "inherits from: go-crypto-tls >= 1.24 with unset curvePreferences; threshold derived from the tagged builds. Earlier catalog scope and release details include 2.11.26 / 3.4.2."
+  note: "inherits from: go-crypto-tls >= 1.24 with unset curvePreferences; threshold derived from the tagged builds. The tagged builds are 2.11.26 and 3.4.2."
   sources:
     - url: "https://raw.githubusercontent.com/traefik/traefik/v3.4.2/go.mod"
       title: "raw.githubusercontent.com/traefik/traefik/v3.4.2/go.mod"

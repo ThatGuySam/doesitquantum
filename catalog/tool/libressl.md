@@ -160,7 +160,3 @@ LibreSSL 4.4’s libtls prefers hybrid ML-KEM by default. LibreSSL 4.4.1 still u
 ## Official statements
 
 - [LibreSSL Portable release notes](<https://raw.githubusercontent.com/libressl/portable/master/ChangeLog>) · read 2026-12-03
-
-## Official statements
-
-- [LibreSSL Portable release notes](<https://raw.githubusercontent.com/libressl/portable/master/ChangeLog>) · read 2026-12-03

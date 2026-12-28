@@ -7,6 +7,8 @@ vendor: Microsoft
 parent: null
 uses_public_key_crypto: indirect
 key_exchange:
+  requires:
+    - setting
   status: pq-opt-in
   since_version: null
   algorithm: X25519MLKEM768

@@ -8,7 +8,7 @@ latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-09
 applicability:
   value: not-applicable
-  reason_code: no-network-no-public-key
+  reason_code: types-or-data-only
   reason: Defines the Service trait only; no implementation or I/O.
 aliases: []
 registry: crates/tower-service

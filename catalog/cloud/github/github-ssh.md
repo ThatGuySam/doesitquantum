@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: null
   algorithm: "mlkem768x25519-sha256"
-  note: "Earlier catalog scope and release details include 2026-10-14."
+  note: "The recorded effective date is October 14, 2026. The client must prefer the hybrid algorithm."
   sources:
     - url: "https://blog.github.com/changelog/2026-09-22-security-improvements-for-ssh/"
       title: "Security improvements for SSH - GitHub Changelog"

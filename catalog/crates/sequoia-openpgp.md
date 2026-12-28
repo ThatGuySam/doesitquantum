@@ -20,6 +20,8 @@ vendor: "Project maintainers"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
+  requires:
+    - api-call
   status: "pq-opt-in"
   since_version: "2.4.0"
   algorithm: "ML-KEM with X25519 or X448"

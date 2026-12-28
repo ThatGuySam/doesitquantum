@@ -19,6 +19,8 @@ vendor: "Microsoft Azure"
 parent: "azure"
 uses_public_key_crypto: "indirect"
 key_exchange:
+  requires:
+    - setting
   status: "pq-opt-in"
   since_version: "Windows 11 / Server 2025 (GA announced 2026-07-14)"
   algorithm: "Hybrid ML-KEM"

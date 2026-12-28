@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: null
   algorithm: "ML-KEM (vendor does not name the group here)"
-  note: "Earlier catalog scope and release details include rollout began 2025-04."
+  note: "Fastly began rolling out hybrid key exchange for TLS 1.3 in April 2025."
   sources:
     - url: "https://www.fastly.com/blog/future-proofing-tls-encryption-against-quantum-threats"
       title: "Future-Proofing TLS Encryption Against Quantum Threats"

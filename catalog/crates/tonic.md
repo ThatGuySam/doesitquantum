@@ -20,6 +20,8 @@ vendor: "grpc"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
+  requires:
+    - flag
   status: "pq-opt-in"
   since_version: null
   algorithm: "X25519MLKEM768"

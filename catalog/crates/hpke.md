@@ -20,6 +20,8 @@ vendor: "rozbb"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
+  requires:
+    - flag
   status: "pq-opt-in"
   since_version: "0.14.0"
   algorithm: "ML-KEM and X-Wing"

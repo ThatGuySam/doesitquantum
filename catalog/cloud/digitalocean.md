@@ -147,7 +147,3 @@ DigitalOcean’s managed load balancer supports TLS 1.3, but hybrid negotiation 
 ## Official statements
 
 - [Load Balancers Limits &#124; DigitalOcean Documentation](<https://docs.digitalocean.com/products/networking/load-balancers/details/limits/>) · read 2026-12-03
-
-## Official statements
-
-- [Load Balancers Limits &#124; DigitalOcean Documentation](<https://docs.digitalocean.com/products/networking/load-balancers/details/limits/>) · read 2026-12-03

@@ -19,6 +19,9 @@ vendor: "Amazon Web Services"
 parent: "aws"
 uses_public_key_crypto: "yes"
 key_exchange:
+  requires:
+    - setting
+    - client-upgrade-config
   status: "pq-opt-in"
   since_version: "18"
   algorithm: "Hybrid ML-KEM"

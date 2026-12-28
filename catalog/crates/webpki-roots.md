@@ -8,7 +8,7 @@ latest_known_version_checked: 2026-12-04
 status_changed: 2026-12-04
 applicability:
   value: not-applicable
-  reason_code: no-network-no-public-key
+  reason_code: types-or-data-only
   reason: The crate distributes certificate trust anchors for caller-owned verification.
 aliases: []
 registry: crates/webpki-roots

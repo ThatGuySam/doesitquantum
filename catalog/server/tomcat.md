@@ -45,6 +45,8 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "The X25519MLKEM768 group is enabled by default and is the most preferred group."
 signatures:
+  requires:
+    - setting
   status: pq-opt-in
   since_version: 11.0.12
   algorithm: ML-DSA

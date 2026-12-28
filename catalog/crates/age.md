@@ -20,6 +20,8 @@ vendor: "str4d"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
+  requires:
+    - api-call
   status: "pq-opt-in"
   since_version: "0.12.0"
   algorithm: "ML-KEM-768 with P-256 and X-Wing"

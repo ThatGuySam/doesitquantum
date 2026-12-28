@@ -19,6 +19,8 @@ vendor: "HAProxy Technologies"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
+  requires:
+    - setting
   status: "pq-opt-in"
   since_version: "3.3 Community Performance / 3.2 Enterprise"
   algorithm: "X25519MLKEM768"

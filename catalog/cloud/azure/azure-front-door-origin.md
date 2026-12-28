@@ -108,7 +108,3 @@ Azure Front Door’s documented TLS 1.2 origin path uses classical ECDHE. Post-q
 ## Official statements
 
 - [TLS Key Exchange Policy - Azure Front Door](<https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy>) · read 2026-12-03
-
-## Official statements
-
-- [TLS Key Exchange Policy - Azure Front Door](<https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy>) · read 2026-12-03

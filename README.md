@@ -21,6 +21,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-28 | [golang.org/x/mod](catalog/go/golang.org/x/mod.md) | Signatures | ➖ → 🔶 | The sumdb/note package supports ML-DSA-44 checkpoint cosignatures with explicitly configured keys o… |
 | 2026-12-26 | [drb](catalog/rubygems/drb.md) | Signatures | ❓ → 🔶 | DRb documents how to configure an ML-DSA certificate and private key. |
 | 2026-12-22 | [jwt](catalog/rubygems/jwt.md) | Signatures | ❌ → 🔶 | JWT 3.5.0 adds optional ML-DSA signing and verification with OpenSSL 3.5&#43; and the openssl gem 3.0&#43;. |
 | 2026-12-13 | [Chromium browser networking](catalog/tool/chromium.md) | Signatures | ❓ → 🔶 | Chromium 159 accepts ML-DSA signature schemes from servers; use needs a privately installed trust a… |
@@ -35,7 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-12 | [LibreSSL](catalog/tool/libressl.md) | Signatures | ❓ → ❌ | Signatures: unknown to not-pq. LibreSSL portable 4.4.1’s TLS signature implementation lists RSA and… |
 | 2026-12-12 | [I2P &#40;Java router&#41;](catalog/tool/i2p.md) | Signatures | ❓ → ❌ | Signatures: unknown to not-pq. The I2P low-level specification identifies Ed25519 as the default ro… |
 | 2026-12-12 | [Git &#40;HTTPS transport&#41;](catalog/tool/git.md) | Signatures | ❓ → 🔶 | Signatures: unknown to pq-opt-in. Git HTTPS can use OpenSSL 3.5 or newer through a compatible libcu… |
-| 2026-12-12 | [Git &#40;HTTPS transport&#41;](catalog/tool/git.md) | Key exchange | ❓ → 🔶 | Key exchange: unknown to pq-opt-in. Git HTTPS can use a libcurl build backed by OpenSSL 3.5 or newe… |
 
 <!-- END GENERATED: recent -->
 
@@ -115,6 +115,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [socket2](catalog/crates/socket2.md) | 🟠 | 🟠 | ➖ | No public-key cryptography in the package’s documented role. |
 | [pyjwt](catalog/pypi/pyjwt.md) | ❌ | ➖ | ❌ | PyJWT 2.15.1&#39;s documented JWT algorithms use classical publ… |
 | [aws-sigv4](catalog/rubygems/aws-sigv4.md) | ❌ | ➖ | ❌ | Check SigV4 HMAC and SigV4a ECDSA where this dependency is … |
+| [golang.org/x/mod](catalog/go/golang.org/x/mod.md) | 🔶 | ➖ | 🔶 | The sumdb/note package supports ML-DSA-44 checkpoint cosign… |
 | [rustls](catalog/crates/rustls.md) | ✅ | ✅ | 🔶 | Check the recorded algorithm, minimum version and provider … |
 | [mini&#95;portile2](catalog/rubygems/mini_portile2.md) | ❓ | ❓ | ❓ | During a build, MiniPortile downloads configured source arc… |
 | [hyper](catalog/crates/hyper.md) | 🟠 | 🟠 | ➖ | No public-key cryptography in the package’s documented role. |
@@ -362,7 +363,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Google Chrome](catalog/tool/chrome.md) | ✅ | ✅ | 🔶 | Chrome offers hybrid X25519MLKEM768 key exchange by default… |
 | [GnuTLS](catalog/tool/gnutls.md) | 🔶 | 🔶 | 🔶 | Check the distribution build and effective priority string. |
 | [libsignal](catalog/tool/libsignal.md) | ✅ | ✅ | ❌ | libsignal sets up Signal Protocol sessions with PQXDH and r… |
-| [NSS](catalog/tool/nss.md) | ✅ | ✅ | 🔶 | Check NSS defaults separately from Firefox preferences. |
+| [NSS](catalog/tool/nss.md) | ✅ | ✅ | 🔶 | NSS added hybrid key exchange support in 3.105 and put it f… |
 | [OpenSSL 3.0 TLS](catalog/tool/openssl-3-0.md) | ❌ | ❌ | ❌ | OpenSSL 3.0 offers X25519, P-256, X448, P-521, P-384 and fi… |
 | [Tokio Rustls with ring](catalog/tool/tokio-rustls-ring.md) | ❓ | ❓ | ❓ | The Tokio Rustls ring feature enables the ring provider in … |
 | [github.com/streadway/amqp](catalog/go/github.com/streadway/amqp.md) | ❓ | ❓ | ❓ | AMQP 0.9.1 client; AMQPS TLS via crypto/tls. |
@@ -394,7 +395,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [age &#40;Rust crate&#41;](catalog/crates/age.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
 | [fips203](catalog/crates/fips203.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
 | [fips204](catalog/crates/fips204.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
-| [jsonwebtoken &#40;Rust crate&#41;](catalog/crates/jsonwebtoken.md) | ❌ | ➖ | ❌ | Check JWT signing and verification where this dependency is… |
 
 <!-- END GENERATED: infrastructure -->
 
@@ -413,6 +413,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [socket2](catalog/crates/socket2.md) | 🟠 | 🟠 | ➖ | No public-key cryptography in the package’s documented role. |
 | [pyjwt](catalog/pypi/pyjwt.md) | ❌ | ➖ | ❌ | PyJWT 2.15.1&#39;s documented JWT algorithms use classical publ… |
 | [aws-sigv4](catalog/rubygems/aws-sigv4.md) | ❌ | ➖ | ❌ | Check SigV4 HMAC and SigV4a ECDSA where this dependency is … |
+| [golang.org/x/mod](catalog/go/golang.org/x/mod.md) | 🔶 | ➖ | 🔶 | The sumdb/note package supports ML-DSA-44 checkpoint cosign… |
 | [golang.org/x/sys](catalog/go/golang.org/x/sys.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [typing-extensions](catalog/pypi/typing-extensions.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [libc](catalog/crates/libc.md) | ➖ | ➖ | ➖ | The crate supplies raw declarations and bindings for platfo… |
@@ -425,8 +426,8 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [proc-macro2](catalog/crates/proc-macro2.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [rand&#95;core](catalog/crates/rand_core.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [packaging](catalog/pypi/packaging.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [mini&#95;portile2](catalog/rubygems/mini_portile2.md) | ❓ | ❓ | ❓ | During a build, MiniPortile downloads configured source arc… |
 | [golang.org/x/text](catalog/go/golang.org/x/text.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
+| [mini&#95;portile2](catalog/rubygems/mini_portile2.md) | ❓ | ❓ | ❓ | During a build, MiniPortile downloads configured source arc… |
 | [github.com/stretchr/testify](catalog/go/github.com/stretchr/testify.md) | ➖ | ➖ | ➖ | The package supplies test assertions and mocks. |
 | [golang.org/x/net](catalog/go/golang.org/x/net.md) | ❓ | ❓ | ❓ | Check Go crypto/tls in HTTP/2 and other network packages fo… |
 | [idna &#40;Python package&#41;](catalog/pypi/idna.md) | ➖ | ➖ | ➖ | The package converts internationalized domain names as text. |
@@ -554,7 +555,6 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [github.com/fsnotify/fsnotify](catalog/go/github.com/fsnotify/fsnotify.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [python-dotenv](catalog/pypi/python-dotenv.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [pydantic](catalog/pypi/pydantic.md) | ➖ | ➖ | ➖ | The package validates and parses Python data using type ann… |
-| [golang.org/x/mod](catalog/go/golang.org/x/mod.md) | ➖ | ➖ | ➖ | The module provides local Go module tooling and can verify … |
 | [racc](catalog/rubygems/racc.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [pydantic-core](catalog/pypi/pydantic-core.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [github.com/modern-go/reflect2](catalog/go/github.com/modern-go/reflect2.md) | ➖ | ➖ | ➖ | The package provides in-process reflection helpers. |

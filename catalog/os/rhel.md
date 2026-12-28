@@ -28,6 +28,8 @@ key_exchange:
       accessed: 2026-12-03
       quote: TLS 1.3 and OpenSSH KEX are quantum-safe by default in RHEL 10.1
 signatures:
+  requires:
+    - private-pki
   status: pq-opt-in
   since_version: "10.1"
   algorithm: ML-DSA

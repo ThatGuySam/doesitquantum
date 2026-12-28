@@ -188,6 +188,8 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "Pure Rust implementation of SSH key file format decoders/encoders as described in RFC4251/RFC4253 and OpenSSH key formats, as well as \"sshsig\" signatures"
 signatures:
+  requires:
+    - flag
   status: "pq-opt-in"
   since_version: "0.7.0"
   algorithm: "ML-DSA-44 + Ed25519, ML-DSA-87 + P-384, standalone ML-DSA-44/65/87 (0.7.1+)"

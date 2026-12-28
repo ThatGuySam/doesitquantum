@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: null
   algorithm: "Hybrid ML-KEM"
-  note: "Earlier catalog scope and release details include PQC Client to Edge."
+  note: "Check the PQC Client to Edge setting for the hostname."
   sources:
     - url: "https://techdocs.akamai.com/property-mgr/docs/pqc-client-to-edge"
       title: "Post Quantum Cryptography (PQC) Client to Edge"
@@ -119,10 +119,6 @@ scopes:
 ---
 
 Akamai offers hybrid ML-KEM by default on TLS 1.3 edge deployments with PQC Client to Edge enabled. CPS certificates use classical RSA or ECDSA.
-
-## Official statements
-
-- [Post Quantum Cryptography &#40;PQC&#41; Client to Edge](<https://techdocs.akamai.com/property-mgr/docs/pqc-client-to-edge>) · read 2026-12-03
 
 ## Official statements
 

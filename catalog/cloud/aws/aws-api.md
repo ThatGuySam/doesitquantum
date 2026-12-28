@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: null
   algorithm: "Hybrid ECDH + ML-KEM"
-  note: "Earlier catalog scope and release details include 2025-04-07."
+  note: "AWS announced support for KMS, ACM and Secrets Manager on April 7, 2025."
   sources:
     - url: "https://aws.amazon.com/blogs/security/ml-kem-post-quantum-tls-now-supported-in-aws-kms-acm-and-secrets-manager/"
       title: "ML-KEM post-quantum TLS now supported in AWS KMS, ACM, and Secrets Manager | AWS Security Blog"
@@ -112,11 +112,6 @@ scopes:
 ---
 
 Supported AWS API endpoints negotiate hybrid ML-KEM with compatible clients. Coverage varies by service, region and FIPS endpoint. Session authentication is a separate question.
-
-## Official statements
-
-- [Accelerating the adoption of post-quantum cryptography &#124; Amazon Web Services](<https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/>) · 2026-12-02
-- [ML-KEM post-quantum TLS now supported in AWS KMS, ACM, and Secrets Manager &#124; Amazon Web Services](<https://aws.amazon.com/blogs/security/ml-kem-post-quantum-tls-now-supported-in-aws-kms-acm-and-secrets-manager/>) · 2025-04-07
 
 ## Official statements
 

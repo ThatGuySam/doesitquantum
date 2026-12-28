@@ -252,8 +252,3 @@ Deno 2.9.9’s built-in TLS client prefers X25519MLKEM768 by default with compat
 
 - [Deno 2.8.3 release notes](<https://github.com/denoland/deno/releases/tag/v2.8.3>) · 2026-06-11
 - [Web Platform APIs](<https://docs.deno.com/runtime/reference/web_platform_apis/>) · read 2026-12-03
-
-## Official statements
-
-- [Deno 2.8.3 release notes](<https://github.com/denoland/deno/releases/tag/v2.8.3>) · 2026-06-11
-- [Web Platform APIs](<https://docs.deno.com/runtime/reference/web_platform_apis/>) · read 2026-12-03

@@ -177,7 +177,3 @@ Cloudflare has migrated many internal connections to hybrid exchange, but the Wo
 ## Official statements
 
 - [PQC in Cloudflare products · Cloudflare SSL/TLS docs](<https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/>) · read 2026-12-03
-
-## Official statements
-
-- [PQC in Cloudflare products · Cloudflare SSL/TLS docs](<https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/>) · read 2026-12-03

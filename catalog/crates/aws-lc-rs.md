@@ -20,6 +20,8 @@ vendor: "aws"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
+  requires:
+    - api-call
   status: "pq-opt-in"
   since_version: "1.10.0"
   algorithm: "ML-KEM"
@@ -36,6 +38,8 @@ key_exchange:
       accessed: "2026-12-13"
       quote: "The APIs for ML-KEM, kbkdf and sskdf are now stable"
 signatures:
+  requires:
+    - api-call
   status: "pq-opt-in"
   since_version: "1.13.0"
   algorithm: "ML-DSA"

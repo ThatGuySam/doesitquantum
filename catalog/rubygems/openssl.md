@@ -36,6 +36,8 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "PQC algorithm ML-KEM (FIPS 203) is supported on OpenSSL 3.5 or later."
 signatures:
+  requires:
+    - api-call
   status: "pq-opt-in"
   since_version: "4.0.0"
   algorithm: "ML-DSA"

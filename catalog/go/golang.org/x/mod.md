@@ -5,11 +5,11 @@ description_source: null
 latest_known_version: v0.44.0
 latest_known_version_source: https://proxy.golang.org/golang.org/x/mod/@latest
 latest_known_version_checked: 2026-12-09
-status_changed: 2026-12-09
+status_changed: 2026-12-28
 applicability:
-  value: not-applicable
-  reason_code: build-time-only
-  reason: The module provides local Go module tooling and can verify signed notes from a caller-supplied checksum database.
+  value: applicable
+  reason_code: direct
+  reason: The sumdb/note package signs and verifies checkpoint notes.
 aliases: []
 registry: go/golang.org/x/mod
 id: golang.org/x/mod
@@ -26,14 +26,25 @@ key_exchange:
   note: ""
   sources: []
 signatures:
-  status: not-applicable
+  status: pq-opt-in
+  requires: [api-call]
   since_version: null
-  algorithm: null
-  note: ""
-  sources: []
-summary: The module provides local Go module tooling and can verify signed notes from a caller-supplied checksum database.
-last_verified: 2026-12-09
-confidence: unverified
+  algorithm: ML-DSA-44
+  note: Configure an ML-DSA-44 key for checkpoint cosignatures. Version v0.44.0 rejects checkpoints with extension lines. Check the keys a checksum service actually uses.
+  sources:
+    - url: https://raw.githubusercontent.com/golang/mod/v0.44.0/sumdb/note/note.go
+      title: Go x/mod v0.44.0 note verifier selection
+      published: null
+      accessed: 2026-12-28
+      quote: "verify, err := mldsa44Verify(name, key)"
+    - url: https://raw.githubusercontent.com/golang/mod/v0.44.0/sumdb/note/mldsa.go
+      title: Go x/mod v0.44.0 ML-DSA-44 build requirements
+      published: null
+      accessed: 2026-12-28
+      quote: "//go:build go1.27 && !fips140v1.0"
+summary: The sumdb/note package supports ML-DSA-44 checkpoint cosignatures with explicitly configured keys on Go 1.27 or later, except in fips140v1.0 builds.
+last_verified: 2026-12-28
+confidence: primary
 upstream_url: https://go.googlesource.com/mod
 dependencies:
   - target: go/golang.org/x/tools
@@ -43,4 +54,4 @@ dependencies:
     basis: declared
 ---
 
-The module provides local Go module tooling and can verify signed notes from a caller-supplied checksum database.
+The sumdb/note package supports ML-DSA-44 checkpoint cosignatures with explicitly configured keys on Go 1.27 or later, except in fips140v1.0 builds.

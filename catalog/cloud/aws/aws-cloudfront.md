@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: null
   algorithm: "X25519MLKEM768"
-  note: "Earlier catalog scope and release details include 2025-09-05."
+  note: "AWS announced viewer support on September 5, 2025."
   sources:
     - url: "https://aws.amazon.com/about-aws/whats-new/2025/09/amazon-cloudfront-TLS-policy-post-quantum-support/"
       title: "Amazon CloudFront launches TLS security policy with post-quantum support - AWS"

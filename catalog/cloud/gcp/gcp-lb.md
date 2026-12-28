@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: null
   algorithm: "X25519MLKEM768"
-  note: "Earlier catalog scope and release details include 2026-10."
+  note: "Hybrid key exchange has been enabled by default since October 2026."
   sources:
     - url: "https://docs.cloud.google.com/load-balancing/docs/post-quantum-tls"
       title: "Post-quantum TLS | Cloud Load Balancing | Google Cloud Documentation"

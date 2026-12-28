@@ -20,6 +20,8 @@ vendor: "snowflakedb"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
+  requires:
+    - setting
   status: pq-opt-in
   since_version: 5.3.0
   algorithm: X25519MLKEM768

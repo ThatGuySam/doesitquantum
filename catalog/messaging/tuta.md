@@ -22,7 +22,7 @@ key_exchange:
   status: pq-default
   since_version: null
   algorithm: TutaCrypt (X25519 + Kyber-1024)
-  note: Current clients automatically use TutaCrypt for new end-to-end encrypted mail between Tuta accounts. The dates refer to account rollout. Earlier mail can still use legacy keys. Earlier catalog scope and release details include March 2024 (new accounts) / March 2026 (all accounts).
+  note: Current clients automatically use TutaCrypt for new end-to-end encrypted mail between Tuta accounts. The dates refer to account rollout. Earlier mail can still use legacy keys. The rollout covered new accounts in March 2024 and all accounts in March 2026.
   sources:
     - url: https://tuta.com/blog/post-quantum-cryptography
       title: Tuta Offers Post Quantum Cryptography For Email

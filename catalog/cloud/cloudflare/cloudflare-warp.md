@@ -22,7 +22,7 @@ key_exchange:
   status: pq-default
   since_version: null
   algorithm: X25519MLKEM768
-  note: Earlier catalog scope and release details include MASQUE.
+  note: This applies to the MASQUE tunnel.
   sources:
     - url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-and-zero-trust/
       title: Post-quantum cryptography in Cloudflare One · Cloudflare SSL/TLS docs

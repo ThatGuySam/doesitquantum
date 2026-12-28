@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: null
   algorithm: "X25519MLKEM768"
-  note: "Earlier catalog scope and release details include 2026-10."
+  note: "The load balancer has enabled hybrid key exchange by default since October 2026 unless the policy is DEFERRED."
   sources:
     - url: "https://docs.cloud.google.com/load-balancing/docs/ssl-policies-concepts"
       title: "SSL policies overview | Cloud Load Balancing | Google Cloud Documentation"

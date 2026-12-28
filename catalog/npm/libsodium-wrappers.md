@@ -20,6 +20,8 @@ vendor: "jedisct1"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
+  requires:
+    - api-call
   status: "pq-opt-in"
   since_version: "0.8.3"
   algorithm: "ML-KEM-768 and X-Wing"

@@ -20,9 +20,9 @@ parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
   status: "pq-default"
-  since_version: "26 (on OS 26)"
+  since_version: null
   algorithm: "X25519MLKEM768"
-  note: "inherits from: network-framework >= 26 on the documented Apple OS releases."
+  note: "The Safari default is inferred from Apple's OS defaults and its Safari rollout announcement."
   sources:
     - url: "https://support.apple.com/en-us/122756"
       title: "Prepare your network for quantum-secure encryption in TLS - Apple Support"
@@ -50,7 +50,7 @@ signatures:
       published: null
       accessed: 2026-12-11
       quote: CryptoKit now also supports ML-DSA as a signature API.
-summary: Safari 26 on Apple OS 26 advertises hybrid ML-KEM TLS 1.3 key exchange by default. The server must support it. Check the OS version as well as Safari. Post-quantum TLS authentication remains unverified.
+summary: Apple names Safari in its rollout and documents hybrid TLS 1.3 by default on iOS 26, iPadOS 26, macOS Tahoe 26 and visionOS 26. Negotiation depends on the server. Post-quantum authentication remains unverified.
 last_verified: 2026-12-11
 confidence: "primary"
 statement_hosts:
@@ -106,7 +106,7 @@ scopes:
           - apple-platform-default
           - safari-rollout
         note: Apple lists Safari in the rollout and says these operating systems automatically advertise hybrid TLS 1.3 key exchange.
-        since_version: 26 on OS 26
+        since_version: null
         algorithm: X25519MLKEM768
     dependency_review:
       key_exchange: unreviewed
@@ -114,7 +114,7 @@ scopes:
     requirements: []
 ---
 
-Safari 26 on Apple OS 26 advertises hybrid ML-KEM TLS 1.3 key exchange by default. The server must support it. Check the OS version as well as Safari. Post-quantum TLS authentication remains unverified.
+Apple names Safari in its rollout and documents hybrid TLS 1.3 by default on iOS 26, iPadOS 26, macOS Tahoe 26 and visionOS 26. Negotiation depends on the server. Post-quantum authentication remains unverified.
 
 ## Official statements
 

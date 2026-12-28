@@ -19,6 +19,8 @@ vendor: "Akamai"
 parent: "akamai"
 uses_public_key_crypto: "yes"
 key_exchange:
+  requires:
+    - setting
   status: "pq-opt-in"
   since_version: "Post Quantum Cryptography to Origin"
   algorithm: "X25519MLKEM768"
@@ -98,10 +100,6 @@ scopes:
 ---
 
 Akamai can negotiate X25519MLKEM768 with an origin that offers it. The origin behavior and SNI must be enabled. Post-quantum origin authentication remains unverified.
-
-## Official statements
-
-- [Post Quantum Cryptography &#40;PQC&#41; to Origin](<https://techdocs.akamai.com/property-mgr/docs/pqc-origin>) · read 2026-12-03
 
 ## Official statements
 

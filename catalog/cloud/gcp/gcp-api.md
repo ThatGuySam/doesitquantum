@@ -118,7 +118,3 @@ Supported Google Cloud API endpoints negotiate X25519MLKEM768 with compatible TL
 ## Official statements
 
 - [Post-quantum cryptography &#40;PQC&#41; support &#124; Swift &#124; Google Cloud Documentation](<https://docs.cloud.google.com/swift/post-quantum-cryptography>) · read 2026-12-03
-
-## Official statements
-
-- [Post-quantum cryptography &#40;PQC&#41; support &#124; Swift &#124; Google Cloud Documentation](<https://docs.cloud.google.com/swift/post-quantum-cryptography>) · read 2026-12-03

@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: "27"
   algorithm: "X25519MLKEM768"
-  note: "17 and 21.0.13 use classical SunJSSE groups, 25.0.4 still prefers X25519, and 25.0.5 backports the hybrid default from 27. Earlier catalog scope and release details include 25.0.5 / 27."
+  note: "17 and 21.0.13 use classical SunJSSE groups, 25.0.4 still prefers X25519, and 25.0.5 backports the hybrid default from 27. The relevant releases are 25.0.5 and 27."
   sources:
     - url: "https://openjdk.org/jeps/527"
       title: "JEP 527: Post-Quantum Hybrid Key Exchange for TLS 1.3"

@@ -70,7 +70,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "ssl_sig_mldsa44, ssl_sig_mldsa65, ssl_sig_mldsa87,"
-summary: "Check NSS defaults separately from Firefox preferences."
+summary: "NSS added hybrid key exchange support in 3.105 and put it first in the default list in 3.118. Applications can change this order."
 last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: tls
@@ -184,4 +184,4 @@ dependencies:
     source: https://raw.githubusercontent.com/mozilla/nss/NSS_3_117_RTM/lib/ssl/sslsock.c
 ---
 
-Check NSS defaults separately from Firefox preferences.
+NSS added hybrid key exchange support in 3.105 and put it first in the default list in 3.118. Applications can change this order.

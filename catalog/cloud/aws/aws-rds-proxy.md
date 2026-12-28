@@ -122,7 +122,3 @@ RDS Proxy uses classical TLS key exchange and RSA or ECDSA certificates. A direc
 ## Official statements
 
 - [RDS Proxy concepts and terminology - Amazon Relational Database Service](<https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html>) · read 2026-12-03
-
-## Official statements
-
-- [RDS Proxy concepts and terminology - Amazon Relational Database Service](<https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html>) · read 2026-12-03

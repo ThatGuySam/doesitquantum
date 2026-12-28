@@ -7,6 +7,8 @@ vendor: Amazon Web Services
 parent: null
 uses_public_key_crypto: indirect
 key_exchange:
+  requires:
+    - setting
   status: pq-opt-in
   since_version: "2023.12"
   algorithm: X25519MLKEM768

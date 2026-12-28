@@ -5641,3 +5641,72 @@
 {"date":"2026-12-28","type":"corrected","ecosystem":"pypi","id":"sse-starlette","summary":"Record declared dependencies for v5.0.0.","recorded_at":"2026-12-28T11:31:41.209Z","source":"https://pypi.org/pypi/sse-starlette/5.0.0/json"}
 {"date":"2026-12-28","type":"corrected","ecosystem":"rubygems","id":"faraday-patron","summary":"Record declared dependencies for v3.0.0.","recorded_at":"2026-12-28T11:31:41.209Z","source":"https://rubygems.org/api/v2/rubygems/faraday-patron/versions/3.0.0.json"}
 {"date":"2026-12-28","type":"corrected","ecosystem":"rubygems","id":"mini_magick","summary":"Record declared dependencies for v5.4.2.","recorded_at":"2026-12-28T11:31:41.209Z","source":"https://rubygems.org/api/v2/rubygems/mini_magick/versions/5.4.2.json"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"crates","id":"hmac","summary":"Changed the inapplicability reason to symmetric-or-hash-only because the crate implements hash-based message authentication codes, and rewrote the summary to match."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"crates","id":"tower-service","summary":"Changed the inapplicability reason to types-or-data-only because the crate defines the Service trait only."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"crates","id":"webpki-roots","summary":"Changed the inapplicability reason to types-or-data-only because the crate distributes certificate trust anchors as data for caller-owned verification."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"tool","id":"libpq","summary":"Replaced the PostgreSQL 18 libpq TLS documentation with the PostgreSQL 19 page in the description, capability and dependency sources, and removed the duplicated PostgreSQL 18 citation."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"go","id":"golang.org/x/mod","summary":"The sumdb/note package supports ML-DSA-44 checkpoint cosignatures with explicitly configured keys on Go 1.27 or later, except in fips140v1.0 builds."}
+{"date":"2026-12-28","type":"status","ecosystem":"go","id":"golang.org/x/mod","summary":"The sumdb/note package supports ML-DSA-44 checkpoint cosignatures with explicitly configured keys on Go 1.27 or later, except in fips140v1.0 builds.","capability":"signatures","from":"not-applicable","to":"pq-opt-in"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"akamai-edge","summary":"Removed repeated copies of the same official statements. Clarified the scope of the key exchange note."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"akamai-origin","summary":"Removed repeated copies of the same official statements."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"aws-api","summary":"Removed repeated copies of the same official statements. Clarified the scope of the key exchange note."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"aws-cloudfront","summary":"Clarified the scope of the key exchange note."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"aws-rds-proxy","summary":"Removed repeated copies of the same official statements."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"aws-sdk","summary":"Removed repeated copies of the same official statements. Clarified the scope of the key exchange note."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"azure-front-door-origin","summary":"Removed repeated copies of the same official statements."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"azure-front-door","summary":"Clarified the scope of the key exchange note."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"cloudflare-d1","summary":"Removed repeated copies of the same official statements."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"cloudflare-keyless","summary":"Removed repeated copies of the same official statements."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"cloudflare-origin","summary":"Clarified the scope of the key exchange note."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"cloudflare-sdk-go","summary":"Clarified the scope of the key exchange note."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"cloudflare-warp","summary":"Clarified the scope of the key exchange note."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"digitalocean","summary":"Removed repeated copies of the same official statements."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"fastly","summary":"Clarified the scope of the key exchange note."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"gcp-api","summary":"Removed repeated copies of the same official statements."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"gcp-cdn","summary":"Clarified the scope of the key exchange note."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"gcp-lb","summary":"Clarified the scope of the key exchange note."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"gcp-origin","summary":"Removed repeated copies of the same official statements."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"gcp-sdk","summary":"Clarified the scope of the key exchange note."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"gcp-ssh","summary":"Removed repeated copies of the same official statements. Clarified the scope of the key exchange note."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"gcp-storage","summary":"Removed repeated copies of the same official statements."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"github-ssh","summary":"Clarified the scope of the key exchange note."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"go","id":"github.com/coreos/go-oidc/v3","summary":"Removed repeated copies of the same official statements."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"messaging","id":"tuta","summary":"Clarified the scope of the key exchange note."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"os","id":"ios","summary":"Removed repeated copies of the same official statements."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"os","id":"macos","summary":"Removed repeated copies of the same official statements."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"runtime","id":"deno","summary":"Removed repeated copies of the same official statements."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"runtime","id":"java","summary":"Clarified the scope of the key exchange note."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"runtime","id":"nodejs","summary":"Clarified the scope of the key exchange note."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"server","id":"traefik","summary":"Clarified the scope of the key exchange note."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"tool","id":"libressl","summary":"Removed repeated copies of the same official statements."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"tool","id":"network-framework","summary":"Removed repeated copies of the same official statements."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"vpn","id":"mullvad","summary":"Clarified the scope of the key exchange note."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"tool","id":"safari","summary":"Apple names Safari in its rollout and documents hybrid TLS 1.3 by default on iOS 26, iPadOS 26, macOS Tahoe 26 and visionOS 26. Negotiation depends on the server. Post-quantum authentication remains unverified."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"tool","id":"curl","summary":"Hybrid key exchange depends on the TLS backend and version in your build. Run curl -V to identify them."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"tool","id":"nss","summary":"NSS added hybrid key exchange support in 3.105 and put it first in the default list in 3.118. Applications can change this order."}
+{"date":"2026-12-28","type":"corrected","ecosystem":"go","id":"github.com/charmbracelet/ssh","summary":"Restore the v0.1.0 module identity and its six direct dependencies. The v0.4.3 manifest declares charm.land/ssh.","source":"https://proxy.golang.org/github.com/charmbracelet/ssh/@v/v0.1.0.mod"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"akamai-origin","summary":"Record opt-in requirements for key exchange (setting).","source":"https://techdocs.akamai.com/property-mgr/docs/pqc-origin"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"aws-aurora-pg","summary":"Record opt-in requirements for key exchange (setting, client-upgrade-config).","source":"https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"aws-rds-pg","summary":"Record opt-in requirements for key exchange (setting, client-upgrade-config).","source":"https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"cloudflare-origin","summary":"Record opt-in requirements for signatures (private-pki).","source":"https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"crates","id":"age","summary":"Record opt-in requirements for key exchange (api-call).","source":"https://github.com/str4d/rage/releases/tag/v0.13.0"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"crates","id":"hpke","summary":"Record opt-in requirements for key exchange (flag).","source":"https://raw.githubusercontent.com/rozbb/rust-hpke/master/README.md"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"crates","id":"ssh-key","summary":"Record opt-in requirements for signatures (flag).","source":"https://docs.rs/ssh-key/0.7.0/ssh_key/"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"crates","id":"tonic","summary":"Record opt-in requirements for key exchange (flag).","source":"https://docs.rs/crate/tonic/latest/source/Cargo.toml"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"npm","id":"libsodium-wrappers","summary":"Record opt-in requirements for key exchange (api-call).","source":"https://cdn.jsdelivr.net/npm/libsodium-wrappers@0.8.3/dist/modules/libsodium-wrappers.js"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"os","id":"rhel","summary":"Record opt-in requirements for signatures (private-pki).","source":"https://access.redhat.com/security/pqc/rhel"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"os","id":"windows-server","summary":"Record opt-in requirements for key exchange (setting).","source":"https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"pypi","id":"pycryptodome","summary":"Record opt-in requirements for key exchange (api-call) and signatures (api-call).","source":"https://raw.githubusercontent.com/Legrandin/pycryptodome/master/Changelog.rst"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"pypi","id":"snowflake-connector-python","summary":"Record opt-in requirements for key exchange (setting).","source":"https://docs.snowflake.com/en/developer-guide/python-connector/python-connector-connect"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"rubygems","id":"openssl","summary":"Record opt-in requirements for signatures (api-call).","source":"https://raw.githubusercontent.com/ruby/openssl/v4.0.0/test/openssl/test_pkey.rb"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"server","id":"haproxy","summary":"Record opt-in requirements for key exchange (setting).","source":"https://www.haproxy.com/blog/how-to-enable-post-quantum-cryptography-and-tls-termination-with-haproxy"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"server","id":"tomcat","summary":"Record opt-in requirements for signatures (setting).","source":"https://tomcat.apache.org/tomcat-11.0-doc/changelog.html"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"tool","id":"boringssl","summary":"Record opt-in requirements for signatures (api-call).","source":"https://raw.githubusercontent.com/google/boringssl/main/include/openssl/mldsa.h"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"tool","id":"gnupg","summary":"Record opt-in requirements for key exchange (flag).","source":"https://raw.githubusercontent.com/gpg/gnupg/master/NEWS"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"tool","id":"schannel","summary":"Record opt-in requirements for key exchange (setting).","source":"https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"os","id":"windows","summary":"Record opt-in requirements for key exchange (setting).","source":"https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"crates","id":"sequoia-openpgp","summary":"Record opt-in requirements for key exchange (api-call).","source":"https://docs.rs/crate/sequoia-openpgp/2.4.0/source/NEWS"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"server","id":"iis","summary":"Record opt-in requirements for key exchange (setting).","source":"https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"crates","id":"aws-lc-rs","summary":"Record opt-in requirements for key exchange (api-call) and signatures (api-call).","source":"https://github.com/aws/aws-lc-rs/releases/tag/v1.12.0"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"os","id":"amazon-linux","summary":"Record opt-in requirements for key exchange (setting).","source":"https://docs.aws.amazon.com/linux/al2023/ug/crypto-policies-pq.html"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"cloud","id":"azure-sdk","summary":"Record opt-in requirements for key exchange (setting).","source":"https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/asp-net-kestrel-and-schannel-ga-with-tls-1-3-post-quantum-cryptography/4536649"}

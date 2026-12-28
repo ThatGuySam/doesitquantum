@@ -2,9 +2,9 @@
 schema_version: 3
 description: Package ssh wraps the crypto/ssh package with a higher-level API for building SSH servers.
 description_source: https://pkg.go.dev/github.com/charmbracelet/ssh
-latest_known_version: v0.4.3
-latest_known_version_source: https://proxy.golang.org/github.com/charmbracelet/ssh/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version: v0.1.0
+latest_known_version_source: https://proxy.golang.org/github.com/charmbracelet/ssh/@v/v0.1.0.mod
+latest_known_version_checked: 2026-12-21
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -41,9 +41,40 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Easy SSH servers in Golang"
-summary: "Check golang.org/x/crypto/ssh for the effective algorithms."
+summary: "The last stable tag under github.com/charmbracelet/ssh is v0.1.0. The v0.4 releases declare charm.land/ssh. Check the linked golang.org/x/crypto/ssh build."
 last_verified: "2026-12-03"
 confidence: "primary"
+dependencies:
+  - target: go/github.com/anmitsu/go-shlex
+    constraint: v0.0.0-20200514113438-38f4b401e2be
+    usage: runtime
+    source: https://proxy.golang.org/github.com/charmbracelet/ssh/@v/v0.1.0.mod
+    basis: declared
+  - target: go/github.com/charmbracelet/x/conpty
+    constraint: v0.1.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/charmbracelet/ssh/@v/v0.1.0.mod
+    basis: declared
+  - target: go/github.com/charmbracelet/x/termios
+    constraint: v0.1.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/charmbracelet/ssh/@v/v0.1.0.mod
+    basis: declared
+  - target: go/github.com/creack/pty
+    constraint: v1.1.21
+    usage: runtime
+    source: https://proxy.golang.org/github.com/charmbracelet/ssh/@v/v0.1.0.mod
+    basis: declared
+  - target: go/golang.org/x/crypto
+    constraint: v0.37.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/charmbracelet/ssh/@v/v0.1.0.mod
+    basis: declared
+  - target: go/golang.org/x/sys
+    constraint: v0.32.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/charmbracelet/ssh/@v/v0.1.0.mod
+    basis: declared
 headline_scope: ssh
 scope_sources:
   - url: https://github.com/charmbracelet/ssh
@@ -65,11 +96,11 @@ scope_sources:
     published: null
     accessed: '2026-12-03'
   - id: registry-2
-    url: https://proxy.golang.org/github.com/charmbracelet/ssh/@v/v0.4.3.mod
-    title: github.com/charmbracelet/ssh v0.4.3 registry dependency declaration
-    quote: golang.org/x/crypto v0.54.0
+    url: https://proxy.golang.org/github.com/charmbracelet/ssh/@v/v0.1.0.mod
+    title: github.com/charmbracelet/ssh v0.1.0 registry dependency declaration
+    quote: golang.org/x/crypto v0.37.0
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-21'
 scopes:
   - id: ssh
     label: Go wrapper SSH listener
@@ -114,7 +145,7 @@ scopes:
         capability: key_exchange
         group: crypto
         target: go/golang.org/x/crypto
-        version_constraint: v0.54.0
+        version_constraint: v0.37.0
         applies_when: Check golang.org/x/crypto/ssh for the effective algorithms.
         feature: SSH exchange implementation from the module
         source_refs:
@@ -123,7 +154,7 @@ scopes:
         selection: selected
         evaluation:
           status: unresolved
-          note: The v0.4.3 registry record declares this package. Check the installed version and selected configuration for the named operation.
+          note: The v0.1.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
-Check golang.org/x/crypto/ssh for the effective algorithms.
+The last stable tag under github.com/charmbracelet/ssh is v0.1.0. The v0.4 releases declare charm.land/ssh. Check the linked golang.org/x/crypto/ssh build.

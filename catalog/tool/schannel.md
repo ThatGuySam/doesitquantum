@@ -19,6 +19,8 @@ vendor: "Microsoft"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
+  requires:
+    - setting
   status: pq-opt-in
   since_version: null
   algorithm: X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, ML-KEM-512, ML-KEM-768, ML-KEM-1024

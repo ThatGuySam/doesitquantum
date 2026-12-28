@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: null
   algorithm: "Hybrid ML-KEM"
-  note: "Earlier catalog scope and release details include Go 1.24."
+  note: "Go 1.24 introduced the hybrid preference in the default TLS configuration."
   sources:
     - url: "https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html"
       title: "Enabling hybrid post-quantum TLS - AWS SDKs and Tools"
@@ -115,10 +115,6 @@ scopes:
 ---
 
 AWS SDKs can offer hybrid ML-KEM by default on supported runtimes. The language runtime and service endpoint determine the result. This does not establish post-quantum authentication.
-
-## Official statements
-
-- [Enabling hybrid post-quantum TLS - AWS SDKs and Tools](<https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html>) · read 2026-12-03
 
 ## Official statements
 

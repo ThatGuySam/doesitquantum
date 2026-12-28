@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: null
   algorithm: "X25519MLKEM768"
-  note: "Earlier catalog scope and release details include Automatic key exchange (2026-09-08 announcement)."
+  note: "Cloudflare described the Automatic key exchange setting on September 8, 2026."
   sources:
     - url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/"
       title: "Post-quantum between Cloudflare and origin servers · Cloudflare SSL/TLS docs"
@@ -30,6 +30,8 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "Cloudflare prefers post-quantum key agreement."
 signatures:
+  requires:
+    - private-pki
   status: "pq-opt-in"
   since_version: "2026-06-17"
   algorithm: "ML-DSA"

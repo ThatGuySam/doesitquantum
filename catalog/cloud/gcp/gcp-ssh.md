@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: null
   algorithm: "mlkem768x25519-sha256"
-  note: "Earlier catalog scope and release details include guest OpenSSH 10.0."
+  note: "The default depends on the VM running OpenSSH 10.0 or later."
   sources:
     - url: "https://docs.cloud.google.com/compute/docs/connect/ssh-best-practices/post-quantum-ssh"
       title: "Best practices for using post-quantum SSH | Compute Engine | Google Cloud Documentation"
@@ -133,10 +133,6 @@ scopes:
 ---
 
 Compute Engine guests using OpenSSH 10.0 prefer hybrid key exchange with compatible clients. Host key signatures remain classical.
-
-## Official statements
-
-- [Best practices for using post-quantum SSH &#124; Compute Engine &#124; Google Cloud Documentation](<https://docs.cloud.google.com/compute/docs/connect/ssh-best-practices/post-quantum-ssh>) · read 2026-12-03
 
 ## Official statements
 

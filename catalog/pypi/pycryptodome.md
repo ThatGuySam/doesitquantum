@@ -20,6 +20,8 @@ vendor: "Legrandin"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
+  requires:
+    - api-call
   status: "pq-opt-in"
   since_version: "4.2.0"
   algorithm: "ML-KEM and X-Wing"
@@ -36,6 +38,8 @@ key_exchange:
       accessed: "2026-12-15"
       quote: "the hybrid KEMs MLKEM768-P256\n  and MLKEM1024-P384 (HPKE KEM IDs 0x0050 and 0x0051), **provisional**"
 signatures:
+  requires:
+    - api-call
   status: "pq-opt-in"
   since_version: "4.1.0"
   algorithm: "ML-DSA and SLH-DSA"

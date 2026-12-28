@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: null
   algorithm: "SecP256r1MLKEM768 / X25519MLKEM768"
-  note: "The Standard policy prefers a mutually supported hybrid group. Earlier catalog scope and release details include Standard (public announcement 2026-11-06)."
+  note: "The Standard policy prefers a mutually supported hybrid group. Microsoft announced the Standard policy on November 6, 2026."
   sources:
     - url: "https://learn.microsoft.com/en-us/azure/frontdoor/tls-key-exchange-policy"
       title: "TLS Key Exchange Policy - Azure Front Door | Microsoft Learn"

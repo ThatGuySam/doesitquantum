@@ -22,7 +22,7 @@ key_exchange:
   status: "pq-default"
   since_version: "2024.1 (Linux)"
   algorithm: "WireGuard + ML-KEM and HQC (earlier releases used Classic McEliece)"
-  note: "The official apps negotiate a post-quantum preshared key with a Mullvad relay and mix it into the WireGuard handshake by default. An explicit Off setting disables it. Earlier catalog scope and release details include Linux 2024.1 / macOS 2024.5 / Windows 2025.2 / Android 2025.8 / iOS app 2025.9."
+  note: "The official apps negotiate a post-quantum preshared key with a Mullvad relay and mix it into the WireGuard handshake by default. An explicit Off setting disables it. App versions vary by platform (Linux 2024.1, macOS 2024.5, Windows 2025.2, Android 2025.8 and iOS 2025.9)."
   sources:
     - url: "https://mullvad.net/en/blog/mullvad-review-of-2025"
       title: "Mullvad Review of 2025"

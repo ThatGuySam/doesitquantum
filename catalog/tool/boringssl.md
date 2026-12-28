@@ -40,6 +40,8 @@ key_exchange:
       accessed: "2026-12-03"
       quote: "kDefaultSupportedGroupIds[] = { SSL_GROUP_X25519_MLKEM768,"
 signatures:
+  requires:
+    - api-call
   status: pq-opt-in
   since_version: null
   algorithm: ML-DSA

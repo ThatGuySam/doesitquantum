@@ -8,8 +8,8 @@ latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-09
 applicability:
   value: not-applicable
-  reason_code: no-network-no-public-key
-  reason: The documented scope is local or type-only and supplies no indication of network requests.
+  reason_code: symmetric-or-hash-only
+  reason: The crate implements hash-based message authentication codes.
 aliases: []
 registry: crates/hmac
 id: hmac
@@ -31,7 +31,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: The documented scope is local or type-only and supplies no indication of network requests.
+summary: The crate implements hash-based message authentication codes.
 last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/RustCrypto/MACs
@@ -74,4 +74,4 @@ dependencies:
     phase: build
 ---
 
-The documented scope is local or type-only and supplies no indication of network requests.
+The crate implements hash-based message authentication codes.
