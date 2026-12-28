@@ -2,9 +2,9 @@
 schema_version: 3
 description: Package smithy provides the core components for a Smithy SDK.
 description_source: https://pkg.go.dev/github.com/aws/smithy-go
-latest_known_version: v1.32.1
+latest_known_version: v1.33.0
 latest_known_version_source: https://proxy.golang.org/github.com/aws/smithy-go/@latest
-latest_known_version_checked: 2026-12-24
+latest_known_version_checked: 2026-12-28
 status_changed: 2026-12-09
 applicability:
   value: applicable
@@ -32,22 +32,22 @@ signatures:
   note: ""
   sources: []
 summary: Core Smithy SDK runtime including the HTTP transport middleware used by AWS SDK clients (net/http, crypto/tls).
-last_verified: 2026-12-26
+last_verified: 2026-12-28
 confidence: unverified
 upstream_url: https://github.com/aws/smithy-go
 dependencies: []
 scope_sources:
   - id: latest-release
     url: https://proxy.golang.org/github.com/aws/smithy-go/@latest
-    title: Smithy Go v1.32.1 on the Go module proxy
+    title: Smithy Go v1.33.0 on the Go module proxy
     published: null
-    accessed: 2026-12-26
-    quote: '"Version":"v1.32.1"'
+    accessed: 2026-12-28
+    quote: '"Version":"v1.33.0"'
   - id: trace-provider-1
-    url: https://raw.githubusercontent.com/aws/smithy-go/v1.32.1/transport/http/client.go
+    url: https://raw.githubusercontent.com/aws/smithy-go/v1.33.0/transport/http/client.go
     title: go/github.com/aws/smithy-go · upstream transport selection
     published: null
-    accessed: 2026-12-26
+    accessed: 2026-12-28
     quote: resp, err := client.Do(builtRequest)
 scopes:
   - id: catalog-assessment

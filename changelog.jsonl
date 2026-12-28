@@ -5581,3 +5581,4 @@
 {"date":"2026-12-27","type":"corrected","ecosystem":"pypi","id":"pycryptodome","summary":"Record declared dependencies for v4.8.1.","recorded_at":"2026-12-27T11:28:29.367Z","source":"https://pypi.org/pypi/pycryptodome/4.8.1/json"}
 {"date":"2026-12-27","type":"corrected","ecosystem":"pypi","id":"sse-starlette","summary":"Record declared dependencies for v4.0.4.","recorded_at":"2026-12-27T11:28:29.367Z","source":"https://pypi.org/pypi/sse-starlette/4.0.4/json"}
 {"date":"2026-12-27","type":"corrected","ecosystem":"pypi","id":"typer","summary":"Record declared dependencies for v0.30.1.","recorded_at":"2026-12-27T11:28:29.367Z","source":"https://pypi.org/pypi/typer/0.30.1/json"}
+{"date":"2026-12-28","type":"corrected","ecosystem":"go","id":"github.com/aws/smithy-go","summary":"Update Smithy Go to v1.33.0 and verify its HTTP client call.","source":"https://proxy.golang.org/github.com/aws/smithy-go/@latest"}
