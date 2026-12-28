@@ -98,7 +98,7 @@ dependencies:
     basis: declared
     phase: runtime
   - target: crates/walkdir
-    constraint: ^2.3.2
+    constraint: ^3
     usage: possible
     source: https://index.crates.io/3/s/syn
     basis: declared

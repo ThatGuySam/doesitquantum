@@ -36,10 +36,15 @@ last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/lostisland/faraday-patron
 dependencies:
-  - target: rubygems/patron
-    constraint: ">= 0.4.2"
+  - target: rubygems/faraday
+    constraint: ~> 2.0
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/faraday-patron/versions/2.0.2.json
+    source: https://rubygems.org/api/v2/rubygems/faraday-patron/versions/3.0.0.json
+    basis: declared
+  - target: rubygems/patron
+    constraint: ~> 1.3
+    usage: runtime
+    source: https://rubygems.org/api/v2/rubygems/faraday-patron/versions/3.0.0.json
     basis: declared
 scope_sources:
   - id: trace-provider-1

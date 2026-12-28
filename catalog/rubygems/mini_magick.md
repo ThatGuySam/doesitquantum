@@ -39,7 +39,7 @@ dependencies:
   - target: rubygems/logger
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/mini_magick/versions/5.4.1.json
+    source: https://rubygems.org/api/v2/rubygems/mini_magick/versions/5.4.2.json
     basis: declared
   - target: rubygems/net-http
     constraint: MiniMagick 5.4.1 Image.open with an HTTPS URL through Ruby OpenURI and Net::HTTP

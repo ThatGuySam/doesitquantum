@@ -71,7 +71,7 @@ dependencies:
     usage: possible
     source: https://index.crates.io/fl/at/flate2
     basis: declared
-    phase: runtime
+    phase: both
   - target: crates/quickcheck
     constraint: ^1.0
     usage: possible
@@ -84,6 +84,12 @@ dependencies:
     source: https://index.crates.io/fl/at/flate2
     basis: declared
     phase: build
+  - target: crates/sirocco
+    constraint: ^0.4.3
+    usage: possible
+    source: https://index.crates.io/fl/at/flate2
+    basis: declared
+    phase: runtime
   - target: crates/zlib-rs
     constraint: ^0.6.7
     usage: possible

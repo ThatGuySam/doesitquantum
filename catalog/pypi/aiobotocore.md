@@ -119,62 +119,62 @@ dependencies:
   - target: pypi/aiohttp
     constraint: <4.0.0,>=3.14.0
     usage: runtime
-    source: https://pypi.org/pypi/aiobotocore/3.10.0/json
+    source: https://pypi.org/pypi/aiobotocore/3.11.0/json
     basis: declared
   - target: pypi/aioitertools
     constraint: <1.0.0,>=0.5.1
     usage: runtime
-    source: https://pypi.org/pypi/aiobotocore/3.10.0/json
+    source: https://pypi.org/pypi/aiobotocore/3.11.0/json
     basis: declared
   - target: pypi/anyio
     constraint: <5,>=4.11.0; extra == "httpx"
     usage: possible
-    source: https://pypi.org/pypi/aiobotocore/3.10.0/json
+    source: https://pypi.org/pypi/aiobotocore/3.11.0/json
     basis: declared
   - target: pypi/anyio
     constraint: <5,>=4.11.0; extra == "httpx2"
     usage: possible
-    source: https://pypi.org/pypi/aiobotocore/3.10.0/json
+    source: https://pypi.org/pypi/aiobotocore/3.11.0/json
     basis: declared
   - target: pypi/botocore
-    constraint: <1.43.118,>=1.43.115
+    constraint: <1.44.24,>=1.44.21
     usage: runtime
-    source: https://pypi.org/pypi/aiobotocore/3.10.0/json
+    source: https://pypi.org/pypi/aiobotocore/3.11.0/json
     basis: declared
   - target: pypi/httpx
     constraint: <0.29,>=0.25.1; extra == "httpx"
     usage: possible
-    source: https://pypi.org/pypi/aiobotocore/3.10.0/json
+    source: https://pypi.org/pypi/aiobotocore/3.11.0/json
     basis: declared
   - target: pypi/httpx2
     constraint: <3.0.0,>=2.0; extra == "httpx2"
     usage: possible
-    source: https://pypi.org/pypi/aiobotocore/3.10.0/json
+    source: https://pypi.org/pypi/aiobotocore/3.11.0/json
     basis: declared
   - target: pypi/jmespath
     constraint: <2.0.0,>=0.7.1
     usage: runtime
-    source: https://pypi.org/pypi/aiobotocore/3.10.0/json
+    source: https://pypi.org/pypi/aiobotocore/3.11.0/json
     basis: declared
   - target: pypi/multidict
     constraint: <8.0.0,>=6.0.0
     usage: runtime
-    source: https://pypi.org/pypi/aiobotocore/3.10.0/json
+    source: https://pypi.org/pypi/aiobotocore/3.11.0/json
     basis: declared
   - target: pypi/python-dateutil
     constraint: <3.0.0,>=2.1
     usage: runtime
-    source: https://pypi.org/pypi/aiobotocore/3.10.0/json
+    source: https://pypi.org/pypi/aiobotocore/3.11.0/json
     basis: declared
   - target: pypi/typing-extensions
     constraint: <5.0.0,>=4.14.0; python_version < "3.11"
     usage: runtime
-    source: https://pypi.org/pypi/aiobotocore/3.10.0/json
+    source: https://pypi.org/pypi/aiobotocore/3.11.0/json
     basis: declared
   - target: pypi/wrapt
     constraint: <3.0.0,>=1.10.10
     usage: runtime
-    source: https://pypi.org/pypi/aiobotocore/3.10.0/json
+    source: https://pypi.org/pypi/aiobotocore/3.11.0/json
     basis: declared
 ---
 

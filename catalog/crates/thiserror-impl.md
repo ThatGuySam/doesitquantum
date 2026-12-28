@@ -31,6 +31,12 @@ dependencies:
     source: https://index.crates.io/th/is/thiserror-impl
     basis: declared
     phase: runtime
+  - target: crates/unicode-ident
+    constraint: ^1
+    usage: runtime
+    source: https://index.crates.io/th/is/thiserror-impl
+    basis: declared
+    phase: runtime
 id: "thiserror-impl"
 name: "thiserror-impl"
 kind: "package"
