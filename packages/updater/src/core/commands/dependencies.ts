@@ -3,7 +3,7 @@ import { calendarDate, type Entry } from "../../../../../scripts/schema"
 import { HttpClient } from "../http"
 import { packageCoordinate } from "../map"
 import { sameValue } from "../patch"
-import { homebrewDependencies, homebrewFormula, isHomebrewFormulaEvidence } from "../sources/homebrew"
+import { homebrewDependencies, homebrewFormula } from "../sources/homebrew"
 import { registryDependencies } from "../sources/registries"
 import { compareText, type Evidence, type RunDeps, type RunInput, type RunResult, type SetChange } from "../types"
 
@@ -11,6 +11,12 @@ import { compareText, type Evidence, type RunDeps, type RunInput, type RunResult
 // package archive. Only the registry metadata endpoint owns its old rows.
 function registryDeclaration(previous: string, current: string) {
   if (previous === current) return true
+  // npm metadata has used both literal and encoded scope separators.
+  // The endpoint pattern below still excludes tarballs and unrelated documents.
+  if (current.startsWith("https://registry.npmjs.org/%40")) {
+    previous = previous.replace(/^https:\/\/registry\.npmjs\.org\/(?:@|%40)([\w.-]+)(?:\/|%2[fF])/,
+      "https://registry.npmjs.org/%40$1%2F")
+  }
   // The sparse index has one URL for all versions. Older exports used
   // the version-specific crates.io API for the same package.
   if (current.startsWith("https://index.crates.io/")) {
@@ -25,6 +31,38 @@ function registryDeclaration(previous: string, current: string) {
   ]
   const parent = (url: string) => url.slice(0, url.replace(/\/json$/, "").lastIndexOf("/"))
   return patterns.some((pattern) => pattern.test(current) && pattern.test(previous) && parent(previous) === parent(current))
+}
+
+function refreshDeclarations(previous: DirectDependency[], declared: DirectDependency[], source: string) {
+  const retained: DirectDependency[] = []
+  const replaced: DirectDependency[] = []
+  for (const edge of previous) {
+    // Omitted basis means declared. A formula, like a registry endpoint, owns only its own rows.
+    if ((edge.basis ?? "declared") === "declared" && registryDeclaration(edge.source, source)) replaced.push(edge)
+    else retained.push(edge)
+  }
+  const prior = Map.groupBy(replaced, (edge) => edge.target)
+  const incoming = Map.groupBy(declared, (edge) => edge.target)
+  for (const edge of declared) {
+    const candidates = prior.get(edge.target) ?? []
+    const exact = candidates.filter((row) => row.constraint === edge.constraint)
+    // Carry a reviewed role across a changed constraint only for a one-to-one match.
+    const next = incoming.get(edge.target) ?? []
+    const review = exact[0] ?? (candidates.length === 1 && next.length === 1 ? candidates[0] : undefined)
+    const ambiguous = !review && candidates.some((row) =>
+      (row.relationship || row.scope) && !next.some((item) => item.constraint === row.constraint))
+    if (ambiguous || exact.some((row) => row.relationship !== review?.relationship || row.scope !== review?.scope ||
+      (!edge.phase && row.phase !== review?.phase))) {
+      throw new Error(`Conflicting dependency annotations for ${edge.target}`)
+    }
+    // The latest declaration owns its URL, usage and any explicit phase.
+    retained.push({ ...edge,
+      ...(!edge.phase && exact[0]?.phase && { phase: exact[0].phase }),
+      ...(review?.relationship && { relationship: review.relationship }),
+      ...(review?.scope && { scope: review.scope }),
+    })
+  }
+  return retained.sort((a, b) => compareText(a.target, b.target) || compareText(a.constraint, b.constraint))
 }
 
 export function dependencyTarget(entry: Entry, key: string) {
@@ -49,17 +87,7 @@ export async function updateDependencies(input: RunInput<{ ecosystem?: string }>
   const results = await Promise.all(batch.map(async ({ key, entry, path, target }) => {
     const skipped = (reason: string) => ({ key, reason })
     function propose(declared: DirectDependency[], version: string, method: string, source: Evidence) {
-      const retained = (entry.dependencies ?? []).filter((edge) =>
-        (edge.basis && edge.basis !== "declared") ||
-        (target.kind === "homebrew" && !isHomebrewFormulaEvidence(edge.source)) ||
-        (target.kind === "registry" && !registryDeclaration(edge.source, source.url)))
-      const phases = new Map((entry.dependencies ?? []).flatMap((edge) => edge.phase && edge.basis === "declared" &&
-        edge.source !== source.url && !retained.includes(edge) ? [[`${edge.target} ${edge.constraint}`, edge] as const] : []))
-      const reviewed = new Map((entry.dependencies ?? []).filter((edge) => edge.relationship && !retained.includes(edge))
-        .map(({ target, relationship, scope }) => [target, { relationship, scope }]))
-      const dependencies = [...retained, ...declared.map((edge) =>
-        phases.get(`${edge.target} ${edge.constraint}`) ?? { ...edge, ...reviewed.get(edge.target) })].sort((a, b) =>
-        compareText(a.target, b.target) || compareText(a.constraint, b.constraint))
+      const dependencies = refreshDeclarations(entry.dependencies ?? [], declared, source.url)
       if (sameValue(dependencies, entry.dependencies)) return { success: true, skipped: skipped("same dependencies") }
       const expect: SetChange["expect"] = { dependencies: entry.dependencies ?? null }
       if (target.kind === "registry") {
@@ -81,7 +109,13 @@ export async function updateDependencies(input: RunInput<{ ecosystem?: string }>
       if ("error" in result) return { error: result.error }
       return propose(result.value, target.version, `${target.ecosystem}-declared-dependencies`, result.evidence)
     } catch (error) {
-      return { skipped: skipped(error instanceof Error ? error.message : String(error)) }
+      const message = error instanceof Error ? error.message : String(error)
+      // This mapped package has a release, but its containing module does not identify its dependencies.
+      if (target.kind === "registry" && target.ecosystem === "go" && target.name === "golang.org/x/crypto/ssh") {
+        return { skipped: skipped(message) }
+      }
+      // HTTP failures already have their own receipts. Local failures have no remote URL or status.
+      return { error: { host: "local", url: path, status: null, message: `${key}: ${message}` } }
     }
   }))
   return {

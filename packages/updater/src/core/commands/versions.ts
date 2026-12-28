@@ -13,18 +13,30 @@ const METHODS: Record<PackageEcosystem, string> = {
   rubygems: "rubygems-gem-json", go: "go-proxy-latest",
 }
 
+function newerCheck(entry: Entry, date: string) {
+  return entry.latest_known_version_checked && entry.latest_known_version_checked > date
+    ? "newer version check already recorded" : undefined
+}
+
 export function versionChange(item: CatalogInput, version: string, date: string, method: string, evidence: Evidence, normalize = (value: string) => value): SetChange | string {
   const { entry, key, path } = item
+  const newer = newerCheck(entry, date)
+  if (newer) return newer
   const current = entry.latest_known_version ?? null
   const checked = entry.latest_known_version_checked ?? null
   const order = current === null ? 1 : compareVersions(normalize(version), normalize(current))
-  if (order === null) return "incomparable version"
+  if (order === null || !Number.isFinite(order)) return "incomparable version"
   if (order < 0) return "downgrade"
   const expect = { latest_known_version: current, latest_known_version_checked: checked,
+    ...(isPackageEcosystem(entry.ecosystem) && { registry: entry.registry ?? null }),
     latest_known_version_source: entry.latest_known_version_source ?? null }
   if (order === 0) {
+    // Numeric comparison ignores prerelease suffixes and build identifiers.
+    if (current === null || normalize(current) !== normalize(version)) return "incomparable version"
     if (checked && Date.parse(date) - Date.parse(checked) <= THIRTY_DAYS) return "same version"
-    return { op: "set", key, path, expect, fields: { latest_known_version_checked: date }, method, evidence: [evidence] }
+    const fields = { latest_known_version_checked: date,
+      ...(evidence.url !== entry.latest_known_version_source && { latest_known_version_source: evidence.url }) }
+    return { op: "set", key, path, expect, fields, method, evidence: [evidence] }
   }
   const changelog: ChangelogNote = { type: "corrected", summary: `Record ${/^\d/.test(version) ? `v${version}` : version}.` }
   return {
@@ -54,6 +66,8 @@ export async function updateVersions(input: RunInput<{ ecosystem?: string }>, de
   }).sort((a, b) => compareText(a.item.key, b.item.key))
   const batch = entries.slice(0, input.limit ?? entries.length)
   const results = await Promise.all(batch.map(async ({ item, target }) => {
+    const newer = newerCheck(item.entry, input.date)
+    if (newer) return { skipped: { key: item.key, reason: newer }, errors: [] }
     try {
       const { observation, errors } = target.kind === "registry"
         ? { observation: await registryLatest[target.ecosystem](client, target.name), errors: [] }
@@ -72,7 +86,8 @@ export async function updateVersions(input: RunInput<{ ecosystem?: string }>, de
         ? { success: true, skipped: { key: item.key, reason: result }, errors }
         : { success: true, change: result, errors }
     } catch (error) {
-      return { skipped: { key: item.key, reason: error instanceof Error ? error.message : String(error) }, errors: [] }
+      const message = error instanceof Error ? error.message : String(error)
+      return { errors: [{ host: "local", url: item.path, status: null, message: `${item.key}: ${message}` }] }
     }
   }))
   return {
