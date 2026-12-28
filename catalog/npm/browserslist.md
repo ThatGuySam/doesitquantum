@@ -26,9 +26,9 @@ key_exchange:
   algorithm: null
   note: Ordinary browser target resolution uses local data. The CLI still handles the explicit update option.
   sources:
-    - url: https://raw.githubusercontent.com/browserslist/browserslist/4.29.6/cli.js
-      title: browserslist 4.29.6 network behavior
-      accessed: 2026-12-10
+    - url: https://raw.githubusercontent.com/browserslist/browserslist/4.30.0/cli.js
+      title: browserslist 4.30.0 network behavior
+      accessed: 2026-12-28
       published: null
       quote: updateDb(function (str) {
     - url: https://github.com/browserslist/browserslist
@@ -43,7 +43,7 @@ signatures:
   note: Public-key authentication for this path has not been assessed.
   sources: []
 summary: For development, the deprecated update-db option delegates registry lookups to update-browserslist-db.
-last_verified: 2026-12-11
+last_verified: 2026-12-28
 confidence: primary
 upstream_url: https://github.com/browserslist/browserslist
 dependencies:
@@ -70,7 +70,7 @@ dependencies:
   - target: npm/update-browserslist-db
     constraint: ^1.4.0
     usage: runtime
-    source: https://raw.githubusercontent.com/browserslist/browserslist/4.29.6/cli.js
+    source: https://raw.githubusercontent.com/browserslist/browserslist/4.30.0/cli.js
     basis: declared
     phase: build
   - target: npm/update-browserslist-db
@@ -80,10 +80,10 @@ dependencies:
     basis: declared
 scope_sources:
   - id: trace-provider-1
-    url: https://raw.githubusercontent.com/browserslist/browserslist/4.29.6/cli.js
-    title: Browserslist 4.29.6 CLI registry refresh
+    url: https://raw.githubusercontent.com/browserslist/browserslist/4.30.0/cli.js
+    title: Browserslist 4.30.0 CLI registry refresh
     published: null
-    accessed: 2026-12-10
+    accessed: 2026-12-28
     quote: require('update-browserslist-db')
 scopes:
   - id: catalog-assessment
@@ -131,7 +131,7 @@ scopes:
         capability: key_exchange
         group: transport
         target: npm/update-browserslist-db
-        version_constraint: Browserslist 4.29.6 explicit --update-db
+        version_constraint: Browserslist 4.30.0 explicit --update-db
         applies_when: The user explicitly runs the deprecated Browserslist --update-db command on a project that uses npm and an HTTPS registry.
         feature: Browserslist CLI database refresh
         source_refs:
@@ -145,7 +145,7 @@ scopes:
         capability: signatures
         group: transport
         target: npm/update-browserslist-db
-        version_constraint: Browserslist 4.29.6 explicit --update-db
+        version_constraint: Browserslist 4.30.0 explicit --update-db
         applies_when: The user explicitly runs the deprecated Browserslist --update-db command on a project that uses npm and an HTTPS registry.
         feature: Browserslist CLI database refresh
         source_refs:
