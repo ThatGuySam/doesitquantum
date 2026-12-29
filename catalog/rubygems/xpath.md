@@ -24,16 +24,32 @@ key_exchange:
   since_version: null
   algorithm: null
   note: ""
-  sources: []
+  sources:
+    - url: https://raw.githubusercontent.com/teamcapybara/xpath/3.2.0/lib/xpath/renderer.rb
+      title: teamcapybara/xpath 3.2.0 renderer.rb
+      published: null
+      accessed: 2026-12-29
+      quote: |-
+        def css(current, selector)
+              paths = Nokogiri::CSS.xpath_for(selector).map do |xpath_selector|
+                "#{current}#{xpath_selector}"
 signatures:
   status: not-applicable
   since_version: null
   algorithm: null
   note: ""
-  sources: []
-summary: Ruby DSL generating XPath expressions.
+  sources:
+    - url: https://raw.githubusercontent.com/teamcapybara/xpath/3.2.0/lib/xpath/renderer.rb
+      title: teamcapybara/xpath 3.2.0 renderer.rb
+      published: null
+      accessed: 2026-12-29
+      quote: |-
+        def css(current, selector)
+              paths = Nokogiri::CSS.xpath_for(selector).map do |xpath_selector|
+                "#{current}#{xpath_selector}"
+summary: XPath converts CSS selectors into XPath expressions with Nokogiri. A Nokogiri source build is a separate installation step.
 last_verified: 2026-12-09
-confidence: unverified
+confidence: primary
 upstream_url: https://github.com/teamcapybara/xpath
 dependencies:
   - target: rubygems/nokogiri
@@ -41,6 +57,8 @@ dependencies:
     usage: runtime
     source: https://rubygems.org/api/v2/rubygems/xpath/versions/3.2.0.json
     basis: declared
+    relationship: context
+    scope: The selector renderer calls Nokogiri::CSS.xpath_for to generate XPath expressions locally.
 ---
 
-Ruby DSL generating XPath expressions.
+XPath converts CSS selectors into XPath expressions with Nokogiri. A Nokogiri source build is a separate installation step.

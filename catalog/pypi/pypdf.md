@@ -5,11 +5,12 @@ description_source: https://pypi.org/pypi/pypdf/json
 latest_known_version: 7.4.2
 latest_known_version_source: https://pypi.org/pypi/pypdf/json
 latest_known_version_checked: 2026-12-19
-status_changed: 2026-12-09
+status_changed: 2026-12-29
 applicability:
-  value: not-applicable
-  reason_code: no-network-no-public-key
-  reason: The package processes PDF documents locally and supports password-based encryption.
+  value: applicable
+  reason_code: dependency
+  phase: build
+  reason: Selected tests fetch PDF fixtures over HTTPS and the pre-commit configuration names remote repositories.
 aliases: []
 registry: pypi/pypdf
 id: pypdf
@@ -18,22 +19,94 @@ kind: package
 ecosystem: pypi
 vendor: null
 parent: null
-uses_public_key_crypto: no
+uses_public_key_crypto: indirect
 key_exchange:
   status: not-applicable
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: Any TLS key exchange on this path depends on the Python HTTPS client or the tool that retrieves development hooks.
+  sources:
+    - url: https://raw.githubusercontent.com/py-pdf/pypdf/7.4.2/pyproject.toml
+      title: py-pdf/pypdf 7.4.2 pyproject.toml
+      published: null
+      accessed: 2026-12-29
+      quote: addopts = "--disable-socket"
+    - url: https://raw.githubusercontent.com/py-pdf/pypdf/7.4.2/pyproject.toml
+      title: py-pdf/pypdf 7.4.2 pyproject.toml
+      published: null
+      accessed: 2026-12-29
+      quote: '"enable_socket: Tests which need to download files"'
+    - url: https://raw.githubusercontent.com/py-pdf/pypdf/7.4.2/tests/__init__.py
+      title: py-pdf/pypdf 7.4.2 __init__.py
+      published: null
+      accessed: 2026-12-29
+      quote: "with urllib.request.urlopen(request, timeout=_DOWNLOAD_TIMEOUT) as response:  # noqa: S310"
+    - url: https://raw.githubusercontent.com/py-pdf/pypdf/7.4.2/tests/test_reader.py
+      title: py-pdf/pypdf 7.4.2 test_reader.py
+      published: null
+      accessed: 2026-12-29
+      quote: |-
+        @pytest.mark.enable_socket
+        def test_read_utf8_text_strings():
+    - url: https://raw.githubusercontent.com/py-pdf/pypdf/7.4.2/tests/test_reader.py
+      title: py-pdf/pypdf 7.4.2 test_reader.py
+      published: null
+      accessed: 2026-12-29
+      quote: |-
+        "https://raw.githubusercontent.com/pdf-association/pdf20examples/"
+                "c20f2c17bfcc4baab7cfe62e70fae64caf14d5fa/pdf20-utf8-test.pdf"
+            )
+            reader = PdfReader(BytesIO(get_data_from_url(url=url, name="pdf20-utf8-test.pdf")))
+    - url: https://raw.githubusercontent.com/py-pdf/pypdf/7.4.2/.pre-commit-config.yaml
+      title: py-pdf/pypdf 7.4.2 .pre-commit-config.yaml
+      published: null
+      accessed: 2026-12-29
+      quote: "-   repo: https://github.com/pre-commit/pre-commit-hooks"
 signatures:
   status: not-applicable
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
-summary: The package processes PDF documents locally and supports password-based encryption.
+  note: Server authentication on this path depends on the Python HTTPS client or the tool that retrieves development hooks.
+  sources:
+    - url: https://raw.githubusercontent.com/py-pdf/pypdf/7.4.2/pyproject.toml
+      title: py-pdf/pypdf 7.4.2 pyproject.toml
+      published: null
+      accessed: 2026-12-29
+      quote: addopts = "--disable-socket"
+    - url: https://raw.githubusercontent.com/py-pdf/pypdf/7.4.2/pyproject.toml
+      title: py-pdf/pypdf 7.4.2 pyproject.toml
+      published: null
+      accessed: 2026-12-29
+      quote: '"enable_socket: Tests which need to download files"'
+    - url: https://raw.githubusercontent.com/py-pdf/pypdf/7.4.2/tests/__init__.py
+      title: py-pdf/pypdf 7.4.2 __init__.py
+      published: null
+      accessed: 2026-12-29
+      quote: "with urllib.request.urlopen(request, timeout=_DOWNLOAD_TIMEOUT) as response:  # noqa: S310"
+    - url: https://raw.githubusercontent.com/py-pdf/pypdf/7.4.2/tests/test_reader.py
+      title: py-pdf/pypdf 7.4.2 test_reader.py
+      published: null
+      accessed: 2026-12-29
+      quote: |-
+        @pytest.mark.enable_socket
+        def test_read_utf8_text_strings():
+    - url: https://raw.githubusercontent.com/py-pdf/pypdf/7.4.2/tests/test_reader.py
+      title: py-pdf/pypdf 7.4.2 test_reader.py
+      published: null
+      accessed: 2026-12-29
+      quote: |-
+        "https://raw.githubusercontent.com/pdf-association/pdf20examples/"
+                "c20f2c17bfcc4baab7cfe62e70fae64caf14d5fa/pdf20-utf8-test.pdf"
+            )
+            reader = PdfReader(BytesIO(get_data_from_url(url=url, name="pdf20-utf8-test.pdf")))
+    - url: https://raw.githubusercontent.com/py-pdf/pypdf/7.4.2/.pre-commit-config.yaml
+      title: py-pdf/pypdf 7.4.2 .pre-commit-config.yaml
+      published: null
+      accessed: 2026-12-29
+      quote: "-   repo: https://github.com/pre-commit/pre-commit-hooks"
+summary: pypdf processes local PDFs. Tests marked for network access can fetch missing samples over HTTPS through Python’s URL library. Development hooks also reference remote repositories.
 last_verified: 2026-12-09
-confidence: unverified
+confidence: primary
 upstream_url: https://github.com/py-pdf/pypdf
 dependencies:
   - target: pypi/arabic-reshaper
@@ -174,4 +247,4 @@ dependencies:
     phase: build
 ---
 
-The package processes PDF documents locally and supports password-based encryption.
+pypdf processes local PDFs. Tests marked for network access can fetch missing samples over HTTPS through Python’s URL library. Development hooks also reference remote repositories.

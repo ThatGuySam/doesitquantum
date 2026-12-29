@@ -24,16 +24,26 @@ key_exchange:
   since_version: null
   algorithm: null
   note: ""
-  sources: []
+  sources:
+    - url: https://raw.githubusercontent.com/rubocop/rubocop-rails/v2.38.0/lib/rubocop-rails.rb
+      title: rubocop/rubocop-rails v2.38.0 rubocop-rails.rb
+      published: null
+      accessed: 2026-12-29
+      quote: require 'active_support/inflector'
 signatures:
   status: not-applicable
   since_version: null
   algorithm: null
   note: ""
-  sources: []
-summary: RuboCop lint cops for Rails; dev tooling.
+  sources:
+    - url: https://raw.githubusercontent.com/rubocop/rubocop-rails/v2.38.0/lib/rubocop-rails.rb
+      title: rubocop/rubocop-rails v2.38.0 rubocop-rails.rb
+      published: null
+      accessed: 2026-12-29
+      quote: require 'active_support/inflector'
+summary: RuboCop Rails loads Active Support’s inflector for Rails lint rules. This dependency serves local source analysis.
 last_verified: 2026-12-09
-confidence: unverified
+confidence: primary
 upstream_url: https://github.com/rubocop/rubocop-rails/
 dependencies:
   - target: rubygems/activesupport
@@ -41,6 +51,8 @@ dependencies:
     usage: runtime
     source: https://rubygems.org/api/v2/rubygems/rubocop-rails/versions/2.38.0.json
     basis: declared
+    relationship: context
+    scope: Rails lint rules import active_support/inflector to transform names during source analysis.
   - target: rubygems/lint_roller
     constraint: ~> 1.1
     usage: runtime
@@ -63,4 +75,4 @@ dependencies:
     basis: declared
 ---
 
-RuboCop lint cops for Rails; dev tooling.
+RuboCop Rails loads Active Support’s inflector for Rails lint rules. This dependency serves local source analysis.

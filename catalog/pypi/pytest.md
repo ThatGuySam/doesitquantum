@@ -5,11 +5,12 @@ description_source: https://pypi.org/pypi/pytest/json
 latest_known_version: 9.2.0
 latest_known_version_source: https://pypi.org/pypi/pytest/json
 latest_known_version_checked: 2026-12-04
-status_changed: 2026-12-04
+status_changed: 2026-12-29
 applicability:
-  value: not-applicable
-  reason_code: no-network-no-public-key
-  reason: The package discovers and executes user-supplied test code.
+  value: applicable
+  reason_code: dependency
+  phase: build
+  reason: The update-plugin-list development task queries PyPI through a cached HTTP session.
 aliases: []
 registry: pypi/pytest
 dependencies:
@@ -132,12 +133,12 @@ kind: "package"
 ecosystem: "pypi"
 vendor: "pytest-dev"
 parent: null
-uses_public_key_crypto: "no"
+uses_public_key_crypto: indirect
 key_exchange:
   status: not-applicable
   since_version: null
   algorithm: null
-  note: ""
+  note: Any TLS key exchange on this path depends on the HTTP session used by the plugin-list task.
   sources:
     - url: https://pypi.org/pypi/pytest/json
       title: PyPI publisher metadata for pytest
@@ -149,11 +150,27 @@ key_exchange:
       published: null
       accessed: 2026-12-10
       quote: "pytest: simple powerful testing with Python"
+    - url: https://raw.githubusercontent.com/pytest-dev/pytest/9.2.0/scripts/update-plugin-list.py
+      title: pytest-dev/pytest 9.2.0 update-plugin-list.py
+      published: null
+      accessed: 2026-12-29
+      quote: response = session.get(f"https://pypi.org/pypi/{name}/json")
+    - url: https://raw.githubusercontent.com/pytest-dev/pytest/9.2.0/tox.ini
+      title: pytest-dev/pytest 9.2.0 tox.ini
+      published: null
+      accessed: 2026-12-29
+      quote: |-
+        requests
+            tabulate[widechars]
+            tqdm
+            requests-cache
+            platformdirs
+        commands = python scripts/update-plugin-list.py {posargs}
 signatures:
   status: not-applicable
   since_version: null
   algorithm: null
-  note: ""
+  note: Server authentication on this path depends on the HTTP session used by the plugin-list task.
   sources:
     - url: https://pypi.org/pypi/pytest/json
       title: PyPI publisher metadata for pytest
@@ -165,9 +182,25 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: "pytest: simple powerful testing with Python"
-summary: "No public-key cryptography in the package’s documented role."
+    - url: https://raw.githubusercontent.com/pytest-dev/pytest/9.2.0/scripts/update-plugin-list.py
+      title: pytest-dev/pytest 9.2.0 update-plugin-list.py
+      published: null
+      accessed: 2026-12-29
+      quote: response = session.get(f"https://pypi.org/pypi/{name}/json")
+    - url: https://raw.githubusercontent.com/pytest-dev/pytest/9.2.0/tox.ini
+      title: pytest-dev/pytest 9.2.0 tox.ini
+      published: null
+      accessed: 2026-12-29
+      quote: |-
+        requests
+            tabulate[widechars]
+            tqdm
+            requests-cache
+            platformdirs
+        commands = python scripts/update-plugin-list.py {posargs}
+summary: Pytest’s development task for updating the plugin list queries PyPI over HTTPS through requests-cache. Ordinary test discovery does not run that task.
 last_verified: 2026-12-10
 confidence: "primary"
 ---
 
-No public-key cryptography in the package’s documented role.
+Pytest’s development task for updating the plugin list queries PyPI over HTTPS through requests-cache. Ordinary test discovery does not run that task.
