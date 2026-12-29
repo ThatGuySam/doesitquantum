@@ -46,6 +46,8 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/gorm.io/driver/sqlite/@v/v1.6.0.mod
     basis: declared
+    relationship: context
+    scope: The dialect initializes a GORM connection pool with the sqlite3 driver unless the caller supplies a driver or pool.
 ---
 
 Local SQLite driver; no network and no public-key use.

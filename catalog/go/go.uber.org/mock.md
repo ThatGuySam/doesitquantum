@@ -46,11 +46,15 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/go.uber.org/mock/@v/v0.6.0.mod
     basis: declared
+    relationship: context
+    scope: Mockgen reads the module path from a go.mod file.
   - target: go/golang.org/x/tools
     constraint: v0.36.0
     usage: runtime
     source: https://proxy.golang.org/go.uber.org/mock/@v/v0.6.0.mod
     basis: declared
+    relationship: context
+    scope: Mockgen reads package metadata and export data and formats imports in generated Go files.
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

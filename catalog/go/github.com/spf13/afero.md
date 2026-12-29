@@ -41,6 +41,8 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/github.com/spf13/afero/@v/v1.16.1.mod
     basis: declared
+    relationship: context
+    scope: Afero removes accents from text with Unicode normalization and rune transforms.
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

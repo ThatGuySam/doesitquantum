@@ -61,6 +61,8 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/k8s.io/kube-openapi/@v/v0.0.0-20261124193638-7c5f465a2be7.mod
     basis: declared
+    relationship: context
+    scope: The handlers parse OpenAPI v2 and v3 documents supplied as bytes. The conversion command reads standard input.
   - target: go/github.com/google/go-cmp
     constraint: v0.7.0
     usage: runtime
@@ -101,6 +103,8 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/k8s.io/kube-openapi/@v/v0.0.0-20261124193638-7c5f465a2be7.mod
     basis: declared
+    relationship: context
+    scope: The generator tests load Go packages for test fixtures.
   - target: go/golang.org/x/tools/go/packages/packagestest
     constraint: v0.1.1-deprecated
     usage: runtime

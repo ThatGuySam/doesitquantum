@@ -28,6 +28,8 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/go.opentelemetry.io/otel/trace/@v/v1.48.0.mod
     basis: declared
+    relationship: context
+    scope: The trace API records span attributes, status codes and exception metadata.
 id: "go.opentelemetry.io/otel/trace"
 name: "go.opentelemetry.io/otel/trace"
 kind: "package"

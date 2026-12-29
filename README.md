@@ -21,6 +21,8 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-29 | [github.com/smartystreets/goconvey](catalog/go/github.com/smartystreets/goconvey.md) | Signatures | ➖ → ❓ | The web UI uses plain HTTP on loopback by default. The separate asset refresh script uses curl with… |
+| 2026-12-29 | [github.com/smartystreets/goconvey](catalog/go/github.com/smartystreets/goconvey.md) | Key exchange | ➖ → ❓ | The web UI uses plain HTTP on loopback by default. The separate asset refresh script uses curl with… |
 | 2026-12-29 | [Traefik](catalog/server/traefik.md) | Signatures | ❓ → 🔶 | Traefik offers hybrid key exchange by default. TLS 1.3 server signing with ML-DSA requires a certif… |
 | 2026-12-29 | [Electron application runtime](catalog/tool/electron.md) | Signatures | ❓ → 🔶 | Electron’s Chromium client accepts ML-DSA server authentication with a suitable credential and trus… |
 | 2026-12-29 | [Electron application runtime](catalog/tool/electron.md) | Key exchange | ❓ → ✅ | Electron 45.8.2 uses Chromium 156’s default hybrid key share for net.fetch and renderer web fetch. |
@@ -34,8 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-28 | [asyncssh](catalog/pypi/asyncssh.md) | Key exchange | 🔶 → ✅ | AsyncSSH 2.24.0 and later offer hybrid ML-KEM by default with standard PyCA wheels. A compatible SS… |
 | 2026-12-28 | [Cloudflare Tunnel &#40;cloudflared&#41;](catalog/cloud/cloudflare/cloudflare-tunnel.md) | Signatures | ❌ → 🔶 | Cloudflared 2026.12.2 adds beta ML-DSA-44 endpoint authentication with --pq on each replica. Trust … |
 | 2026-12-28 | [golang.org/x/mod](catalog/go/golang.org/x/mod.md) | Signatures | ➖ → 🔶 | The sumdb/note package supports ML-DSA-44 checkpoint cosignatures with explicitly configured keys o… |
-| 2026-12-26 | [drb](catalog/rubygems/drb.md) | Signatures | ❓ → 🔶 | DRb documents how to configure an ML-DSA certificate and private key. |
-| 2026-12-22 | [jwt](catalog/rubygems/jwt.md) | Signatures | ❌ → 🔶 | JWT 3.5.0 adds optional ML-DSA signing and verification with OpenSSL 3.5&#43; and the openssl gem 3.0&#43;. |
 
 <!-- END GENERATED: recent -->
 
@@ -204,6 +204,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [ubuntu &#40;Docker image&#41;](catalog/docker-images/ubuntu.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [github.com/google/gnostic-models](catalog/go/github.com/google/gnostic-models.md) | 🟠 | 🟠 | 🟠 | The compiler can load remote files. Key exchange and certif… |
 | [LangChain Core](catalog/pypi/langchain-core.md) | 🟠 | 🟠 | 🟠 | Graph rendering can call a remote API. Key exchange and cer… |
+| [github.com/smartystreets/goconvey](catalog/go/github.com/smartystreets/goconvey.md) | ❓ | ❓ | ❓ | The web UI uses plain HTTP on loopback by default. The sepa… |
 | [buildpack-deps &#40;Docker image&#41;](catalog/docker-images/buildpack-deps.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [k8s.io/streaming](catalog/go/k8s.io/streaming.md) | 🟠 | 🟠 | 🟠 | The SPDY transport accepts Go TLS settings. Key exchange an… |
 | [SecretStorage](catalog/pypi/secretstorage.md) | 🟠 | 🟠 | 🟠 | SecretStorage documents encrypted sessions by default. The … |
@@ -395,7 +396,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Windows Web Services for Devices &#40;WSDAPI&#41;](catalog/tool/windows-wsd.md) | ❓ | ❓ | ❓ | This trace covers WSD over HTTPS through WinHTTP when secur… |
 | [Akamai delivery](catalog/cloud/akamai.md) | 🟡 | [See products](docs/catalog/cloud.md) | [See products](docs/catalog/cloud.md) | Partly · 1 of 2 products post-quantum by default |
 | [AWS](catalog/cloud/aws.md) | 🟡 | [See products](docs/catalog/cloud.md) | [See products](docs/catalog/cloud.md) | Partly · 5 of 21 products post-quantum by default |
-| [Microsoft Azure](catalog/cloud/azure.md) | 🟡 | [See products](docs/catalog/cloud.md) | [See products](docs/catalog/cloud.md) | Partly · 1 of 16 products post-quantum by default |
 
 <!-- END GENERATED: infrastructure -->
 

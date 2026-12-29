@@ -46,6 +46,8 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/github.com/kr/pretty/@v/v0.3.1.mod
     basis: declared
+    relationship: context
+    scope: The formatter uses fmtsort to order map entries before printing them.
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

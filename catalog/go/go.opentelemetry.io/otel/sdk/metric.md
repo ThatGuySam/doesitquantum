@@ -61,6 +61,8 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/go.opentelemetry.io/otel/sdk/metric/@v/v1.48.0.mod
     basis: declared
+    relationship: context
+    scope: The SDK reports errors and obtains a meter for its own instrumentation. The caller supplies the exporter.
   - target: go/go.opentelemetry.io/otel/metric
     constraint: v1.48.0
     usage: runtime
@@ -76,6 +78,8 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/go.opentelemetry.io/otel/sdk/metric/@v/v1.48.0.mod
     basis: declared
+    relationship: context
+    scope: The reader uses SDK resource metadata. The caller supplies a separate exporter.
   - target: go/go.opentelemetry.io/otel/trace
     constraint: v1.48.0
     usage: runtime

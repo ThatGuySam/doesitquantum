@@ -46,6 +46,8 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/github.com/subosito/gotenv/@v/v1.6.0.mod
     basis: declared
+    relationship: context
+    scope: The parser decodes Unicode text using the byte order mark in the input.
 ---
 
 The package parses local dotenv files and loads environment variables.

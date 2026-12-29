@@ -46,6 +46,8 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/go.opentelemetry.io/otel/metric/@v/v1.48.0.mod
     basis: declared
+    relationship: context
+    scope: The metric API builds local sets of instrumentation attributes.
 ---
 
 Metrics API interfaces only.

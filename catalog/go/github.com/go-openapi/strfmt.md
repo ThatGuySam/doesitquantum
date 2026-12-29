@@ -66,11 +66,15 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.29.0.mod
     basis: declared
+    relationship: context
+    scope: The host validator converts domain names to ASCII with IDNA.
   - target: go/golang.org/x/text
     constraint: v0.45.0
     usage: runtime
     source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.29.0.mod
     basis: declared
+    relationship: context
+    scope: The currency validator parses ISO currency codes.
 ---
 
 String format types and validation; pure computation.

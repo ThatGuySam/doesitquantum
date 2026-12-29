@@ -46,6 +46,8 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/github.com/swaggo/gin-swagger/@v/v1.6.1.mod
     basis: declared
+    relationship: context
+    scope: The wrapper returns a Gin handler for an existing HTTP request.
   - target: go/github.com/stretchr/testify
     constraint: v1.8.3
     usage: runtime
@@ -56,16 +58,22 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/github.com/swaggo/gin-swagger/@v/v1.6.1.mod
     basis: declared
+    relationship: context
+    scope: The examples and tests supply the embedded asset handler. The wrapper accepts a handler from its caller.
   - target: go/github.com/swaggo/swag
     constraint: v1.8.12
     usage: runtime
     source: https://proxy.golang.org/github.com/swaggo/gin-swagger/@v/v1.6.1.mod
     basis: declared
+    relationship: context
+    scope: The handler reads the registered document by instance name.
   - target: go/golang.org/x/net
     constraint: v0.38.0
     usage: runtime
     source: https://proxy.golang.org/github.com/swaggo/gin-swagger/@v/v1.6.1.mod
     basis: declared
+    relationship: context
+    scope: The wrapper hands asset requests to the WebDAV handler supplied by the application.
 ---
 
 Gin handler that serves generated Swagger UI files; opens no connections.

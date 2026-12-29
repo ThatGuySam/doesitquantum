@@ -46,6 +46,8 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/go.opentelemetry.io/collector/component/@v/v1.73.0.mod
     basis: declared
+    relationship: context
+    scope: Telemetry settings store resource attributes in a pcommon.Resource value.
   - target: go/go.opentelemetry.io/otel/metric
     constraint: v1.48.0
     usage: runtime

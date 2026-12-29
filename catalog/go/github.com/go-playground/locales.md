@@ -41,6 +41,8 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/github.com/go-playground/locales/@v/v0.14.2.mod
     basis: declared
+    relationship: context
+    scope: The locale generator decodes CLDR data from the local data/core directory.
 ---
 
 The package provides local language and locale data.

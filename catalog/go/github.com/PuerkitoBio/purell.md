@@ -41,11 +41,15 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/github.com/!puerkito!bio/purell/@v/v1.2.2.mod
     basis: declared
+    relationship: context
+    scope: Purell converts host names to ASCII with the IDNA package.
   - target: go/golang.org/x/text
     constraint: v0.13.0
     usage: runtime
     source: https://proxy.golang.org/github.com/!puerkito!bio/purell/@v/v1.2.2.mod
     basis: declared
+    relationship: context
+    scope: Purell folds character widths and normalizes the host name before IDNA conversion.
 ---
 
 The package normalizes URLs as text.

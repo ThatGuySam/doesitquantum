@@ -23,6 +23,8 @@ dependencies:
     usage: runtime
     source: https://proxy.golang.org/github.com/awnumar/memguard/@v/v0.23.0.mod
     basis: declared
+    relationship: context
+    scope: Memguard uses secretbox for symmetric encryption and BLAKE2b for hashing data in memory.
   - target: go/golang.org/x/sys
     constraint: v0.35.0
     usage: runtime
