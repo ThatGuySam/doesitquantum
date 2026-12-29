@@ -21,6 +21,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-29 | [Traefik](catalog/server/traefik.md) | Signatures | ❓ → 🔶 | Traefik offers hybrid key exchange by default. TLS 1.3 server signing with ML-DSA requires a certif… |
 | 2026-12-29 | [Electron application runtime](catalog/tool/electron.md) | Signatures | ❓ → 🔶 | Electron’s Chromium client accepts ML-DSA server authentication with a suitable credential and trus… |
 | 2026-12-29 | [Electron application runtime](catalog/tool/electron.md) | Key exchange | ❓ → ✅ | Electron 45.8.2 uses Chromium 156’s default hybrid key share for net.fetch and renderer web fetch. |
 | 2026-12-29 | [Bun](catalog/runtime/bun.md) | Signatures | ❓ → 🔶 | Bun 1.5.0 fetch enables ML-DSA verification with a compatible server credential and trusted private… |
@@ -35,7 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-28 | [golang.org/x/mod](catalog/go/golang.org/x/mod.md) | Signatures | ➖ → 🔶 | The sumdb/note package supports ML-DSA-44 checkpoint cosignatures with explicitly configured keys o… |
 | 2026-12-26 | [drb](catalog/rubygems/drb.md) | Signatures | ❓ → 🔶 | DRb documents how to configure an ML-DSA certificate and private key. |
 | 2026-12-22 | [jwt](catalog/rubygems/jwt.md) | Signatures | ❌ → 🔶 | JWT 3.5.0 adds optional ML-DSA signing and verification with OpenSSL 3.5&#43; and the openssl gem 3.0&#43;. |
-| 2026-12-13 | [Chromium browser networking](catalog/tool/chromium.md) | Signatures | ❓ → 🔶 | Chromium 159 accepts ML-DSA signature schemes from servers; use needs a privately installed trust a… |
 
 <!-- END GENERATED: recent -->
 

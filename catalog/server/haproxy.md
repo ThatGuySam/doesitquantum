@@ -75,6 +75,72 @@ scope_sources:
     quote: This works because both versions ship with AWS-LC as their cryptographic library
     published: null
     accessed: '2026-12-03'
+  - id: ha-opt
+    url: https://raw.githubusercontent.com/haproxy/haproxy/v3.5.0/doc/configuration.txt
+    title: haproxy v3.5.0 configuration.txt
+    published: null
+    accessed: '2026-12-29'
+    quote: "ssl-default-server-curves <curves>\n  This setting is only available when support for OpenSSL was built in."
+  - id: ha-connect
+    url: https://raw.githubusercontent.com/haproxy/haproxy/v3.5.0/src/cfgparse-ssl.c
+    title: haproxy v3.5.0 cfgparse-ssl.c
+    published: null
+    accessed: '2026-12-29'
+    quote: 'target = (args[0][12] == ''b'') ? &global_ssl.listen_default_curves : &global_ssl.connect_default_curves;'
+  - id: ha-curves
+    url: https://raw.githubusercontent.com/haproxy/haproxy/v3.5.0/src/ssl_sock.c
+    title: haproxy v3.5.0 ssl_sock.c
+    published: null
+    accessed: '2026-12-29'
+    quote: "conf_curves =  srv->ssl_ctx.curves;\n\tif (conf_curves) {\n\t\tif (!SSL_CTX_set1_curves_list(ctx, conf_curves)) {"
+  - id: ha-parse
+    url: https://raw.githubusercontent.com/haproxy/haproxy/v3.5.0/src/cfgparse-ssl.c
+    title: haproxy v3.5.0 cfgparse-ssl.c
+    published: null
+    accessed: '2026-12-29'
+    quote: '{ CFG_GLOBAL, "ssl-default-server-curves", ssl_parse_global_curves },'
+  - id: ha-nooverride
+    url: https://raw.githubusercontent.com/haproxy/haproxy/v3.5.0/src/cfgparse-ssl.c
+    title: haproxy v3.5.0 cfgparse-ssl.c
+    published: null
+    accessed: '2026-12-29'
+    quote: "if (global_ssl.connect_default_curves && !s->ssl_ctx.curves) {\n\t\ts->ssl_ctx.curves = strdup(global_ssl.connect_default_curves);"
+  - id: os-alias
+    url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/include/openssl/ssl.h.in
+    title: openssl openssl-3.5.0 ssl.h.in
+    published: null
+    accessed: '2026-12-29'
+    quote: '# define SSL_CTX_set1_curves_list      SSL_CTX_set1_groups_list'
+  - id: os-groups
+    url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/doc/man3/SSL_CTX_set1_curves.pod
+    title: openssl openssl-3.5.0 SSL_CTX_set1_curves.pod
+    published: null
+    accessed: '2026-12-29'
+    quote: "SSL_CTX_set1_groups_list() sets the supported groups for B<ctx> to\nstring I<list>."
+  - id: os-hybrid
+    url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/doc/man3/SSL_CTX_set1_curves.pod
+    title: openssl openssl-3.5.0 SSL_CTX_set1_curves.pod
+    published: null
+    accessed: '2026-12-29'
+    quote: "OpenSSL 3.5 also introduces support for three I<hybrid> ECDH PQ key exchange\nTLS groups: B<X25519MLKEM768>"
+  - id: os-client
+    url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/doc/man3/SSL_CTX_set1_curves.pod
+    title: openssl openssl-3.5.0 SSL_CTX_set1_curves.pod
+    published: null
+    accessed: '2026-12-29'
+    quote: "For a TLS 1.3 client, all the groups in the string I<list> are added to the\nsupported groups extension of a C<ClientHello>"
+  - id: os-share
+    url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/doc/man3/SSL_CTX_set1_curves.pod
+    title: openssl openssl-3.5.0 SSL_CTX_set1_curves.pod
+    published: null
+    accessed: '2026-12-29'
+    quote: "If no C<*> is used anywhere in the list,\na single key share for the leftmost valid group is sent."
+  - id: ha-build
+    url: https://raw.githubusercontent.com/haproxy/haproxy/v3.5.0/INSTALL
+    title: haproxy v3.5.0 INSTALL
+    published: null
+    accessed: '2026-12-29'
+    quote: "HAProxy currently\nsupports the OpenSSL library, and is known to build and work with branches\n1.1.1, and 3.0 to 4.1."
 scopes:
   - id: tls
     label: HAProxy frontend TLS with hybrid curves
@@ -143,6 +209,77 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: backend-openssl35
+    label: HAProxy 3.5.0 TLS backend with OpenSSL 3.5.0
+    operation: tls
+    plane: data
+    applies_when: HAProxy 3.5.0 built against OpenSSL 3.5.0 connects to a TLS 1.3 backend over TCP with the default provider and no per-server group override.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - ha-opt
+      - ha-connect
+      - ha-curves
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-opt-in
+        algorithm: X25519MLKEM768
+        since_version: null
+        basis: primary
+        note: Set ssl-default-server-curves X25519MLKEM768 to offer only this hybrid group to the backend. A full key exchange needs a backend that supports it.
+        source_refs:
+          - ha-opt
+          - ha-parse
+          - ha-connect
+          - ha-nooverride
+          - ha-curves
+          - os-alias
+          - os-groups
+          - os-hybrid
+          - os-client
+          - os-share
+    dependency_review:
+      key_exchange:
+        status: complete
+        note: HAProxy passes the configured server group list to the OpenSSL client context. This scope assesses an explicit setting and leaves the unconfigured default open.
+        source_refs:
+          - ha-build
+          - ha-nooverride
+          - ha-curves
+          - os-alias
+          - os-hybrid
+          - os-client
+      signatures: unreviewed
+    requirements:
+      - id: tls-groups
+        role: client
+        group: tls
+        target: tool/openssl
+        version_constraint: 3.5.0
+        capability: key_exchange
+        applies_when: HAProxy 3.5.0 built against OpenSSL 3.5.0 connects to a TLS 1.3 backend over TCP with the default provider and no per-server group override.
+        feature: TLS key exchange
+        selection: selected
+        source_refs:
+          - ha-build
+          - ha-nooverride
+          - ha-curves
+          - os-alias
+          - os-hybrid
+          - os-client
+        evaluation:
+          status: setup
+          note: HAProxy passes the configured server group list to the OpenSSL client context. This scope assesses an explicit setting and leaves the unconfigured default open.
+          bound_version: 3.5.0
+          source_refs:
+            - ha-build
+            - ha-nooverride
+            - ha-curves
+            - os-alias
+            - os-hybrid
+            - os-client
 ---
 
 Verify the package flavor and both frontend and backend TLS settings.
