@@ -188,6 +188,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [authlib](catalog/pypi/authlib.md) | ❌ | ❌ | ❌ | Authlib’s bundled JOSE algorithms include RSA-OAEP for JWE … |
 | [Azure Identity](catalog/pypi/azure-identity.md) | 🟠 | 🟠 | 🟠 | The default authority is in Azure Public Cloud. Key exchang… |
 | [uv](catalog/pypi/uv.md) | ❓ | ❓ | ❓ | The package manager downloads packages and Python builds fr… |
+| [crypto/tls](catalog/go/crypto/tls.md) | ✅ | ✅ | 🔶 | Check CurvePreferences, GODEBUG and the Go version embedded… |
 | [Android Conscrypt](catalog/tool/conscrypt.md) | ❌ | ❌ | ❌ | Conscrypt uses a platform build of BoringSSL to provide And… |
 | [joserfc](catalog/pypi/joserfc.md) | ❌ | ❌ | ❌ | The built-in JOSE algorithms use classical public-key crypt… |
 | [aws-lc-rs](catalog/crates/aws-lc-rs.md) | 🔶 | 🔶 | 🔶 | Applications can select ML-KEM for key encapsulation and ML… |
@@ -198,9 +199,8 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Java &#40;OpenJDK / SunJSSE&#41;](catalog/runtime/java.md) | ✅ | ✅ | 🔶 | Check the JSSE provider, named groups and JDK update line. |
 | [Schannel](catalog/tool/schannel.md) | 🔶 | 🔶 | 🔶 | Check Windows servicing level and the supported-groups poli… |
 | [net-http](catalog/rubygems/net-http.md) | ❓ | ❓ | ❓ | Net::HTTP 0.11.0 tests X25519MLKEM768 with ML-DSA-65 certif… |
-| [crypto/tls](catalog/go/crypto/tls.md) | ✅ | ✅ | 🔶 | Check CurvePreferences, GODEBUG and the Go version embedded… |
-| [BoringSSL](catalog/tool/boringssl.md) | ✅ | ✅ | 🔶 | Identify the application’s pinned BoringSSL revision and gr… |
 | [pymupdf](catalog/pypi/pymupdf.md) | ❓ | ❓ | ❓ | A PyMuPDF source build downloads the MuPDF source archive w… |
+| [BoringSSL](catalog/tool/boringssl.md) | ✅ | ✅ | 🔶 | Identify the application’s pinned BoringSSL revision and gr… |
 | [ubuntu &#40;Docker image&#41;](catalog/docker-images/ubuntu.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [github.com/google/gnostic-models](catalog/go/github.com/google/gnostic-models.md) | 🟠 | 🟠 | 🟠 | The compiler can load remote files. Key exchange and certif… |
 | [LangChain Core](catalog/pypi/langchain-core.md) | 🟠 | 🟠 | 🟠 | Graph rendering can call a remote API. Key exchange and cer… |
@@ -215,10 +215,12 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [github.com/hashicorp/go-retryablehttp](catalog/go/github.com/hashicorp/go-retryablehttp.md) | ❓ | ❓ | ❓ | HTTP client with retries; TLS via net/http and crypto/tls. |
 | [golang-jwt](catalog/go/github.com/golang-jwt/jwt.md) | ❌ | ➖ | ❌ | The golang-jwt v5.4.0 release bundles classical and symmetr… |
 | [x25519-dalek](catalog/crates/x25519-dalek.md) | ❌ | ❌ | ➖ | The x25519-dalek crate implements classical X25519 Diffie–H… |
+| [etcd Go client utilities v3](catalog/go/go.etcd.io/etcd/client/pkg/v3.md) | ❓ | ❓ | ❓ | The transport package builds Go TLS configurations for clie… |
 | [npm CLI registry client](catalog/tool/npm.md) | ❓ | ❓ | ❓ | The npm CLI queries a configured package registry through n… |
 | [google-cloud-storage](catalog/pypi/google-cloud-storage.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
 | [Ruby / OpenSSL](catalog/runtime/ruby.md) | ✅ | ✅ | 🔶 | Check the Ruby/OpenSSL gem and the loaded SSL library. |
 | [alpine &#40;Docker image&#41;](catalog/docker-images/alpine.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
+| [Go standard HTTP transport](catalog/go/net/http.md) | ✅ | ✅ | 🔶 | Go 1.27.5 offers hybrid key exchange on default HTTPS conne… |
 | [@smithy/core](catalog/npm/%40smithy/core.md) | ❓ | ❓ | ❓ | Commands use the configured request handler. HTTP signing m… |
 | [github.com/valyala/fasthttp](catalog/go/github.com/valyala/fasthttp.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
 | [p256](catalog/crates/p256.md) | ❌ | ❌ | ❌ | RustCrypto’s p256 crate implements classical ECDH key agree… |
@@ -246,7 +248,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [ml-dsa &#40;Rust crate&#41;](catalog/crates/ml-dsa.md) | 🔶 | ➖ | 🔶 | The Rust ml-dsa crate lets callers choose an ML-DSA paramet… |
 | [github.com/cloudflare/circl](catalog/go/github.com/cloudflare/circl.md) | 🔶 | 🔶 | 🔶 | Select the desired KEM or signature scheme in CIRCL. Suppor… |
 | [github.com/coreos/go-oidc/v3](catalog/go/github.com/coreos/go-oidc/v3.md) | ✅ | ✅ | 🔶 | v3.22.0 requires Go 1.25 and defaults to http.DefaultClient… |
-| [Go standard HTTP transport](catalog/go/net/http.md) | ✅ | ✅ | 🔶 | Go 1.27.5 offers hybrid key exchange on default HTTPS conne… |
 | [AWS Common Runtime for Node.js](catalog/npm/aws-crt.md) | ❌ | ➖ | ❌ | The AWS Common Runtime Node bindings expose native ECDSA P-… |
 | [ecdsa &#40;Python package&#41;](catalog/pypi/ecdsa.md) | ❌ | ❌ | ❌ | The Python ecdsa package uses classical elliptic curves for… |
 | [Windows SMB 3.1.1 encryption](catalog/tool/windows-smb.md) | 🟠 | ➖ | ➖ | Windows SMB 3.1.1 supports AES-GCM encryption for network s… |
@@ -264,6 +265,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Node XML Crypto](catalog/npm/xml-crypto.md) | ❌ | ➖ | ❌ | XML Crypto implements XML digital signatures for Node.js. |
 | [json-jwt](catalog/rubygems/json-jwt.md) | ❌ | ❌ | ❌ | The json-jwt gem supports RSA or symmetric algorithms for J… |
 | [Rustls with ring](catalog/tool/rustls-ring.md) | ❌ | ❌ | ❌ | Rustls 0.23.48 deprecates its ring provider because it does… |
+| [GNU Wget](catalog/tool/wget.md) | 🔶 | 🔶 | 🔶 | GNU Wget 1.25.0 can negotiate hybrid key exchange and verif… |
 | [pypdfium2](catalog/pypi/pypdfium2.md) | 🟠 | 🟠 | 🟠 | Source setup can fetch PDFium over HTTPS. Key exchange and … |
 | [github.com/go-git/go-git/v5](catalog/go/github.com/go-git/go-git/v5.md) | ❓ | ❓ | ❓ | The package clones and pushes repositories over HTTPS, SSH … |
 | [Google API Python Client](catalog/pypi/google-api-python-client.md) | 🟠 | 🟠 | 🟠 | The client uses httplib2 for HTTP requests. Key exchange an… |
@@ -396,7 +398,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [github.com/streadway/amqp](catalog/go/github.com/streadway/amqp.md) | ❓ | ❓ | ❓ | AMQP 0.9.1 client; AMQPS TLS via crypto/tls. |
 | [Fedora Linux](catalog/os/fedora.md) | ✅ | ✅ | 🔶 | The stable package index pairs OpenSSL 4.0.3-1.fc45 with Op… |
 | [Microsoft Edge WebView2 Runtime](catalog/tool/edge-webview2.md) | ❓ | ❓ | ❓ | The WebView2 Runtime embeds the Microsoft Edge web platform… |
-| [Windows Web Services for Devices &#40;WSDAPI&#41;](catalog/tool/windows-wsd.md) | ❓ | ❓ | ❓ | This trace covers WSD over HTTPS through WinHTTP when secur… |
 
 <!-- END GENERATED: infrastructure -->
 
@@ -430,20 +431,20 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [quote](catalog/crates/quote.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [idna &#40;Python package&#41;](catalog/pypi/idna.md) | ➖ | ➖ | ➖ | The package converts internationalized domain names as text. |
 | [golang.org/x/text](catalog/go/golang.org/x/text.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [certifi](catalog/pypi/certifi.md) | ➖ | ➖ | ➖ | This product supplies types, interfaces or data for other s… |
-| [pyyaml](catalog/pypi/pyyaml.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [github.com/stretchr/testify](catalog/go/github.com/stretchr/testify.md) | ➖ | ➖ | ➖ | The package supplies test assertions and mocks. |
+| [certifi](catalog/pypi/certifi.md) | ➖ | ➖ | ➖ | This product supplies types, interfaces or data for other s… |
 | [golang.org/x/net](catalog/go/golang.org/x/net.md) | ❓ | ❓ | ❓ | The x/net HTTP/2 transport uses Go’s tls.Dial unless the ap… |
+| [pyyaml](catalog/pypi/pyyaml.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [mini&#95;portile2](catalog/rubygems/mini_portile2.md) | ❓ | ❓ | ❓ | During a build, MiniPortile downloads configured source arc… |
 | [memchr](catalog/crates/memchr.md) | ➖ | ➖ | ➖ | The crate searches caller-supplied byte slices. |
 | [indexmap](catalog/crates/indexmap.md) | ➖ | ➖ | ➖ | The crate implements insertion-ordered maps and sets in mem… |
 | [serde&#95;derive](catalog/crates/serde_derive.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [serde&#95;json](catalog/crates/serde_json.md) | ➖ | ➖ | ➖ | The crate converts caller-supplied data between Rust values… |
 | [urllib3](catalog/pypi/urllib3.md) | ❓ | ❓ | ❓ | urllib3 can create a Python SSL context for HTTPS. The link… |
+| [github.com/google/go-cmp](catalog/go/github.com/google/go-cmp.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [cfg-if](catalog/crates/cfg-if.md) | ➖ | ➖ | ➖ | The crate expands conditional compilation macros. |
 | [pluggy](catalog/pypi/pluggy.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [charset-normalizer](catalog/pypi/charset-normalizer.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [github.com/google/go-cmp](catalog/go/github.com/google/go-cmp.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [pytest](catalog/pypi/pytest.md) | 🟠 | ➖ | ➖ | Pytest’s development task for updating the plugin list quer… |
 | [pygments](catalog/pypi/pygments.md) | ➖ | ➖ | ➖ | The package lexes and highlights text supplied by the calle… |
 | [hyper](catalog/crates/hyper.md) | 🟠 | 🟠 | ➖ | No public-key cryptography in the package’s documented role. |
@@ -457,14 +458,14 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [attrs](catalog/pypi/attrs.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [hashbrown](catalog/crates/hashbrown.md) | ➖ | ➖ | ➖ | The crate implements an in-memory hash table. |
 | [iniconfig](catalog/pypi/iniconfig.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [log](catalog/crates/log.md) | ➖ | ➖ | ➖ | The crate defines a logging facade and sends records to the… |
 | [jwt](catalog/rubygems/jwt.md) | 🔶 | ➖ | 🔶 | JWT 3.5.0 adds optional ML-DSA signing and verification wit… |
+| [log](catalog/crates/log.md) | ➖ | ➖ | ➖ | The crate defines a logging facade and sends records to the… |
 | [github.com/golang/protobuf](catalog/go/github.com/golang/protobuf.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [itertools](catalog/crates/itertools.md) | ➖ | ➖ | ➖ | The crate extends Rust iterators and works on caller-suppli… |
 | [golang.org/x/sync](catalog/go/golang.org/x/sync.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [itertools](catalog/crates/itertools.md) | ➖ | ➖ | ➖ | The crate extends Rust iterators and works on caller-suppli… |
 | [cffi](catalog/pypi/cffi.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [json](catalog/rubygems/json.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [google.golang.org/protobuf](catalog/go/google.golang.org/protobuf.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [json](catalog/rubygems/json.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [h2](catalog/crates/h2.md) | ❓ | ❓ | ❓ | h2 0.4.21 starts its HTTP/2 handshake on a connection that … |
 | [unicode-ident](catalog/crates/unicode-ident.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [execnet](catalog/pypi/execnet.md) | ❓ | ❓ | ❓ | Creates gateways to remote Python interpreters over sockets… |
@@ -480,9 +481,9 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [dnspython](catalog/pypi/dnspython.md) | 🔶 | 🔶 | 🔶 | dnspython can use hybrid key exchange for DNS over TLS with… |
 | [click](catalog/pypi/click.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [concurrent-ruby](catalog/rubygems/concurrent-ruby.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [golang.org/x/term](catalog/go/golang.org/x/term.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [i18n](catalog/rubygems/i18n.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [rustls-webpki](catalog/crates/rustls-webpki.md) | 🔶 | ➖ | 🔶 | Enable the aws-lc-rs feature for ML-DSA certificate signatu… |
-| [golang.org/x/term](catalog/go/golang.org/x/term.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [pip](catalog/pypi/pip.md) | ❓ | ❓ | ❓ | pip uses its bundled Requests library for downloads. For HT… |
 | [filelock](catalog/pypi/filelock.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [activesupport](catalog/rubygems/activesupport.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
@@ -505,8 +506,8 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [ring](catalog/crates/ring.md) | ❌ | ❌ | ❌ | The ring crate supports X25519 and ECDH on P-256 or P-384 f… |
 | [tzdata](catalog/pypi/tzdata.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [anyio](catalog/pypi/anyio.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [ruff](catalog/pypi/ruff.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [nokogiri](catalog/rubygems/nokogiri.md) | ❓ | ❓ | ❓ | A Nokogiri source build can fetch libxml2 and libxslt throu… |
+| [ruff](catalog/pypi/ruff.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [platformdirs](catalog/pypi/platformdirs.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [smallvec](catalog/crates/smallvec.md) | ➖ | ➖ | ➖ | The crate stores vector elements inline until the collectio… |
 | [pin-project-lite](catalog/crates/pin-project-lite.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
@@ -536,9 +537,9 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [futures-core](catalog/crates/futures-core.md) | ➖ | ➖ | ➖ | The crate defines core future and stream interfaces. |
 | [coverage](catalog/pypi/coverage.md) | ➖ | ➖ | ➖ | Code coverage measurement and reporting; local test tooling. |
 | [drb](catalog/rubygems/drb.md) | 🔶 | 🔶 | 🔶 | With drb/ssl enabled, two OpenSSL 3.5 or later peers use hy… |
+| [github.com/stretchr/objx](catalog/go/github.com/stretchr/objx.md) | ➖ | ➖ | ➖ | The package accesses and transforms nested maps and JSON da… |
 | [num-traits](catalog/crates/num-traits.md) | ➖ | ➖ | ➖ | The crate defines numeric conversion and arithmetic traits. |
 | [cpufeatures](catalog/crates/cpufeatures.md) | ➖ | ➖ | ➖ | The crate queries CPU instruction-set features on the host. |
-| [github.com/stretchr/objx](catalog/go/github.com/stretchr/objx.md) | ➖ | ➖ | ➖ | The package accesses and transforms nested maps and JSON da… |
 | [protobuf](catalog/pypi/protobuf.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [futures-util](catalog/crates/futures-util.md) | ➖ | ➖ | ➖ | The crate provides adapters and combinators for futures and… |
 | [mio](catalog/crates/mio.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
@@ -599,15 +600,15 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [picomatch](catalog/npm/picomatch.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [strip-ansi](catalog/npm/strip-ansi.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [string-width](catalog/npm/string-width.md) | ➖ | ➖ | ➖ | The package calculates the terminal display width of a stri… |
-| [iconv-lite](catalog/npm/iconv-lite.md) | ➖ | ➖ | ➖ | The package converts between character encodings. |
 | [semver &#40;npm&#41;](catalog/npm/semver.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [iconv-lite](catalog/npm/iconv-lite.md) | ➖ | ➖ | ➖ | The package converts between character encodings. |
 | [@babel/types](catalog/npm/%40babel/types.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [undici-types](catalog/npm/undici-types.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [safe-buffer](catalog/npm/safe-buffer.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [@types/node](catalog/npm/%40types/node.md) | ➖ | ➖ | ➖ | This product supplies types, interfaces or data for other s… |
 | [@babel/helper-validator-identifier](catalog/npm/%40babel/helper-validator-identifier.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [@babel/parser](catalog/npm/%40babel/parser.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [wrap-ansi](catalog/npm/wrap-ansi.md) | ➖ | ➖ | ➖ | The package wraps terminal text while preserving ANSI seque… |
+| [@babel/parser](catalog/npm/%40babel/parser.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 
 <!-- END GENERATED: packages -->
 
@@ -643,7 +644,7 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 - [Cryptocurrency](docs/catalog/crypto.md) · 90
 - [Desktop apps](docs/catalog/desktop-apps.md) · 98
 - [Docker Official Images](docs/catalog/docker-images.md) · 195
-- [Go](docs/catalog/go.md) · 309
+- [Go](docs/catalog/go.md) · 316
 - [iPhone and iPad apps](docs/catalog/ios-apps.md) · 109
 - [Messaging](docs/catalog/messaging.md) · 7
 - [npm](docs/catalog/npm.md) · 269
