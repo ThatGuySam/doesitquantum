@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: PayPal for Android lets shoppers approve orders at checkout in participating merchant apps.
+description_source: https://raw.githubusercontent.com/paypal/paypal-android/c5a36f034b0429b5c833b9e98ff24ef0ce52bd55/PayPalPayments/src/main/java/com/paypal/android/paypalpayments/PayPalClient.kt
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Microsoft Teams for Android lets people chat and view cards shared from Business Central.
+description_source: https://raw.githubusercontent.com/MicrosoftDocs/dynamics365smb-docs/50626bf4dafa98f63fb17372524a9b9fea7cadb9/business-central/teams-faq.md
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

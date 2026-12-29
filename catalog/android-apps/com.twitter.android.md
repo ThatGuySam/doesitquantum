@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: X for Android lets people write posts and view profiles from links on websites.
+description_source: https://raw.githubusercontent.com/xdevplatform/docs/c0f3ad837e195ae8ef6feed705161e4eeb4b20eb/x-for-websites/web-intents/overview.mdx
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null
