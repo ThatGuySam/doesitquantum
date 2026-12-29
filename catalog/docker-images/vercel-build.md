@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Vercel’s hosted build environment runs on Amazon Linux 2023.
+description_source: https://raw.githubusercontent.com/vercel/vercel/1171826449869b98c484b5932583f70cace3f924/packages/build-utils/src/provided-runtime.ts
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

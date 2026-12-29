@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Noble is a build image for Netlify’s automated site builds.
+description_source: https://raw.githubusercontent.com/netlify/build/804b1b322d51066412b0ecfc9858cd35aa8b516e/packages/edge-bundler/node/bridge.ts
 latest_known_version: netlify/build:noble
 latest_known_version_source: https://docs.netlify.com/build/configure-builds/available-software-at-build-time/
 latest_known_version_checked: 2026-12-20

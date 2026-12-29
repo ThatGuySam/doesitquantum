@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: DigitalOcean App Platform offers an Ubuntu 22 buildpack stack for building and running apps from source.
+description_source: https://raw.githubusercontent.com/digitalocean/template-job-manager/c6166de8964237391ab3ae625a58a5b759cdc07a/.do/app.yaml
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

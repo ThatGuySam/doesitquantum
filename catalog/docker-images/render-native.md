@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Render’s native runtimes build and run web services from Git repositories in the selected language.
+description_source: https://raw.githubusercontent.com/render-oss/terraform-provider-render/e98b5cfb4ad3c542a6d7d4af11aa0c12d6d367be/docs/resources/web_service.md
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

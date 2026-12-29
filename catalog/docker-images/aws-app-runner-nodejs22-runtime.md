@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: AWS App Runner’s Node.js 22 runtime starts and runs services built from source.
+description_source: https://raw.githubusercontent.com/aws/aws-cdk/488a2c246d1fe0f0b94994d5570b3fffc1536aeb/packages/@aws-cdk/aws-apprunner-alpha/lib/service.ts
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null
