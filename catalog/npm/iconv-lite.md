@@ -2,9 +2,9 @@
 schema_version: 3
 description: Convert character encodings in pure javascript.
 description_source: https://registry.npmjs.org/iconv-lite/latest
-latest_known_version: 0.7.3
+latest_known_version: 1.1.0
 latest_known_version_source: https://registry.npmjs.org/iconv-lite/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

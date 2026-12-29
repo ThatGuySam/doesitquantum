@@ -2,9 +2,9 @@
 schema_version: 3
 description: A minimal low-level HTTP client.
 description_source: https://pypi.org/pypi/httpcore2/json
-latest_known_version: 2.18.3
+latest_known_version: 2.18.4
 latest_known_version_source: https://pypi.org/pypi/httpcore2/json
-latest_known_version_checked: 2026-12-28
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-03
 applicability:
   value: applicable

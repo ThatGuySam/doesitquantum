@@ -2,9 +2,9 @@
 schema_version: 3
 description: Get and robustly cache all JS language-level intrinsics at first require time.
 description_source: https://registry.npmjs.org/get-intrinsic/latest
-latest_known_version: 1.3.0
+latest_known_version: 1.3.2
 latest_known_version_source: https://registry.npmjs.org/get-intrinsic/latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

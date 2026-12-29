@@ -2,9 +2,9 @@
 schema_version: 3
 description: OpenPGP.js is a Javascript implementation of the OpenPGP protocol.
 description_source: https://registry.npmjs.org/openpgp/latest
-latest_known_version: 6.3.3
+latest_known_version: 6.4.0
 latest_known_version_source: https://registry.npmjs.org/openpgp/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-03
 applicability:
   value: applicable

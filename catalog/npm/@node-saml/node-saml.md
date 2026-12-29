@@ -2,9 +2,9 @@
 schema_version: 3
 description: SAML 2.0 implementation for Node.js.
 description_source: https://registry.npmjs.org/@node-saml%2Fnode-saml/latest
-latest_known_version: 5.2.0
-latest_known_version_source: https://registry.npmjs.org/@node-saml%2Fnode-saml/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version: 5.3.0
+latest_known_version_source: https://registry.npmjs.org/%40node-saml%2Fnode-saml/latest
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-03
 applicability:
   value: applicable

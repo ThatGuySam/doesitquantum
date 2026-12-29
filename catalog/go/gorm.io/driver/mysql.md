@@ -2,9 +2,9 @@
 schema_version: 3
 description: NowFunc return now func.
 description_source: https://pkg.go.dev/gorm.io/driver/mysql
-latest_known_version: v1.6.0
+latest_known_version: v1.6.1
 latest_known_version_source: https://proxy.golang.org/gorm.io/driver/mysql/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-03
 applicability:
   value: applicable

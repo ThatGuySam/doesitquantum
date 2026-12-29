@@ -2,9 +2,9 @@
 schema_version: 3
 description: Visitor keys used to help traverse the TypeScript-ESTree AST.
 description_source: https://registry.npmjs.org/%40typescript-eslint%2Fvisitor-keys/latest
-latest_known_version: 8.77.0
+latest_known_version: 8.79.0
 latest_known_version_source: https://registry.npmjs.org/%40typescript-eslint%2Fvisitor-keys/latest
-latest_known_version_checked: 2026-12-22
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

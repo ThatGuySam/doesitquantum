@@ -2,9 +2,9 @@
 schema_version: 3
 description: The multi-region presigner uses the optional AWS CRT signer for an all-region SigV4a request.
 description_source: https://registry.npmjs.org/@aws-sdk/signature-v4-multi-region/-/signature-v4-multi-region-3.996.53.tgz
-latest_known_version: 3.996.53
-latest_known_version_source: https://registry.npmjs.org/@aws-sdk%2Fsignature-v4-multi-region/3.996.53
-latest_known_version_checked: 2026-12-10
+latest_known_version: 3.996.54
+latest_known_version_source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/latest
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-10
 applicability:
   value: applicable
