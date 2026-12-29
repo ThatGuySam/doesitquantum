@@ -42,10 +42,10 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
+summary: Apple returned mobile metadata for Final Cut Pro. This leaves the Mac version, key exchange and signatures unverified.
 last_verified: 2026-12-10
 confidence: unverified
-upstream_url: https://apps.apple.com/us/app/final-cut-pro-create-video/id1631624924
+upstream_url: https://apps.apple.com/us/app/final-cut-pro-create-video/id1631624924?platform=mac
 dependencies:
   - target: tool/network-framework
     constraint: system

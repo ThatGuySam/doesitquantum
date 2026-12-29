@@ -36,10 +36,10 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: The ExpressVPN listing appears on the Mac chart. Its iOS metadata cannot establish VPN defaults on Mac.
 last_verified: 2026-12-09
 confidence: unverified
-upstream_url: https://apps.apple.com/us/app/expressvpn-secure-fast-vpn/id886492891
+upstream_url: https://apps.apple.com/us/app/expressvpn-secure-fast-vpn/id886492891?platform=mac
 dependencies:
   - target: tool/network-framework
     constraint: system

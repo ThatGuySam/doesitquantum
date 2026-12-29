@@ -42,10 +42,10 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
+summary: The Mac App Store lists djay. Its Mac version, key exchange and signature support remain unknown.
 last_verified: 2026-12-10
 confidence: unverified
-upstream_url: https://apps.apple.com/us/app/djay-dj-app-ai-mixer/id450527929
+upstream_url: https://apps.apple.com/us/app/djay-dj-app-ai-mixer/id450527929?platform=mac
 dependencies:
   - target: tool/network-framework
     constraint: system

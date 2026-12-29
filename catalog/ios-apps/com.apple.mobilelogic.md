@@ -42,10 +42,10 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
+summary: Apple’s mobile version for Logic Pro cannot establish the Mac release or its key exchange and signature support.
 last_verified: 2026-12-10
 confidence: unverified
-upstream_url: https://apps.apple.com/us/app/logic-pro-make-music/id1615087040
+upstream_url: https://apps.apple.com/us/app/logic-pro-make-music/id1615087040?platform=mac
 dependencies:
   - target: tool/network-framework
     constraint: system

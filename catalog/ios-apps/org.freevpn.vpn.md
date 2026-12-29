@@ -42,10 +42,10 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
+summary: Apple’s mobile record for Free VPN by Free VPN .org leaves its Mac version and VPN tunnel defaults unverified.
 last_verified: 2026-12-10
 confidence: unverified
-upstream_url: https://apps.apple.com/us/app/free-vpn-by-free-vpn-org/id1050171910
+upstream_url: https://apps.apple.com/us/app/free-vpn-by-free-vpn-org/id1050171910?platform=mac
 dependencies:
   - target: tool/network-framework
     constraint: system

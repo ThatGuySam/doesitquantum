@@ -36,10 +36,10 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: The Mac listing for X-VPN has no confirmed Mac version. Its key exchange and signature support remain unverified.
 last_verified: 2026-12-09
 confidence: unverified
-upstream_url: https://apps.apple.com/us/app/x-vpn-secure-vpn-proxy/id1454212375
+upstream_url: https://apps.apple.com/us/app/x-vpn-secure-vpn-proxy/id1454212375?platform=mac
 dependencies:
   - target: tool/network-framework
     constraint: system

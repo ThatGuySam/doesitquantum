@@ -36,10 +36,10 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Apple returned the iOS record for Notability’s Mac listing. Both capabilities remain unverified on Mac.
 last_verified: 2026-12-09
 confidence: unverified
-upstream_url: https://apps.apple.com/us/app/notability-ai-notes-study/id360593530
+upstream_url: https://apps.apple.com/us/app/notability-ai-notes-study/id360593530?platform=mac
 dependencies:
   - target: tool/network-framework
     constraint: system

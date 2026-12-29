@@ -42,10 +42,10 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
+summary: Apple’s iOS record for uBlock Origin Lite leaves the Mac version, key exchange and signatures unverified.
 last_verified: 2026-12-10
 confidence: unverified
-upstream_url: https://apps.apple.com/us/app/ublock-origin-lite/id6745342698
+upstream_url: https://apps.apple.com/us/app/ublock-origin-lite/id6745342698?platform=mac
 dependencies:
   - target: tool/network-framework
     constraint: system

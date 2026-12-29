@@ -36,10 +36,10 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: For Pixelmator Pro, the available iOS metadata leaves the Mac version, key exchange and signatures unverified.
 last_verified: 2026-12-09
 confidence: unverified
-upstream_url: https://apps.apple.com/us/app/pixelmator-pro-edit-images/id6746662575
+upstream_url: https://apps.apple.com/us/app/pixelmator-pro-edit-images/id6746662575?platform=mac
 dependencies:
   - target: tool/network-framework
     constraint: system

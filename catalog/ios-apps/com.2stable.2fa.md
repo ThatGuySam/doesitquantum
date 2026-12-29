@@ -36,10 +36,10 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Apple returned iOS metadata for Authenticator App. Key exchange and signatures on Mac remain unverified.
 last_verified: 2026-12-09
 confidence: unverified
-upstream_url: https://apps.apple.com/us/app/authenticator-app/id1538761576
+upstream_url: https://apps.apple.com/us/app/authenticator-app/id1538761576?platform=mac
 dependencies:
   - target: tool/network-framework
     constraint: system

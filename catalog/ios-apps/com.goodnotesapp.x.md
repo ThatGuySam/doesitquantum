@@ -42,10 +42,10 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
+summary: The Mac chart identifies Goodnotes. Apple’s iOS lookup leaves key exchange and signatures on Mac unverified.
 last_verified: 2026-12-10
 confidence: unverified
-upstream_url: https://apps.apple.com/us/app/goodnotes-ai-notes-docs-pdf/id1444383602
+upstream_url: https://apps.apple.com/us/app/goodnotes-ai-notes-docs-pdf/id1444383602?platform=mac
 dependencies:
   - target: tool/network-framework
     constraint: system

@@ -42,10 +42,10 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
+summary: Apple lists TeraBox on the Mac chart. Its iOS record leaves key exchange and signatures on Mac unverified.
 last_verified: 2026-12-10
 confidence: unverified
-upstream_url: https://apps.apple.com/us/app/terabox-1tb-cloud-ai-space/id1509453185
+upstream_url: https://apps.apple.com/us/app/terabox-1tb-cloud-ai-space/id1509453185?platform=mac
 dependencies:
   - target: tool/network-framework
     constraint: system
