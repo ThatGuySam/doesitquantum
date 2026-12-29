@@ -220,7 +220,7 @@ scopes:
     label: Local signature API
     operation: signing
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The application chooses an SLH-DSA parameter set such as Shake128f for the signing key.
     roles:
       - local
     role_coverage: complete

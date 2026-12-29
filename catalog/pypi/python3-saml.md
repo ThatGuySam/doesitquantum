@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "RSA_SHA256"
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "The python3-saml toolkit supports RSA-OAEP for XML key wrapping and RSA with SHA-256 for XML signatures."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: assertion-signing
@@ -69,7 +69,7 @@ scopes:
     label: Local SAML and XML signature processing
     operation: assertion-signing
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The application uses python3-saml to process encrypted or signed SAML assertions.
     roles:
       - local
     role_coverage: complete
@@ -131,4 +131,4 @@ scopes:
 dependencies: []
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+The python3-saml toolkit supports RSA-OAEP for XML key wrapping and RSA with SHA-256 for XML signatures.

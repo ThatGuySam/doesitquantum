@@ -175,7 +175,7 @@ scopes:
     label: WebPKI certificate verification
     operation: certificate-signing
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The certificate verifier enables the AWS-LC provider and accepts ML-DSA signatures.
     roles:
       - local
     role_coverage: complete
@@ -206,7 +206,7 @@ scopes:
         group: aws-lc-rs
         target: crates/aws-lc-rs
         version_constraint: ^1.18 (optional)
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The build selects aws-lc-rs for ML-DSA verification. Version 0.103.14 of rustls-webpki supports its stable APIs.
         feature: Provider for ML-DSA signature verification
         source_refs:
           - registry-1

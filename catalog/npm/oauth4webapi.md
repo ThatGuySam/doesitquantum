@@ -107,7 +107,7 @@ scopes:
     label: OAuth client token operations
     operation: token-signing
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The OAuth client selects an ML-DSA algorithm for JWS on a runtime that supports it through Web Crypto.
     roles:
       - client
     role_coverage: complete

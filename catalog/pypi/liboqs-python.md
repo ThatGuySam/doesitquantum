@@ -109,7 +109,7 @@ scopes:
     label: Python liboqs KEM and signature wrapper
     operation: primitive-api
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The Python application selects an enabled liboqs algorithm through KeyEncapsulation or Signature.
     roles:
       - local
     role_coverage: complete
@@ -149,7 +149,7 @@ scopes:
         group: liboqs
         target: tool/liboqs
         version_constraint: liboqs 0.11.0 or later
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The application loads liboqs 0.11.0 or later with the selected ML-KEM parameter set enabled.
         feature: Native ML-KEM library
         source_refs:
           - key-exchange-1
@@ -163,7 +163,7 @@ scopes:
         group: liboqs
         target: tool/liboqs
         version_constraint: liboqs 0.12.0 or later
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The application loads liboqs 0.12.0 or later with the selected ML-DSA parameter set enabled.
         feature: Native ML-DSA library
         source_refs:
           - signatures-1

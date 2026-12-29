@@ -53,7 +53,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "pkey = OpenSSL::PKey.generate_key(\"ML-DSA-44\")"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+summary: "Ruby can inherit the X25519MLKEM768 TLS offer from OpenSSL 3.5. The openssl gem also supports signing with an explicitly selected ML-DSA key."
 last_verified: "2026-12-03"
 confidence: "primary"
 statement_hosts:
@@ -103,7 +103,7 @@ scopes:
     label: Ruby OpenSSL binding TLS
     operation: tls
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The application uses Ruby OpenSSL for TLS. The linked library and the configured groups determine which key shares it offers.
     roles:
       - client
       - server
@@ -145,7 +145,7 @@ scopes:
         group: openssl
         target: tool/openssl
         version_constraint: OpenSSL 3.5 or later for built-in hybrid TLS
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The Ruby binding uses OpenSSL 3.5 with its default TLS groups intact to offer X25519MLKEM768.
         feature: Linked native OpenSSL TLS implementation
         source_refs:
           - key-exchange-1
@@ -158,7 +158,7 @@ scopes:
     label: Ruby OpenSSL explicit signature API
     operation: signing
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The Ruby application selects an ML-DSA key for signing through OpenSSL::PKey.
     roles:
       - local
     role_coverage: complete
@@ -188,7 +188,7 @@ scopes:
         group: openssl
         target: tool/openssl
         version_constraint: Native OpenSSL library with ML-DSA
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The Ruby binding calls OpenSSL 3.5 or later for the selected ML-DSA signature algorithm.
         feature: Native ML-DSA support
         source_refs:
           - signatures-1
@@ -210,7 +210,7 @@ dependencies:
     source: https://raw.githubusercontent.com/ruby/openssl/v4.0.2/README.md
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Ruby can inherit the X25519MLKEM768 TLS offer from OpenSSL 3.5. The openssl gem also supports signing with an explicitly selected ML-DSA key.
 
 ## Official statements
 

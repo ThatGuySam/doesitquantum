@@ -109,7 +109,7 @@ scopes:
     label: Go native liboqs wrapper
     operation: primitive-api
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The Go application initializes the liboqs wrapper with an enabled algorithm such as ML-KEM-512 or ML-DSA-44.
     roles:
       - local
     role_coverage: complete
@@ -149,7 +149,7 @@ scopes:
         group: liboqs
         target: tool/liboqs
         version_constraint: liboqs 0.11.0 or later
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The loaded liboqs build implements the selected ML-KEM parameter set from the final FIPS 203 standard.
         feature: Native liboqs ML-KEM implementation
         source_refs:
           - key-exchange-1
@@ -163,7 +163,7 @@ scopes:
         group: liboqs
         target: tool/liboqs
         version_constraint: liboqs 0.12.0 or later
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The application loads liboqs 0.12.0 or later with the selected ML-DSA parameter set enabled.
         feature: Native liboqs ML-DSA implementation
         source_refs:
           - signatures-1

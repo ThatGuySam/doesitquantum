@@ -93,7 +93,7 @@ scopes:
     label: oqs KEM and signature binding
     operation: primitive-api
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The application selects an enabled liboqs algorithm through the Rust binding, such as ML-KEM-512 for encapsulation or ML-DSA-44 for signatures.
     roles:
       - local
     role_coverage: complete
@@ -132,7 +132,7 @@ scopes:
         group: liboqs
         target: tool/liboqs
         version_constraint: liboqs build exposing the selected KEM
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The linked liboqs build supplies the ML-KEM parameter set selected by the Rust application.
         feature: Native liboqs algorithm implementation
         source_refs:
           - key-exchange-1

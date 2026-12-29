@@ -75,7 +75,7 @@ scopes:
     label: Local KEM or key agreement API
     operation: kem
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The caller chooses an ML-KEM parameter set such as ML-KEM-512 when generating keys with fips203.
     roles:
       - local
     role_coverage: complete
@@ -96,7 +96,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-applicable
-        note: Check the recorded algorithm, minimum version and provider for the feature you use.
+        note: The fips203 API handles key encapsulation and has no signing operation.
         basis: primary
         since_version: null
         algorithm: null

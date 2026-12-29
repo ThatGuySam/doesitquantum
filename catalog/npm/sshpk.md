@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "ed25519"
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "The sshpk library exposes classical Diffie–Hellman key agreement and supports SSH signing keys such as Ed25519."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: primitive-api
@@ -69,7 +69,7 @@ scopes:
     label: SSH keys and signatures
     operation: primitive-api
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The application uses sshpk for Diffie–Hellman key agreement or SSH signature operations.
     roles:
       - local
     role_coverage: complete
@@ -106,7 +106,7 @@ scopes:
         group: tweetnacl
         target: npm/tweetnacl
         version_constraint: ~0.14.0
-        applies_when: Review the package’s key exchange and signature paths where it is used.
+        applies_when: The application uses TweetNaCl through sshpk for Ed25519 signatures.
         feature: Ed25519 implementation
         source_refs:
           - registry-1
@@ -162,4 +162,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+The sshpk library exposes classical Diffie–Hellman key agreement and supports SSH signing keys such as Ed25519.

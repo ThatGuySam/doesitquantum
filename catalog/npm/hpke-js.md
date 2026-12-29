@@ -86,7 +86,7 @@ scopes:
     label: HPKE key establishment API
     operation: kem
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The JavaScript application installs an ML-KEM or X-Wing extension and selects it in the HPKE cipher suite.
     roles:
       - local
     role_coverage: complete
@@ -108,7 +108,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-applicable
-        note: Check the recorded algorithm, minimum version and provider for the feature you use.
+        note: The HPKE key establishment API does not sign messages.
         basis: primary
         since_version: null
         algorithm: null

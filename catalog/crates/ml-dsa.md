@@ -144,7 +144,7 @@ signatures:
       published: null
       accessed: "2026-12-28"
       quote: "let sk = SigningKey::<MlDsa65>::generate();"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+summary: "The Rust ml-dsa crate lets callers choose an ML-DSA parameter set when generating signing keys."
 last_verified: "2026-12-16"
 confidence: "primary"
 headline_scope: signing
@@ -166,7 +166,7 @@ scopes:
     label: Local signature API
     operation: signing
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The application uses an ML-DSA key type such as MlDsa65 to sign or verify a message.
     roles:
       - local
     role_coverage: complete
@@ -189,6 +189,6 @@ scopes:
     requirements: []
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+The Rust ml-dsa crate lets callers choose an ML-DSA parameter set when generating signing keys.
 
 [The 0.1.3 example](https://docs.rs/ml-dsa/0.1.3/ml_dsa/) generates an ML-DSA-65 signing key with the getrandom feature enabled. The application selects the parameter set.

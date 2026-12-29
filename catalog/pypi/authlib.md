@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-25"
       quote: "RSAAlgorithm(256),  # RS256"
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "Authlib’s bundled JOSE algorithms include RSA-OAEP for JWE key management and RS256 for JWS signatures."
 last_verified: "2026-12-25"
 confidence: "primary"
 headline_scope: file-encryption
@@ -81,7 +81,7 @@ scopes:
     label: Authlib JOSE signing and encryption
     operation: file-encryption
     plane: at-rest
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The application uses Authlib’s JOSE APIs to encrypt or sign data.
     roles:
       - local
     role_coverage: complete
@@ -119,7 +119,7 @@ scopes:
         group: joserfc
         target: pypi/joserfc
         version_constraint: joserfc>=1.6.8
-        applies_when: Review the package’s key exchange and signature paths where it is used.
+        applies_when: Authlib uses joserfc to process JWE encryption.
         feature: JOSE encryption implementation
         source_refs:
           - registry-1
@@ -133,7 +133,7 @@ scopes:
         group: joserfc
         target: pypi/joserfc
         version_constraint: joserfc>=1.6.8
-        applies_when: Review the package’s key exchange and signature paths where it is used.
+        applies_when: Authlib uses joserfc to process JWS signatures.
         feature: JOSE signature handling
         source_refs:
           - registry-2
@@ -159,4 +159,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+Authlib’s bundled JOSE algorithms include RSA-OAEP for JWE key management and RS256 for JWS signatures.

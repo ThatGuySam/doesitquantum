@@ -48,7 +48,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Ed25519"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+summary: "libsodium-wrappers 0.8.3 offers ML-KEM-768 and X-Wing through its encapsulation APIs. The crypto_kx API uses X25519 and the signing API uses Ed25519."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: primitive-api
@@ -76,7 +76,7 @@ scopes:
     label: Local public-key cryptography APIs
     operation: primitive-api
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The JavaScript application calls crypto_kem or the X-Wing API to encapsulate a shared secret.
     roles:
       - local
     role_coverage: complete
@@ -116,4 +116,4 @@ dependencies:
     basis: declared
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+libsodium-wrappers 0.8.3 offers ML-KEM-768 and X-Wing through its encapsulation APIs. The crypto_kx API uses X25519 and the signing API uses Ed25519.

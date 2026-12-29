@@ -51,7 +51,7 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: TransformEcdsaSha256, "ECDSA_SHA256"
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "Python xmlsec exposes RSA-SHA256 and ECDSA-SHA256 for XML signatures. The XML encryption algorithm remains unverified."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: assertion-signing
@@ -73,7 +73,7 @@ scopes:
     label: Local SAML and XML signature processing
     operation: assertion-signing
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The application uses the XML Security Library through Python xmlsec to process XML signatures.
     roles:
       - local
     role_coverage: complete
@@ -93,4 +93,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+Python xmlsec exposes RSA-SHA256 and ECDSA-SHA256 for XML signatures. The XML encryption algorithm remains unverified.

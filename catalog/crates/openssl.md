@@ -86,7 +86,7 @@ scopes:
     label: Rust OpenSSL binding TLS
     operation: tls
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The Rust application uses the openssl crate for TLS. The linked library and the configured groups determine which key shares it offers.
     roles:
       - client
       - server
@@ -127,7 +127,7 @@ scopes:
         group: openssl
         target: tool/openssl
         version_constraint: OpenSSL 3.5 or later for the hybrid group
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The binding uses OpenSSL 3.5 with its default TLS groups intact to offer X25519MLKEM768.
         feature: Linked OpenSSL TLS implementation
         source_refs:
           - rust-openssl-ssl
@@ -140,7 +140,7 @@ scopes:
     label: Rust OpenSSL ML-DSA operation
     operation: signing
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The application uses an ML-DSA key with the Rust binding for signing or verification.
     roles:
       - local
     role_coverage: complete
@@ -168,7 +168,7 @@ scopes:
         group: openssl
         target: tool/openssl
         version_constraint: OpenSSL 3.5 or later
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The Rust binding calls OpenSSL 3.5 or later for the selected ML-DSA operation.
         feature: Linked ML-DSA implementation
         source_refs:
           - signatures-1

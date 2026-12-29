@@ -75,7 +75,7 @@ scopes:
     label: Local public-key cryptography APIs
     operation: primitive-api
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: A Go 1.24 or later application selects ML-KEM-768 or ML-KEM-1024 through crypto/mlkem.
     roles:
       - local
     role_coverage: complete
@@ -96,7 +96,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-applicable
-        note: Check the recorded algorithm, minimum version and provider for the feature you use.
+        note: The crypto/mlkem package handles key encapsulation and has no signing operation.
         basis: primary
         since_version: null
         algorithm: null

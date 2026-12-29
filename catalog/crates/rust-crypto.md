@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "pub mod ed25519;"
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "The rust-crypto 0.2.36 crate exposes classical Curve25519 key agreement and Ed25519 signatures."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: primitive-api
@@ -63,7 +63,7 @@ scopes:
     label: Local public-key cryptography APIs
     operation: primitive-api
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The application uses the curve25519 or ed25519 module from the DaGenix rust-crypto crate.
     roles:
       - local
     role_coverage: complete
@@ -126,4 +126,4 @@ dependencies:
     phase: runtime
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+The rust-crypto 0.2.36 crate exposes classical Curve25519 key agreement and Ed25519 signatures.

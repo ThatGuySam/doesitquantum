@@ -86,7 +86,7 @@ scopes:
     label: Local file encryption
     operation: file-encryption
     plane: at-rest
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The Go application selects a hybrid recipient for file encryption, for example by calling ParseHybridRecipient.
     roles:
       - local
     role_coverage: complete
@@ -109,7 +109,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-applicable
-        note: Check the recorded algorithm, minimum version and provider for the feature you use.
+        note: The age recipient API encrypts files without signing them.
         basis: primary
         since_version: null
         algorithm: null

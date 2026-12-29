@@ -76,7 +76,7 @@ scopes:
     label: Local JOSE encryption and signatures
     operation: file-encryption
     plane: at-rest
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The application selects an ML-DSA key and algorithm for JWS on Go 1.27 or later. JWE uses separate classical or symmetric algorithms.
     roles:
       - local
     role_coverage: complete

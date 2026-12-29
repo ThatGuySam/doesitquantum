@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "OpenSSL::PKey::RSA.new(private_key)"
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "The googleauth gem uses RSA to sign service account JWTs. The selected Ruby HTTPS transport determines TLS key exchange."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: token-signing
@@ -63,7 +63,7 @@ scopes:
     label: Local token signing and verification
     operation: token-signing
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The Ruby application uses googleauth to sign a service account JWT.
     roles:
       - local
     role_coverage: complete
@@ -122,4 +122,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+The googleauth gem uses RSA to sign service account JWTs. The selected Ruby HTTPS transport determines TLS key exchange.

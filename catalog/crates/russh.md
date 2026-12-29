@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Algorithm::Ed25519, Algorithm::Ecdsa"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+summary: "Russh 0.54.6 puts mlkem768x25519-sha256 first in its default SSH key exchange list. Its host key preferences remain classical."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: ssh
@@ -648,4 +648,4 @@ dependencies:
     source: https://raw.githubusercontent.com/Eugeny/russh/main/russh/src/kex/mod.rs
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Russh 0.54.6 puts mlkem768x25519-sha256 first in its default SSH key exchange list. Its host key preferences remain classical.

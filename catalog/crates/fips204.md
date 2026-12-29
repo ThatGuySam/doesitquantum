@@ -142,7 +142,7 @@ scopes:
     label: Local signature API
     operation: signing
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The caller selects an ML-DSA parameter set such as ML-DSA-44 for signing or verification with fips204.
     roles:
       - local
     role_coverage: complete

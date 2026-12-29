@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "A portable RSA implementation in pure Rust, with encryption and signature schemes"
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "RustCrypto’s rsa crate implements RSA encryption and signatures using the classical PKCS #1 schemes."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: primitive-api
@@ -63,7 +63,7 @@ scopes:
     label: Local public-key cryptography APIs
     operation: primitive-api
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The application calls the rsa crate to encrypt data, sign a message or verify an RSA signature.
     roles:
       - local
     role_coverage: complete
@@ -246,4 +246,4 @@ dependencies:
     phase: runtime
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+RustCrypto’s rsa crate implements RSA encryption and signatures using the classical PKCS #1 schemes.

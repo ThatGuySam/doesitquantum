@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Supported curves"
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "The elliptic JavaScript library supports classical elliptic curves for key agreement and signatures."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: primitive-api
@@ -63,7 +63,7 @@ scopes:
     label: Local public-key cryptography APIs
     operation: primitive-api
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The application uses elliptic for key agreement or signatures on one of its supported curves.
     roles:
       - local
     role_coverage: complete
@@ -131,4 +131,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+The elliptic JavaScript library supports classical elliptic curves for key agreement and signatures.

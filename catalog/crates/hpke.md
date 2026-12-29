@@ -53,7 +53,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "An implementation of the HPKE hybrid encryption standard (RFC 9180) in pure Rust"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+summary: "Rust applications can choose an HPKE suite with ML-KEM or X-Wing from hpke 0.14.0."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: kem
@@ -99,7 +99,7 @@ scopes:
     label: Rust HPKE KEM selection
     operation: kem
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The application enables the corresponding feature and selects ML-KEM or X-Wing for HPKE key encapsulation.
     roles:
       - local
     role_coverage: complete
@@ -125,7 +125,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-applicable
-        note: Check the recorded algorithm, minimum version and provider for the feature you use.
+        note: The HPKE key encapsulation step does not sign messages.
         basis: primary
         since_version: null
         algorithm: null
@@ -141,7 +141,7 @@ scopes:
         group: kem-backend
         target: crates/ml-kem
         version_constraint: ^0.3 (optional)
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The build enables the optional ml-kem dependency for an HPKE suite that uses ML-KEM.
         feature: Optional ML-KEM implementation
         source_refs:
           - registry-1
@@ -155,7 +155,7 @@ scopes:
         group: kem-backend
         target: crates/x-wing
         version_constraint: ^0.1.1 (optional)
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The build enables the optional x-wing dependency for an HPKE suite that combines ML-KEM-768 with X25519.
         feature: Optional X-Wing KEM
         source_refs:
           - registry-2
@@ -322,4 +322,4 @@ dependencies:
     phase: runtime
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Rust applications can choose an HPKE suite with ML-KEM or X-Wing from hpke 0.14.0.

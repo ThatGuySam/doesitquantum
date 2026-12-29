@@ -75,7 +75,7 @@ scopes:
     label: Local KEM or key agreement API
     operation: kem
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The application selects an ML-KEM parameter set such as MlKem768 for key encapsulation.
     roles:
       - local
     role_coverage: complete
@@ -96,7 +96,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-applicable
-        note: Check the recorded algorithm, minimum version and provider for the feature you use.
+        note: The ml-kem crate encapsulates shared secrets and has no signing operation.
         basis: primary
         since_version: null
         algorithm: null

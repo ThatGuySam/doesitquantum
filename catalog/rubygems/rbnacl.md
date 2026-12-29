@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Ed25519"
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "RbNaCl uses X25519 for public-key box encryption and Ed25519 for signatures."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: primitive-api
@@ -63,7 +63,7 @@ scopes:
     label: Ruby NaCl public-key APIs
     operation: primitive-api
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The Ruby application uses the RbNaCl box or signature API.
     roles:
       - local
     role_coverage: complete
@@ -99,7 +99,7 @@ scopes:
         group: libsodium
         target: tool/libsodium
         version_constraint: The libsodium version bound to RbNaCl
-        applies_when: Review the package’s key exchange and signature paths where it is used.
+        applies_when: RbNaCl calls the native libsodium library for X25519 key agreement.
         feature: Native libsodium public-key library
         source_refs:
           - key-exchange-1
@@ -115,4 +115,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+RbNaCl uses X25519 for public-key box encryption and Ed25519 for signatures.

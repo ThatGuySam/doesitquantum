@@ -75,7 +75,7 @@ scopes:
     label: Local KEM or key agreement API
     operation: kem
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The application chooses an ML-KEM module in pqcrypto-mlkem, for example by calling mlkem768_keypair and mlkem768_encapsulate.
     roles:
       - local
     role_coverage: complete
@@ -96,7 +96,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-applicable
-        note: Check the recorded algorithm, minimum version and provider for the feature you use.
+        note: The pqcrypto-mlkem API covers key encapsulation only.
         basis: primary
         since_version: null
         algorithm: null

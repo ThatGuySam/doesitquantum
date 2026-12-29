@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "OpenID Connect Server & Client Library"
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "The openid_connect gem depends on json-jwt. Its token signature algorithm and HTTPS key exchange remain unverified."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: token-signing
@@ -69,7 +69,7 @@ scopes:
     label: Ruby OpenID Connect tokens
     operation: token-signing
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The Ruby OpenID Connect client or server signs or verifies tokens.
     roles:
       - local
     role_coverage: complete
@@ -88,7 +88,7 @@ scopes:
         group: json-jwt
         target: rubygems/json-jwt
         version_constraint: '>= 1.16'
-        applies_when: Review the package’s key exchange and signature paths where it is used.
+        applies_when: The application uses json-jwt through openid_connect to handle token signatures.
         feature: JWT signature handling
         source_refs:
           - registry-1
@@ -154,4 +154,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+The openid_connect gem depends on json-jwt. Its token signature algorithm and HTTPS key exchange remain unverified.

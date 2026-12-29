@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: "2026-12-06"
       quote: "host_key: %w[ecdsa-sha2-nistp521-cert-v01@openssh.com"
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "Net::SSH 8.2.0 lists classical algorithms for SSH key exchange, host authentication and user authentication."
 last_verified: "2026-12-06"
 confidence: "primary"
 headline_scope: ssh
@@ -80,7 +80,7 @@ scopes:
     label: Net::SSH outbound transport
     operation: ssh
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The Ruby SSH client uses the algorithm lists documented for Net::SSH 8.2.0.
     roles:
       - client
     role_coverage: complete
@@ -119,7 +119,7 @@ scopes:
         group: openssl
         target: rubygems/openssl
         version_constraint: '>= 3.2.0'
-        applies_when: Review the package’s key exchange and signature paths where it is used.
+        applies_when: Net::SSH calls Ruby OpenSSL for the selected SSH key exchange operation.
         feature: Primitive implementation for Net::SSH key exchange
         source_refs:
           - registry-1
@@ -141,4 +141,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+Net::SSH 8.2.0 lists classical algorithms for SSH key exchange, host authentication and user authentication.

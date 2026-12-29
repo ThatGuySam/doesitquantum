@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Server host key formats."
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "The ssh2 1.17.0 release lists classical SSH key exchange algorithms and server host key formats."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: ssh
@@ -74,7 +74,7 @@ scopes:
     label: ssh2 client and server SSH transport
     operation: ssh
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: A client or server uses the key exchange and host key algorithms documented for ssh2 1.17.0.
     roles:
       - client
       - server
@@ -149,4 +149,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+The ssh2 1.17.0 release lists classical SSH key exchange algorithms and server host key formats.

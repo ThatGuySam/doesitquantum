@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: 2026-12-14
       quote: "ML-DSA algorithms are included when supported by the cryptography backend."
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+summary: "The fido2 2.3.0 server offers ML-DSA credentials by default when its cryptography backend supports them. The authenticator chooses the algorithm."
 last_verified: "2026-12-14"
 confidence: "primary"
 headline_scope: webauthn
@@ -80,7 +80,7 @@ scopes:
     label: FIDO2 relying-party verification
     operation: webauthn
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The relying party uses the default registration list with a backend that supports ML-DSA. Registration also depends on the authenticator.
     roles:
       - server
     role_coverage: complete
@@ -109,7 +109,7 @@ scopes:
         group: cryptography
         target: pypi/cryptography
         version_constraint: cryptography<54,>=40
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The installed cryptography package supports verification of the selected ML-DSA credential.
         feature: Public-key credential verification provider
         source_refs:
           - registry-1
@@ -130,4 +130,4 @@ dependencies:
     basis: declared
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+The fido2 2.3.0 server offers ML-DSA credentials by default when its cryptography backend supports them. The authenticator chooses the algorithm.

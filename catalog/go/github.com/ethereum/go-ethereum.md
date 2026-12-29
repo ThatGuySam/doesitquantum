@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Sign calculates an ECDSA signature."
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "Geth uses classical ECIES for peer encryption and ECDSA on secp256k1 for transaction signatures."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: p2p-transport
@@ -69,7 +69,7 @@ scopes:
     label: Geth peer transport
     operation: p2p-transport
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: Geth encrypts peer communications with its ECIES implementation.
     roles:
       - peer
     role_coverage: complete
@@ -94,7 +94,7 @@ scopes:
     label: Geth transaction signing
     operation: transaction-signing
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: Geth signs an Ethereum transaction with a secp256k1 key.
     roles:
       - local
     role_coverage: complete
@@ -122,7 +122,7 @@ scopes:
         group: v4
         target: go/github.com/decred/dcrd/dcrec/secp256k1/v4
         version_constraint: v4.0.1
-        applies_when: Review the package’s key exchange and signature paths where it is used.
+        applies_when: The Geth build uses the Decred secp256k1 implementation for transaction signing.
         feature: secp256k1 signing backend on supported builds
         source_refs:
           - registry-1
@@ -528,4 +528,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+Geth uses classical ECIES for peer encryption and ECDSA on secp256k1 for transaction signatures.

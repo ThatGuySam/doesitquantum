@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "OpenID Connect extension for Doorkeeper."
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "The Doorkeeper OpenID Connect extension depends on the jwt gem. Its ID token signing algorithm and the host’s TLS configuration remain unverified."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: token-signing
@@ -69,7 +69,7 @@ scopes:
     label: Doorkeeper OIDC token signing
     operation: token-signing
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The Doorkeeper extension signs an OpenID Connect ID token.
     roles:
       - server
     role_coverage: complete
@@ -88,7 +88,7 @@ scopes:
         group: jwt
         target: rubygems/jwt
         version_constraint: '>= 2.5'
-        applies_when: Review the package’s key exchange and signature paths where it is used.
+        applies_when: The extension uses the jwt gem to sign an ID token.
         feature: JWT library used for identity tokens
         source_refs:
           - registry-1
@@ -109,4 +109,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+The Doorkeeper OpenID Connect extension depends on the jwt gem. Its ID token signing algorithm and the host’s TLS configuration remain unverified.

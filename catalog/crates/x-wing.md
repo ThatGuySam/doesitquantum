@@ -103,7 +103,7 @@ scopes:
     label: Rust X-Wing KEM API
     operation: kem
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The application selects X-Wing to encapsulate a shared secret with ML-KEM-768 and X25519.
     roles:
       - local
     role_coverage: complete
@@ -128,7 +128,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-applicable
-        note: Check the recorded algorithm, minimum version and provider for the feature you use.
+        note: X-Wing is a key encapsulation mechanism with no signing operation.
         basis: primary
         since_version: null
         algorithm: null
@@ -144,7 +144,7 @@ scopes:
         group: ml-kem
         target: crates/ml-kem
         version_constraint: ^0.3
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The X-Wing operation uses the ml-kem crate for its ML-KEM-768 component.
         feature: ML-KEM component
         source_refs:
           - registry-1
@@ -158,7 +158,7 @@ scopes:
         group: x25519-dalek
         target: crates/x25519-dalek
         version_constraint: ^3
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The X-Wing operation uses x25519-dalek for its X25519 component.
         feature: X25519 component
         source_refs:
           - registry-2

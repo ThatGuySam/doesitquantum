@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "ES256 = \"ES256\""
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "The python-jose algorithm lists include RSA-OAEP for JWE key management and ES256 for JWS signatures."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: file-encryption
@@ -87,7 +87,7 @@ scopes:
     label: Python JOSE cryptographic operations
     operation: file-encryption
     plane: at-rest
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The application uses python-jose for JWE encryption or JWS signatures.
     roles:
       - local
     role_coverage: complete
@@ -127,7 +127,7 @@ scopes:
         group: jose-backend
         target: pypi/cryptography
         version_constraint: cryptography>=3.4.0; extra == "cryptography"
-        applies_when: Review the package’s key exchange and signature paths where it is used.
+        applies_when: The application selects the optional cryptography backend for JWE key management.
         feature: Optional JOSE cryptography backend
         source_refs:
           - registry-1
@@ -141,7 +141,7 @@ scopes:
         group: jose-backend
         target: pypi/pycryptodome
         version_constraint: pycryptodome<4.0.0,>=3.3.1; extra == "pycryptodome"
-        applies_when: Review the package’s key exchange and signature paths where it is used.
+        applies_when: The application selects the optional PyCryptodome backend for JWE key management.
         feature: Optional JOSE PyCryptodome backend
         source_refs:
           - registry-2
@@ -155,7 +155,7 @@ scopes:
         group: ecdsa
         target: pypi/ecdsa
         version_constraint: ecdsa!=0.15
-        applies_when: Review the package’s key exchange and signature paths where it is used.
+        applies_when: The native python-jose backend uses the ecdsa package for ECDSA signatures.
         feature: ECDSA for the native JOSE backend
         source_refs:
           - registry-3
@@ -169,7 +169,7 @@ scopes:
         group: rsa
         target: pypi/rsa
         version_constraint: rsa!=4.1.1,!=4.4,<5.0,>=4.0
-        applies_when: Review the package’s key exchange and signature paths where it is used.
+        applies_when: The native python-jose backend uses the rsa package for RSA signatures.
         feature: RSA for the native JOSE backend
         source_refs:
           - registry-4
@@ -220,4 +220,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+The python-jose algorithm lists include RSA-OAEP for JWE key management and ES256 for JWS signatures.

@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "A Python crypto and SSL toolkit"
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "M2Crypto delegates TLS and signing operations to OpenSSL. The linked library and selected algorithms remain unverified."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: OpenSSL binding TLS
     operation: tls
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: A Python client or server uses M2Crypto’s OpenSSL bindings for TLS.
     roles:
       - client
       - server
@@ -145,4 +145,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+M2Crypto delegates TLS and signing operations to OpenSSL. The linked library and selected algorithms remain unverified.

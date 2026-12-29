@@ -121,7 +121,7 @@ scopes:
     label: Go WebAuthn relying-party verification
     operation: webauthn
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The relying party allows ML-DSA credentials on Go 1.27 or later and the authenticator supports a matching algorithm.
     roles:
       - server
     role_coverage: complete

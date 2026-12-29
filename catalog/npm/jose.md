@@ -91,7 +91,7 @@ scopes:
     label: JOSE token signing and encryption
     operation: token-signing
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The application selects ML-DSA for JWS on a runtime with matching Web Crypto support. JWE key management uses RSA, ECDH or symmetric algorithms.
     roles:
       - local
     role_coverage: complete

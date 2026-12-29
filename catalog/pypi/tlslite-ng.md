@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "RSA-PKCS#1 v1.5, RSA-PSS, DSA, or ECDSA"
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "TLS Lite lists classical TLS key exchange groups and supports RSA, DSA and ECDSA signatures."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: TLS Lite client and server TLS
     operation: tls
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The client or server uses tlslite-ng to negotiate TLS key exchange and signature algorithms.
     roles:
       - client
       - server
@@ -125,7 +125,7 @@ scopes:
         group: ecdsa
         target: pypi/ecdsa
         version_constraint: ecdsa>=0.18.0b1
-        applies_when: Review the package’s key exchange and signature paths where it is used.
+        applies_when: The negotiated TLS signature algorithm uses ECDSA through the Python ecdsa package.
         feature: Classical ECDSA implementation
         source_refs:
           - registry-1
@@ -141,4 +141,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+TLS Lite lists classical TLS key exchange groups and supports RSA, DSA and ECDSA signatures.

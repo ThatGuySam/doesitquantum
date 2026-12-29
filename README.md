@@ -129,7 +129,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [dnspython](catalog/pypi/dnspython.md) | ❓ | ❓ | 🔶 | The package makes DNS queries over UDP, TCP, TLS, HTTPS and… |
 | [rustls-webpki](catalog/crates/rustls-webpki.md) | 🔶 | ➖ | 🔶 | Enable the aws-lc-rs feature for ML-DSA certificate signatu… |
 | [github.com/go-sql-driver/mysql](catalog/go/github.com/go-sql-driver/mysql.md) | ❌ | ❌ | ❓ | The driver uses RSA-OAEP for RSA password wrapping. Go hand… |
-| [ring](catalog/crates/ring.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
+| [ring](catalog/crates/ring.md) | ❌ | ❌ | ❌ | The ring crate supports X25519 and ECDH on P-256 or P-384 f… |
 | [reqwest](catalog/crates/reqwest.md) | 🟠 | 🟠 | ❓ | Check rustls or native-tls depending on version and feature… |
 | [werkzeug](catalog/pypi/werkzeug.md) | ❓ | ❓ | ❓ | The development server listens for HTTP requests and suppor… |
 | [google-api-core](catalog/pypi/google-api-core.md) | 🟠 | 🟠 | ❓ | The documented interface implements a network client, netwo… |
@@ -144,16 +144,16 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [signet](catalog/rubygems/signet.md) | ❓ | ❓ | ❌ | Signet selects HS256 or RS256 for JWT assertions. HTTPS dep… |
 | [net-protocol](catalog/rubygems/net-protocol.md) | ❓ | ❓ | ❓ | The package supplies shared socket I/O and TLS helpers to n… |
 | [pre-commit](catalog/pypi/pre-commit.md) | 🟠 | 🟠 | 🟠 | Remote hook installation uses Git. Key exchange and authent… |
-| [googleauth](catalog/rubygems/googleauth.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
+| [googleauth](catalog/rubygems/googleauth.md) | ❓ | ❓ | ❌ | The googleauth gem uses RSA to sign service account JWTs. T… |
 | [net-smtp](catalog/rubygems/net-smtp.md) | ❓ | ❓ | ❓ | SMTP client that opens connections; STARTTLS/SMTPS via Ruby… |
 | [pynacl](catalog/pypi/pynacl.md) | ❌ | ❌ | ❌ | PyNaCl 1.6.2 uses Curve25519 for the Box shared secret and … |
 | [pyopenssl](catalog/pypi/pyopenssl.md) | ✅ | ✅ | 🔶 | pyOpenSSL inherits hybrid TLS defaults when linked to OpenS… |
-| [github.com/miekg/dns](catalog/go/github.com/miekg/dns.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
+| [github.com/miekg/dns](catalog/go/github.com/miekg/dns.md) | ❓ | ❓ | ❌ | The miekg/dns DNSSEC registry lists classical signing algor… |
 | [psycopg-binary](catalog/pypi/psycopg-binary.md) | ❓ | ❓ | ❓ | C optimisation package for psycopg 3 bundling libpq, which … |
-| [rubygems-update](catalog/rubygems/rubygems-update.md) | ❓ | ❓ | 🔶 | Check the recorded algorithm, minimum version and provider … |
+| [rubygems-update](catalog/rubygems/rubygems-update.md) | ❓ | ❓ | 🔶 | RubyGems 4.1.0 can sign gems with an ML-DSA key and a compa… |
 | [OpenSSL](catalog/tool/openssl.md) | ✅ | ✅ | 🔶 | OpenSSL 3.5&#43; offers hybrid ML-KEM TLS key exchange by defau… |
 | [byebug](catalog/rubygems/byebug.md) | ❓ | ❓ | ❓ | Debugger that also offers a remote debugging server/client … |
-| [net-ssh](catalog/rubygems/net-ssh.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
+| [net-ssh](catalog/rubygems/net-ssh.md) | ❌ | ❌ | ❌ | Net::SSH 8.2.0 lists classical algorithms for SSH key excha… |
 | [hf-xet](catalog/pypi/hf-xet.md) | ❓ | ❓ | ❓ | The package uploads and downloads data from Hugging Face Xe… |
 | [github.com/dgrijalva/jwt-go](catalog/go/github.com/dgrijalva/jwt-go.md) | ❌ | ➖ | ❌ | Check JWT signature algorithm selection where this dependen… |
 | [oauthlib](catalog/pypi/oauthlib.md) | ❓ | ❓ | 🟠 | The library implements OAuth protocol logic and request sig… |
@@ -164,13 +164,13 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [github.com/docker/go-connections](catalog/go/github.com/docker/go-connections.md) | ❓ | ❓ | ❓ | Socket, proxy and TLS-configuration helpers for Docker clie… |
 | [eventmachine](catalog/rubygems/eventmachine.md) | ❓ | ❓ | ❓ | Event-driven network engine; its start&#95;tls integrates OpenS… |
 | [aws-sdk-resources](catalog/rubygems/aws-sdk-resources.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
-| [github.com/decred/dcrd/dcrec/secp256k1/v4](catalog/go/github.com/decred/dcrd/dcrec/secp256k1/v4.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
+| [github.com/decred/dcrd/dcrec/secp256k1/v4](catalog/go/github.com/decred/dcrd/dcrec/secp256k1/v4.md) | ❌ | ❌ | ❌ | Decred’s Go secp256k1 module provides classical elliptic-cu… |
 | [vite](catalog/npm/vite.md) | ❓ | ❓ | ❓ | Vite runs HTTP and WebSocket servers for development and ca… |
 | [github.com/go-openapi/swag](catalog/go/github.com/go-openapi/swag.md) | ❓ | ❓ | ❓ | The module includes a loader that retrieves OpenAPI documen… |
 | [Ubuntu](catalog/os/ubuntu.md) | ✅ | ✅ | 🔶 | The release pocket pairs OpenSSL 4.0.3-1ubuntu1 with OpenSS… |
 | [Debian](catalog/os/debian.md) | ✅ | ✅ | 🔶 | Debian 13 ships OpenSSL 3.5 and OpenSSH 10.0 with upstream … |
 | [github.com/armon/go-metrics](catalog/go/github.com/armon/go-metrics.md) | ❓ | ❓ | ❓ | The package can send metrics to network sinks such as Stats… |
-| [rsa &#40;Python package&#41;](catalog/pypi/rsa.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
+| [rsa &#40;Python package&#41;](catalog/pypi/rsa.md) | ❌ | ❌ | ❌ | The Python rsa package implements classical RSA public-key … |
 | [google-cloud-core](catalog/pypi/google-cloud-core.md) | 🟠 | 🟠 | ❓ | The documented interface implements a network client, netwo… |
 | [aws-sdk](catalog/rubygems/aws-sdk.md) | ❓ | ❓ | ❓ | Meta gem for the AWS SDK; aws-sdk-core sends HTTPS requests… |
 | [jose](catalog/npm/jose.md) | ❌ | ❌ | 🔶 | Choose an ML-DSA algorithm explicitly. The runtime must sup… |
@@ -180,20 +180,20 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [github.com/Azure/go-autorest](catalog/go/github.com/Azure/go-autorest.md) | ❓ | ❓ | ❓ | The client sends requests for Azure SDKs using Go HTTP tran… |
 | [Python ssl &#40;CPython&#41;](catalog/runtime/python.md) | ✅ | ✅ | 🔶 | Read ssl.OPENSSL&#95;VERSION in the exact Python interpreter se… |
 | [Google Resumable Media](catalog/pypi/google-resumable-media.md) | 🟠 | 🟠 | 🟠 | The download API accepts a Requests session. Key exchange a… |
-| [paramiko](catalog/pypi/paramiko.md) | ✅ | ✅ | ❌ | Check the recorded algorithm, minimum version and provider … |
+| [paramiko](catalog/pypi/paramiko.md) | ✅ | ✅ | ❌ | Paramiko 5.1.0 prefers mlkem768x25519-sha256 when cryptogra… |
 | [prompt-toolkit](catalog/pypi/prompt-toolkit.md) | ❓ | ❓ | ❓ | The package can serve terminal applications over Telnet or … |
 | [websocket-client](catalog/pypi/websocket-client.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
 | [Amazon Linux](catalog/os/amazon-linux.md) | 🔶 | 🔶 | 🔶 | The 2023.12.20261021 package snapshot pairs OpenSSL 3.5.8 w… |
-| [authlib](catalog/pypi/authlib.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
+| [authlib](catalog/pypi/authlib.md) | ❌ | ❌ | ❌ | Authlib’s bundled JOSE algorithms include RSA-OAEP for JWE … |
 | [Azure Identity](catalog/pypi/azure-identity.md) | 🟠 | 🟠 | 🟠 | The default authority is in Azure Public Cloud. Key exchang… |
 | [uv](catalog/pypi/uv.md) | ❓ | ❓ | ❓ | The package manager downloads packages and Python builds fr… |
 | [Android Conscrypt](catalog/tool/conscrypt.md) | ❌ | ❌ | ❌ | Conscrypt uses a platform build of BoringSSL to provide And… |
 | [joserfc](catalog/pypi/joserfc.md) | ❌ | ❌ | ❌ | The built-in JOSE algorithms use classical public-key crypt… |
-| [aws-lc-rs](catalog/crates/aws-lc-rs.md) | 🔶 | 🔶 | 🔶 | Check the recorded algorithm, minimum version and provider … |
+| [aws-lc-rs](catalog/crates/aws-lc-rs.md) | 🔶 | 🔶 | 🔶 | Applications can select ML-KEM for key encapsulation and ML… |
 | [SunJSSE TLS provider](catalog/tool/sunjsse.md) | ✅ | ✅ | ❌ | SunJSSE supplies a TLS implementation for Java applications… |
 | [debian &#40;Docker image&#41;](catalog/docker-images/debian.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [pymysql](catalog/pypi/pymysql.md) | ❌ | ❌ | ❓ | PyMySQL 1.2.4 uses classical RSA for password wrapping. TLS… |
-| [openssl &#40;Ruby gem&#41;](catalog/rubygems/openssl.md) | ✅ | ✅ | 🔶 | Check the recorded algorithm, minimum version and provider … |
+| [openssl &#40;Ruby gem&#41;](catalog/rubygems/openssl.md) | ✅ | ✅ | 🔶 | Ruby can inherit the X25519MLKEM768 TLS offer from OpenSSL … |
 | [Java &#40;OpenJDK / SunJSSE&#41;](catalog/runtime/java.md) | ✅ | ✅ | 🔶 | Check the JSSE provider, named groups and JDK update line. |
 | [Schannel](catalog/tool/schannel.md) | 🔶 | 🔶 | 🔶 | Check Windows servicing level and the supported-groups poli… |
 | [net-http](catalog/rubygems/net-http.md) | ❓ | ❓ | ❓ | Check Ruby OpenSSL for the effective algorithms. |
@@ -217,15 +217,15 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [google-cloud-storage](catalog/pypi/google-cloud-storage.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
 | [Ruby / OpenSSL](catalog/runtime/ruby.md) | ✅ | ✅ | 🔶 | Check the Ruby/OpenSSL gem and the loaded SSL library. |
 | [github.com/valyala/fasthttp](catalog/go/github.com/valyala/fasthttp.md) | ❓ | ❓ | ❓ | The documented interface implements a network client, netwo… |
-| [p256](catalog/crates/p256.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [p384](catalog/crates/p384.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
+| [p256](catalog/crates/p256.md) | ❌ | ❌ | ❌ | RustCrypto’s p256 crate implements classical ECDH key agree… |
+| [p384](catalog/crates/p384.md) | ❌ | ❌ | ❌ | The p384 crate uses the classical NIST P-384 curve for key … |
 | [eclipse-temurin &#40;Docker image&#41;](catalog/docker-images/eclipse-temurin.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [pycryptodome](catalog/pypi/pycryptodome.md) | 🔶 | 🔶 | 🔶 | PyCryptodome 4.8.0 adds composite ML-DSA signatures and two… |
 | [LangChain](catalog/pypi/langchain.md) | 🟠 | 🟠 | 🟠 | Hosted model calls use provider integrations. The transport… |
 | [Docker SDK for Python](catalog/pypi/docker.md) | 🟠 | 🟠 | 🟠 | The client supports TLS for remote Docker Engine connection… |
 | [ml-kem &#40;Rust crate&#41;](catalog/crates/ml-kem.md) | 🔶 | 🔶 | ➖ | Choose an ML-KEM parameter set in the RustCrypto API. The c… |
-| [p521](catalog/crates/p521.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [rsa &#40;Rust crate&#41;](catalog/crates/rsa.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
+| [p521](catalog/crates/p521.md) | ❌ | ❌ | ❌ | The p521 crate uses the classical NIST P-521 curve for key … |
+| [rsa &#40;Rust crate&#41;](catalog/crates/rsa.md) | ❌ | ❌ | ❌ | RustCrypto’s rsa crate implements RSA encryption and signat… |
 | [alpine &#40;Docker image&#41;](catalog/docker-images/alpine.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [php &#40;Docker image&#41;](catalog/docker-images/php.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [.NET](catalog/runtime/dotnet.md) | 🟠 | 🟠 | 🔶 | Check both the OS TLS provider and the PQ API’s IsSupported… |
@@ -237,17 +237,17 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Minipass fetch transport](catalog/npm/minipass-fetch.md) | ❓ | ❓ | ❓ | Minipass fetch uses Node.js HTTP and HTTPS client APIs. |
 | [github.com/coreos/etcd](catalog/go/github.com/coreos/etcd.md) | ❓ | ❓ | ❓ | The legacy etcd module includes the server and its TLS tran… |
 | [webencodings](catalog/pypi/webencodings.md) | ❓ | ❓ | ❓ | Encoding lookup is local. Regenerating the label table fetc… |
-| [github.com/btcsuite/btcd/btcec/v2](catalog/go/github.com/btcsuite/btcd/btcec/v2.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [ml-dsa &#40;Rust crate&#41;](catalog/crates/ml-dsa.md) | 🔶 | ➖ | 🔶 | Check the recorded algorithm, minimum version and provider … |
+| [github.com/btcsuite/btcd/btcec/v2](catalog/go/github.com/btcsuite/btcd/btcec/v2.md) | ❌ | ❌ | ❌ | The Go btcec module uses the classical secp256k1 curve for … |
+| [ml-dsa &#40;Rust crate&#41;](catalog/crates/ml-dsa.md) | 🔶 | ➖ | 🔶 | The Rust ml-dsa crate lets callers choose an ML-DSA paramet… |
 | [github.com/cloudflare/circl](catalog/go/github.com/cloudflare/circl.md) | 🔶 | 🔶 | 🔶 | Select the desired KEM or signature scheme in CIRCL. Suppor… |
 | [github.com/coreos/go-oidc/v3](catalog/go/github.com/coreos/go-oidc/v3.md) | ✅ | ✅ | 🔶 | v3.22.0 requires Go 1.25 and defaults to http.DefaultClient… |
 | [Go standard HTTP transport](catalog/go/net/http.md) | ❓ | ❓ | ❓ | The Go standard library HTTP transport uses crypto/tls for … |
 | [AWS Common Runtime for Node.js](catalog/npm/aws-crt.md) | ❌ | ➖ | ❌ | The AWS Common Runtime Node bindings expose native ECDSA P-… |
 | [npm make-fetch-happen](catalog/npm/make-fetch-happen.md) | ❓ | ❓ | ❓ | The make-fetch-happen library uses Minipass fetch for remot… |
-| [ecdsa &#40;Python package&#41;](catalog/pypi/ecdsa.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
+| [ecdsa &#40;Python package&#41;](catalog/pypi/ecdsa.md) | ❌ | ❌ | ❌ | The Python ecdsa package uses classical elliptic curves for… |
 | [Windows SMB 3.1.1 encryption](catalog/tool/windows-smb.md) | 🟠 | ➖ | ➖ | Windows SMB 3.1.1 supports AES-GCM encryption for network s… |
 | [WireGuard](catalog/vpn/wireguard.md) | ❌ | ❌ | ➖ | WireGuard’s own key exchange &#40;Curve25519&#41; is not post-quant… |
-| [github.com/ethereum/go-ethereum](catalog/go/github.com/ethereum/go-ethereum.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
+| [github.com/ethereum/go-ethereum](catalog/go/github.com/ethereum/go-ethereum.md) | ❌ | ❌ | ❌ | Geth uses classical ECIES for peer encryption and ECDSA on … |
 | [GitPython](catalog/pypi/gitpython.md) | 🟠 | 🟠 | 🟠 | Remote operations use the configured Git transport. Key exc… |
 | [RapidFuzz](catalog/pypi/rapidfuzz.md) | ❓ | ❓ | ❓ | String comparison runs locally. Benchmark and Unicode data … |
 | [Playwright for Python](catalog/pypi/playwright.md) | 🟠 | 🟠 | 🟠 | Page navigation uses the selected browser. Its key exchange… |
@@ -258,7 +258,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [github.com/rabbitmq/amqp091-go](catalog/go/github.com/rabbitmq/amqp091-go.md) | 🟠 | 🟠 | 🟠 | For amqps connections, the client uses Go TLS. The negotiat… |
 | [@hpke/core](catalog/npm/%40hpke/core.md) | 🔶 | 🔶 | ➖ | Use a compatible HPKE extension to select a post-quantum KE… |
 | [Node XML Crypto](catalog/npm/xml-crypto.md) | ❌ | ➖ | ❌ | XML Crypto implements XML digital signatures for Node.js. |
-| [json-jwt](catalog/rubygems/json-jwt.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
+| [json-jwt](catalog/rubygems/json-jwt.md) | ❌ | ❌ | ❌ | The json-jwt gem supports RSA or symmetric algorithms for J… |
 | [Rustls with ring](catalog/tool/rustls-ring.md) | ❌ | ❌ | ❌ | Rustls 0.23.48 deprecates its ring provider because it does… |
 | [pypdfium2](catalog/pypi/pypdfium2.md) | 🟠 | 🟠 | 🟠 | Source setup can fetch PDFium over HTTPS. Key exchange and … |
 | [github.com/go-git/go-git/v5](catalog/go/github.com/go-git/go-git/v5.md) | ❓ | ❓ | ❓ | The package clones and pushes repositories over HTTPS, SSH … |
@@ -270,7 +270,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Electron application runtime](catalog/tool/electron.md) | ❓ | ❓ | ❓ | Electron uses Chromium networking for electron.net and rend… |
 | [Windows HTTP Services &#40;WinHTTP&#41;](catalog/tool/winhttp.md) | ❓ | ❓ | ❓ | WinHTTP is a Windows HTTP client API that uses the system S… |
 | [gunicorn](catalog/pypi/gunicorn.md) | ❓ | ❓ | ❓ | Gunicorn listens for HTTP requests and supports TLS through… |
-| [hpke](catalog/crates/hpke.md) | 🔶 | 🔶 | ➖ | Check the recorded algorithm, minimum version and provider … |
+| [hpke](catalog/crates/hpke.md) | 🔶 | 🔶 | ➖ | Rust applications can choose an HPKE suite with ML-KEM or X… |
 | [slh-dsa &#40;Rust crate&#41;](catalog/crates/slh-dsa.md) | 🔶 | ➖ | 🔶 | Select the SLH-DSA parameter set when creating a signing ke… |
 | [ssh-key](catalog/crates/ssh-key.md) | 🔶 | ➖ | 🔶 | Composite ML-DSA signatures are optional since 0.7.0. Versi… |
 | [amazonlinux &#40;Docker image&#41;](catalog/docker-images/amazonlinux.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
@@ -372,15 +372,15 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [@peculiar/x509](catalog/npm/%40peculiar/x509.md) | 🔶 | ➖ | 🔶 | Version 2.1.0 adds ML-DSA and SLH-DSA certificate handlers … |
 | [Smithy Node HTTP handler](catalog/npm/%40smithy/node-http-handler.md) | ❓ | ❓ | ❓ | The Smithy Node HTTP handler uses the Node HTTPS request AP… |
 | [jws](catalog/npm/jws.md) | ❌ | ➖ | ❌ | Check JOSE JWS algorithm selection via jwa where this depen… |
-| [tweetnacl](catalog/npm/tweetnacl.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [fido2](catalog/pypi/fido2.md) | ❌ | ❌ | ✅ | Check the recorded algorithm, minimum version and provider … |
-| [python-jose](catalog/pypi/python-jose.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
+| [tweetnacl](catalog/npm/tweetnacl.md) | ❌ | ❌ | ❌ | TweetNaCl.js uses X25519 for public-key box encryption and … |
+| [fido2](catalog/pypi/fido2.md) | ❌ | ❌ | ✅ | The fido2 2.3.0 server offers ML-DSA credentials by default… |
+| [python-jose](catalog/pypi/python-jose.md) | ❌ | ❌ | ❌ | The python-jose algorithm lists include RSA-OAEP for JWE ke… |
 | [ed25519 &#40;Ruby gem&#41;](catalog/rubygems/ed25519.md) | ❌ | ➖ | ❌ | Check Ed25519 where this dependency is used. |
 | [EventMachine HTTP request client](catalog/rubygems/em-http-request.md) | ❓ | ❓ | ❓ | The em-http-request gem uses EventMachine to start TLS for … |
 | [gpgme](catalog/rubygems/gpgme.md) | 🔶 | 🔶 | 🔶 | GPGME can use ML-KEM for OpenPGP encryption with GnuPG 2.5.… |
 | [Ruby IO Endpoint](catalog/rubygems/io-endpoint.md) | ❓ | ❓ | ❓ | The io-endpoint Ruby gem uses Ruby OpenSSL for its SSL endp… |
-| [rbsecp256k1](catalog/rubygems/rbsecp256k1.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
-| [ruby-saml](catalog/rubygems/ruby-saml.md) | ❓ | ❓ | ❌ | Review the package’s key exchange and signature paths where… |
+| [rbsecp256k1](catalog/rubygems/rbsecp256k1.md) | ❌ | ❌ | ❌ | The rbsecp256k1 gem supports classical ECDSA and BIP340 Sch… |
+| [ruby-saml](catalog/rubygems/ruby-saml.md) | ❓ | ❓ | ❌ | The ruby-saml toolkit supports RSA with SHA-256 for XML sig… |
 | [Bun](catalog/runtime/bun.md) | ✅ | ✅ | ❓ | Check the TLS handshake independently of Bun’s WebCrypto me… |
 | [Google Chrome](catalog/tool/chrome.md) | ✅ | ✅ | 🔶 | Chrome offers hybrid X25519MLKEM768 key exchange by default… |
 | [GnuTLS](catalog/tool/gnutls.md) | 🔶 | 🔶 | 🔶 | Check the distribution build and effective priority string. |
@@ -499,7 +499,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [ryu](catalog/crates/ryu.md) | ➖ | ➖ | ➖ | The crate formats floating-point numbers as text. |
 | [github.com/go-sql-driver/mysql](catalog/go/github.com/go-sql-driver/mysql.md) | ❌ | ❌ | ❓ | The driver uses RSA-OAEP for RSA password wrapping. Go hand… |
 | [github.com/go-logr/logr](catalog/go/github.com/go-logr/logr.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [ring](catalog/crates/ring.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
+| [ring](catalog/crates/ring.md) | ❌ | ❌ | ❌ | The ring crate supports X25519 and ECDH on P-256 or P-384 f… |
 | [tzdata](catalog/pypi/tzdata.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [anyio](catalog/pypi/anyio.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [ruff](catalog/pypi/ruff.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |

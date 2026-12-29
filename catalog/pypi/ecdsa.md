@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "ECDSA"
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "The Python ecdsa package uses classical elliptic curves for ECDH key agreement and ECDSA or EdDSA signatures."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: primitive-api
@@ -63,7 +63,7 @@ scopes:
     label: Local public-key cryptography APIs
     operation: primitive-api
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The application calls the ecdsa package for ECDH, ECDSA or EdDSA operations.
     roles:
       - local
     role_coverage: complete
@@ -111,4 +111,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+The Python ecdsa package uses classical elliptic curves for ECDH key agreement and ECDSA or EdDSA signatures.

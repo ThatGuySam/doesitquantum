@@ -113,7 +113,7 @@ scopes:
     label: Local JOSE encryption and signatures
     operation: file-encryption
     plane: at-rest
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The application selects a compatible JWE extension and key for ML-KEM encryption or uses a companion module or Go 1.27 for ML-DSA signatures.
     roles:
       - local
     role_coverage: complete

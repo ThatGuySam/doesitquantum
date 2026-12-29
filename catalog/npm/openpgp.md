@@ -51,7 +51,7 @@ signatures:
       published: "2026-11-14"
       accessed: "2026-12-03"
       quote: "PQC: implement ML-KEM-1024+X448 and ML-DSA-87+Ed448"
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "OpenPGP.js 6.3.3 lists classical public-key algorithms for encryption and signatures."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: file-encryption
@@ -85,7 +85,7 @@ scopes:
     label: OpenPGP.js file encryption and signing
     operation: file-encryption
     plane: at-rest
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The application encrypts or signs OpenPGP data with the algorithms in OpenPGP.js 6.3.3.
     roles:
       - local
     role_coverage: complete
@@ -132,4 +132,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+OpenPGP.js 6.3.3 lists classical public-key algorithms for encryption and signatures.

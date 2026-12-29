@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "pure-Python RSA implementation"
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "The Python rsa package implements classical RSA public-key operations."
 last_verified: "2026-12-07"
 confidence: "primary"
 headline_scope: primitive-api
@@ -63,7 +63,7 @@ scopes:
     label: Local public-key cryptography APIs
     operation: primitive-api
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The application uses the pure Python rsa package for encryption or signatures.
     roles:
       - local
     role_coverage: complete
@@ -101,4 +101,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+The Python rsa package implements classical RSA public-key operations.

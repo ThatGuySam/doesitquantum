@@ -60,7 +60,7 @@ signatures:
       published: null
       accessed: "2026-12-13"
       quote: "Add ML-DSA signature context strings behind the \"unstable\" feature flag"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+summary: "Applications can select ML-KEM for key encapsulation and ML-DSA for signatures. The APIs became stable in aws-lc-rs 1.12.0 and 1.18.0 respectively."
 last_verified: "2026-12-13"
 confidence: "primary"
 statement_hosts:
@@ -105,7 +105,7 @@ scopes:
     label: Local public-key cryptography APIs
     operation: primitive-api
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The application calls the ML-KEM or ML-DSA API in aws-lc-rs.
     roles:
       - local
     role_coverage: complete
@@ -194,7 +194,7 @@ dependencies:
     phase: runtime
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Applications can select ML-KEM for key encapsulation and ML-DSA for signatures. The APIs became stable in aws-lc-rs 1.12.0 and 1.18.0 respectively.
 
 ## Official statements
 

@@ -69,7 +69,7 @@ signatures:
       published: null
       accessed: "2026-12-29"
       quote: "Post-quantum algorithms are supported by\n     the OpenSSL, and Rust Crypto crypto backends."
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+summary: "Sequoia OpenPGP 2.4.0 lets callers choose hybrid ML-KEM recipients for encryption and composite ML-DSA or SLH-DSA keys for signing."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: file-encryption
@@ -139,7 +139,7 @@ scopes:
     label: Sequoia OpenPGP file encryption and signatures
     operation: file-encryption
     plane: at-rest
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The application selects a supported OpenPGP recipient or signing key with the OpenSSL or experimental RustCrypto backend.
     roles:
       - local
     role_coverage: complete
@@ -185,7 +185,7 @@ scopes:
         group: ml-kem
         target: crates/ml-kem
         version_constraint: ^0.3.2 (optional)
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The build enables the optional ml-kem crate for an OpenPGP recipient that combines ML-KEM with X25519 or X448.
         feature: Optional ML-KEM primitive
         source_refs:
           - registry-1
@@ -199,7 +199,7 @@ scopes:
         group: ml-dsa
         target: crates/ml-dsa
         version_constraint: ^0.1.1 (optional)
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The build enables the optional ml-dsa crate for a composite OpenPGP signature.
         feature: Optional ML-DSA primitive
         source_refs:
           - registry-2
@@ -213,7 +213,7 @@ scopes:
         group: slh-dsa
         target: crates/slh-dsa
         version_constraint: ^0.0.3 (optional)
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The build enables the optional slh-dsa crate for an OpenPGP signature.
         feature: Optional SLH-DSA primitive
         source_refs:
           - registry-3
@@ -638,4 +638,4 @@ dependencies:
     phase: runtime
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Sequoia OpenPGP 2.4.0 lets callers choose hybrid ML-KEM recipients for encryption and composite ML-DSA or SLH-DSA keys for signing.

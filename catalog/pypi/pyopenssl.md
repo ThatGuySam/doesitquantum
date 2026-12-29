@@ -165,7 +165,7 @@ scopes:
         group: openssl
         target: tool/openssl
         version_constraint: OpenSSL 3.5 or later for built-in ML-KEM
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The pyOpenSSL context uses OpenSSL 3.5 with its default TLS groups intact to offer X25519MLKEM768.
         feature: OpenSSL library loaded by the binding
         source_refs:
           - key-exchange-1
@@ -180,7 +180,7 @@ scopes:
         group: cryptography
         target: pypi/cryptography
         version_constraint: cryptography<52,>=49.0.0
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The installed cryptography binding connects pyOpenSSL to the native library that supplies its TLS key exchange groups.
         feature: PyCA OpenSSL binding
         source_refs:
           - registry-2

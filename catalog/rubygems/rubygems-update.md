@@ -47,7 +47,7 @@ signatures:
       published: null
       accessed: "2026-12-28"
       quote: "--key-algorithm ALGORITHM    Select key algorithm for --build from #                                      RSA, DSA, EC, ML-DSA-44, ML-DSA-65, #                                      or ML-DSA-87. Defaults to RSA."
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+summary: "RubyGems 4.1.0 can sign gems with an ML-DSA key and a compatible provider. Ruby OpenSSL handles HTTPS separately."
 last_verified: "2026-12-03"
 confidence: "primary"
 statement_hosts:
@@ -110,7 +110,7 @@ scopes:
 dependencies: []
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+RubyGems 4.1.0 can sign gems with an ML-DSA key and a compatible provider. Ruby OpenSSL handles HTTPS separately.
 
 ## Official statements
 

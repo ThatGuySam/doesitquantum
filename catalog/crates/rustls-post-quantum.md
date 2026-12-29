@@ -148,7 +148,7 @@ scopes:
     label: Explicit Rustls post-quantum provider
     operation: tls
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The application selects the provider for ML-KEM key exchange before rustls 0.23.22 or enables its experimental ML-DSA signature support.
     roles:
       - client
       - server
@@ -217,7 +217,7 @@ scopes:
         group: aws-lc-rs
         target: crates/aws-lc-rs
         version_constraint: ^1.14
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The selected Rustls provider uses aws-lc-rs for ML-KEM key exchange.
         feature: KEM operations used by the Rustls provider
         source_refs:
           - registry-1
@@ -231,7 +231,7 @@ scopes:
         group: rustls
         target: crates/rustls
         version_constraint: ^0.23.30
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The application installs the provider in Rustls for ML-KEM key exchange. From 0.23.22, Rustls includes these groups itself.
         feature: TLS integration for the provider
         source_refs:
           - registry-2
@@ -245,7 +245,7 @@ scopes:
         group: rustls-webpki
         target: crates/rustls-webpki
         version_constraint: ^0.103.5
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The application uses rustls-webpki through the provider to verify ML-DSA certificate signatures.
         feature: ML-DSA certificate signature verification
         source_refs:
           - registry-3

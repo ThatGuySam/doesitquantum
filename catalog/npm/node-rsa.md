@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "scheme used for `sign` / `verify`"
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "The node-rsa library uses RSA for public-key encryption, signing and verification."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: primitive-api
@@ -63,7 +63,7 @@ scopes:
     label: Local public-key cryptography APIs
     operation: primitive-api
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The application selects a node-rsa encryption or signature scheme.
     roles:
       - local
     role_coverage: complete
@@ -101,4 +101,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+The node-rsa library uses RSA for public-key encryption, signing and verification.

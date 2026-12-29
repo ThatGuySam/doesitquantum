@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "ECDSAP256SHA256"
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "The miekg/dns DNSSEC registry lists classical signing algorithms. DNS over TLS uses the Go TLS configuration supplied by the client."
 last_verified: "2026-12-22"
 confidence: "primary"
 headline_scope: dnssec
@@ -68,7 +68,7 @@ scopes:
     label: DNSSEC record signing and verification
     operation: dnssec
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The Go application signs or verifies DNSSEC records with miekg/dns.
     roles:
       - local
     role_coverage: complete
@@ -107,4 +107,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+The miekg/dns DNSSEC registry lists classical signing algorithms. DNS over TLS uses the Go TLS configuration supplied by the client.

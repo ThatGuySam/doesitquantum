@@ -102,7 +102,7 @@ scopes:
     label: Local public-key cryptography APIs
     operation: primitive-api
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The Go application selects a CIRCL scheme such as ML-KEM-768 for key encapsulation or ML-DSA-65 for signing.
     roles:
       - local
     role_coverage: complete

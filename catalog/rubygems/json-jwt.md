@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "[:RS256, :RS384, :RS512]"
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "The json-jwt gem supports RSA or symmetric algorithms for JWE key management and classical or symmetric algorithms for JWS."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: file-encryption
@@ -63,7 +63,7 @@ scopes:
     label: Local JOSE or XML crypto
     operation: file-encryption
     plane: at-rest
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The Ruby application uses json-jwt to encrypt a token or process its signature.
     roles:
       - local
     role_coverage: complete
@@ -126,4 +126,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+The json-jwt gem supports RSA or symmetric algorithms for JWE key management and classical or symmetric algorithms for JWS.

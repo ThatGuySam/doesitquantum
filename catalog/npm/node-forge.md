@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "sign data with a private key"
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "The documented node-forge APIs use RSA for public-key encryption and RSA or Ed25519 for signatures."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: primitive-api
@@ -63,7 +63,7 @@ scopes:
     label: Local public-key cryptography APIs
     operation: primitive-api
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The JavaScript application calls the node-forge public-key encryption or signing API.
     roles:
       - local
     role_coverage: complete
@@ -96,4 +96,4 @@ scopes:
 dependencies: []
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+The documented node-forge APIs use RSA for public-key encryption and RSA or Ed25519 for signatures.

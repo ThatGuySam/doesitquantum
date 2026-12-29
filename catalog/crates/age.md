@@ -48,7 +48,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "A simple, secure, and modern encryption library."
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+summary: "The age Rust crate supports tagged post-quantum recipients from 0.12.0 and native X-Wing recipients and identities from 0.13.0."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: file-encryption
@@ -88,7 +88,7 @@ scopes:
     label: age Rust file encryption
     operation: file-encryption
     plane: at-rest
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The application encrypts a file for a tagged post-quantum recipient or uses a native X-Wing recipient or identity.
     roles:
       - local
     role_coverage: complete
@@ -112,7 +112,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-applicable
-        note: Check the recorded algorithm, minimum version and provider for the feature you use.
+        note: The recipient API encrypts files without signing them.
         basis: primary
         since_version: null
         algorithm: null
@@ -128,7 +128,7 @@ scopes:
         group: ml-kem
         target: crates/ml-kem
         version_constraint: ^0.3
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The selected recipient uses ML-KEM for the post-quantum part of file encryption.
         feature: ML-KEM implementation used by the PQ recipient path
         source_refs:
           - registry-1
@@ -142,7 +142,7 @@ scopes:
         group: x25519-dalek
         target: crates/x25519-dalek
         version_constraint: ^3
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The application selects an X-Wing recipient, which uses X25519 alongside ML-KEM-768.
         feature: X25519 component of the hybrid recipient construction
         source_refs:
           - registry-2
@@ -465,4 +465,4 @@ dependencies:
     phase: runtime
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+The age Rust crate supports tagged post-quantum recipients from 0.12.0 and native X-Wing recipients and identities from 0.13.0.

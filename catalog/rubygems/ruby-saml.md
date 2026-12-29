@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: RSA_SHA256
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "The ruby-saml toolkit supports RSA with SHA-256 for XML signatures. The XML encryption algorithm remains unverified."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: file-encryption
@@ -68,7 +68,7 @@ scopes:
     label: Local JOSE or XML crypto
     operation: file-encryption
     plane: at-rest
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The application uses ruby-saml to process XML signatures on SAML data.
     roles:
       - local
     role_coverage: complete
@@ -102,4 +102,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+The ruby-saml toolkit supports RSA with SHA-256 for XML signatures. The XML encryption algorithm remains unverified.

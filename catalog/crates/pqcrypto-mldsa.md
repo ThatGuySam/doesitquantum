@@ -130,7 +130,7 @@ scopes:
     label: Local signature API
     operation: signing
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The application signs a message with an ML-DSA module in pqcrypto-mldsa, for example by calling mldsa44_detached_sign.
     roles:
       - local
     role_coverage: complete

@@ -142,7 +142,7 @@ scopes:
     label: Local public-key cryptography APIs
     operation: primitive-api
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The application calls the ML-KEM or ML-DSA API with a compatible backend. The upstream OpenSSL wheels include both from cryptography 48.0.0.
     roles:
       - local
     role_coverage: complete

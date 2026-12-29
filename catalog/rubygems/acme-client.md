@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Client for the ACME protocol."
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "The acme-client gem depends on Faraday. The configured adapter’s TLS key exchange and the client’s JWS algorithm remain unverified."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: ACME client HTTPS
     operation: tls
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The ACME client connects to a certificate authority over HTTPS.
     roles:
       - client
     role_coverage: complete
@@ -94,7 +94,7 @@ scopes:
         group: faraday
         target: rubygems/faraday
         version_constraint: '>= 1.0, < 3.0.0'
-        applies_when: Review the package’s key exchange and signature paths where it is used.
+        applies_when: The Faraday adapter handles the HTTPS request to the ACME server.
         feature: HTTP transport for ACME API requests
         source_refs:
           - registry-1
@@ -120,4 +120,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+The acme-client gem depends on Faraday. The configured adapter’s TLS key exchange and the client’s JWS algorithm remain unverified.

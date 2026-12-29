@@ -46,7 +46,7 @@ signatures:
       published: "2026-04-18"
       accessed: "2026-12-03"
       quote: "Post-quantum cryptography audit — RSA/ECC/SHA-1 usages flagged by NIST migration guidance"
-summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
+summary: "Paramiko 5.1.0 prefers mlkem768x25519-sha256 when cryptography provides ML-KEM and the SSH peer supports the hybrid. Host and user keys remain classical."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: ssh
@@ -201,4 +201,4 @@ dependencies:
     source: https://raw.githubusercontent.com/paramiko/paramiko/4.0.0/paramiko/transport.py
 ---
 
-Check the recorded algorithm, minimum version and provider for the feature you use.
+Paramiko 5.1.0 prefers mlkem768x25519-sha256 when cryptography provides ML-KEM and the SSH peer supports the hybrid. Host and user keys remain classical.

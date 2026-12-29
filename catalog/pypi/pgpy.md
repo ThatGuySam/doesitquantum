@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "EdDSA"
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "PGPy lists RSA and classical elliptic curves for OpenPGP encryption and supports classical signatures such as EdDSA."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: file-encryption
@@ -63,7 +63,7 @@ scopes:
     label: OpenPGP message encryption and signing
     operation: file-encryption
     plane: at-rest
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The application encrypts or signs an OpenPGP message with PGPy.
     roles:
       - local
     role_coverage: complete
@@ -96,4 +96,4 @@ scopes:
 dependencies: []
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+PGPy lists RSA and classical elliptic curves for OpenPGP encryption and supports classical signatures such as EdDSA.

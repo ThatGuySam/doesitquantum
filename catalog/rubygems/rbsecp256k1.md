@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: secp256k1 ECDSA and Schnorr signatures
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "The rbsecp256k1 gem supports classical ECDSA and BIP340 Schnorr signatures on secp256k1."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: primitive-api
@@ -68,7 +68,7 @@ scopes:
     label: Local public-key operations
     operation: primitive-api
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The application uses rbsecp256k1 for operations on the secp256k1 curve.
     roles:
       - local
     role_coverage: complete
@@ -116,4 +116,4 @@ dependencies:
     basis: declared
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+The rbsecp256k1 gem supports classical ECDSA and BIP340 Schnorr signatures on secp256k1.

@@ -61,7 +61,7 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: (SignatureScheme::ED25519, &[webpki_algs::ED25519]),
-summary: "Review the package’s key exchange and signature paths where it is used."
+summary: "The ring crate supports X25519 and ECDH on P-256 or P-384 for key agreement. Its signature APIs cover ECDSA, Ed25519 and RSA."
 last_verified: "2026-12-13"
 confidence: "primary"
 headline_scope: primitive-api
@@ -89,7 +89,7 @@ scopes:
     label: Local public-key cryptography APIs
     operation: primitive-api
     plane: data
-    applies_when: Review the package’s key exchange and signature paths where it is used.
+    applies_when: The application uses ring for local key agreement or signature operations.
     roles:
       - local
     role_coverage: complete
@@ -172,4 +172,4 @@ dependencies:
     phase: runtime
 ---
 
-Review the package’s key exchange and signature paths where it is used.
+The ring crate supports X25519 and ECDH on P-256 or P-384 for key agreement. Its signature APIs cover ECDSA, Ed25519 and RSA.

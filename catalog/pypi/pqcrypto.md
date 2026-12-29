@@ -87,7 +87,7 @@ scopes:
     label: Local public-key cryptography APIs
     operation: primitive-api
     plane: data
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The Python application imports an ML-KEM module for key encapsulation or an ML-DSA module for signing and verification.
     roles:
       - local
     role_coverage: complete

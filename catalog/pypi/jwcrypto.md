@@ -109,7 +109,7 @@ scopes:
     label: JWE and JWS cryptographic operations
     operation: file-encryption
     plane: at-rest
-    applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+    applies_when: The application chooses an ML-DSA algorithm for JWS with a compatible cryptography backend. JWE uses separate key management algorithms.
     roles:
       - local
     role_coverage: complete
@@ -151,7 +151,7 @@ scopes:
         group: cryptography
         target: pypi/cryptography
         version_constraint: cryptography>=39.0.0
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The application uses the cryptography backend for JWE key management with RSA, ECDH or symmetric keys.
         feature: JWE crypto implementation
         source_refs:
           - registry-1
@@ -165,7 +165,7 @@ scopes:
         group: cryptography
         target: pypi/cryptography
         version_constraint: cryptography>=39.0.0
-        applies_when: Check the recorded algorithm, minimum version and provider for the feature you use.
+        applies_when: The installed cryptography backend provides the ML-DSA algorithm selected for JWS.
         feature: JWS crypto implementation
         source_refs:
           - registry-2
