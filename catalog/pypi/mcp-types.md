@@ -48,12 +48,12 @@ upstream_url: https://github.com/modelcontextprotocol/python-sdk
 dependencies:
   - target: pypi/pydantic
     constraint: '>=2.12.0; python_version < "3.15"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/mcp-types/2.4.1/json
     basis: declared
   - target: pypi/pydantic
     constraint: '>=2.14.0; python_version >= "3.15"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/mcp-types/2.4.1/json
     basis: declared
   - target: pypi/typing-extensions

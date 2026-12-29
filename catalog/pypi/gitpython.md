@@ -125,7 +125,7 @@ dependencies:
     phase: build
   - target: pypi/typing-extensions
     constraint: '>=3.10.0.2; python_version < "3.10"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/gitpython/3.2.1/json
     basis: declared
 ---

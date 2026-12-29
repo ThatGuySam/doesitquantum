@@ -59,7 +59,7 @@ upstream_url: https://github.com/hynek/structlog
 dependencies:
   - target: pypi/typing-extensions
     constraint: ; python_version < "3.11"
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/structlog/26.1.0/json
     basis: declared
 ---

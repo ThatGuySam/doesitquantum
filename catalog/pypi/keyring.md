@@ -72,7 +72,7 @@ dependencies:
     phase: build
   - target: pypi/importlib-metadata
     constraint: '>=4.11.4; python_version < "3.12"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/keyring/25.7.0/json
     basis: declared
   - target: pypi/jaraco-classes
@@ -104,7 +104,7 @@ dependencies:
     phase: build
   - target: pypi/jeepney
     constraint: '>=0.4.2; sys_platform == "linux"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/keyring/25.7.0/json
     basis: declared
   - target: pypi/pyfakefs
@@ -157,7 +157,7 @@ dependencies:
     phase: build
   - target: pypi/pywin32-ctypes
     constraint: '>=0.2.0; sys_platform == "win32"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/keyring/25.7.0/json
     basis: declared
   - target: pypi/rst-linker
@@ -168,7 +168,7 @@ dependencies:
     phase: build
   - target: pypi/secretstorage
     constraint: '>=3.2; sys_platform == "linux"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/keyring/25.7.0/json
     basis: declared
   - target: pypi/shtab

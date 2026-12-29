@@ -69,7 +69,7 @@ upstream_url: https://github.com/jaraco/jaraco.context
 dependencies:
   - target: pypi/backports-tarfile
     constraint: ; python_version < "3.12"
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/jaraco-context/6.1.2/json
     basis: declared
   - target: pypi/furo

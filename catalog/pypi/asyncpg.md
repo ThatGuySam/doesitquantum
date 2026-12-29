@@ -66,7 +66,7 @@ upstream_url: https://github.com/MagicStack/asyncpg
 dependencies:
   - target: pypi/async-timeout
     constraint: '>=4.0.3; python_version < "3.11.0"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/asyncpg/0.32.0/json
     basis: declared
   - target: pypi/gssapi

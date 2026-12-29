@@ -6157,3 +6157,10 @@
 {"date":"2026-12-29","type":"added","ecosystem":"pypi","id":"uritemplate","summary":"Add uritemplate 4.2.0. uritemplate builds URI strings. In the example a separate HTTP client sends the request."}
 {"date":"2026-12-29","type":"added","ecosystem":"pypi","id":"webencodings","summary":"Add webencodings 0.6.1. Encoding lookup is local. Regenerating the label table fetches data from WHATWG, with the final transport unverified."}
 {"date":"2026-12-29","type":"added","ecosystem":"pypi","id":"xxhash","summary":"Add xxhash 4.1.0. The publisher describes xxHash as a non-cryptographic hash. It provides neither key exchange nor digital signatures."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"asyncpg","summary":"Respect Python version or platform conditions on async-timeout in asyncpg."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"docker","summary":"Respect Python version or platform conditions on pywin32 in Docker SDK for Python."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"gitpython","summary":"Respect Python version or platform conditions on typing-extensions in GitPython."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"jaraco-context","summary":"Respect Python version or platform conditions on backports-tarfile in jaraco.context."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"keyring","summary":"Respect Python version or platform conditions on importlib-metadata, jeepney, pywin32-ctypes, secretstorage in keyring."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"mcp-types","summary":"Respect Python version or platform conditions on pydantic in MCP Types."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"structlog","summary":"Respect Python version or platform conditions on typing-extensions in structlog."}

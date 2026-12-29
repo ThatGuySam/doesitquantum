@@ -91,7 +91,7 @@ dependencies:
     phase: build
   - target: pypi/pywin32
     constraint: '>=304; sys_platform == "win32"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/docker/7.2.0/json
     basis: declared
   - target: pypi/requests
