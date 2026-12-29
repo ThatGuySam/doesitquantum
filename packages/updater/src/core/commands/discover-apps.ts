@@ -145,14 +145,15 @@ export async function discoverApps(input: RunInput<{ store: AppStore; country?: 
       return row
     }
     if (!observation || !bundle) {
-      skipped.push({ key: registry, reason: "Lookup did not return app metadata" })
+      skipped.push({ key: registry, code: "apple-lookup-unresolved", reason: "Lookup did not return app metadata" })
       return row
     }
     // A universal purchase can return iOS metadata. Only the Mac chart can establish
     // the bundle in that case. Never publish an iOS route for a Mac distribution.
     const mobileLookup = !iosChart && observation.app.kind === "software"
     if (mobileLookup && !app.bundleId) {
-      skipped.push({ key: registry, reason: "Mac chart lacks a bundle ID and Lookup only returned iOS metadata" })
+      skipped.push({ key: registry, code: "apple-lookup-unresolved",
+        reason: "Mac chart lacks a bundle ID and Lookup only returned iOS metadata" })
       return row
     }
     const lookup = mobileLookup ? { ...observation.app, seller: null, genre: null, url: undefined } : observation.app

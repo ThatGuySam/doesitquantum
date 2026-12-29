@@ -57,6 +57,28 @@ test("uses batched Lookup to propose sourced iOS entries and a feed snapshot", a
   expect(encodeChanges((await discoverApps(input, replay("ios"))).changes)).toBe(encodeChanges(result.changes))
 })
 
+test("reports only eligible listings still missing metadata after Apple Lookup retries", async () => {
+  const input = { catalog: [], date: "2030-01-03", options: { store: "ios" as const } }
+  const recorded = replay("ios")
+  const lookups: string[] = []
+  const result = await discoverApps(input, {
+    ...recorded,
+    fetch: async (url) => {
+      const ids = new URL(String(url)).searchParams.get("id")
+      if (ids === null) return recorded.fetch(url)
+      lookups.push(ids)
+      // The first listing was previously removed. Only the second recovers on retry.
+      return ids === second ? recorded.fetch(url) : Response.json({ results: [] })
+    },
+  })
+  expect(lookups).toEqual([`${first},${second},${whatsapp}`, first, second, whatsapp])
+  expect(result.errors).toEqual([])
+  expect(entries(result).map(({ entry }) => entry.registry)).toEqual([`app-store/${second}`])
+  expect(result.skipped.filter(({ code }) => code)).toEqual([{
+    key: `app-store/${whatsapp}`, code: "apple-lookup-unresolved", reason: "Lookup did not return app metadata",
+  }])
+})
+
 test("suffixes a case-only bundle collision with the track ID", async () => {
   const result = await discoverApps({ catalog: [], date, options: { store: "ios" } }, replay("ios", true))
   expect(entries(result).map(({ key }) => key)).toContain(`ios-apps/com.fireapps.marquis.yapexperience-${second}`)

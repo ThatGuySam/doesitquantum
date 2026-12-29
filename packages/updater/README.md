@@ -62,6 +62,12 @@ Update and discovery commands write proposal JSONL to stdout and a run report to
 
 `counts.automated` and `counts.agent` sum to `counts.entries`. Command counts overlap when an entry supports multiple commands. `discover apps` can record an existing track ID in a chart snapshot. Package discovery selects new entries. Entries listed as `agent` need manual research for updates. Capability and applicability reviews also need an agent or a human. App entries with `priority: low` are omitted from update sweeps, coverage, and digest highlights. They remain available in the full catalog. The README's top apps require `priority: high`.
 
+For Apple charts, check `errors` and count rows in `skipped` with `code` set to
+`apple-lookup-unresolved`. Those listings still lack usable metadata after the available
+Lookup attempts. This includes Mac listings without a chart bundle ID when Lookup returns only
+iOS metadata. The command keeps the chart and any candidates and can exit successfully.
+Older reports have only `key` and `reason` on these rows.
+
 Microsoft Store discovery shares a 100-second request budget across chart pages, metadata batches
 and retries. A valid chart can still yield a partial report. Check `errors` before reviewing those
 candidates. A chart rank establishes the listing only. A version needs a matching preferred SKU.

@@ -126,6 +126,7 @@ test("iOS-only Lookup cannot supply a Mac version, publisher, or missing bundle"
   const noBundle = await apple(phone, "mas", { lookup, omitBundle: true })
   expect(added(noBundle)).toEqual([])
   expect(noBundle.skipped[0]?.reason).toContain("lacks a bundle")
+  expect(noBundle.skipped[0]?.code).toBe("apple-lookup-unresolved")
 })
 
 test("contradictory Apple identities cannot add or link the wrong listing", async () => {
@@ -133,6 +134,7 @@ test("contradictory Apple identities cannot add or link the wrong listing", asyn
   const original = added(await apple(app, "mas"))[0]!
   const conflict = await apple(app, "mas", { catalog: [{ ...original, text: "" }], lookup: { bundleId: "com.example.other" } })
   expect(conflict.skipped[0]?.reason).toContain("disagrees")
+  expect(conflict.skipped[0]?.code).toBeUndefined()
   expect(snapshot(conflict).catalog_key).toBeNull()
   for (const lookup of [{ trackId: "456" }, { trackId: [app.id] }, { trackViewUrl: "https://apps.apple.com/app/id456" }]) {
     const result = await apple(app, "mas", { lookup })

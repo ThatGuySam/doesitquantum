@@ -105,7 +105,7 @@ export interface RunDeps {
 
 export interface RunResult {
   changes: Change[]
-  skipped: { key: string; reason: string }[]
+  skipped: { key: string; reason: string; code?: "apple-lookup-unresolved" }[]
   errors: SourceError[]
   cursor: string | null
   sources_succeeded: number
