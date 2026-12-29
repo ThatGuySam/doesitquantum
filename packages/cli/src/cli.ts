@@ -245,9 +245,12 @@ function runLocal(entries: Entry[], json: boolean): number {
       `  ${head} key exchange: ${MARK[row.keyExchange].padEnd(6)} signatures: ${MARK[row.signatures]}`,
     )
   }
-  console.log(
-    '\n"setup" for OpenSSH signatures means you can create a post-quantum key but have to do it.',
-  )
+  if (rows.some((row) => row.id === "openssh-client" && row.signatures === "pq-opt-in")) {
+    console.log(
+      "\nHybrid OpenSSH host authentication needs a compatible server signing key. " +
+      "The server may already have one. Client preferences also affect which key is used.",
+    )
+  }
   return 0
 }
 
