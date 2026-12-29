@@ -1,5 +1,5 @@
 import { distributionCoordinate } from "../../../../../scripts/platforms"
-import type { DirectDependency, ProductFields } from "../../../../../scripts/product"
+import type { DirectDependency, ProductFields, VersionNote } from "../../../../../scripts/product"
 import { calendarDate, claimsEvidence, nonEmpty, type Source, type Status } from "../../../../../scripts/schema"
 import { normalizeKey } from "../map"
 import { compareText, type CatalogInput } from "../types"
@@ -13,7 +13,7 @@ export interface ReviewOptions {
 
 const DAY = 86_400_000
 // Put dated records due for review ahead of open research for unknown capabilities.
-const reasons = ["invalid-date", "future-date", "missing-date", "stale", "missing-quote", "missing-source"] as const
+const reasons = ["invalid-date", "future-date", "missing-date", "moving-release", "stale", "missing-quote", "missing-source"] as const
 type Reason = typeof reasons[number]
 interface Finding {
   key: string
@@ -23,6 +23,24 @@ interface Finding {
   age_days: number | null
   url?: string
   status?: Status
+}
+
+// A release lookup may move tomorrow. Keep it for update discovery, not as
+// the sole evidence for a historical release or a quoted version identifier.
+function movingRelease(url: string, quote?: string) {
+  if (!url.includes("latest")) return false
+  const target = URL.parse(url)
+  if (!target || target.protocol !== "https:") return false
+  const path = target.pathname.replace(/\/$/, "")
+  if (target.host === "proxy.golang.org" && path.endsWith("/@latest")) {
+    return quote === undefined || /"Version"\s*:\s*"v\d/.test(quote)
+  }
+  if ((target.host === "api.github.com" && /^\/repos\/[^/]+\/[^/]+\/releases\/latest$/.test(path)) ||
+    (target.host === "github.com" && /^\/[^/]+\/[^/]+\/releases\/latest$/.test(path)) ||
+    (target.host === "registry.npmjs.org" && /^\/(?:@[^/]+\/)?[^/]+\/latest$/.test(path))) {
+    return quote === undefined || /\bv?\d+\.\d+\.\d+\b/.test(quote)
+  }
+  return false
 }
 
 // These dates are the catalog's own records. No HTTP request or rating decision is made here.
@@ -42,6 +60,10 @@ function evidenceReview(catalog: CatalogInput[], date: string, maxAgeDays: numbe
       for (const [index, source] of sources.entries()) {
         const field = `${path}[${index}]`
         check(`${field}.accessed`, source.accessed, source.url, status)
+        if (source.quote && movingRelease(source.url, source.quote)) {
+          findings.push({ key, field: `${field}.url`, reason: "moving-release", date: null,
+            age_days: null, url: source.url, ...(status && { status }) })
+        }
         if (status && claimsEvidence(status) && !nonEmpty(source.quote)) {
           findings.push({ key, field: `${field}.quote`, reason: "missing-quote", date: null,
             age_days: null, url: source.url, status })
@@ -53,15 +75,26 @@ function evidenceReview(catalog: CatalogInput[], date: string, maxAgeDays: numbe
       check("latest_known_version_checked", entry.latest_known_version_checked,
         entry.latest_known_version_source ?? undefined)
     }
-    for (const field of ["key_exchange", "signatures"] as const) {
-      const { sources, status } = entry[field]
-      if (!sources.length && status !== "not-applicable") {
-        findings.push({ key, field: `${field}.sources`, reason: "missing-source", date: null, age_days: null, status })
+    function assessment(fields: Pick<VersionNote, "key_exchange" | "signatures" | "scope_sources" | "statements">, prefix = "") {
+      for (const field of ["key_exchange", "signatures"] as const) {
+        const { sources, status } = fields[field]
+        if (!sources.length && status !== "not-applicable") {
+          findings.push({ key, field: `${prefix}${field}.sources`, reason: "missing-source", date: null, age_days: null, status })
+        }
+        citations(`${prefix}${field}.sources`, sources, status)
       }
-      citations(`${field}.sources`, sources, status)
+      citations(prefix + "scope_sources", fields.scope_sources ?? [])
+      citations(prefix + "statements", fields.statements ?? [])
     }
-    citations("scope_sources", entry.scope_sources ?? [])
-    citations("statements", entry.statements ?? [])
+    assessment(entry)
+    entry.versions?.forEach((version, index) => {
+      const prefix = `versions[${index}].`
+      if (movingRelease(version.source)) {
+        findings.push({ key, field: prefix + "source", reason: "moving-release", date: null,
+          age_days: null, url: version.source })
+      }
+      assessment(version, prefix)
+    })
   }
   findings.sort((a, b) => reasons.indexOf(a.reason) - reasons.indexOf(b.reason) ||
     (b.age_days ?? 0) - (a.age_days ?? 0) || compareText(a.key, b.key) || compareText(a.field, b.field))

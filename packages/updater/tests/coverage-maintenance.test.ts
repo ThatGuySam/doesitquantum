@@ -70,6 +70,29 @@ test("unanswered questions are review leads, with missing quotes scoped to claim
   ])
 })
 
+test("release lookups belong in update metadata, historical evidence needs stable links", () => {
+  const url = "https://proxy.golang.org/example.org/library/@latest"
+  const statement = { ...source, url, quote: '"Version":"v1.2.3"' }
+  const version = { version: "v1.2.3", released: null, source: url + "#history", summary: "Archived.",
+    key_exchange: unknown, signatures: unknown, scope_sources: [{ ...source, accessed: "2026-11-15" }] }
+  const client = item("client", {
+    latest_known_version_source: url,
+    scope_sources: [statement, { ...statement, quote: "a module" },
+      { ...statement, url: "https://registry.npmjs.org/@org/project/latest", quote: "1.2.3" },
+      { ...statement, url: "https://github.com/org/repo/releases/latest", quote: "v1.2.3" },
+      { ...statement, url: "https://api.github.com/repos/org/repo/releases/latest", quote: "v1.2.3" },
+      { ...statement, url: "https://proxy.golang.org.example.org/example.org/library/@latest" }],
+    versions: [version, { ...version, source: "https://proxy.golang.org/example.org/library/@v/v1.2.3.info",
+      scope_sources: [], signatures: { ...unknown, sources: [] } }],
+  })
+  const evidence = catalogCoverage([client], { date }).review.evidence
+  expect(evidence.counts["moving-release"]).toBe(5)
+  expect(evidence.findings.map((row) => row.field)).toEqual([
+    "scope_sources[0].url", "scope_sources[2].url", "scope_sources[3].url", "scope_sources[4].url",
+    "versions[0].source", "versions[0].scope_sources[0].accessed", "versions[1].signatures.sources",
+  ])
+})
+
 test("discovery ranks distinct runtime consumers ahead of optional fanout and collapses repeated constraints", () => {
   const catalog = ["z", "c", "a", "d", "b"].map((id) => item(id, { dependencies: [
     edge("npm/optional", { usage: "possible" }),

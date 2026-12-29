@@ -237,6 +237,10 @@ contacts an upstream source.
   citations and missing excerpts. The default threshold is strictly older
   than 30 days as of the UTC date. A missing citation on an unknown capability
   is a research lead. An overdue date says nothing about whether a quote changed.
+  This includes historical version evidence. A `moving-release` finding
+  identifies a version quotation or historical release tied to a Go, npm or
+  GitHub latest-release URL. Cite a release-specific record and keep the
+  changing URL in `latest_known_version_source` for future lookups.
 - `review.discovery` ranks unlisted dependencies by distinct consumers.
   Runtime references come first, followed by possible, build and contextual
   uses. Several constraints on the same dependency count once per consumer.
