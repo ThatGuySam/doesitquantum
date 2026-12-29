@@ -61,7 +61,9 @@ export function dependencySummary(entry: Entry, byKey: ReadonlyMap<string, Entry
   for (const edge of dependencies) {
     const target = byKey.get(edge.target)
     if (target && target.applicability?.value !== "not-applicable" && assessEntry(target).overallStatus === "not-pq") {
-      const category = (dependencyPhase(edge) === "build" ? 2 : 0) + (edge.usage === "possible" ? 1 : 0)
+      const build = dependencyPhase(edge) === "build" ||
+        (target.applicability?.value === "applicable" && target.applicability.phase === "build")
+      const category = (build ? 2 : 0) + (edge.usage === "possible" ? 1 : 0)
       names.set(target.name, Math.min(category, names.get(target.name) ?? category))
     }
   }
@@ -104,7 +106,7 @@ function pinnedVersion(edge: DirectDependency) {
   return match[2]
 }
 
-function registryFinding(edge: DirectDependency, target: Entry | undefined): WaitingOn | undefined {
+function registryFinding(edge: DirectDependency, target: Entry | undefined, buildOnly: boolean): WaitingOn | undefined {
   const version = pinnedVersion(edge)
   const current = target?.registry ?? (target && `${target.ecosystem}/${target.id}`)
   const historicCoordinate = target?.versions?.some((item) =>
@@ -116,6 +118,11 @@ function registryFinding(edge: DirectDependency, target: Entry | undefined): Wai
   if ((archive?.applicability ?? target?.applicability)?.value === "not-applicable") return
   const installed = archive?.version ?? (historicCoordinate || releases?.length ? null : target?.latest_known_version)
   const bound = version && installed && version === installed.replace(/^v/, "") ? installed : null
+  // A supplier's own build is separate from a consumer's runtime. Only apply
+  // a release-specific phase to that release, including archived versions.
+  const currentApplies = bound !== null || (!version && !historicCoordinate && !target?.versions?.length)
+  const applicability = archive ? archive.applicability : currentApplies ? target?.applicability : undefined
+  if (!buildOnly && applicability?.value === "applicable" && applicability.phase === "build") return
   let status: Status = "needs-info"
   if (bound && target) {
     const evidenceSubject = archive ? { ...target, key_exchange: archive.key_exchange, signatures: archive.signatures } : target
@@ -191,7 +198,7 @@ export function applyDependencyAssessments(entries: Entry[]) {
         if (edge.relationship) continue
         const phase = dependencyPhase(edge)
         if (buildOnly ? phase === "runtime" : phase === "build") continue
-        const finding = registryFinding(edge, byKey.get(edge.target))
+        const finding = registryFinding(edge, byKey.get(edge.target), buildOnly)
         if (!finding) continue
         const key = `${edge.target} ${edge.constraint}`
         const prior = findings.get(key)

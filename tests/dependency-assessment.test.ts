@@ -215,3 +215,26 @@ test("inherited results label the same phase used for dependency assessment", ()
     expect(answer.cells.dependencies.status).toBe("not-pq")
   }
 })
+
+test("an operation limited to the supplier build cannot decide a consumer's runtime", () => {
+  const build = { ...dependency, phase: "build" as const }
+  const target = supplier({ applicability: build })
+  for (const constraint of ["1.2.3", "^1"]) {
+    expect(assess(target, edge({ constraint }))).toMatchObject({ status: "needs-info", waiting_on: [] })
+  }
+  expect(dependencySummary(consumer(edge()), dependencyIndex([target])).text)
+    .toBe("Quantum-vulnerable build dependencies: Provider.")
+  const installer = consumer(edge({ phase: "build" }))
+  installer.applicability = build
+  applyDependencyAssessments([target, installer])
+  expect(installer.dependency_assessment?.status).toBe("not-pq")
+  const past = edge({ constraint: "1.1.0" })
+  expect(assess(target, past).waiting_on[0]?.status).toBe("needs-info")
+  target.versions = [release({ applicability: { ...dependency, phase: "runtime" } })]
+  expect(assess(target, past).status).toBe("not-pq")
+  expect(assess(target, edge({ constraint: "^1" })).waiting_on[0]?.status).toBe("needs-info")
+  target.applicability = { ...dependency, phase: "runtime" }
+  target.versions = [release({ applicability: build })]
+  expect(assess(target, past).waiting_on).toEqual([])
+  expect(assess(target, edge()).status).toBe("not-pq")
+})
