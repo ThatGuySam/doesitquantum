@@ -204,3 +204,32 @@ The limit caps each of the two reports while preserving totals.
 
 The [hosted fallback example](examples/README.md) includes an offline
 heartbeat check and a bounded, read-only preview. It has no active schedule.
+
+### Check saved citations
+
+Use a local archive of first-party source pages to check which catalog quotes
+still appear in the captured text. Run this from the checkout root.
+
+```sh
+bun --no-install --no-env-file packages/updater/src/citation-audit.ts \
+  --catalog . --snapshots /path/to/pages.jsonl --fail-on-drift > /tmp/citation-checks.jsonl
+```
+
+Each input line describes one HTTPS page. This example is a fixture.
+
+```json
+{"url":"https://example.org/document","retrieved_at":"2026-12-28","status":200,"content_type":"text/plain","body":"Text of the entire document."}
+```
+
+Supply the full body, or mark partial captures with `"truncated":true`. Use
+`status` with an HTTP code or `null` for an unreachable source. Set
+`content_type` to distinguish literal code, Markdown and JSON from rendered
+HTML. Use `--snapshots -` for stdin and repeat `--url` for selected pages.
+The input limits are 4 MB per body, 8 MB per line and 512 MB per stream.
+
+The checker groups matching references by source URL and quote digest. It
+writes JSONL to stdout and counts to stderr. A text match does not establish
+a product default. Inspect the affected fields and their context. Older,
+missing, blocked or partial pages stay separate from confirmed quote misses.
+With `--fail-on-drift`, a miss on a checkable page returns 1. Invalid input
+returns 2. The command runs offline and leaves the catalog unchanged.
