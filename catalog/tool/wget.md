@@ -20,31 +20,43 @@ parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
   status: pq-opt-in
+  requires: [flag]
   since_version: null
   algorithm: X25519MLKEM768 (OpenSSL backend)
-  note: GNU Wget 1.25.0 can be built with OpenSSL 3.5 or newer by selecting its OpenSSL backend. That backend supplies the default X25519MLKEM768 key share if the peer supports it. The default Wget build selects GnuTLS, where build options and priorities determine PQ support.
+  note: "Select an OpenSSL 3.5+ backend when building GNU Wget 1.25.0. For example, Homebrew passes --with-ssl=openssl and uses OpenSSL 4. The OpenSSL default group list offers X25519MLKEM768 with a compatible TLS 1.3 peer. The default GNU Wget build selects GnuTLS."
   sources:
-    - url: https://git.savannah.gnu.org/cgit/wget.git/plain/configure.ac?h=v1.25.0
-      title: GNU Wget 1.25.0 configure.ac
-      published: null
-      accessed: 2026-12-11
-      quote: specify SSL backend. GNU TLS is the default.
+    - url: "https://gitlab.com/gnuwget/wget/-/raw/v1.25.0/configure.ac"
+      title: "GNU Wget 1.25.0 SSL backend build option"
+      published: "2024-11-10"
+      accessed: "2026-12-29"
+      quote: "[--with-ssl={gnutls,openssl,no}], [specify SSL backend. GNU TLS is the default.]"
     - url: https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/
       title: OpenSSL 3.5 TLS supported groups
       published: null
       accessed: 2026-12-11
       quote: The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares.
+    - url: "https://raw.githubusercontent.com/Homebrew/homebrew-core/0a8ac052e32b52b3d0aca4be36b7af3f4da31280/Formula/w/wget.rb"
+      title: "Homebrew GNU Wget 1.25.0 build configuration"
+      published: null
+      accessed: "2026-12-28"
+      quote: "\"--with-ssl=openssl\","
+    - url: "https://raw.githubusercontent.com/Homebrew/homebrew-core/0a8ac052e32b52b3d0aca4be36b7af3f4da31280/Formula/w/wget.rb"
+      title: "Homebrew Wget TLS library dependency"
+      published: null
+      accessed: "2026-12-28"
+      quote: "depends_on \"openssl@4\""
 signatures:
   status: pq-opt-in
+  requires: [flag]
   since_version: null
   algorithm: ML-DSA
-  note: Wget can authenticate an ML-DSA TLS endpoint with its OpenSSL 3.5+ backend when the server is provisioned with a matching certificate chain that the client trusts. The default GnuTLS backend also has a separate build and library version dependency.
+  note: "GNU Wget 1.25.0 can authenticate an ML-DSA TLS server with the OpenSSL 3.5+ backend and a trusted server certificate chain. Homebrew selects OpenSSL 4 at build time with --with-ssl=openssl. The default GnuTLS build has separate version and configuration requirements."
   sources:
-    - url: https://git.savannah.gnu.org/cgit/wget.git/plain/configure.ac?h=v1.25.0
-      title: GNU Wget 1.25.0 configure.ac
-      published: null
-      accessed: 2026-12-11
-      quote: specify SSL backend. GNU TLS is the default.
+    - url: "https://gitlab.com/gnuwget/wget/-/raw/v1.25.0/configure.ac"
+      title: "GNU Wget 1.25.0 SSL backend build option"
+      published: "2024-11-10"
+      accessed: "2026-12-29"
+      quote: "[--with-ssl={gnutls,openssl,no}], [specify SSL backend. GNU TLS is the default.]"
     - url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c
       title: OpenSSL 3.5.0 TLS signature preferences
       published: null
@@ -55,6 +67,21 @@ signatures:
       published: null
       accessed: 2026-12-11
       quote: ML-DSA signatures can now be used in TLS
+    - url: "https://raw.githubusercontent.com/Homebrew/homebrew-core/0a8ac052e32b52b3d0aca4be36b7af3f4da31280/Formula/w/wget.rb"
+      title: "Homebrew GNU Wget 1.25.0 build configuration"
+      published: null
+      accessed: "2026-12-28"
+      quote: "\"--with-ssl=openssl\","
+    - url: "https://raw.githubusercontent.com/Homebrew/homebrew-core/0a8ac052e32b52b3d0aca4be36b7af3f4da31280/Formula/w/wget.rb"
+      title: "Homebrew Wget TLS library dependency"
+      published: null
+      accessed: "2026-12-28"
+      quote: "depends_on \"openssl@4\""
+    - url: "https://gitlab.com/gnuwget/wget/-/raw/v1.25.0/doc/wget.texi"
+      title: "GNU Wget 1.25.0 CA bundle option"
+      published: "2024-11-10"
+      accessed: "2026-12-29"
+      quote: "Without this option Wget looks for CA certificates at the\nsystem-specified locations, chosen at OpenSSL installation time."
 summary: GNU Wget 1.25.0 can negotiate hybrid key exchange and verify ML-DSA certificates with its OpenSSL 3.5+ backend and a compatible server. Other builds can differ.
 last_verified: 2026-12-11
 confidence: "primary"
@@ -67,11 +94,11 @@ scope_sources:
     quote: GNU TLS is the default.
     id: key-exchange-1
   - id: search-key-exchange-1
-    url: https://git.savannah.gnu.org/cgit/wget.git/plain/configure.ac?h=v1.25.0
-    title: GNU Wget 1.25.0 configure.ac
-    published: null
-    accessed: 2026-12-11
-    quote: specify SSL backend. GNU TLS is the default.
+    url: "https://gitlab.com/gnuwget/wget/-/raw/v1.25.0/configure.ac"
+    title: "GNU Wget 1.25.0 SSL backend build option"
+    published: "2024-11-10"
+    accessed: "2026-12-29"
+    quote: "[--with-ssl={gnutls,openssl,no}], [specify SSL backend. GNU TLS is the default.]"
   - id: search-key-exchange-2
     url: https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/
     title: OpenSSL 3.5 TLS supported groups
@@ -79,11 +106,11 @@ scope_sources:
     accessed: 2026-12-11
     quote: The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares.
   - id: search-signatures-1
-    url: https://git.savannah.gnu.org/cgit/wget.git/plain/configure.ac?h=v1.25.0
-    title: GNU Wget 1.25.0 configure.ac
-    published: null
-    accessed: 2026-12-11
-    quote: specify SSL backend. GNU TLS is the default.
+    url: "https://gitlab.com/gnuwget/wget/-/raw/v1.25.0/configure.ac"
+    title: "GNU Wget 1.25.0 SSL backend build option"
+    published: "2024-11-10"
+    accessed: "2026-12-29"
+    quote: "[--with-ssl={gnutls,openssl,no}], [specify SSL backend. GNU TLS is the default.]"
   - id: search-signatures-2
     url: https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c
     title: OpenSSL 3.5.0 TLS signature preferences
@@ -96,6 +123,36 @@ scope_sources:
     published: null
     accessed: 2026-12-11
     quote: ML-DSA signatures can now be used in TLS
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/Homebrew/homebrew-core/0a8ac052e32b52b3d0aca4be36b7af3f4da31280/Formula/w/wget.rb"
+    title: "Homebrew GNU Wget 1.25.0 build configuration"
+    published: null
+    accessed: "2026-12-28"
+    quote: "\"--with-ssl=openssl\","
+  - id: "key-exchange-setup-2"
+    url: "https://raw.githubusercontent.com/Homebrew/homebrew-core/0a8ac052e32b52b3d0aca4be36b7af3f4da31280/Formula/w/wget.rb"
+    title: "Homebrew Wget TLS library dependency"
+    published: null
+    accessed: "2026-12-28"
+    quote: "depends_on \"openssl@4\""
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/Homebrew/homebrew-core/0a8ac052e32b52b3d0aca4be36b7af3f4da31280/Formula/w/wget.rb"
+    title: "Homebrew GNU Wget 1.25.0 build configuration"
+    published: null
+    accessed: "2026-12-28"
+    quote: "\"--with-ssl=openssl\","
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/Homebrew/homebrew-core/0a8ac052e32b52b3d0aca4be36b7af3f4da31280/Formula/w/wget.rb"
+    title: "Homebrew Wget TLS library dependency"
+    published: null
+    accessed: "2026-12-28"
+    quote: "depends_on \"openssl@4\""
+  - id: "signatures-setup-3"
+    url: "https://gitlab.com/gnuwget/wget/-/raw/v1.25.0/doc/wget.texi"
+    title: "GNU Wget 1.25.0 CA bundle option"
+    published: "2024-11-10"
+    accessed: "2026-12-29"
+    quote: "Without this option Wget looks for CA certificates at the\nsystem-specified locations, chosen at OpenSSL installation time."
 scopes:
   - id: tls
     label: Wget outbound HTTPS
@@ -160,10 +217,12 @@ scopes:
         source_refs:
           - search-key-exchange-1
           - search-key-exchange-2
+          - key-exchange-setup
+          - key-exchange-setup-2
       - role: client
         capability: signatures
         status: pq-opt-in
-        note: Wget can authenticate an ML-DSA TLS endpoint with its OpenSSL 3.5+ backend when the server is provisioned with a matching certificate chain that the client trusts. The default GnuTLS backend also has a separate build and library version dependency.
+        note: "GNU Wget 1.25.0 can authenticate an ML-DSA TLS server with the OpenSSL 3.5+ backend and a trusted server certificate chain. Homebrew selects OpenSSL 4 at build time with --with-ssl=openssl. The default GnuTLS build has separate version and configuration requirements."
         basis: primary
         since_version: null
         algorithm: ML-DSA
@@ -171,6 +230,9 @@ scopes:
           - search-signatures-1
           - search-signatures-2
           - search-signatures-3
+          - signatures-setup
+          - signatures-setup-2
+          - signatures-setup-3
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

@@ -29,9 +29,10 @@ key_exchange:
   sources: []
 signatures:
   status: "pq-opt-in"
+  requires: [api-call, preview]
   since_version: null
   algorithm: "SHRINCS (Simplicity contracts)"
-  note: "Blockstream reported a post-quantum-signed Liquid mainnet transaction on March 3, 2026. The signature check belongs to the chosen spending contract. Federation signing and ordinary spend paths have a separate scope."
+  note: "Blockstream reported a Liquid mainnet transaction using a SHRINCS signature on March 3, 2026. A Simplicity spending contract can call shrincs_verify. Blockstream labels the example experimental. Ordinary spends and federation signing are separate."
   sources:
     - url: "https://blog.blockstream.com/blockstream-research-demonstrates-quantum-resistant-transaction-signing-on-liquid-using-simplicity-smart-contracts"
       title: "Blockstream: Post-quantum signatures on Liquid"
@@ -43,6 +44,16 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "On March 3, 2026, we confirmed the first post-quantum-signed transaction on the Liquid Network."
+    - url: "https://raw.githubusercontent.com/BlockstreamResearch/shrincs-simplicity-verifier/9d3791a2331928d6596abf922c5125ffec58aeeb/examples/shrincs/shrincs_main.simf"
+      title: "Blockstream Research Simplicity verifier example"
+      published: null
+      accessed: "2026-12-29"
+      quote: "shrincs_verify(witness::PROOF);"
+    - url: "https://raw.githubusercontent.com/BlockstreamResearch/shrincs-simplicity-verifier/9d3791a2331928d6596abf922c5125ffec58aeeb/README.md"
+      title: "Blockstream Research verifier maturity warning"
+      published: null
+      accessed: "2026-12-29"
+      quote: "This project is a work in progress and is provided as-is for research, learning, and experimentation."
 headline_scope: transaction-signing
 scope_sources:
   - url: https://blog.blockstream.com/blockstream-research-demonstrates-quantum-resistant-transaction-signing-on-liquid-using-simplicity-smart-contracts
@@ -57,6 +68,18 @@ scope_sources:
     accessed: '2026-12-03'
     quote: On March 3, 2026, we confirmed the first post-quantum-signed transaction on the Liquid Network.
     id: signatures-2
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/BlockstreamResearch/shrincs-simplicity-verifier/9d3791a2331928d6596abf922c5125ffec58aeeb/examples/shrincs/shrincs_main.simf"
+    title: "Blockstream Research Simplicity verifier example"
+    published: null
+    accessed: "2026-12-29"
+    quote: "shrincs_verify(witness::PROOF);"
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/BlockstreamResearch/shrincs-simplicity-verifier/9d3791a2331928d6596abf922c5125ffec58aeeb/README.md"
+    title: "Blockstream Research verifier maturity warning"
+    published: null
+    accessed: "2026-12-29"
+    quote: "This project is a work in progress and is provided as-is for research, learning, and experimentation."
 scopes:
   - id: transaction-signing
     label: Liquid Simplicity spending verification
@@ -73,13 +96,15 @@ scopes:
       - role: local
         capability: signatures
         status: pq-opt-in
-        note: Blockstream reported a post-quantum-signed Liquid mainnet transaction on March 3, 2026. The signature check belongs to the chosen spending contract. Federation signing and ordinary spend paths have a separate scope.
+        note: "Blockstream reported a Liquid mainnet transaction using a SHRINCS signature on March 3, 2026. A Simplicity spending contract can call shrincs_verify. Blockstream labels the example experimental. Ordinary spends and federation signing are separate."
         basis: primary
         since_version: null
         algorithm: SHRINCS (Simplicity contracts)
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
+          - signatures-setup-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

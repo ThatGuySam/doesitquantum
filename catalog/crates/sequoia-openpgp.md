@@ -39,9 +39,10 @@ key_exchange:
       quote: "ML-DSA, SLH-DSA, and ML-KEM."
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "2.4.0"
   algorithm: "ML-DSA hybrids and SLH-DSA"
-  note: "Choose a supported backend and a compatible signing key. A PQ prerelease shipped as 2.2.0-pqc.1."
+  note: "Choose a compatible backend and an RFC 9580 certificate profile. Sequoia 2.4.0 exposes separate calls for composite ML-DSA and SLH-DSA signing keys. The earlier 2.2.0-pqc.1 release was a prerelease."
   sources:
     - url: "https://docs.rs/crate/sequoia-openpgp/2.4.0/source/NEWS"
       title: "docs.rs · Sequoia OpenPGP 2.4.0 release notes"
@@ -53,6 +54,21 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "ML-DSA, SLH-DSA, and ML-KEM."
+    - url: "https://gitlab.com/sequoia-pgp/sequoia/-/raw/1c9458c45b802bc21f6c7cb357128d6e3d4f49ec/openpgp/src/cert/builder.rs"
+      title: "Sequoia OpenPGP 2.4.0 certificate builder example"
+      published: null
+      accessed: "2026-12-29"
+      quote: ".set_profile(Profile::RFC9580)?\n///     .set_cipher_suite(CipherSuite::MLDSA65_Ed25519)"
+    - url: "https://gitlab.com/sequoia-pgp/sequoia/-/raw/1c9458c45b802bc21f6c7cb357128d6e3d4f49ec/openpgp/src/packet/key/v6.rs"
+      title: "Sequoia OpenPGP 2.4.0 SLH-DSA key example"
+      published: null
+      accessed: "2026-12-29"
+      quote: "Key6::generate_slhdsa128s()"
+    - url: "https://gitlab.com/sequoia-pgp/sequoia/-/raw/1c9458c45b802bc21f6c7cb357128d6e3d4f49ec/openpgp/NEWS"
+      title: "Sequoia OpenPGP 2.4.0 RFC 9980 backend support"
+      published: null
+      accessed: "2026-12-29"
+      quote: "Post-quantum algorithms are supported by\n     the OpenSSL, and Rust Crypto crypto backends."
 summary: "Check the recorded algorithm, minimum version and provider for the feature you use."
 last_verified: "2026-12-03"
 confidence: "primary"
@@ -100,6 +116,24 @@ scope_sources:
     quote: '"name":"slh-dsa","req":"^0.0.3"'
     published: null
     accessed: '2026-12-03'
+  - id: "signatures-setup"
+    url: "https://gitlab.com/sequoia-pgp/sequoia/-/raw/1c9458c45b802bc21f6c7cb357128d6e3d4f49ec/openpgp/src/cert/builder.rs"
+    title: "Sequoia OpenPGP 2.4.0 certificate builder example"
+    published: null
+    accessed: "2026-12-29"
+    quote: ".set_profile(Profile::RFC9580)?\n///     .set_cipher_suite(CipherSuite::MLDSA65_Ed25519)"
+  - id: "signatures-setup-2"
+    url: "https://gitlab.com/sequoia-pgp/sequoia/-/raw/1c9458c45b802bc21f6c7cb357128d6e3d4f49ec/openpgp/src/packet/key/v6.rs"
+    title: "Sequoia OpenPGP 2.4.0 SLH-DSA key example"
+    published: null
+    accessed: "2026-12-29"
+    quote: "Key6::generate_slhdsa128s()"
+  - id: "signatures-setup-3"
+    url: "https://gitlab.com/sequoia-pgp/sequoia/-/raw/1c9458c45b802bc21f6c7cb357128d6e3d4f49ec/openpgp/NEWS"
+    title: "Sequoia OpenPGP 2.4.0 RFC 9980 backend support"
+    published: null
+    accessed: "2026-12-29"
+    quote: "Post-quantum algorithms are supported by\n     the OpenSSL, and Rust Crypto crypto backends."
 scopes:
   - id: file-encryption
     label: Sequoia OpenPGP file encryption and signatures
@@ -131,13 +165,16 @@ scopes:
       - role: local
         capability: signatures
         status: pq-opt-in
-        note: Choose a supported backend and a compatible signing key. A PQ prerelease shipped as 2.2.0-pqc.1.
+        note: "Choose a compatible backend and an RFC 9580 certificate profile. Sequoia 2.4.0 exposes separate calls for composite ML-DSA and SLH-DSA signing keys. The earlier 2.2.0-pqc.1 release was a prerelease."
         basis: primary
         since_version: 2.4.0
         algorithm: ML-DSA hybrids and SLH-DSA
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
+          - signatures-setup-2
+          - signatures-setup-3
     dependency_review:
       key_exchange: partial
       signatures: partial
