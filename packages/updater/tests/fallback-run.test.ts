@@ -258,3 +258,66 @@ test("uses a fresh directory outside the checkout and runs only the bounded prev
     rmSync(scratch, { recursive: true, force: true })
   }
 })
+
+test("one failed Go release list leaves other checked proposals reviewable", () => {
+  const url = "https://go.dev/dl/?mode=json"
+  const shared = ["go/crypto/tls", "go/net/http"]
+  const keys = [...shared, "npm/axios"]
+  const expected = { keys, cursor: "npm/axios", sharedSources: new Map([[url, shared]]) }
+  const report = {
+    changes: 1, skipped: [], sources_succeeded: 1, cursor: expected.cursor,
+    errors: [{ host: "go.dev", url, status: 200, message: "Expected a release list" }],
+  }
+  const result: CheckResult = {
+    check: "versions", expected, report, startCursor: "go/a", exit: 0, seconds: 1, diagnostics: "",
+    proposals: readProposals(change("npm/axios", "1.0.0", "1.1.0")),
+    apply: [{ line: 1, path: "catalog/npm/axios.md", status: "applied" }],
+  }
+  const summary = renderSummary({ heartbeat, decision: gate(options, heartbeat), options, results: [result], context })
+  expect(checkFailed(result)).toBe(false)
+  expect(summary).toContain("### versions (partial)")
+  expect(summary).toContain("would apply")
+  expect(summary).toContain("FALLBACK_CHECKS=versions FALLBACK_CURSOR=go/a")
+  expect(checkFailed({ ...result, expected: { ...expected, keys: [...keys, "go/missing"] } })).toBe(true)
+  expect(checkFailed({ ...result, expected: { keys, cursor: expected.cursor } })).toBe(true)
+  expect(checkFailed({ ...result, report: { ...report, cursor: "npm/other" } })).toBe(true)
+  expect(checkFailed({ ...result, report: { ...report, sources_succeeded: 0 } })).toBe(true)
+  expect(checkFailed({ ...result, apply: null })).toBe(true)
+})
+
+test("a source that answered another dependency cannot hide an unsupported package", () => {
+  const keys = ["go/golang.org/x/crypto/ssh", "npm/axios"]
+  const result: CheckResult = {
+    check: "dependencies", exit: 0, seconds: 1, proposals: [], diagnostics: "", apply: null,
+    expected: { keys, cursor: null },
+    report: {
+      changes: 0, errors: [], cursor: null, sources_succeeded: 1,
+      skipped: [
+        { key: keys[0]!, reason: "Go module requirements do not identify one package's dependencies" },
+        { key: keys[1]!, reason: "same dependencies" },
+      ],
+    },
+  }
+  const summary = () => renderSummary({ heartbeat, decision: gate(options, heartbeat), options, results: [result], context })
+  expect(checkFailed(result)).toBe(false)
+  expect(summary()).toContain("### dependencies (partial)")
+  expect(summary()).toContain("Retry the same page")
+  result.report!.sources_succeeded = 2
+  result.report!.skipped[0]!.reason = "same dependencies"
+  expect(summary()).toContain("### dependencies (completed)")
+  expect(summary()).not.toContain("Retry the same page")
+})
+
+test("a version 404 cannot also account for another missing key", () => {
+  const result: CheckResult = {
+    check: "versions", exit: 0, seconds: 1, proposals: [], diagnostics: "", apply: null,
+    expected: { keys: ["npm/a", "npm/b", "npm/c"], cursor: null },
+    report: {
+      changes: 0, sources_succeeded: 1, cursor: null,
+      skipped: [{ key: "npm/a", reason: "HTTP 404" }, { key: "npm/b", reason: "same version" }],
+      errors: [{ host: "registry.npmjs.org", url: "https://registry.npmjs.org/a/latest", status: 404, message: "HTTP 404" }],
+    },
+  }
+  expect(checkFailed(result)).toBe(true)
+  expect(checkFailed({ ...result, expected: { keys: ["npm/a", "npm/b"], cursor: null } })).toBe(false)
+})

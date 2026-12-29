@@ -171,7 +171,7 @@ export function rejected(lines: readonly ApplyLine[]): ApplyLine[] {
 
 export interface CheckResult {
   startCursor?: string
-  expected?: { keys: string[]; cursor: string | null }
+  expected?: { keys: string[]; cursor: string | null; sharedSources?: ReadonlyMap<string, readonly string[]> }
   check: Check
   exit: number | null
   seconds: number
@@ -181,7 +181,7 @@ export interface CheckResult {
   diagnostics: string
 }
 
-function failure({ exit, report, proposals, apply, expected, startCursor }: CheckResult): string | undefined {
+function failure({ check, exit, report, proposals, apply, expected, startCursor }: CheckResult): string | undefined {
   if (exit !== 0) return "The updater exited before completing the check."
   if (!report) return "The updater did not return a valid report."
   if (report.changes !== proposals.length || proposals.some(({ key, path }) => !key || !path)) {
@@ -192,9 +192,19 @@ function failure({ exit, report, proposals, apply, expected, startCursor }: Chec
   }
   if (expected) {
     const keys = [...proposals, ...report.skipped].map(({ key }) => key)
-    if (report.cursor !== expected.cursor || keys.some((key) => !expected.keys.includes(key)) ||
-      new Set(keys).size !== keys.length || report.sources_succeeded > expected.keys.length ||
-      keys.length + report.errors.length < expected.keys.length) return "The run report does not cover the expected catalog page."
+    const incomplete = "The run report does not cover the expected catalog page."
+    const missing = new Set(expected.keys)
+    if (report.cursor !== expected.cursor || keys.some((key) => !missing.delete(key)) ||
+      report.sources_succeeded > keys.length || report.sources_succeeded < proposals.length) return incomplete
+    // A version 404 already has a keyed skip. A shared release list has one error for all its entries.
+    let otherErrors = 0
+    for (const error of report.errors) {
+      if (check === "versions" && error.status === 404) continue
+      const shared = expected.sharedSources?.get(error.url)
+      if (shared) for (const key of shared) missing.delete(key)
+      else otherErrors++
+    }
+    if (missing.size > otherErrors) return incomplete
   }
   if (proposals.length && (!apply || apply.length !== proposals.length ||
     proposals.some(({ line, path }, i) => apply[i]?.line !== line || apply[i]?.path !== path))) {
@@ -208,7 +218,7 @@ export function checkFailed(result: CheckResult): boolean {
 
 function partial({ report, apply }: CheckResult): boolean {
   return !!report && (report.errors.length > 0 || rejected(apply ?? []).length > 0 ||
-    (report.sources_succeeded === 0 && report.skipped.length > 0))
+    report.sources_succeeded < report.changes + report.skipped.length)
 }
 
 /** Escapes text from registries and release feeds so it cannot add markup to the summary. */
@@ -237,9 +247,11 @@ function renderCheck(result: CheckResult, limit: number): string[] {
   if (result.startCursor) lines.push("", `Started after ${plain(result.startCursor)}.`)
   if (exit === 2) lines.push("", "Exit 2 means the updater refused its arguments or the checkout's catalog did not load. The diagnostics below carry its message.")
   if (exit === 3) lines.push("", "Exit 3 means every requested source failed. Compare the source errors below with the runner's network access.")
-  if (problem && result.expected) {
+  if ((problem || status === "partial") && result.expected) {
     lines.push("", `Retry the same page with \`FALLBACK_CHECKS=${check} FALLBACK_CURSOR=${result.startCursor ?? ""} FALLBACK_LIMIT=${limit}\`.`)
-  } else if (!problem && report?.cursor) {
+  }
+  if (!problem && report?.cursor) {
+    if (status === "partial") lines.push("", "Review unanswered checks and rejected proposals before advancing.")
     lines.push("", `More entries remain after \`${report.cursor}\`. The next page uses \`FALLBACK_CHECKS=${check} FALLBACK_CURSOR=${report.cursor} FALLBACK_LIMIT=${limit}\`.`)
   }
   if (proposals.length) {
@@ -360,8 +372,14 @@ async function runChecks(root: string, options: Options, outDir: string, rotate:
   ])
   const catalog = readCatalog(root)
   const plans = options.checks.map(check => {
-    const keys = catalog.filter(({ entry, key }) => check === "versions" ? versionTarget(entry) : dependencyTarget(entry, key)).map(item => item.key)
-    return { check, ...planPage(options, keys, rotate) }
+    const sharedSources = new Map<string, string[]>()
+    const keys = catalog.flatMap(({ entry, key }) => {
+      const target = check === "versions" ? versionTarget(entry) : dependencyTarget(entry, key)
+      if (target?.kind === "go") sharedSources.set(target.url, [...(sharedSources.get(target.url) ?? []), key])
+      return target ? [key] : []
+    })
+    const page = planPage(options, keys, rotate)
+    return { check, options: page.options, expected: { ...page.expected, sharedSources } }
   })
   return plans.map(({ check, options, expected }) => runCheck(root, check, options, outDir, expected))
 }
@@ -389,7 +407,7 @@ if (import.meta.main) {
         const refused = rejected(result.apply ?? []).length
         if (result.proposals.length) printUntrusted(`${result.check} proposals as JSONL`, readFileSync(join(outDir, `${result.check}.jsonl`), "utf8"))
         if (checkFailed(result)) console.log(`::error title=Updater fallback::${command(`${result.check} check failed. ${failure(result)}`)}`)
-        else if (partial(result)) console.log(`::warning title=Updater fallback::${result.check} was partial. ${result.report?.errors.length} source errors and ${refused} rejected proposals. See the run summary.`)
+        else if (partial(result)) console.log(`::warning title=Updater fallback::${result.check} was partial. ${result.report?.sources_succeeded} of ${result.expected?.keys.length} entries answered, ${result.report?.errors.length} source errors and ${refused} rejected proposals. See the run summary.`)
       }
       process.exitCode = results.some(checkFailed) ? 1 : 0
     } else {

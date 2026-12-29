@@ -33,5 +33,9 @@ resume after that key. A scheduled run rotates through each check's eligible
 pages by UTC day. Catalog changes can shift page boundaries.
 
 Partial checks identify source errors, unanswered checks, or rejected
-proposals. Review these before advancing. A stopped command, missing verdict,
-or inconsistent page fails the run. Retry that page using the starting cursor.
+proposals. A shared Go release list can fail for multiple packages while other
+registries still return valid results. One package's HTTP 404 and its skip count
+as one result. Review partial results before advancing. A stopped command,
+missing verdict or inconsistent page fails the run. Both partial and failed
+reports give the starting cursor for a retry. Copy the command from the report.
+The preview does not save a cursor for the next run.
