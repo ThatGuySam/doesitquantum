@@ -173,6 +173,78 @@ versions:
       value: applicable
       reason_code: direct
       reason: The product has documented network or public-key operations.
+  - version: v4.0.0
+    released: '2021-08-03'
+    source: https://proxy.golang.org/github.com/golang-jwt/jwt/v4/@v/v4.0.0.info
+    key_exchange:
+      status: not-applicable
+      since_version: null
+      algorithm: null
+      note: Signing a JWT does not negotiate a shared key.
+      sources:
+        - url: https://raw.githubusercontent.com/golang-jwt/jwt/v4.0.0/README.md
+          title: JWT v4.0.0 signing and encryption
+          published: null
+          accessed: '2026-12-29'
+          quote: It's important to know that JWT does not provide encryption, which means anyone who has access to the token can read its contents.
+    signatures:
+      status: not-pq
+      since_version: null
+      algorithm: HMAC SHA, RSA, RSA-PSS and ECDSA
+      note: The documented signing methods in v4.0.0 use symmetric or classical algorithms. Applications can register custom methods.
+      sources:
+        - url: https://raw.githubusercontent.com/golang-jwt/jwt/v4.0.0/README.md
+          title: JWT v4.0.0 supported signing methods
+          published: null
+          accessed: '2026-12-29'
+          quote: Current supported signing algorithms are HMAC SHA, RSA, RSA-PSS, and ECDSA, though hooks are present for adding your own.
+    summary: The v4.0.0 JWT package signs and verifies tokens locally. Custom signing methods require separate review.
+    scopes:
+      - id: token-signing
+        label: Local JWT signing and verification
+        operation: token-signing
+        plane: data
+        applies_when: The v4.0.0 JWT package signs and verifies tokens locally. Custom signing methods require separate review.
+        roles:
+          - local
+        role_coverage: complete
+        role_source_refs:
+          - key-exchange-1
+          - signatures-1
+        claims:
+          - role: local
+            capability: signatures
+            status: not-pq
+            note: The documented signing methods in v4.0.0 use symmetric or classical algorithms. Applications can register custom methods.
+            basis: primary
+            since_version: null
+            algorithm: HMAC SHA, RSA, RSA-PSS and ECDSA
+            source_refs:
+              - signatures-1
+        dependency_review:
+          key_exchange: unreviewed
+          signatures: unreviewed
+        requirements: []
+    headline_scope: token-signing
+    scope_sources:
+      - url: https://raw.githubusercontent.com/golang-jwt/jwt/v4.0.0/README.md
+        title: JWT v4.0.0 signing and encryption
+        published: null
+        accessed: '2026-12-29'
+        quote: It's important to know that JWT does not provide encryption, which means anyone who has access to the token can read its contents.
+        id: key-exchange-1
+      - url: https://raw.githubusercontent.com/golang-jwt/jwt/v4.0.0/README.md
+        title: JWT v4.0.0 supported signing methods
+        published: null
+        accessed: '2026-12-29'
+        quote: Current supported signing algorithms are HMAC SHA, RSA, RSA-PSS, and ECDSA, though hooks are present for adding your own.
+        id: signatures-1
+    registry: go/github.com/golang-jwt/jwt/v4
+    dependencies: []
+    applicability:
+      value: applicable
+      reason_code: direct
+      reason: This package signs and verifies JSON Web Tokens.
   - version: v4.5.2
     released: 2025-03-21
     source: https://proxy.golang.org/github.com/golang-jwt/jwt/v4/@v/v4.5.2.info

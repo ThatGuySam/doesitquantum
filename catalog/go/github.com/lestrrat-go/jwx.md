@@ -230,6 +230,52 @@ versions:
       value: applicable
       reason_code: direct
       reason: The product has documented network or public-key operations.
+    dependencies:
+      - target: go/github.com/decred/dcrd/dcrec/secp256k1/v4
+        constraint: v4.4.1
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v2/@v/v2.1.7.mod
+        basis: declared
+      - target: go/github.com/goccy/go-json
+        constraint: v0.10.6
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v2/@v/v2.1.7.mod
+        basis: declared
+      - target: go/github.com/lestrrat-go/blackmagic
+        constraint: v1.0.4
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v2/@v/v2.1.7.mod
+        basis: declared
+      - target: go/github.com/lestrrat-go/httprc
+        constraint: v1.0.6
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v2/@v/v2.1.7.mod
+        basis: declared
+      - target: go/github.com/lestrrat-go/iter
+        constraint: v1.0.2
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v2/@v/v2.1.7.mod
+        basis: declared
+      - target: go/github.com/lestrrat-go/option
+        constraint: v1.0.1
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v2/@v/v2.1.7.mod
+        basis: declared
+      - target: go/github.com/segmentio/asm
+        constraint: v1.2.1
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v2/@v/v2.1.7.mod
+        basis: declared
+      - target: go/github.com/stretchr/testify
+        constraint: v1.11.1
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v2/@v/v2.1.7.mod
+        basis: declared
+      - target: go/golang.org/x/crypto
+        constraint: v0.53.0
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v2/@v/v2.1.7.mod
+        basis: declared
   - version: v3.5.1
     released: 2026-12-02
     source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.5.1.info
@@ -310,6 +356,188 @@ versions:
       value: applicable
       reason_code: direct
       reason: The product has documented network or public-key operations.
+    dependencies:
+      - target: go/github.com/decred/dcrd/dcrec/secp256k1/v4
+        constraint: v4.4.1
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.5.1.mod
+        basis: declared
+      - target: go/github.com/goccy/go-json
+        constraint: v0.12.0
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.5.1.mod
+        basis: declared
+      - target: go/github.com/lestrrat-go/blackmagic
+        constraint: v1.0.4
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.5.1.mod
+        basis: declared
+      - target: go/github.com/lestrrat-go/dsig
+        constraint: v1.4.0
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.5.1.mod
+        basis: declared
+      - target: go/github.com/lestrrat-go/dsig-secp256k1
+        constraint: v1.0.0
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.5.1.mod
+        basis: declared
+      - target: go/github.com/lestrrat-go/httprc/v3
+        constraint: v3.0.6
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.5.1.mod
+        basis: declared
+      - target: go/github.com/lestrrat-go/option/v2
+        constraint: v2.0.0
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.5.1.mod
+        basis: declared
+      - target: go/github.com/segmentio/asm
+        constraint: v1.2.1
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.5.1.mod
+        basis: declared
+      - target: go/github.com/stretchr/testify
+        constraint: v1.12.1
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.5.1.mod
+        basis: declared
+      - target: go/github.com/valyala/fastjson
+        constraint: v1.6.10
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.5.1.mod
+        basis: declared
+  - version: v3.6.0
+    released: '2026-12-29'
+    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.6.0.info
+    key_exchange:
+      status: not-pq
+      since_version: null
+      algorithm: ECDH-ES or RSA for asymmetric key management
+      note: The built-in v3.6.0 JWE registry lists ECDH-ES and RSA for asymmetric key management.
+      sources:
+        - url: https://raw.githubusercontent.com/lestrrat-go/jwx/v3.6.0/jwa/key_encryption_gen.go
+          title: JWX v3.6.0 JWE key management registry
+          published: null
+          accessed: '2026-12-29'
+          quote: "// builtin values for KeyEncryptionAlgorithm\n\talgorithms := make([]KeyEncryptionAlgorithm, 19)"
+    signatures:
+      status: not-pq
+      since_version: null
+      algorithm: RSA, ECDSA, EdDSA, Ed25519 or HMAC
+      note: The built-in v3.6.0 JWS signing methods use classical signatures or a symmetric MAC.
+      sources:
+        - url: https://raw.githubusercontent.com/lestrrat-go/jwx/v3.6.0/jwa/signature_gen.go
+          title: JWX v3.6.0 JWS signatures registry
+          published: null
+          accessed: '2026-12-29'
+          quote: "// builtin values for SignatureAlgorithm\n\talgorithms := make([]SignatureAlgorithm, 16)"
+    summary: JWX v3.6.0 uses classical or symmetric algorithms for built-in JWE key management and JWS signatures. The v4 module has a separate registry.
+    scopes:
+      - id: file-encryption
+        label: Local JOSE encryption and signatures
+        operation: file-encryption
+        plane: at-rest
+        applies_when: JWX v3.6.0 uses classical or symmetric algorithms for built-in JWE key management and JWS signatures. The v4 module has a separate registry.
+        roles:
+          - local
+        role_coverage: complete
+        role_source_refs:
+          - key-exchange-1
+          - signatures-1
+        claims:
+          - role: local
+            capability: key_exchange
+            status: not-pq
+            note: The built-in v3.6.0 JWE registry lists ECDH-ES and RSA for asymmetric key management.
+            basis: primary
+            since_version: null
+            algorithm: ECDH-ES or RSA for asymmetric key management
+            source_refs:
+              - key-exchange-1
+          - role: local
+            capability: signatures
+            status: not-pq
+            note: The built-in v3.6.0 JWS signing methods use classical signatures or a symmetric MAC.
+            basis: primary
+            since_version: null
+            algorithm: RSA, ECDSA, EdDSA, Ed25519 or HMAC
+            source_refs:
+              - signatures-1
+        dependency_review:
+          key_exchange: unreviewed
+          signatures: unreviewed
+        requirements: []
+    headline_scope: file-encryption
+    scope_sources:
+      - url: https://raw.githubusercontent.com/lestrrat-go/jwx/v3.6.0/jwa/key_encryption_gen.go
+        title: JWX v3.6.0 JWE key management registry
+        published: null
+        accessed: '2026-12-29'
+        quote: "// builtin values for KeyEncryptionAlgorithm\n\talgorithms := make([]KeyEncryptionAlgorithm, 19)"
+        id: key-exchange-1
+      - url: https://raw.githubusercontent.com/lestrrat-go/jwx/v3.6.0/jwa/signature_gen.go
+        title: JWX v3.6.0 JWS signatures registry
+        published: null
+        accessed: '2026-12-29'
+        quote: "// builtin values for SignatureAlgorithm\n\talgorithms := make([]SignatureAlgorithm, 16)"
+        id: signatures-1
+    registry: go/github.com/lestrrat-go/jwx/v3
+    applicability:
+      value: applicable
+      reason_code: direct
+      reason: JWX handles encrypted and signed JOSE messages locally.
+    dependencies:
+      - target: go/github.com/decred/dcrd/dcrec/secp256k1/v4
+        constraint: v4.4.1
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.6.0.mod
+        basis: declared
+      - target: go/github.com/goccy/go-json
+        constraint: v0.12.0
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.6.0.mod
+        basis: declared
+      - target: go/github.com/lestrrat-go/blackmagic
+        constraint: v1.0.4
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.6.0.mod
+        basis: declared
+      - target: go/github.com/lestrrat-go/dsig
+        constraint: v1.4.0
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.6.0.mod
+        basis: declared
+      - target: go/github.com/lestrrat-go/dsig-secp256k1
+        constraint: v1.0.0
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.6.0.mod
+        basis: declared
+      - target: go/github.com/lestrrat-go/httprc/v3
+        constraint: v3.0.6
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.6.0.mod
+        basis: declared
+      - target: go/github.com/lestrrat-go/option/v2
+        constraint: v2.0.0
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.6.0.mod
+        basis: declared
+      - target: go/github.com/segmentio/asm
+        constraint: v1.2.1
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.6.0.mod
+        basis: declared
+      - target: go/github.com/stretchr/testify
+        constraint: v1.12.1
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.6.0.mod
+        basis: declared
+      - target: go/github.com/valyala/fastjson
+        constraint: v1.6.10
+        usage: runtime
+        source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.6.0.mod
+        basis: declared
   - version: v4.7.1
     released: 2026-12-02
     source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@v/v4.7.1.info
