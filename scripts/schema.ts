@@ -20,12 +20,16 @@ export function isStatus(value: unknown): value is Status {
 export type Status = keyof typeof STATUS_LABELS
 
 export const SETUP_REQUIREMENTS = [
-  "flag", "setting", "preview", "private-pki", "admin-policy", "api-call", "client-upgrade-config",
+  "flag", "setting", "preview", "private-pki", "admin-policy", "api-call", "client-upgrade-config", "signing-key",
 ] as const
 export type SetupRequirement = (typeof SETUP_REQUIREMENTS)[number]
 
 export function isSetupRequirement(value: unknown): value is SetupRequirement {
   return (SETUP_REQUIREMENTS as readonly unknown[]).includes(value)
+}
+
+export function isSetupRequirementFor(capability: "key_exchange" | "signatures", value: unknown): value is SetupRequirement {
+  return isSetupRequirement(value) && (value !== "signing-key" || capability === "signatures")
 }
 
 const CONFIDENCES = ["primary", "observed", "secondary", "unverified"] as const
@@ -204,6 +208,9 @@ function checkCapability(label: string, value: unknown, problems: string[], allo
   if (requires !== undefined && (!Array.isArray(requires) || !requires.every(isSetupRequirement) ||
     new Set(requires).size !== requires.length)) {
     problems.push(`${label}.requires: expected unique values from ${SETUP_REQUIREMENTS.join(", ")}`)
+  } else if (Array.isArray(requires) && (label === "key_exchange" || label.endsWith(".key_exchange")) &&
+    requires.some((value) => !isSetupRequirementFor("key_exchange", value))) {
+    problems.push(`${label}.requires: signing-key applies only to signatures`)
   } else if (status !== "pq-opt-in" && !(allowPendingSetup && status === "pq-default") &&
     Array.isArray(requires) && requires.length > 0) {
     problems.push(`${label}.requires: setup requirements need pq-opt-in`)

@@ -7,7 +7,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 ## How to read a status
 
 - ✅ **Post-quantum by default** means the cited configuration negotiates or uses post-quantum cryptography without extra setup. Negotiation still requires a compatible peer.
-- 🔶 **Available with setup** means a flag, setting, preview, deployment policy, API call, or client upgrade is required.
+- 🔶 **Available with setup** means use depends on a documented condition such as a setting, an API choice, a compatible signing key, or an upgrade. The entry explains who controls it.
 - ❌ **Not post-quantum** means the evidence identifies quantum-vulnerable public-key cryptography in the stated scope.
 - 🟠 **Needs more info** means the evidence leaves a specific question open.
 - ❓ **Unknown** means the catalog lacks enough evidence for a rating.

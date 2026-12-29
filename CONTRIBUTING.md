@@ -25,7 +25,11 @@ resources and identify cases that need customer setup or verification.
 
 - `pq-default` means the capability uses post-quantum cryptography under
   the documented default, with any peer requirements stated.
-- `pq-opt-in` means a setting, policy, or explicit API call enables it.
+- `pq-opt-in` means use depends on a setting, policy, API choice, or another
+  documented prerequisite. Use `signing-key` only under `signatures.requires`
+  when the signer needs an algorithm-specific key. Identify the signer and
+  any peer requirements in the note. A key may already exist or be provisioned
+  automatically. Its availability alone does not establish what peers select.
 - `not-pq` requires evidence of classical-only or unsupported operation in
   the stated scope. Silence and a single failed connection are insufficient.
 - `needs-info` means the available evidence is inconclusive, for example

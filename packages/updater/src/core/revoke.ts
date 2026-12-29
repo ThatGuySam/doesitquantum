@@ -1,5 +1,6 @@
-import { isRecord, isSetupRequirement, nonEmpty, type Entry, type SetupRequirement } from "../../../../scripts/schema"
+import { isRecord, nonEmpty, type Entry, type SetupRequirement } from "../../../../scripts/schema"
 import { machineDevToolClassification, reclassifyDevTool } from "./classify"
+import { validSetupRequirements, validMappedStatus } from "./signal-registry"
 import type { Evidence, RevokeChange, SetChange } from "./types"
 
 const DAY = 86_400_000
@@ -32,8 +33,7 @@ function tableDecision(change: RevokeChange, signals: unknown): Decision {
     throw new Error("Revocation needs a registered first-party table for this capability")
   }
   const mapped = signal.status_map[flag.observed]
-  if (!isRecord(mapped) || (mapped.status !== "pq-opt-in" && mapped.status !== "not-pq" && mapped.status !== "needs-info") ||
-    (mapped.requires !== undefined && (!Array.isArray(mapped.requires) || !mapped.requires.every(isSetupRequirement)))) {
+  if (!validMappedStatus(capability, mapped)) {
     throw new Error("The table value does not map to a permitted lower status")
   }
   const proof = separated(change.evidence.filter((receipt) => receipt.url === signal.url &&
@@ -106,7 +106,9 @@ export function revocation(change: RevokeChange, entry: Entry, date: string, sig
   if (flag.entry_status !== before.status) throw new Error("The flag does not match the entry's current status")
   let decision: Decision
   if (rule === "requires-declared") {
-    if (flag.kind !== "setup-required" || !before.requires?.length) throw new Error("The green capability has no declared setup requirements")
+    if (flag.kind !== "setup-required" || !validSetupRequirements(capability, before.requires) || !before.requires.length) {
+      throw new Error("The green capability has no valid declared setup requirements")
+    }
     decision = { status: "pq-opt-in", requires: before.requires }
   } else if (rule === "first-party-table") {
     decision = tableDecision(change, signals)

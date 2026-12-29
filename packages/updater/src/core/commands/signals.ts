@@ -3,7 +3,7 @@ import { HttpClient, sha256 } from "../http"
 import { DAY_MS } from "../observations"
 import { normalizeQuoteText } from "../quote"
 import { keywordHit, scalarSignal, signalArticles, tableValue } from "../signal-extract"
-import { signalKey, type Signal, type SignalTarget } from "../signal-registry"
+import { signalKey, validSetupRequirements, validStatusMap, type Signal, type SignalTarget } from "../signal-registry"
 import { compareText, type Evidence, type FlagChange, type RevokeChange, type RunDeps, type RunResult, type RunInput } from "../types"
 
 interface Sample {
@@ -39,7 +39,9 @@ function targetContains(target: SignalTarget, text: string): boolean {
 function declaredSetupRevokes(catalog: SignalInput["catalog"], retrieved_at: string): RevokeChange[] {
   return catalog.flatMap(({ entry, key, path }) => (["key_exchange", "signatures"] as const).flatMap((capability) => {
     const { status, requires, sources } = entry[capability]
-    if (status !== "pq-default" || !requires?.length) return []
+    if (status !== "pq-default" || requires === undefined) return []
+    if (!validSetupRequirements(capability, requires)) throw new Error(`Invalid setup requirements for ${key} ${capability}`)
+    if (!requires.length) return []
     const observed = [...requires].sort().join(", ")
     const url = sources[0]?.url ?? `https://github.com/ThatGuySam/doesitquantum/blob/main/${path.split("/").map(encodeURIComponent).join("/")}`
     return [{
@@ -72,6 +74,9 @@ export async function updateSignals(input: SignalInput, deps: RunDeps): Promise<
     const method = `signals:${id}`
     const isFeed = extract.type === "feed-keywords"
     const isTable = extract.type === "table-row"
+    if (signal.status_map !== undefined && !validStatusMap(capability, signal.status_map)) {
+      throw new Error(`Invalid status mapping for ${id}`)
+    }
     const response = await client.get(url, (body, { status }) => ({
       status, body, articles: isFeed ? signalArticles(body, kind) : [],
       scalar: !isFeed && !isTable ? scalarSignal(body, status, signal) : undefined,

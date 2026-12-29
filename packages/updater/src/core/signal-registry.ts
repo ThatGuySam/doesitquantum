@@ -1,5 +1,5 @@
 import { catalogKey } from "../../../../scripts/product"
-import { httpsUrl, isRecord, isSetupRequirement, nonEmpty, type SetupRequirement } from "../../../../scripts/schema"
+import { httpsUrl, isRecord, isSetupRequirementFor, nonEmpty, type SetupRequirement } from "../../../../scripts/schema"
 
 const KINDS = ["feed", "json", "graphql", "html", "markdown", "status-code", "github-releases", "git-branch"] as const
 const EXTRACTORS = ["jsonpath", "regex", "table-row", "feed-keywords", "status"] as const
@@ -27,6 +27,23 @@ export interface Signal {
 
 export function signalKey(target: SignalTarget): string {
   return typeof target === "string" ? target : target.key
+}
+
+export function validSetupRequirements(capability: Signal["capability"], value: unknown): value is SetupRequirement[] {
+  return Array.isArray(value) && new Set(value).size === value.length &&
+    [...value].every((label) => isSetupRequirementFor(capability, label))
+}
+
+export function validMappedStatus(capability: Signal["capability"], value: unknown):
+  value is NonNullable<Signal["status_map"]>[string] {
+  return isRecord(value) && (value.status === "pq-opt-in" || value.status === "needs-info" || value.status === "not-pq") &&
+    (value.requires === undefined || (validSetupRequirements(capability, value.requires) &&
+      (!value.requires.length || value.status === "pq-opt-in")))
+}
+
+export function validStatusMap(capability: Signal["capability"], map: unknown): boolean {
+  return isRecord(map) && Object.entries(map).every(([label, mapping]) =>
+    nonEmpty(label) && validMappedStatus(capability, mapping))
 }
 
 function isTarget(value: unknown, table: boolean): value is SignalTarget {
@@ -57,11 +74,7 @@ function isSignal(value: unknown): value is Signal {
     : value.method !== undefined || value.body !== undefined) return false
   if (table && !/^\d+$/.test(value.extract.expr)) return false
   const map = value.status_map
-  return map === undefined || (table && value.authority === "first-party" && isRecord(map) &&
-    Object.entries(map).every(([label, mapping]) => nonEmpty(label) && isRecord(mapping) &&
-      (mapping.status === "pq-opt-in" || mapping.status === "needs-info" || mapping.status === "not-pq") &&
-      (mapping.requires === undefined || (Array.isArray(mapping.requires) && mapping.requires.every(isSetupRequirement) &&
-        new Set(mapping.requires).size === mapping.requires.length))))
+  return map === undefined || (table && value.authority === "first-party" && validStatusMap(value.capability, map))
 }
 
 export function parseSignals(text: string): Signal[] {
