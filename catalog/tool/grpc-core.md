@@ -2,9 +2,9 @@
 schema_version: 3
 description: gRPC C-core can use the vendored BoringSSL library for TLS.
 description_source: https://raw.githubusercontent.com/grpc/grpc/v1.86.0/Makefile
-latest_known_version: null
-latest_known_version_source: null
-latest_known_version_checked: null
+latest_known_version: v1.86.1
+latest_known_version_source: https://api.github.com/repos/grpc/grpc/releases/latest
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-10
 applicability:
   value: applicable

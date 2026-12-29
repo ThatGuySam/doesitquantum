@@ -2,9 +2,9 @@
 schema_version: 3
 description: The Go standard library HTTP transport uses crypto/tls for HTTPS on the default TLS connection path.
 description_source: https://raw.githubusercontent.com/golang/go/go1.27.5/src/net/http/transport.go
-latest_known_version: null
-latest_known_version_source: null
-latest_known_version_checked: null
+latest_known_version: 1.27.5
+latest_known_version_source: https://go.dev/dl/?mode=json
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-10
 applicability:
   value: applicable

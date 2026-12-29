@@ -2,9 +2,9 @@
 schema_version: 3
 description: Oracle MySQL’s libmysqlclient provides TLS through its linked OpenSSL on OpenSSL-based builds.
 description_source: https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.4.13.1/libmysql/CMakeLists.txt
-latest_known_version: null
-latest_known_version_source: null
-latest_known_version_checked: null
+latest_known_version: 26.10.0.1
+latest_known_version_source: https://raw.githubusercontent.com/mysql/mysql-server/mysql-26.10.0.1/MYSQL_VERSION
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-10
 applicability:
   value: applicable
