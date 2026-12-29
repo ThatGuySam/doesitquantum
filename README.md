@@ -421,7 +421,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [libc](catalog/crates/libc.md) | ➖ | ➖ | ➖ | The crate supplies raw declarations and bindings for platfo… |
 | [packaging](catalog/pypi/packaging.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [rustls](catalog/crates/rustls.md) | ✅ | ✅ | 🔶 | Select compatible credentials to authenticate with ML-DSA. … |
-| [syn](catalog/crates/syn.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [syn](catalog/crates/syn.md) | 🟠 | ➖ | ➖ | Syn 3.0.12 parses Rust source locally. Its nightly reposito… |
 | [getrandom](catalog/crates/getrandom.md) | ➖ | ➖ | ➖ | The crate obtains random bytes from a system source for use… |
 | [serde](catalog/crates/serde.md) | ➖ | ➖ | ➖ | The crate defines serialization and deserialization traits. |
 | [rand&#95;core](catalog/crates/rand_core.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |

@@ -54,6 +54,8 @@ dependencies:
     source: https://index.crates.io/sy/ns/synstructure
     basis: declared
     phase: runtime
+    relationship: context
+    scope: The manifest lists Syn as a normal dependency. Cargo omits Syn’s own test dependencies when building it here.
   - target: crates/synstructure_test_traits
     constraint: ^0.1
     usage: possible

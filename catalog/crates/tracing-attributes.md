@@ -66,6 +66,8 @@ dependencies:
     source: https://index.crates.io/tr/ac/tracing-attributes
     basis: declared
     phase: runtime
+    relationship: context
+    scope: The manifest lists Syn as a normal dependency. Cargo omits Syn’s own test dependencies when building it here.
   - target: crates/tokio-test
     constraint: ^0.4.2
     usage: possible

@@ -78,6 +78,8 @@ dependencies:
     source: https://index.crates.io/di/sp/displaydoc
     basis: declared
     phase: runtime
+    relationship: context
+    scope: The manifest lists Syn as a normal dependency. Cargo omits Syn’s own test dependencies when building it here.
   - target: crates/thiserror
     constraint: ^1.0.24
     usage: possible

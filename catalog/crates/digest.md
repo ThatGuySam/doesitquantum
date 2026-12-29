@@ -49,6 +49,8 @@ dependencies:
     source: https://index.crates.io/di/ge/digest
     basis: declared
     phase: build
+    relationship: context
+    scope: Development dependency used in the Digest trait examples to illustrate local hashing.
   - target: crates/zeroize
     constraint: ^1.7
     usage: possible

@@ -108,6 +108,8 @@ dependencies:
     source: https://index.crates.io/to/we/tower
     basis: declared
     phase: both
+    relationship: context
+    scope: Middleware uses timers, task scheduling, channels and I/O traits. MakeConnection delegates the transport to the supplied Service.
   - target: crates/tokio-stream
     constraint: ^0.1.1
     usage: possible

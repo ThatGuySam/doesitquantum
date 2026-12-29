@@ -31,6 +31,8 @@ dependencies:
     source: https://index.crates.io/th/is/thiserror-impl
     basis: declared
     phase: runtime
+    relationship: context
+    scope: The manifest lists Syn as a normal dependency. Cargo omits Syn’s own test dependencies when building it here.
   - target: crates/unicode-ident
     constraint: ^1
     usage: runtime

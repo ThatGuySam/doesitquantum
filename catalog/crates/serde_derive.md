@@ -37,6 +37,8 @@ dependencies:
     source: https://index.crates.io/se/rd/serde_derive
     basis: declared
     phase: runtime
+    relationship: context
+    scope: The manifest lists Syn as a normal dependency. Cargo omits Syn’s own test dependencies when building it here.
 id: "serde_derive"
 name: "serde_derive"
 kind: "package"

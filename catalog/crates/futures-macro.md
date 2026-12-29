@@ -54,6 +54,8 @@ dependencies:
     source: https://index.crates.io/fu/tu/futures-macro
     basis: declared
     phase: runtime
+    relationship: context
+    scope: The manifest lists Syn as a normal dependency. Cargo omits Syn’s own test dependencies when building it here.
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

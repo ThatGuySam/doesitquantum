@@ -66,6 +66,8 @@ dependencies:
     source: https://index.crates.io/as/yn/async-trait
     basis: declared
     phase: runtime
+    relationship: context
+    scope: The manifest lists Syn as a normal dependency. Cargo omits Syn’s own test dependencies when building it here.
   - target: crates/tracing
     constraint: ^0.1.40
     usage: possible

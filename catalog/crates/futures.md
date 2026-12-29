@@ -102,6 +102,8 @@ dependencies:
     source: https://index.crates.io/fu/tu/futures
     basis: declared
     phase: build
+    relationship: context
+    scope: The compatibility test runs a delayed future on the Tokio 0.1 executor.
 ---
 
 Future and stream abstractions and combinators; it performs no I/O by itself.

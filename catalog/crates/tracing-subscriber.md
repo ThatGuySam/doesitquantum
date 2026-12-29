@@ -132,6 +132,8 @@ dependencies:
     source: https://index.crates.io/tr/ac/tracing-subscriber
     basis: declared
     phase: build
+    relationship: context
+    scope: Tokio runs asynchronous subscriber tests. The tokio::net documentation example filters spans by target.
   - target: crates/tracing
     constraint: ^0.1.43
     usage: possible

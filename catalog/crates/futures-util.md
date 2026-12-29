@@ -103,6 +103,8 @@ dependencies:
     source: https://index.crates.io/fu/tu/futures-util
     basis: declared
     phase: build
+    relationship: context
+    scope: The compatibility examples run adapted futures on a Tokio executor using local channels.
   - target: crates/tokio-io
     constraint: ^0.1.9
     usage: possible

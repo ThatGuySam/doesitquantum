@@ -54,12 +54,16 @@ dependencies:
     source: https://index.crates.io/to/ki/tokio-macros
     basis: declared
     phase: runtime
+    relationship: context
+    scope: The procedural macro uses Syn to parse token streams. It does not run Syn’s repository tests.
   - target: crates/tokio
     constraint: ^1.0.0
     usage: possible
     source: https://index.crates.io/to/ki/tokio-macros
     basis: declared
     phase: build
+    relationship: context
+    scope: Development dependency for runtime examples. The macro emits a runtime builder for the caller’s async body.
 ---
 
 Procedural macros (#[tokio::main], #[tokio::test]); compile-time code generation only.

@@ -8,8 +8,8 @@ latest_known_version_checked: 2026-12-09
 status_changed: 2026-12-09
 applicability:
   value: not-applicable
-  reason_code: types-or-data-only
-  reason: Defines the Service trait only; no implementation or I/O.
+  reason_code: no-network-no-public-key
+  reason: The trait and forwarding implementations leave transport to the supplied service.
 aliases: []
 registry: crates/tower-service
 id: tower-service
@@ -23,15 +23,79 @@ key_exchange:
   status: not-applicable
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: The forwarding call delegates transport to the supplied service.
+  sources:
+    - url: https://raw.githubusercontent.com/tower-rs/tower/646804d77eebf072dac180cb5e1256b9ee7e0229/tower-service/src/lib.rs
+      title: tower-service 0.3.3 src/lib.rs
+      published: null
+      accessed: 2026-12-29
+      quote: |-
+        impl<'a, S, Request> Service<Request> for &'a mut S
+        where
+            S: Service<Request> + 'a,
+    - url: https://raw.githubusercontent.com/tower-rs/tower/646804d77eebf072dac180cb5e1256b9ee7e0229/tower-service/src/lib.rs
+      title: tower-service 0.3.3 src/lib.rs
+      published: null
+      accessed: 2026-12-29
+      quote: |-
+        fn call(&mut self, request: Request) -> S::Future {
+                (**self).call(request)
+            }
+    - url: https://raw.githubusercontent.com/tower-rs/tower/646804d77eebf072dac180cb5e1256b9ee7e0229/tower-service/src/lib.rs
+      title: tower-service 0.3.3 src/lib.rs
+      published: null
+      accessed: 2026-12-29
+      quote: |-
+        impl<S, Request> Service<Request> for Box<S>
+        where
+            S: Service<Request> + ?Sized,
+    - url: https://raw.githubusercontent.com/tower-rs/tower/646804d77eebf072dac180cb5e1256b9ee7e0229/tower-service/src/lib.rs
+      title: tower-service 0.3.3 src/lib.rs
+      published: null
+      accessed: 2026-12-29
+      quote: |-
+        fn call(&mut self, request: Request) -> S::Future {
+                (**self).call(request)
+            }
 signatures:
   status: not-applicable
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
-summary: Defines the Service trait only; no implementation or I/O.
+  note: The forwarding implementations leave authentication to the supplied service.
+  sources:
+    - url: https://raw.githubusercontent.com/tower-rs/tower/646804d77eebf072dac180cb5e1256b9ee7e0229/tower-service/src/lib.rs
+      title: tower-service 0.3.3 src/lib.rs
+      published: null
+      accessed: 2026-12-29
+      quote: |-
+        impl<'a, S, Request> Service<Request> for &'a mut S
+        where
+            S: Service<Request> + 'a,
+    - url: https://raw.githubusercontent.com/tower-rs/tower/646804d77eebf072dac180cb5e1256b9ee7e0229/tower-service/src/lib.rs
+      title: tower-service 0.3.3 src/lib.rs
+      published: null
+      accessed: 2026-12-29
+      quote: |-
+        fn call(&mut self, request: Request) -> S::Future {
+                (**self).call(request)
+            }
+    - url: https://raw.githubusercontent.com/tower-rs/tower/646804d77eebf072dac180cb5e1256b9ee7e0229/tower-service/src/lib.rs
+      title: tower-service 0.3.3 src/lib.rs
+      published: null
+      accessed: 2026-12-29
+      quote: |-
+        impl<S, Request> Service<Request> for Box<S>
+        where
+            S: Service<Request> + ?Sized,
+    - url: https://raw.githubusercontent.com/tower-rs/tower/646804d77eebf072dac180cb5e1256b9ee7e0229/tower-service/src/lib.rs
+      title: tower-service 0.3.3 src/lib.rs
+      published: null
+      accessed: 2026-12-29
+      quote: |-
+        fn call(&mut self, request: Request) -> S::Future {
+                (**self).call(request)
+            }
+summary: tower-service defines the Service trait and forwards calls through mutable references and boxes. The underlying service controls any network transport.
 last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://github.com/tower-rs/tower
@@ -54,6 +118,8 @@ dependencies:
     source: https://index.crates.io/to/we/tower-service
     basis: declared
     phase: build
+    relationship: context
+    scope: The timeout example uses Tokio’s timer and select macro to wait on the inner service.
   - target: crates/tower-layer
     constraint: ^0.3
     usage: possible
@@ -62,4 +128,4 @@ dependencies:
     phase: build
 ---
 
-Defines the Service trait only; no implementation or I/O.
+tower-service defines the Service trait and forwards calls through mutable references and boxes. The underlying service controls any network transport.

@@ -77,7 +77,17 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/ze/ro/zerocopy-derive
     basis: declared
-    phase: both
+    phase: runtime
+    relationship: context
+    scope: The manifest lists Syn as a normal dependency. This range is limited to Syn 2.x.
+  - target: crates/syn
+    constraint: ^2.0.46
+    usage: possible
+    source: https://index.crates.io/ze/ro/zerocopy-derive
+    basis: declared
+    phase: build
+    relationship: context
+    scope: The manifest lists Syn as a development dependency. This range is limited to Syn 2.x.
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

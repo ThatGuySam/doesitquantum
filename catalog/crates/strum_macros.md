@@ -60,6 +60,8 @@ dependencies:
     source: https://index.crates.io/st/ru/strum_macros
     basis: declared
     phase: runtime
+    relationship: context
+    scope: The manifest lists Syn as a normal dependency. This range is limited to Syn 2.x.
 ---
 
 Derive macros for enum/string helpers; compile-time only.

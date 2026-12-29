@@ -72,6 +72,8 @@ dependencies:
     source: https://index.crates.io/da/rl/darling
     basis: declared
     phase: build
+    relationship: context
+    scope: The manifest lists Syn as a development dependency. Cargo omits Syn’s own test dependencies when building it here.
   - target: crates/trybuild
     constraint: ^1.0.89
     usage: possible

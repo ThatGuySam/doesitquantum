@@ -41,7 +41,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/hm/ac/hmac
     basis: declared
-    phase: both
+    phase: runtime
+  - target: crates/digest
+    constraint: ^0.11.2
+    usage: possible
+    source: https://index.crates.io/hm/ac/hmac
+    basis: declared
+    phase: build
   - target: crates/hex-literal
     constraint: ^1
     usage: possible
@@ -66,6 +72,8 @@ dependencies:
     source: https://index.crates.io/hm/ac/hmac
     basis: declared
     phase: build
+    relationship: context
+    scope: Development tests use SHA-2 as the digest in message authentication test cases.
   - target: crates/streebog
     constraint: ^0.11
     usage: possible

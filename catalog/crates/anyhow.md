@@ -31,6 +31,8 @@ dependencies:
     source: https://index.crates.io/an/yh/anyhow
     basis: declared
     phase: build
+    relationship: context
+    scope: The manifest lists Syn as a development dependency. Cargo omits Syn’s own test dependencies when building it here.
   - target: crates/thiserror
     constraint: ^2
     usage: possible
