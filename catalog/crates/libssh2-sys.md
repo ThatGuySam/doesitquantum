@@ -20,69 +20,132 @@ vendor: "rust-lang"
 parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "The native bindings use libssh2 with a selected build and crypto provider."
+  note: The build script can find libssh2 via vcpkg on MSVC or use pkg-config when LIBSSH2_SYS_USE_PKG_CONFIG is set. The bundled build selects the provider by target and features. The SSH method remains unverified.
   sources:
-    - url: "https://raw.githubusercontent.com/rust-lang/ssh2-rs/master/libssh2-sys/Cargo.toml"
-      title: "libssh2-sys package manifest"
+    - id: ssh-windows
+      url: https://raw.githubusercontent.com/rust-lang/ssh2-rs/a054e888561f3c8d161bac1ee735ab0e0ea60807/libssh2-sys/build.rs
+      title: libssh2-sys 0.3.4 build.rs
       published: null
-      accessed: "2026-12-03"
-      quote: "name = \"libssh2-sys\""
+      accessed: 2026-12-29
+      quote: |-
+        if target.contains("windows") {
+                cfg.define("LIBSSH2_WIN32", None);
+
+                if env::var_os("CARGO_FEATURE_OPENSSL_ON_WIN32").is_some() {
+                    cfg.define("LIBSSH2_OPENSSL", None);
+    - id: ssh-cng
+      url: https://raw.githubusercontent.com/rust-lang/ssh2-rs/a054e888561f3c8d161bac1ee735ab0e0ea60807/libssh2-sys/build.rs
+      title: libssh2-sys 0.3.4 build.rs
+      published: null
+      accessed: 2026-12-29
+      quote: |-
+        } else {
+                    cfg.define("LIBSSH2_WINCNG", None);
+                }
+            } else {
+    - id: ssh-openssl
+      url: https://raw.githubusercontent.com/rust-lang/ssh2-rs/a054e888561f3c8d161bac1ee735ab0e0ea60807/libssh2-sys/build.rs
+      title: libssh2-sys 0.3.4 build.rs
+      published: null
+      accessed: 2026-12-29
+      quote: cfg.define("LIBSSH2_OPENSSL", None);
+    - id: ssh-build-flags
+      url: https://raw.githubusercontent.com/rust-lang/ssh2-rs/a054e888561f3c8d161bac1ee735ab0e0ea60807/libssh2-sys/Cargo.toml
+      title: libssh2-sys 0.3.4 Cargo.toml
+      published: null
+      accessed: 2026-12-29
+      quote: |-
+        vendored-openssl = ["openssl-sys/vendored"]
+        zlib-ng-compat = ["libz-sys/zlib-ng"]
+        openssl-on-win32 = ["openssl-sys"]
 signatures:
-  status: "unknown"
+  status: unknown
   since_version: null
   algorithm: null
-  note: "The native bindings use libssh2 with a selected build and crypto provider."
+  note: The native build selects the provider. Its identity alone leaves the server’s host key and signature algorithm unverified.
   sources:
-    - url: "https://raw.githubusercontent.com/rust-lang/ssh2-rs/master/libssh2-sys/Cargo.toml"
-      title: "libssh2-sys package manifest"
+    - id: ssh-unix
+      url: https://raw.githubusercontent.com/rust-lang/ssh2-rs/a054e888561f3c8d161bac1ee735ab0e0ea60807/libssh2-sys/Cargo.toml
+      title: libssh2-sys 0.3.4 Cargo.toml
       published: null
-      accessed: "2026-12-03"
-      quote: "name = \"libssh2-sys\""
-summary: "The libssh2-sys crate binds to native libssh2. The SSH key exchange and signature algorithms depend on that build and its crypto provider."
+      accessed: 2026-12-29
+      quote: |-
+        [target."cfg(unix)".dependencies]
+        openssl-sys = "0.9.35"
+
+        [target."cfg(windows)".dependencies]
+        openssl-sys = { version="0.9.35", optional = true }
+summary: libssh2-sys 0.3.4 builds its bundled library with OpenSSL on Unix. Windows builds default to CNG and can select OpenSSL with openssl-on-win32. External libraries can differ.
 last_verified: "2026-12-08"
 confidence: "primary"
 headline_scope: ssh
 scope_sources:
-  - url: https://raw.githubusercontent.com/rust-lang/ssh2-rs/master/libssh2-sys/Cargo.toml
-    title: libssh2-sys package manifest
-    published: null
-    accessed: 2026-12-08
-    quote: name = "libssh2-sys"
-    id: key-exchange-1
-  - url: https://raw.githubusercontent.com/rust-lang/ssh2-rs/master/libssh2-sys/Cargo.toml
-    title: libssh2-sys package manifest
-    published: null
-    accessed: 2026-12-08
-    quote: name = "libssh2-sys"
-    id: signatures-1
   - id: trace-provider-3
     url: https://docs.rs/crate/libssh2-sys/0.3.4/source/Cargo.toml
     title: Native libssh2 bindings
     published: null
     accessed: 2026-12-10
     quote: Native bindings to the libssh2 library
+  - id: ssh-external
+    url: https://raw.githubusercontent.com/rust-lang/ssh2-rs/a054e888561f3c8d161bac1ee735ab0e0ea60807/libssh2-sys/build.rs
+    title: libssh2-sys 0.3.4 build.rs
+    published: null
+    accessed: 2026-12-29
+    quote: |-
+      if !zlib_ng_compat && try_vcpkg() {
+              return;
+  - id: ssh-vcpkg
+    url: https://raw.githubusercontent.com/rust-lang/ssh2-rs/a054e888561f3c8d161bac1ee735ab0e0ea60807/libssh2-sys/build.rs
+    title: libssh2-sys 0.3.4 build.rs
+    published: null
+    accessed: 2026-12-29
+    quote: |-
+      #[cfg(target_env = "msvc")]
+      fn try_vcpkg() -> bool {
+          vcpkg::Config::new()
+              .emit_includes(true)
+              .probe("libssh2")
+  - id: ssh-config
+    url: https://raw.githubusercontent.com/rust-lang/ssh2-rs/a054e888561f3c8d161bac1ee735ab0e0ea60807/libssh2-sys/build.rs
+    title: libssh2-sys 0.3.4 build.rs
+    published: null
+    accessed: 2026-12-29
+    quote: |-
+      if env::var("LIBSSH2_SYS_USE_PKG_CONFIG").is_ok() {
+              if zlib_ng_compat {
+                  panic!(
+                      "LIBSSH2_SYS_USE_PKG_CONFIG set, but cannot use zlib-ng-compat with system libssh2"
+                  );
+              }
+              if let Ok(lib) = pkg_config::find_library("libssh2") {
 scopes:
   - id: ssh
     label: Native libssh2 outbound SSH binding
     operation: ssh
     plane: data
-    applies_when: A Rust client calls the native libssh2 library through libssh2-sys to establish an SSH session.
+    applies_when: A Rust client calls libssh2-sys 0.3.4 with a bundled or externally supplied libssh2 library.
     roles:
       - client
     role_coverage: complete
     role_source_refs:
-      - key-exchange-1
-      - signatures-1
+      - ssh-windows
+      - ssh-unix
     claims:
       - role: client
         capability: key_exchange
         status: unknown
-        note: The native bindings use libssh2 with a selected build and crypto provider.
+        note: The build script can find libssh2 via vcpkg on MSVC or use pkg-config when LIBSSH2_SYS_USE_PKG_CONFIG is set. The bundled build selects the provider by target and features. The SSH method remains unverified.
         source_refs:
-          - key-exchange-1
+          - ssh-windows
+          - ssh-cng
+          - ssh-openssl
+          - ssh-build-flags
+          - ssh-external
+          - ssh-vcpkg
+          - ssh-config
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
@@ -175,4 +238,6 @@ dependencies:
     phase: build
 ---
 
-The libssh2-sys crate binds to native libssh2. The SSH key exchange and signature algorithms depend on that build and its crypto provider.
+libssh2-sys 0.3.4 builds its bundled library with OpenSSL on Unix. Windows builds default to CNG and can select OpenSSL with openssl-on-win32. External libraries can differ.
+
+For builds without zlib-ng-compat, the script can use vcpkg on MSVC before checking the pkg-config override. Confirm which library was linked before applying the bundled defaults.

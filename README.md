@@ -122,7 +122,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [virtualenv](catalog/pypi/virtualenv.md) | ❓ | ❓ | ❓ | The tool can download updated seed wheels from PyPI. |
 | [nix](catalog/crates/nix.md) | ❓ | ❓ | ❓ | The crate exposes POSIX socket operations, including connec… |
 | [jwt](catalog/rubygems/jwt.md) | 🔶 | ➖ | 🔶 | JWT 3.5.0 adds optional ML-DSA signing and verification wit… |
-| [h2](catalog/crates/h2.md) | ❓ | ❓ | ❓ | The crate implements HTTP/2 over a transport supplied by it… |
+| [h2](catalog/crates/h2.md) | ❓ | ❓ | ❓ | h2 0.4.21 starts its HTTP/2 handshake on a connection that … |
 | [execnet](catalog/pypi/execnet.md) | ❓ | ❓ | ❓ | Creates gateways to remote Python interpreters over sockets… |
 | [google-auth](catalog/pypi/google-auth.md) | ❌ | ➖ | ❌ | Google Auth signs service-account JWTs with classical algor… |
 | [distlib](catalog/pypi/distlib.md) | 🟠 | 🟠 | ❓ | The package queries package indexes and can upload distribu… |
@@ -130,7 +130,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [rustls-webpki](catalog/crates/rustls-webpki.md) | 🔶 | ➖ | 🔶 | Enable the aws-lc-rs feature for ML-DSA certificate signatu… |
 | [github.com/go-sql-driver/mysql](catalog/go/github.com/go-sql-driver/mysql.md) | ❌ | ❌ | ❓ | The driver uses RSA-OAEP for RSA password wrapping. Go hand… |
 | [ring](catalog/crates/ring.md) | ❌ | ❌ | ❌ | The ring crate supports X25519 and ECDH on P-256 or P-384 f… |
-| [reqwest](catalog/crates/reqwest.md) | 🟠 | 🟠 | ❓ | Reqwest 0.13.5 defaults to Rustls. The selected TLS backend… |
+| [reqwest](catalog/crates/reqwest.md) | 🟠 | 🟠 | ❓ | Reqwest 0.13.5 defaults to Rustls on native targets. An ins… |
 | [werkzeug](catalog/pypi/werkzeug.md) | ❓ | ❓ | ❓ | The development server listens for HTTP requests and suppor… |
 | [google-api-core](catalog/pypi/google-api-core.md) | 🟠 | 🟠 | ❓ | The documented interface implements a network client, netwo… |
 | [drb](catalog/rubygems/drb.md) | 🔶 | 🔶 | 🔶 | With drb/ssl enabled, two OpenSSL 3.5 or later peers use hy… |
@@ -464,7 +464,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [cffi](catalog/pypi/cffi.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [json](catalog/rubygems/json.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [google.golang.org/protobuf](catalog/go/google.golang.org/protobuf.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [h2](catalog/crates/h2.md) | ❓ | ❓ | ❓ | The crate implements HTTP/2 over a transport supplied by it… |
+| [h2](catalog/crates/h2.md) | ❓ | ❓ | ❓ | h2 0.4.21 starts its HTTP/2 handshake on a connection that … |
 | [unicode-ident](catalog/crates/unicode-ident.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [execnet](catalog/pypi/execnet.md) | ❓ | ❓ | ❓ | Creates gateways to remote Python interpreters over sockets… |
 | [google-auth](catalog/pypi/google-auth.md) | ❌ | ➖ | ❌ | Google Auth signs service-account JWTs with classical algor… |
@@ -519,7 +519,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [aho-corasick](catalog/crates/aho-corasick.md) | ➖ | ➖ | ➖ | The crate performs local multi-pattern substring searches o… |
 | [faraday](catalog/rubygems/faraday.md) | ❓ | ❓ | ❓ | Faraday 2.16.0 defaults to the net&#95;http adapter. The select… |
 | [tokio](catalog/crates/tokio.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [reqwest](catalog/crates/reqwest.md) | 🟠 | 🟠 | ❓ | Reqwest 0.13.5 defaults to Rustls. The selected TLS backend… |
+| [reqwest](catalog/crates/reqwest.md) | 🟠 | 🟠 | ❓ | Reqwest 0.13.5 defaults to Rustls on native targets. An ins… |
 | [fastrand](catalog/crates/fastrand.md) | ➖ | ➖ | ➖ | The crate produces pseudorandom values for local callers. |
 | [werkzeug](catalog/pypi/werkzeug.md) | ❓ | ❓ | ❓ | The development server listens for HTTP requests and suppor… |
 | [thiserror-impl](catalog/crates/thiserror-impl.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
