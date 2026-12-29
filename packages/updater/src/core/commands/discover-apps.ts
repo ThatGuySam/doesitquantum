@@ -3,6 +3,7 @@ import { normalizeProductName } from "../../../../../scripts/identity"
 import { distributionCoordinate, type Distribution } from "../../../../../scripts/platforms"
 import { catalogKey, plainSentence } from "../../../../../scripts/product"
 import { calendarDate, entryProblems, type Capability, type Entry } from "../../../../../scripts/schema"
+import reviewedExclusions from "../app-discovery-exclusions.json"
 import { HttpClient } from "../http"
 import { normalizeKey } from "../map"
 import { APP_STORES, lookupApps, readAppChart, type AppleApp, type AppStore, type ChartApp } from "../sources/apple"
@@ -15,6 +16,22 @@ const APPLE_TLS_GUIDE: Evidence = {
 }
 
 const LOOKUP_RETRIES = 8
+
+// Only the reviewed store listing is excluded. A new listing can legitimately reuse a
+// title, slug or bundle, and a universal purchase can have the same track ID on two stores.
+const exclusions = new Map(reviewedExclusions.flatMap(({ store, recorded_at, entries }) =>
+  entries.map((entry) => [`${store}/${entry.id}`.toLowerCase(), { ...entry, recorded_at }] as const)))
+
+export function appExclusion(registry: string, date: string, retrievedAt: string, bundle?: string | null): string | undefined {
+  const decision = exclusions.get(registry.toLowerCase())
+  if (!decision) return
+  // A historical replay predating the editorial decision should reproduce its original proposals.
+  if (date <= decision.recorded_at.slice(0, 10) && Date.parse(retrievedAt) < Date.parse(decision.recorded_at)) return
+  if (bundle && "bundle" in decision && bundle.toLowerCase() !== decision.bundle.toLowerCase()) {
+    return `Bundle changed for previously removed ${decision.key}. Review the listing identity before restoring it.`
+  }
+  return `Previously removed ${decision.key} on ${decision.recorded_at.slice(0, 10)}. Review before restoring this listing.`
+}
 
 export function desktopSlug(name: string): string {
   return name.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 100)
@@ -86,6 +103,7 @@ export async function discoverApps(input: RunInput<{ store: AppStore; country?: 
     [entry.registry, ...(entry.distributions ?? []).map(distributionCoordinate)].flatMap((coordinate) => coordinate ? [[coordinate, key] as const] : [])))
   const byAlias = new Map(input.catalog.flatMap(({ entry, key }) => (entry.aliases ?? []).map((alias) => [normalizeKey(alias), key] as const)))
   const catalogKeys = new Set(occupied)
+  for (const alias of byAlias.keys()) occupied.add(alias)
   const byName = new Map(input.catalog.filter(({ entry }) => !entry.registry)
     .map(({ entry, key }) => [`${entry.ecosystem}/${normalizeProductName(entry.name)}`, key]))
   const byBundle = new Map<string, string>()
@@ -95,13 +113,21 @@ export async function discoverApps(input: RunInput<{ store: AppStore; country?: 
     const observation = details.get(app.trackId)
     const bundle = app.bundleId ?? observation?.app.bundleId ?? null
     const row = { rank: app.rank, track_id: app.trackId, bundle_id: bundle, name: app.name, catalog_key: null as string | null }
-    const iosBundle = bundle ? `ios-apps/${bundle.toLowerCase()}` : null
-    // Universal purchase can return iOS metadata for a separate Mac build.
-    const sharedAppleId = byTrack.has(`app-store/${app.trackId}`) || (iosBundle !== null && catalogKeys.has(iosBundle))
-    const ecosystem = iosChart || (observation?.app.kind === "software" && !sharedAppleId) ? "ios-apps" : "desktop-apps"
-    const bundleKey = ecosystem === "ios-apps" ? iosBundle : null
-    const registered = byTrack.get(registry) ?? byTrack.get(`${chartEcosystem}/${app.trackId}`) ??
-      byAlias.get(registry) ?? byAlias.get(`${chartEcosystem}/${app.trackId}`) ??
+    if (app.bundleId && observation && app.bundleId.toLowerCase() !== observation.app.bundleId.toLowerCase()) {
+      skipped.push({ key: registry, reason: "Lookup disagrees with the chart bundle ID" })
+      return row
+    }
+    const ecosystem = chartEcosystem
+    const direct = byTrack.get(registry) ?? byTrack.get(`${ecosystem}/${app.trackId}`) ??
+      byAlias.get(registry) ?? byAlias.get(`${ecosystem}/${app.trackId}`)
+    // A current store coordinate takes precedence over an old removal. A display name does not.
+    const exclusion = !direct && appExclusion(registry, date, chart.evidence.retrieved_at, bundle)
+    if (exclusion) {
+      skipped.push({ key: registry, reason: exclusion })
+      return row
+    }
+    const bundleKey = iosChart && bundle ? `ios-apps/${bundle.toLowerCase()}` : null
+    const registered = direct ??
       (bundleKey ? byAlias.get(bundleKey) ?? (catalogKeys.has(bundleKey) ? bundleKey : null) : null) ??
       byName.get(`${ecosystem}/${normalizeProductName(app.name)}`)
     if (registered) {
@@ -109,10 +135,18 @@ export async function discoverApps(input: RunInput<{ store: AppStore; country?: 
       skipped.push({ key: registered, reason: "already cataloged" })
       return row
     }
-    if (!observation || !bundle || (app.bundleId && app.bundleId.toLowerCase() !== observation.app.bundleId.toLowerCase())) {
-      skipped.push({ key: registry, reason: observation ? "Lookup disagrees with the chart bundle ID" : "Lookup did not return app metadata" })
+    if (!observation || !bundle) {
+      skipped.push({ key: registry, reason: "Lookup did not return app metadata" })
       return row
     }
+    // A universal purchase can return iOS metadata. Only the Mac chart can establish
+    // the bundle in that case. Never publish an iOS route for a Mac distribution.
+    const mobileLookup = !iosChart && observation.app.kind === "software"
+    if (mobileLookup && !app.bundleId) {
+      skipped.push({ key: registry, reason: "Mac chart lacks a bundle ID and Lookup only returned iOS metadata" })
+      return row
+    }
+    const lookup = mobileLookup ? { ...observation.app, seller: null, genre: null, url: undefined } : observation.app
     const known = byBundle.get(`${ecosystem}/${bundle}`)
     if (known) {
       row.catalog_key = known
@@ -120,8 +154,8 @@ export async function discoverApps(input: RunInput<{ store: AppStore; country?: 
       return row
     }
     let base = ecosystem === "desktop-apps" ? desktopSlug(app.name) || bundle.toLowerCase() : bundle.toLowerCase()
-    if (ecosystem === "desktop-apps" && occupied.has(`${ecosystem}/${base}`) && observation.app.seller) {
-      base = `${desktopSlug(observation.app.seller)}-${base}`
+    if (ecosystem === "desktop-apps" && occupied.has(`${ecosystem}/${base}`) && lookup.seller) {
+      base = `${desktopSlug(lookup.seller)}-${base}`
     }
     const id = occupied.has(`${ecosystem}/${base}`) ? `${base}-${app.trackId}` : base
     const key = `${ecosystem}/${id}`
@@ -129,16 +163,16 @@ export async function discoverApps(input: RunInput<{ store: AppStore; country?: 
       skipped.push({ key: registry, reason: "bundle ID cannot be represented as a unique catalog key" })
       return row
     }
-    const url = observation.app.url ?? app.url ?? `https://apps.apple.com/app/id${app.trackId}`
+    const url = lookup.url ?? app.url ?? `https://apps.apple.com/app/id${app.trackId}`
     const distribution: Distribution = { platform: iosChart ? "ios" : "macos", store: chartStore, id: app.trackId,
       url: iosChart ? url : `${url}?platform=mac` }
-    const entry = appEntry(app, observation.app, id, ecosystem, distribution, date, observation.evidence)
+    const entry = appEntry(app, lookup, id, ecosystem, distribution, date, observation.evidence)
     const problems = entryProblems(entry)
     if (problems.length) {
       skipped.push({ key, reason: problems.join("; ") })
       return row
     }
-    const body = !iosChart && observation.app.kind === "software"
+    const body = mobileLookup
       ? "Mac App Store chart entry. Apple Lookup returned iOS metadata for the chart ID. The Mac build version requires its own evidence."
       : undefined
     changes.push({ op: "add-entry", key, path: entryFile(entry), entry, method, body,

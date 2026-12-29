@@ -35,10 +35,11 @@ function label(value: unknown) {
   return value && typeof value === "object" && "label" in value ? value.label : undefined
 }
 
-function appUrl(value: unknown): string | undefined {
+function appUrl(value: unknown, trackId: string): string | undefined {
   if (!httpsUrl(value)) return undefined
   const url = new URL(value)
   if (!["apps.apple.com", "itunes.apple.com"].includes(url.hostname) || url.username || url.password || url.port) return undefined
+  if (!url.pathname.replace(/\/$/, "").endsWith(`/id${trackId}`)) return undefined
   return url.origin + url.pathname
 }
 
@@ -59,7 +60,7 @@ function chartRows(body: string, modern: boolean): ChartApp[] {
     seen.add(id)
     const bundleId = legacyId["im:bundleId"]
     return [{ trackId: id, rank: index + 1, name: name.trim(),
-      ...(nonEmpty(bundleId) ? { bundleId } : {}), url: appUrl(modern ? row.url : label(row.id)) }]
+      ...(nonEmpty(bundleId) ? { bundleId } : {}), url: appUrl(modern ? row.url : label(row.id), id) }]
   })
 }
 
@@ -92,13 +93,18 @@ export function lookupApps(client: HttpClient, ids: string[], country: string, s
   const url = `https://itunes.apple.com/lookup?id=${ids.join(",")}&country=${country}`
   return client.get(url, (body) => list(record(JSON.parse(body)).results, "Apple Lookup results").flatMap((raw) => {
     const row = record(raw)
+    if (typeof row.trackId !== "string" && !Number.isSafeInteger(row.trackId)) return []
     const trackId = String(row.trackId)
+    const url = appUrl(row.trackViewUrl, trackId)
+    // A returned listing URL must identify the requested app. Omitted metadata gets
+    // the same bounded, individual retry as an absent result.
+    if (row.trackViewUrl != null && !url) return []
     if (!requested.has(trackId) || !nonEmpty(row.bundleId) || !["software", "mac-software"].includes(String(row.kind)) ||
       (store === "ios" && row.kind !== "software")) return []
     return [{
       trackId, bundleId: row.bundleId, seller: nonEmpty(row.sellerName) ? row.sellerName.trim() : null,
       version: nonEmpty(row.version) ? row.version.trim() : null, genre: nonEmpty(row.primaryGenreName) ? row.primaryGenreName.trim() : null,
-      url: appUrl(row.trackViewUrl), kind: nonEmpty(row.kind) ? row.kind : null,
+      url, kind: nonEmpty(row.kind) ? row.kind : null,
       minimumOsVersion: nonEmpty(row.minimumOsVersion) ? row.minimumOsVersion : null,
       sellerUrl: httpsUrl(row.sellerUrl) ? row.sellerUrl : null,
     }]

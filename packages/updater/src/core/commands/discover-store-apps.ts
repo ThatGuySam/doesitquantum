@@ -8,7 +8,7 @@ import { readPlay } from "../sources/play"
 import { readWinget } from "../sources/winget"
 import type { StoreList } from "../sources/store-list"
 import { compareText, type Evidence, type RunDeps, type RunInput, type RunResult } from "../types"
-import { desktopSlug } from "./discover-apps"
+import { appExclusion, desktopSlug } from "./discover-apps"
 import reviewedGroups from "../desktop-distributions.json"
 
 export const ADDITIONAL_APP_STORES = ["play", "winget"] as const
@@ -56,6 +56,13 @@ export function proposeStoreApps({ catalog, date }: RunInput, store: Store, list
     const evidence = [...row.evidence, ...(group?.evidence ?? [])]
     const snapshot = { rank: row.rank, id: row.id, name: row.name, catalog_key: null as string | null,
       ...(row.sourcePosition ? { source_page_position: row.sourcePosition } : {}) }
+    // A reviewed group can suggest a new distribution, but only an active listing
+    // with this exact store coordinate can override its previous removal.
+    const exclusion = !known && appExclusion(registry, date, feed.retrieved_at)
+    if (exclusion) {
+      skipped.push({ key: registry, reason: exclusion })
+      return snapshot
+    }
     if (existing) {
       snapshot.catalog_key = existing.key
       const distributions = existing.entry.distributions ?? []

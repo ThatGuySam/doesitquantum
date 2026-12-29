@@ -32,6 +32,26 @@ Update and discovery commands write proposal JSONL to stdout and a run report to
 
 `counts.automated` and `counts.agent` sum to `counts.entries`. Command counts overlap when an entry supports multiple commands. `discover apps` can record an existing track ID in a chart snapshot. Package discovery selects new entries. Entries listed as `agent` need manual research for updates. Capability and applicability reviews also need an agent or a human. App entries with `priority: low` are omitted from update sweeps, coverage, and digest highlights. They remain available in the full catalog. The README's top apps require `priority: high`.
 
+## Review app discovery exclusions
+
+The [exclusion list](src/core/app-discovery-exclusions.json) links selected removals
+in [the changelog](../../changelog.jsonl) to a specific store and chart ID. Discovery keeps
+the chart rank, sets `catalog_key` to null and reports the skip. A current catalog entry with
+that store coordinate takes precedence. A new listing ID or a different store remains eligible,
+even if the name or bundle matches. Historical replays from before a decision stay reproducible.
+
+To add an exclusion, confirm that the removal was intentional and should apply to future
+discovery. Copy the exact `recorded_at`, `method` and catalog key from the removal, then match
+that key to one row in the original public chart. Use its store, listing ID and Apple bundle
+when present. The chart determines the store even when an old Mac listing had an iOS route.
+Leave ambiguous matches out. A removal alone never adds an exclusion.
+
+To reverse a decision, remove that listing from the JSON and delete any empty group.
+When restoring a reviewed app directly, include its store coordinate and clear the stale
+exclusion in the same change. If a regression test uses this listing as an example, select
+another reviewed fixture. Keep the original changelog and charts intact. Run `bun test packages/updater/tests/app-discovery-exclusions.test.ts`
+from the repository root to check the recorded removals against chart identities and later additions.
+
 ## Monitor vendor signals
 
 `diq-update update signals --state /path/to/signals-state.json --out changes.jsonl` polls due entries from
