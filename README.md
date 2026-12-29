@@ -21,6 +21,8 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-29 | [Go standard HTTP transport](catalog/go/net/http.md) | Signatures | ❓ → 🔶 | Go 1.27 supports ML-DSA handshake signatures in TLS 1.3 with a compatible server certificate, key a… |
+| 2026-12-29 | [Go standard HTTP transport](catalog/go/net/http.md) | Key exchange | ❓ → ✅ | Go 1.27.5 offers X25519MLKEM768 on default HTTPS connections. The server selects the group. |
 | 2026-12-29 | [dnspython](catalog/pypi/dnspython.md) | Key exchange | ❓ → 🔶 | dnspython can use hybrid key exchange for DNS over TLS with a configured Python SSL context. The op… |
 | 2026-12-29 | [oauthlib](catalog/pypi/oauthlib.md) | Key exchange | ❓ → ➖ | OAuthLib returns request components to the HTTP client, which handles TLS. Its OAuth 1 RSA signing … |
 | 2026-12-28 | [asyncssh](catalog/pypi/asyncssh.md) | Key exchange | 🔶 → ✅ | AsyncSSH 2.24.0 and later offer hybrid ML-KEM by default with standard PyCA wheels. A compatible SS… |
@@ -34,8 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-12 | [IVPN &#40;WireGuard&#41;](catalog/vpn/ivpn.md) | Signatures | ❓ → ➖ | Signatures: unknown to not-applicable. IVPN documents WireGuard with an additional KEM-derived pres… |
 | 2026-12-12 | [IPsec / IKEv2](catalog/vpn/ikev2.md) | Signatures | ❓ → 🔶 | Signatures: unknown to pq-opt-in. strongSwan 6.2.0 ships ML-DSA IKEv2 authentication and composite … |
 | 2026-12-12 | [GNU Wget](catalog/tool/wget.md) | Signatures | ❓ → 🔶 | Signatures: unknown to pq-opt-in. Wget can authenticate an ML-DSA TLS endpoint with its OpenSSL 3.5… |
-| 2026-12-12 | [GNU Wget](catalog/tool/wget.md) | Key exchange | ❓ → 🔶 | Key exchange: unknown to pq-opt-in. GNU Wget 1.25.0 can be built with OpenSSL 3.5 or newer by selec… |
-| 2026-12-12 | [Tectia SSH Client &#40;Quantum Safe Edition&#41;](catalog/tool/tectia-quantum-safe-client.md) | Signatures | ❓ → ❌ | Signatures: unknown to not-pq. The Tectia Client 7.0 manual lists RSA, DSA, ECDSA and Ed25519 for s… |
 
 <!-- END GENERATED: recent -->
 
@@ -241,7 +241,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [ml-dsa &#40;Rust crate&#41;](catalog/crates/ml-dsa.md) | 🔶 | ➖ | 🔶 | The Rust ml-dsa crate lets callers choose an ML-DSA paramet… |
 | [github.com/cloudflare/circl](catalog/go/github.com/cloudflare/circl.md) | 🔶 | 🔶 | 🔶 | Select the desired KEM or signature scheme in CIRCL. Suppor… |
 | [github.com/coreos/go-oidc/v3](catalog/go/github.com/coreos/go-oidc/v3.md) | ✅ | ✅ | 🔶 | v3.22.0 requires Go 1.25 and defaults to http.DefaultClient… |
-| [Go standard HTTP transport](catalog/go/net/http.md) | ❓ | ❓ | ❓ | The Go standard library HTTP transport uses crypto/tls for … |
+| [Go standard HTTP transport](catalog/go/net/http.md) | ✅ | ✅ | 🔶 | Go 1.27.5 offers hybrid key exchange on default HTTPS conne… |
 | [AWS Common Runtime for Node.js](catalog/npm/aws-crt.md) | ❌ | ➖ | ❌ | The AWS Common Runtime Node bindings expose native ECDSA P-… |
 | [npm make-fetch-happen](catalog/npm/make-fetch-happen.md) | ❓ | ❓ | ❓ | The make-fetch-happen library uses Minipass fetch for remot… |
 | [ecdsa &#40;Python package&#41;](catalog/pypi/ecdsa.md) | ❌ | ❌ | ❌ | The Python ecdsa package uses classical elliptic curves for… |
