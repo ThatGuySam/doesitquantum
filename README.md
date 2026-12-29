@@ -21,6 +21,9 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-29 | [Electron application runtime](catalog/tool/electron.md) | Signatures | ❓ → 🔶 | Electron’s Chromium client accepts ML-DSA server authentication with a suitable credential and trus… |
+| 2026-12-29 | [Electron application runtime](catalog/tool/electron.md) | Key exchange | ❓ → ✅ | Electron 45.8.2 uses Chromium 156’s default hybrid key share for net.fetch and renderer web fetch. |
+| 2026-12-29 | [Bun](catalog/runtime/bun.md) | Signatures | ❓ → 🔶 | Bun 1.5.0 fetch enables ML-DSA verification with a compatible server credential and trusted private… |
 | 2026-12-29 | [AWS SDK multi-region request signer](catalog/npm/%40aws-sdk/signature-v4-multi-region.md) | Key exchange | ❓ → ➖ | The multi-region presigner returns the request for the caller to send. The reviewed Node.js all-reg… |
 | 2026-12-29 | [AWS SDK CRT request signer](catalog/npm/%40aws-sdk/signature-v4-crt.md) | Key exchange | ❓ → ➖ | CrtSignerV4 returns a signed request to the application. Selecting SigV4a uses ECDSA P-256. The def… |
 | 2026-12-29 | [Go standard HTTP transport](catalog/go/net/http.md) | Signatures | ❓ → 🔶 | Go 1.27 supports ML-DSA handshake signatures in TLS 1.3 with a compatible server certificate, key a… |
@@ -33,9 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-26 | [drb](catalog/rubygems/drb.md) | Signatures | ❓ → 🔶 | DRb documents how to configure an ML-DSA certificate and private key. |
 | 2026-12-22 | [jwt](catalog/rubygems/jwt.md) | Signatures | ❌ → 🔶 | JWT 3.5.0 adds optional ML-DSA signing and verification with OpenSSL 3.5&#43; and the openssl gem 3.0&#43;. |
 | 2026-12-13 | [Chromium browser networking](catalog/tool/chromium.md) | Signatures | ❓ → 🔶 | Chromium 159 accepts ML-DSA signature schemes from servers; use needs a privately installed trust a… |
-| 2026-12-13 | [Chromium browser networking](catalog/tool/chromium.md) | Key exchange | ❓ → ✅ | Chromium&#39;s pinned source lists X25519MLKEM768 first in its default TLS groups; the ML-KEM group is … |
-| 2026-12-12 | [Secria VPN](catalog/vpn/secria-vpn.md) | Signatures | ❓ → ➖ | Signatures: unknown to not-applicable. The current Secria technical whitepaper specifies a WireGuar… |
-| 2026-12-12 | [IVPN &#40;WireGuard&#41;](catalog/vpn/ivpn.md) | Signatures | ❓ → ➖ | Signatures: unknown to not-applicable. IVPN documents WireGuard with an additional KEM-derived pres… |
 
 <!-- END GENERATED: recent -->
 
@@ -267,7 +267,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Erlang/OTP &#40;TLS and SSH&#41;](catalog/runtime/erlang-otp.md) | ✅ | ✅ | 🔶 | OTP 29 prefers hybrid key exchange for TLS and SSH connecti… |
 | [Rust](catalog/runtime/rust.md) | ❌ | ❌ | ➖ | Inspect Cargo.lock and enabled features to identify which T… |
 | [Microsoft Edge](catalog/tool/edge.md) | ✅ | ✅ | ❓ | Microsoft Edge offers hybrid ML-KEM &#40;X25519MLKEM768&#41; key ex… |
-| [Electron application runtime](catalog/tool/electron.md) | ❓ | ❓ | ❓ | Electron uses Chromium networking for electron.net and rend… |
+| [Electron application runtime](catalog/tool/electron.md) | ✅ | ✅ | 🔶 | Electron 45.8.2 offers hybrid key exchange for net.fetch an… |
 | [Windows HTTP Services &#40;WinHTTP&#41;](catalog/tool/winhttp.md) | ❓ | ❓ | ❓ | WinHTTP is a Windows HTTP client API that uses the system S… |
 | [gunicorn](catalog/pypi/gunicorn.md) | ❓ | ❓ | ❓ | Gunicorn listens for HTTP requests and supports TLS through… |
 | [hpke](catalog/crates/hpke.md) | 🔶 | 🔶 | ➖ | Rust applications can choose an HPKE suite with ML-KEM or X… |
@@ -382,7 +382,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Ruby IO Endpoint](catalog/rubygems/io-endpoint.md) | ❓ | ❓ | ❓ | The io-endpoint Ruby gem uses Ruby OpenSSL for its SSL endp… |
 | [rbsecp256k1](catalog/rubygems/rbsecp256k1.md) | ❌ | ❌ | ❌ | The rbsecp256k1 gem supports classical ECDSA and BIP340 Sch… |
 | [ruby-saml](catalog/rubygems/ruby-saml.md) | ❓ | ❓ | ❌ | The ruby-saml toolkit supports RSA with SHA-256 for XML sig… |
-| [Bun](catalog/runtime/bun.md) | ✅ | ✅ | ❓ | Check the TLS handshake independently of Bun’s WebCrypto me… |
+| [Bun](catalog/runtime/bun.md) | ✅ | ✅ | 🔶 | Bun 1.5.0 fetch offers hybrid key exchange by default. For … |
 | [Google Chrome](catalog/tool/chrome.md) | ✅ | ✅ | 🔶 | Chrome offers hybrid X25519MLKEM768 key exchange by default… |
 | [GnuTLS](catalog/tool/gnutls.md) | 🔶 | 🔶 | 🔶 | Check the distribution build and effective priority string. |
 | [libsignal](catalog/tool/libsignal.md) | ✅ | ✅ | ❌ | libsignal sets up Signal Protocol sessions with PQXDH and r… |
