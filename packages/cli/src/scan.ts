@@ -156,13 +156,83 @@ function parseGemfile(text: string, file: string): Dependency[] {
 
 function parseGoMod(text: string, file: string): Dependency[] {
   const found: Dependency[] = []
-  const goVersion = /^go\s+(\d+(?:\.\d+)*)/m.exec(text)
-  if (goVersion?.[1] !== undefined) {
-    found.push({ ecosystem: "runtime", name: "go", version: goVersion[1], exact: false, file })
+  const required: Dependency[] = []
+  const excluded = new Set<string>()
+  const replacements = new Map<string, Dependency | null>()
+  const modulePath = /^[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+(?:\/[\w.~-]+)*$/
+  const pin = /^v\d+\.\d+\.\d+(?:-[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*)?(?:\+incompatible)?$/
+  // Go quoted tokens may encode a path character as a byte or Unicode escape.
+  const escapes = /\\(x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|[0-7]{3})/g
+  function unquote(word: string): string {
+    if (!word.startsWith('"') || !word.endsWith('"')) return word
+    return word.slice(1, -1).replace(escapes, (raw, code: string) => {
+      const value = /^[0-7]/.test(code)
+        ? Number.parseInt(code, 8)
+        : Number.parseInt(code.slice(1), 16)
+      return value < 128 ? String.fromCharCode(value) : raw
+    })
   }
-  for (const match of text.matchAll(/^\s*(?:require\s+)?([\w.-]+\.[\w.-]+\/\S+)\s+(v\S+)/gm)) {
-    if (match[1] === undefined || match[2] === undefined) continue
-    found.push({ ecosystem: "go", name: match[1], version: match[2], exact: true, file })
+
+  let block: string | undefined
+  for (const raw of text.split("\n")) {
+    // A module path or version cannot contain spaces or //. Local destinations stay opaque.
+    const line = raw.split("//", 1)[0]?.trim()
+    if (!line) continue
+    if (line === ")") {
+      block = undefined
+      continue
+    }
+    const start = !block && /^(\w+)\s*\($/.exec(line)
+    if (start) {
+      block = start[1]
+      continue
+    }
+    const words = line.split(/\s+/, 7)
+    const directive = block ?? words.shift()
+    const fields = words.map(unquote)
+    const [name, version] = fields
+    if (!name) continue
+    if (
+      directive === "go" &&
+      fields.length === 1 &&
+      /^\d+\.\d+(?:\.\d+|(?:rc|beta)\d+)?$/.test(name)
+    ) {
+      found.push({ ecosystem: "runtime", name: "go", version: name, exact: false, file })
+      continue
+    }
+    if (!modulePath.test(name)) continue
+    if (directive === "replace") {
+      const arrow = fields.indexOf("=>")
+      if (arrow !== 1 && arrow !== 2) continue
+      const key = arrow === 1 ? name : `${name}@${version}`
+      const target = fields[arrow + 1]
+      const next = fields[arrow + 2]
+      const replacement =
+        fields.length === arrow + 3 && target && modulePath.test(target) && next && pin.test(next)
+          ? { ecosystem: "go", name: target, version: next, exact: true, file }
+          : null
+      const previous = replacements.get(key)
+      const conflict =
+        previous !== undefined &&
+        (previous?.name !== replacement?.name || previous?.version !== replacement?.version)
+      replacements.set(key, conflict ? null : replacement)
+    } else if (fields.length === 2 && version) {
+      if (directive === "exclude") excluded.add(`${name}@${version}`)
+      if (directive === "require") {
+        required.push({ ecosystem: "go", name, version, exact: pin.test(version), file })
+      }
+    }
+  }
+
+  // Apply one replacement per requirement. An exact local override also masks a wildcard.
+  for (const dep of required) {
+    const key = `${dep.name}@${dep.version}`
+    const replacement = replacements.get(replacements.has(key) ? key : dep.name)
+    if (!dep.exact || excluded.has(key) || replacement === null) {
+      found.push({ ...dep, version: null, exact: false })
+    } else {
+      found.push(replacement ?? dep)
+    }
   }
   return found
 }
@@ -323,7 +393,10 @@ export function scan(root: string, entries: Entry[]): ScanReport {
     const key = `${dependency.ecosystem}:${dependency.name}:${dependency.version ?? ""}`
     const loose = `${dependency.ecosystem}:${dependency.name}`
     const current = best.get(loose)
-    if (dependency.exact) best.set(key, dependency)
+    // A local or unresolved Go requirement is independent of exact pins in sibling manifests.
+    if (dependency.ecosystem === "go" && !dependency.exact) {
+      best.set(`${key}:${dependency.file}`, dependency)
+    } else if (dependency.exact) best.set(key, dependency)
     else if (current === undefined) best.set(loose, dependency)
   }
   const exactNames = new Set(
@@ -336,7 +409,11 @@ export function scan(root: string, entries: Entry[]): ScanReport {
   const findings: Finding[] = []
   const unlisted: Dependency[] = []
   for (const dependency of chosen) {
-    const entry = findEntry(entries, dependency)
+    // An unresolved Go module must not borrow evidence from a published release.
+    const entry =
+      dependency.ecosystem === "go" && !dependency.exact
+        ? undefined
+        : findEntry(entries, dependency)
     if (entry === undefined) {
       unlisted.push(dependency)
       continue

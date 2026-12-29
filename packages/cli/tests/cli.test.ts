@@ -1,4 +1,6 @@
 import { describe, expect, test } from "bun:test"
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { lookupEntry } from "../src/cli"
 import { loadEntries } from "../src/data"
@@ -263,6 +265,130 @@ describe("Go module history", () => {
     expect(scan(dir, [{ ...product, aliases: [], versions: [cased] }]).unlisted.map(d => d.name))
       .toEqual(["example.org/lib/v2"])
     expect(scan(dir, [product, other]).unlisted.map(d => d.name)).toEqual(["example.org/lib/v2"])
+  })
+
+  function scanManifest(text: string, sibling?: string) {
+    const root = mkdtempSync(join(tmpdir(), "diq-go-"))
+    try {
+      writeFileSync(join(root, "go.mod"), text)
+      if (sibling) {
+        mkdirSync(join(root, "other"))
+        writeFileSync(join(root, "other", "go.mod"), sibling)
+      }
+      return scan(root, [product])
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  }
+
+  test("only requirements introduce modules, including quoted roots and indirect pins", () => {
+    const report = scanManifest(`
+        module example.org/project
+        go 1.25.1 // minimum
+        toolchain go1.26.0
+        require "go.example.org" "v1.0.0"
+        require ( // also check indirect modules
+          example.org/Lib/v2 v2.4.0 // indirect
+          "example.org/lib/v2" v2.4.0
+        ) // end
+        exclude (
+          example.org/lib/v3 v3.0.1
+        )
+        replace (
+          example.org/unused v1.0.0 => example.org/Fork v1.1.0
+        )
+        // require example.org/skipped v1.0.0
+      `)
+    expect(report.dependencies).toBe(4)
+    expect(report.findings.map((row) => row.entry.summary)).toEqual([release.summary])
+    expect(report.unlisted.map((d) => [d.name, d.version, d.exact])).toEqual([
+      ["go", "1.25.1", false],
+      ["go.example.org", "v1.0.0", true],
+      ["example.org/Lib/v2", "v2.4.0", true],
+    ])
+  })
+
+  test("version-specific replacements override wildcards without chaining or changing case", () => {
+    const report = scanManifest(`
+        replace example.org/a v1.0.0 => "example.org/lib/v2" "v2.4.0"
+        require (
+          example.org/a v1.0.0
+          example.org/lib/v3 v3.0.1
+          example.org/b v1.0.0
+        )
+        replace (
+          example.org/a => example.org/other v1.0.1
+          example.org/lib/v2 => ../local
+          "example.org/lib/v3" => example.org/Fork v0.0.0-20240403020100-123456789abc
+          example.org/b v1.1.0 => ../different
+        )
+      `)
+    expect(report.findings.map((row) => row.entry.summary)).toEqual([release.summary])
+    expect(report.unlisted.map((d) => [d.name, d.version, d.exact])).toEqual([
+      ["example.org/Fork", "v0.0.0-20240403020100-123456789abc", true],
+      ["example.org/b", "v1.0.0", true],
+    ])
+  })
+
+  test("local replacements stay unknown beside exact pins in other manifests", () => {
+    const report = scanManifest(
+      `require example.org/lib/v2 v2.4.0
+         require example.org/lib/v3 v3.0.1
+         replace example.org/lib/v2 => "../private path"
+         replace example.org/lib/v3 => example.org/other v1.0.0
+         replace example.org/lib/v3 v3.0.1 => ./private`,
+      "require example.org/lib/v3 v3.0.1",
+    )
+    expect(report.dependencies).toBe(3)
+    expect(report.findings.map((row) => row.dependency.file)).toEqual([join("other", "go.mod")])
+    expect(report.unlisted).toEqual(
+      ["example.org/lib/v2", "example.org/lib/v3"].map((name) => ({
+        name,
+        ecosystem: "go",
+        version: null,
+        exact: false,
+        file: "go.mod",
+      })),
+    )
+    expect(JSON.stringify(report)).not.toContain("private path")
+  })
+
+  test("an excluded requirement has no selected version and unrelated exclusions do not suppress a pin", () => {
+    const report = scanManifest(`
+        exclude example.org/lib/v2 v2.4.0
+        require example.org/lib/v2 v2.4.0
+        require example.org/lib/v3 v3.0.1
+        exclude example.org/lib/v3 v3.0.0
+      `)
+    expect(report.findings.map((row) => row.dependency.name)).toEqual(["example.org/lib/v3"])
+    expect(report.unlisted).toEqual([
+      { ecosystem: "go", name: "example.org/lib/v2", version: null, exact: false, file: "go.mod" },
+    ])
+  })
+
+  test("conflicting targets and unresolved versions cannot select release evidence", () => {
+    const report = scanManifest(`
+        require example.org/lib/v2 v2.4.0
+        replace example.org/lib/v2 => example.org/first v1.0.0
+        replace example.org/lib/v2 => example.org/second v1.0.0
+        require example.org/lib/v3 latest
+      `)
+    expect(report.findings).toEqual([])
+    expect(report.unlisted.map((d) => [d.name, d.version, d.exact])).toEqual([
+      ["example.org/lib/v2", null, false],
+      ["example.org/lib/v3", null, false],
+    ])
+  })
+
+  test("Go byte and Unicode escapes keep quoted local replacements from exposing a published pin", () => {
+    const report = scanManifest(String.raw`
+        require "example.org/\154ib/v2" v2.4.0
+        replace "example.org/\x6cib/v2" "v2.4.\u0030" => "../local tree"
+      `)
+    expect(report.findings).toEqual([])
+    expect(report.unlisted).toEqual([
+      { ecosystem: "go", name: "example.org/lib/v2", version: null, exact: false, file: "go.mod" },
+    ])
   })
 
   test("one scan separates the local release from current dependencies", () => {

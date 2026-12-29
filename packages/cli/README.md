@@ -35,6 +35,12 @@ finding has its own `dependencies` status. It needs review when the scan
 cannot match the package to the cataloged version. Source links are printed
 as text.
 
+For each `go.mod`, `scan` reads direct and indirect requirements and applies
+matching `replace` directives. A versioned remote replacement is checked under
+its own module path. Local replacements, conflicts and excluded pins appear
+as unlisted with a null version. Local replacement paths stay private. The
+scan does not resolve the Go build list, read `go.work` or download modules.
+
 `show` resolves former product routes, including `os/alpine-3-24`, and
 prints the description and “as of” version. For an archived Go module path,
 `show` lists recorded versions and exits with code 2. Use `scan` on a directory
