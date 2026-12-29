@@ -16,7 +16,7 @@ dependencies:
   - target: npm/argparse
     constraint: ^3.0.3
     usage: runtime
-    source: https://registry.npmjs.org/js-yaml/5.6.1
+    source: https://registry.npmjs.org/js-yaml/5.6.2
     basis: declared
 id: "js-yaml"
 name: "js-yaml"

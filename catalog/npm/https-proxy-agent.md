@@ -144,17 +144,17 @@ dependencies:
   - target: npm/agent-base
     constraint: 9.0.1
     usage: runtime
-    source: https://registry.npmjs.org/https-proxy-agent/9.1.1
+    source: https://registry.npmjs.org/https-proxy-agent/9.1.2
     basis: declared
   - target: npm/debug
     constraint: ^4.3.4
     usage: runtime
-    source: https://registry.npmjs.org/https-proxy-agent/9.1.1
+    source: https://registry.npmjs.org/https-proxy-agent/9.1.2
     basis: declared
   - target: npm/proxy-agent-negotiate
     constraint: 1.1.1
     usage: runtime
-    source: https://registry.npmjs.org/https-proxy-agent/9.1.1
+    source: https://registry.npmjs.org/https-proxy-agent/9.1.2
     basis: declared
 ---
 

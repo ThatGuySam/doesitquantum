@@ -379,19 +379,19 @@ versions:
       reason: The product has documented network or public-key operations.
 dependencies:
   - target: go/github.com/lestrrat-go/dsig
-    constraint: v1.5.0
+    constraint: v1.5.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@v/v4.8.0.mod
+    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@v/v4.9.0.mod
     basis: declared
   - target: go/github.com/lestrrat-go/option/v3
     constraint: v3.0.0-alpha1
     usage: runtime
-    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@v/v4.8.0.mod
+    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@v/v4.9.0.mod
     basis: declared
   - target: go/github.com/stretchr/testify
     constraint: v1.12.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@v/v4.8.0.mod
+    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@v/v4.9.0.mod
     basis: declared
 ---
 

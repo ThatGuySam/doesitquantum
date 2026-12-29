@@ -12,12 +12,7 @@ applicability:
   reason: The package converts between character encodings.
 aliases: []
 registry: npm/iconv-lite
-dependencies:
-  - target: npm/safer-buffer
-    constraint: ">= 2.1.2 < 3.0.0"
-    usage: runtime
-    source: https://registry.npmjs.org/iconv-lite/0.7.3
-    basis: declared
+dependencies: []
 id: "iconv-lite"
 name: "iconv-lite"
 kind: "package"

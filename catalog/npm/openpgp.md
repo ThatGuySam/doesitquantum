@@ -123,12 +123,12 @@ dependencies:
   - target: npm/@openpgp/web-stream-tools
     constraint: ~0.3.0
     usage: possible
-    source: https://registry.npmjs.org/openpgp/6.3.3
+    source: https://registry.npmjs.org/openpgp/6.4.0
     basis: declared
   - target: npm/eckey-utils
     constraint: ^0.7.14
     usage: runtime
-    source: https://registry.npmjs.org/openpgp/6.3.3
+    source: https://registry.npmjs.org/openpgp/6.4.0
     basis: declared
 ---
 
