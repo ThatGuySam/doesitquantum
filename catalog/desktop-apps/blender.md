@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Blender is an open source suite for 3D modeling, animation and rendering."
+description_source: https://raw.githubusercontent.com/blender/blender/c02872fa9bb10f199691b3a8fba99e81fd78694c/README.md
 latest_known_version: 5.3.1.0
 latest_known_version_source: https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9WZDNCRFJ3L1%2C9WZDNCRFJ41Q%2C9WZDNCRFJ4P8%2C9P6PMZTM93LR%2C9NBLGGH4VVNH%2C9WZDNCRFJ15T%2C9NDJWKSTBT25%2C9PP3C07GTVRH%2C9WZDNCRFJBH4%2C9NBLGGH67WLK&market=US&languages=en-us
 latest_known_version_checked: 2026-12-10

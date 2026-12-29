@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Consul helps services find one another and share configuration across data centers."
+description_source: https://raw.githubusercontent.com/docker-library/docs/d4523d020fb5a34730c7f745ef85b9f9ca77cf7d/consul/content.md
 latest_known_version: null
 latest_known_version_source: https://registry-1.docker.io/v2/library/consul/manifests/latest
 latest_known_version_checked: 2026-12-10

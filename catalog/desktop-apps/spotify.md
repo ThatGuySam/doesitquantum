@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Spotify for Windows lets people listen to music and podcasts."
+description_source: https://apps.microsoft.com/detail/9NCBCSZSJRSB?hl=en-US&gl=US
 latest_known_version: 1.313.2972.0
 latest_known_version_source: https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9PLM9XGG6VKS%2C9P6K58THS811%2C9NKSQGP7F2NH%2C9NCBCSZSJRSB%2C9NH2GPH4JZS4%2C9NBLGGH5L9XT%2C9WZDNCRFJ2WL%2C9WZDNCRFJ3PV%2C9NP83LWLPZ9K%2C9N9PHDT62W94&market=US&languages=en-us
 latest_known_version_checked: 2026-12-10

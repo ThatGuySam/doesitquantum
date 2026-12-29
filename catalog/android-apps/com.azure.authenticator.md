@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Microsoft Authenticator helps Android users sign in with passkeys, approval notifications or verification codes."
+description_source: https://raw.githubusercontent.com/MicrosoftDocs/entra-docs/0f326836a5a7073ef011c72fcfbddd520a540384/docs/identity/authentication/concept-authentication-authenticator-app.md
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

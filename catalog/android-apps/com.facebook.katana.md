@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Facebook for Android lets people share links, photos and videos."
+description_source: https://raw.githubusercontent.com/facebook/facebook-android-sdk/11f1ce2611678efbf88660f69cf95d0028680fbe/facebook-common/src/main/java/com/facebook/share/widget/ShareDialog.kt
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

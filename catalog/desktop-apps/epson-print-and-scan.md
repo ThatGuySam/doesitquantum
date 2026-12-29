@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Epson Print and Scan lets Windows users print and scan documents."
+description_source: https://apps.microsoft.com/detail/9WZDNCRFJ4P8?hl=en-US&gl=US
 latest_known_version: 1.1.0.0
 latest_known_version_source: https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9WZDNCRFJ3L1%2C9WZDNCRFJ41Q%2C9WZDNCRFJ4P8%2C9P6PMZTM93LR%2C9NBLGGH4VVNH%2C9WZDNCRFJ15T%2C9NDJWKSTBT25%2C9PP3C07GTVRH%2C9WZDNCRFJBH4%2C9NBLGGH67WLK&market=US&languages=en-us
 latest_known_version_checked: 2026-12-10

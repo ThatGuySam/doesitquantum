@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "CentOS Linux provides a community-built Linux distribution derived from Red Hat Enterprise Linux sources."
+description_source: https://raw.githubusercontent.com/docker-library/docs/d4523d020fb5a34730c7f745ef85b9f9ca77cf7d/centos/content.md
 latest_known_version: null
 latest_known_version_source: https://registry-1.docker.io/v2/library/centos/manifests/latest
 latest_known_version_checked: 2026-12-16

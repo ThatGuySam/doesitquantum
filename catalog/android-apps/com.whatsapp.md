@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "WhatsApp for Android lets people chat and send stickers."
+description_source: https://raw.githubusercontent.com/WhatsApp/stickers/37df3eba62e819db8b59a11c987f7e2f259889ad/Android/README.md
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

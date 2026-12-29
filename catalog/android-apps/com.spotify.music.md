@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Spotify for Android plays music and lets connected apps control playback."
+description_source: https://raw.githubusercontent.com/spotify/android-sdk/5aa4d62465f61a0677081ae9a3108177d0365fc3/README.md
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

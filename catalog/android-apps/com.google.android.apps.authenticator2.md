@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Google Authenticator generates verification codes for two-step sign-in on Android."
+description_source: https://raw.githubusercontent.com/google/google-authenticator-android/6f65e99fcbc9bbefdc3317c008345db595052a2b/README.md
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Microsoft Word lets Android users view and edit documents."
+description_source: https://raw.githubusercontent.com/MicrosoftDocs/office-developer-client-docs/eedbd61ca40689e7cfed5e1cfd9440a9dc3ab7a5/docs/integration/integrate-with-office-from-android-applications.md
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

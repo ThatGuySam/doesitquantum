@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This Google Cloud Run image provides the Go 1.24 runtime for functions on the google-22 stack."
+description_source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
 latest_known_version: google-22/go124
 latest_known_version_source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
 latest_known_version_checked: 2026-12-25

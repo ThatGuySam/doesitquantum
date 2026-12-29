@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Tubi offers free movies and TV shows on Windows."
+description_source: https://apps.microsoft.com/detail/9N1SV6841F0B?hl=en-US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

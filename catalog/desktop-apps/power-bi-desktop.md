@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Power BI Desktop lets users create and edit data models for analysis."
+description_source: https://raw.githubusercontent.com/MicrosoftDocs/fabric-docs/8dfa5cc61a36f985a969629af8564ba1118f14cc/docs/fundamentals/direct-lake-power-bi-desktop.md
 latest_known_version: 2.160.1233.0
 latest_known_version_source: https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9NF8H0H7WMLT%2C9PF4KZ2VN4W9%2C9NXQXXLFST89%2C9MV0B5HZVK9Z%2C9NTXR16HNW1T%2C9WZDNCRDFNG7%2C9PM860492SZD%2C9NQ7512CXL7T%2C9P1J8S7CCWWT%2C9PNRBTZXMB4Z&market=US&languages=en-us
 latest_known_version_checked: 2026-12-10

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Messenger for Android lets people send messages and share content from other apps."
+description_source: https://raw.githubusercontent.com/facebook/facebook-android-sdk/11f1ce2611678efbf88660f69cf95d0028680fbe/facebook-messenger/src/main/java/com/facebook/messenger/MessengerUtils.kt
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

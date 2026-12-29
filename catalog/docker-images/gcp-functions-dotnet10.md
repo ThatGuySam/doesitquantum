@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "This Google Cloud Run image provides the .NET 10 runtime for functions on the google-24 stack."
+description_source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
 latest_known_version: google-24/dotnet10
 latest_known_version_source: https://docs.cloud.google.com/run/docs/runtimes/function-runtimes
 latest_known_version_checked: 2026-12-10

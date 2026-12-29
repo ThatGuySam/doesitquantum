@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "VPN Unlimited is a Windows VPN app from KeepSolid."
+description_source: https://apps.microsoft.com/detail/9NRQBLR605RG?hl=en-US&gl=US
 latest_known_version: 9.6.22.0
 latest_known_version_source: https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9PJMTJ0WTCTZ%2C9PFDF2ZD4Z4N%2C9P03BZ82L9F2%2C9NCC12H4QBNV%2C9NRQBLR605RG%2C9P98T77876KZ%2C9PB13JL37ZV4%2C9NGH46HL4GSS%2C9P16ZMFHKMCG%2C9PCFS5B6T72H&market=US&languages=en-us
 latest_known_version_checked: 2026-12-10

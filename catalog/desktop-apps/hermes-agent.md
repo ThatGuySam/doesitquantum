@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Hermes Agent is an AI assistant that remembers preferences and turns tasks into reusable skills."
+description_source: https://raw.githubusercontent.com/NousResearch/hermes-agent/1f33c0952831bae29d1060b46c7f9d3873edead4/README.md
 latest_known_version: 2026.8192.2543.0
 latest_known_version_source: https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9N0866FS04W8%2C9PFGJ25JL6X3%2C9NR5B8GVVM13%2C9PGJGD53TN86%2C9PD0CD1VSZNG%2C9PMXK8CZC7KR%2C9N84P5R9V32W%2C9PD9N7GXC2B7%2C9PG6VWGV9454%2C9NZJNDTLVKR1&market=US&languages=en-us
 latest_known_version_checked: 2026-12-10

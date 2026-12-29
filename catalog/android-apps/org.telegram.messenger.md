@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Telegram is a messaging app for Android."
+description_source: https://raw.githubusercontent.com/TelegramMessenger/Telegram-Android/4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7/README.md
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

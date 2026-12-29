@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: "Outlook for Windows helps people manage email, meetings and calendar appointments."
+description_source: https://raw.githubusercontent.com/OfficeDev/office-js-docs-pr/d1739b58867ca66aead7f28a4f06cbf3f9b20044/docs/outlook/outlook-add-ins-overview.md
 latest_known_version: 1.2026.818.0
 latest_known_version_source: https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9PCTGDFXVZLJ%2C9N7F2SM5D1LR%2C9MZ95KL8MR0L%2C9NM4T8B9JQZ1%2C9N1SV6841F0B%2C9PKL3H9LWMB7%2C9NRX63209R7B%2C9WZDNCRDK3WP%2C9WZDNCRFJ3PZ%2C9N4JH8NGJR9B&market=US&languages=en-us
 latest_known_version_checked: 2026-12-10
