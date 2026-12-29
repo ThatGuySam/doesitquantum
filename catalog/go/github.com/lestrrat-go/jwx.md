@@ -152,7 +152,7 @@ scopes:
 versions:
   - version: v2.1.7
     released: 2026-06-29
-    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v2/@latest
+    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v2/@v/v2.1.7.info
     key_exchange:
       status: not-pq
       since_version: null
@@ -232,7 +232,7 @@ versions:
       reason: The product has documented network or public-key operations.
   - version: v3.5.1
     released: 2026-12-02
-    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@latest
+    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v3/@v/v3.5.1.info
     key_exchange:
       status: not-pq
       since_version: null
@@ -312,7 +312,7 @@ versions:
       reason: The product has documented network or public-key operations.
   - version: v4.7.1
     released: 2026-12-02
-    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@latest
+    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@v/v4.7.1.info
     key_exchange:
       status: pq-opt-in
       since_version: v4.0.0

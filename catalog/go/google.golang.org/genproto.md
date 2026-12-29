@@ -173,12 +173,12 @@ confidence: "primary"
 statement_hosts:
   - proxy.golang.org
 statements:
-  - url: https://proxy.golang.org/google.golang.org/genproto/@latest
+  - url: https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261221170044-6871568f69e5.info
     title: google.golang.org/genproto v0.0.0-20261221170044-6871568f69e5
     publisher: Go module proxy
     kind: status
     published: null
-    accessed: 2026-12-26
+    accessed: 2026-12-29
     quote: "\"Version\":\"v0.0.0-20261221170044-6871568f69e5\""
 ---
 
@@ -186,4 +186,4 @@ No public-key cryptography in the package’s documented role.
 
 ## Official statements
 
-- [google.golang.org/genproto v0.0.0-20261221170044-6871568f69e5](<https://proxy.golang.org/google.golang.org/genproto/@latest>) · read 2026-12-26
+- [google.golang.org/genproto v0.0.0-20261221170044-6871568f69e5](<https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20261221170044-6871568f69e5.info>) · read 2026-12-29

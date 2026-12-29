@@ -54,12 +54,12 @@ dependencies:
 statement_hosts:
   - proxy.golang.org
 statements:
-  - url: https://proxy.golang.org/google.golang.org/genproto/googleapis/api/@latest
+  - url: https://proxy.golang.org/google.golang.org/genproto/googleapis/api/@v/v0.0.0-20261221170044-6871568f69e5.info
     title: google.golang.org/genproto/googleapis/api v0.0.0-20261221170044-6871568f69e5
     publisher: Go module proxy
     kind: status
     published: null
-    accessed: 2026-12-26
+    accessed: 2026-12-29
     quote: "\"Version\":\"v0.0.0-20261221170044-6871568f69e5\""
 ---
 
@@ -67,4 +67,4 @@ The manifest declares google.golang.org/grpc, a networking dependency that can p
 
 ## Official statements
 
-- [google.golang.org/genproto/googleapis/api v0.0.0-20261221170044-6871568f69e5](<https://proxy.golang.org/google.golang.org/genproto/googleapis/api/@latest>) · read 2026-12-26
+- [google.golang.org/genproto/googleapis/api v0.0.0-20261221170044-6871568f69e5](<https://proxy.golang.org/google.golang.org/genproto/googleapis/api/@v/v0.0.0-20261221170044-6871568f69e5.info>) · read 2026-12-29

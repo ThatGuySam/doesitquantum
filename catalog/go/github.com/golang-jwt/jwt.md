@@ -103,7 +103,7 @@ scopes:
 versions:
   - version: v3.2.2+incompatible
     released: 2021-07-30
-    source: https://proxy.golang.org/github.com/golang-jwt/jwt/@latest
+    source: https://proxy.golang.org/github.com/golang-jwt/jwt/@v/v3.2.2+incompatible.info
     key_exchange:
       status: not-applicable
       since_version: null
@@ -175,7 +175,7 @@ versions:
       reason: The product has documented network or public-key operations.
   - version: v4.5.2
     released: 2025-03-21
-    source: https://proxy.golang.org/github.com/golang-jwt/jwt/v4/@latest
+    source: https://proxy.golang.org/github.com/golang-jwt/jwt/v4/@v/v4.5.2.info
     key_exchange:
       status: not-applicable
       since_version: null
@@ -247,7 +247,7 @@ versions:
       reason: The product has documented network or public-key operations.
   - version: v5.4.0
     released: 2026-11-30
-    source: https://proxy.golang.org/github.com/golang-jwt/jwt/v5/@latest
+    source: https://proxy.golang.org/github.com/golang-jwt/jwt/v5/@v/v5.4.0.info
     key_exchange:
       status: not-applicable
       since_version: null

@@ -110,7 +110,7 @@ scopes:
 versions:
   - version: v2.6.3+incompatible
     released: 2024-03-07
-    source: https://proxy.golang.org/github.com/go-jose/go-jose/@latest
+    source: https://proxy.golang.org/github.com/go-jose/go-jose/@v/v2.6.3+incompatible.info
     key_exchange:
       status: not-pq
       since_version: null
@@ -190,7 +190,7 @@ versions:
       reason: The product has documented network or public-key operations.
   - version: v4.1.9
     released: 2026-11-05
-    source: https://proxy.golang.org/github.com/go-jose/go-jose/v4/@latest
+    source: https://proxy.golang.org/github.com/go-jose/go-jose/v4/@v/v4.1.9.info
     key_exchange:
       status: not-pq
       since_version: null

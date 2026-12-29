@@ -90,7 +90,7 @@ scopes:
 versions:
   - version: v1.17.10
     released: 2026-09-10
-    source: https://proxy.golang.org/go.mongodb.org/mongo-driver/@latest
+    source: https://proxy.golang.org/go.mongodb.org/mongo-driver/@v/v1.17.10.info
     key_exchange:
       status: unknown
       since_version: null
@@ -158,7 +158,7 @@ versions:
       reason: The product uses network or public-key operations supplied by another component.
   - version: v2.10.1
     released: 2026-11-19
-    source: https://proxy.golang.org/go.mongodb.org/mongo-driver/v2/@latest
+    source: https://proxy.golang.org/go.mongodb.org/mongo-driver/v2/@v/v2.10.1.info
     key_exchange:
       status: unknown
       since_version: null

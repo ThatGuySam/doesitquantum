@@ -65,7 +65,7 @@ confidence: primary
 versions:
   - version: v2.4.0
     released: 2020-11-17
-    source: https://proxy.golang.org/gopkg.in/yaml.v2/@latest
+    source: https://proxy.golang.org/gopkg.in/yaml.v2/@v/v2.4.0.info
     key_exchange:
       status: not-applicable
       since_version: null
@@ -101,7 +101,7 @@ versions:
       reason: The available metadata leaves runtime network or public-key use unresolved.
   - version: v3.0.1
     released: 2022-05-27
-    source: https://proxy.golang.org/gopkg.in/yaml.v3/@latest
+    source: https://proxy.golang.org/gopkg.in/yaml.v3/@v/v3.0.1.info
     key_exchange:
       status: not-applicable
       since_version: null

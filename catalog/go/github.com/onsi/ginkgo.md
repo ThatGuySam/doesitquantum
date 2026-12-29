@@ -82,10 +82,10 @@ key_exchange:
       published: null
       accessed: 2026-12-03
       quote: A Modern Testing Framework for Go
-    - url: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@latest
+    - url: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.40.0.info
       title: Ginkgo v2 release on the Go module proxy
       published: null
-      accessed: 2026-12-22
+      accessed: 2026-12-29
       quote: "\"Version\":\"v2.40.0\""
 signatures:
   status: not-applicable
@@ -104,7 +104,7 @@ confidence: primary
 versions:
   - version: v1.16.5
     released: 2021-10-11
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/@latest
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/@v/v1.16.5.info
     key_exchange:
       status: not-applicable
       since_version: null
@@ -156,7 +156,7 @@ versions:
       reason: A documented dependency provides network or public-key operations.
   - version: v2.35.0
     released: 2026-12-01
-    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@latest
+    source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@v/v2.35.0.info
     key_exchange:
       status: not-applicable
       since_version: null

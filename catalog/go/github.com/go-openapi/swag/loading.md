@@ -69,12 +69,12 @@ dependencies:
 statement_hosts:
   - proxy.golang.org
 statements:
-  - url: https://proxy.golang.org/github.com/go-openapi/swag/loading/@latest
+  - url: https://proxy.golang.org/github.com/go-openapi/swag/loading/@v/v0.31.0.info
     title: go-openapi loading v0.31.0 on the Go module proxy
     publisher: Go module proxy
     kind: status
     published: null
-    accessed: 2026-12-19
+    accessed: 2026-12-29
     quote: "\"Version\":\"v0.31.0\""
 ---
 
@@ -84,4 +84,4 @@ The loading module fetches remote OpenAPI documents with the Go standard HTTP cl
 
 ## Official statements
 
-- [go-openapi loading v0.31.0 on the Go module proxy](<https://proxy.golang.org/github.com/go-openapi/swag/loading/@latest>) · read 2026-12-19
+- [go-openapi loading v0.31.0 on the Go module proxy](<https://proxy.golang.org/github.com/go-openapi/swag/loading/@v/v0.31.0.info>) · read 2026-12-29
