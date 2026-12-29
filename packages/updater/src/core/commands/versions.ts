@@ -3,6 +3,7 @@ import { HttpClient } from "../http"
 import { isPackageEcosystem, packageCoordinate, type PackageEcosystem } from "../map"
 import { citedLatest, citedTarget } from "../sources/cited"
 import { githubVersionNumber } from "../sources/github"
+import { compareGoVersions, goLatest } from "../sources/go"
 import { registryLatest } from "../sources/registries"
 import { compareText, type CatalogInput, type ChangelogNote, type Evidence, type RunDeps, type RunInput, type RunResult, type SetChange } from "../types"
 import { compareVersions } from "../version"
@@ -24,7 +25,8 @@ export function versionChange(item: CatalogInput, version: string, date: string,
   if (newer) return newer
   const current = entry.latest_known_version ?? null
   const checked = entry.latest_known_version_checked ?? null
-  const order = current === null ? 1 : compareVersions(normalize(version), normalize(current))
+  const order = entry.ecosystem === "go" ? compareGoVersions(version, current)
+    : current === null ? 1 : compareVersions(normalize(version), normalize(current))
   if (order === null || !Number.isFinite(order)) return "incomparable version"
   if (order < 0) return "downgrade"
   const expect = { latest_known_version: current, latest_known_version_checked: checked,
@@ -70,7 +72,9 @@ export async function updateVersions(input: RunInput<{ ecosystem?: string }>, de
     if (newer) return { skipped: { key: item.key, reason: newer }, errors: [] }
     try {
       const { observation, errors } = target.kind === "registry"
-        ? { observation: await registryLatest[target.ecosystem](client, target.name), errors: [] }
+        ? { observation: target.ecosystem === "go"
+          ? await goLatest(client, target.name, { current: item.entry.latest_known_version, date: input.date })
+          : await registryLatest[target.ecosystem](client, target.name), errors: [] }
         : await citedLatest(client, target, item.entry.latest_known_version ?? null, deps.githubToken)
       if ("error" in observation) return observation.error.status === 404
         ? { skipped: { key: item.key, reason: "HTTP 404" }, errors: [...errors, observation.error] }

@@ -17,6 +17,13 @@ Run `bun run update` from the catalog checkout. The `diq-update` executable expo
 
 The package registries are `npm`, `crates`, `pypi`, `rubygems`, and `go`. Version checks also accept `tool`, `server`, and `runtime` and use their existing citations to select machine endpoints. GitHub checks read Atom first. Set `DIQ_GITHUB_TOKEN` to enable the API fallback. Dependency checks accept `tool` for mapped Homebrew formulae.
 
+Go discovery accepts stable tags. To track a module that has no tagged release, review and record
+its initial pseudo-version manually. The updater follows an existing `vN.0.0-YYYYMMDDHHMMSS-abcdef123456`
+pin only when the module path, major version, UTC commit time and Git revision agree with the proxy
+and manifest. A switch between tagged and untagged releases, a rename or two revisions in the same
+second requires review. A newer version check leaves the capability evidence unchanged.
+
+
 Update and discovery commands write proposal JSONL to stdout and a run report to stderr. Use `--out FILE` to save the JSONL to a file. These commands accept `--dry-run` and always leave the catalog untouched. `--date YYYY-MM-DD` sets the run date and defaults to the current UTC date. Source retrieval timestamps use UTC. Version and dependency checks accept `--limit N` and `--cursor KEY`. Package discovery takes a rank as its cursor. Pass the cursor returned in the run report to resume.
 
 `counts.automated` and `counts.agent` sum to `counts.entries`. Command counts overlap when an entry supports multiple commands. `discover apps` can record an existing track ID in a chart snapshot. Package discovery selects new entries. Entries listed as `agent` need manual research for updates. Capability and applicability reviews also need an agent or a human. App entries with `priority: low` are omitted from update sweeps, coverage, and digest highlights. They remain available in the full catalog. The README's top apps require `priority: high`.

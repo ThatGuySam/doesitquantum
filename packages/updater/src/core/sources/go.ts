@@ -1,9 +1,10 @@
-import { isRecord } from "../../../../../scripts/schema"
+import { httpsUrl, isRecord, utcTimestamp } from "../../../../../scripts/schema"
+import type { HttpClient, SourceResult } from "../http"
 import { isGoModulePath } from "../map"
 import { compareText } from "../types"
 import { compareVersions } from "../version"
 import { dependency, sortedDependencies, sourceMetadata, type DependencySource } from "./metadata"
-import { record, release, type ReleaseSource } from "./release"
+import { record, release, type Release } from "./release"
 
 function goEscape(part: string) {
   return part.replace(/[A-Z]/g, (letter) => `!${letter.toLowerCase()}`)
@@ -23,14 +24,57 @@ const MISMATCH = "Manifest does not match the requested Go module"
 const LEGACY_SCAN_LIMIT = 32
 const stableTag = /^v(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)){2}(?:\+incompatible)?$/
 
+// Only the no-prior-tag Go form. Pseudo-versions derived from release or prerelease tags stay out.
+function untagged(version: string | null | undefined) {
+  const match = version && /^v(0|[1-9]\d*)\.0\.0-(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)-([a-f0-9]{12})$/.exec(version)
+  if (!match) return
+  const [, major, year, month, day, hour, minute, second, revision] = match
+  const time = `${year}-${month}-${day}T${hour}:${minute}:${second}`
+  if (!utcTimestamp(time + ".000Z") || revision === "000000000000") return
+  return { major, revision: revision!, time: time + "Z" }
+}
+
+function moduleMajor(name: string) {
+  if (name.startsWith("gopkg.in/")) return /\.v(0|[1-9]\d*)(?:-unstable)?$/.exec(name)?.[1]
+  return /\/v([2-9]|[1-9]\d+)$/.exec(name)?.[1] ?? "0"
+}
+
+export function compareGoVersions(version: string, current: string | null) {
+  const before = untagged(current)
+  const after = untagged(version)
+  if (!before && !after) return current === null ? 1 : compareVersions(version, current)
+  if (!before || !after || before.major !== after.major) return null
+  // The same revision cannot have two timestamps. Distinct commits in one second have no ordering.
+  if ((before.time === after.time) !== (before.revision === after.revision)) return null
+  return compareText(after.time, before.time)
+}
+
+type Tracking = { current: string | null | undefined; date: string }
+
 // A rename stays in the daily error report. The bounded lookup only adds context for a reviewer.
-export const goLatest: ReleaseSource = async (client, requested, withDependencies) => {
+export async function goLatest(client: HttpClient, requested: string, mode?: boolean | Tracking): Promise<SourceResult<Release>> {
+  const withDependencies = mode === true
   const name = requested === sshPackage ? "golang.org/x/crypto" : requested
   const latest = await client.get(
     `${goModuleUrl(name)}/@latest`,
-    (body) => {
+    (body): Release => {
       const row = record(JSON.parse(body))
-      const candidate = release(row.Version, sourceMetadata(undefined, undefined, isRecord(row.Origin) ? row.Origin.URL : undefined))
+      const origin = isRecord(row.Origin) ? row.Origin : undefined
+      const metadata = sourceMetadata(undefined, undefined, origin?.URL)
+      const candidate = release(row.Version, metadata)
+      // Only a catalog update with an explicit existing pin can continue an untagged series.
+      if (candidate.skipped && candidate.version && typeof mode === "object" && requested === name) {
+        const current = untagged(mode.current)
+        const next = untagged(candidate.version)
+        if (!current || !next || current.major !== next.major || next.major !== moduleMajor(name)) return candidate
+        if (row.Time !== next.time || next.time.slice(0, 10) > mode.date ||
+          origin?.VCS !== "git" || !httpsUrl(origin.URL) || typeof origin.Hash !== "string" ||
+          !/^[a-f0-9]{40}$/.test(origin.Hash) || !origin.Hash.startsWith(next.revision) ||
+          (typeof origin.Ref === "string" && origin.Ref.startsWith("refs/tags/"))) {
+          throw new Error("Go pseudo-version requires matching proxy commit time and Git origin")
+        }
+        return { version: candidate.version, ...metadata }
+      }
       if (!candidate.skipped && !stableTag.test(candidate.version)) throw new Error("Expected a canonical Go release tag")
       return candidate
     },
@@ -52,7 +96,7 @@ export const goLatest: ReleaseSource = async (client, requested, withDependencie
   }
   const strict = { error: { host: new URL(manifest.evidence.url).hostname, url: manifest.evidence.url, status: 200, message: MISMATCH } }
   // Do not walk release history during discovery or for the mapped ssh subpackage.
-  if (withDependencies || name !== requested || !successor || !isGoModulePath(successor)) return strict
+  if (withDependencies || name !== requested || untagged(latest.value.version) || !successor || !isGoModulePath(successor)) return strict
   const list = await client.get(`${goModuleUrl(name)}/@v/list`, (body) => body.split(/\s+/).filter(Boolean), "text/plain")
   if ("error" in list) return strict
   // Only releases below the rejected @latest qualify, so the named release never passes what the proxy resolves.
