@@ -11,7 +11,7 @@ import { loadEntries } from "./data"
 import { runObserve } from "./observe"
 import { probeSsh } from "./probe-ssh"
 import { probeTls } from "./probe-tls"
-import { type Finding, scan } from "./scan"
+import { type Finding, goRegistries, scan } from "./scan"
 import type { Entry, Status } from "./types"
 import { assessEntry, FULLY_LABEL, STATUS_LABEL, statusAtVersion, VERDICT_LABEL, verdict } from "./verdict"
 
@@ -258,15 +258,26 @@ function runLocal(entries: Entry[], json: boolean): number {
 export function lookupEntry(entries: Entry[], input: string): Entry | undefined {
   const target = input.trim().toLowerCase()
   if (!target) return undefined
+  const routes = (entry: Entry) => [...entry.aliases ?? [], ...goRegistries(entry)]
   const qualified = entries.filter(entry =>
-    [entryKey(entry), ...entry.aliases ?? []].some(route => route.toLowerCase() === target))
+    [entryKey(entry), ...routes(entry)].some(route => route.toLowerCase() === target))
   const matches = qualified.length ? qualified : entries.filter(entry =>
     entry.id.toLowerCase() === target || entry.name.toLowerCase() === target ||
-    entry.aliases?.some(alias => alias.slice(alias.indexOf("/") + 1).toLowerCase() === target))
+    routes(entry).some(alias => alias.slice(alias.indexOf("/") + 1).toLowerCase() === target))
   if (matches.length > 1) {
     throw new Error(`Ambiguous entry "${input}". Use one of: ${matches.map(entryKey).sort().join(", ")}.`)
   }
-  return matches[0]
+  const entry = matches[0]
+  if (entry?.ecosystem === "go") {
+    const current = entry.registry ?? entryKey(entry)
+    const coordinate = qualified.length ? target : `go/${target}`
+    const history = entry.versions?.filter(row => row.registry?.toLowerCase() === coordinate)
+    if (history?.length && coordinate !== current.toLowerCase()) {
+      throw new Error(`"${input}" has archived Go releases (${history.map(row => row.version).join(", ")}). ` +
+        `Use scan with a pinned go.mod or show ${current} for the current module.`)
+    }
+  }
+  return entry
 }
 
 async function main(argv: string[]): Promise<number> {

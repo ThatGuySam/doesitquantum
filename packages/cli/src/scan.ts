@@ -235,9 +235,16 @@ function walk(root: string): string[] {
   return files
 }
 
+/** A registry may occur only in release history, even without a former product route. */
+export function goRegistries(entry: Entry): string[] {
+  if (entry.ecosystem !== "go") return []
+  return [entry.registry, ...(entry.versions ?? []).map(row => row.registry)]
+    .filter((path): path is string => !!path)
+}
+
 /** An image or runtime dependency can match an entry in several catalog ecosystems. */
 function findEntry(entries: Entry[], dependency: Dependency): Entry | undefined {
-  const name = dependency.name.toLowerCase()
+  const name = dependency.ecosystem === "go" ? dependency.name : dependency.name.toLowerCase()
   const coordinate = `${dependency.ecosystem}/${name}`
   if (dependency.ecosystem === "image" || dependency.ecosystem === "runtime") {
     const aliases: Record<string, string> = { node: "nodejs", golang: "go", httpd: "apache-httpd" }
@@ -248,11 +255,56 @@ function findEntry(entries: Entry[], dependency: Dependency): Entry | undefined 
       entries.find((entry) => entry.kind !== "package" && entry.id === id)
     )
   }
+  if (dependency.ecosystem === "go") {
+    const owners = entries.filter((entry) => entry.ecosystem === "go" &&
+      [`go/${entry.id}`, ...entry.aliases ?? [], ...goRegistries(entry)].includes(coordinate))
+    return owners.length === 1 ? owners[0] : undefined
+  }
   return entries.find(
     (entry) => entry.ecosystem === dependency.ecosystem &&
       (entry.id.toLowerCase() === name || entry.registry?.toLowerCase() === coordinate ||
         entry.aliases?.some((alias) => alias.toLowerCase() === coordinate)),
   )
+}
+
+/** A historical Go pin has its own evidence. The current supplier graph only applies to the current pin. */
+function archivedGoPin(entry: Entry, dependency: Dependency, coordinate: string): Finding | undefined {
+  if (entry.ecosystem !== "go" || !entry.versions) return
+  const current = entry.registry ?? `go/${entry.id}`
+  const branch = entry.versions.filter(row => row.registry === coordinate || (!row.registry && coordinate === current))
+  if (!branch.length) return
+  const version = dependency.exact ? dependency.version?.replace(/^v/, "") : undefined
+  const matches = branch.filter(row => row.version.replace(/^v/, "") === version)
+  if (coordinate === current && (!matches.length || version === entry.latest_known_version?.replace(/^v/, ""))) return
+  const release = matches.length === 1 ? matches[0] : undefined
+  const unknown = { status: "unknown" as const, algorithm: null, since_version: null, note: "", sources: [] }
+  const applicability = release?.applicability ?? {
+    value: "applicable" as const, reason_code: "unreviewed" as const, reason: "This release needs a separate review.",
+  }
+  // Keep product identity, but never describe a different release as the result in text or JSON.
+  const snapshot: Entry = {
+    ...entry, registry: release?.registry ?? coordinate, versions: release ? [release] : undefined,
+    uses_public_key_crypto: applicability.value === "not-applicable" ? "no" :
+      applicability.reason_code === "dependency" ? "indirect" : entry.uses_public_key_crypto,
+    confidence: release ? entry.confidence : "unverified",
+    dependency_assessment: undefined, scopes: release?.scopes, scope_sources: release?.scope_sources,
+    headline_scope: release?.headline_scope, statements: release?.statements, statement_hosts: release?.statement_hosts,
+    docs_url: release?.docs_url, docs_title: undefined, console_url: release?.console_url,
+    summary: release?.summary ?? "No matching release evidence for this Go module.",
+    applicability, dependencies: release?.dependencies,
+    key_exchange: release?.key_exchange ?? unknown, signatures: release?.signatures ?? unknown,
+    // A release note identifies one pin, not the latest available version on that branch.
+    latest_known_version: null, latest_known_version_source: null, latest_known_version_checked: null,
+  }
+  const { keyExchange, signatures } = assessEntry(snapshot)
+  const inherited = applicability.value === "applicable" && applicability.reason_code !== "direct" &&
+    keyExchange.status === "not-applicable" && signatures.status === "not-applicable"
+  return {
+    dependency, entry: snapshot,
+    keyExchange: release ? statusAtVersion(snapshot.key_exchange, dependency.version, keyExchange.status) : "needs-info",
+    signatures: release ? statusAtVersion(snapshot.signatures, dependency.version, signatures.status) : "needs-info",
+    ...(inherited && { dependencies: "needs-info" as const }),
+  }
 }
 
 export function scan(root: string, entries: Entry[]): ScanReport {
@@ -289,7 +341,13 @@ export function scan(root: string, entries: Entry[]): ScanReport {
       unlisted.push(dependency)
       continue
     }
-    const coordinate = `${dependency.ecosystem}/${dependency.name.toLowerCase()}`
+    const coordinate = dependency.ecosystem === "go" ? `go/${dependency.name}` :
+      `${dependency.ecosystem}/${dependency.name.toLowerCase()}`
+    const archived = archivedGoPin(entry, dependency, coordinate)
+    if (archived) {
+      findings.push(archived)
+      continue
+    }
     const version = dependency.version?.replace(/^v/, "")
     const releaseTag = dependency.ecosystem === "image" && version && /^\d+(?:\.\d+)*$/.test(version)
     const release = (dependency.exact || releaseTag) && version ? entry.versions?.find((item) =>

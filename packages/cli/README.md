@@ -36,7 +36,12 @@ cannot match the package to the cataloged version. Source links are printed
 as text.
 
 `show` resolves former product routes, including `os/alpine-3-24`, and
-prints the description and “as of” version. `show --json` and `list --json`
+prints the description and “as of” version. For an archived Go module path,
+`show` lists recorded versions and exits with code 2. Use `scan` on a directory
+with a pinned `go.mod` to check that module and release. A dependency-only
+archive needs its own supplier assessment.
+
+`show --json` and `list --json`
 include `as_of`, `overall_status`, and any inherited dependency assessment.
 `list` orders results by `status_changed`, with name as the tie-breaker.
 

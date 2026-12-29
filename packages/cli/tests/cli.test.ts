@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { join } from "node:path"
+import { lookupEntry } from "../src/cli"
 import { loadEntries } from "../src/data"
 import { readKexInit } from "../src/probe-ssh"
 import { buildClientHello, readServerAnswer } from "../src/probe-tls"
@@ -238,6 +239,79 @@ describe("scan", () => {
     expect(names).toContain("serde")
     expect(names).toContain("requests")
     expect(names).toContain("golang.org/x/crypto")
+  })
+})
+
+describe("Go module history", () => {
+  const dir = join(import.meta.dir, "fixtures", "go-history")
+  const old = "go/example.org/lib/v2"
+  const current = "go/example.org/lib/v3"
+  const na = capability("not-applicable")
+  const local = { value: "not-applicable", reason_code: "no-network-no-public-key", reason: "Local only." } as const
+  const indirect = { value: "applicable", reason_code: "dependency", reason: "Uses a provider." } as const
+  const release = { registry: old, version: "v2.4.0", summary: "Old release.", released: null,
+    source: "https://example.org/v2", key_exchange: na, signatures: na, applicability: local }
+  const product: Entry = {
+    ...entry("example.org/lib", "go", na, na), name: "Library", registry: current,
+    aliases: [old, current, "go/former"], versions: [release], latest_known_version: "v3.0.1",
+    applicability: indirect, dependency_assessment: { status: "not-pq", note: "Current supplier.", waiting_on: [] },
+  }
+
+  test("Go module names are case-sensitive and must have a unique owner", () => {
+    const other = { ...product, id: "other.org/owner", registry: "go/other.org/owner", aliases: [] }
+    const cased = { ...release, registry: "go/example.org/Lib/v2" }
+    expect(scan(dir, [{ ...product, aliases: [], versions: [cased] }]).unlisted.map(d => d.name))
+      .toEqual(["example.org/lib/v2"])
+    expect(scan(dir, [product, other]).unlisted.map(d => d.name)).toEqual(["example.org/lib/v2"])
+  })
+
+  test("one scan separates the local release from current dependencies", () => {
+    const [prior, active] = scan(dir, [product]).findings
+    expect(prior?.entry.summary).toBe(release.summary)
+    expect(prior?.entry.versions).toEqual([release])
+    expect(prior?.entry.latest_known_version).toBeNull()
+    expect(prior?.entry.applicability).toEqual(local)
+    expect(prior?.entry.dependency_assessment).toBeUndefined()
+    expect(prior?.dependencies).toBeUndefined()
+    expect(active?.dependencies).toBe("not-pq")
+    expect(product.dependency_assessment?.status).toBe("not-pq")
+  })
+
+  test("only the exact registry and version can provide historical evidence", () => {
+    const wrong = { ...release, version: "v2.4.1" }
+    const sameVersion = { ...release, registry: "go/other.org/lib/v2" }
+    const [prior] = scan(dir, [{ ...product, applicability: local, aliases: [], versions: [sameVersion, wrong] }]).findings
+    expect(prior?.keyExchange).toBe("needs-info")
+    expect(prior?.signatures).toBe("needs-info")
+    expect(prior?.dependencies).toBeUndefined()
+    expect(prior?.entry.applicability?.value).toBe("applicable")
+  })
+
+  test("an archived dependency-only pin cannot reuse a matching version on another module", () => {
+    const archive = { ...release, applicability: indirect }
+    const [prior] = scan(dir, [{ ...product, latest_known_version: archive.version, versions: [archive] }]).findings
+    expect(prior?.dependencies).toBe("needs-info")
+    expect(prior?.entry.dependency_assessment).toBeUndefined()
+  })
+
+  test("an old pin on the active path keeps its own evidence and applicability", () => {
+    const archive = { ...release, applicability: { ...indirect, reason_code: "direct" as const },
+      key_exchange: capability("not-pq") }
+    const [prior] = scan(dir, [{ ...product, registry: old, latest_known_version: "v2.4.1",
+      applicability: local, versions: [archive], dependency_assessment: undefined }]).findings
+    expect(prior?.keyExchange).toBe("not-pq")
+    expect(prior?.entry.applicability?.value).toBe("applicable")
+  })
+
+  test("show disambiguates archived paths while ordinary aliases and the current path still work", () => {
+    for (const path of [old, "EXAMPLE.ORG/lib/v2"]) {
+      expect(() => lookupEntry([product], path)).toThrow("v2.4.0")
+      expect(() => lookupEntry([product], path)).toThrow(`show ${current}`)
+    }
+    const root = { ...product, id: old.slice(3), aliases: [] }
+    expect(() => lookupEntry([root], old)).toThrow("v2.4.0")
+    expect(lookupEntry([root], current)).toBe(root)
+    for (const path of ["Library", "go/former", "former", current]) expect(lookupEntry([product], path)).toBe(product)
   })
 })
 
