@@ -173,12 +173,12 @@ dependencies:
     basis: declared
   - target: pypi/python-dateutil
     constraint: <3.0.0,>=2.8.2; python_version < "3.11"
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/google-cloud-bigquery/3.47.2/json
     basis: declared
   - target: pypi/python-dateutil
     constraint: <5.0.0,>=2.8.2; python_version >= "3.11"
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/google-cloud-bigquery/3.47.2/json
     basis: declared
   - target: pypi/requests

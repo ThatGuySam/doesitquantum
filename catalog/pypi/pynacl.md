@@ -106,12 +106,12 @@ scopes:
 dependencies:
   - target: pypi/cffi
     constraint: '>=1.4.1; platform_python_implementation != "PyPy" and python_version < "3.9"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/pynacl/1.6.2/json
     basis: declared
   - target: pypi/cffi
     constraint: '>=2.0.0; platform_python_implementation != "PyPy" and python_version >= "3.9"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/pynacl/1.6.2/json
     basis: declared
   - target: pypi/hypothesis
@@ -119,31 +119,37 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/pynacl/1.6.2/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: '>=7.4.0; extra == "tests"'
     usage: possible
     source: https://pypi.org/pypi/pynacl/1.6.2/json
     basis: declared
+    phase: build
   - target: pypi/pytest-cov
     constraint: '>=2.10.1; extra == "tests"'
     usage: possible
     source: https://pypi.org/pypi/pynacl/1.6.2/json
     basis: declared
+    phase: build
   - target: pypi/pytest-xdist
     constraint: '>=3.5.0; extra == "tests"'
     usage: possible
     source: https://pypi.org/pypi/pynacl/1.6.2/json
     basis: declared
+    phase: build
   - target: pypi/sphinx
     constraint: <7; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/pynacl/1.6.2/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-rtd-theme
     constraint: ; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/pynacl/1.6.2/json
     basis: declared
+    phase: build
 ---
 
 PyNaCl 1.6.2 uses Curve25519 for the Box shared secret and Ed25519 for signatures.

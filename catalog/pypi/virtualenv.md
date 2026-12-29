@@ -63,7 +63,7 @@ dependencies:
     basis: declared
   - target: pypi/typing-extensions
     constraint: '>=4.16; python_version < "3.11"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/virtualenv/21.19.0/json
     basis: declared
 statement_hosts:

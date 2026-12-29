@@ -48,7 +48,7 @@ dependencies:
     basis: declared
   - target: pypi/tomli
     constraint: ; python_version < "3.11"
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/alembic/1.20.1/json
     basis: declared
   - target: pypi/typing-extensions

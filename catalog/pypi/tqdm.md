@@ -15,7 +15,7 @@ registry: pypi/tqdm
 dependencies:
   - target: pypi/colorama
     constraint: ; platform_system == "Windows"
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/tqdm/4.70.2/json
     basis: declared
   - target: pypi/envwrap

@@ -188,17 +188,17 @@ dependencies:
     basis: declared
   - target: pypi/cffi
     constraint: '>=2.0.0; platform_python_implementation != "PyPy"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/cryptography/51.0.1/json
     basis: declared
   - target: pypi/cffi
     constraint: '>=2.1.1; python_full_version >= "3.15" and platform_python_implementation != "PyPy"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/cryptography/51.0.1/json
     basis: declared
   - target: pypi/typing-extensions
     constraint: '>=4.13.2; python_full_version < "3.11"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/cryptography/51.0.1/json
     basis: declared
 ---

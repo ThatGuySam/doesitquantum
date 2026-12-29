@@ -177,6 +177,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/liboqs-python/0.17.0/json
     basis: declared
+    phase: build
   - target: pypi/mypy
     constraint: ==1.14.1; extra == "lint"
     usage: possible
@@ -187,29 +188,34 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/liboqs-python/0.17.0/json
     basis: declared
+    phase: build
   - target: pypi/pre-commit
     constraint: ==4.1.0; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/liboqs-python/0.17.0/json
     basis: declared
+    phase: build
   - target: pypi/pyasn1
     constraint: ==0.6.4; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/liboqs-python/0.17.0/json
     basis: declared
+    phase: build
   - target: pypi/pyasn1-alt-modules
     constraint: ==0.4.6; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/liboqs-python/0.17.0/json
     basis: declared
+    phase: build
   - target: pypi/ruff
     constraint: ==0.9.4; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/liboqs-python/0.17.0/json
     basis: declared
+    phase: build
   - target: pypi/tomli
     constraint: '>=2; python_version < "3.11"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/liboqs-python/0.17.0/json
     basis: declared
   - target: pypi/types-pytz

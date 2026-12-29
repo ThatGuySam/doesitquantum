@@ -49,7 +49,7 @@ dependencies:
     basis: declared
   - target: pypi/librt
     constraint: '>=0.17.0; platform_python_implementation != "PyPy"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/mypy/2.5.0/json
     basis: declared
   - target: pypi/lxml
@@ -89,17 +89,17 @@ dependencies:
     basis: declared
   - target: pypi/tomli
     constraint: '>=1.1.0; python_version < "3.11"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/mypy/2.5.0/json
     basis: declared
   - target: pypi/typing-extensions
     constraint: '>=4.14.0; python_version >= "3.15"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/mypy/2.5.0/json
     basis: declared
   - target: pypi/typing-extensions
     constraint: '>=4.6.0; python_version < "3.15"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/mypy/2.5.0/json
     basis: declared
 scope_sources:

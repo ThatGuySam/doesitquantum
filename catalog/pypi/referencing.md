@@ -25,7 +25,7 @@ dependencies:
     basis: declared
   - target: pypi/typing-extensions
     constraint: '>=4.4.0; python_version < "3.13"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/referencing/0.37.0/json
     basis: declared
 id: "referencing"

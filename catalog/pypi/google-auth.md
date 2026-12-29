@@ -112,6 +112,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/google-auth/2.63.7/json
     basis: declared
+    phase: build
   - target: pypi/aiohttp
     constraint: <4.0.0,>=3.9.0; python_version >= "3.14" and extra == "aiohttp"
     usage: possible
@@ -122,14 +123,16 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/google-auth/2.63.7/json
     basis: declared
+    phase: build
   - target: pypi/aioresponses
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-auth/2.63.7/json
     basis: declared
+    phase: build
   - target: pypi/cryptography
     constraint: '>=38.0.3; python_version < "3.14"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/google-auth/2.63.7/json
     basis: declared
   - target: pypi/cryptography
@@ -149,7 +152,7 @@ dependencies:
     basis: declared
   - target: pypi/cryptography
     constraint: '>=41.0.5; python_version >= "3.14"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/google-auth/2.63.7/json
     basis: declared
   - target: pypi/cryptography
@@ -172,11 +175,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/google-auth/2.63.7/json
     basis: declared
+    phase: build
   - target: pypi/freezegun
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-auth/2.63.7/json
     basis: declared
+    phase: build
   - target: pypi/grpcio
     constraint: <2.0.0,>=1.59.0; python_version < "3.14" and extra == "grpc"
     usage: possible
@@ -187,6 +192,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/google-auth/2.63.7/json
     basis: declared
+    phase: build
   - target: pypi/grpcio
     constraint: <2.0.0,>=1.75.1; python_version >= "3.14" and extra == "grpc"
     usage: possible
@@ -197,11 +203,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/google-auth/2.63.7/json
     basis: declared
+    phase: build
   - target: pypi/packaging
     constraint: '>=20.0; extra == "testing"'
     usage: possible
     source: https://pypi.org/pypi/google-auth/2.63.7/json
     basis: declared
+    phase: build
   - target: pypi/packaging
     constraint: '>=20.0; extra == "urllib3"'
     usage: possible
@@ -222,26 +230,31 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/google-auth/2.63.7/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-auth/2.63.7/json
     basis: declared
+    phase: build
   - target: pypi/pytest-asyncio
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-auth/2.63.7/json
     basis: declared
+    phase: build
   - target: pypi/pytest-cov
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-auth/2.63.7/json
     basis: declared
+    phase: build
   - target: pypi/pytest-localserver
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-auth/2.63.7/json
     basis: declared
+    phase: build
   - target: pypi/pyu2f
     constraint: '>=0.1.5; extra == "reauth"'
     usage: possible
@@ -252,6 +265,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/google-auth/2.63.7/json
     basis: declared
+    phase: build
   - target: pypi/requests
     constraint: <3.0.0,>=2.30.0; extra == "aiohttp"
     usage: possible
@@ -267,16 +281,19 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/google-auth/2.63.7/json
     basis: declared
+    phase: build
   - target: pypi/responses
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-auth/2.63.7/json
     basis: declared
+    phase: build
   - target: pypi/urllib3
     constraint: <3.0.0,>=1.26.15; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-auth/2.63.7/json
     basis: declared
+    phase: build
   - target: pypi/urllib3
     constraint: <3.0.0,>=1.26.15; extra == "urllib3"
     usage: possible

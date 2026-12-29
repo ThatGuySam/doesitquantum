@@ -38,7 +38,7 @@ upstream_url: https://github.com/pytest-dev/pytest-asyncio
 dependencies:
   - target: pypi/backports-asyncio-runner
     constraint: <2,>=1.1; python_version < "3.11"
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/pytest-asyncio/1.5.0/json
     basis: declared
   - target: pypi/coverage
@@ -46,11 +46,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/pytest-asyncio/1.5.0/json
     basis: declared
+    phase: build
   - target: pypi/hypothesis
     constraint: '>=5.7.1; extra == "testing"'
     usage: possible
     source: https://pypi.org/pypi/pytest-asyncio/1.5.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: ">=8.4"
     usage: runtime
@@ -61,19 +63,22 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/pytest-asyncio/1.5.0/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-rtd-theme
     constraint: '>=1; extra == "docs"'
     usage: possible
     source: https://pypi.org/pypi/pytest-asyncio/1.5.0/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-tabs
     constraint: '>=3.5; extra == "docs"'
     usage: possible
     source: https://pypi.org/pypi/pytest-asyncio/1.5.0/json
     basis: declared
+    phase: build
   - target: pypi/typing-extensions
     constraint: '>=4.12; python_version < "3.13"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/pytest-asyncio/1.5.0/json
     basis: declared
 ---

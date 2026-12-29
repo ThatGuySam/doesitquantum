@@ -55,7 +55,7 @@ dependencies:
     basis: declared
   - target: pypi/typing-extensions
     constraint: '>=4.10.0; python_version < "3.13"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/starlette/1.11.2/json
     basis: declared
 id: "starlette"

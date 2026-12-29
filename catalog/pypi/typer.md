@@ -43,7 +43,7 @@ dependencies:
     basis: declared
   - target: pypi/colorama
     constraint: ; platform_system == "Windows"
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/typer/0.30.1/json
     basis: declared
   - target: pypi/pydantic

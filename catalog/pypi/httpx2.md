@@ -232,7 +232,7 @@ scopes:
 dependencies:
   - target: pypi/anyio
     constraint: '>=4.10; sys_platform != "emscripten"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/httpx2/2.18.3/json
     basis: declared
   - target: pypi/backports-zstd
@@ -262,12 +262,12 @@ dependencies:
     basis: declared
   - target: pypi/httpcore2
     constraint: ==2.18.3; sys_platform != "emscripten"
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/httpx2/2.18.3/json
     basis: declared
   - target: pypi/httpx2-jsfetch
     constraint: ; sys_platform == "emscripten" and python_version >= "3.12"
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/httpx2/2.18.3/json
     basis: declared
   - target: pypi/idna
@@ -292,12 +292,12 @@ dependencies:
     basis: declared
   - target: pypi/truststore
     constraint: '>=0.10; sys_platform != "emscripten"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/httpx2/2.18.3/json
     basis: declared
   - target: pypi/typing-extensions
     constraint: '>=4.5.0; python_version < "3.13"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/httpx2/2.18.3/json
     basis: declared
   - target: pypi/wsproto

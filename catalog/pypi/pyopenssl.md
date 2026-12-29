@@ -200,29 +200,34 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/pyopenssl/26.5.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: '>=3.0.1; extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/pyopenssl/26.5.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest-rerunfailures
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/pyopenssl/26.5.1/json
     basis: declared
+    phase: build
   - target: pypi/sphinx
     constraint: '!=5.2.0,!=5.2.0.post0,!=7.2.5; extra == "docs"'
     usage: possible
     source: https://pypi.org/pypi/pyopenssl/26.5.1/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-rtd-theme
     constraint: ; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/pyopenssl/26.5.1/json
     basis: declared
+    phase: build
   - target: pypi/typing-extensions
     constraint: '>=4.9; python_version < "3.13"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/pyopenssl/26.5.1/json
     basis: declared
 ---

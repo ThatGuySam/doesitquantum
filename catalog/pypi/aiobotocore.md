@@ -168,7 +168,7 @@ dependencies:
     basis: declared
   - target: pypi/typing-extensions
     constraint: <5.0.0,>=4.14.0; python_version < "3.11"
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/aiobotocore/3.11.0/json
     basis: declared
   - target: pypi/wrapt

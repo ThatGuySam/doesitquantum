@@ -118,7 +118,7 @@ dependencies:
     basis: declared
   - target: pypi/truststore
     constraint: <1,>=0.10.5; sys_platform == "darwin" or sys_platform == "win32"
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/anthropic/2.25.0/json
     basis: declared
   - target: pypi/typing-extensions

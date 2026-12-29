@@ -90,12 +90,12 @@ dependencies:
     basis: declared
   - target: pypi/numpy
     constraint: '>=2.0.2; python_version < "3.14"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/pandas/3.1.2/json
     basis: declared
   - target: pypi/numpy
     constraint: '>=2.3.3; python_version >= "3.14"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/pandas/3.1.2/json
     basis: declared
   - target: pypi/odfpy
@@ -158,11 +158,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/pandas/3.1.2/json
     basis: declared
+    phase: build
   - target: pypi/pytest-xdist
     constraint: '>=3.6.1; extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/pandas/3.1.2/json
     basis: declared
+    phase: build
   - target: pypi/python-calamine
     constraint: '>=0.4.0; extra == "excel"'
     usage: possible
@@ -225,12 +227,12 @@ dependencies:
     basis: declared
   - target: pypi/tzdata
     constraint: ; sys_platform == "emscripten"
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/pandas/3.1.2/json
     basis: declared
   - target: pypi/tzdata
     constraint: ; sys_platform == "win32"
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/pandas/3.1.2/json
     basis: declared
   - target: pypi/xarray

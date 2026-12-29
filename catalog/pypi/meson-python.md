@@ -54,22 +54,22 @@ upstream_url: https://mesonbuild.com/meson-python/
 dependencies:
   - target: pypi/meson
     constraint: '>=0.64.0; python_version < "3.12"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/meson-python/0.22.1/json
     basis: declared
   - target: pypi/meson
     constraint: '>=1.2.3; python_version >= "3.12"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/meson-python/0.22.1/json
     basis: declared
   - target: pypi/packaging
     constraint: '>=23.2; sys_platform != "ios"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/meson-python/0.22.1/json
     basis: declared
   - target: pypi/packaging
     constraint: '>=24.2; sys_platform == "ios"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/meson-python/0.22.1/json
     basis: declared
   - target: pypi/pyproject-metadata
@@ -79,7 +79,7 @@ dependencies:
     basis: declared
   - target: pypi/tomli
     constraint: '>=1.0.0; python_version < "3.11"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/meson-python/0.22.1/json
     basis: declared
 ---

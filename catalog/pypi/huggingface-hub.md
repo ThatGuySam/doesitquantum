@@ -45,6 +45,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/authlib
     constraint: '>=1.8.0; extra == "oauth"'
     usage: possible
@@ -55,6 +56,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/click
     constraint: <9.0.0,>=8.4.2
     usage: runtime
@@ -70,11 +72,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/duckdb
     constraint: ; python_version < "3.15" and extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/fastai
     constraint: '>=2.4; extra == "fastai"'
     usage: possible
@@ -90,6 +94,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/fastapi
     constraint: ; extra == "oauth"
     usage: possible
@@ -100,6 +105,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/fastcore
     constraint: '>=1.3.27; extra == "fastai"'
     usage: possible
@@ -127,7 +133,7 @@ dependencies:
     basis: declared
   - target: pypi/hf-xet
     constraint: <2.0.0,>=1.8.0; platform_machine == "x86_64" or platform_machine == "amd64" or platform_machine == "AMD64" or platform_machine == "arm64" or platform_machine == "ARM64" or platform_machine == "aarch64"
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
   - target: pypi/httpx2
@@ -145,6 +151,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/itsdangerous
     constraint: ; extra == "oauth"
     usage: possible
@@ -155,6 +162,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/jedi
     constraint: ; extra == "all"
     usage: possible
@@ -165,11 +173,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/jedi
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/jinja2
     constraint: ; extra == "all"
     usage: possible
@@ -180,11 +190,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/jinja2
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/libcst
     constraint: '>=1.4.0; extra == "all"'
     usage: possible
@@ -195,6 +207,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/libcst
     constraint: '>=1.4.0; extra == "quality"'
     usage: possible
@@ -215,6 +228,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/mypy
     constraint: ==1.15.0; extra == "quality"
     usage: possible
@@ -230,11 +244,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/numpy
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/packaging
     constraint: ">=20.9"
     usage: runtime
@@ -250,11 +266,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/pillow
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: '>=8.4.2; extra == "all"'
     usage: possible
@@ -265,11 +283,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: '>=8.4.2; extra == "testing"'
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-asyncio
     constraint: ; extra == "all"
     usage: possible
@@ -280,11 +300,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-asyncio
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-cov
     constraint: ; extra == "all"
     usage: possible
@@ -295,11 +317,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-cov
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-env
     constraint: ; extra == "all"
     usage: possible
@@ -310,11 +334,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-env
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-mock
     constraint: ; extra == "all"
     usage: possible
@@ -325,11 +351,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-mock
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-rerunfailures
     constraint: '>=16.2; extra == "all"'
     usage: possible
@@ -340,11 +368,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-rerunfailures
     constraint: '>=16.2; extra == "testing"'
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-vcr
     constraint: ; extra == "all"
     usage: possible
@@ -355,11 +385,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-vcr
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-xdist
     constraint: ; extra == "all"
     usage: possible
@@ -370,11 +402,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-xdist
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/pyyaml
     constraint: ">=5.1"
     usage: runtime
@@ -395,6 +429,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/ruff
     constraint: '>=0.9.0; extra == "quality"'
     usage: possible
@@ -415,14 +450,16 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/soundfile
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/tomli
     constraint: '>=1.1.0; python_version < "3.11"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
   - target: pypi/torch
@@ -445,6 +482,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/ty
     constraint: ; extra == "quality"
     usage: possible
@@ -460,6 +498,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/types-pyyaml
     constraint: ; extra == "typing"
     usage: possible
@@ -475,6 +514,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/types-simplejson
     constraint: ; extra == "typing"
     usage: possible
@@ -490,6 +530,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/types-tqdm
     constraint: ; extra == "typing"
     usage: possible
@@ -505,6 +546,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/types-urllib3
     constraint: ; extra == "typing"
     usage: possible
@@ -525,6 +567,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/huggingface-hub/2.8.0/json
     basis: declared
+    phase: build
   - target: pypi/typing-extensions
     constraint: '>=4.8.0; extra == "typing"'
     usage: possible

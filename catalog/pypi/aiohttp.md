@@ -169,7 +169,7 @@ dependencies:
     basis: declared
   - target: pypi/async-timeout
     constraint: <6.0,>=4.0; python_version < "3.11"
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/aiohttp/3.14.5/json
     basis: declared
   - target: pypi/attrs
@@ -209,7 +209,7 @@ dependencies:
     basis: declared
   - target: pypi/typing-extensions
     constraint: '>=4.4; python_version < "3.13"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/aiohttp/3.14.5/json
     basis: declared
   - target: pypi/yarl

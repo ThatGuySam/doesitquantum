@@ -71,6 +71,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/pypdf/7.4.2/json
     basis: declared
+    phase: build
   - target: pypi/fonttools
     constraint: ; extra == "fonts"
     usage: possible
@@ -86,6 +87,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/pypdf/7.4.2/json
     basis: declared
+    phase: build
   - target: pypi/pillow
     constraint: '>=8.0.0; extra == "full"'
     usage: possible
@@ -101,11 +103,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/pypdf/7.4.2/json
     basis: declared
+    phase: build
   - target: pypi/pre-commit
     constraint: ; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/pypdf/7.4.2/json
     basis: declared
+    phase: build
   - target: pypi/pycryptodome
     constraint: ; extra == "cryptodome"
     usage: possible
@@ -116,21 +120,25 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/pypdf/7.4.2/json
     basis: declared
+    phase: build
   - target: pypi/pytest-socket
     constraint: ; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/pypdf/7.4.2/json
     basis: declared
+    phase: build
   - target: pypi/pytest-timeout
     constraint: ; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/pypdf/7.4.2/json
     basis: declared
+    phase: build
   - target: pypi/pytest-xdist
     constraint: ; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/pypdf/7.4.2/json
     basis: declared
+    phase: build
   - target: pypi/python-bidi
     constraint: ; extra == "full"
     usage: possible
@@ -146,14 +154,16 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/pypdf/7.4.2/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-rtd-theme
     constraint: ; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/pypdf/7.4.2/json
     basis: declared
+    phase: build
   - target: pypi/typing-extensions
     constraint: '>=4.0; python_version < "3.11"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/pypdf/7.4.2/json
     basis: declared
   - target: pypi/wheel
@@ -161,6 +171,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/pypdf/7.4.2/json
     basis: declared
+    phase: build
 ---
 
 The package processes PDF documents locally and supports password-based encryption.

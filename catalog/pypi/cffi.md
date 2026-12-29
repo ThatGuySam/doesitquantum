@@ -15,7 +15,7 @@ registry: pypi/cffi
 dependencies:
   - target: pypi/pycparser
     constraint: ; implementation_name != "PyPy"
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/cffi/2.1.1/json
     basis: declared
 id: "cffi"

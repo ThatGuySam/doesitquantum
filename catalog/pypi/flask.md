@@ -58,7 +58,7 @@ dependencies:
     basis: declared
   - target: pypi/importlib-metadata
     constraint: '>=3.6.0; python_version < "3.10"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/flask/3.1.3/json
     basis: declared
   - target: pypi/itsdangerous

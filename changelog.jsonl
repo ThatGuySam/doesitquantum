@@ -6194,3 +6194,41 @@
 {"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"threadpoolctl","summary":"threadpoolctl limits the number of threads used by native libraries such as BLAS and OpenMP in Python applications.","recorded_at":"2026-12-29T01:29:30.323Z","source":"https://raw.githubusercontent.com/joblib/threadpoolctl/3.8.0/README.md"}
 {"date":"2026-12-29","type":"corrected","ecosystem":"rubygems","id":"actionpack","summary":"Action Pack routes web requests to Rails controllers and helps them generate responses.","recorded_at":"2026-12-29T01:29:30.323Z","source":"https://raw.githubusercontent.com/rails/rails/v8.1.4.1/actionpack/README.rdoc"}
 {"date":"2026-12-29","type":"corrected","ecosystem":"rubygems","id":"activerecord","summary":"Active Record maps Ruby classes to relational database tables in Rails applications.","recorded_at":"2026-12-29T01:29:30.323Z","source":"https://raw.githubusercontent.com/rails/rails/v8.1.4.1/activerecord/README.rdoc"}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"aiobotocore","summary":"Qualify 1 dependency by Python version or platform in aiobotocore."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"aiohttp","summary":"Qualify 2 dependencies by Python version or platform in aiohttp."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"aiosignal","summary":"Qualify 1 dependency by Python version or platform in aiosignal."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"alembic","summary":"Qualify 1 dependency by Python version or platform in alembic."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"anthropic","summary":"Qualify 1 dependency by Python version or platform in anthropic."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"anyio","summary":"Qualify 2 dependencies by Python version or platform in anyio."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"authlib","summary":"Qualify 1 dependency by Python version or platform in authlib."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"cffi","summary":"Qualify 1 dependency by Python version or platform in cffi."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"cryptography","summary":"Qualify 3 dependencies by Python version or platform in cryptography."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"django","summary":"Qualify 1 dependency by Python version or platform in django."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"exceptiongroup","summary":"Qualify 1 dependency by Python version or platform and mark 1 dependency as development-only in exceptiongroup."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"flask","summary":"Qualify 1 dependency by Python version or platform in flask."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"google-auth","summary":"Qualify 2 dependencies by Python version or platform and mark 17 dependencies as development-only in google-auth."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"google-cloud-bigquery","summary":"Qualify 2 dependencies by Python version or platform in google-cloud-bigquery."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"google-cloud-kms","summary":"Qualify 1 dependency by Python version or platform in google-cloud-kms."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"hatchling","summary":"Qualify 1 dependency by Python version or platform in hatchling."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"httpx2","summary":"Qualify 5 dependencies by Python version or platform in httpx2."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"huggingface-hub","summary":"Qualify 2 dependencies by Python version or platform and mark 43 dependencies as development-only in huggingface-hub."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"importlib-metadata","summary":"Qualify 1 dependency by Python version or platform and mark 10 dependencies as development-only in importlib-metadata."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"liboqs-python","summary":"Qualify 1 dependency by Python version or platform and mark 6 dependencies as development-only in liboqs-python."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"mcp","summary":"Qualify 9 dependencies by Python version or platform in mcp."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"meson-python","summary":"Qualify 5 dependencies by Python version or platform in meson-python."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"mypy","summary":"Qualify 4 dependencies by Python version or platform in mypy."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"pandas","summary":"Qualify 4 dependencies by Python version or platform and mark 2 dependencies as development-only in pandas."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"psycopg","summary":"Qualify 2 dependencies by Python version or platform and mark 22 dependencies as development-only in psycopg."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"pyjwt","summary":"Qualify 1 dependency by Python version or platform in pyjwt."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"pynacl","summary":"Qualify 2 dependencies by Python version or platform and mark 6 dependencies as development-only in pynacl."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"pyopenssl","summary":"Qualify 1 dependency by Python version or platform and mark 5 dependencies as development-only in pyopenssl."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"pypdf","summary":"Qualify 1 dependency by Python version or platform and mark 11 dependencies as development-only in pypdf."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"pytest-asyncio","summary":"Qualify 2 dependencies by Python version or platform and mark 5 dependencies as development-only in pytest-asyncio."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"pytest","summary":"Qualify 3 dependencies by Python version or platform and mark 13 dependencies as development-only in pytest."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"redis","summary":"Qualify 1 dependency by Python version or platform in redis (Python package)."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"referencing","summary":"Qualify 1 dependency by Python version or platform in referencing."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"starlette","summary":"Qualify 1 dependency by Python version or platform in starlette."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"tqdm","summary":"Qualify 1 dependency by Python version or platform in tqdm."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"typer","summary":"Qualify 1 dependency by Python version or platform in typer."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"tzlocal","summary":"Qualify 1 dependency by Python version or platform and mark 6 dependencies as development-only in tzlocal."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"pypi","id":"virtualenv","summary":"Qualify 1 dependency by Python version or platform in virtualenv."}

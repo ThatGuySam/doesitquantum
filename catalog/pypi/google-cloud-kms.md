@@ -167,7 +167,7 @@ dependencies:
     basis: declared
   - target: pypi/grpcio
     constraint: <2.0.0,>=1.75.1; python_version >= "3.14"
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/google-cloud-kms/3.19.0/json
     basis: declared
   - target: pypi/proto-plus

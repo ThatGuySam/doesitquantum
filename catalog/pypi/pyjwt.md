@@ -20,7 +20,7 @@ dependencies:
     basis: declared
   - target: pypi/typing-extensions
     constraint: '>=4.0; python_version < "3.11"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/pyjwt/2.15.1/json
     basis: declared
 id: "pyjwt"

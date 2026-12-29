@@ -59,7 +59,7 @@ dependencies:
     basis: declared
   - target: pypi/tzdata
     constraint: ; sys_platform == "win32"
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/django/6.1.4/json
     basis: declared
 scope_sources:

@@ -41,9 +41,10 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/exceptiongroup/1.3.2/json
     basis: declared
+    phase: build
   - target: pypi/typing-extensions
     constraint: '>=4.6.0; python_version < "3.13"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/exceptiongroup/1.3.2/json
     basis: declared
 ---

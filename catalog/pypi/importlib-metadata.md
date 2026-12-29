@@ -18,6 +18,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
     basis: declared
+    phase: build
   - target: pypi/ipython
     constraint: ; extra == "perf"
     usage: possible
@@ -28,14 +29,16 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
     basis: declared
+    phase: build
   - target: pypi/jaraco-tidelift
     constraint: '>=1.4; extra == "doc"'
     usage: possible
     source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
     basis: declared
+    phase: build
   - target: pypi/lazy-importer
     constraint: '>=0.1; python_version < "3.15"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
     basis: declared
   - target: pypi/packaging
@@ -43,16 +46,19 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
     basis: declared
+    phase: build
   - target: pypi/pyfakefs
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: '!=8.1.*,>=6; extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-checkdocs
     constraint: '>=2.14; extra == "check"'
     usage: possible
@@ -78,6 +84,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-ruff
     constraint: '>=0.2.1; sys_platform != "cygwin" and extra == "check"'
     usage: possible
@@ -88,16 +95,19 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
     basis: declared
+    phase: build
   - target: pypi/sphinx
     constraint: '>=3.5; extra == "doc"'
     usage: possible
     source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-lint
     constraint: ; extra == "doc"
     usage: possible
     source: https://pypi.org/pypi/importlib-metadata/10.2.0/json
     basis: declared
+    phase: build
   - target: pypi/zipp
     constraint: ">=3.20"
     usage: runtime

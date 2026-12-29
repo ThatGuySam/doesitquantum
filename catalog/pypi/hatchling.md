@@ -30,7 +30,7 @@ dependencies:
     basis: declared
   - target: pypi/tomli
     constraint: '>=1.2.2; python_version < "3.11"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/hatchling/1.33.0/json
     basis: declared
   - target: pypi/tomlkit

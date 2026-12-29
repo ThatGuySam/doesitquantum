@@ -58,12 +58,12 @@ upstream_url: https://github.com/modelcontextprotocol/python-sdk
 dependencies:
   - target: pypi/anyio
     constraint: '>=4.10; python_version >= "3.14"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/mcp/2.4.1/json
     basis: declared
   - target: pypi/anyio
     constraint: '>=4.9; python_version < "3.14"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/mcp/2.4.1/json
     basis: declared
   - target: pypi/httpx2
@@ -88,12 +88,12 @@ dependencies:
     basis: declared
   - target: pypi/pydantic
     constraint: '>=2.12.0; python_version < "3.15"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/mcp/2.4.1/json
     basis: declared
   - target: pypi/pydantic
     constraint: '>=2.14.0; python_version >= "3.15"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/mcp/2.4.1/json
     basis: declared
   - target: pypi/pyjwt
@@ -113,12 +113,12 @@ dependencies:
     basis: declared
   - target: pypi/pywin32
     constraint: '>=311; sys_platform == "win32" and python_version < "3.15"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/mcp/2.4.1/json
     basis: declared
   - target: pypi/pywin32
     constraint: '>=312; sys_platform == "win32" and python_version >= "3.15"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/mcp/2.4.1/json
     basis: declared
   - target: pypi/pyyaml
@@ -138,12 +138,12 @@ dependencies:
     basis: declared
   - target: pypi/starlette
     constraint: '>=0.27; python_version < "3.14"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/mcp/2.4.1/json
     basis: declared
   - target: pypi/starlette
     constraint: '>=0.48.0; python_version >= "3.14"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/mcp/2.4.1/json
     basis: declared
   - target: pypi/typer
@@ -163,7 +163,7 @@ dependencies:
     basis: declared
   - target: pypi/uvicorn
     constraint: '>=0.31.1; sys_platform != "emscripten"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/mcp/2.4.1/json
     basis: declared
 ---

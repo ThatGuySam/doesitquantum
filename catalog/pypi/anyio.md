@@ -15,7 +15,7 @@ registry: pypi/anyio
 dependencies:
   - target: pypi/exceptiongroup
     constraint: '>=1.0.2; python_version < "3.11"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/anyio/4.16.0/json
     basis: declared
   - target: pypi/idna
@@ -30,7 +30,7 @@ dependencies:
     basis: declared
   - target: pypi/typing-extensions
     constraint: '>=4.16.0; python_version < "3.15"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/anyio/4.16.0/json
     basis: declared
 id: "anyio"

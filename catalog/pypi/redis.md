@@ -169,7 +169,7 @@ scopes:
 dependencies:
   - target: pypi/async-timeout
     constraint: '>=4.0.3; python_full_version < "3.11.3"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/redis/8.2.1/json
     basis: declared
   - target: pypi/cryptography

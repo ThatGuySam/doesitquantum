@@ -41,34 +41,40 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/tzlocal/5.4.5/json
     basis: declared
+    phase: build
   - target: pypi/pyroma
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/tzlocal/5.4.5/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: '>=4.3; extra == "testing"'
     usage: possible
     source: https://pypi.org/pypi/tzlocal/5.4.5/json
     basis: declared
+    phase: build
   - target: pypi/pytest-cov
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/tzlocal/5.4.5/json
     basis: declared
+    phase: build
   - target: pypi/pytest-mock
     constraint: '>=3.3; extra == "testing"'
     usage: possible
     source: https://pypi.org/pypi/tzlocal/5.4.5/json
     basis: declared
+    phase: build
   - target: pypi/ruff
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/tzlocal/5.4.5/json
     basis: declared
+    phase: build
   - target: pypi/tzdata
     constraint: ; platform_system == "Windows"
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/tzlocal/5.4.5/json
     basis: declared
   - target: pypi/zest-releaser

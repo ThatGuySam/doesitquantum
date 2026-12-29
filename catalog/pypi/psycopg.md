@@ -158,71 +158,85 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
   - target: pypi/ast-comments
     constraint: '>=1.1.2; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
   - target: pypi/black
     constraint: '>=26.1.0; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
   - target: pypi/codespell
     constraint: '>=2.2; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
   - target: pypi/cython-lint
     constraint: '>=0.21; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
   - target: pypi/dnspython
     constraint: '>=2.1; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
   - target: pypi/flake8
     constraint: '>=4.0; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
   - target: pypi/furo
     constraint: ==2025.12.19; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
   - target: pypi/isort
     constraint: '[colors]>=6.0; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
   - target: pypi/isort-psycopg
     constraint: '>=0.0.3; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
   - target: pypi/mypy
     constraint: '>=2.1.0; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
   - target: pypi/mypy
     constraint: '>=2.1.0; implementation_name != "pypy" and extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
   - target: pypi/pproxy
     constraint: '>=2.7; extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
   - target: pypi/pre-commit
     constraint: '>=4.0.1; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
   - target: pypi/psycopg-binary
     constraint: ==3.3.11; implementation_name != "pypy" and extra == "binary"
     usage: possible
@@ -243,44 +257,51 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
   - target: pypi/pytest-cov
     constraint: '>=3.0; extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
   - target: pypi/pytest-randomly
     constraint: '>=3.5; extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
   - target: pypi/sphinx
     constraint: '>=9.1; extra == "docs"'
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-autobuild
     constraint: '>=2025.8.25; extra == "docs"'
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
   - target: pypi/types-setuptools
     constraint: '>=57.4; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
   - target: pypi/types-shapely
     constraint: '>=2.0; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
   - target: pypi/typing-extensions
     constraint: '>=4.6; python_version < "3.13"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
   - target: pypi/tzdata
     constraint: ; sys_platform == "win32"
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
   - target: pypi/wheel
@@ -288,6 +309,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/psycopg/3.3.11/json
     basis: declared
+    phase: build
 ---
 
 Psycopg 3.3.10 can use system or bundled libpq. Post-quantum TLS depends on the linked libssl, connection settings and PostgreSQL server.

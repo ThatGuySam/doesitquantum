@@ -154,7 +154,7 @@ dependencies:
     basis: declared
   - target: pypi/typing-extensions
     constraint: '>=4.12; python_version < "3.13"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/authlib/1.10.0/json
     basis: declared
 ---

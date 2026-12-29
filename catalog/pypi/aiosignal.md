@@ -20,7 +20,7 @@ dependencies:
     basis: declared
   - target: pypi/typing-extensions
     constraint: '>=4.2; python_version < "3.13"'
-    usage: runtime
+    usage: possible
     source: https://pypi.org/pypi/aiosignal/1.4.0/json
     basis: declared
 id: "aiosignal"
