@@ -124,7 +124,9 @@ export async function discoverStoreApps(input: RunInput<{ store: Store; count?: 
     !Number.isSafeInteger(count) || count < 1 || count > 100) {
     throw new Error("Expected play or winget, a valid run date, count 1–100, and country us")
   }
-  const client = new HttpClient(deps)
+  // Share a deadline across the serial chart pages, metadata batches and retries.
+  // Leave time for catalog I/O and reporting within a two-minute run.
+  const client = new HttpClient(deps, store === "winget" ? 100_000 : undefined)
   const list = await (store === "play" ? readPlay : readWinget)(client, count)
   return proposeStoreApps(input, store, list)
 }

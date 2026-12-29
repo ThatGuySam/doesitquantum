@@ -70,9 +70,11 @@ export class HttpClient {
   private active = 0
   private readonly now: () => number
   private readonly wait: (ms: number) => Promise<void>
+  private readonly deadline: number
 
-  constructor(private readonly deps: RunDeps) {
+  constructor(private readonly deps: RunDeps, budgetMs?: number) {
     this.now = deps.now ?? Date.now
+    this.deadline = budgetMs === undefined ? Infinity : this.now() + budgetMs
     this.wait = deps.wait ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms)))
   }
 
@@ -138,14 +140,17 @@ export class HttpClient {
     let timeouts = 0
     const timeout = this.deps.timeoutMs ?? TIMEOUT_MS
     for (let attempt = 0; attempt < 3; attempt++) {
+      if (state.nextAt >= this.deadline) return failure(status, "Host wait would exceed the request budget")
       const gap = state.nextAt - this.now()
       if (gap > 0) await this.wait(gap)
+      const remaining = this.deadline === Infinity ? Infinity : this.deadline - this.now()
+      if (remaining <= 0) return failure(status, "Request budget exhausted")
       status = null
       let body: Awaited<ReturnType<HttpClient["fetchBody"]>>["body"]
       let contentType = ""
       try {
-        const deadline = options.extendFinalTimeout && timeouts === 2 ? timeout * 2 : timeout
-        const response = await this.fetchBody(url, accept, state, headers, limit, options, deadline)
+        const attemptMs = options.extendFinalTimeout && timeouts === 2 ? timeout * 2 : timeout
+        const response = await this.fetchBody(url, accept, state, headers, limit, options, Math.min(attemptMs, remaining))
         status = response.status
         body = response.body
         contentType = response.contentType

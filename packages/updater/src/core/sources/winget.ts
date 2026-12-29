@@ -43,7 +43,7 @@ export function windowsMetadata(body: string, requested: ReadonlySet<string>) {
     const versions: string[] = []
     for (const display of records(product.DisplaySkuAvailabilities)) {
       const sku = display.Sku
-      if (!isRecord(sku) || sku.SkuId !== PreferredSkuId || !isRecord(sku.Properties)) continue
+      if (!nonEmpty(PreferredSkuId) || !isRecord(sku) || sku.SkuId !== PreferredSkuId || !isRecord(sku.Properties)) continue
       const { VersionString, Packages } = sku.Properties
       if (typeof VersionString === "string" && versionPattern.test(VersionString)) versions.push(VersionString)
       for (const item of records(Packages)) {
@@ -66,7 +66,7 @@ export async function readWinget(client: HttpClient, count: number): Promise<Sto
     if (cards.size >= count && (offset !== 50 || !pages.has(49))) break
     const url = offset ? `${WINDOWS_CHART}?skipitems=${offset}` : WINDOWS_CHART
     // If both 15-second attempts expire, allow the final chart attempt 30 seconds.
-    // Keep the three-attempt cap and the normal budget for metadata and other hosts.
+    // The shared run deadline also caps that final attempt.
     const page = await client.get(url, (body) => windowsChart(body, offset), "text/html",
       undefined, undefined, { extendFinalTimeout: true })
     if ("error" in page) {
@@ -88,6 +88,12 @@ export async function readWinget(client: HttpClient, count: number): Promise<Sto
   }
   if (cards.size < count) return error("Microsoft Store chart has too few distinct listings")
   const ranked = [...cards.values()].slice(0, count)
+  // The 49-card first page can repeat its last listing at position 50.
+  // Other gaps after deduplication would silently promote lower-ranked apps.
+  const repeatedBoundary = pages.get(0)?.length === 49 && pages.has(49)
+  if (ranked.some(({ position }, i) => position !== i + 1 + (repeatedBoundary && i >= 49 ? 1 : 0))) {
+    return error("Microsoft Store chart has missing positions or repeated listings")
+  }
   for (let i = 0; i < ranked.length; i += 10) {
     const batch = ranked.slice(i, i + 10)
     const ids = batch.map(({ id }) => id)
