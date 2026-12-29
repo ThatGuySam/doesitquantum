@@ -55,17 +55,29 @@ export function dependencySummary(entry: Entry, byKey: ReadonlyMap<string, Entry
   if (!dependencies || (!dependencies.length && entry.dependencies?.length)) {
     return { state: "not-checked", text: "Dependencies have not been checked yet." }
   }
+  let unresolvedHistory = false
   const names = new Map<string, number>()
   const labels = ["Quantum-vulnerable dependencies", "Possible quantum-vulnerable dependencies",
     "Quantum-vulnerable build dependencies", "Possible quantum-vulnerable build dependencies"]
   for (const edge of dependencies) {
     const target = byKey.get(edge.target)
-    if (target && target.applicability?.value !== "not-applicable" && assessEntry(target).overallStatus === "not-pq") {
-      const build = dependencyPhase(edge) === "build" ||
-        (target.applicability?.value === "applicable" && target.applicability.phase === "build")
-      const category = (build ? 2 : 0) + (edge.usage === "possible" ? 1 : 0)
-      names.set(target.name, Math.min(category, names.get(target.name) ?? category))
+    if (!target) continue
+    const current = target.registry ?? `${target.ecosystem}/${target.id}`
+    const history = target.versions?.filter(({ registry }) => registry === edge.target && registry !== current)
+    let applicability = target.applicability
+    if (history?.length) {
+      // Summaries include build dependencies, but only the selected branch's evidence.
+      const finding = registryFinding(edge, target, true)
+      if (finding?.status === "needs-info" || finding?.status === "unknown") unresolvedHistory = true
+      if (finding?.status !== "not-pq") continue
+      applicability = history.find((note) => note.version === finding.version)?.applicability
+    } else if (applicability?.value === "not-applicable" || assessEntry(target).overallStatus !== "not-pq") {
+      continue
     }
+    const build = dependencyPhase(edge) === "build" ||
+      (applicability?.value === "applicable" && applicability.phase === "build")
+    const category = (build ? 2 : 0) + (edge.usage === "possible" ? 1 : 0)
+    names.set(target.name, Math.min(category, names.get(target.name) ?? category))
   }
   if (names.size) {
     const descriptions = labels.flatMap((label, index) => {
@@ -74,6 +86,7 @@ export function dependencySummary(entry: Entry, byKey: ReadonlyMap<string, Entry
     })
     return { state: "found", text: descriptions.join(" ") }
   }
+  if (unresolvedHistory) return { state: "not-checked", text: "A historical dependency release needs review." }
   return { state: "none-found", text: "No quantum-vulnerable dependencies have been found yet." }
 }
 

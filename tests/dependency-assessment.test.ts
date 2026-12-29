@@ -258,3 +258,20 @@ test("a local current Go module does not erase unknown pins on a previous regist
   target.versions = [{ ...recorded, applicability: undefined, key_exchange: capability() }]
   expect(assess(target, historic).status).toBe("not-pq")
 })
+
+test("a dependency summary uses the pinned branch and keeps unseen pins unresolved", () => {
+  const target = supplier({
+    key_exchange: { ...capability(), status: "pq-opt-in" },
+    versions: [release({ registry: "npm/previous" })],
+  })
+  const index = dependencyIndex([target])
+  const previous = edge({ target: "npm/previous", constraint: "1.1.0" })
+  expect(dependencySummary(consumer(previous), index).state).toBe("found")
+  expect(dependencySummary(consumer(edge()), index).state).toBe("none-found")
+  target.key_exchange = capability()
+  const missing = { ...previous, constraint: "1.1.1" }
+  expect(dependencySummary(consumer(missing), index).state).toBe("not-checked")
+  expect(dependencySummary(consumer({ ...previous, usage: "possible" }), index).state).toBe(
+    "not-checked",
+  )
+})
