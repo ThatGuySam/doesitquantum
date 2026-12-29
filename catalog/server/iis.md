@@ -43,6 +43,7 @@ key_exchange:
       quote: "Support in Windows 11 24H2 and later, as well as Windows Server 2025"
 signatures:
   status: "pq-opt-in"
+  requires: [setting]
   since_version: null
   algorithm: "ML-DSA"
   note: "inherits from: schannel with a suitable HTTPS binding and certificate."
@@ -57,6 +58,21 @@ signatures:
       published: "2026-11-17"
       accessed: "2026-12-03"
       quote: "X.509 certificates using ML-DSA"
+    - url: "https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/766062c97d25b51ec8961b5ddae27ddef76bd827/WindowsServerDocs/identity/ad-cs/configure-ml-dsa-certificate-templates.md"
+      title: "Microsoft AD CS server TLS credential setup"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Configure an ML-DSA TLS certificate template by duplicating the built-in **Web Server** template."
+    - url: "https://raw.githubusercontent.com/MicrosoftDocs/win32/bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583/desktop-src/SecAuthN/schannel-credentials.md"
+      title: "Schannel credential requirements"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Schannel protocols require credentials to authenticate servers and optionally, clients."
+    - url: "https://raw.githubusercontent.com/MicrosoftDocs/win32/bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583/desktop-src/Http/add-sslcert.md"
+      title: "Microsoft HTTP Server API certificate binding"
+      published: "2018-05-31"
+      accessed: "2026-12-28"
+      quote: "Adds a new Secure Sockets Layer (SSL) server certificate binding and the corresponding client certificate policies for an IP address and port."
 summary: "Check the Windows build, Schannel policy and HTTP.sys certificate binding."
 last_verified: "2026-12-09"
 confidence: "primary"
@@ -102,6 +118,24 @@ scope_sources:
     accessed: '2026-12-03'
     quote: X.509 certificates using ML-DSA
     id: signatures-2
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/766062c97d25b51ec8961b5ddae27ddef76bd827/WindowsServerDocs/identity/ad-cs/configure-ml-dsa-certificate-templates.md"
+    title: "Microsoft AD CS server TLS credential setup"
+    published: null
+    accessed: "2026-12-28"
+    quote: "Configure an ML-DSA TLS certificate template by duplicating the built-in **Web Server** template."
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/MicrosoftDocs/win32/bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583/desktop-src/SecAuthN/schannel-credentials.md"
+    title: "Schannel credential requirements"
+    published: null
+    accessed: "2026-12-28"
+    quote: "Schannel protocols require credentials to authenticate servers and optionally, clients."
+  - id: "signatures-setup-3"
+    url: "https://raw.githubusercontent.com/MicrosoftDocs/win32/bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583/desktop-src/Http/add-sslcert.md"
+    title: "Microsoft HTTP Server API certificate binding"
+    published: "2018-05-31"
+    accessed: "2026-12-28"
+    quote: "Adds a new Secure Sockets Layer (SSL) server certificate binding and the corresponding client certificate policies for an IP address and port."
 scopes:
   - id: tls
     label: IIS HTTPS through HTTP.sys and Schannel
@@ -139,6 +173,9 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
+          - signatures-setup-2
+          - signatures-setup-3
     dependency_review:
       key_exchange: partial
       signatures: unreviewed

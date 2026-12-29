@@ -36,15 +36,26 @@ key_exchange:
       quote: This document registers Post-Quantum (PQ) and Post-Quantum/ Traditional (PQ/T) hybrid algorithm identifiers
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: null
   algorithm: "ML-DSA"
-  note: "RFC 9964 adds optional JWS algorithms."
+  note: "RFC 9964 adds optional JWS algorithms. In jose 6.3.1, select the ML-DSA identifier and use a matching signing key on a compatible runtime."
   sources:
     - url: "https://www.iana.org/assignments/jose"
       title: "JSON Object Signing and Encryption (JOSE)"
       published: null
       accessed: "2026-12-03"
       quote: "ML-DSA-44 as described in US NIST FIPS 204 alg Optional"
+    - url: "https://raw.githubusercontent.com/panva/jose/v6.3.1/src/key/generate_key_pair.ts"
+      title: "jose 6.3.1 explicit ML-DSA key generation"
+      published: null
+      accessed: "2026-12-28"
+      quote: "const { publicKey, privateKey } = await jose.generateKeyPair('ML-DSA-44')"
+    - url: "https://raw.githubusercontent.com/panva/jose/v6.3.1/src/lib/jws_algorithms.ts"
+      title: "jose 6.3.1 JWS algorithm registry"
+      published: null
+      accessed: "2026-12-28"
+      quote: "'ML-DSA-44': mldsa(44),\n  'ML-DSA-65': mldsa(65),\n  'ML-DSA-87': mldsa(87),"
 summary: JWS supports optional post-quantum signatures under RFC 9964. JWE key management is separate and requires its own algorithm assessment.
 last_verified: 2026-12-11
 confidence: "primary"
@@ -68,6 +79,18 @@ scope_sources:
     published: null
     accessed: 2026-12-11
     quote: signatures or Message Authentication Codes (MACs) using JSON-based data structures.
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/panva/jose/v6.3.1/src/key/generate_key_pair.ts"
+    title: "jose 6.3.1 explicit ML-DSA key generation"
+    published: null
+    accessed: "2026-12-28"
+    quote: "const { publicKey, privateKey } = await jose.generateKeyPair('ML-DSA-44')"
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/panva/jose/v6.3.1/src/lib/jws_algorithms.ts"
+    title: "jose 6.3.1 JWS algorithm registry"
+    published: null
+    accessed: "2026-12-28"
+    quote: "'ML-DSA-44': mldsa(44),\n  'ML-DSA-65': mldsa(65),\n  'ML-DSA-87': mldsa(87),"
 scopes:
   - id: token-signing
     label: JOSE message signing format
@@ -85,12 +108,14 @@ scopes:
       - role: local
         capability: signatures
         status: pq-opt-in
-        note: RFC 9964 adds optional JWS algorithms.
+        note: "RFC 9964 adds optional JWS algorithms. In jose 6.3.1, select the ML-DSA identifier and use a matching signing key on a compatible runtime."
         basis: primary
         since_version: null
         algorithm: ML-DSA
         source_refs:
           - signatures-1
+          - signatures-setup
+          - signatures-setup-2
       - role: local
         capability: key_exchange
         status: not-applicable

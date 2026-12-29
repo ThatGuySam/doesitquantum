@@ -29,6 +29,7 @@ key_exchange:
   sources: []
 signatures:
   status: pq-opt-in
+  requires: [api-call]
   since_version: null
   algorithm: Winternitz one-time signatures (vault), Ed25519 (native)
   note: "Blueshift’s optional Winternitz vault runs as a mainnet program. Its withdrawal check is separate from the native Ed25519 transaction signature. On December 17, 2026, the Solana Foundation moved its targets for post-quantum asset security and consensus safety to February 2027. Quantumglow remains planned for the end of 2027."
@@ -58,6 +59,16 @@ signatures:
       published: "2026-12-17"
       accessed: "2026-12-28"
       quote: "Solana core developers are now targeting February 2027 for both post-quantum asset security and consensus safety"
+    - url: "https://raw.githubusercontent.com/blueshift-gg/solana-winternitz-vault/beb312c7a62914079d68e7eee2c1a3e44bda7a3d/src/lib.rs"
+      title: "Blueshift Winternitz vault program interface"
+      published: null
+      accessed: "2026-12-28"
+      quote: "VaultInstructions::OpenVault => OpenVault::deserialize(data)?.process(accounts),"
+    - url: "https://raw.githubusercontent.com/blueshift-gg/solana-winternitz-vault/beb312c7a62914079d68e7eee2c1a3e44bda7a3d/Readme.md"
+      title: "Blueshift Winternitz vault initialization"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Initialize a new vault by:\n\n- Generating a new **Winternitz keypair**."
 headline_scope: transaction-signing
 scope_sources:
   - url: "https://raw.githubusercontent.com/solana-foundation/solana-com/7e2bec29e3685396fa4e2f08d56b8bd9e9482a78/apps/docs/content/docs/en/core/transactions/transaction-structure.mdx"
@@ -102,6 +113,18 @@ scope_sources:
     published: "2026-12-17"
     accessed: "2026-12-28"
     quote: "Solana core developers are now targeting February 2027 for both post-quantum asset security and consensus safety"
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/blueshift-gg/solana-winternitz-vault/beb312c7a62914079d68e7eee2c1a3e44bda7a3d/src/lib.rs"
+    title: "Blueshift Winternitz vault program interface"
+    published: null
+    accessed: "2026-12-28"
+    quote: "VaultInstructions::OpenVault => OpenVault::deserialize(data)?.process(accounts),"
+  - id: "signatures-setup-3"
+    url: "https://raw.githubusercontent.com/blueshift-gg/solana-winternitz-vault/beb312c7a62914079d68e7eee2c1a3e44bda7a3d/Readme.md"
+    title: "Blueshift Winternitz vault initialization"
+    published: null
+    accessed: "2026-12-28"
+    quote: "Initialize a new vault by:\n\n- Generating a new **Winternitz keypair**."
 scopes:
   - id: transaction-signing
     label: Solana optional Winternitz vault verification
@@ -130,6 +153,8 @@ scopes:
           - signatures-3
           - signatures-4
           - signatures-setup
+          - signatures-setup-2
+          - signatures-setup-3
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

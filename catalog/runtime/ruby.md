@@ -36,6 +36,7 @@ key_exchange:
       quote: "The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares."
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: null
   algorithm: "ML-DSA"
   note: "inherits from: openssl >= 3.5 on the OpenSSL-backed TLS path with a matching certificate and enabled scheme."
@@ -50,6 +51,16 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,"
+    - url: "https://raw.githubusercontent.com/ruby/openssl/528721abbb74807fe040a656fc1a78ca0f40e201/ext/openssl/ossl_ssl.c"
+      title: "Ruby OpenSSL SSLContext credential API"
+      published: null
+      accessed: "2026-12-28"
+      quote: "ctx.add_certificate(certificate, pkey [, extra_certs]) -> self"
+    - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c"
+      title: "OpenSSL 3.5.0 TLS signature selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Choose an appropriate signature algorithm based on available certificates"
 summary: "Check the Ruby/OpenSSL gem and the loaded SSL library."
 last_verified: "2026-12-09"
 confidence: "primary"

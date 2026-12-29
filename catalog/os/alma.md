@@ -29,6 +29,7 @@ key_exchange:
       quote: group = MLKEM768-X25519 P256-MLKEM768
 signatures:
   status: pq-opt-in
+  requires: [setting]
   since_version: null
   algorithm: ML-DSA
   note: "inherits from: openssl >= 3.5; TLS authentication needs a compatible certificate and policy."
@@ -43,6 +44,16 @@ signatures:
       published: null
       accessed: 2026-12-03
       quote: TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,
+    - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/doc/man3/SSL_CONF_cmd.pod"
+      title: "OpenSSL 3.5.0 Certificate configuration"
+      published: null
+      accessed: "2026-12-28"
+      quote: "B<Certificate>\n\nAttempts to use the file B<value> as the certificate for the appropriate\ncontext."
+    - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c"
+      title: "OpenSSL 3.5.0 TLS signature selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Choose an appropriate signature algorithm based on available certificates"
 summary: AlmaLinux 10.3 enables hybrid TLS key exchange through OpenSSL 3.5 under the DEFAULT policy, with compatible peers. ML-DSA authentication needs certificates and setup. Check each application's library and policy.
 last_verified: 2026-12-09
 confidence: primary

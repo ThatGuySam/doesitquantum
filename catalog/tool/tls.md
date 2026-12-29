@@ -8,9 +8,10 @@ parent: null
 uses_public_key_crypto: yes
 key_exchange:
   status: pq-opt-in
+  requires: [setting]
   since_version: null
   algorithm: X25519MLKEM768
-  note: The peers must select an RFC 10024 group for hybrid exchange.
+  note: "The peers must select a shared RFC 10024 group. OpenSSL 3.5 exposes a Groups setting and includes X25519MLKEM768 by default. Other TLS implementations may differ."
   sources:
     - url: https://www.rfc-editor.org/rfc/rfc9846.txt
       title: IETF RFC 9846
@@ -22,11 +23,17 @@ key_exchange:
       published: null
       accessed: 2026-12-03
       quote: This document defines three hybrid key agreement mechanisms for TLS 1.3
+    - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/doc/man3/SSL_CONF_cmd.pod"
+      title: "OpenSSL 3.5.0 TLS groups setting"
+      published: null
+      accessed: "2026-12-28"
+      quote: "B<Groups>\n\nThis sets the supported groups. For clients, the groups are\nsent using the supported groups extension. For servers, it is used\nto determine which group to use."
 signatures:
   status: pq-opt-in
+  requires: [setting]
   since_version: null
   algorithm: ML-DSA
-  note: Both peers need a compatible signature scheme and credential.
+  note: "The server needs a compatible signing credential and the peer must accept it. Go 1.27.5 supports an ML-DSA key for TLS 1.3 handshake signatures."
   sources:
     - url: https://www.iana.org/assignments/tls-parameters/tls-signaturescheme.csv
       title: www.iana.org/assignments/tls-parameters/tls-signaturescheme.csv
@@ -38,6 +45,16 @@ signatures:
       published: null
       accessed: 2026-12-03
       quote: crypto/tls now supports ML-DSA signatures in TLS 1.3
+    - url: "https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/common.go"
+      title: "Go 1.27.5 TLS signing credential"
+      published: null
+      accessed: "2026-12-28"
+      quote: "This must implement [crypto.Signer] with an RSA, ECDSA, Ed25519\n\t// (TLS 1.2+), or ML-DSA (TLS 1.3) PublicKey."
+    - url: "https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/common.go"
+      title: "Go 1.27.5 TLS server credentials"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Server configurations must set one of Certificates, GetCertificate or\n\t// GetConfigForClient."
 summary: Check the negotiated group and certificate authentication separately.
 last_verified: 2026-12-09
 confidence: primary
@@ -67,6 +84,24 @@ scope_sources:
     accessed: 2026-12-03
     quote: crypto/tls now supports ML-DSA signatures in TLS 1.3
     id: signatures-2
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/doc/man3/SSL_CONF_cmd.pod"
+    title: "OpenSSL 3.5.0 TLS groups setting"
+    published: null
+    accessed: "2026-12-28"
+    quote: "B<Groups>\n\nThis sets the supported groups. For clients, the groups are\nsent using the supported groups extension. For servers, it is used\nto determine which group to use."
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/common.go"
+    title: "Go 1.27.5 TLS signing credential"
+    published: null
+    accessed: "2026-12-28"
+    quote: "This must implement [crypto.Signer] with an RSA, ECDSA, Ed25519\n\t// (TLS 1.2+), or ML-DSA (TLS 1.3) PublicKey."
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/common.go"
+    title: "Go 1.27.5 TLS server credentials"
+    published: null
+    accessed: "2026-12-28"
+    quote: "Server configurations must set one of Certificates, GetCertificate or\n\t// GetConfigForClient."
 scopes:
   - id: tls
     label: TLS 1.3 hybrid-capable handshake
@@ -86,43 +121,49 @@ scopes:
       - role: client
         capability: key_exchange
         status: pq-opt-in
-        note: The peers must select an RFC 10024 group for hybrid exchange.
+        note: "The peers must select a shared RFC 10024 group. OpenSSL 3.5 exposes a Groups setting and includes X25519MLKEM768 by default. Other TLS implementations may differ."
         basis: primary
         since_version: null
         algorithm: X25519MLKEM768
         source_refs:
           - key-exchange-1
           - key-exchange-2
+          - key-exchange-setup
       - role: client
         capability: signatures
         status: pq-opt-in
-        note: Both peers need a compatible signature scheme and credential.
+        note: "The server needs a compatible signing credential and the peer must accept it. Go 1.27.5 supports an ML-DSA key for TLS 1.3 handshake signatures."
         basis: primary
         since_version: null
         algorithm: ML-DSA
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
+          - signatures-setup-2
       - role: server
         capability: key_exchange
         status: pq-opt-in
-        note: The peers must select an RFC 10024 group for hybrid exchange.
+        note: "The peers must select a shared RFC 10024 group. OpenSSL 3.5 exposes a Groups setting and includes X25519MLKEM768 by default. Other TLS implementations may differ."
         basis: primary
         since_version: null
         algorithm: X25519MLKEM768
         source_refs:
           - key-exchange-1
           - key-exchange-2
+          - key-exchange-setup
       - role: server
         capability: signatures
         status: pq-opt-in
-        note: Both peers need a compatible signature scheme and credential.
+        note: "The server needs a compatible signing credential and the peer must accept it. Go 1.27.5 supports an ML-DSA key for TLS 1.3 handshake signatures."
         basis: primary
         since_version: null
         algorithm: ML-DSA
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
+          - signatures-setup-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

@@ -44,6 +44,7 @@ key_exchange:
       quote: Version 10.0_p1-r11
 signatures:
   status: pq-opt-in
+  requires: [setting]
   since_version: null
   algorithm: ML-DSA
   note: "inherits from: openssl >= 3.5; TLS authentication needs a compatible certificate and policy."
@@ -58,6 +59,16 @@ signatures:
       published: null
       accessed: 2026-12-03
       quote: TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,
+    - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/doc/man3/SSL_CONF_cmd.pod"
+      title: "OpenSSL 3.5.0 Certificate configuration"
+      published: null
+      accessed: "2026-12-28"
+      quote: "B<Certificate>\n\nAttempts to use the file B<value> as the certificate for the appropriate\ncontext."
+    - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c"
+      title: "OpenSSL 3.5.0 TLS signature selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Choose an appropriate signature algorithm based on available certificates"
 summary: Alpine 3.22+ packages OpenSSL 3.5 and OpenSSH 10.0+ with upstream hybrid key-exchange defaults. Compatible peers are required. Application settings can override them. ML-DSA TLS authentication needs certificates and setup.
 last_verified: 2026-12-09
 confidence: primary

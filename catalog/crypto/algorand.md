@@ -29,6 +29,7 @@ key_exchange:
   sources: []
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: "algod v5.0.0 (mainnet August 2026)"
   algorithm: "Falcon-1024 (optional accounts), Ed25519 (standard accounts)"
   note: "The v42 consensus upgrade activated native Falcon-1024 accounts alongside Ed25519 accounts. Falcon also signs State Proofs, a separate ledger attestation."
@@ -48,6 +49,16 @@ signatures:
       published: null
       accessed: "2026-12-09"
       quote: "Post-quantum accounts: infrastructure for new signing schemes, including Falcon-512 and hybrid accounts."
+    - url: "https://raw.githubusercontent.com/algorand/go-algorand-sdk/6d0628575ac6be96769212d05a220f968c379bf2/crypto/pqaccount_falcon.go"
+      title: "Algorand Go SDK Falcon-1024 account selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "func GenerateFalcon1024Account() Falcon1024Account {"
+    - url: "https://raw.githubusercontent.com/algorand/go-algorand-sdk/6d0628575ac6be96769212d05a220f968c379bf2/transaction/transactionSigner_falcon_test.go"
+      title: "Algorand Go SDK Falcon transaction signer test"
+      published: null
+      accessed: "2026-12-28"
+      quote: "txSigner := PQAccountTransactionSigner{Signer: pqa.AsSigner()}"
 headline_scope: transaction-signing
 scope_sources:
   - url: https://dev.algorand.co/concepts/accounts/post-quantum/
@@ -74,6 +85,18 @@ scope_sources:
     accessed: 2026-12-10
     quote: 'map[string]string{"http": "ws", "https": "wss"}'
     id: mainnet-transport-2
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/algorand/go-algorand-sdk/6d0628575ac6be96769212d05a220f968c379bf2/crypto/pqaccount_falcon.go"
+    title: "Algorand Go SDK Falcon-1024 account selection"
+    published: null
+    accessed: "2026-12-28"
+    quote: "func GenerateFalcon1024Account() Falcon1024Account {"
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/algorand/go-algorand-sdk/6d0628575ac6be96769212d05a220f968c379bf2/transaction/transactionSigner_falcon_test.go"
+    title: "Algorand Go SDK Falcon transaction signer test"
+    published: null
+    accessed: "2026-12-28"
+    quote: "txSigner := PQAccountTransactionSigner{Signer: pqa.AsSigner()}"
 scopes:
   - id: transaction-signing
     label: Algorand opt-in Falcon account signing
@@ -97,6 +120,8 @@ scopes:
         source_refs:
           - signatures-1
           - signatures-2
+          - signatures-setup
+          - signatures-setup-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

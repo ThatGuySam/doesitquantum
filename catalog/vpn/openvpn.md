@@ -41,6 +41,7 @@ key_exchange:
       quote: "The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares."
 signatures:
   status: "pq-opt-in"
+  requires: [setting]
   since_version: null
   algorithm: "ML-DSA"
   note: "The OpenSSL bundled in the official installers contains ML-DSA, and OpenVPN does not narrow the signature schemes. OpenVPN documents no ML-DSA support. The one OpenVPN-authored trace is a 2025 commit message showing log output with an ML-DSA-65 server certificate. Using it needs ML-DSA certificates on both ends’ trust path, and it was not tested on the shipped builds."
@@ -55,6 +56,16 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,"
+    - url: "https://raw.githubusercontent.com/OpenVPN/openvpn/v2.7.10/doc/man-sections/tls-options.rst"
+      title: "OpenVPN 2.7.10 peer credential configuration"
+      published: null
+      accessed: "2026-12-28"
+      quote: "--cert file|uri\n  Local peer's signed certificate in .pem format or as a URI -- must be\n  signed by a certificate authority whose certificate is in ``--ca file``\n  in the peer configuration."
+    - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c"
+      title: "OpenSSL 3.5.0 TLS signature selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Choose an appropriate signature algorithm based on available certificates"
 summary: "The official OpenVPN Windows installers for 2.7.10 and 2.6.23 bundle OpenSSL 3.6.5 and offer the X25519MLKEM768 hybrid by default. Whether a connection uses it depends on the server. Other builds follow the TLS library they are linked to, and OpenVPN’s manual still lists a classical default."
 last_verified: "2026-12-13"
 confidence: "primary"

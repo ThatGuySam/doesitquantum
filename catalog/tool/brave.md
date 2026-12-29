@@ -36,9 +36,10 @@ key_exchange:
       quote: "Chrome will offer a key share prediction for hybrid ML-KEM"
 signatures:
   status: pq-opt-in
+  requires: [private-pki]
   since_version: null
   algorithm: ML-DSA-44/65/87
-  note: Brave 1.101.63 uses Chromium 159.0.8154.59, whose TLS verifier advertises ML-DSA-44/65/87 without a browser flag. Using PQ server authentication requires an explicitly provisioned compatible ML-DSA server certificate and a chain to a trust anchor the user or administrator has installed; no publicly trusted ML-DSA certificates exist. Classical signatures remain eligible. This covers non-iOS TLS. Brave documents that iOS delegates to Apple’s TLS stack, whose signature status is unverified.
+  note: "Brave 1.101.63 uses Chromium 159.0.8154.59. For HTTPS over TCP outside iOS, the TLS verifier offers ML-DSA-44/65/87 without a browser flag. The server needs an ML-DSA credential and a chain to a privately installed trust anchor. Chromium does not add local trust for QUIC. Classical signatures remain eligible. Brave delegates iOS TLS to Apple, whose signature status is unverified."
   sources:
     - url: https://github.com/brave/brave-browser/wiki/TLS-Policy
       title: Brave TLS policy
@@ -55,7 +56,17 @@ signatures:
       published: null
       accessed: "2026-12-28"
       quote: "static const uint16_t kVerifyPrefs[] = { SSL_SIGN_ML_DSA_44, SSL_SIGN_ML_DSA_65, SSL_SIGN_ML_DSA_87,"
-summary: Brave desktop offers hybrid X25519MLKEM768 key exchange by default since 1.73.89, because Brave uses Chromium’s TLS implementation unmodified and Chromium 131 turns it on for desktop. On iOS the operating system handles TLS. ML-DSA certificates work only with a privately installed trust anchor.
+    - url: "https://raw.githubusercontent.com/googlechrome/chromerootprogram/1c4ec2556c0c61ad654f963fb37f68fe8f14d8b6/content/cqrp/testing.md"
+      title: "Chrome Root Program ML-DSA testing guidance"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Chrome supports ML-DSA in private PKI hierarchies, making it possible to test non-MTC post-quantum X.509 certificates locally or within enterprise environments."
+    - url: "https://raw.githubusercontent.com/chromium/chromium/159.0.8154.59/net/data/ssl/chrome_root_store/faq.md"
+      title: "Chromium 159.0.8154.59 local trust rules"
+      published: null
+      accessed: "2026-12-28"
+      quote: "For TLS connections relying on the Transmission Control Protocol (TCP), the\nChrome Certificate Verifier considers local trust decisions for both adding and\nremoving trust."
+summary: "Brave desktop prefers hybrid key exchange from 1.73.89. For ML-DSA server authentication in 1.101.63, use HTTPS over TCP with a privately trusted chain. iOS uses Apple’s TLS stack."
 last_verified: 2026-12-11
 confidence: "primary"
 headline_scope: outbound-https
@@ -160,4 +171,4 @@ scopes:
     requirements: []
 ---
 
-Brave desktop offers hybrid X25519MLKEM768 key exchange by default since 1.73.89, because Brave uses Chromium’s TLS implementation unmodified and Chromium 131 turns it on for desktop. On iOS the operating system handles TLS. ML-DSA certificates work only with a privately installed trust anchor.
+Brave desktop prefers hybrid key exchange from 1.73.89. For ML-DSA server authentication in 1.101.63, use HTTPS over TCP with a privately trusted chain. iOS uses Apple’s TLS stack.

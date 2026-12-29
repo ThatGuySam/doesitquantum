@@ -36,6 +36,7 @@ key_exchange:
       quote: AL2023.12 or higher
 signatures:
   status: pq-opt-in
+  requires: [setting]
   since_version: "2023.12"
   algorithm: ML-DSA
   note: Enable the PQ policy and provision matching credentials.
@@ -45,6 +46,16 @@ signatures:
       published: null
       accessed: 2026-12-03
       quote: post-quantum digital signatures using the Module-Lattice-Based Digital Signature Standard
+    - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/doc/man3/SSL_CONF_cmd.pod"
+      title: "OpenSSL 3.5.0 Certificate configuration"
+      published: null
+      accessed: "2026-12-28"
+      quote: "B<Certificate>\n\nAttempts to use the file B<value> as the certificate for the appropriate\ncontext."
+    - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c"
+      title: "OpenSSL 3.5.0 TLS signature selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Choose an appropriate signature algorithm based on available certificates"
 summary: The 2023.12.20261021 package snapshot pairs OpenSSL 3.5.8 with OpenSSH 9.9p1.
 last_verified: 2026-12-24
 confidence: primary

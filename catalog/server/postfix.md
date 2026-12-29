@@ -41,6 +41,7 @@ key_exchange:
       quote: "change the tls_eecdh_auto_curves default value"
 signatures:
   status: "pq-opt-in"
+  requires: [setting]
   since_version: null
   algorithm: "ML-DSA"
   note: "inherits from: openssl >= 3.5 on the OpenSSL-backed TLS path with a matching certificate and enabled scheme."
@@ -55,6 +56,21 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,"
+    - url: "https://raw.githubusercontent.com/vdukhovni/postfix/v3.11.8/postfix/proto/postconf.proto"
+      title: "Postfix 3.11.8 outbound SMTP trust settings"
+      published: null
+      accessed: "2026-12-28"
+      quote: "If you also want to verify remote SMTP server certificates issued by\nthese CAs, you can add the CA certificates to the smtp_tls_CAfile"
+    - url: "https://raw.githubusercontent.com/vdukhovni/postfix/v3.11.8/postfix/proto/postconf.proto"
+      title: "Postfix 3.11.8 outbound client certificate chain setting"
+      published: null
+      accessed: "2026-12-28"
+      quote: "%PARAM smtp_tls_chain_files\n\n<p> List of one or more PEM files, each holding one or more private keys\ndirectly followed by a corresponding certificate chain."
+    - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c"
+      title: "OpenSSL 3.5.0 TLS signature selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Choose an appropriate signature algorithm based on available certificates"
 summary: Postfix 3.11 with OpenSSL 3.5+ offers hybrid SMTP TLS. Its client sends the hybrid share only when requested. ML-DSA needs certificates and setup. Check inbound and outbound STARTTLS independently.
 last_verified: "2026-12-09"
 confidence: "primary"

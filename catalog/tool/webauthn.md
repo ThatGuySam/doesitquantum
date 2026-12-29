@@ -36,9 +36,10 @@ key_exchange:
       quote: "can generate an assertion signature for a discoverable credential"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: null
   algorithm: "ML-DSA"
-  note: "Optional COSE ML-DSA algorithms require support in the relying party, client and authenticator; the WebAuthn-specific profile is a draft."
+  note: "A relying party can request a COSE ML-DSA algorithm in pubKeyCredParams at registration. The client and authenticator must also support it. The WebAuthn-specific profile remains a draft."
   sources:
     - url: "https://www.w3.org/TR/webauthn-3/"
       title: "Web Authentication: An API for accessing Public Key Credentials - Level 3"
@@ -55,6 +56,16 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "ML-DSA-44 -48 CBOR Object Signing Algorithm for ML-DSA-44"
+    - url: "https://raw.githubusercontent.com/w3c/webauthn/2769f8cc0573b64b46c466ed3c84b087f59f74d3/index.bs"
+      title: "W3C WebAuthn credential algorithm selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "<dfn>pubKeyCredParams</dfn>\n    ::  This member lists the key types and signature algorithms the [=[RP]=] supports,\n        ordered from most preferred to least preferred."
+    - url: "https://raw.githubusercontent.com/go-webauthn/webauthn/v0.18.2/webauthn/registration_credential_parameters_mldsa.go"
+      title: "Go WebAuthn 0.18.2 ML-DSA policy example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "A Relying Party which does want to enforce one names the ML-DSA identifiers\n// on their own."
 summary: "Inspect the algorithm on the registered credential."
 last_verified: "2026-12-09"
 confidence: "primary"
@@ -90,6 +101,18 @@ scope_sources:
     accessed: '2026-12-03'
     quote: ML-DSA-44 -48 CBOR Object Signing Algorithm for ML-DSA-44
     id: signatures-3
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/w3c/webauthn/2769f8cc0573b64b46c466ed3c84b087f59f74d3/index.bs"
+    title: "W3C WebAuthn credential algorithm selection"
+    published: null
+    accessed: "2026-12-28"
+    quote: "<dfn>pubKeyCredParams</dfn>\n    ::  This member lists the key types and signature algorithms the [=[RP]=] supports,\n        ordered from most preferred to least preferred."
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/go-webauthn/webauthn/v0.18.2/webauthn/registration_credential_parameters_mldsa.go"
+    title: "Go WebAuthn 0.18.2 ML-DSA policy example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "A Relying Party which does want to enforce one names the ML-DSA identifiers\n// on their own."
 scopes:
   - id: webauthn
     label: WebAuthn relying-party assertion
@@ -120,7 +143,7 @@ scopes:
       - role: client
         capability: signatures
         status: pq-opt-in
-        note: Optional COSE ML-DSA algorithms require support in the relying party, client and authenticator; the WebAuthn-specific profile is a draft.
+        note: "A relying party can request a COSE ML-DSA algorithm in pubKeyCredParams at registration. The client and authenticator must also support it. The WebAuthn-specific profile remains a draft."
         basis: primary
         since_version: null
         algorithm: ML-DSA
@@ -128,6 +151,8 @@ scopes:
           - signatures-1
           - signatures-2
           - signatures-3
+          - signatures-setup
+          - signatures-setup-2
       - role: server
         capability: key_exchange
         status: not-applicable
@@ -141,7 +166,7 @@ scopes:
       - role: server
         capability: signatures
         status: pq-opt-in
-        note: Optional COSE ML-DSA algorithms require support in the relying party, client and authenticator; the WebAuthn-specific profile is a draft.
+        note: "A relying party can request a COSE ML-DSA algorithm in pubKeyCredParams at registration. The client and authenticator must also support it. The WebAuthn-specific profile remains a draft."
         basis: primary
         since_version: null
         algorithm: ML-DSA
@@ -149,6 +174,8 @@ scopes:
           - signatures-1
           - signatures-2
           - signatures-3
+          - signatures-setup
+          - signatures-setup-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

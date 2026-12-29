@@ -31,15 +31,21 @@ key_exchange:
       quote: "These extensions do not provide confidentiality."
 signatures:
   status: "pq-opt-in"
+  requires: [setting]
   since_version: null
   algorithm: "ML-DSA-44"
-  note: "IANA algorithm 18 is optional for signers and validators."
+  note: "IANA algorithm 18 is optional for signers and validators. For example, the BIND 9.21.29 tests select MLDSA44 in a zone signing policy."
   sources:
     - url: "https://www.iana.org/assignments/dns-sec-alg-numbers/dns-sec-alg-numbers.txt"
       title: "www.iana.org/assignments/dns-sec-alg-numbers/dns-sec-alg-numbers.txt"
       published: null
       accessed: "2026-12-03"
       quote: "18 ML-DSA-44 MLDSA44 Y * MAY MAY MAY MAY"
+    - url: "https://raw.githubusercontent.com/isc-projects/bind9/v9.21.29/bin/tests/system/mldsa/tests_mldsa.py"
+      title: "ISC BIND 9.21.29 DNSSEC policy example"
+      published: null
+      accessed: "2026-12-28"
+      quote: "dnssec-policy \"mldsa\" { keys { csk lifetime unlimited algorithm MLDSA44; }; };"
 summary: "Verify the zone algorithm and the validating resolver’s support."
 last_verified: "2026-12-09"
 confidence: "primary"
@@ -57,6 +63,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: 18 ML-DSA-44 MLDSA44 Y * MAY MAY MAY MAY
     id: signatures-1
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/isc-projects/bind9/v9.21.29/bin/tests/system/mldsa/tests_mldsa.py"
+    title: "ISC BIND 9.21.29 DNSSEC policy example"
+    published: null
+    accessed: "2026-12-28"
+    quote: "dnssec-policy \"mldsa\" { keys { csk lifetime unlimited algorithm MLDSA44; }; };"
 scopes:
   - id: dnssec
     label: DNSSEC zone signing and validation
@@ -82,12 +94,13 @@ scopes:
       - role: local
         capability: signatures
         status: pq-opt-in
-        note: IANA algorithm 18 is optional for signers and validators.
+        note: "IANA algorithm 18 is optional for signers and validators. For example, the BIND 9.21.29 tests select MLDSA44 in a zone signing policy."
         basis: primary
         since_version: null
         algorithm: ML-DSA-44
         source_refs:
           - signatures-1
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

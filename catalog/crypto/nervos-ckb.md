@@ -29,6 +29,7 @@ key_exchange:
   sources: []
 signatures:
   status: "pq-opt-in"
+  requires: [setting]
   since_version: null
   algorithm: "SPHINCS+ (optional lock script)"
   note: "The project lists the SPHINCS+ spending path as live on mainnet. The spending condition is selected by the lock script for each cell."
@@ -38,6 +39,11 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "In 2025, the CKB team started deploying the SPHINCS+ Lock Script on the CKB mainnet."
+    - url: "https://raw.githubusercontent.com/nervosnetwork/docs.nervos.org/91c4b429f439a83ab98181d8013b5da8989bc0e6/website/docs/ckb-features/quantum-resistance.md"
+      title: "Nervos CKB SPHINCS+ lock script selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Users create new addresses reference the new Script's `code_hash`."
 headline_scope: transaction-signing
 scope_sources:
   - url: https://docs.nervos.org/docs/ckb-features/native-quantum-resistance
@@ -46,6 +52,12 @@ scope_sources:
     accessed: '2026-12-03'
     quote: In 2025, the CKB team started deploying the SPHINCS+ Lock Script on the CKB mainnet.
     id: signatures-1
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/nervosnetwork/docs.nervos.org/91c4b429f439a83ab98181d8013b5da8989bc0e6/website/docs/ckb-features/quantum-resistance.md"
+    title: "Nervos CKB SPHINCS+ lock script selection"
+    published: null
+    accessed: "2026-12-28"
+    quote: "Users create new addresses reference the new Script's `code_hash`."
 scopes:
   - id: transaction-signing
     label: Nervos CKB SPHINCS+ lock-script verification
@@ -67,6 +79,7 @@ scopes:
         algorithm: SPHINCS+ (optional lock script)
         source_refs:
           - signatures-1
+          - signatures-setup
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

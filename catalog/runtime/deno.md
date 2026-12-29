@@ -46,6 +46,7 @@ key_exchange:
       quote: ClientConfig::builder().with_root_certificates(root_cert_store.clone());
 signatures:
   status: pq-opt-in
+  requires: [setting]
   since_version: 2.9.9
   algorithm: ML-DSA-44/65/87
   note: Deno installs AWS-LC at startup. Its built-in TLS client uses the rustls AWS-LC verifier with ML-DSA-44/65/87. Using ML-DSA requires a compatible server credential and a chain trusted by the client. This covers the built-in TLS client, with web fetch and custom providers outside scope.
@@ -70,6 +71,11 @@ signatures:
       published: null
       accessed: 2026-12-11
       quote: ClientConfig::builder().with_root_certificates(root_cert_store.clone());
+    - url: "https://raw.githubusercontent.com/denoland/deno/v2.9.9/cli/tsc/dts/lib.deno_net.d.ts"
+      title: "Deno 2.9.9 connectTls additional trust roots"
+      published: null
+      accessed: "2026-12-28"
+      quote: "const conn2 = await Deno.connectTls({ caCerts: [caCert], hostname: \"192.0.2.1\", port: 80 });"
 summary: Deno 2.9.9’s built-in TLS client prefers X25519MLKEM768 by default with compatible servers. ML-DSA verification needs a trusted certificate chain. Web fetch and custom providers are separate.
 last_verified: 2026-12-11
 confidence: "primary"
@@ -159,6 +165,12 @@ scope_sources:
     published: null
     accessed: 2026-12-11
     quote: ClientConfig::builder().with_root_certificates(root_cert_store.clone());
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/denoland/deno/v2.9.9/cli/tsc/dts/lib.deno_net.d.ts"
+    title: "Deno 2.9.9 connectTls additional trust roots"
+    published: null
+    accessed: "2026-12-28"
+    quote: "const conn2 = await Deno.connectTls({ caCerts: [caCert], hostname: \"192.0.2.1\", port: 80 });"
 scopes:
   - id: tls
     label: Deno rustls-backed TLS
@@ -217,6 +229,7 @@ scopes:
           - search-signatures-2
           - search-signatures-3
           - search-signatures-4
+          - signatures-setup
     dependency_review:
       key_exchange: partial
       signatures: unreviewed

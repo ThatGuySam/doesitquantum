@@ -33,6 +33,7 @@ key_exchange:
       quote: "the PQC groups are not enabled by default, so you must set them up."
 signatures:
   status: "pq-opt-in"
+  requires: [setting]
   since_version: "October 2026 Windows security update"
   algorithm: "ML-DSA"
   note: "Microsoft documents ML-DSA certificate authentication in Windows 11 24H2 and later and Windows Server 2025 with the October 2026 security update. The client or server must use Schannel and have the appropriate certificate and peer support."
@@ -42,6 +43,16 @@ signatures:
       published: "2026-11-17"
       accessed: "2026-12-03"
       quote: "With the October 2026 security update, Windows expands that foundation with pure post-quantum key exchange and authentication."
+    - url: "https://raw.githubusercontent.com/MicrosoftDocs/windowsserverdocs/766062c97d25b51ec8961b5ddae27ddef76bd827/WindowsServerDocs/identity/ad-cs/ml-dsa-overview.md"
+      title: "Microsoft AD CS TLS certificate configuration"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Configure Web Server, User, and Computer templates to issue ML-DSA certificates that authenticate servers and clients by using post-quantum signatures."
+    - url: "https://raw.githubusercontent.com/MicrosoftDocs/win32/bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583/desktop-src/SecAuthN/schannel-credentials.md"
+      title: "Schannel credential requirements"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Schannel protocols require credentials to authenticate servers and optionally, clients."
 summary: "On updated Windows enable a supported hybrid group in Schannel and confirm the SDK uses that TLS provider."
 last_verified: "2026-12-09"
 confidence: "primary"

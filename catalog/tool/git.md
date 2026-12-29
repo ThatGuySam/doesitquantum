@@ -20,6 +20,7 @@ parent: null
 uses_public_key_crypto: "indirect"
 key_exchange:
   status: pq-opt-in
+  requires: [setting]
   since_version: null
   algorithm: X25519MLKEM768 (OpenSSL backend)
   note: Git HTTPS can use a libcurl build backed by OpenSSL 3.5 or newer. A build providing that backend, or selection via http.sslBackend where libcurl supports switching, enables OpenSSL’s default X25519MLKEM768 key share with a compatible TLS 1.3 server. Other distributions and SSH remotes have separate defaults.
@@ -34,8 +35,14 @@ key_exchange:
       published: null
       accessed: 2026-12-11
       quote: The DEFAULT list selects X25519MLKEM768 as one of the predicted keyshares.
+    - url: "https://raw.githubusercontent.com/git/git/v2.56.1/Documentation/config/http.adoc"
+      title: "Git 2.56.1 HTTPS TLS provider selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "http.sslBackend::\n\tName of the SSL backend to use (e.g. \"openssl\" or \"schannel\").\n\tThis option is ignored if cURL lacks support for choosing the SSL\n\tbackend at runtime."
 signatures:
   status: pq-opt-in
+  requires: [setting]
   since_version: null
   algorithm: ML-DSA (OpenSSL backend)
   note: Git HTTPS can use OpenSSL 3.5 or newer through a compatible libcurl build. ML-DSA TLS server authentication requires that backend and a compatible server certificate chain trusted by Git’s TLS client. Git commit signatures and SSH remotes use different configuration.
@@ -50,6 +57,16 @@ signatures:
       published: null
       accessed: 2026-12-11
       quote: TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,
+    - url: "https://raw.githubusercontent.com/git/git/v2.56.1/Documentation/config/http.adoc"
+      title: "Git 2.56.1 HTTPS TLS provider selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "http.sslBackend::\n\tName of the SSL backend to use (e.g. \"openssl\" or \"schannel\").\n\tThis option is ignored if cURL lacks support for choosing the SSL\n\tbackend at runtime."
+    - url: "https://raw.githubusercontent.com/git/git/v2.56.1/Documentation/config/http.adoc"
+      title: "Git 2.56.1 HTTPS CA configuration"
+      published: null
+      accessed: "2026-12-28"
+      quote: "http.sslCAInfo::\n\tFile containing the certificates to verify the peer with when\n\tfetching or pushing over HTTPS."
 summary: Git over HTTPS can negotiate hybrid key exchange and verify ML-DSA certificates through libcurl with OpenSSL 3.5+ and a compatible server. SSH and commit signing are separate.
 last_verified: 2026-12-11
 confidence: "primary"
@@ -85,6 +102,24 @@ scope_sources:
     published: null
     accessed: 2026-12-11
     quote: TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,
+  - id: "key-exchange-setup"
+    url: "https://raw.githubusercontent.com/git/git/v2.56.1/Documentation/config/http.adoc"
+    title: "Git 2.56.1 HTTPS TLS provider selection"
+    published: null
+    accessed: "2026-12-28"
+    quote: "http.sslBackend::\n\tName of the SSL backend to use (e.g. \"openssl\" or \"schannel\").\n\tThis option is ignored if cURL lacks support for choosing the SSL\n\tbackend at runtime."
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/git/git/v2.56.1/Documentation/config/http.adoc"
+    title: "Git 2.56.1 HTTPS TLS provider selection"
+    published: null
+    accessed: "2026-12-28"
+    quote: "http.sslBackend::\n\tName of the SSL backend to use (e.g. \"openssl\" or \"schannel\").\n\tThis option is ignored if cURL lacks support for choosing the SSL\n\tbackend at runtime."
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/git/git/v2.56.1/Documentation/config/http.adoc"
+    title: "Git 2.56.1 HTTPS CA configuration"
+    published: null
+    accessed: "2026-12-28"
+    quote: "http.sslCAInfo::\n\tFile containing the certificates to verify the peer with when\n\tfetching or pushing over HTTPS."
 scopes:
   - id: tls
     label: Git outbound HTTPS
@@ -148,6 +183,7 @@ scopes:
         source_refs:
           - search-key-exchange-1
           - search-key-exchange-2
+          - key-exchange-setup
       - role: client
         capability: signatures
         status: pq-opt-in
@@ -158,6 +194,8 @@ scopes:
         source_refs:
           - search-signatures-1
           - search-signatures-2
+          - signatures-setup
+          - signatures-setup-2
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed

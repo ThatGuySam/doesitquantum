@@ -66,6 +66,7 @@ key_exchange:
       quote: "openssl-3.5.7"
 signatures:
   status: "pq-opt-in"
+  requires: [api-call]
   since_version: null
   algorithm: "ML-DSA"
   note: "inherits from: openssl >= 3.5 on the OpenSSL-backed TLS path with a matching certificate and enabled scheme."
@@ -80,6 +81,16 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,"
+    - url: "https://raw.githubusercontent.com/python/cpython/v3.15.3/Doc/library/ssl.rst"
+      title: "CPython 3.15.3 SSLContext credential API"
+      published: null
+      accessed: "2026-12-28"
+      quote: "SSLContext.load_cert_chain(certfile, keyfile=None, password=None)\n\n   Load a private key and the corresponding certificate."
+    - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c"
+      title: "OpenSSL 3.5.0 TLS signature selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Choose an appropriate signature algorithm based on available certificates"
 summary: "Read ssl.OPENSSL_VERSION in the exact Python interpreter serving the connection."
 last_verified: "2026-12-09"
 confidence: "primary"

@@ -46,6 +46,7 @@ key_exchange:
       quote: "PHP 7.1-8.0 requires OpenSSL >= 1.0.1, < 3.0."
 signatures:
   status: "pq-opt-in"
+  requires: [setting]
   since_version: null
   algorithm: "ML-DSA"
   note: "inherits from: openssl >= 3.5 on the OpenSSL-backed TLS path with a matching certificate and enabled scheme."
@@ -60,6 +61,16 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "TLSEXT_SIGALG_mldsa65, TLSEXT_SIGALG_mldsa87, TLSEXT_SIGALG_mldsa44,"
+    - url: "https://raw.githubusercontent.com/php/doc-en/176b4d9995f9448d66d521fb18f9c11ab83361ed/language/context/ssl.xml"
+      title: "PHP SSL stream context local certificate and key"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Path to local private key file on filesystem in case of separate\n      files for certificate (<literal>local_cert</literal>) and private key."
+    - url: "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/ssl/t1_lib.c"
+      title: "OpenSSL 3.5.0 TLS signature selection"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Choose an appropriate signature algorithm based on available certificates"
 summary: "Check the OpenSSL library reported by the PHP installation serving the application."
 last_verified: "2026-12-09"
 confidence: "primary"
