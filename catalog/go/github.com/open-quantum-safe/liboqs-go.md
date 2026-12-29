@@ -20,49 +20,51 @@ vendor: "open-quantum-safe"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "pq-opt-in"
-  requires: [api-call]
+  status: pq-opt-in
+  requires:
+    - api-call
   since_version: null
-  algorithm: "ML-KEM"
-  note: "Select the KEM via the Go wrapper and a liboqs build with final FIPS 203 support."
+  algorithm: ML-KEM
+  note: Select the KEM via the Go wrapper and a liboqs build with final FIPS 203 support.
   sources:
-    - url: "https://github.com/open-quantum-safe/liboqs/releases/tag/0.11.0"
-      title: "open-quantum-safe/liboqs 0.11.0 release notes"
-      published: "2024-09-27"
-      accessed: "2026-12-03"
-      quote: "This release updates ML-KEM implementations to their"
-    - url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/kem/kem.go"
-      title: "liboqs-go ML-KEM example"
+    - url: https://github.com/open-quantum-safe/liboqs/releases/tag/0.11.0
+      title: open-quantum-safe/liboqs 0.11.0 release notes
+      published: 2024-09-27
+      accessed: 2026-12-29
+      quote: This release updates ML-KEM implementations to their final FIPS 203 versions.
+    - url: https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/kem/kem.go
+      title: liboqs-go ML-KEM example
       published: null
-      accessed: "2026-12-28"
-      quote: "if err := client.Init(kemName, nil); err != nil {"
-    - url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/kem/kem.go"
-      title: "liboqs-go selected KEM"
+      accessed: 2026-12-28
+      quote: if err := client.Init(kemName, nil); err != nil {
+    - url: https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/kem/kem.go
+      title: liboqs-go selected KEM
       published: null
-      accessed: "2026-12-28"
-      quote: "kemName := \"ML-KEM-512\""
+      accessed: 2026-12-28
+      quote: kemName := "ML-KEM-512"
 signatures:
-  status: "pq-opt-in"
-  requires: [api-call]
+  status: pq-opt-in
+  requires:
+    - api-call
   since_version: null
-  algorithm: "ML-DSA"
-  note: "Select the signature algorithm via the Go wrapper and liboqs 0.12.0 or later."
+  algorithm: ML-DSA
+  note: Select the signature algorithm via the Go wrapper and liboqs 0.12.0 or later.
   sources:
-    - url: "https://github.com/open-quantum-safe/liboqs/releases/tag/0.12.0"
-      title: "open-quantum-safe/liboqs 0.12.0 release notes"
-      published: "2024-12-10"
-      accessed: "2026-12-03"
-      quote: "This release updates the ML-DSA implementation to the"
-    - url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/sig/sig.go"
-      title: "liboqs-go ML-DSA example"
+    - url: https://github.com/open-quantum-safe/liboqs/releases/tag/0.12.0
+      title: open-quantum-safe/liboqs 0.12.0 release notes
+      published: 2024-12-10
+      accessed: 2026-12-29
+      quote: This release updates the ML-DSA implementation to the final FIPS 204 version.
+    - url: https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/sig/sig.go
+      title: liboqs-go ML-DSA example
       published: null
-      accessed: "2026-12-28"
-      quote: "if err := signer.Init(sigName, nil); err != nil {"
-    - url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/sig/sig.go"
-      title: "liboqs-go selected signature scheme"
+      accessed: 2026-12-28
+      quote: if err := signer.Init(sigName, nil); err != nil {
+    - url: https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/sig/sig.go
+      title: liboqs-go selected signature scheme
       published: null
-      accessed: "2026-12-28"
-      quote: "sigName := \"ML-DSA-44\""
+      accessed: 2026-12-28
+      quote: sigName := "ML-DSA-44"
 summary: "Select an enabled KEM or signature scheme by name. Check the linked liboqs version for the final ML-KEM and ML-DSA algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
@@ -70,40 +72,40 @@ headline_scope: primitive-api
 scope_sources:
   - url: https://github.com/open-quantum-safe/liboqs/releases/tag/0.11.0
     title: open-quantum-safe/liboqs 0.11.0 release notes
-    published: '2024-09-27'
-    accessed: '2026-12-03'
-    quote: This release updates ML-KEM implementations to their
+    published: 2024-09-27
+    accessed: 2026-12-29
+    quote: This release updates ML-KEM implementations to their final FIPS 203 versions.
     id: key-exchange-1
   - url: https://github.com/open-quantum-safe/liboqs/releases/tag/0.12.0
     title: open-quantum-safe/liboqs 0.12.0 release notes
-    published: '2024-12-10'
-    accessed: '2026-12-03'
-    quote: This release updates the ML-DSA implementation to the
+    published: 2024-12-10
+    accessed: 2026-12-29
+    quote: This release updates the ML-DSA implementation to the final FIPS 204 version.
     id: signatures-1
-  - id: "key-exchange-setup"
-    url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/kem/kem.go"
-    title: "liboqs-go ML-KEM example"
+  - id: key-exchange-setup
+    url: https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/kem/kem.go
+    title: liboqs-go ML-KEM example
     published: null
-    accessed: "2026-12-28"
-    quote: "if err := client.Init(kemName, nil); err != nil {"
-  - id: "signatures-setup"
-    url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/sig/sig.go"
-    title: "liboqs-go ML-DSA example"
+    accessed: 2026-12-28
+    quote: if err := client.Init(kemName, nil); err != nil {
+  - id: signatures-setup
+    url: https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/sig/sig.go
+    title: liboqs-go ML-DSA example
     published: null
-    accessed: "2026-12-28"
-    quote: "if err := signer.Init(sigName, nil); err != nil {"
-  - id: "key-exchange-setup-2"
-    url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/kem/kem.go"
-    title: "liboqs-go selected KEM"
+    accessed: 2026-12-28
+    quote: if err := signer.Init(sigName, nil); err != nil {
+  - id: key-exchange-setup-2
+    url: https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/kem/kem.go
+    title: liboqs-go selected KEM
     published: null
-    accessed: "2026-12-28"
-    quote: "kemName := \"ML-KEM-512\""
-  - id: "signatures-setup-2"
-    url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/sig/sig.go"
-    title: "liboqs-go selected signature scheme"
+    accessed: 2026-12-28
+    quote: kemName := "ML-KEM-512"
+  - id: signatures-setup-2
+    url: https://raw.githubusercontent.com/open-quantum-safe/liboqs-go/v0.17.0/examples/sig/sig.go
+    title: liboqs-go selected signature scheme
     published: null
-    accessed: "2026-12-28"
-    quote: "sigName := \"ML-DSA-44\""
+    accessed: 2026-12-28
+    quote: sigName := "ML-DSA-44"
 scopes:
   - id: primitive-api
     label: Go native liboqs wrapper

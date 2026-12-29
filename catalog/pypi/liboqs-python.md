@@ -20,49 +20,51 @@ vendor: "open-quantum-safe"
 parent: null
 uses_public_key_crypto: "yes"
 key_exchange:
-  status: "pq-opt-in"
-  requires: [api-call]
+  status: pq-opt-in
+  requires:
+    - api-call
   since_version: null
-  algorithm: "ML-KEM"
-  note: "Select an enabled KEM from the loaded liboqs 0.11.0 or later for final ML-KEM."
+  algorithm: ML-KEM
+  note: Select an enabled KEM from the loaded liboqs 0.11.0 or later for final ML-KEM.
   sources:
-    - url: "https://github.com/open-quantum-safe/liboqs/releases/tag/0.11.0"
-      title: "open-quantum-safe/liboqs 0.11.0 release notes"
-      published: "2024-09-27"
-      accessed: "2026-12-03"
-      quote: "This release updates ML-KEM implementations to their"
-    - url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/kem.py"
-      title: "Python liboqs ML-KEM example"
+    - url: https://github.com/open-quantum-safe/liboqs/releases/tag/0.11.0
+      title: open-quantum-safe/liboqs 0.11.0 release notes
+      published: 2024-09-27
+      accessed: 2026-12-29
+      quote: This release updates ML-KEM implementations to their final FIPS 203 versions.
+    - url: https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/kem.py
+      title: Python liboqs ML-KEM example
       published: null
-      accessed: "2026-12-28"
+      accessed: 2026-12-28
       quote: "with oqs.KeyEncapsulation(kemalg) as client:"
-    - url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/kem.py"
-      title: "Python liboqs parameter selection"
+    - url: https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/kem.py
+      title: Python liboqs parameter selection
       published: null
-      accessed: "2026-12-28"
-      quote: "kemalg = \"ML-KEM-512\""
+      accessed: 2026-12-28
+      quote: kemalg = "ML-KEM-512"
 signatures:
-  status: "pq-opt-in"
-  requires: [api-call]
+  status: pq-opt-in
+  requires:
+    - api-call
   since_version: null
-  algorithm: "ML-DSA"
-  note: "Select an enabled algorithm from liboqs 0.12.0 or later for final ML-DSA."
+  algorithm: ML-DSA
+  note: Select an enabled algorithm from liboqs 0.12.0 or later for final ML-DSA.
   sources:
-    - url: "https://github.com/open-quantum-safe/liboqs/releases/tag/0.12.0"
-      title: "open-quantum-safe/liboqs 0.12.0 release notes"
-      published: "2024-12-10"
-      accessed: "2026-12-03"
-      quote: "This release updates the ML-DSA implementation to the"
-    - url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/sig.py"
-      title: "Python liboqs ML-DSA example"
+    - url: https://github.com/open-quantum-safe/liboqs/releases/tag/0.12.0
+      title: open-quantum-safe/liboqs 0.12.0 release notes
+      published: 2024-12-10
+      accessed: 2026-12-29
+      quote: This release updates the ML-DSA implementation to the final FIPS 204 version.
+    - url: https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/sig.py
+      title: Python liboqs ML-DSA example
       published: null
-      accessed: "2026-12-28"
+      accessed: 2026-12-28
       quote: "with oqs.Signature(sigalg) as signer, oqs.Signature(sigalg) as verifier:"
-    - url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/sig.py"
-      title: "Python liboqs signing algorithm selection"
+    - url: https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/sig.py
+      title: Python liboqs signing algorithm selection
       published: null
-      accessed: "2026-12-28"
-      quote: "sigalg = \"ML-DSA-44\""
+      accessed: 2026-12-28
+      quote: sigalg = "ML-DSA-44"
 summary: "Select an algorithm enabled by the loaded liboqs library. Check its version for final ML-KEM and ML-DSA support."
 last_verified: "2026-12-03"
 confidence: "primary"
@@ -70,40 +72,40 @@ headline_scope: primitive-api
 scope_sources:
   - url: https://github.com/open-quantum-safe/liboqs/releases/tag/0.11.0
     title: open-quantum-safe/liboqs 0.11.0 release notes
-    published: '2024-09-27'
-    accessed: '2026-12-03'
-    quote: This release updates ML-KEM implementations to their
+    published: 2024-09-27
+    accessed: 2026-12-29
+    quote: This release updates ML-KEM implementations to their final FIPS 203 versions.
     id: key-exchange-1
   - url: https://github.com/open-quantum-safe/liboqs/releases/tag/0.12.0
     title: open-quantum-safe/liboqs 0.12.0 release notes
-    published: '2024-12-10'
-    accessed: '2026-12-03'
-    quote: This release updates the ML-DSA implementation to the
+    published: 2024-12-10
+    accessed: 2026-12-29
+    quote: This release updates the ML-DSA implementation to the final FIPS 204 version.
     id: signatures-1
-  - id: "key-exchange-setup"
-    url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/kem.py"
-    title: "Python liboqs ML-KEM example"
+  - id: key-exchange-setup
+    url: https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/kem.py
+    title: Python liboqs ML-KEM example
     published: null
-    accessed: "2026-12-28"
+    accessed: 2026-12-28
     quote: "with oqs.KeyEncapsulation(kemalg) as client:"
-  - id: "key-exchange-setup-2"
-    url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/kem.py"
-    title: "Python liboqs parameter selection"
+  - id: key-exchange-setup-2
+    url: https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/kem.py
+    title: Python liboqs parameter selection
     published: null
-    accessed: "2026-12-28"
-    quote: "kemalg = \"ML-KEM-512\""
-  - id: "signatures-setup"
-    url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/sig.py"
-    title: "Python liboqs ML-DSA example"
+    accessed: 2026-12-28
+    quote: kemalg = "ML-KEM-512"
+  - id: signatures-setup
+    url: https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/sig.py
+    title: Python liboqs ML-DSA example
     published: null
-    accessed: "2026-12-28"
+    accessed: 2026-12-28
     quote: "with oqs.Signature(sigalg) as signer, oqs.Signature(sigalg) as verifier:"
-  - id: "signatures-setup-2"
-    url: "https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/sig.py"
-    title: "Python liboqs signing algorithm selection"
+  - id: signatures-setup-2
+    url: https://raw.githubusercontent.com/open-quantum-safe/liboqs-python/0.17.0/examples/sig.py
+    title: Python liboqs signing algorithm selection
     published: null
-    accessed: "2026-12-28"
-    quote: "sigalg = \"ML-DSA-44\""
+    accessed: 2026-12-28
+    quote: sigalg = "ML-DSA-44"
 scopes:
   - id: primitive-api
     label: Python liboqs KEM and signature wrapper

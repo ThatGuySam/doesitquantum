@@ -43,10 +43,10 @@ upstream_url: https://apps.microsoft.com/detail/9NQ7512CXL7T?hl=en-US&gl=US
 priority: high
 scope_sources:
   - id: trace-provider-1
-    url: https://github.com/python/pymanager/releases
-    title: Python Install Manager WinHTTP fallback
-    published: null
-    accessed: 2026-12-10
+    url: https://github.com/python/pymanager/releases/tag/26.2b1
+    title: Python Install Manager 26.2b1 release notes on the WinHTTP fallback
+    published: 2026-04-15
+    accessed: 2026-12-29
     quote: Allow fallback to WinHTTP if BITS reports 'no internet'
 scopes:
   - id: catalog-assessment
