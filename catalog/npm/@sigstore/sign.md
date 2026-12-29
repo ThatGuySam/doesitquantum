@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Every `BundleBuilder` must be instantiated with a `Signer` implementation."
-summary: "The caller chooses the signing implementation and its algorithm."
+summary: Sigstore’s built-in FulcioSigner uses ECDSA P-256 for artifacts when the caller omits keyHolder. A custom signer can use another algorithm.
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: code-signing
@@ -64,6 +64,36 @@ scope_sources:
     published: null
     accessed: 2026-12-10
     quote: make-fetch-happen
+  - id: fulcio-ephemeral-1
+    url: https://raw.githubusercontent.com/sigstore/sigstore-js/93deb34e287a2b91a25bc319465995a704618120/packages/sign/src/signer/fulcio/index.ts
+    title: Sigstore 5.1.3 FulcioSigner
+    published: null
+    accessed: '2026-12-29'
+    quote: this.keyHolder = options.keyHolder || new EphemeralSigner();
+  - id: fulcio-ephemeral-2
+    url: https://raw.githubusercontent.com/sigstore/sigstore-js/93deb34e287a2b91a25bc319465995a704618120/packages/sign/src/signer/fulcio/index.ts
+    title: Sigstore 5.1.3 FulcioSigner
+    published: null
+    accessed: '2026-12-29'
+    quote: "// Generate artifact signature\n    const signature = await this.keyHolder.sign(data);"
+  - id: fulcio-ephemeral-3
+    url: https://raw.githubusercontent.com/sigstore/sigstore-js/93deb34e287a2b91a25bc319465995a704618120/packages/sign/src/signer/fulcio/ephemeral.ts
+    title: Sigstore 5.1.3 ephemeral EC signer
+    published: null
+    accessed: '2026-12-29'
+    quote: "const EC_KEYPAIR_TYPE = 'ec';\nconst P256_CURVE = 'P-256';"
+  - id: fulcio-ephemeral-4
+    url: https://raw.githubusercontent.com/sigstore/sigstore-js/93deb34e287a2b91a25bc319465995a704618120/packages/sign/src/signer/fulcio/ephemeral.ts
+    title: Sigstore 5.1.3 ephemeral EC signer
+    published: null
+    accessed: '2026-12-29'
+    quote: "this.keypair = generateKeyPairSync(EC_KEYPAIR_TYPE, {\n      namedCurve: P256_CURVE,"
+  - id: fulcio-ephemeral-5
+    url: https://raw.githubusercontent.com/sigstore/sigstore-js/93deb34e287a2b91a25bc319465995a704618120/packages/sign/src/signer/fulcio/ephemeral.ts
+    title: Sigstore 5.1.3 ephemeral EC signer
+    published: null
+    accessed: '2026-12-29'
+    quote: const signature = sign('sha256', data, this.keypair.privateKey);
 scopes:
   - id: code-signing
     label: Sigstore artifact signing
@@ -124,6 +154,35 @@ scopes:
         evaluation:
           status: unresolved
           note: The effective algorithm depends on the installed provider, its settings and the configured operation.
+  - id: fulcio-ephemeral
+    label: Fulcio artifact signing with the built-in ephemeral key
+    operation: code-signing
+    plane: update
+    roles:
+      - local
+    role_coverage: complete
+    applies_when: The caller uses FulcioSigner without supplying a keyHolder in @sigstore/sign 5.1.3.
+    role_source_refs:
+      - fulcio-ephemeral-1
+      - fulcio-ephemeral-2
+    claims:
+      - role: local
+        capability: signatures
+        status: not-pq
+        basis: primary
+        algorithm: ECDSA P-256
+        since_version: null
+        note: FulcioSigner signs the artifact with a P-256 EC key and SHA-256. A custom key holder or a different signer can use a different algorithm.
+        source_refs:
+          - fulcio-ephemeral-1
+          - fulcio-ephemeral-2
+          - fulcio-ephemeral-3
+          - fulcio-ephemeral-4
+          - fulcio-ephemeral-5
+    dependency_review:
+      key_exchange: unreviewed
+      signatures: unreviewed
+    requirements: []
 dependencies:
   - target: npm/@gar/promise-retry
     constraint: ^1.0.2
@@ -157,4 +216,4 @@ dependencies:
     basis: declared
 ---
 
-The caller chooses the signing implementation and its algorithm.
+Sigstore’s built-in FulcioSigner uses ECDSA P-256 for artifacts when the caller omits keyHolder. A custom signer can use another algorithm.

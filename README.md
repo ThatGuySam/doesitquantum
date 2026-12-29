@@ -21,6 +21,8 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-29 | [AWS SDK multi-region request signer](catalog/npm/%40aws-sdk/signature-v4-multi-region.md) | Key exchange | ❓ → ➖ | The multi-region presigner returns the request for the caller to send. The reviewed Node.js all-reg… |
+| 2026-12-29 | [AWS SDK CRT request signer](catalog/npm/%40aws-sdk/signature-v4-crt.md) | Key exchange | ❓ → ➖ | CrtSignerV4 returns a signed request to the application. Selecting SigV4a uses ECDSA P-256. The def… |
 | 2026-12-29 | [Go standard HTTP transport](catalog/go/net/http.md) | Signatures | ❓ → 🔶 | Go 1.27 supports ML-DSA handshake signatures in TLS 1.3 with a compatible server certificate, key a… |
 | 2026-12-29 | [Go standard HTTP transport](catalog/go/net/http.md) | Key exchange | ❓ → ✅ | Go 1.27.5 offers X25519MLKEM768 on default HTTPS connections. The server selects the group. |
 | 2026-12-29 | [dnspython](catalog/pypi/dnspython.md) | Key exchange | ❓ → 🔶 | dnspython can use hybrid key exchange for DNS over TLS with a configured Python SSL context. The op… |
@@ -34,8 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-13 | [Chromium browser networking](catalog/tool/chromium.md) | Key exchange | ❓ → ✅ | Chromium&#39;s pinned source lists X25519MLKEM768 first in its default TLS groups; the ML-KEM group is … |
 | 2026-12-12 | [Secria VPN](catalog/vpn/secria-vpn.md) | Signatures | ❓ → ➖ | Signatures: unknown to not-applicable. The current Secria technical whitepaper specifies a WireGuar… |
 | 2026-12-12 | [IVPN &#40;WireGuard&#41;](catalog/vpn/ivpn.md) | Signatures | ❓ → ➖ | Signatures: unknown to not-applicable. IVPN documents WireGuard with an additional KEM-derived pres… |
-| 2026-12-12 | [IPsec / IKEv2](catalog/vpn/ikev2.md) | Signatures | ❓ → 🔶 | Signatures: unknown to pq-opt-in. strongSwan 6.2.0 ships ML-DSA IKEv2 authentication and composite … |
-| 2026-12-12 | [GNU Wget](catalog/tool/wget.md) | Signatures | ❓ → 🔶 | Signatures: unknown to pq-opt-in. Wget can authenticate an ML-DSA TLS endpoint with its OpenSSL 3.5… |
 
 <!-- END GENERATED: recent -->
 
