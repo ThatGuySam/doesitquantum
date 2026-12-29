@@ -43,7 +43,7 @@ signatures:
   status: "pq-opt-in"
   since_version: "10.4 (experimental); 10.6 (stable)"
   algorithm: "ssh-mldsa44-ed25519"
-  note: "10.4 required explicit algorithm configuration; 10.6 enables the renamed scheme, with classical keys still preferred in ordinary host-key order."
+  note: "OpenSSH 10.4 required explicit configuration of its experimental algorithm. OpenSSH 10.6 enables ssh-mldsa44-ed25519 in supported builds. The server needs a matching host key. The client normally prefers classical host keys unless its preferences or known hosts change the order."
   sources:
     - url: "https://www.openssh.org/releasenotes.html"
       title: "OpenSSH: Release Notes"
@@ -65,6 +65,16 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "This scheme is not enabled by default. To use it, you'll need to add it to HostKeyAlgorithms"
+    - url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/myproposal.h"
+      title: "OpenSSH 10.6p1 shared client and server proposal list"
+      published: null
+      accessed: "2026-12-29"
+      quote: "\"rsa-sha2-512,\" \\\n\t\"rsa-sha2-256,\" \\\n\t\"ssh-mldsa44-ed25519\""
+    - url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/ssh_config.5"
+      title: "OpenSSH 10.6p1 client host key preference"
+      published: null
+      accessed: "2026-12-28"
+      quote: "If hostkeys are known for the destination host then this default is modified\nto prefer their algorithms."
 summary: "OpenSSH has used a hybrid post-quantum key exchange by default since 9.0 and the ML-KEM hybrid since 10.0. The ML-DSA hybrid signature scheme is enabled from 10.6, but classical keys are still preferred."
 last_verified: "2026-12-09"
 confidence: "primary"
@@ -104,6 +114,18 @@ scope_sources:
     quote: enable hybrid post-quantum ssh-mldsa44-ed25519 signature algorithm
     published: null
     accessed: 2026-12-03
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/myproposal.h"
+    title: "OpenSSH 10.6p1 shared client and server proposal list"
+    published: null
+    accessed: "2026-12-29"
+    quote: "\"rsa-sha2-512,\" \\\n\t\"rsa-sha2-256,\" \\\n\t\"ssh-mldsa44-ed25519\""
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/ssh_config.5"
+    title: "OpenSSH 10.6p1 client host key preference"
+    published: null
+    accessed: "2026-12-28"
+    quote: "If hostkeys are known for the destination host then this default is modified\nto prefer their algorithms."
 scopes:
   - id: ssh-transport
     label: SSH transport
@@ -134,6 +156,8 @@ scopes:
         source_refs:
           - ssh-10-6-signature
           - ssh-manual
+          - signatures-setup
+          - signatures-setup-2
         note: OpenSSH 10.6 enables the hybrid signature algorithm. Its use depends on the chosen keys and the peer’s support.
         since_version: "10.6"
         algorithm: ssh-mldsa44-ed25519

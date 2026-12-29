@@ -43,7 +43,7 @@ signatures:
   status: "pq-opt-in"
   since_version: "10.4 (experimental); 10.6 (stable)"
   algorithm: "ssh-mldsa44-ed25519"
-  note: "10.4 required explicit algorithm configuration; 10.6 enables the renamed scheme, with classical keys still preferred in ordinary host-key order."
+  note: "OpenSSH 10.4 required explicit configuration of its experimental algorithm. OpenSSH 10.6 enables ssh-mldsa44-ed25519 in supported builds. The server needs a matching host key. The client normally prefers classical host keys unless its preferences or known hosts change the order."
   sources:
     - url: "https://www.openssh.org/releasenotes.html"
       title: "OpenSSH: Release Notes"
@@ -65,6 +65,21 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "This scheme is not enabled by default. To use it, you'll need to add it to HostKeyAlgorithms"
+    - url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/myproposal.h"
+      title: "OpenSSH 10.6p1 shared client and server proposal list"
+      published: null
+      accessed: "2026-12-29"
+      quote: "\"rsa-sha2-512,\" \\\n\t\"rsa-sha2-256,\" \\\n\t\"ssh-mldsa44-ed25519\""
+    - url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/ssh-keygen.1"
+      title: "OpenSSH 10.6p1 automatic host key creation"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Generate host keys of all default key types (rsa, ecdsa, mldsa44-ed25519 and\ned25519) if they do not already exist."
+    - url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/sshd-auth.c"
+      title: "OpenSSH 10.6p1 server host key inventory"
+      published: null
+      accessed: "2026-12-29"
+      quote: "key = host_pubkeys[i];\n\t\tif (key == NULL)\n\t\t\tcontinue;"
 summary: "Check the host key actually negotiated as well as KexAlgorithms."
 last_verified: "2026-12-09"
 confidence: "primary"
@@ -111,6 +126,24 @@ scope_sources:
     quote: enable hybrid post-quantum ssh-mldsa44-ed25519 signature algorithm
     published: null
     accessed: 2026-12-03
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/myproposal.h"
+    title: "OpenSSH 10.6p1 shared client and server proposal list"
+    published: null
+    accessed: "2026-12-29"
+    quote: "\"rsa-sha2-512,\" \\\n\t\"rsa-sha2-256,\" \\\n\t\"ssh-mldsa44-ed25519\""
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/ssh-keygen.1"
+    title: "OpenSSH 10.6p1 automatic host key creation"
+    published: null
+    accessed: "2026-12-28"
+    quote: "Generate host keys of all default key types (rsa, ecdsa, mldsa44-ed25519 and\ned25519) if they do not already exist."
+  - id: "signatures-setup-3"
+    url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/sshd-auth.c"
+    title: "OpenSSH 10.6p1 server host key inventory"
+    published: null
+    accessed: "2026-12-29"
+    quote: "key = host_pubkeys[i];\n\t\tif (key == NULL)\n\t\t\tcontinue;"
 scopes:
   - id: ssh-transport
     label: SSH transport
@@ -141,6 +174,9 @@ scopes:
         source_refs:
           - ssh-10-6-signature
           - sshd-manual
+          - signatures-setup
+          - signatures-setup-2
+          - signatures-setup-3
         note: OpenSSH 10.6 enables the hybrid signature algorithm. Configure suitable hybrid host key material to use it.
         since_version: "10.6"
         algorithm: ssh-mldsa44-ed25519

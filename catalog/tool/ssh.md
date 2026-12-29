@@ -33,13 +33,33 @@ signatures:
   status: "pq-opt-in"
   since_version: null
   algorithm: "ssh-mldsa44-ed25519"
-  note: "OpenSSH implements this SSH signature scheme for compatible keys."
+  note: "OpenSSH 10.6 enables ssh-mldsa44-ed25519 in supported builds. The server needs a matching host key. The client normally prefers classical host keys unless its preferences or known hosts change the order."
   sources:
     - url: "https://www.openssh.org/releasenotes.html"
       title: "OpenSSH: Release Notes"
       published: null
       accessed: "2026-12-03"
       quote: "enable hybrid post-quantum ssh-mldsa44-ed25519 signature algorithm"
+    - url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/myproposal.h"
+      title: "OpenSSH 10.6p1 shared client and server proposal list"
+      published: null
+      accessed: "2026-12-29"
+      quote: "\"rsa-sha2-512,\" \\\n\t\"rsa-sha2-256,\" \\\n\t\"ssh-mldsa44-ed25519\""
+    - url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/ssh-keygen.1"
+      title: "OpenSSH 10.6p1 automatic host key creation"
+      published: null
+      accessed: "2026-12-28"
+      quote: "Generate host keys of all default key types (rsa, ecdsa, mldsa44-ed25519 and\ned25519) if they do not already exist."
+    - url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/sshd-auth.c"
+      title: "OpenSSH 10.6p1 server host key inventory"
+      published: null
+      accessed: "2026-12-29"
+      quote: "key = host_pubkeys[i];\n\t\tif (key == NULL)\n\t\t\tcontinue;"
+    - url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/ssh_config.5"
+      title: "OpenSSH 10.6p1 client host key preference"
+      published: null
+      accessed: "2026-12-28"
+      quote: "If hostkeys are known for the destination host then this default is modified\nto prefer their algorithms."
 summary: "OpenSSH offers hybrid SSH key exchange by default from 9.0. Check the negotiated group and host key separately."
 last_verified: "2026-12-09"
 confidence: "primary"
@@ -57,6 +77,30 @@ scope_sources:
     accessed: '2026-12-03'
     quote: enable hybrid post-quantum ssh-mldsa44-ed25519 signature algorithm
     id: signatures-1
+  - id: "signatures-setup"
+    url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/myproposal.h"
+    title: "OpenSSH 10.6p1 shared client and server proposal list"
+    published: null
+    accessed: "2026-12-29"
+    quote: "\"rsa-sha2-512,\" \\\n\t\"rsa-sha2-256,\" \\\n\t\"ssh-mldsa44-ed25519\""
+  - id: "signatures-setup-2"
+    url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/ssh-keygen.1"
+    title: "OpenSSH 10.6p1 automatic host key creation"
+    published: null
+    accessed: "2026-12-28"
+    quote: "Generate host keys of all default key types (rsa, ecdsa, mldsa44-ed25519 and\ned25519) if they do not already exist."
+  - id: "signatures-setup-3"
+    url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/sshd-auth.c"
+    title: "OpenSSH 10.6p1 server host key inventory"
+    published: null
+    accessed: "2026-12-29"
+    quote: "key = host_pubkeys[i];\n\t\tif (key == NULL)\n\t\t\tcontinue;"
+  - id: "signatures-setup-4"
+    url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/ssh_config.5"
+    title: "OpenSSH 10.6p1 client host key preference"
+    published: null
+    accessed: "2026-12-28"
+    quote: "If hostkeys are known for the destination host then this default is modified\nto prefer their algorithms."
 scopes:
   - id: ssh
     label: OpenSSH-based protocol transport
@@ -83,12 +127,16 @@ scopes:
       - role: client
         capability: signatures
         status: pq-opt-in
-        note: OpenSSH implements this SSH signature scheme for compatible keys.
+        note: "OpenSSH 10.6 enables ssh-mldsa44-ed25519 in supported builds. The server needs a matching host key. The client normally prefers classical host keys unless its preferences or known hosts change the order."
         basis: primary
         since_version: null
         algorithm: ssh-mldsa44-ed25519
         source_refs:
           - signatures-1
+          - signatures-setup
+          - signatures-setup-2
+          - signatures-setup-3
+          - signatures-setup-4
       - role: server
         capability: key_exchange
         status: pq-default
@@ -101,12 +149,16 @@ scopes:
       - role: server
         capability: signatures
         status: pq-opt-in
-        note: OpenSSH implements this SSH signature scheme for compatible keys.
+        note: "OpenSSH 10.6 enables ssh-mldsa44-ed25519 in supported builds. The server needs a matching host key. The client normally prefers classical host keys unless its preferences or known hosts change the order."
         basis: primary
         since_version: null
         algorithm: ssh-mldsa44-ed25519
         source_refs:
           - signatures-1
+          - signatures-setup
+          - signatures-setup-2
+          - signatures-setup-3
+          - signatures-setup-4
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
