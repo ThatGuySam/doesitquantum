@@ -1,7 +1,7 @@
 import { digestEnd, digestPath } from "./digest"
 import { parseSignals } from "./signal-registry"
-import { isMap, isScalar, parseDocument, stringify } from "yaml"
-import { entryFile, entryKey, generatedEntrySections, parseEntryFields, renderListCredits, renderStatements } from "../../../../scripts/entry-text"
+import { isMap, isScalar, parseDocument } from "yaml"
+import { entryFile, entryKey, generatedEntrySections, parseEntryFields, renderListCredits, renderStatements, stringifyFrontMatter } from "../../../../scripts/entry-text"
 import { DEPENDENCY_INFERENCE_METHOD, isFlagDetails, isFlagId } from "../../../../scripts/flags"
 import { catalogKey } from "../../../../scripts/product"
 import { calendarDate, entryProblems, greenEvidenceProblems, httpsUrl, isEntry, isRecord, isStatus, nonEmpty, sameValue, type Entry } from "../../../../scripts/schema"
@@ -155,7 +155,7 @@ function patchYaml(yaml: string, document: ReturnType<typeof parseDocument>, fie
     const start = isScalar(pair?.key) ? pair.key.range?.[0] : undefined
     const end = pair?.value && typeof pair.value === "object" && "range" in pair.value && Array.isArray(pair.value.range)
       ? Number(pair.value.range[1]) : undefined
-    const rendered = stringify({ [key]: value }, options).replaceAll("\n", newline)
+    const rendered = stringifyFrontMatter({ [key]: value }).replaceAll("\n", newline)
     if (start === undefined || end === undefined) return { start: yaml.length, end: yaml.length, rendered }
     const lineEnd = yaml[end - 1] === "\n" ? end : yaml.indexOf("\n", end) + 1 || yaml.length
     return { start, end: lineEnd, rendered }

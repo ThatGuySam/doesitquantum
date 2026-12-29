@@ -166,7 +166,16 @@ export function generatedEntrySections(entry: Entry): string {
   return credits + statements
 }
 
+/** Preserve pasted code exactly without emitting indented tabs or trailing spaces in YAML. */
+export function stringifyFrontMatter(value: unknown): string {
+  const options = { aliasDuplicateObjects: false, lineWidth: 0 }
+  const text = stringify(value, options)
+  return /^ +\t|[ \t]+$/m.test(text)
+    ? stringify(value, { ...options, blockQuote: false, doubleQuotedAsJSON: true })
+    : text
+}
+
 export function renderEntry(entry: Entry, body = entry.summary): string {
-  const yaml = stringify(entry, { aliasDuplicateObjects: false, lineWidth: 0 })
+  const yaml = stringifyFrontMatter(entry)
   return `---\n${yaml}---\n\n${body.trimEnd()}${generatedEntrySections(entry)}\n`
 }

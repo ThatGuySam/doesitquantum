@@ -141,6 +141,24 @@ test("writes one generated footer on additions and refuses edited credits", () =
   expect(updated.slice(updated.indexOf("My notes."))).toBe(`My notes.${footer.replace("[Release]", "[Revised release]")}\n`)
 }))
 
+test("preserves literal code in new and edited quotations without Git whitespace errors", () => withCatalog((root) => {
+  const original = parseEntryFields(legacy).entry
+  const quote = "if ok {\n\tcall()  \n}\n"
+  const key_exchange = { ...original.key_exchange, sources: [{ ...original.key_exchange.sources[0]!, quote }] }
+  const entry = { ...original, id: "code-example", name: "Code fixture", registry: "npm/code-example", key_exchange }
+  const add = { op: "add-entry", key: entry.registry, path: "catalog/npm/code-example.md", entry,
+    method: "agent:source fixture", evidence, changelog: { type: "added", summary: "Add code example." } }
+  const edit = { op: "set", key: "npm/axios", path, method: "agent:source fixture", evidence, fields: { key_exchange } }
+  for (const change of [add, edit]) {
+    const line = JSON.stringify(change)
+    expect(applyJsonl(root, line, { date, dryRun: false }).results[0]?.status).toBe("applied")
+    const text = readFileSync(join(root, change.path), "utf8")
+    expect(text).not.toMatch(/^ +\t|[ \t]+$/m)
+    expect(parseEntryFields(text).entry.key_exchange.sources[0]?.quote).toBe(quote)
+    expect(applyJsonl(root, line, { date, dryRun: false }).files).toEqual([])
+  }
+}))
+
 test("applies a new entry once and de-duplicates sorted log rows", () => withCatalog((root) => {
   const original = parseEntryFields(legacy).entry
   const entry = { ...original, id: "new-fixture", name: "Distinct fixture", registry: "npm/new-fixture" }
