@@ -240,6 +240,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [x-wing](catalog/crates/x-wing.md) | 🔶 | 🔶 | ➖ | Call the X-Wing API to use hybrid encapsulation. Applicatio… |
 | [node &#40;Docker image&#41;](catalog/docker-images/node.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [github.com/rabbitmq/amqp091-go](catalog/go/github.com/rabbitmq/amqp091-go.md) | 🟠 | 🟠 | 🟠 | For amqps connections, the client uses Go TLS. The negotiat… |
+| [@hpke/core](catalog/npm/%40hpke/core.md) | 🔶 | 🔶 | ➖ | Use a compatible HPKE extension to select a post-quantum KE… |
 | [Node XML Crypto](catalog/npm/xml-crypto.md) | ❌ | ➖ | ❌ | XML Crypto implements XML digital signatures for Node.js. |
 | [json-jwt](catalog/rubygems/json-jwt.md) | ❌ | ❌ | ❌ | Review the package’s key exchange and signature paths where… |
 | [Rustls with ring](catalog/tool/rustls-ring.md) | ❌ | ❌ | ❌ | Rustls 0.23.48 deprecates its ring provider because it does… |
@@ -348,7 +349,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [JWX](catalog/go/github.com/lestrrat-go/jwx.md) | 🔶 | 🔶 | 🔶 | Choose a compatible JWE extension for post-quantum encrypti… |
 | [github.com/ProtonMail/go-crypto](catalog/go/github.com/ProtonMail/go-crypto.md) | 🔶 | 🔶 | 🔶 | Version 1.5.0 adds opt-in OpenPGP ML-KEM, ML-DSA and SLH-DS… |
 | [github.com/refraction-networking/utls](catalog/go/github.com/refraction-networking/utls.md) | 🔶 | 🔶 | ❌ | uTLS v1.8.2 can offer hybrid ML-KEM through profiles such a… |
-| [@hpke/core](catalog/npm/%40hpke/core.md) | 🔶 | 🔶 | ➖ | Use a compatible HPKE extension to select a post-quantum KE… |
+| [@hpke/dhkem-x25519](catalog/npm/%40hpke/dhkem-x25519.md) | ❌ | ❌ | ➖ | This extension selects classical X25519. Other HPKE cipher … |
 | [@noble/curves](catalog/npm/%40noble/curves.md) | ❌ | ❌ | ❌ | Uses classical elliptic curves for key agreement and signat… |
 | [@peculiar/x509](catalog/npm/%40peculiar/x509.md) | 🔶 | ➖ | 🔶 | Version 2.1.0 adds ML-DSA and SLH-DSA certificate handlers … |
 | [Smithy Node HTTP handler](catalog/npm/%40smithy/node-http-handler.md) | ❓ | ❓ | ❓ | The Smithy Node HTTP handler uses the Node HTTPS request AP… |
@@ -393,7 +394,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Railway Public Networking HTTPS](catalog/cloud/railway.md) | ✅ | ✅ | ❌ | Railway’s public HTTPS edge negotiates hybrid X25519MLKEM76… |
 | [Render Web Services HTTPS](catalog/cloud/render.md) | ✅ | ✅ | ❌ | A tested Render Web Service hostname used hybrid key exchan… |
 | [Scaleway Edge Services HTTPS](catalog/cloud/scaleway-edge-services.md) | 🟠 | 🟠 | 🟠 | Scaleway documents managed and imported certificates. Hybri… |
-| [Stripe public API TLS](catalog/cloud/stripe.md) ⚑ | ❓ | ❓ | ❓ | A December 5 sample used classical X25519. Stripe expects t… |
 
 <!-- END GENERATED: infrastructure -->
 
@@ -643,7 +643,7 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 - [Go](docs/catalog/go.md) · 309
 - [iPhone and iPad apps](docs/catalog/ios-apps.md) · 105
 - [Messaging](docs/catalog/messaging.md) · 7
-- [npm](docs/catalog/npm.md) · 250
+- [npm](docs/catalog/npm.md) · 262
 - [Operating systems](docs/catalog/os.md) · 16
 - [Protocols](docs/catalog/protocol.md) · 1
 - [Python &#40;PyPI&#41;](docs/catalog/pypi.md) · 238
