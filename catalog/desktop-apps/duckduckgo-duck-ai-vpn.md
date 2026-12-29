@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: DuckDuckGo for Windows is a web browser with built-in privacy protection and DuckDuckGo Search.
+description_source: https://raw.githubusercontent.com/duckduckgo/duckduckgo-help-pages/5e11a4669099c53b55ed1640b642513d783523c2/_docs/get-duckduckgo/get-duckduckgo-browser-on-windows.md
 latest_known_version: 0.183.3.0
 latest_known_version_source: https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9P9XG917PWCJ%2C9N74NHXCH1N6%2C9N8CJ4W95TBZ%2C9MVZQVXJBQ9V%2C9NBLGGH4R2R6%2C9P8JQ0JJSTLL%2C9NQXVPNH8400%2C9N95Q1ZZPMH4%2C9PC3H3V7Q9CH%2C9NBLGGH30XJ3&market=US&languages=en-us
 latest_known_version_checked: 2026-12-10
