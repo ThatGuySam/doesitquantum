@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: Generate swagger ui embedded files by using:.
-description_source: https://pkg.go.dev/github.com/swaggo/files
+description: This Go package embeds Swagger UI files.
+description_source: https://raw.githubusercontent.com/swaggo/files/v1.0.1/README.md
 latest_known_version: v1.0.1
 latest_known_version_source: https://proxy.golang.org/github.com/swaggo/files/@latest
 latest_known_version_checked: 2026-12-09

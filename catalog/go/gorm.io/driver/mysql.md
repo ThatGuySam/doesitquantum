@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: NowFunc return now func.
-description_source: https://pkg.go.dev/gorm.io/driver/mysql
+description: This driver connects GORM applications to MySQL databases.
+description_source: https://raw.githubusercontent.com/go-gorm/mysql/v1.6.0/README.md
 latest_known_version: v1.6.0
 latest_known_version_source: https://proxy.golang.org/gorm.io/driver/mysql/@latest
 latest_known_version_checked: 2026-12-04

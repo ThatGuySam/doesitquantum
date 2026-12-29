@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: The generated Go code is still used in the public, stable API of client_golang until v2.
-description_source: https://pkg.go.dev/github.com/prometheus/client_model
+description: The Prometheus client model provides generated Go types for metrics and metric families.
+description_source: https://raw.githubusercontent.com/prometheus/client_model/v0.6.3/go/metrics.pb.go
 latest_known_version: v0.6.3
 latest_known_version_source: https://proxy.golang.org/github.com/prometheus/client_model/@latest
 latest_known_version_checked: 2026-12-04

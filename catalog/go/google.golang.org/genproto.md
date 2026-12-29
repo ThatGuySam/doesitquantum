@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: IMPORTANT This repository is currently experimental.
-description_source: https://pkg.go.dev/google.golang.org/genproto
+description: This module contains generated Go packages for common Protocol Buffers types and Google gRPC APIs.
+description_source: https://raw.githubusercontent.com/googleapis/go-genproto/6871568f69e553e9279e6b66fdb07ab955fa452c/README.md
 latest_known_version: v0.0.0-20261221170044-6871568f69e5
 latest_known_version_source: https://proxy.golang.org/google.golang.org/genproto/@latest
 latest_known_version_checked: 2026-12-26

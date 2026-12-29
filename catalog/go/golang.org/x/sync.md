@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: This repository uses Gerrit for code changes.
-description_source: https://pkg.go.dev/golang.org/x/sync
+description: The x/sync module provides concurrency primitives that complement Go’s standard synchronization packages.
+description_source: https://raw.githubusercontent.com/golang/sync/v0.25.0/README.md
 latest_known_version: v0.25.0
 latest_known_version_source: https://proxy.golang.org/golang.org/x/sync/@latest
 latest_known_version_checked: 2026-12-04

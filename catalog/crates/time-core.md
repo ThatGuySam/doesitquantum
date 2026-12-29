@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: This crate is an implementation detail and should not be relied upon directly.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description: The time-core crate provides internal utilities for the Rust time crate, including conversions between time units.
+description_source: https://raw.githubusercontent.com/time-rs/time/5d8737c39b9170c36c99cfc1f9f49cf0c059c63a/time-core/src/unit.rs
 latest_known_version: 0.1.9
 latest_known_version_source: https://index.crates.io/ti/me/time-core
 latest_known_version_checked: 2026-12-09

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: Python HTTP for Humans.
-description_source: https://pypi.org/pypi/requests/json
+description: Requests is an HTTP client library for Python.
+description_source: https://raw.githubusercontent.com/psf/requests/v2.34.2/README.md
 latest_known_version: 2.34.2
 latest_known_version_source: https://pypi.org/pypi/requests/json
 latest_known_version_checked: 2026-12-04

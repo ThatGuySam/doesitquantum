@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: Web apps on Rails.
-description_source: https://rubygems.org/api/v1/gems/actionpack.json
+description: Action Pack routes web requests to Rails controllers and helps them generate responses.
+description_source: https://raw.githubusercontent.com/rails/rails/v8.1.4.1/actionpack/README.rdoc
 latest_known_version: 8.1.4.1
 latest_known_version_source: https://rubygems.org/api/v1/gems/actionpack.json
 latest_known_version_checked: 2026-12-04

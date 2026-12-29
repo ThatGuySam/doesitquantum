@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: "Implements: https://github.com/kubernetes/design-proposals-archive/blob/main/api-machinery/thirdpartyresources.md."
-description_source: https://pkg.go.dev/k8s.io/apiextensions-apiserver
+description: The Kubernetes API extensions server provides an API for registering custom resource definitions.
+description_source: https://raw.githubusercontent.com/kubernetes/apiextensions-apiserver/v0.38.0/README.md
 latest_known_version: v0.38.0
 latest_known_version_source: https://proxy.golang.org/k8s.io/apiextensions-apiserver/@latest
 latest_known_version_checked: 2026-12-17

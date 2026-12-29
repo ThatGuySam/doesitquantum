@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: An experiment.
-description_source: https://crates.io/api/v1/crates/ring
+description: The ring crate provides Rust modules for message digests and digital signatures.
+description_source: https://raw.githubusercontent.com/briansmith/ring/2723abbca9e83347d82b056d5b239c6604f786df/src/lib.rs
 latest_known_version: 0.17.14
 latest_known_version_source: https://crates.io/api/v1/crates/ring
 latest_known_version_checked: 2026-12-04

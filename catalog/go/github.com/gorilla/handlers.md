@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: Other handlers are documented on the Gorilla website.
-description_source: https://pkg.go.dev/github.com/gorilla/handlers
+description: Gorilla Handlers provides HTTP middleware for Go’s net/http package.
+description_source: https://raw.githubusercontent.com/gorilla/handlers/v1.5.2/README.md
 latest_known_version: v1.5.2
 latest_known_version_source: https://proxy.golang.org/github.com/gorilla/handlers/@latest
 latest_known_version_checked: 2026-12-04

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: The godoc documentation outlines Ginkgo's API.
-description_source: https://pkg.go.dev/github.com/onsi/ginkgo/v2
+description: Ginkgo is a Go testing framework for writing executable specifications.
+description_source: https://raw.githubusercontent.com/onsi/ginkgo/v2.41.0/README.md
 latest_known_version: v2.41.0
 latest_known_version_source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@latest
 latest_known_version_checked: 2026-12-28

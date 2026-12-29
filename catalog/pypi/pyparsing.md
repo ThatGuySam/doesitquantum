@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: Pyparsing.
-description_source: https://pypi.org/pypi/pyparsing/json
+description: Pyparsing lets developers define grammars directly in Python code.
+description_source: https://raw.githubusercontent.com/pyparsing/pyparsing/3.3.4/README.rst
 latest_known_version: 3.3.4
 latest_known_version_source: https://pypi.org/pypi/pyparsing/json
 latest_known_version_checked: 2026-12-16

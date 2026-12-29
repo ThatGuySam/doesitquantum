@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: OpenSSL can generate private keys in both "traditional format" and PKCS#8 format.
-description_source: https://pkg.go.dev/github.com/youmark/pkcs8
+description: This Go package processes private keys in PKCS#8 format.
+description_source: https://raw.githubusercontent.com/youmark/pkcs8/a2c0da244d782506f23dd28c916a6efc2b33f9d6/README.md
 latest_known_version: v0.0.0-20240726163527-a2c0da244d78
 latest_known_version_source: https://proxy.golang.org/github.com/youmark/pkcs8/@latest
 latest_known_version_checked: 2026-12-04

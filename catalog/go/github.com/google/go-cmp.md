@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: The primary features of cmp are.
-description_source: https://pkg.go.dev/github.com/google/go-cmp
+description: go-cmp compares Go values for equality and lets tests define custom comparison rules.
+description_source: https://raw.githubusercontent.com/google/go-cmp/v0.7.0/README.md
 latest_known_version: v0.7.0
 latest_known_version_source: https://proxy.golang.org/github.com/google/go-cmp/@latest
 latest_known_version_checked: 2026-12-04

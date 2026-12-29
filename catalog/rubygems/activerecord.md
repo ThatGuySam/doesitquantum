@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: Databases on Rails.
-description_source: https://rubygems.org/api/v1/gems/activerecord.json
+description: Active Record maps Ruby classes to relational database tables in Rails applications.
+description_source: https://raw.githubusercontent.com/rails/rails/v8.1.4.1/activerecord/README.rdoc
 latest_known_version: 8.1.4.1
 latest_known_version_source: https://rubygems.org/api/v1/gems/activerecord.json
 latest_known_version_checked: 2026-12-25

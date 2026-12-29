@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: This library.
-description_source: https://pkg.go.dev/github.com/go-webauthn/webauthn
+description: This Go library supports WebAuthn for applications that offer passwordless or multifactor authentication.
+description_source: https://raw.githubusercontent.com/go-webauthn/webauthn/v0.18.2/README.md
 latest_known_version: v0.18.2
 latest_known_version_source: https://proxy.golang.org/github.com/go-webauthn/webauthn/@latest
 latest_known_version_checked: 2026-12-04

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: Viper is heading towards v2 and we would love to hear what you would like to see in it.
-description_source: https://pkg.go.dev/github.com/spf13/viper
+description: Viper manages application configuration in Go.
+description_source: https://raw.githubusercontent.com/spf13/viper/v1.21.0/README.md
 latest_known_version: v1.21.0
 latest_known_version_source: https://proxy.golang.org/github.com/spf13/viper/@latest
 latest_known_version_checked: 2026-12-04

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: This section is empty.
-description_source: https://pkg.go.dev/github.com/jinzhu/gorm
+description: GORM v1 lets Go applications query and save database records.
+description_source: https://raw.githubusercontent.com/jinzhu/gorm/v1.9.16/main.go
 latest_known_version: v1.9.16
 latest_known_version_source: https://proxy.golang.org/github.com/jinzhu/gorm/@latest
 latest_known_version_checked: 2026-12-04

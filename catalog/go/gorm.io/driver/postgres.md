@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: This section is empty.
-description_source: https://pkg.go.dev/gorm.io/driver/postgres
+description: This driver connects GORM applications to PostgreSQL databases.
+description_source: https://raw.githubusercontent.com/go-gorm/postgres/v1.6.3/README.md
 latest_known_version: v1.6.3
 latest_known_version_source: https://proxy.golang.org/gorm.io/driver/postgres/@latest
 latest_known_version_checked: 2026-12-04

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: Package httpsnoop provides an easy way to capture http related metrics (i.e.
-description_source: https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=2
+description: httpsnoop records response time, bytes written and status codes for Go HTTP handlers.
+description_source: https://raw.githubusercontent.com/felixge/httpsnoop/v1.1.0/README.md
 latest_known_version: v1.1.0
 latest_known_version_source: https://proxy.golang.org/github.com/felixge/httpsnoop/@latest
 latest_known_version_checked: 2026-12-09

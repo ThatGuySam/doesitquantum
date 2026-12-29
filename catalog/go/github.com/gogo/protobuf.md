@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: GoGo Protobuf looking for new ownership.
-description_source: https://pkg.go.dev/github.com/gogo/protobuf
+description: GoGo Protobuf extends the Go Protocol Buffers implementation with additional code generation features.
+description_source: https://raw.githubusercontent.com/gogo/protobuf/v1.3.2/Readme.md
 latest_known_version: v1.3.2
 latest_known_version_source: https://proxy.golang.org/github.com/gogo/protobuf/@latest
 latest_known_version_checked: 2026-12-04

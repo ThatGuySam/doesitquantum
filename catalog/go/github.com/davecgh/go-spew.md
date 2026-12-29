@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: Add this import line to the file you're working in.
-description_source: https://pkg.go.dev/github.com/davecgh/go-spew
+description: Go-spew formats nested Go data structures for debugging.
+description_source: https://raw.githubusercontent.com/davecgh/go-spew/v1.1.1/README.md
 latest_known_version: v1.1.1
 latest_known_version_source: https://proxy.golang.org/github.com/davecgh/go-spew/@latest
 latest_known_version_checked: 2026-12-04

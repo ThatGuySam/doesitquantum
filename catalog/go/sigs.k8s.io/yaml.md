@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: Kubernetes-sigs/yaml is a permanent fork of ghodss/yaml.
-description_source: https://pkg.go.dev/sigs.k8s.io/yaml
+description: This Go library converts between YAML and Go structs using JSON marshaling rules.
+description_source: https://raw.githubusercontent.com/kubernetes-sigs/yaml/v1.6.0/README.md
 latest_known_version: v1.6.0
 latest_known_version_source: https://proxy.golang.org/sigs.k8s.io/yaml/@latest
 latest_known_version_checked: 2026-12-04

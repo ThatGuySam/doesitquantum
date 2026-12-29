@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: "Warning: Packages here are experimental and unreliable."
-description_source: https://pkg.go.dev/golang.org/x/exp
+description: The x/exp module contains experimental Go packages and an archive of deprecated packages.
+description_source: https://raw.githubusercontent.com/golang/exp/d2ce13eaf1d92d00147bbca1f83ae7eb8f73e96c/README.md
 latest_known_version: "v0.0.0-20261218190411-d2ce13eaf1d9"
 latest_known_version_source: https://proxy.golang.org/golang.org/x/exp/@latest
 latest_known_version_checked: 2026-12-21

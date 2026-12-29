@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: In SAML parlance an Identity Provider.
-description_source: https://pkg.go.dev/github.com/crewjam/saml
+description: This Go package implements parts of the SAML standard for identity federation.
+description_source: https://raw.githubusercontent.com/crewjam/saml/v0.6.5/README.md
 latest_known_version: v0.6.5
 latest_known_version_source: https://proxy.golang.org/github.com/crewjam/saml/@latest
 latest_known_version_checked: 2026-12-24
