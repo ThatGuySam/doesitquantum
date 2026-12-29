@@ -1,4 +1,5 @@
 import { assessCapability } from "../packages/cli/src/evidence"
+import { groupStatus, type Scope } from "./assessment"
 import { dependencyPhase, type DependencyAssessment, type DirectDependency } from "./product"
 import { assessEntry, statusAtVersion } from "../packages/cli/src/verdict"
 import type { Entry, Status } from "./schema"
@@ -38,7 +39,12 @@ export function dependencyIndex(entries: Entry[], { unambiguous = false } = {}):
     group.add(entry)
     owners.set(key, group)
   }
-  return new Map([...owners].flatMap(([key, group]) => group.size === 1 ? [[key, [...group][0]!]] : []))
+  const unique = new Map<string, Entry>()
+  for (const [key, group] of owners) {
+    const [entry] = group
+    if (entry && group.size === 1) unique.set(key, entry)
+  }
+  return unique
 }
 
 export function dependencySummary(entry: Entry, byKey: ReadonlyMap<string, Entry>): {
@@ -49,15 +55,22 @@ export function dependencySummary(entry: Entry, byKey: ReadonlyMap<string, Entry
   if (!dependencies || (!dependencies.length && entry.dependencies?.length)) {
     return { state: "not-checked", text: "Dependencies have not been checked yet." }
   }
-  const names = new Set<string>()
+  const names = new Map<string, number>()
+  const labels = ["Quantum-vulnerable dependencies", "Possible quantum-vulnerable dependencies",
+    "Quantum-vulnerable build dependencies", "Possible quantum-vulnerable build dependencies"]
   for (const edge of dependencies) {
     const target = byKey.get(edge.target)
     if (target && target.applicability?.value !== "not-applicable" && assessEntry(target).overallStatus === "not-pq") {
-      names.add(target.name)
+      const category = (dependencyPhase(edge) === "build" ? 2 : 0) + (edge.usage === "possible" ? 1 : 0)
+      names.set(target.name, Math.min(category, names.get(target.name) ?? category))
     }
   }
   if (names.size) {
-    return { state: "found", text: `Quantum-vulnerable dependencies: ${[...names].sort().join(", ")}.` }
+    const descriptions = labels.flatMap((label, index) => {
+      const group = [...names.keys()].filter((name) => names.get(name) === index).toSorted()
+      return group.length ? [`${label}: ${group.join(", ")}.`] : []
+    })
+    return { state: "found", text: descriptions.join(" ") }
   }
   return { state: "none-found", text: "No quantum-vulnerable dependencies have been found yet." }
 }
@@ -82,16 +95,27 @@ function registryLink(target: string, fallback: string): string {
   return root ? root + encoded : fallback
 }
 
-function registryFinding(edge: DirectDependency, target: Entry | undefined): WaitingOn {
-  const requested = /^(?:=\s*)?(v?\d+(?:\.\d+){1,3}(?:[-+][\w.-]+)?)$/.exec(edge.constraint)?.[1]
-  const version = requested?.replace(/^v/, "")
-  const archive = version ? target?.versions?.find((item) =>
-    item.registry === edge.target && item.version.replace(/^v/, "") === version) : undefined
+function pinnedVersion(edge: DirectDependency) {
+  if (!hasObservedBasis(edge) || edge.usage !== "runtime") return
+  const match = /^(={1,2})?\s*v?(\d+(?:\.\d+){1,3}(?:-[\w.-]+)?(?:\+[\w.-]+)?)$/.exec(edge.constraint.trim())
+  if (!match || (match[1] === "==" && !edge.target.startsWith("pypi/"))) return
+  // Cargo treats a bare manifest version as a compatible range. A bundle observation names an installed release.
+  if (edge.target.startsWith("crates/") && edge.basis !== "bundled-observed" && match[1] !== "=") return
+  return match[2]
+}
+
+function registryFinding(edge: DirectDependency, target: Entry | undefined): WaitingOn | undefined {
+  const version = pinnedVersion(edge)
+  const current = target?.registry ?? (target && `${target.ecosystem}/${target.id}`)
   const historicCoordinate = target?.versions?.some((item) =>
-    item.registry === edge.target && item.registry !== target?.registry)
-  const installed = archive?.version ?? (historicCoordinate ? null : target?.latest_known_version)
-  const bound = hasObservedBasis(edge) && edge.usage === "runtime" && version &&
-    installed && version === installed.replace(/^v/, "") ? installed : null
+    item.registry === edge.target && item.registry !== current)
+  const releases = version ? target?.versions?.filter((item) =>
+    item.version.replace(/^v/, "") === version &&
+    (item.registry === edge.target || (!item.registry && !historicCoordinate && current === edge.target))) : undefined
+  const archive = releases?.length === 1 ? releases[0] : undefined
+  if ((archive?.applicability ?? target?.applicability)?.value === "not-applicable") return
+  const installed = archive?.version ?? (historicCoordinate || releases?.length ? null : target?.latest_known_version)
+  const bound = version && installed && version === installed.replace(/^v/, "") ? installed : null
   let status: Status = "needs-info"
   if (bound && target) {
     const evidenceSubject = archive ? { ...target, key_exchange: archive.key_exchange, signatures: archive.signatures } : target
@@ -99,9 +123,15 @@ function registryFinding(edge: DirectDependency, target: Entry | undefined): Wai
       ? evidenceSubject.signatures : evidenceSubject.key_exchange
     if (archive) {
       status = statusAtVersion(evidence, bound, ownStatus(evidenceSubject))
+      // A dependency-only release has no independent verdict. Its current dependency graph may differ.
+      if (status === "not-applicable") status = "needs-info"
     } else {
-      const versioned = Boolean(evidence.since_version && /^v?\d+(?:\.\d+)*$/.test(evidence.since_version)) ||
-        evidence.sources.some(({ url, quote }) => url.includes(bound) || quote?.includes(bound))
+      // A stable threshold cannot establish the behavior of a prerelease. Match whole version tokens
+      // so that e.g. a citation for v11.2.30 or v1.2.3-beta cannot certify a pin to v1.2.3.
+      const threshold = (evidence.status === "pq-default" || evidence.status === "pq-opt-in") &&
+        evidence.since_version && /^v?\d+(?:\.\d+)*$/.test(evidence.since_version) && !bound.includes("-")
+      const token = new RegExp("(?:^|[^\\w.+])v?" + bound.replace(/^v/, "").replace(/[.+]/g, "\\$&") + "(?![\\w+-]|\\.\\w)")
+      const versioned = threshold || evidence.sources.some(({ url, quote }) => token.test(url) || (quote && token.test(quote)))
       status = target.dependency_assessment?.status ??
         (versioned ? statusAtVersion(evidence, bound, ownStatus(target)) : "needs-info")
     }
@@ -113,9 +143,37 @@ function registryFinding(edge: DirectDependency, target: Entry | undefined): Wai
   }
 }
 
+function preferredBinding(next: WaitingOn, previous: WaitingOn) {
+  // An optional declaration for the same pin cannot mask an observed runtime binding.
+  if (next.version !== previous.version) return next.version !== null
+  if (next.source !== previous.source) return next.source < previous.source
+  return (next.phase ?? "") < (previous.phase ?? "")
+}
+
+function scopeBindings(scope: Scope, byKey: Map<string, Entry>) {
+  const relevant = scope.requirements.filter((requirement) =>
+    !("target" in requirement) || byKey.get(requirement.target)?.applicability?.value !== "not-applicable")
+  // Match the scoped dependency cell. Alternatives satisfy one requirement within a capability.
+  const groups = Map.groupBy(relevant, ({ capability, group }) => `${capability}/${group}`)
+  return [...groups.values()].flatMap((group) => {
+    const first = group[0]
+    if (!first) return []
+    const selected = group.filter(({ selection }) => selection === "selected")
+    const status = groupStatus(group)
+    if (status === "blocked") return selected.map((requirement) => ({ requirement, resolved: true }))
+    if (status !== "unresolved" && scope.dependency_review[first.capability] !== "partial") {
+      return selected.filter(({ evaluation }) => evaluation.status === status).map((requirement) => ({ requirement, resolved: true }))
+    }
+    // An eligible-only group still has no selected supplier. It cannot silently pass another group's result.
+    const candidates = group.filter(({ selection }) => selection !== "eligible")
+    return (candidates.length ? candidates : group).map((requirement) => ({ requirement, resolved: false }))
+  })
+}
+
 export function applyDependencyAssessments(entries: Entry[]) {
-  const byKey = dependencyRoutes(entries)
-  const byCoordinate = registryCoordinates(entries)
+  const byKey = dependencyIndex(entries, { unambiguous: true })
+  // Assessments are derived. A refreshed entry may have gained direct evidence or changed applicability.
+  for (const entry of entries) delete entry.dependency_assessment
   const inherited = entries.filter((entry) =>
     entry.applicability?.value === "applicable" && entry.applicability.reason_code !== "direct" &&
     entry.key_exchange.status === "not-applicable" && entry.signatures.status === "not-applicable")
@@ -127,38 +185,38 @@ export function applyDependencyAssessments(entries: Entry[]) {
   for (let pass = 0; pass <= inherited.length; pass++) {
     let changed = false
     for (const entry of inherited) {
-      const requirements = entry.scopes?.flatMap(({ requirements }) => requirements) ?? []
       const findings = new Map<string, WaitingOn>()
       const buildOnly = entry.applicability?.value === "applicable" && entry.applicability.phase === "build"
       for (const edge of entry.dependencies ?? []) {
         if (edge.relationship) continue
         const phase = dependencyPhase(edge)
         if (buildOnly ? phase === "runtime" : phase === "build") continue
-        const target = byCoordinate.get(edge.target) ?? byKey.get(edge.target)
-        if (target?.applicability?.value === "not-applicable") continue
-        findings.set(`${edge.target} ${edge.constraint}`, registryFinding(edge, target))
+        const finding = registryFinding(edge, byKey.get(edge.target))
+        if (!finding) continue
+        const key = `${edge.target} ${edge.constraint}`
+        const prior = findings.get(key)
+        if (!prior || preferredBinding(finding, prior)) findings.set(key, finding)
       }
       const documented = new Map<string, WaitingOn>()
-      for (const requirement of buildOnly ? [] : requirements) {
-        if (requirement.selection === "eligible") continue
+      const requirements = buildOnly ? [] : entry.scopes?.flatMap((scope) => scopeBindings(scope, byKey)) ?? []
+      for (const { requirement, resolved } of requirements) {
         const evaluation = requirement.evaluation
         const target = "target" in requirement ? requirement.target : requirement.external.name
         const supplier = "target" in requirement ? byKey.get(target) : undefined
-        if (supplier?.applicability?.value === "not-applicable") continue
         const refs = [...requirement.source_refs, ...(evaluation.status === "unresolved" ? [] : evaluation.source_refs)]
         const source = "external" in requirement ? requirement.external.url :
           [...entry.key_exchange.sources, ...entry.signatures.sources, ...(entry.scope_sources ?? [])]
             .find(({ id }) => id && refs.includes(id))?.url
         if (!source) continue
-        const greenEvidence = requirement.selection === "selected" && evaluation.status !== "unresolved"
-        const status: Status = !greenEvidence ? "needs-info" :
+        const evaluated = resolved && evaluation.status !== "unresolved"
+        const status: Status = !evaluated ? "needs-info" :
           evaluation.status === "met" ? "pq-default" : evaluation.status === "setup" ? "pq-opt-in" : "not-pq"
         const key = `${target} ${requirement.version_constraint}`
         const existing = documented.get(key)
         if (existing && rank[existing.status] <= rank[status]) continue
         documented.set(key, {
           target, constraint: requirement.version_constraint, source, status,
-          version: evaluation.status === "unresolved" ? null : evaluation.bound_version,
+          version: evaluated ? evaluation.bound_version : null,
           url: supplier ? catalogLink(supplier) : source,
         })
       }

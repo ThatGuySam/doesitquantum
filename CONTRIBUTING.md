@@ -140,6 +140,8 @@ has its own listing in Dependencies and stays out of the consumer's runtime verd
 The converter and `doesitquantum show` compute a dependency summary from
 the catalog. A declared empty list counts as checked. An omitted list or a
 list containing only inferred or fingerprint-matched edges remains unchecked.
+The summary labels possible and build dependencies separately. It describes
+the listed suppliers. Only the assessment binds a supplier to a selected release.
 
 For a green capability, `since_version` is the earliest product release
 where the status is documented for that scope. Put rollout dates, feature

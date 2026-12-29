@@ -1,0 +1,171 @@
+import { expect, test } from "bun:test"
+import { assessCells, type Scope } from "../scripts/assessment"
+import { applyDependencyAssessments, dependencyIndex, dependencySummary } from "../scripts/dependencies"
+import type { DirectDependency, VersionNote } from "../scripts/product"
+import type { Capability, Entry, Status } from "../scripts/schema"
+
+const source = "https://example.org/release"
+const na: Capability = { status: "not-applicable", since_version: null, algorithm: null, note: "", sources: [] }
+const citation = { url: source, title: "Release notes", published: null, accessed: "2026-12-03" }
+const dependency = { value: "applicable", reason_code: "dependency", reason: "Uses a supplier." } as const
+
+function capability(quote = "Version 1.2.3.", url = source): Capability {
+  return { ...na, status: "not-pq", sources: [{ ...citation, url, quote }] }
+}
+
+function supplier(fields: Partial<Entry> = {}): Entry {
+  return { id: "provider", name: "Provider", kind: "package", ecosystem: "npm", vendor: null, parent: null,
+    uses_public_key_crypto: "yes", summary: "Example supplier", last_verified: "2026-12-03", confidence: "primary",
+    latest_known_version: "1.2.3", registry: "npm/provider", key_exchange: capability(), signatures: na, ...fields }
+}
+
+function edge(fields: Partial<DirectDependency> = {}): DirectDependency {
+  return { target: "npm/provider", constraint: "1.2.3", usage: "runtime", source, ...fields }
+}
+
+function consumer(...dependencies: DirectDependency[]): Entry {
+  return supplier({ id: "client", registry: "npm/client", applicability: dependency, key_exchange: na, dependencies })
+}
+
+function assess(target: Entry, ...dependencies: DirectDependency[]) {
+  const client = consumer(...dependencies)
+  applyDependencyAssessments([client, target])
+  if (!client.dependency_assessment) throw new Error("Expected a dependency assessment")
+  return client.dependency_assessment
+}
+
+test("release evidence must mention the pinned version as a whole token", () => {
+  for (const value of ["11.2.3", "1.2.30", "1.2.3.4", "0.1.2.3", "1.2.3-beta", "1.2.3+build", "1.2.3rc1"]) {
+    const key_exchange = capability(`Release ${value}.`, `${source}/v${value}/notes`)
+    expect(assess(supplier({ key_exchange }), edge()).status).toBe("needs-info")
+  }
+  for (const key_exchange of [capability(), capability("Release v1.2.3."), capability("Current release.", `${source}/v1.2.3/docs`)]) {
+    expect(assess(supplier({ key_exchange, latest_known_version: "v1.2.3" }), edge()).status).toBe("not-pq")
+  }
+})
+
+test("a stable release threshold does not certify its prerelease", () => {
+  const key_exchange = { ...capability("Enabled by default."), status: "pq-default" as const, since_version: "1.2.3" }
+  const pin = "1.2.3-rc.1"
+  expect(assess(supplier({ latest_known_version: pin, key_exchange }), edge({ constraint: pin })).status).toBe("needs-info")
+  expect(assess(supplier({ key_exchange }), edge()).status).toBe("pq-default")
+  const classical = { ...capability("Uses a classical group."), since_version: "1.2.3" }
+  expect(assess(supplier({ key_exchange: classical }), edge()).status).toBe("needs-info")
+})
+
+test("only exact registry pins or observed bundles bind a release", () => {
+  const status = (registry: string, constraint: string, fields: Partial<DirectDependency> = {}) =>
+    assess(supplier({ registry }), edge({ target: registry, constraint, ...fields })).status
+  expect(status("pypi/provider", "==1.2.3")).toBe("not-pq")
+  expect(status("pypi/provider", "== 1.2.3")).toBe("not-pq")
+  expect(status("pypi/provider", "==1.2.3; sys_platform == 'win32'")).toBe("needs-info")
+  expect(status("pypi/provider", "==1.2.*")).toBe("needs-info")
+  expect(status("crates/provider", "1.2.3")).toBe("needs-info")
+  expect(status("crates/provider", "1.2.3", { basis: "bundled-observed" })).toBe("not-pq")
+  expect(status("crates/provider", "=1.2.3")).toBe("not-pq")
+  expect(status("npm/provider", "==1.2.3")).toBe("needs-info")
+  expect(status("npm/provider", "^1.2.3")).toBe("needs-info")
+})
+
+test("optional and inferred evidence cannot establish a binding or erase a separate runtime pin", () => {
+  const direct = edge({ source: `${source}/runtime` })
+  for (const extra of [edge({ usage: "possible" }), edge({ basis: "inferred" }), edge({ basis: "fingerprint-matched" })]) {
+    expect(assess(supplier(), extra).waiting_on[0]).toMatchObject({ status: "needs-info", version: null })
+    const a = assess(supplier(), extra, direct)
+    expect(a).toEqual(assess(supplier(), direct, extra))
+    expect(a.waiting_on).toHaveLength(1)
+    expect(a.waiting_on[0]).toMatchObject({ status: "not-pq", version: "1.2.3", source: direct.source })
+  }
+  expect(assess(supplier(), direct, edge())).toEqual(assess(supplier(), edge(), direct))
+})
+
+test("a registry coordinate with multiple owners cannot be bound by input order", () => {
+  const first = supplier()
+  const second = supplier({ id: "other", key_exchange: { ...capability(), status: "pq-default" } })
+  const client = consumer(edge())
+  for (const entries of [[first, second], [second, first]]) {
+    applyDependencyAssessments([...entries, client])
+    expect(client.dependency_assessment?.waiting_on[0]).toMatchObject({ status: "needs-info", version: null })
+  }
+})
+
+function release(fields: Partial<VersionNote> = {}): VersionNote {
+  return { version: "1.1.0", released: null, source, key_exchange: capability("Earlier release."),
+    signatures: na, summary: "Earlier release.", ...fields }
+}
+
+test("release notes without an old registry apply only to the same package", () => {
+  const target = supplier({ versions: [release()], key_exchange: { ...capability(), status: "pq-default" } })
+  expect(assess(target, edge({ constraint: "v1.1.0" })).status).toBe("not-pq")
+  expect(assess(target, edge({ constraint: "1.0.0" })).status).toBe("needs-info")
+  target.versions = [release({ registry: "npm/previous" })]
+  expect(assess(target, edge({ constraint: "1.1.0" })).status).toBe("needs-info")
+  expect(assess(target, edge({ target: "npm/previous", constraint: "1.1.0" })).status).toBe("not-pq")
+  expect(assess(target, edge({ target: "npm/previous" })).status).toBe("needs-info")
+})
+
+test("a changed applicability or direct capability clears a previously computed inheritance", () => {
+  const client = consumer(edge())
+  const producer = supplier()
+  applyDependencyAssessments([producer, client])
+  expect(client.dependency_assessment?.status).toBe("not-pq")
+  client.key_exchange = { ...capability(), status: "pq-default" }
+  applyDependencyAssessments([producer, client])
+  expect(client.dependency_assessment).toBeUndefined()
+})
+
+test("a dependency-only archive cannot substitute today's supplier assessment", () => {
+  const target = supplier({ versions: [release({ registry: "npm/provider", key_exchange: na, applicability: dependency })] })
+  const old = edge({ constraint: "1.1.0" })
+  expect(assess(target, old).status).toBe("needs-info")
+  target.versions = [release({ applicability: { value: "not-applicable", reason_code: "types-or-data-only", reason: "Types." } })]
+  expect(assess(target, old).waiting_on).toEqual([])
+  target.versions = [release(), release({ version: "v1.1.0", key_exchange: { ...capability(), status: "pq-default" } })]
+  expect(assess(target, old).status).toBe("needs-info")
+})
+
+test("inheritance respects reviewed alternative groups and incomplete coverage within a scope", () => {
+  const blocked: Scope["requirements"][number] = {
+    id: "first", role: "client", capability: "key_exchange", group: "transport", version_constraint: "1.2.3",
+    applies_when: "Default", feature: "Transport", source_refs: ["release"], selection: "selected",
+    evaluation: { status: "blocked", bound_version: "1.2.3", note: "Unsupported.", source_refs: ["release"] },
+    external: { name: "First", url: source },
+  }
+  const other: typeof blocked = { ...blocked, id: "second", external: { name: "Second", url: source },
+    evaluation: { status: "met", bound_version: "1.2.3", note: "Supported.", source_refs: ["release"] } }
+  const review: Scope["dependency_review"]["key_exchange"] = { status: "complete", note: "Documented.", source_refs: ["release"] }
+  const cases: [Scope["requirements"], "partial" | "complete", Status][] = [
+    [[blocked], "complete", "not-pq"],
+    [[blocked, { ...other, selection: "eligible" }], "complete", "needs-info"],
+    [[blocked, other], "complete", "pq-default"],
+    [[blocked, { ...other, group: "separate" }], "complete", "not-pq"],
+    [[other, { ...blocked, selection: "eligible", group: "separate" }], "complete", "needs-info"],
+    [[other], "partial", "needs-info"],
+  ]
+  for (const [requirements, coverage, expected] of cases) {
+    const client = consumer()
+    client.scope_sources = [{ ...citation, quote: "Supplier selection.", id: "release" }]
+    client.headline_scope = "transport"
+    client.scopes = [{
+      id: "transport", label: "Client", operation: "connect", plane: "data", roles: ["client"], role_coverage: "complete",
+      role_source_refs: ["release"], applies_when: "Default", claims: [], requirements,
+      dependency_review: { key_exchange: coverage === "complete" ? review : coverage,
+        signatures: "unreviewed" },
+    }]
+    expect(assessCells(client).capabilities?.key_exchange.dependencies.status).toBe(expected)
+    applyDependencyAssessments([client])
+    expect(client.dependency_assessment?.status).toBe(expected)
+  }
+})
+
+test("a summary distinguishes optional and build dependencies without changing the runtime assessment", () => {
+  const index = dependencyIndex([supplier()])
+  const summary = (...edges: DirectDependency[]) => dependencySummary(consumer(...edges), index).text
+  const possible = edge({ usage: "possible" })
+  const build = edge({ phase: "build" })
+  expect(summary(possible)).toBe("Possible quantum-vulnerable dependencies: Provider.")
+  expect(summary(build)).toBe("Quantum-vulnerable build dependencies: Provider.")
+  expect(summary({ ...possible, phase: "build" })).toBe("Possible quantum-vulnerable build dependencies: Provider.")
+  expect(summary(possible, edge(), build)).toBe(summary(edge(), build, possible))
+  expect(summary(possible, edge(), build)).toBe("Quantum-vulnerable dependencies: Provider.")
+})

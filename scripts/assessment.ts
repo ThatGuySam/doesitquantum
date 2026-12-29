@@ -363,7 +363,7 @@ function claimCell(entry: Entry, scope: Scope, role: Role, feature: Feature): Ce
     claim.source_refs)
 }
 
-function groupStatus(group: Requirement[]) {
+export function groupStatus(group: Requirement[]) {
   const selected = group.filter((requirement) => requirement.selection === "selected")
   if (selected.some(({ evaluation }) => evaluation.status === "met")) return "met"
   if (selected.some(({ evaluation }) => evaluation.status === "setup")) return "setup"
