@@ -17,6 +17,10 @@ Run `bun run update` from the catalog checkout. The `diq-update` executable expo
 
 The package registries are `npm`, `crates`, `pypi`, `rubygems`, and `go`. Version checks also accept `tool`, `server`, and `runtime` and use their existing citations to select machine endpoints. GitHub checks read Atom first. Set `DIQ_GITHUB_TOKEN` to enable the API fallback. Dependency checks accept `tool` for mapped Homebrew formulae.
 
+PyPI dependency checks keep environment markers in the constraint and mark the dependency
+as possible. They classify a requirement as build time when every alternative needs a build,
+development, documentation or test extra. A reviewed phase on an exact declaration takes priority.
+
 Go discovery accepts stable tags. To track a module that has no tagged release, review and record
 its initial pseudo-version manually. The updater follows an existing `vN.0.0-YYYYMMDDHHMMSS-abcdef123456`
 pin only when the module path, major version, UTC commit time and Git revision agree with the proxy

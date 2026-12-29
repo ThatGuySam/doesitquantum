@@ -117,7 +117,7 @@ test("two declarations for one target keep the scope for their own constraint", 
     requires_dist: [`fixture${one.constraint}`, `fixture${two.constraint}`] } } }
   const [change] = (await updateDependencies({ catalog: [input], date }, replay(metadata))).changes
   if (change?.op !== "set") throw new Error("Expected a declaration refresh")
-  expect(change.fields.dependencies).toEqual([one, two].map((row) => ({ ...row, source: pypi.url })))
+  expect(change.fields.dependencies).toEqual([one, two].map((row) => ({ ...row, source: pypi.url, usage: "possible" })))
 })
 
 test.each([reviewed.constraint, "^2.0.0"])(

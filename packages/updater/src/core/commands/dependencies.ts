@@ -49,15 +49,17 @@ function refreshDeclarations(previous: DirectDependency[], declared: DirectDepen
     // Carry a reviewed role across a changed constraint only for a one-to-one match.
     const next = incoming.get(edge.target) ?? []
     const review = exact[0] ?? (candidates.length === 1 && next.length === 1 ? candidates[0] : undefined)
+    // A phase inferred from a PyPI extra name is weaker than a review of this exact declaration.
+    const keepPhase = !edge.phase || (edge.phase === "build" && edge.target.startsWith("pypi/"))
     const ambiguous = !review && candidates.some((row) =>
       (row.relationship || row.scope) && !next.some((item) => item.constraint === row.constraint))
     if (ambiguous || exact.some((row) => row.relationship !== review?.relationship || row.scope !== review?.scope ||
-      (!edge.phase && row.phase !== review?.phase))) {
+      (keepPhase && row.phase !== review?.phase))) {
       throw new Error(`Conflicting dependency annotations for ${edge.target}`)
     }
     // The latest declaration owns its URL, usage and any explicit phase.
     retained.push({ ...edge,
-      ...(!edge.phase && exact[0]?.phase && { phase: exact[0].phase }),
+      ...(keepPhase && exact[0]?.phase && { phase: exact[0].phase }),
       ...(review?.relationship && { relationship: review.relationship }),
       ...(review?.scope && { scope: review.scope }),
     })

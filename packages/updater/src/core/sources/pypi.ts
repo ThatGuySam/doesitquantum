@@ -25,6 +25,46 @@ export const pypiLatest: ReleaseSource = (client, name) => client.get(
   "application/json", undefined, 16_000_000,
 )
 
+const buildExtras = new Set(["build", "dev", "development", "doc", "docs", "documentation", "test", "tests", "testing"])
+const comparison = new Set(["==", "!=", "===", ">=", "<=", "<", ">", "~=", "in", "not in"])
+
+// Classify the marker without evaluating it against the updater's Python or operating system.
+// AND requires just one build guard. Every OR branch needs its own. Unsupported syntax stays unphased.
+function requiresBuildExtra(marker: string) {
+  if (marker.length > 4096) return false
+  const tokens = marker.match(/"[^"\\\r\n]*"|'[^'\\\r\n]*'|[a-zA-Z_][\w.]*|===|==|!=|>=|<=|~=|\S/g) ?? []
+  let i = 0
+  const operand = (value: string) => /^[a-zA-Z_]/.test(value) || (value.length >= 2 && /^['"]/.test(value))
+  const build = (value: string) => /^['"]/.test(value) && buildExtras.has(value.slice(1, -1).toLowerCase())
+  function expression(depth: number): boolean | undefined {
+    if (depth > 32) return
+    let guarded = false
+    let all = true
+    while (i < tokens.length) {
+      if (tokens[i] === "(") {
+        i++
+        const nested = expression(depth + 1)
+        if (nested === undefined || tokens[i++] !== ")") return
+        guarded ||= nested
+      } else {
+        const left = tokens[i++]
+        let op = tokens[i++]
+        if (op === "not" && tokens[i++] === "in") op = "not in"
+        const right = tokens[i++]
+        if (!left || !right || !op || !comparison.has(op) || !operand(left) || !operand(right)) return
+        guarded ||= op === "==" && ((left === "extra" && build(right)) || (right === "extra" && build(left)))
+      }
+      if (i === tokens.length || tokens[i] === ")") return all && guarded
+      const join = tokens[i++]
+      if (join === "or") {
+        all &&= guarded
+        guarded = false
+      } else if (join !== "and") return
+    }
+  }
+  return expression(0) === true && i === tokens.length
+}
+
 export const pypiDependencies: DependencySource = (client, name, version) => {
   const url = `${base(name)}/${encodeURIComponent(version)}/json`
   return client.get(url, (body) => {
@@ -37,9 +77,12 @@ export const pypiDependencies: DependencySource = (client, name, version) => {
       const requirement = typeof raw === "string" ? /^([a-z\d][a-z\d._-]*)(.*)$/i.exec(raw.trim()) : null
       if (!requirement?.[1]) throw new Error("Unrecognized PyPI requirement")
       const constraint = requirement[2]?.trim() || "*"
-      const marker = constraint.slice(constraint.indexOf(";") + 1)
-      return dependency("pypi", requirement[1].replace(/[-_.]+/g, "-"), constraint, url,
-        constraint.includes(";") && /\bextra\b/.test(marker))
+      // A direct URL can itself contain semicolons. Its PEP 508 marker starts after whitespace.
+      const direct = /^(?:\[[^\]]*\]\s*)?@/.test(constraint)
+      const separator = direct ? constraint.search(/(?<=\s);/) : constraint.indexOf(";")
+      const edge = dependency("pypi", requirement[1].replace(/[-_.]+/g, "-"), constraint, url, separator >= 0)
+      if (separator >= 0 && requiresBuildExtra(constraint.slice(separator + 1))) edge.phase = "build"
+      return edge
     }))
   })
 }
