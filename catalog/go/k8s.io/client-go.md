@@ -69,6 +69,240 @@ scope_sources:
     accessed: 2026-12-23
     quote: "MinVersion:         tls.VersionTLS12,"
     id: tls-config
+  - id: kc-client
+    url: https://raw.githubusercontent.com/kubernetes/client-go/ec0f80aaefc87f1d99cb5a7515f6dba845e17280/rest/transport.go
+    title: client-go v0.38.0 rest/transport.go
+    published: null
+    accessed: '2026-12-29'
+    quote: transport, err := TransportFor(config)
+  - id: kc-transport
+    url: https://raw.githubusercontent.com/kubernetes/client-go/ec0f80aaefc87f1d99cb5a7515f6dba845e17280/rest/transport.go
+    title: client-go v0.38.0 rest/transport.go
+    published: null
+    accessed: '2026-12-29'
+    quote: return transport.New(cfg)
+  - id: kc-default
+    url: https://raw.githubusercontent.com/kubernetes/client-go/ec0f80aaefc87f1d99cb5a7515f6dba845e17280/transport/cache.go
+    title: client-go v0.38.0 transport/cache.go
+    published: null
+    accessed: '2026-12-29'
+    quote: "if tlsConfig == nil && config.DialHolder == nil && config.Proxy == nil && connectionPoolSize(config) == 0 {\n\t\treturn http.DefaultTransport, nil"
+  - id: kc-http
+    url: https://raw.githubusercontent.com/kubernetes/client-go/ec0f80aaefc87f1d99cb5a7515f6dba845e17280/rest/transport.go
+    title: client-go v0.38.0 rest/transport.go
+    published: null
+    accessed: '2026-12-29'
+    quote: httpClient = http.DefaultClient
+  - id: module-floor-5
+    url: https://raw.githubusercontent.com/kubernetes/client-go/ec0f80aaefc87f1d99cb5a7515f6dba845e17280/go.mod
+    title: client-go v0.38.0 go.mod
+    published: null
+    accessed: '2026-12-29'
+    quote: go 1.27.0
+  - id: kc-custom
+    url: https://raw.githubusercontent.com/kubernetes/client-go/ec0f80aaefc87f1d99cb5a7515f6dba845e17280/transport/transport.go
+    title: client-go v0.38.0 transport/transport.go
+    published: null
+    accessed: '2026-12-29'
+    quote: "if config.Transport != nil {\n\t\trt = config.Transport\n\t} else {\n\t\trt, err = tlsCache.get(config)"
+  - id: kc-config
+    url: https://raw.githubusercontent.com/kubernetes/client-go/ec0f80aaefc87f1d99cb5a7515f6dba845e17280/transport/cache.go
+    title: client-go v0.38.0 transport/cache.go
+    published: null
+    accessed: '2026-12-29'
+    quote: tlsConfig, err := TLSConfigFor(config)
+  - id: kc-noopts
+    url: https://raw.githubusercontent.com/kubernetes/client-go/ec0f80aaefc87f1d99cb5a7515f6dba845e17280/transport/transport.go
+    title: client-go v0.38.0 transport/transport.go
+    published: null
+    accessed: '2026-12-29'
+    quote: "if !(c.HasCA() || c.HasCertAuth() || c.HasCertCallback() || c.TLS.Insecure || len(c.TLS.ServerName) > 0 || len(c.TLS.NextProtos) > 0) {\n\t\treturn nil, nil"
+  - id: http-zero
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/net/http/client.go
+    title: Go 1.27.5 net/http/client.go
+    published: null
+    accessed: '2026-12-29'
+    quote: var DefaultClient = &Client{}
+  - id: http-pass
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/net/http/client.go
+    title: Go 1.27.5 net/http/client.go
+    published: null
+    accessed: '2026-12-29'
+    quote: "if c.Transport != nil {\n\t\treturn c.Transport\n\t}\n\treturn DefaultTransport"
+  - id: http-nil
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/net/http/transport.go
+    title: Go 1.27.5 net/http/transport.go
+    published: null
+    accessed: '2026-12-29'
+    quote: "TLSClientConfig specifies the TLS configuration to use with\n\t// tls.Client.\n\t// If nil, the default configuration is used."
+  - id: kc-godebug
+    url: https://raw.githubusercontent.com/kubernetes/client-go/ec0f80aaefc87f1d99cb5a7515f6dba845e17280/go.mod
+    title: client-go v0.38.0 go.mod
+    published: null
+    accessed: '2026-12-29'
+    quote: godebug default=go1.27
+  - id: http-config
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/net/http/transport.go
+    title: Go 1.27.5 net/http/transport.go
+    published: null
+    accessed: '2026-12-29'
+    quote: cfg := cloneTLSConfig(pconn.t.TLSClientConfig)
+  - id: http-client
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/net/http/transport.go
+    title: Go 1.27.5 net/http/transport.go
+    published: null
+    accessed: '2026-12-29'
+    quote: tlsConn := tls.Client(plainConn, cfg)
+  - id: tls-empty
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/common.go
+    title: Go 1.27.5 crypto/tls/common.go
+    published: null
+    accessed: '2026-12-29'
+    quote: "If empty, the default\n\t// will be used."
+  - id: tls-hello
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/common.go
+    title: Go 1.27.5 crypto/tls/common.go
+    published: null
+    accessed: '2026-12-29'
+    quote: "In the initial TLS 1.3 ClientHello, clients using the default\n\t// CurvePreferences send a [CurveP384] key share alongside [X25519MLKEM768],\n\t// or on its own if post-quantum key exchanges are disabled."
+  - id: tls-selected
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/handshake_client_tls13.go
+    title: Go 1.27.5 crypto/tls/handshake_client_tls13.go
+    published: null
+    accessed: '2026-12-29'
+    quote: c.curveID = serverShare.group
+  - id: tls-module
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/doc/godebug.md
+    title: Go 1.27.5 doc/godebug.md
+    published: null
+    accessed: '2026-12-29'
+    quote: "the defaults for the Go toolchain used to build the program,\namended to match the Go version listed in `go.mod`,"
+  - id: tls-13
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/common.go
+    title: Go 1.27.5 crypto/tls/common.go
+    published: null
+    accessed: '2026-12-29'
+    quote: ML-DSA codepoints are only defined for TLS 1.3.
+  - id: tls-client-signatures
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/handshake_client.go
+    title: Go 1.27.5 crypto/tls/handshake_client.go
+    published: null
+    accessed: '2026-12-29'
+    quote: hello.supportedSignatureAlgorithms = supportedSignatureAlgorithms(minVersion, maxVersion)
+  - id: tls-schemes
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/defaults.go
+    title: Go 1.27.5 crypto/tls/defaults.go
+    published: null
+    accessed: '2026-12-29'
+    quote: "MLDSA44,\n\t\tMLDSA65,\n\t\tMLDSA87,"
+  - id: tls-proof
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/handshake_client_tls13.go
+    title: Go 1.27.5 crypto/tls/handshake_client_tls13.go
+    published: null
+    accessed: '2026-12-29'
+    quote: "if err := verifyHandshakeSignature(sigType, c.peerCertificates[0].PublicKey,\n\t\tsigHash, signed, certVerify.signature); err != nil {"
+  - id: tls-verifier
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/auth.go
+    title: Go 1.27.5 crypto/tls/auth.go
+    published: null
+    accessed: '2026-12-29'
+    quote: if err := mldsa.Verify(pubKey, signed, sig, nil); err != nil {
+  - id: tls-chain
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/common.go
+    title: Go 1.27.5 crypto/tls/common.go
+    published: null
+    accessed: '2026-12-29'
+    quote: Omit ML-DSA from signature_algorithms_cert in Go 1.27
+  - id: tls-fips
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/common.go
+    title: Go 1.27.5 crypto/tls/common.go
+    published: null
+    accessed: '2026-12-29'
+    quote: ML-DSA is not available in FIPS 140-3 module v1.0.0.
+  - id: kc-use
+    url: https://raw.githubusercontent.com/kubernetes/client-go/ec0f80aaefc87f1d99cb5a7515f6dba845e17280/transport/cache.go
+    title: client-go v0.38.0 transport/cache.go
+    published: null
+    accessed: '2026-12-29'
+    quote: return utilnet.SetTransportDefaults(&http.Transport{
+  - id: kc-set
+    url: https://raw.githubusercontent.com/kubernetes/client-go/ec0f80aaefc87f1d99cb5a7515f6dba845e17280/transport/cache.go
+    title: client-go v0.38.0 transport/cache.go
+    published: null
+    accessed: '2026-12-29'
+    quote: 'TLSClientConfig:     tlsConfig,'
+  - id: kc-version
+    url: https://raw.githubusercontent.com/kubernetes/client-go/ec0f80aaefc87f1d99cb5a7515f6dba845e17280/transport/transport.go
+    title: client-go v0.38.0 transport/transport.go
+    published: null
+    accessed: '2026-12-29'
+    quote: "MinVersion:         tls.VersionTLS12,\n\t\tInsecureSkipVerify: c.TLS.Insecure,\n\t\tServerName:         c.TLS.ServerName,\n\t\tNextProtos:         c.TLS.NextProtos,"
+  - id: kc-ca
+    url: https://raw.githubusercontent.com/kubernetes/client-go/ec0f80aaefc87f1d99cb5a7515f6dba845e17280/rest/transport.go
+    title: client-go v0.38.0 rest/transport.go
+    published: null
+    accessed: '2026-12-29'
+    quote: 'CAData:     c.CAData,'
+  - id: kc-cert
+    url: https://raw.githubusercontent.com/kubernetes/client-go/ec0f80aaefc87f1d99cb5a7515f6dba845e17280/transport/transport.go
+    title: client-go v0.38.0 transport/transport.go
+    published: null
+    accessed: '2026-12-29'
+    quote: tlsConfig.RootCAs = rootCAs
+  - id: kc-new
+    url: https://raw.githubusercontent.com/kubernetes/client-go/ec0f80aaefc87f1d99cb5a7515f6dba845e17280/transport/cache.go
+    title: client-go v0.38.0 transport/cache.go
+    published: null
+    accessed: '2026-12-29'
+    quote: httpTransport := newTransport(config, tlsConfig, dial)
+  - id: kc-module
+    url: https://raw.githubusercontent.com/kubernetes/client-go/ec0f80aaefc87f1d99cb5a7515f6dba845e17280/go.mod
+    title: client-go v0.38.0 go.mod
+    published: null
+    accessed: '2026-12-29'
+    quote: k8s.io/apimachinery v0.38.0
+  - id: kc-util
+    url: https://raw.githubusercontent.com/kubernetes/apimachinery/5ff9c3d6f6177a64fb60dbd47858e50c3b9b32a9/pkg/util/net/http.go
+    title: apimachinery v0.38.0 pkg/util/net/http.go
+    published: null
+    accessed: '2026-12-29'
+    quote: "SetTransportDefaults applies the defaults from http.DefaultTransport\n// for the Proxy, Dial, and TLSHandshakeTimeout fields if unset"
+  - id: kc-xnet
+    url: https://raw.githubusercontent.com/kubernetes/client-go/ec0f80aaefc87f1d99cb5a7515f6dba845e17280/go.mod
+    title: client-go v0.38.0 go.mod
+    published: null
+    accessed: '2026-12-29'
+    quote: golang.org/x/net v0.63.0
+  - id: kc-h2-path
+    url: https://raw.githubusercontent.com/kubernetes/apimachinery/5ff9c3d6f6177a64fb60dbd47858e50c3b9b32a9/pkg/util/net/http.go
+    title: apimachinery v0.38.0 pkg/util/net/http.go
+    published: null
+    accessed: '2026-12-29'
+    quote: t2, err := http2.ConfigureTransports(t)
+  - id: kc-h2-dispatch
+    url: https://raw.githubusercontent.com/golang/net/e573c118f8a9bddf68306f814cd38dbe11bf7b10/http2/transport_common.go
+    title: golang.org/x/net v0.63.0 HTTP/2 transport
+    published: null
+    accessed: '2026-12-29'
+    quote: "func ConfigureTransports(t1 *http.Transport) (*Transport, error) {\n\treturn configureTransports(t1)"
+  - id: kc-wrap
+    url: https://raw.githubusercontent.com/golang/net/e573c118f8a9bddf68306f814cd38dbe11bf7b10/http2/transport_wrap.go
+    title: golang.org/x/net v0.63.0 HTTP/2 transport
+    published: null
+    accessed: '2026-12-29'
+    quote: //go:build go1.27 && !http2legacy
+  - id: kc-h2
+    url: https://raw.githubusercontent.com/golang/net/e573c118f8a9bddf68306f814cd38dbe11bf7b10/http2/transport_wrap.go
+    title: golang.org/x/net v0.63.0 HTTP/2 transport
+    published: null
+    accessed: '2026-12-29'
+    quote: "if t1.TLSClientConfig == nil {\n\t\tt1.TLSClientConfig = &tls.Config{}\n\t}"
+  - id: tls-max
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/common.go
+    title: Go 1.27.5 crypto/tls/common.go
+    published: null
+    accessed: '2026-12-29'
+    quote: "By default, the maximum version supported by this package is used,\n\t// which is currently TLS 1.3."
 scopes:
   - id: tls
     label: Outbound HTTPS client
@@ -93,6 +327,425 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: rest-default-go127
+    label: client-go 0.38.0 default HTTPS client
+    operation: tls
+    plane: data
+    applies_when: rest.HTTPClientFor uses the unchanged Go default client for a direct HTTPS API request with system trust, no special TLS or authentication options, transport wrapper, proxy, pool or custom dialer. The build uses Go 1.27.5 with Go 1.27 main-module defaults, standard non-FIPS settings and a full TLS 1.3 handshake over TCP.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - kc-client
+      - kc-transport
+      - kc-default
+      - kc-http
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: Go offers X25519MLKEM768 alongside P-384. The Kubernetes API server selects the group and can choose a classical exchange.
+        basis: primary
+        algorithm: X25519MLKEM768
+        since_version: null
+        source_refs:
+          - module-floor-5
+          - kc-client
+          - kc-transport
+          - kc-custom
+          - kc-config
+          - kc-noopts
+          - kc-default
+          - kc-http
+          - http-zero
+          - http-pass
+          - http-nil
+          - kc-godebug
+          - http-config
+          - http-client
+          - tls-empty
+          - tls-hello
+          - tls-selected
+          - tls-module
+      - role: client
+        capability: signatures
+        status: pq-opt-in
+        note: Go can verify an ML-DSA CertificateVerify signature when the Kubernetes API server uses a matching ML-DSA leaf and private key with a trusted chain. Issuer signatures and application credentials are separate.
+        basis: primary
+        algorithm: ML-DSA-44, ML-DSA-65 and ML-DSA-87
+        since_version: null
+        source_refs:
+          - module-floor-5
+          - kc-client
+          - kc-transport
+          - kc-custom
+          - kc-config
+          - kc-noopts
+          - kc-default
+          - kc-http
+          - http-zero
+          - http-pass
+          - http-nil
+          - kc-godebug
+          - http-config
+          - http-client
+          - tls-13
+          - tls-client-signatures
+          - tls-schemes
+          - tls-proof
+          - tls-verifier
+          - tls-chain
+          - tls-fips
+    dependency_review:
+      key_exchange:
+        status: complete
+        note: When TLSConfigFor returns nil and no specialized transport is needed, client-go returns the standard HTTP transport. The default groups apply in this build.
+        source_refs:
+          - module-floor-5
+          - kc-client
+          - kc-transport
+          - kc-custom
+          - kc-config
+          - kc-noopts
+          - kc-default
+          - kc-http
+          - http-zero
+          - http-pass
+          - http-nil
+          - kc-godebug
+          - http-config
+          - http-client
+          - tls-hello
+          - tls-selected
+      signatures:
+        status: complete
+        note: When TLSConfigFor returns nil and no specialized transport is needed, client-go returns the standard HTTP transport. The peer must supply a compatible signing key and certificate.
+        source_refs:
+          - module-floor-5
+          - kc-client
+          - kc-transport
+          - kc-custom
+          - kc-config
+          - kc-noopts
+          - kc-default
+          - kc-http
+          - http-zero
+          - http-pass
+          - http-nil
+          - kc-godebug
+          - http-config
+          - http-client
+          - tls-schemes
+          - tls-proof
+          - tls-verifier
+    requirements:
+      - id: go-offer
+        role: client
+        capability: key_exchange
+        group: go-tls
+        target: go/net/http
+        version_constraint: Go 1.27.5
+        applies_when: rest.HTTPClientFor uses the unchanged Go default client for a direct HTTPS API request with system trust, no special TLS or authentication options, transport wrapper, proxy, pool or custom dialer. The build uses Go 1.27.5 with Go 1.27 main-module defaults, standard non-FIPS settings and a full TLS 1.3 handshake over TCP.
+        feature: TLS 1.3 hybrid group offer
+        source_refs:
+          - kc-client
+          - kc-transport
+          - kc-default
+          - kc-http
+          - http-config
+          - http-client
+        selection: selected
+        evaluation:
+          status: met
+          bound_version: 1.27.5
+          note: When TLSConfigFor returns nil and no specialized transport is needed, client-go returns the standard HTTP transport. The default groups apply in this build.
+          source_refs:
+            - module-floor-5
+            - kc-client
+            - kc-transport
+            - kc-custom
+            - kc-config
+            - kc-noopts
+            - kc-default
+            - kc-http
+            - http-zero
+            - http-pass
+            - http-nil
+            - kc-godebug
+            - http-config
+            - http-client
+            - tls-hello
+            - tls-selected
+      - id: go-verification
+        role: client
+        capability: signatures
+        group: go-tls
+        target: go/net/http
+        version_constraint: Go 1.27.5
+        applies_when: rest.HTTPClientFor uses the unchanged Go default client for a direct HTTPS API request with system trust, no special TLS or authentication options, transport wrapper, proxy, pool or custom dialer. The build uses Go 1.27.5 with Go 1.27 main-module defaults, standard non-FIPS settings and a full TLS 1.3 handshake over TCP.
+        feature: TLS 1.3 CertificateVerify verification
+        source_refs:
+          - kc-client
+          - kc-transport
+          - kc-default
+          - kc-http
+          - http-config
+          - http-client
+        selection: selected
+        evaluation:
+          status: setup
+          bound_version: 1.27.5
+          note: When TLSConfigFor returns nil and no specialized transport is needed, client-go returns the standard HTTP transport. The peer must supply a compatible signing key and certificate.
+          source_refs:
+            - module-floor-5
+            - kc-client
+            - kc-transport
+            - kc-custom
+            - kc-config
+            - kc-noopts
+            - kc-default
+            - kc-http
+            - http-zero
+            - http-pass
+            - http-nil
+            - kc-godebug
+            - http-config
+            - http-client
+            - tls-schemes
+            - tls-proof
+            - tls-verifier
+  - id: rest-ca-go127
+    label: client-go 0.38.0 HTTPS client with cluster CA data
+    operation: tls
+    plane: data
+    applies_when: rest.HTTPClientFor uses cluster CA data with certificate verification enabled, apimachinery 0.38.0 and x/net 0.63.0 without the http2legacy tag. No custom transport, dialer, wrapper, proxy or client certificate is supplied. The build uses Go 1.27.5 with Go 1.27 main-module defaults, standard non-FIPS settings and a full TLS 1.3 handshake over TCP.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - kc-client
+      - kc-transport
+      - kc-config
+      - kc-use
+      - kc-set
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: Go offers X25519MLKEM768 alongside P-384. The Kubernetes API server selects the group and can choose a classical exchange.
+        basis: primary
+        algorithm: X25519MLKEM768
+        since_version: null
+        source_refs:
+          - module-floor-5
+          - kc-client
+          - kc-transport
+          - kc-custom
+          - kc-config
+          - kc-version
+          - kc-ca
+          - kc-cert
+          - kc-new
+          - kc-use
+          - kc-set
+          - kc-module
+          - kc-util
+          - kc-xnet
+          - kc-h2-path
+          - kc-h2-dispatch
+          - kc-wrap
+          - kc-h2
+          - tls-max
+          - http-config
+          - http-client
+          - tls-empty
+          - tls-hello
+          - tls-selected
+          - tls-module
+      - role: client
+        capability: signatures
+        status: pq-opt-in
+        note: Go can verify an ML-DSA CertificateVerify signature when the Kubernetes API server uses a matching ML-DSA leaf and private key with a trusted chain. Issuer signatures and application credentials are separate.
+        basis: primary
+        algorithm: ML-DSA-44, ML-DSA-65 and ML-DSA-87
+        since_version: null
+        source_refs:
+          - module-floor-5
+          - kc-client
+          - kc-transport
+          - kc-custom
+          - kc-config
+          - kc-version
+          - kc-ca
+          - kc-cert
+          - kc-new
+          - kc-use
+          - kc-set
+          - kc-module
+          - kc-util
+          - kc-xnet
+          - kc-h2-path
+          - kc-h2-dispatch
+          - kc-wrap
+          - kc-h2
+          - tls-max
+          - http-config
+          - http-client
+          - tls-13
+          - tls-client-signatures
+          - tls-schemes
+          - tls-proof
+          - tls-verifier
+          - tls-chain
+          - tls-fips
+    dependency_review:
+      key_exchange:
+        status: complete
+        note: TLSConfigFor sets a TLS 1.2 minimum and loads the cluster CA. The transport still allows TLS 1.3 and leaves group selection to Go. The default groups apply in this build.
+        source_refs:
+          - module-floor-5
+          - kc-client
+          - kc-transport
+          - kc-custom
+          - kc-config
+          - kc-version
+          - kc-ca
+          - kc-cert
+          - kc-new
+          - kc-use
+          - kc-set
+          - kc-module
+          - kc-util
+          - kc-xnet
+          - kc-h2-path
+          - kc-h2-dispatch
+          - kc-wrap
+          - kc-h2
+          - tls-max
+          - http-config
+          - http-client
+          - tls-hello
+          - tls-selected
+      signatures:
+        status: complete
+        note: TLSConfigFor sets a TLS 1.2 minimum and loads the cluster CA. The transport still allows TLS 1.3 and leaves group selection to Go. The peer must supply a compatible signing key and certificate.
+        source_refs:
+          - module-floor-5
+          - kc-client
+          - kc-transport
+          - kc-custom
+          - kc-config
+          - kc-version
+          - kc-ca
+          - kc-cert
+          - kc-new
+          - kc-use
+          - kc-set
+          - kc-module
+          - kc-util
+          - kc-xnet
+          - kc-h2-path
+          - kc-h2-dispatch
+          - kc-wrap
+          - kc-h2
+          - tls-max
+          - http-config
+          - http-client
+          - tls-schemes
+          - tls-proof
+          - tls-verifier
+    requirements:
+      - id: go-offer
+        role: client
+        capability: key_exchange
+        group: go-tls
+        target: go/net/http
+        version_constraint: Go 1.27.5
+        applies_when: rest.HTTPClientFor uses cluster CA data with certificate verification enabled, apimachinery 0.38.0 and x/net 0.63.0 without the http2legacy tag. No custom transport, dialer, wrapper, proxy or client certificate is supplied. The build uses Go 1.27.5 with Go 1.27 main-module defaults, standard non-FIPS settings and a full TLS 1.3 handshake over TCP.
+        feature: TLS 1.3 hybrid group offer
+        source_refs:
+          - kc-client
+          - kc-transport
+          - kc-config
+          - kc-use
+          - kc-set
+          - http-config
+          - http-client
+        selection: selected
+        evaluation:
+          status: met
+          bound_version: 1.27.5
+          note: TLSConfigFor sets a TLS 1.2 minimum and loads the cluster CA. The transport still allows TLS 1.3 and leaves group selection to Go. The default groups apply in this build.
+          source_refs:
+            - module-floor-5
+            - kc-client
+            - kc-transport
+            - kc-custom
+            - kc-config
+            - kc-version
+            - kc-ca
+            - kc-cert
+            - kc-new
+            - kc-use
+            - kc-set
+            - kc-module
+            - kc-util
+            - kc-xnet
+            - kc-h2-path
+            - kc-h2-dispatch
+            - kc-wrap
+            - kc-h2
+            - tls-max
+            - http-config
+            - http-client
+            - tls-hello
+            - tls-selected
+      - id: go-verification
+        role: client
+        capability: signatures
+        group: go-tls
+        target: go/net/http
+        version_constraint: Go 1.27.5
+        applies_when: rest.HTTPClientFor uses cluster CA data with certificate verification enabled, apimachinery 0.38.0 and x/net 0.63.0 without the http2legacy tag. No custom transport, dialer, wrapper, proxy or client certificate is supplied. The build uses Go 1.27.5 with Go 1.27 main-module defaults, standard non-FIPS settings and a full TLS 1.3 handshake over TCP.
+        feature: TLS 1.3 CertificateVerify verification
+        source_refs:
+          - kc-client
+          - kc-transport
+          - kc-config
+          - kc-use
+          - kc-set
+          - http-config
+          - http-client
+        selection: selected
+        evaluation:
+          status: setup
+          bound_version: 1.27.5
+          note: TLSConfigFor sets a TLS 1.2 minimum and loads the cluster CA. The transport still allows TLS 1.3 and leaves group selection to Go. The peer must supply a compatible signing key and certificate.
+          source_refs:
+            - module-floor-5
+            - kc-client
+            - kc-transport
+            - kc-custom
+            - kc-config
+            - kc-version
+            - kc-ca
+            - kc-cert
+            - kc-new
+            - kc-use
+            - kc-set
+            - kc-module
+            - kc-util
+            - kc-xnet
+            - kc-h2-path
+            - kc-h2-dispatch
+            - kc-wrap
+            - kc-h2
+            - tls-max
+            - http-config
+            - http-client
+            - tls-schemes
+            - tls-proof
+            - tls-verifier
 dependencies:
   - target: go/github.com/go-logr/logr
     constraint: v1.4.4

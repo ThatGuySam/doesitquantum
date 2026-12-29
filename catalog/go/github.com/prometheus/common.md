@@ -69,6 +69,150 @@ scope_sources:
     accessed: 2026-12-15
     quote: "MinVersion:         uint16(cfg.MinVersion),\n\t\tMaxVersion:         uint16(cfg.MaxVersion),"
     id: tls-config
+  - id: pm-client
+    url: https://raw.githubusercontent.com/prometheus/common/4480bd0833ee06701ffa8710a086a9aa9d8848ae/config/http_config.go
+    title: common v0.75.0 config/http_config.go
+    published: null
+    accessed: '2026-12-29'
+    quote: rt, err := NewRoundTripperFromConfig(cfg, name, optFuncs...)
+  - id: pm-http
+    url: https://raw.githubusercontent.com/prometheus/common/4480bd0833ee06701ffa8710a086a9aa9d8848ae/config/http_config.go
+    title: common v0.75.0 config/http_config.go
+    published: null
+    accessed: '2026-12-29'
+    quote: var rt http.RoundTripper = &http.Transport{
+  - id: pm-tls
+    url: https://raw.githubusercontent.com/prometheus/common/4480bd0833ee06701ffa8710a086a9aa9d8848ae/config/http_config.go
+    title: common v0.75.0 config/http_config.go
+    published: null
+    accessed: '2026-12-29'
+    quote: 'TLSClientConfig:       tlsConfig,'
+  - id: module-floor-1
+    url: https://raw.githubusercontent.com/prometheus/common/4480bd0833ee06701ffa8710a086a9aa9d8848ae/go.mod
+    title: common v0.75.0 go.mod
+    published: null
+    accessed: '2026-12-29'
+    quote: go 1.26.0
+  - id: pm-default
+    url: https://raw.githubusercontent.com/prometheus/common/4480bd0833ee06701ffa8710a086a9aa9d8848ae/config/http_config.go
+    title: common v0.75.0 config/http_config.go
+    published: null
+    accessed: '2026-12-29'
+    quote: "DefaultHTTPClientConfig = HTTPClientConfig{\n\t\tFollowRedirects: true,\n\t\tEnableHTTP2:     true,\n\t}"
+  - id: pm-options
+    url: https://raw.githubusercontent.com/prometheus/common/4480bd0833ee06701ffa8710a086a9aa9d8848ae/config/http_config.go
+    title: common v0.75.0 config/http_config.go
+    published: null
+    accessed: '2026-12-29'
+    quote: 'newTLSConfigFunc: NewTLSConfigWithContext,'
+  - id: pm-create
+    url: https://raw.githubusercontent.com/prometheus/common/4480bd0833ee06701ffa8710a086a9aa9d8848ae/config/http_config.go
+    title: common v0.75.0 config/http_config.go
+    published: null
+    accessed: '2026-12-29'
+    quote: tlsConfig, err := opts.newTLSConfigFunc(ctx, &cfg.TLSConfig, WithSecretManager(opts.secretManager))
+  - id: pm-settings
+    url: https://raw.githubusercontent.com/prometheus/common/4480bd0833ee06701ffa8710a086a9aa9d8848ae/config/http_config.go
+    title: common v0.75.0 config/http_config.go
+    published: null
+    accessed: '2026-12-29'
+    quote: "tlsConfig := &tls.Config{\n\t\tInsecureSkipVerify: cfg.InsecureSkipVerify,\n\t\tMinVersion:         uint16(cfg.MinVersion),\n\t\tMaxVersion:         uint16(cfg.MaxVersion),\n\t}"
+  - id: pm-return
+    url: https://raw.githubusercontent.com/prometheus/common/4480bd0833ee06701ffa8710a086a9aa9d8848ae/config/http_config.go
+    title: common v0.75.0 config/http_config.go
+    published: null
+    accessed: '2026-12-29'
+    quote: return newRT(tlsConfig)
+  - id: pm-override
+    url: https://raw.githubusercontent.com/prometheus/common/4480bd0833ee06701ffa8710a086a9aa9d8848ae/config/http_config.go
+    title: common v0.75.0 config/http_config.go
+    published: null
+    accessed: '2026-12-29'
+    quote: WithNewTLSConfigFunc allows you to override the func that creates the TLS config
+  - id: tls-max
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/common.go
+    title: Go 1.27.5 crypto/tls/common.go
+    published: null
+    accessed: '2026-12-29'
+    quote: "By default, the maximum version supported by this package is used,\n\t// which is currently TLS 1.3."
+  - id: http-config
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/net/http/transport.go
+    title: Go 1.27.5 net/http/transport.go
+    published: null
+    accessed: '2026-12-29'
+    quote: cfg := cloneTLSConfig(pconn.t.TLSClientConfig)
+  - id: http-client
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/net/http/transport.go
+    title: Go 1.27.5 net/http/transport.go
+    published: null
+    accessed: '2026-12-29'
+    quote: tlsConn := tls.Client(plainConn, cfg)
+  - id: tls-empty
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/common.go
+    title: Go 1.27.5 crypto/tls/common.go
+    published: null
+    accessed: '2026-12-29'
+    quote: "If empty, the default\n\t// will be used."
+  - id: tls-hello
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/common.go
+    title: Go 1.27.5 crypto/tls/common.go
+    published: null
+    accessed: '2026-12-29'
+    quote: "In the initial TLS 1.3 ClientHello, clients using the default\n\t// CurvePreferences send a [CurveP384] key share alongside [X25519MLKEM768],\n\t// or on its own if post-quantum key exchanges are disabled."
+  - id: tls-selected
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/handshake_client_tls13.go
+    title: Go 1.27.5 crypto/tls/handshake_client_tls13.go
+    published: null
+    accessed: '2026-12-29'
+    quote: c.curveID = serverShare.group
+  - id: tls-module
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/doc/godebug.md
+    title: Go 1.27.5 doc/godebug.md
+    published: null
+    accessed: '2026-12-29'
+    quote: "the defaults for the Go toolchain used to build the program,\namended to match the Go version listed in `go.mod`,"
+  - id: tls-13
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/common.go
+    title: Go 1.27.5 crypto/tls/common.go
+    published: null
+    accessed: '2026-12-29'
+    quote: ML-DSA codepoints are only defined for TLS 1.3.
+  - id: tls-client-signatures
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/handshake_client.go
+    title: Go 1.27.5 crypto/tls/handshake_client.go
+    published: null
+    accessed: '2026-12-29'
+    quote: hello.supportedSignatureAlgorithms = supportedSignatureAlgorithms(minVersion, maxVersion)
+  - id: tls-schemes
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/defaults.go
+    title: Go 1.27.5 crypto/tls/defaults.go
+    published: null
+    accessed: '2026-12-29'
+    quote: "MLDSA44,\n\t\tMLDSA65,\n\t\tMLDSA87,"
+  - id: tls-proof
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/handshake_client_tls13.go
+    title: Go 1.27.5 crypto/tls/handshake_client_tls13.go
+    published: null
+    accessed: '2026-12-29'
+    quote: "if err := verifyHandshakeSignature(sigType, c.peerCertificates[0].PublicKey,\n\t\tsigHash, signed, certVerify.signature); err != nil {"
+  - id: tls-verifier
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/auth.go
+    title: Go 1.27.5 crypto/tls/auth.go
+    published: null
+    accessed: '2026-12-29'
+    quote: if err := mldsa.Verify(pubKey, signed, sig, nil); err != nil {
+  - id: tls-chain
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/common.go
+    title: Go 1.27.5 crypto/tls/common.go
+    published: null
+    accessed: '2026-12-29'
+    quote: Omit ML-DSA from signature_algorithms_cert in Go 1.27
+  - id: tls-fips
+    url: https://raw.githubusercontent.com/golang/go/go1.27.5/src/crypto/tls/common.go
+    title: Go 1.27.5 crypto/tls/common.go
+    published: null
+    accessed: '2026-12-29'
+    quote: ML-DSA is not available in FIPS 140-3 module v1.0.0.
 scopes:
   - id: tls
     label: Prometheus common outbound HTTP TLS
@@ -93,6 +237,184 @@ scopes:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
+  - id: common-https-go127
+    label: Prometheus Common 0.75.0 HTTPS client
+    operation: tls
+    plane: data
+    applies_when: An HTTPS request uses config.NewClientFromConfig with unmodified DefaultHTTPClientConfig and no custom options or proxy. The build uses Go 1.27.5 with Go 1.27 main-module defaults, standard non-FIPS settings and a full TLS 1.3 handshake over TCP.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - pm-client
+      - pm-http
+      - pm-tls
+    claims:
+      - role: client
+        capability: key_exchange
+        status: pq-default
+        note: Go offers X25519MLKEM768 alongside P-384. The HTTPS server selects the group and can choose a classical exchange.
+        basis: primary
+        algorithm: X25519MLKEM768
+        since_version: null
+        source_refs:
+          - module-floor-1
+          - pm-default
+          - pm-client
+          - pm-options
+          - pm-create
+          - pm-settings
+          - pm-return
+          - pm-http
+          - pm-tls
+          - pm-override
+          - tls-max
+          - http-config
+          - http-client
+          - tls-empty
+          - tls-hello
+          - tls-selected
+          - tls-module
+      - role: client
+        capability: signatures
+        status: pq-opt-in
+        note: Go can verify an ML-DSA CertificateVerify signature when the HTTPS server uses a matching ML-DSA leaf and private key with a trusted chain. Issuer signatures and application credentials are separate.
+        basis: primary
+        algorithm: ML-DSA-44, ML-DSA-65 and ML-DSA-87
+        since_version: null
+        source_refs:
+          - module-floor-1
+          - pm-default
+          - pm-client
+          - pm-options
+          - pm-create
+          - pm-settings
+          - pm-return
+          - pm-http
+          - pm-tls
+          - pm-override
+          - tls-max
+          - http-config
+          - http-client
+          - tls-13
+          - tls-client-signatures
+          - tls-schemes
+          - tls-proof
+          - tls-verifier
+          - tls-chain
+          - tls-fips
+    dependency_review:
+      key_exchange:
+        status: complete
+        note: The standard TLS builder passes the default version limits to an HTTP transport. A custom TLS builder or a maximum below TLS 1.3 changes this path. The default groups apply in this build.
+        source_refs:
+          - module-floor-1
+          - pm-default
+          - pm-client
+          - pm-options
+          - pm-create
+          - pm-settings
+          - pm-return
+          - pm-http
+          - pm-tls
+          - pm-override
+          - tls-max
+          - http-config
+          - http-client
+          - tls-hello
+          - tls-selected
+      signatures:
+        status: complete
+        note: The standard TLS builder passes the default version limits to an HTTP transport. A custom TLS builder or a maximum below TLS 1.3 changes this path. The peer must supply a compatible signing key and certificate.
+        source_refs:
+          - module-floor-1
+          - pm-default
+          - pm-client
+          - pm-options
+          - pm-create
+          - pm-settings
+          - pm-return
+          - pm-http
+          - pm-tls
+          - pm-override
+          - tls-max
+          - http-config
+          - http-client
+          - tls-schemes
+          - tls-proof
+          - tls-verifier
+    requirements:
+      - id: go-offer
+        role: client
+        capability: key_exchange
+        group: go-tls
+        target: go/net/http
+        version_constraint: Go 1.27.5
+        applies_when: An HTTPS request uses config.NewClientFromConfig with unmodified DefaultHTTPClientConfig and no custom options or proxy. The build uses Go 1.27.5 with Go 1.27 main-module defaults, standard non-FIPS settings and a full TLS 1.3 handshake over TCP.
+        feature: TLS 1.3 hybrid group offer
+        source_refs:
+          - pm-client
+          - pm-http
+          - pm-tls
+          - http-config
+          - http-client
+        selection: selected
+        evaluation:
+          status: met
+          bound_version: 1.27.5
+          note: The standard TLS builder passes the default version limits to an HTTP transport. A custom TLS builder or a maximum below TLS 1.3 changes this path. The default groups apply in this build.
+          source_refs:
+            - module-floor-1
+            - pm-default
+            - pm-client
+            - pm-options
+            - pm-create
+            - pm-settings
+            - pm-return
+            - pm-http
+            - pm-tls
+            - pm-override
+            - tls-max
+            - http-config
+            - http-client
+            - tls-hello
+            - tls-selected
+      - id: go-verification
+        role: client
+        capability: signatures
+        group: go-tls
+        target: go/net/http
+        version_constraint: Go 1.27.5
+        applies_when: An HTTPS request uses config.NewClientFromConfig with unmodified DefaultHTTPClientConfig and no custom options or proxy. The build uses Go 1.27.5 with Go 1.27 main-module defaults, standard non-FIPS settings and a full TLS 1.3 handshake over TCP.
+        feature: TLS 1.3 CertificateVerify verification
+        source_refs:
+          - pm-client
+          - pm-http
+          - pm-tls
+          - http-config
+          - http-client
+        selection: selected
+        evaluation:
+          status: setup
+          bound_version: 1.27.5
+          note: The standard TLS builder passes the default version limits to an HTTP transport. A custom TLS builder or a maximum below TLS 1.3 changes this path. The peer must supply a compatible signing key and certificate.
+          source_refs:
+            - module-floor-1
+            - pm-default
+            - pm-client
+            - pm-options
+            - pm-create
+            - pm-settings
+            - pm-return
+            - pm-http
+            - pm-tls
+            - pm-override
+            - tls-max
+            - http-config
+            - http-client
+            - tls-schemes
+            - tls-proof
+            - tls-verifier
 dependencies:
   - target: go/github.com/alecthomas/kingpin/v2
     constraint: v2.4.0
