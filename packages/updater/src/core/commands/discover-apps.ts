@@ -38,12 +38,21 @@ export function desktopSlug(name: string): string {
 }
 
 function appEntry(app: ChartApp, lookup: AppleApp, id: string, ecosystem: string, distribution: Distribution, date: string, source: Evidence): Entry {
-  const summary = "Not reviewed yet."
   const capability: Capability = { status: "unknown", since_version: null, algorithm: null, note: "", sources: [] }
   const sentence = lookup.genre && lookup.seller ? `${app.name} is a ${lookup.genre.toLowerCase()} app from ${lookup.seller}.` : null
   const description = plainSentence(sentence) &&
     !/\b(?:post[- ]quantum|quantum[- ]safe|not applicable|needs (?:setup|info))\b/i.test(sentence) ? sentence : null
-  const version = distribution.platform === "macos" && lookup.kind !== "mac-software" ? null : lookup.version
+  const mac = distribution.platform === "macos"
+  const mobileLookup = mac && lookup.kind !== "mac-software"
+  const version = mobileLookup ? null : lookup.version
+  const platform = mac ? "macOS" : "iOS"
+  // Limit interpolated metadata to numeric releases because the summary is also Markdown.
+  const release = /^\d{1,8}(?:\.\d{1,8}){0,4}$/
+  const scope = mobileLookup ? `Apple returned iOS metadata for Mac listing ${app.trackId}. The Mac version remains unknown.`
+    : version && release.test(version) && lookup.minimumOsVersion && release.test(lookup.minimumOsVersion)
+      ? `Apple lists ${platform} ${lookup.minimumOsVersion} as the minimum for version ${version}.`
+      : `Apple lists this ${platform} app under ID ${app.trackId}.`
+  const summary = `${scope} Key exchange and signature support remain unverified.`
   return {
     schema_version: 3, id, ecosystem, name: app.name, kind: "app", vendor: lookup.seller, parent: null,
     uses_public_key_crypto: "indirect", key_exchange: capability, signatures: capability, summary,
@@ -172,10 +181,7 @@ export async function discoverApps(input: RunInput<{ store: AppStore; country?: 
       skipped.push({ key, reason: problems.join("; ") })
       return row
     }
-    const body = mobileLookup
-      ? "Mac App Store chart entry. Apple Lookup returned iOS metadata for the chart ID. The Mac build version requires its own evidence."
-      : undefined
-    changes.push({ op: "add-entry", key, path: entryFile(entry), entry, method, body,
+    changes.push({ op: "add-entry", key, path: entryFile(entry), entry, method,
       changelog: { type: "added", summary: `Add from the ${country.toUpperCase()} App Store top free ${iosChart ? "iPhone" : "Mac"} apps.` },
       evidence: [chart.evidence, observation.evidence, APPLE_TLS_GUIDE] })
     occupied.add(key)

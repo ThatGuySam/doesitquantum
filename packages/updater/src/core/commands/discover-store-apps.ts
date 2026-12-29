@@ -85,15 +85,20 @@ export function proposeStoreApps({ catalog, date }: RunInput, store: Store, list
     const key = `${ecosystem}/${id}`
     const display = names.has(normalizeProductName(name)) ? `${name} (${windows ? "Windows" : "Android"})` : name
     const uniqueName = names.has(normalizeProductName(display)) ? `${display} (${row.id})` : display
-    const version = row.version && row.evidence.at(-1)
+    const lookup = row.versionLookup ?? (row.version ? row.evidence.at(-1) : undefined)
+    const scope = !windows ? `The Android chart identifies Google Play package ${row.id} without a verified version.`
+      : row.version ? `The Microsoft Store reports version ${row.version} for Windows.`
+      : lookup ? `The Microsoft Store returned no usable Windows package version for ${row.id}.`
+      : `The Windows chart identifies Microsoft Store listing ${row.id} without a verified version.`
+    const summary = `${scope} Key exchange and signature support remain unverified.`
     const capability = { status: "unknown", since_version: null, algorithm: null, note: "", sources: [] } as const
     const entry: Entry = {
       schema_version: 3, id, ecosystem, name: uniqueName, kind: "app", vendor: row.vendor, parent: null,
       registry, distributions: additions, upstream_url: row.url, aliases: [],
       description: null, description_source: null, latest_known_version: row.version,
-      latest_known_version_source: version ? version.url : null, latest_known_version_checked: version ? date : null,
+      latest_known_version_source: lookup?.url ?? null, latest_known_version_checked: lookup ? date : null,
       uses_public_key_crypto: "indirect", key_exchange: { ...capability, sources: [] },
-      signatures: { ...capability, sources: [] }, confidence: "unverified", summary: "Not reviewed yet.",
+      signatures: { ...capability, sources: [] }, confidence: "unverified", summary,
       status_changed: date, last_verified: date,
       applicability: { value: "applicable", reason_code: "unreviewed",
         reason: "The app's network and cryptographic operations have not been reviewed yet." },
@@ -103,7 +108,7 @@ export function proposeStoreApps({ catalog, date }: RunInput, store: Store, list
       skipped.push({ key: registry, reason: problems.join("; ") || "Cannot represent a unique catalog key" })
       return snapshot
     }
-    changes.push({ op: "add-entry", key, path: entryFile(entry), entry, method, evidence, body: group?.basis,
+    changes.push({ op: "add-entry", key, path: entryFile(entry), entry, method, evidence, body: group ? `${summary}\n\n${group.basis}` : undefined,
       changelog: { type: "added", summary: windows ? "Add from the US Microsoft Store top free PC apps chart."
         : "Add from AppGoat's US Google Play top free chart." } })
     snapshot.catalog_key = key

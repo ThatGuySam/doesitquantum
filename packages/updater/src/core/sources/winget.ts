@@ -110,9 +110,10 @@ export async function readWinget(client: HttpClient, count: number): Promise<Sto
     }
     for (const [index, { id, name, position, evidence }] of batch.entries()) {
       const product = "value" in result ? result.value.find((value) => value.id === id) : undefined
+      const versionLookup = product && "evidence" in result ? result.evidence : undefined
       list.rows.push({ id, name, rank: i + index + 1, sourcePosition: position, vendor: product?.vendor ?? null,
         version: product?.version ?? null, homepage: product?.homepage, url: `https://apps.microsoft.com/detail/${id}?hl=en-US&gl=US`,
-        evidence: product && "evidence" in result ? [...evidence, result.evidence] : evidence })
+        versionLookup, evidence: versionLookup ? [...evidence, versionLookup] : evidence })
     }
   }
   return list

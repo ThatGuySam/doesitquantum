@@ -6,6 +6,8 @@ export interface StoreApp {
   name: string
   vendor: string | null
   version: string | null
+  /** Matched product metadata, even if it supplied no usable version. */
+  versionLookup?: Evidence
   url: string
   homepage?: string
   sourcePosition?: number
