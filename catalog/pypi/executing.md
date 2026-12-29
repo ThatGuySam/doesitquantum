@@ -108,6 +108,8 @@ dependencies:
     source: https://pypi.org/pypi/executing/2.3.0/json
     basis: declared
     phase: build
+    relationship: context
+    scope: The executing test environment runs pytest on its tests directory. Pytest updates its plugin list in a separate maintenance task.
   - target: pypi/rich
     constraint: ; python_version >= "3.11" and extra == "tests"
     usage: possible

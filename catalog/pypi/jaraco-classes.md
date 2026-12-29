@@ -95,6 +95,8 @@ dependencies:
     source: https://pypi.org/pypi/jaraco-classes/3.4.0/json
     basis: declared
     phase: build
+    relationship: context
+    scope: The jaraco.classes testing extra supplies pytest for the package’s test suite. Pytest updates its plugin list in a separate maintenance task.
   - target: pypi/pytest-checkdocs
     constraint: '>=2.4; extra == "testing"'
     usage: possible

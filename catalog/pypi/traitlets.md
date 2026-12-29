@@ -9,7 +9,7 @@ status_changed: 2026-12-29
 applicability:
   value: applicable
   reason_code: dependency
-  reason: The test environment runs pre-commit with remote hook repositories.
+  reason: The typing and lint environments use pre-commit with remote hook repositories.
   phase: build
 aliases: []
 registry: pypi/traitlets
@@ -109,6 +109,8 @@ dependencies:
     source: https://pypi.org/pypi/traitlets/5.16.1/json
     basis: declared
     phase: build
+    relationship: context
+    scope: Traitlets uses pytest for tests and runs pre-commit in separate typing and lint environments. Pytest updates its plugin list in a separate maintenance task.
   - target: pypi/pytest-mock
     constraint: ; extra == "test"
     usage: possible
@@ -131,4 +133,4 @@ dependencies:
 
 Development checks use pre-commit. Key exchange and signature support for fetching the hooks remain unresolved.
 
-The [test environment](https://raw.githubusercontent.com/ipython/traitlets/v5.16.1/pyproject.toml) runs pre-commit and the [hook configuration](https://raw.githubusercontent.com/ipython/traitlets/v5.16.1/.pre-commit-config.yaml) names remote repositories. Attribute validation in an application is separate from developer tooling.
+The [typing and lint environments](https://raw.githubusercontent.com/ipython/traitlets/v5.16.1/pyproject.toml) run pre-commit and the [hook configuration](https://raw.githubusercontent.com/ipython/traitlets/v5.16.1/.pre-commit-config.yaml) names remote repositories. Attribute validation in an application is separate from developer tooling.

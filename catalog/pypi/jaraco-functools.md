@@ -101,6 +101,8 @@ dependencies:
     source: https://pypi.org/pypi/jaraco-functools/4.6.0/json
     basis: declared
     phase: build
+    relationship: context
+    scope: The jaraco.functools test environment runs pytest for package checks. Pytest updates its plugin list in a separate maintenance task.
   - target: pypi/pytest-checkdocs
     constraint: '>=2.14; extra == "check"'
     usage: possible
