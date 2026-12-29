@@ -18,7 +18,10 @@ export function normalizeName(ecosystem: string, name: string): string {
 }
 
 export function isGoModulePath(name: string): boolean {
-  return isCatalogId(name, "go") && /^[a-z0-9.-]+\.[a-z0-9-]+\//i.test(name)
+  if (!isCatalogId(name, "go")) return false
+  // A module can live at a domain root, e.g. go.opencensus.io.
+  if (!name.includes("/")) return /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(name)
+  return /^[a-z0-9.-]+\.[a-z0-9-]+\//i.test(name)
 }
 
 export function packageCoordinate(entry: Entry): { ecosystem: PackageEcosystem; name: string } | null {

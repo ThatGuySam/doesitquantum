@@ -21,6 +21,11 @@ PyPI dependency checks keep environment markers in the constraint and mark the d
 as possible. They classify a requirement as build time when every alternative needs a build,
 development, documentation or test extra. A reviewed phase on an exact declaration takes priority.
 
+Go version checks use one official release list per batch for the runtime and five reviewed standard
+packages with matching Go download citations (`net/http`, `crypto/tls`, `crypto/x509`, `crypto/mlkem`
+and `crypto/mldsa`). These packages do not have separate module manifests. External module checks
+use the Go proxy, including for a module at a domain root such as `go.opencensus.io`.
+
 Go discovery accepts stable tags. To track a module that has no tagged release, review and record
 its initial pseudo-version manually. The updater follows an existing `vN.0.0-YYYYMMDDHHMMSS-abcdef123456`
 pin only when the module path, major version, UTC commit time and Git revision agree with the proxy

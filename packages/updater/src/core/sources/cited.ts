@@ -8,6 +8,10 @@ import { record, release, type Release } from "./release"
 
 export const CITED_ECOSYSTEMS = ["tool", "server", "runtime"] as const
 
+const GO_DOWNLOADS = "https://go.dev/dl/?mode=json"
+// Reviewed packages shipped with Go. A hostless path alone does not establish this.
+const GO_STANDARD_PACKAGES = new Set(["net/http", "crypto/tls", "crypto/x509", "crypto/mlkem", "crypto/mldsa"])
+
 type CitedTarget =
   | { kind: "github"; repo: string }
   | { kind: "homebrew"; category: "formula" | "cask"; token: string }
@@ -15,6 +19,11 @@ type CitedTarget =
   | { kind: "endoflife"; url: string; legacy: boolean; cycle: boolean }
 
 export function citedTarget(entry: Entry): CitedTarget | null {
+  if (entry.ecosystem === "go") {
+    return entry.kind === "package" && GO_STANDARD_PACKAGES.has(entry.id) &&
+      entry.registry === `go/${entry.id}` && entry.latest_known_version_source === GO_DOWNLOADS
+      ? { kind: "go", url: GO_DOWNLOADS } : null
+  }
   if (!CITED_ECOSYSTEMS.some((ecosystem) => ecosystem === entry.ecosystem)) return null
   let url: URL
   try {
@@ -40,7 +49,7 @@ export function citedTarget(entry: Entry): CitedTarget | null {
     return { kind: "chrome", url: url.origin + url.pathname }
   }
   if (url.hostname === "go.dev" && url.pathname === "/dl/" && url.searchParams.get("mode") === "json") {
-    return { kind: "go", url: "https://go.dev/dl/?mode=json" }
+    return { kind: "go", url: GO_DOWNLOADS }
   }
   if (url.hostname === "nodejs.org" && url.pathname === "/dist/index.json") {
     return { kind: "node", url: "https://nodejs.org/dist/index.json" }
@@ -92,7 +101,8 @@ export async function citedLatest(client: HttpClient, target: CitedTarget, curre
     switch (target.kind) {
       case "chrome": return release(record(record(record(payload).channels).Stable).version)
       case "go": return newest(rows(payload).flatMap(({ stable, version }) =>
-        stable === true && typeof version === "string" ? [version.replace(/^go/, "")] : []))
+        stable === true && typeof version === "string" && /^go[1-9]\d{0,8}(?:\.(?:0|[1-9]\d{0,8})){2}$/.test(version)
+          ? [version.slice(2)] : []))
       case "node": return newest(rows(payload).map(({ version }) => version))
       case "endoflife": return endOfLife(target, payload)
     }

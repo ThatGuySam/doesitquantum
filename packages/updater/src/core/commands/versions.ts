@@ -52,7 +52,7 @@ export function versionTarget(entry: Entry) {
   if (entry.priority === "low") return null
   if (isPackageEcosystem(entry.ecosystem)) {
     const coordinate = packageCoordinate(entry)
-    return coordinate ? { kind: "registry" as const, ...coordinate } : null
+    if (coordinate) return { kind: "registry" as const, ...coordinate }
   }
   return citedTarget(entry)
 }
@@ -67,6 +67,8 @@ export async function updateVersions(input: RunInput<{ ecosystem?: string }>, de
     return target ? [{ item, target }] : []
   }).sort((a, b) => compareText(a.item.key, b.item.key))
   const batch = entries.slice(0, input.limit ?? entries.length)
+  // Go and its standard packages share one official release list per sweep.
+  let goReleases: ReturnType<typeof citedLatest> | undefined
   const results = await Promise.all(batch.map(async ({ item, target }) => {
     const newer = newerCheck(item.entry, input.date)
     if (newer) return { skipped: { key: item.key, reason: newer }, errors: [] }
@@ -75,6 +77,7 @@ export async function updateVersions(input: RunInput<{ ecosystem?: string }>, de
         ? { observation: target.ecosystem === "go"
           ? await goLatest(client, target.name, { current: item.entry.latest_known_version, date: input.date })
           : await registryLatest[target.ecosystem](client, target.name), errors: [] }
+        : target.kind === "go" ? await (goReleases ??= citedLatest(client, target, null))
         : await citedLatest(client, target, item.entry.latest_known_version ?? null, deps.githubToken)
       if ("error" in observation) return observation.error.status === 404
         ? { skipped: { key: item.key, reason: "HTTP 404" }, errors: [...errors, observation.error] }
@@ -97,7 +100,8 @@ export async function updateVersions(input: RunInput<{ ecosystem?: string }>, de
   return {
     changes: results.flatMap(({ change }) => change ? [change] : []).sort((a, b) => compareText(a.path, b.path)),
     skipped: results.flatMap(({ skipped }) => skipped ? [skipped] : []),
-    errors: results.flatMap(({ errors }) => errors),
+    // Entries sharing one failed response also share its error object.
+    errors: [...new Set(results.flatMap(({ errors }) => errors))],
     cursor: batch.length < entries.length ? batch.at(-1)?.item.key ?? null : null,
     sources_succeeded: results.filter(({ success }) => success).length,
   }
