@@ -212,7 +212,13 @@ dependencies:
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
-    phase: both
+    phase: build
+  - target: crates/futures-util
+    constraint: ^0.3.28
+    usage: possible
+    source: https://index.crates.io/re/qw/reqwest
+    basis: declared
+    phase: runtime
   - target: crates/h2
     constraint: ^0.4
     usage: possible
@@ -374,7 +380,13 @@ dependencies:
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
-    phase: both
+    phase: build
+  - target: crates/serde
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/re/qw/reqwest
+    basis: declared
+    phase: runtime
   - target: crates/serde_json
     constraint: ^1.0
     usage: possible
@@ -422,7 +434,13 @@ dependencies:
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
-    phase: both
+    phase: build
+  - target: crates/tower
+    constraint: ^0.5.2
+    usage: possible
+    source: https://index.crates.io/re/qw/reqwest
+    basis: declared
+    phase: runtime
   - target: crates/tower-http
     constraint: ^0.6.8
     usage: possible
