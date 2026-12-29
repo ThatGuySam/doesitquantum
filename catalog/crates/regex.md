@@ -80,10 +80,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/regex/1.13.2
       title: crates.io publisher metadata for regex
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: An implementation of regular expressions for Rust. This implementation uses finite automata and guarantees linear time matching on all inputs.
     - url: https://docs.rs/crate/regex/1.13.2
       title: Crate publisher metadata
@@ -98,10 +98,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/regex/1.13.2
       title: crates.io publisher metadata for regex
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: An implementation of regular expressions for Rust. This implementation uses finite automata and guarantees linear time matching on all inputs.
     - url: https://docs.rs/crate/regex/1.13.2
       title: Crate publisher metadata

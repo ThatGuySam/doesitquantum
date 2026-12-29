@@ -80,10 +80,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/windows-targets/0.53.5
       title: crates.io publisher metadata for windows-targets
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Import libs for Windows
     - url: https://docs.rs/crate/windows-targets/0.53.5
       title: Crate publisher metadata
@@ -96,10 +96,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/windows-targets/0.53.5
       title: crates.io publisher metadata for windows-targets
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Import libs for Windows
     - url: https://docs.rs/crate/windows-targets/0.53.5
       title: Crate publisher metadata

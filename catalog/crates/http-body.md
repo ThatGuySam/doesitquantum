@@ -38,10 +38,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/http-body/1.1.0
       title: crates.io publisher metadata for http-body
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Trait representing an asynchronous, streaming, HTTP request or response body.
     - url: https://docs.rs/crate/http-body/1.1.0
       title: Crate publisher metadata
@@ -54,10 +54,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/http-body/1.1.0
       title: crates.io publisher metadata for http-body
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Trait representing an asynchronous, streaming, HTTP request or response body.
     - url: https://docs.rs/crate/http-body/1.1.0
       title: Crate publisher metadata

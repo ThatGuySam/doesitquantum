@@ -44,10 +44,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/memchr/2.8.4
       title: crates.io publisher metadata for memchr
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Provides extremely fast (uses SIMD on x86_64, aarch64 and wasm32) routines for 1, 2 or 3 byte search and single substring search.
     - url: https://docs.rs/crate/memchr/2.8.4
       title: Crate publisher metadata
@@ -62,10 +62,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/memchr/2.8.4
       title: crates.io publisher metadata for memchr
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Provides extremely fast (uses SIMD on x86_64, aarch64 and wasm32) routines for 1, 2 or 3 byte search and single substring search.
     - url: https://docs.rs/crate/memchr/2.8.4
       title: Crate publisher metadata

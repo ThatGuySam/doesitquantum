@@ -50,10 +50,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/bytes/1.12.2
       title: crates.io publisher metadata for bytes
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Types and traits for working with bytes
     - url: https://docs.rs/crate/bytes/1.12.2
       title: Crate publisher metadata
@@ -66,10 +66,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/bytes/1.12.2
       title: crates.io publisher metadata for bytes
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Types and traits for working with bytes
     - url: https://docs.rs/crate/bytes/1.12.2
       title: Crate publisher metadata

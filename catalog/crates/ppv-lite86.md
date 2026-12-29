@@ -32,10 +32,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/ppv-lite86/0.2.21
       title: crates.io publisher metadata for ppv-lite86
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Cross-platform cryptography-oriented low-level SIMD library.
     - url: https://docs.rs/crate/ppv-lite86/0.2.21
       title: ppv-lite86 0.2.21 · publisher documentation
@@ -48,10 +48,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/ppv-lite86/0.2.21
       title: crates.io publisher metadata for ppv-lite86
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Cross-platform cryptography-oriented low-level SIMD library.
     - url: https://docs.rs/crate/ppv-lite86/0.2.21
       title: ppv-lite86 0.2.21 · publisher documentation

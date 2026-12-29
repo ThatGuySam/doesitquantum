@@ -38,10 +38,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/itoa/1.0.19
       title: crates.io publisher metadata for itoa
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Fast integer primitive to string conversion
     - url: https://docs.rs/crate/itoa/1.0.19
       title: Crate publisher metadata
@@ -54,10 +54,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/itoa/1.0.19
       title: crates.io publisher metadata for itoa
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Fast integer primitive to string conversion
     - url: https://docs.rs/crate/itoa/1.0.19
       title: Crate publisher metadata

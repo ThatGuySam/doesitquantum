@@ -38,10 +38,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/toml_datetime/1.1.3+spec-1.1.0
       title: crates.io publisher metadata for toml_datetime
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A TOML-compatible datetime type
     - url: https://docs.rs/crate/toml_datetime/1.1.3%2Bspec-1.1.0
       title: Crate publisher metadata
@@ -54,10 +54,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/toml_datetime/1.1.3+spec-1.1.0
       title: crates.io publisher metadata for toml_datetime
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A TOML-compatible datetime type
     - url: https://docs.rs/crate/toml_datetime/1.1.3%2Bspec-1.1.0
       title: Crate publisher metadata

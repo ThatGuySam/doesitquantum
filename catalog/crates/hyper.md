@@ -182,10 +182,10 @@ key_exchange:
   algorithm: null
   note: The package exposes network operations, and the source does not establish the negotiated key exchange.
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/hyper/1.13.1
       title: crates.io publisher metadata for hyper
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A protective and efficient HTTP library for all.
     - url: https://crates.io/api/v1/crates/hyper
       title: Crates.io publisher metadata
@@ -203,10 +203,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/hyper/1.13.1"
       title: "crates.io publisher metadata for hyper"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "A protective and efficient HTTP library for all."
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-27"

@@ -62,10 +62,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/tempfile/3.27.0
       title: crates.io publisher metadata for tempfile
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A library for managing temporary files and directories.
     - url: https://docs.rs/crate/tempfile/3.27.0
       title: Crate publisher metadata
@@ -78,10 +78,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/tempfile/3.27.0
       title: crates.io publisher metadata for tempfile
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A library for managing temporary files and directories.
     - url: https://docs.rs/crate/tempfile/3.27.0
       title: Crate publisher metadata

@@ -56,10 +56,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/miniz_oxide/0.9.1
       title: crates.io publisher metadata for miniz_oxide
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: DEFLATE compression and decompression library rewritten in Rust based on miniz
     - url: https://docs.rs/crate/miniz_oxide/0.9.1
       title: Crate publisher metadata
@@ -72,10 +72,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/miniz_oxide/0.9.1
       title: crates.io publisher metadata for miniz_oxide
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: DEFLATE compression and decompression library rewritten in Rust based on miniz
     - url: https://docs.rs/crate/miniz_oxide/0.9.1
       title: Crate publisher metadata

@@ -38,10 +38,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/errno/0.3.15
       title: crates.io publisher metadata for errno
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Cross-platform interface to the `errno` variable.
     - url: https://docs.rs/crate/errno/0.3.15
       title: Crate publisher metadata
@@ -54,10 +54,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/errno/0.3.15
       title: crates.io publisher metadata for errno
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Cross-platform interface to the `errno` variable.
     - url: https://docs.rs/crate/errno/0.3.15
       title: Crate publisher metadata

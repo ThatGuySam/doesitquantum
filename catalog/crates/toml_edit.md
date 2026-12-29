@@ -128,10 +128,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/toml_edit/0.25.22+spec-1.1.0
       title: crates.io publisher metadata for toml_edit
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Yet another format-preserving TOML parser.
     - url: https://docs.rs/crate/toml_edit/0.25.21%2Bspec-1.1.0
       title: Crate publisher metadata
@@ -144,10 +144,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/toml_edit/0.25.22+spec-1.1.0
       title: crates.io publisher metadata for toml_edit
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Yet another format-preserving TOML parser.
     - url: https://docs.rs/crate/toml_edit/0.25.21%2Bspec-1.1.0
       title: Crate publisher metadata

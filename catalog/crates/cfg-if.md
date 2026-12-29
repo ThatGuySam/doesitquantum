@@ -32,10 +32,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/cfg-if/1.0.5
       title: crates.io publisher metadata for cfg-if
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: "A macro to ergonomically define an item depending on a large number of #[cfg] parameters. Structured like an if-else chain, the first"
     - url: https://docs.rs/crate/cfg-if/1.0.5
       title: Crate publisher metadata
@@ -51,10 +51,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/cfg-if/1.0.5
       title: crates.io publisher metadata for cfg-if
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: "A macro to ergonomically define an item depending on a large number of #[cfg] parameters. Structured like an if-else chain, the first"
     - url: https://docs.rs/crate/cfg-if/1.0.5
       title: Crate publisher metadata

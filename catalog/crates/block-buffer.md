@@ -44,10 +44,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/block-buffer/0.12.3
       title: crates.io publisher metadata for block-buffer
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Buffer types for block processing of data
     - url: https://docs.rs/crate/block-buffer/0.12.2
       title: Crate publisher metadata
@@ -60,10 +60,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/block-buffer/0.12.3
       title: crates.io publisher metadata for block-buffer
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Buffer types for block processing of data
     - url: https://docs.rs/crate/block-buffer/0.12.2
       title: Crate publisher metadata

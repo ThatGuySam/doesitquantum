@@ -146,10 +146,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/generic-array/1.4.5
       title: crates.io publisher metadata for generic-array
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Generic types implementing functionality of arrays
     - url: https://docs.rs/crate/generic-array/1.4.5
       title: Crate publisher metadata
@@ -162,10 +162,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/generic-array/1.4.5
       title: crates.io publisher metadata for generic-array
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Generic types implementing functionality of arrays
     - url: https://docs.rs/crate/generic-array/1.4.5
       title: Crate publisher metadata

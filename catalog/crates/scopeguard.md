@@ -26,10 +26,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/scopeguard/1.2.0"
       title: "crates.io publisher metadata for scopeguard"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "A RAII scope guard that will run a given closure when it goes out of scope, even if the code between panics"
 signatures:
   status: "not-applicable"
@@ -37,10 +37,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/scopeguard/1.2.0"
       title: "crates.io publisher metadata for scopeguard"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "A RAII scope guard that will run a given closure when it goes out of scope, even if the code between panics"
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-03"

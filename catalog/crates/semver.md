@@ -44,10 +44,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/semver/1.0.28
       title: crates.io publisher metadata for semver
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Parser and evaluator for Cargo's flavor of Semantic Versioning
     - url: https://docs.rs/crate/semver/1.0.28
       title: Crate publisher metadata
@@ -60,10 +60,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/semver/1.0.28
       title: crates.io publisher metadata for semver
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Parser and evaluator for Cargo's flavor of Semantic Versioning
     - url: https://docs.rs/crate/semver/1.0.28
       title: Crate publisher metadata

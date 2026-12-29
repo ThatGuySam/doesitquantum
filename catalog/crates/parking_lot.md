@@ -50,10 +50,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/parking_lot/0.13.0
       title: crates.io publisher metadata for parking_lot
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: More compact and efficient implementations of the standard synchronization primitives.
     - url: https://docs.rs/crate/parking_lot/0.13.0
       title: Crate publisher metadata
@@ -66,10 +66,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/parking_lot/0.13.0
       title: crates.io publisher metadata for parking_lot
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: More compact and efficient implementations of the standard synchronization primitives.
     - url: https://docs.rs/crate/parking_lot/0.13.0
       title: Crate publisher metadata

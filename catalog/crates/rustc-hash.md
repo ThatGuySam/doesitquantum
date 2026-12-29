@@ -32,10 +32,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/rustc-hash/2.1.5
       title: crates.io publisher metadata for rustc-hash
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A speedy, non-cryptographic hashing algorithm used by rustc
     - url: https://docs.rs/crate/rustc-hash/2.1.4
       title: Crate publisher metadata
@@ -48,10 +48,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/rustc-hash/2.1.5
       title: crates.io publisher metadata for rustc-hash
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A speedy, non-cryptographic hashing algorithm used by rustc
     - url: https://docs.rs/crate/rustc-hash/2.1.4
       title: Crate publisher metadata

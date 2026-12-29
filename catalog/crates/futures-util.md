@@ -124,10 +124,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/futures-util/0.3.34
       title: crates.io publisher metadata for futures-util
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Common utilities and extension traits for the futures-rs library.
     - url: https://docs.rs/crate/futures-util/0.3.34
       title: futures-util 0.3.34 publisher documentation
@@ -140,10 +140,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/futures-util/0.3.34
       title: crates.io publisher metadata for futures-util
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Common utilities and extension traits for the futures-rs library.
     - url: https://docs.rs/crate/futures-util/0.3.34
       title: futures-util 0.3.34 publisher documentation

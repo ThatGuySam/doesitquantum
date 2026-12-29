@@ -50,10 +50,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/sha2/0.11.3"
       title: "crates.io publisher metadata for sha2"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "Pure Rust implementation of the SHA-2 hash function family including SHA-224, SHA-256, SHA-384, and SHA-512."
 signatures:
   status: "not-applicable"
@@ -61,10 +61,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/sha2/0.11.3"
       title: "crates.io publisher metadata for sha2"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "Pure Rust implementation of the SHA-2 hash function family including SHA-224, SHA-256, SHA-384, and SHA-512."
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-13"

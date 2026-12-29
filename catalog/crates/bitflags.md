@@ -86,10 +86,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/bitflags/2.13.2
       title: crates.io publisher metadata for bitflags
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A macro to generate structures which behave like bitflags.
     - url: https://docs.rs/crate/bitflags/2.13.2
       title: Crate publisher metadata
@@ -102,10 +102,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/bitflags/2.13.2
       title: crates.io publisher metadata for bitflags
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A macro to generate structures which behave like bitflags.
     - url: https://docs.rs/crate/bitflags/2.13.2
       title: Crate publisher metadata

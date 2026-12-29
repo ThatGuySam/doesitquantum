@@ -62,10 +62,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/ryu/1.0.23
       title: crates.io publisher metadata for ryu
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Fast floating point to string conversion
     - url: https://docs.rs/crate/ryu/1.0.23
       title: Crate publisher metadata
@@ -78,10 +78,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/ryu/1.0.23
       title: crates.io publisher metadata for ryu
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Fast floating point to string conversion
     - url: https://docs.rs/crate/ryu/1.0.23
       title: Crate publisher metadata

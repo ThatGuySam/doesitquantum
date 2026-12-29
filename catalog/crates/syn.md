@@ -118,10 +118,10 @@ key_exchange:
   algorithm: null
   note: Reqwest handles TLS key exchange for the conditional test download. Parsing source does not initiate that request.
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/syn/3.0.12
       title: crates.io publisher metadata for syn
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Parser for Rust source code
     - url: https://raw.githubusercontent.com/dtolnay/syn/bf9c6c3923f583e5d27662eb4878d9047e5ef1b3/tests/test_round_trip.rs
       title: syn 3.0.12 tests/test_round_trip.rs
@@ -179,10 +179,10 @@ signatures:
   algorithm: null
   note: The HTTPS client and the archive host determine authentication for the test download.
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/syn/3.0.12
       title: crates.io publisher metadata for syn
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Parser for Rust source code
     - url: https://raw.githubusercontent.com/dtolnay/syn/bf9c6c3923f583e5d27662eb4878d9047e5ef1b3/tests/test_round_trip.rs
       title: syn 3.0.12 tests/test_round_trip.rs

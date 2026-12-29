@@ -67,10 +67,10 @@ key_exchange:
       published: null
       accessed: 2026-12-22
       quote: "A non-blocking TCP stream between a local socket and a remote socket."
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/mio/1.2.6"
       title: "crates.io publisher metadata for mio"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "Lightweight non-blocking I/O."
 signatures:
   status: "not-applicable"
@@ -78,10 +78,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/mio/1.2.6"
       title: "crates.io publisher metadata for mio"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "Lightweight non-blocking I/O."
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-22"

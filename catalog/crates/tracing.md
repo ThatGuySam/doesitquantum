@@ -68,10 +68,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/tracing/0.1.45
       title: crates.io publisher metadata for tracing
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Application-level tracing for Rust.
     - url: https://docs.rs/crate/tracing/0.1.44
       title: Crate publisher metadata
@@ -84,10 +84,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/tracing/0.1.45
       title: crates.io publisher metadata for tracing
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Application-level tracing for Rust.
     - url: https://docs.rs/crate/tracing/0.1.44
       title: Crate publisher metadata

@@ -68,10 +68,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/http/1.6.0
       title: crates.io publisher metadata for http
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A set of types for representing HTTP requests and responses.
     - url: https://docs.rs/crate/http/1.6.0
       title: Crate publisher metadata
@@ -84,10 +84,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/http/1.6.0
       title: crates.io publisher metadata for http
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A set of types for representing HTTP requests and responses.
     - url: https://docs.rs/crate/http/1.6.0
       title: Crate publisher metadata

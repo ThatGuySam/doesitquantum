@@ -68,10 +68,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/getrandom/0.4.4
       title: crates.io publisher metadata for getrandom
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A small cross-platform library for retrieving random data from system source
     - url: https://docs.rs/crate/getrandom/0.4.4
       title: getrandom 0.4.4 · publisher documentation
@@ -84,10 +84,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/getrandom/0.4.4
       title: crates.io publisher metadata for getrandom
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A small cross-platform library for retrieving random data from system source
     - url: https://docs.rs/crate/getrandom/0.4.4
       title: getrandom 0.4.4 · publisher documentation

@@ -26,10 +26,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/windows_x86_64_gnu/0.53.1"
       title: "crates.io publisher metadata for windows_x86_64_gnu"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "Import lib for Windows"
 signatures:
   status: "not-applicable"
@@ -37,10 +37,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/windows_x86_64_gnu/0.53.1"
       title: "crates.io publisher metadata for windows_x86_64_gnu"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "Import lib for Windows"
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-03"

@@ -134,10 +134,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/toml/1.2.3+spec-1.1.0
       title: crates.io publisher metadata for toml
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A native Rust encoder and decoder of TOML-formatted files and streams. Provides implementations of the standard Serialize/Deserialize traits for TOML data to
     - url: https://docs.rs/crate/toml/1.2.3%2Bspec-1.1.0
       title: Crate publisher metadata
@@ -153,10 +153,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/toml/1.2.3+spec-1.1.0
       title: crates.io publisher metadata for toml
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A native Rust encoder and decoder of TOML-formatted files and streams. Provides implementations of the standard Serialize/Deserialize traits for TOML data to
     - url: https://docs.rs/crate/toml/1.2.3%2Bspec-1.1.0
       title: Crate publisher metadata

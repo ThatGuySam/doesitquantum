@@ -116,10 +116,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/winnow/1.0.5
       title: crates.io publisher metadata for winnow
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A byte-oriented, zero-copy, parser combinators library
     - url: https://docs.rs/crate/winnow/1.0.5
       title: Crate publisher metadata
@@ -132,10 +132,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/winnow/1.0.5
       title: crates.io publisher metadata for winnow
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A byte-oriented, zero-copy, parser combinators library
     - url: https://docs.rs/crate/winnow/1.0.5
       title: Crate publisher metadata

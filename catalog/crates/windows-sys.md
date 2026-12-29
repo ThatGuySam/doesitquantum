@@ -32,10 +32,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/windows-sys/0.101.0
       title: crates.io publisher metadata for windows-sys
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Rust for Windows
     - url: https://docs.rs/crate/windows-sys/0.101.0
       title: windows-sys 0.101.0 · publisher documentation
@@ -48,10 +48,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/windows-sys/0.101.0
       title: crates.io publisher metadata for windows-sys
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Rust for Windows
     - url: https://docs.rs/crate/windows-sys/0.101.0
       title: windows-sys 0.101.0 · publisher documentation

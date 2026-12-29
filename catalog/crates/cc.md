@@ -56,10 +56,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/cc/1.16.0
       title: crates.io publisher metadata for cc
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A build-time dependency for Cargo build scripts to assist in invoking the native C compiler to compile native C code into a
     - url: https://docs.rs/crate/cc/1.13.0
       title: Crate publisher metadata
@@ -75,10 +75,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/cc/1.16.0
       title: crates.io publisher metadata for cc
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A build-time dependency for Cargo build scripts to assist in invoking the native C compiler to compile native C code into a
     - url: https://docs.rs/crate/cc/1.13.0
       title: Crate publisher metadata

@@ -62,10 +62,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/base64/0.23.1"
       title: "crates.io publisher metadata for base64"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "encodes and decodes base64 as bytes or utf8"
 signatures:
   status: "not-applicable"
@@ -73,10 +73,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/base64/0.23.1"
       title: "crates.io publisher metadata for base64"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "encodes and decodes base64 as bytes or utf8"
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-03"

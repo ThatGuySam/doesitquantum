@@ -62,10 +62,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/proc-macro2/1.0.113"
       title: "crates.io publisher metadata for proc-macro2"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "A substitute implementation of the compiler's `proc_macro` API to decouple token-based libraries from the procedural macro use case."
 signatures:
   status: "not-applicable"
@@ -73,10 +73,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/proc-macro2/1.0.113"
       title: "crates.io publisher metadata for proc-macro2"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "A substitute implementation of the compiler's `proc_macro` API to decouple token-based libraries from the procedural macro use case."
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-03"

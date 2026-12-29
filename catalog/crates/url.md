@@ -74,10 +74,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/url/2.5.9
       title: crates.io publisher metadata for url
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: URL library for Rust, based on the WHATWG URL Standard
     - url: https://docs.rs/crate/url/2.5.9
       title: Crate publisher metadata
@@ -90,10 +90,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/url/2.5.9
       title: crates.io publisher metadata for url
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: URL library for Rust, based on the WHATWG URL Standard
     - url: https://docs.rs/crate/url/2.5.9
       title: Crate publisher metadata

@@ -32,10 +32,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/tracing-core/0.1.37
       title: crates.io publisher metadata for tracing-core
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Core primitives for application-level tracing.
     - url: https://docs.rs/crate/tracing-core/0.1.36
       title: Crate publisher metadata
@@ -48,10 +48,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/tracing-core/0.1.37
       title: crates.io publisher metadata for tracing-core
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Core primitives for application-level tracing.
     - url: https://docs.rs/crate/tracing-core/0.1.36
       title: Crate publisher metadata

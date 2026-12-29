@@ -32,10 +32,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/typenum/1.20.1
       title: crates.io publisher metadata for typenum
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Typenum is a Rust library for type-level numbers evaluated at compile time. It currently supports bits, unsigned integers, and signed integers. It
     - url: https://docs.rs/crate/typenum/1.20.1
       title: Crate publisher metadata
@@ -52,10 +52,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/typenum/1.20.1
       title: crates.io publisher metadata for typenum
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Typenum is a Rust library for type-level numbers evaluated at compile time. It currently supports bits, unsigned integers, and signed integers. It
     - url: https://docs.rs/crate/typenum/1.20.1
       title: Crate publisher metadata

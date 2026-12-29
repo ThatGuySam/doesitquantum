@@ -44,10 +44,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/lazy_static/1.5.1
       title: crates.io publisher metadata for lazy_static
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A macro for declaring lazily evaluated statics in Rust.
     - url: https://docs.rs/crate/lazy_static/1.5.1
       title: Crate publisher metadata
@@ -60,10 +60,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/lazy_static/1.5.1
       title: crates.io publisher metadata for lazy_static
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A macro for declaring lazily evaluated statics in Rust.
     - url: https://docs.rs/crate/lazy_static/1.5.1
       title: Crate publisher metadata

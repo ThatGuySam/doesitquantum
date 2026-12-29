@@ -92,10 +92,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/clap/4.6.10
       title: crates.io publisher metadata for clap
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A simple to use, efficient, and full-featured Command Line Argument Parser
     - url: https://docs.rs/crate/clap/4.6.10
       title: Crate publisher metadata
@@ -108,10 +108,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/clap/4.6.10
       title: crates.io publisher metadata for clap
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A simple to use, efficient, and full-featured Command Line Argument Parser
     - url: https://docs.rs/crate/clap/4.6.10
       title: Crate publisher metadata

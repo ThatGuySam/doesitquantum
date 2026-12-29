@@ -32,10 +32,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/regex-syntax/0.8.12
       title: crates.io publisher metadata for regex-syntax
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A regular expression parser.
     - url: https://docs.rs/crate/regex-syntax/0.8.12
       title: Crate publisher metadata
@@ -48,10 +48,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/regex-syntax/0.8.12
       title: crates.io publisher metadata for regex-syntax
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: A regular expression parser.
     - url: https://docs.rs/crate/regex-syntax/0.8.12
       title: Crate publisher metadata

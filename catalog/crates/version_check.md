@@ -26,10 +26,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/version_check/0.9.5"
       title: "crates.io publisher metadata for version_check"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "Tiny crate to check the version of the installed/running rustc."
 signatures:
   status: "not-applicable"
@@ -37,10 +37,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/version_check/0.9.5"
       title: "crates.io publisher metadata for version_check"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "Tiny crate to check the version of the installed/running rustc."
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-03"

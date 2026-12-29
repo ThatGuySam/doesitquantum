@@ -62,10 +62,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/unicode-ident/1.0.27"
       title: "crates.io publisher metadata for unicode-ident"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "Determine whether characters have the XID_Start or XID_Continue properties according to Unicode Standard Annex #31"
 signatures:
   status: "not-applicable"
@@ -73,10 +73,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/unicode-ident/1.0.27"
       title: "crates.io publisher metadata for unicode-ident"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "Determine whether characters have the XID_Start or XID_Continue properties according to Unicode Standard Annex #31"
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-03"

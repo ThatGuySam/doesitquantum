@@ -86,10 +86,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/regex-automata/0.4.19
       title: crates.io publisher metadata for regex-automata
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Automata construction and matching using regular expressions.
     - url: https://docs.rs/crate/regex-automata/0.4.19
       title: Crate publisher metadata
@@ -102,10 +102,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/regex-automata/0.4.19
       title: crates.io publisher metadata for regex-automata
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Automata construction and matching using regular expressions.
     - url: https://docs.rs/crate/regex-automata/0.4.19
       title: Crate publisher metadata

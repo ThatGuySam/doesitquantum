@@ -44,10 +44,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/crypto-common/0.2.2
       title: crates.io publisher metadata for crypto-common
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Common traits used by cryptographic algorithms
     - url: https://docs.rs/crate/crypto-common/0.2.2
       title: Crate publisher metadata
@@ -60,10 +60,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/crypto-common/0.2.2
       title: crates.io publisher metadata for crypto-common
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Common traits used by cryptographic algorithms
     - url: https://docs.rs/crate/crypto-common/0.2.2
       title: Crate publisher metadata

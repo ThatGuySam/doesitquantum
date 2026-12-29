@@ -38,10 +38,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/futures-channel/0.3.34
       title: crates.io publisher metadata for futures-channel
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Channels for asynchronous communication using futures-rs.
     - url: https://docs.rs/crate/futures-channel/0.3.34
       title: Crate publisher metadata
@@ -54,10 +54,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/futures-channel/0.3.34
       title: crates.io publisher metadata for futures-channel
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Channels for asynchronous communication using futures-rs.
     - url: https://docs.rs/crate/futures-channel/0.3.34
       title: Crate publisher metadata

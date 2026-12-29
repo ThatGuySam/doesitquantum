@@ -32,10 +32,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/futures-core/0.3.34
       title: crates.io publisher metadata for futures-core
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: The core traits and types in for the `futures` library.
     - url: https://docs.rs/crate/futures-core/0.3.34
       title: Crate publisher metadata
@@ -48,10 +48,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/futures-core/0.3.34
       title: crates.io publisher metadata for futures-core
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: The core traits and types in for the `futures` library.
     - url: https://docs.rs/crate/futures-core/0.3.34
       title: Crate publisher metadata

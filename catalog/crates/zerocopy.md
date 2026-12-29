@@ -68,10 +68,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/zerocopy/0.8.66
       title: crates.io publisher metadata for zerocopy
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Zerocopy makes zero-cost memory manipulation effortless. We write "unsafe" so you don't have to.
     - url: https://docs.rs/crate/zerocopy/0.8.66
       title: Crate publisher metadata
@@ -84,10 +84,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/zerocopy/0.8.66
       title: crates.io publisher metadata for zerocopy
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Zerocopy makes zero-cost memory manipulation effortless. We write "unsafe" so you don't have to.
     - url: https://docs.rs/crate/zerocopy/0.8.66
       title: Crate publisher metadata

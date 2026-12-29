@@ -52,10 +52,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/serde_derive/1.0.230"
       title: "crates.io publisher metadata for serde_derive"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "Macros 1.1 implementation of #[derive(Serialize, Deserialize)]"
 signatures:
   status: "not-applicable"
@@ -63,10 +63,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/serde_derive/1.0.230"
       title: "crates.io publisher metadata for serde_derive"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "Macros 1.1 implementation of #[derive(Serialize, Deserialize)]"
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-03"

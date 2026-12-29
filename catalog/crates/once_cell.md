@@ -50,10 +50,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/once_cell/1.21.4
       title: crates.io publisher metadata for once_cell
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Single assignment cells and lazy values.
     - url: https://docs.rs/crate/once_cell/1.21.4
       title: Crate publisher metadata
@@ -66,10 +66,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/once_cell/1.21.4
       title: crates.io publisher metadata for once_cell
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Single assignment cells and lazy values.
     - url: https://docs.rs/crate/once_cell/1.21.4
       title: Crate publisher metadata

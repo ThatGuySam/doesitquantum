@@ -26,10 +26,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/futures-task/0.3.34"
       title: "crates.io publisher metadata for futures-task"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "Tools for working with tasks."
 signatures:
   status: "not-applicable"
@@ -37,10 +37,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/futures-task/0.3.34"
       title: "crates.io publisher metadata for futures-task"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "Tools for working with tasks."
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-03"

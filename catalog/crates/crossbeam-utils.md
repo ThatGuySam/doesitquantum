@@ -44,10 +44,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/crossbeam-utils/0.8.23
       title: crates.io publisher metadata for crossbeam-utils
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Utilities for concurrent programming
     - url: https://docs.rs/crate/crossbeam-utils/0.8.23
       title: Crate publisher metadata
@@ -60,10 +60,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/crossbeam-utils/0.8.23
       title: crates.io publisher metadata for crossbeam-utils
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Utilities for concurrent programming
     - url: https://docs.rs/crate/crossbeam-utils/0.8.23
       title: Crate publisher metadata

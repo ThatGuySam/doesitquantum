@@ -44,10 +44,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/linux-raw-sys/0.12.1
       title: crates.io publisher metadata for linux-raw-sys
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Generated bindings for Linux's userspace API
     - url: https://docs.rs/crate/linux-raw-sys/0.12.1
       title: linux-raw-sys 0.12.1 · publisher documentation
@@ -60,10 +60,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/linux-raw-sys/0.12.1
       title: crates.io publisher metadata for linux-raw-sys
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Generated bindings for Linux's userspace API
     - url: https://docs.rs/crate/linux-raw-sys/0.12.1
       title: linux-raw-sys 0.12.1 · publisher documentation

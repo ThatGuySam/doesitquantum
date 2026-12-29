@@ -26,10 +26,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/futures-io/0.3.34"
       title: "crates.io publisher metadata for futures-io"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "The `AsyncRead`, `AsyncWrite`, `AsyncSeek`, and `AsyncBufRead` traits for the futures-rs library."
 signatures:
   status: "not-applicable"
@@ -37,10 +37,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/futures-io/0.3.34"
       title: "crates.io publisher metadata for futures-io"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2026-12-29"
       quote: "The `AsyncRead`, `AsyncWrite`, `AsyncSeek`, and `AsyncBufRead` traits for the futures-rs library."
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-03"

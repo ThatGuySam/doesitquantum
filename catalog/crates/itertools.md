@@ -62,10 +62,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/itertools/0.16.0
       title: crates.io publisher metadata for itertools
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Extra iterator adaptors, iterator methods, free functions, and macros.
     - url: https://docs.rs/crate/itertools/0.15.0
       title: Crate publisher metadata
@@ -78,10 +78,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/itertools/0.16.0
       title: crates.io publisher metadata for itertools
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Extra iterator adaptors, iterator methods, free functions, and macros.
     - url: https://docs.rs/crate/itertools/0.15.0
       title: Crate publisher metadata

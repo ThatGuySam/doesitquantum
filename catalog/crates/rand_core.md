@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: Core random number generator traits and tools for implementation.
-description_source: https://crates.io/api/v1/crates/rand_core
+description: Core random number generation traits and tools for implementation.
+description_source: https://crates.io/api/v1/crates/rand_core/0.10.1
 latest_known_version: 0.10.1
 latest_known_version_source: https://crates.io/api/v1/crates/rand_core
 latest_known_version_checked: 2026-12-04
@@ -26,22 +26,22 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/rand_core/0.10.1"
       title: "crates.io publisher metadata for rand_core"
       published: null
-      accessed: "2026-12-03"
-      quote: "Core random number generator traits and tools for implementation."
+      accessed: "2026-12-29"
+      quote: "Core random number generation traits and tools for implementation."
 signatures:
   status: "not-applicable"
   since_version: null
   algorithm: null
   note: ""
   sources:
-    - url: "https://crates.io/api/v1/crates?sort=downloads&per_page=100"
+    - url: "https://crates.io/api/v1/crates/rand_core/0.10.1"
       title: "crates.io publisher metadata for rand_core"
       published: null
-      accessed: "2026-12-03"
-      quote: "Core random number generator traits and tools for implementation."
+      accessed: "2026-12-29"
+      quote: "Core random number generation traits and tools for implementation."
 summary: "No public-key cryptography in the package’s documented role."
 last_verified: "2026-12-03"
 confidence: "primary"

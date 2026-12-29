@@ -32,10 +32,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/cpufeatures/0.3.2
       title: crates.io publisher metadata for cpufeatures
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Lightweight runtime CPU feature detection for aarch64, loongarch64, and x86/x86_64 targets, with no_std support and support for mobile targets including Android and
     - url: https://docs.rs/crate/cpufeatures/0.3.2
       title: Crate publisher metadata
@@ -50,10 +50,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/cpufeatures/0.3.2
       title: crates.io publisher metadata for cpufeatures
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Lightweight runtime CPU feature detection for aarch64, loongarch64, and x86/x86_64 targets, with no_std support and support for mobile targets including Android and
     - url: https://docs.rs/crate/cpufeatures/0.3.2
       title: Crate publisher metadata

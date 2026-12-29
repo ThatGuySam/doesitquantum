@@ -44,10 +44,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/aho-corasick/1.1.5
       title: crates.io publisher metadata for aho-corasick
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Fast multiple substring searching.
     - url: https://docs.rs/crate/aho-corasick/1.1.5
       title: Crate publisher metadata
@@ -60,10 +60,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/aho-corasick/1.1.5
       title: crates.io publisher metadata for aho-corasick
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Fast multiple substring searching.
     - url: https://docs.rs/crate/aho-corasick/1.1.5
       title: Crate publisher metadata

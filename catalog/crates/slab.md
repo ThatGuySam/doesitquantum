@@ -44,10 +44,10 @@ key_exchange:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/slab/0.4.12
       title: crates.io publisher metadata for slab
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Pre-allocated storage for a uniform data type
     - url: https://docs.rs/crate/slab/0.4.12
       title: Crate publisher metadata
@@ -60,10 +60,10 @@ signatures:
   algorithm: null
   note: ""
   sources:
-    - url: https://crates.io/api/v1/crates?sort=downloads&per_page=100
+    - url: https://crates.io/api/v1/crates/slab/0.4.12
       title: crates.io publisher metadata for slab
       published: null
-      accessed: 2026-12-03
+      accessed: 2026-12-29
       quote: Pre-allocated storage for a uniform data type
     - url: https://docs.rs/crate/slab/0.4.12
       title: Crate publisher metadata
