@@ -20,6 +20,9 @@ export function officialImages(client: HttpClient, page: number) {
   return client.get(`${HUB}?page_size=100&page=${page}&ordering=-pull_count`, (text) => {
     const body: unknown = JSON.parse(text)
     if (!isRecord(body) || !Array.isArray(body.results)) throw new Error("Expected Docker Hub Official Images listing")
+    if (body.results.length > 100 || (body.next != null && (typeof body.next !== "string" || !body.next.trim()))) {
+      throw new Error("Invalid Docker Hub listing page or continuation")
+    }
     return { more: typeof body.next === "string", names: body.results.map((row: unknown) => {
       if (!isRecord(row) || typeof row.name !== "string" || !imageName.test(row.name) || row.namespace !== "library") {
         throw new Error("Expected a Docker Official Image name")

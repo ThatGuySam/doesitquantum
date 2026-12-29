@@ -3,6 +3,7 @@ import { mkdir, rename, unlink } from "node:fs/promises"
 import { readFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { parseArgs } from "node:util"
+import { catalogKey } from "../../../scripts/product"
 import { calendarDate } from "../../../scripts/schema"
 import { readCatalogFlags } from "../../../scripts/catalog-flags"
 import { latestFlags } from "../../../scripts/flags"
@@ -35,6 +36,9 @@ Usage
   diq-update discover packages --registry E [--count N] [--limit N] [--cursor RANK] [--out FILE] [--date YYYY-MM-DD]
   diq-update discover images [--image NAME] [--limit N] [--cursor OFFSET] [--out FILE] [--date YYYY-MM-DD]
   diq-update discover apps --store ios|mas|play|winget [--count N] [--country CC] [--out FILE] [--date YYYY-MM-DD]
+
+The update versions, update dependencies and discover commands accept
+--dry-run. They only propose changes.
 
 Coverage reports recorded dates older than 30 days by default, missing evidence
 and unlisted dependencies. Discovery ranks by distinct consumers, considering
@@ -93,7 +97,7 @@ async function main(args: string[]): Promise<number> {
     "update dependencies": ["date", "dry-run", "ecosystem", "cursor", "limit", "out"],
     "update dependency-inference": ["date", "out"],
     "discover packages": ["date", "dry-run", "registry", "count", "cursor", "limit", "out"],
-    "discover images": ["date", "image", "cursor", "limit", "out"],
+    "discover images": ["date", "dry-run", "image", "cursor", "limit", "out"],
     "discover apps": ["date", "dry-run", "store", "country", "count", "out"],
   }
   const route = command === "apply" ? "apply" : positionals.join(" ")
@@ -172,6 +176,10 @@ async function main(args: string[]): Promise<number> {
     return 0
   }
   const { cursor, out } = values
+  if (cursor !== undefined) {
+    if (command === "update" && !catalogKey(cursor)) throw new Error("Use --cursor with a catalog key")
+    if (command === "discover" && !/^\d+$/.test(cursor)) throw new Error("Use --cursor with a nonnegative integer")
+  }
   if (route === "classify dev-tools") return writeResult(reviewDevTools({ catalog: readCatalog(root), date }), out)
   if (route === "update dependency-inference") {
     return writeResult(inferencePlan(readCatalog(root), date, readCatalogFlags(root), (path) => {

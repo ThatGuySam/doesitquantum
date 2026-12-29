@@ -62,9 +62,9 @@ export async function discoverImages(input: RunInput<{ image?: string }>, deps: 
     result.sources_succeeded++
     const start = offset % 100
     names = roster.value.names.slice(start, start + limit)
-    if (names.length && (start + names.length < roster.value.names.length || roster.value.more)) {
-      result.cursor = String(start + names.length >= roster.value.names.length ? page * 100 : offset + names.length)
-    }
+    // A page can shrink between sweeps. Its successor is still reachable past the old offset.
+    if (start + names.length < roster.value.names.length) result.cursor = String(offset + names.length)
+    else if (roster.value.more) result.cursor = String(page * 100)
   }
   const existing = new Set(catalog.flatMap(({ entry, key }) => [
     key, entry.registry, ...(entry.aliases ?? []), ...(entry.versions ?? []).map(({ registry }) => registry),
