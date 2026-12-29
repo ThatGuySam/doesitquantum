@@ -238,3 +238,23 @@ test("an operation limited to the supplier build cannot decide a consumer's runt
   expect(assess(target, past).waiting_on).toEqual([])
   expect(assess(target, edge()).status).toBe("not-pq")
 })
+
+test("a local current Go module does not erase unknown pins on a previous registry", () => {
+  const old = "go/gopkg.in/fixture.v4"
+  const current = "go/github.com/example/fixture/v5"
+  const local = { value: "not-applicable", reason_code: "no-network-no-public-key", reason: "Local." } as const
+  const recorded = release({ registry: old, version: "v4.2.0", applicability: local, key_exchange: na })
+  const target = supplier({ ecosystem: "go", registry: current, key_exchange: na, applicability: local,
+    latest_known_version: "v5.0.0", versions: [recorded] })
+  const historic = edge({ target: old, constraint: "v4.2.0" })
+  expect(assess(target, historic).waiting_on).toEqual([])
+  const unreviewed = edge({ target: old, constraint: "v4.1.0" })
+  const active = edge({ target: current, constraint: "v5.0.0" })
+  expect(assess(target, active, unreviewed).waiting_on).toMatchObject([
+    { status: "needs-info", constraint: "v4.1.0", version: null },
+  ])
+  target.versions = [recorded, { ...recorded, version: "4.2.0" }]
+  expect(assess(target, historic).waiting_on[0]?.status).toBe("needs-info")
+  target.versions = [{ ...recorded, applicability: undefined, key_exchange: capability() }]
+  expect(assess(target, historic).status).toBe("not-pq")
+})

@@ -115,12 +115,15 @@ function registryFinding(edge: DirectDependency, target: Entry | undefined, buil
     item.version.replace(/^v/, "") === version &&
     (item.registry === edge.target || (!item.registry && !historicCoordinate && current === edge.target))) : undefined
   const archive = releases?.length === 1 ? releases[0] : undefined
-  if ((archive?.applicability ?? target?.applicability)?.value === "not-applicable") return
+  // A previous registry can designate a different major line. Its missing
+  // release cannot inherit the current product's local-only classification.
+  const primary = !historicCoordinate && !releases?.length
+  if ((archive ? archive.applicability : primary ? target?.applicability : undefined)?.value === "not-applicable") return
   const installed = archive?.version ?? (historicCoordinate || releases?.length ? null : target?.latest_known_version)
   const bound = version && installed && version === installed.replace(/^v/, "") ? installed : null
   // A supplier's own build is separate from a consumer's runtime. Only apply
   // a release-specific phase to that release, including archived versions.
-  const currentApplies = bound !== null || (!version && !historicCoordinate && !target?.versions?.length)
+  const currentApplies = bound !== null || (!version && primary && !target?.versions?.length)
   const applicability = archive ? archive.applicability : currentApplies ? target?.applicability : undefined
   if (!buildOnly && applicability?.value === "applicable" && applicability.phase === "build") return
   let status: Status = "needs-info"
