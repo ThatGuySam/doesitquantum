@@ -643,7 +643,7 @@ The [CLI reference](packages/cli/README.md) covers dependency scans, catalog loo
 - [Desktop apps](docs/catalog/desktop-apps.md) · 98
 - [Docker Official Images](docs/catalog/docker-images.md) · 195
 - [Go](docs/catalog/go.md) · 309
-- [iPhone and iPad apps](docs/catalog/ios-apps.md) · 105
+- [iPhone and iPad apps](docs/catalog/ios-apps.md) · 109
 - [Messaging](docs/catalog/messaging.md) · 7
 - [npm](docs/catalog/npm.md) · 262
 - [Operating systems](docs/catalog/os.md) · 16
