@@ -72,6 +72,112 @@ dependencies:
     basis: inferred
     phase: runtime
     source: https://raw.githubusercontent.com/ruby/ruby/v3_1_7/ext/openssl/extconf.rb
+headline_scope: ruby-https
+scopes:
+  - id: ruby-https
+    label: GitLab hosted CI jobs using Ruby Net::HTTP
+    operation: tls
+    plane: other
+    applies_when: A GitLab.com hosted Linux Docker job omits its image, uses the Ruby 3.1.7 Bookworm build of ruby:3.1 and sends HTTPS through the stock Net::HTTP client.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - transport-1
+      - transport-2
+      - transport-3
+      - transport-4
+      - transport-5
+      - transport-6
+      - transport-7
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: tls-exchange
+        group: transport
+        role: client
+        capability: key_exchange
+        feature: GitLab hosted CI jobs using Ruby Net::HTTP
+        target: runtime/ruby
+        version_constraint: Ruby 3.1.7 with its bundled OpenSSL extension
+        applies_when: A GitLab.com hosted Linux Docker job omits its image, uses the Ruby 3.1.7 Bookworm build of ruby:3.1 and sends HTTPS through the stock Net::HTTP client.
+        source_refs:
+          - transport-1
+          - transport-2
+          - transport-3
+          - transport-4
+          - transport-5
+          - transport-6
+          - transport-7
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The recipe identifies the Ruby release. The image tag does not pin the loaded libssl package, job settings or server credentials.
+      - id: tls-signatures
+        group: transport
+        role: client
+        capability: signatures
+        feature: GitLab hosted CI jobs using Ruby Net::HTTP
+        target: runtime/ruby
+        version_constraint: Ruby 3.1.7 with its bundled OpenSSL extension
+        applies_when: A GitLab.com hosted Linux Docker job omits its image, uses the Ruby 3.1.7 Bookworm build of ruby:3.1 and sends HTTPS through the stock Net::HTTP client.
+        source_refs:
+          - transport-1
+          - transport-2
+          - transport-3
+          - transport-4
+          - transport-5
+          - transport-6
+          - transport-7
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The recipe identifies the Ruby release. The image tag does not pin the loaded libssl package, job settings or server credentials.
+scope_sources:
+  - id: transport-1
+    title: GitLab hosted Linux default image
+    url: https://raw.githubusercontent.com/gitlabhq/gitlabhq/d7b9a6176ab4e279465ba3ee09922cde2b74de47/doc/ci/runners/hosted_runners/linux.md
+    published: null
+    accessed: 2026-12-29
+    quote: If no image is set, the default is `ruby:3.1`.
+  - id: transport-2
+    title: Ruby 3.1.7 image base
+    url: https://raw.githubusercontent.com/docker-library/ruby/5331b92f3bb60480a551b28b325e5c312d5ee794/3.1/bookworm/Dockerfile
+    published: null
+    accessed: 2026-12-29
+    quote: FROM buildpack-deps:bookworm
+  - id: transport-3
+    title: Ruby image interpreter version
+    url: https://raw.githubusercontent.com/docker-library/ruby/5331b92f3bb60480a551b28b325e5c312d5ee794/3.1/bookworm/Dockerfile
+    published: null
+    accessed: 2026-12-29
+    quote: ENV RUBY_VERSION 3.1.7
+  - id: transport-4
+    title: Ruby 3.1.7 Net::HTTP HTTPS selection
+    url: https://raw.githubusercontent.com/ruby/ruby/v3_1_7/lib/net/http.rb
+    published: null
+    accessed: 2026-12-29
+    quote: :use_ssl => uri.scheme == 'https') {|http|
+  - id: transport-5
+    title: Ruby 3.1.7 Net::HTTP TLS socket
+    url: https://raw.githubusercontent.com/ruby/ruby/v3_1_7/lib/net/http.rb
+    published: null
+    accessed: 2026-12-29
+    quote: s = OpenSSL::SSL::SSLSocket.new(s, @ssl_context)
+  - id: transport-6
+    title: Ruby 3.1.7 Net::HTTP connection
+    url: https://raw.githubusercontent.com/ruby/ruby/v3_1_7/lib/net/http.rb
+    published: null
+    accessed: 2026-12-29
+    quote: ssl_socket_connect(s, @open_timeout)
+  - id: transport-7
+    title: Ruby 3.1.7 OpenSSL client handshake
+    url: https://raw.githubusercontent.com/ruby/ruby/v3_1_7/ext/openssl/ossl_ssl.c
+    published: null
+    accessed: 2026-12-29
+    quote: return ossl_start_ssl(self, SSL_connect, "SSL_connect", opts);
 ---
 
 GitLab GitLab.com hosted Linux CI. GitLab.com hosted Linux Docker runners use this image if a job supplies no image. A self-managed Docker executor uses its runner configuration. Default post-quantum TLS is undetermined for the workload.

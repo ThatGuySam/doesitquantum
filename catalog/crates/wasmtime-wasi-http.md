@@ -213,6 +213,135 @@ dependencies:
     phase: runtime
     source: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v52.0.1/Cargo.toml
     basis: declared
+headline_scope: wasi-default-https
+scopes:
+  - id: wasi-default-https
+    label: Wasmtime guest HTTPS requests
+    operation: tls
+    plane: data
+    applies_when: A WASI guest sends an HTTPS request through the built-in default sender in wasmtime-wasi-http 51.0.1 or 52.0.1 with default-send-request enabled.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - transport-1
+      - transport-2
+      - transport-3
+      - transport-4
+      - transport-5
+      - transport-6
+      - transport-7
+      - transport-8
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: tls-exchange
+        group: transport
+        role: client
+        capability: key_exchange
+        feature: Wasmtime guest HTTPS requests
+        target: crates/tokio-rustls
+        version_constraint: Tokio Rustls ^0.26.4 with the workspace selecting ring, tls12 and logging and disabling default features
+        applies_when: A WASI guest sends an HTTPS request through the built-in default sender in wasmtime-wasi-http 51.0.1 or 52.0.1 with default-send-request enabled.
+        source_refs:
+          - transport-1
+          - transport-2
+          - transport-3
+          - transport-4
+          - transport-5
+          - transport-6
+          - transport-7
+          - transport-8
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: Workspace features alone do not identify the final Rustls provider, server credentials or negotiated parameters.
+      - id: tls-signatures
+        group: transport
+        role: client
+        capability: signatures
+        feature: Wasmtime guest HTTPS requests
+        target: crates/tokio-rustls
+        version_constraint: Tokio Rustls ^0.26.4 with the workspace selecting ring, tls12 and logging and disabling default features
+        applies_when: A WASI guest sends an HTTPS request through the built-in default sender in wasmtime-wasi-http 51.0.1 or 52.0.1 with default-send-request enabled.
+        source_refs:
+          - transport-1
+          - transport-2
+          - transport-3
+          - transport-4
+          - transport-5
+          - transport-6
+          - transport-7
+          - transport-8
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: Workspace features alone do not identify the final Rustls provider, server credentials or negotiated parameters.
+scope_sources:
+  - id: transport-1
+    title: Wasmtime 52.0.1 HTTP sender feature
+    url: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v52.0.1/crates/wasi-http/Cargo.toml
+    published: null
+    accessed: 2026-12-29
+    quote: default-send-request = ["dep:tokio-rustls", "dep:rustls", "dep:webpki-roots"]
+  - id: transport-2
+    title: Wasmtime 52.0.1 HTTPS selection
+    url: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v52.0.1/crates/wasi-http/src/default_send_request.rs
+    published: null
+    accessed: 2026-12-29
+    quote: let use_tls = uri.scheme() == Some(&Scheme::HTTPS);
+  - id: transport-3
+    title: Wasmtime 52.0.1 TLS client connection
+    url: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v52.0.1/crates/wasi-http/src/default_send_request.rs
+    published: null
+    accessed: 2026-12-29
+    quote: |-
+      let stream = if use_tls {
+                  let connector = tokio_rustls::TlsConnector::from(tls_config);
+                  let domain = tls_server_name(&authority)?;
+                  let stream = connector
+                      .connect(domain, stream)
+  - id: transport-4
+    title: Wasmtime 52.0.1 workspace client features
+    url: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v52.0.1/Cargo.toml
+    published: null
+    accessed: 2026-12-29
+    quote: |-
+      tokio-rustls = { version = "0.26.4", default-features = false, features = ["ring", "tls12", "logging"] }
+      rustls = { version = "0.23.45", default-features = false, features = ["ring", "tls12", "logging"] }
+  - id: transport-5
+    title: Wasmtime 51.0.1 HTTP sender feature
+    url: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v51.0.1/crates/wasi-http/Cargo.toml
+    published: null
+    accessed: 2026-12-29
+    quote: default-send-request = ["dep:tokio-rustls", "dep:rustls", "dep:webpki-roots"]
+  - id: transport-6
+    title: Wasmtime 51.0.1 HTTPS selection
+    url: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v51.0.1/crates/wasi-http/src/default_send_request.rs
+    published: null
+    accessed: 2026-12-29
+    quote: let use_tls = uri.scheme() == Some(&Scheme::HTTPS);
+  - id: transport-7
+    title: Wasmtime 51.0.1 TLS client connection
+    url: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v51.0.1/crates/wasi-http/src/default_send_request.rs
+    published: null
+    accessed: 2026-12-29
+    quote: |-
+      let connector = tokio_rustls::TlsConnector::from(std::sync::Arc::new(config));
+                  let domain = tls_server_name(&authority)?;
+                  let stream = connector
+                      .connect(domain, stream)
+                      .await
+  - id: transport-8
+    title: Wasmtime 51.0.1 workspace client features
+    url: https://raw.githubusercontent.com/bytecodealliance/wasmtime/v51.0.1/Cargo.toml
+    published: null
+    accessed: 2026-12-29
+    quote: |-
+      tokio-rustls = { version = "0.26.4", default-features = false, features = ["ring", "tls12", "logging"] }
+      rustls = { version = "0.23.45", default-features = false, features = ["ring", "tls12", "logging"] }
 ---
 
 The Wasmtime WASI HTTP host can send guest HTTPS requests through Tokio Rustls.

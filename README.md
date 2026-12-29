@@ -267,7 +267,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Deno](catalog/runtime/deno.md) | ✅ | ✅ | 🔶 | Deno 2.9.9’s built-in TLS client prefers X25519MLKEM768 by … |
 | [Erlang/OTP &#40;TLS and SSH&#41;](catalog/runtime/erlang-otp.md) | ✅ | ✅ | 🔶 | OTP 29 prefers hybrid key exchange for TLS and SSH connecti… |
 | [Rust](catalog/runtime/rust.md) | ❌ | ❌ | ➖ | Inspect Cargo.lock and enabled features to identify which T… |
-| [Microsoft Edge](catalog/tool/edge.md) | ✅ | ✅ | ❓ | Microsoft Edge offers hybrid ML-KEM &#40;X25519MLKEM768&#41; key ex… |
 | [Electron application runtime](catalog/tool/electron.md) | ✅ | ✅ | 🔶 | Electron 45.8.2 offers hybrid key exchange for net.fetch an… |
 | [Windows HTTP Services &#40;WinHTTP&#41;](catalog/tool/winhttp.md) | ❓ | ❓ | ❓ | WinHTTP is a Windows HTTP client API that uses the system S… |
 | [gunicorn](catalog/pypi/gunicorn.md) | ❓ | ❓ | ❓ | Gunicorn listens for HTTP requests and supports TLS through… |
@@ -385,6 +384,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [ruby-saml](catalog/rubygems/ruby-saml.md) | ❓ | ❓ | ❌ | The ruby-saml toolkit supports RSA with SHA-256 for XML sig… |
 | [Bun](catalog/runtime/bun.md) | ✅ | ✅ | 🔶 | Bun 1.5.0 fetch offers hybrid key exchange by default. For … |
 | [Google Chrome](catalog/tool/chrome.md) | ✅ | ✅ | 🔶 | Chrome offers hybrid X25519MLKEM768 key exchange by default… |
+| [Microsoft Edge](catalog/tool/edge.md) | ✅ | ✅ | ❓ | Microsoft Edge offers hybrid ML-KEM &#40;X25519MLKEM768&#41; key ex… |
 | [GnuTLS](catalog/tool/gnutls.md) | 🔶 | 🔶 | 🔶 | Check the distribution build and effective priority string. |
 | [libsignal](catalog/tool/libsignal.md) | ✅ | ✅ | ❌ | libsignal sets up Signal Protocol sessions with PQXDH and r… |
 | [NSS](catalog/tool/nss.md) | ✅ | ✅ | 🔶 | NSS added hybrid key exchange support in 3.105 and put it f… |

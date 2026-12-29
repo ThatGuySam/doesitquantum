@@ -50,6 +50,132 @@ dependencies:
     usage: possible
     constraint: TLS in gRPC C-core builds using their vendored BoringSSL submodule
     source: https://raw.githubusercontent.com/grpc/grpc/v1.86.0/Makefile
+headline_scope: grpc-vendored
+scopes:
+  - id: grpc-vendored
+    label: gRPC C-core with vendored BoringSSL
+    operation: tls
+    plane: data
+    applies_when: A gRPC C-core 1.86.0 or 1.86.1 client built with the upstream Makefile and EMBED_OPENSSL=true uses certificate-authenticated TLS.
+    roles:
+      - client
+    role_coverage: partial
+    role_source_refs:
+      - transport-1
+      - transport-2
+      - transport-3
+      - transport-4
+      - transport-5
+      - transport-6
+      - transport-7
+    claims: []
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: tls-exchange
+        group: transport
+        role: client
+        capability: key_exchange
+        feature: gRPC C-core with vendored BoringSSL
+        target: tool/boringssl
+        version_constraint: BoringSSL submodule embedded in the corresponding gRPC 1.86.0 or 1.86.1 build
+        applies_when: A gRPC C-core 1.86.0 or 1.86.1 client built with the upstream Makefile and EMBED_OPENSSL=true uses certificate-authenticated TLS.
+        source_refs:
+          - transport-1
+          - transport-2
+          - transport-3
+          - transport-4
+          - transport-5
+          - transport-6
+          - transport-7
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The vendored revision, TLS policy and peer credentials need review. CMake builds can instead select system OpenSSL.
+      - id: tls-signatures
+        group: transport
+        role: client
+        capability: signatures
+        feature: gRPC C-core with vendored BoringSSL
+        target: tool/boringssl
+        version_constraint: BoringSSL submodule embedded in the corresponding gRPC 1.86.0 or 1.86.1 build
+        applies_when: A gRPC C-core 1.86.0 or 1.86.1 client built with the upstream Makefile and EMBED_OPENSSL=true uses certificate-authenticated TLS.
+        source_refs:
+          - transport-1
+          - transport-2
+          - transport-3
+          - transport-4
+          - transport-5
+          - transport-6
+          - transport-7
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The vendored revision, TLS policy and peer credentials need review. CMake builds can instead select system OpenSSL.
+scope_sources:
+  - id: transport-1
+    title: gRPC 1.86.1 vendored TLS build
+    url: https://raw.githubusercontent.com/grpc/grpc/v1.86.1/Makefile
+    published: null
+    accessed: 2026-12-29
+    quote: |-
+      ifeq ($(EMBED_OPENSSL),true)
+      OPENSSL_DEP += $(LIBDIR)/$(CONFIG)/libboringssl.a
+      OPENSSL_MERGE_LIBS += $(LIBDIR)/$(CONFIG)/libboringssl.a
+      OPENSSL_MERGE_OBJS += $(LIBBORINGSSL_OBJS)
+  - id: transport-2
+    title: gRPC 1.86.1 client handshake state
+    url: https://raw.githubusercontent.com/grpc/grpc/v1.86.1/src/core/tsi/ssl_transport_security.cc
+    published: null
+    accessed: 2026-12-29
+    quote: |-
+      if (is_client) {
+          int ssl_result;
+          SSL_set_connect_state(ssl);
+  - id: transport-3
+    title: gRPC 1.86.1 TLS handshake
+    url: https://raw.githubusercontent.com/grpc/grpc/v1.86.1/src/core/tsi/ssl_transport_security.cc
+    published: null
+    accessed: 2026-12-29
+    quote: ssl_result = SSL_do_handshake(ssl);
+  - id: transport-4
+    title: gRPC 1.86.0 vendored TLS build
+    url: https://raw.githubusercontent.com/grpc/grpc/v1.86.0/Makefile
+    published: null
+    accessed: 2026-12-29
+    quote: |-
+      ifeq ($(EMBED_OPENSSL),true)
+      OPENSSL_DEP += $(LIBDIR)/$(CONFIG)/libboringssl.a
+      OPENSSL_MERGE_LIBS += $(LIBDIR)/$(CONFIG)/libboringssl.a
+      OPENSSL_MERGE_OBJS += $(LIBBORINGSSL_OBJS)
+  - id: transport-5
+    title: gRPC 1.86.0 client handshake state
+    url: https://raw.githubusercontent.com/grpc/grpc/v1.86.0/src/core/tsi/ssl_transport_security.cc
+    published: null
+    accessed: 2026-12-29
+    quote: |-
+      if (is_client) {
+          int ssl_result;
+          SSL_set_connect_state(ssl);
+  - id: transport-6
+    title: gRPC 1.86.0 TLS handshake
+    url: https://raw.githubusercontent.com/grpc/grpc/v1.86.0/src/core/tsi/ssl_transport_security.cc
+    published: null
+    accessed: 2026-12-29
+    quote: ssl_result = SSL_do_handshake(ssl);
+  - id: transport-7
+    title: gRPC 1.86.1 alternative CMake provider
+    url: https://raw.githubusercontent.com/grpc/grpc/v1.86.1/cmake/ssl.cmake
+    published: null
+    accessed: 2026-12-29
+    quote: |-
+      elseif(gRPC_SSL_PROVIDER STREQUAL "package")
+        # OpenSSL installation directory can be configured by setting OPENSSL_ROOT_DIR
+        # We expect to locate OpenSSL using the built-in cmake module as the openssl
+        # project itself does not provide installation support in its CMakeLists.txt
+        # See https://cmake.org/cmake/help/v3.6/module/FindOpenSSL.html
+        find_package(OpenSSL REQUIRED)
 ---
 
 gRPC C-core can use the vendored BoringSSL library for TLS.

@@ -50,11 +50,13 @@ last_verified: 2026-12-22
 confidence: primary
 dependencies:
   - target: tool/edge
-    basis: declared
+    basis: inferred
     phase: runtime
     usage: possible
-    constraint: HTTPS requests through the Edge web platform in the installed WebView2 Runtime
-    source: https://learn.microsoft.com/en-us/microsoft-365-apps/deploy/webview2-install
+    constraint: Same-version Edge and Evergreen WebView2 installations on eligible systems
+    source: https://raw.githubusercontent.com/MicrosoftDocs/edge-developer/e5ec98f0659decf7ad6a14a53f47b303204ef074/microsoft-edge/webview2/concepts/distribution.md
+    relationship: context
+    scope: Production applications use the WebView2 Runtime. Matching Evergreen and Edge versions may share files on eligible systems.
 ---
 
 The WebView2 Runtime embeds the Microsoft Edge web platform in desktop applications.
