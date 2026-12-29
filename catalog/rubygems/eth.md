@@ -97,7 +97,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "context.sign_recoverable(@private_key, blob).compact"
-summary: "Check Ethereum secp256k1 signatures where this dependency is used."
+summary: "The eth.rb 0.5.18 signing API uses the classical secp256k1 curve for Ethereum signatures."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: transaction-signing
@@ -131,7 +131,7 @@ scopes:
     label: Ruby Ethereum signing
     operation: transaction-signing
     plane: data
-    applies_when: Check Ethereum secp256k1 signatures where this dependency is used.
+    applies_when: The Ruby application signs an Ethereum transaction using Eth::Key.
     roles:
       - local
     role_coverage: complete
@@ -161,7 +161,7 @@ scopes:
         group: rbsecp256k1
         target: rubygems/rbsecp256k1
         version_constraint: ~> 6.0
-        applies_when: Check Ethereum secp256k1 signatures where this dependency is used.
+        applies_when: The eth gem uses rbsecp256k1 for the recoverable signature.
         feature: Ethereum secp256k1 signature implementation
         source_refs:
           - registry-1
@@ -171,4 +171,4 @@ scopes:
           note: The 0.5.18 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
-Check Ethereum secp256k1 signatures where this dependency is used.
+The eth.rb 0.5.18 signing API uses the classical secp256k1 curve for Ethereum signatures.

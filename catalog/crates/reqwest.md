@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "rustls"
-summary: "Check rustls or native-tls depending on version and features for the effective algorithms."
+summary: "Reqwest 0.13.5 defaults to Rustls. The selected TLS backend, provider and resolved crate versions determine whether the client prefers hybrid key exchange."
 last_verified: "2026-12-27"
 confidence: "primary"
 headline_scope: tls
@@ -86,7 +86,7 @@ scopes:
     label: Reqwest outbound HTTPS
     operation: tls
     plane: data
-    applies_when: Check rustls or native-tls depending on version and features for the effective algorithms.
+    applies_when: The application sends HTTPS requests through Reqwest.
     roles:
       - client
     role_coverage: complete
@@ -116,7 +116,7 @@ scopes:
         group: reqwest-tls
         target: crates/rustls
         version_constraint: ^0.23.4 (optional)
-        applies_when: Check rustls or native-tls depending on version and features for the effective algorithms.
+        applies_when: The build selects the Rustls backend. The rustls feature in Reqwest 0.13.5 enables AWS-LC.
         feature: Default Rustls TLS path
         source_refs:
           - registry-1
@@ -131,7 +131,7 @@ scopes:
         group: reqwest-tls
         target: crates/native-tls
         version_constraint: ^0.2.16 (optional)
-        applies_when: Check rustls or native-tls depending on version and features for the effective algorithms.
+        applies_when: The build selects native-tls for HTTPS connections.
         feature: Alternate native TLS path
         source_refs:
           - registry-2
@@ -479,4 +479,4 @@ dependencies:
     phase: build
 ---
 
-Check rustls or native-tls depending on version and features for the effective algorithms.
+Reqwest 0.13.5 defaults to Rustls. The selected TLS backend, provider and resolved crate versions determine whether the client prefers hybrid key exchange.

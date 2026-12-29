@@ -83,7 +83,7 @@ signatures:
       published: null
       accessed: "2026-12-28"
       quote: "ML_DSA_44 = -48\n    ML_DSA_65 = -49\n    ML_DSA_87 = -50"
-summary: "Check WebAuthn credential and attestation signatures where this dependency is used."
+summary: "Python WebAuthn supports ML-DSA credential verification from 3.0.0. Registration defaults remain classical, so the relying party must explicitly allow ML-DSA."
 last_verified: "2026-12-03"
 confidence: "primary"
 statement_hosts:
@@ -139,7 +139,7 @@ scopes:
     label: Python WebAuthn relying-party verification
     operation: webauthn
     plane: data
-    applies_when: Check WebAuthn credential and attestation signatures where this dependency is used.
+    applies_when: The relying party enables ML-DSA for registration and verification with a compatible authenticator.
     roles:
       - server
     role_coverage: complete
@@ -171,7 +171,7 @@ scopes:
         group: cryptography
         target: pypi/cryptography
         version_constraint: cryptography>=49.0.0
-        applies_when: Check WebAuthn credential and attestation signatures where this dependency is used.
+        applies_when: The installed cryptography backend can verify the selected ML-DSA credential signature.
         feature: Credential and attestation signature verification implementation
         source_refs:
           - registry-1
@@ -181,7 +181,7 @@ scopes:
           note: The 3.0.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
-Check WebAuthn credential and attestation signatures where this dependency is used.
+Python WebAuthn supports ML-DSA credential verification from 3.0.0. Registration defaults remain classical, so the relying party must explicitly allow ML-DSA.
 
 ## Official statements
 

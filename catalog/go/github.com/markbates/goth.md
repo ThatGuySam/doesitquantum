@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Package goth provides a simple, clean, and idiomatic way to write authentication packages for Go web applications."
-summary: "Check provider libraries and Go net/http for the effective algorithms."
+summary: "Goth supports multiple authentication providers. The chosen provider client and HTTP transport determine the TLS settings for outbound requests."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: Goth OAuth provider HTTPS
     operation: tls
     plane: data
-    applies_when: Check provider libraries and Go net/http for the effective algorithms.
+    applies_when: A Goth provider connects to an authentication service over HTTPS.
     roles:
       - client
     role_coverage: complete
@@ -94,7 +94,7 @@ scopes:
         group: oauth2
         target: go/golang.org/x/oauth2
         version_constraint: v0.27.0
-        applies_when: Check provider libraries and Go net/http for the effective algorithms.
+        applies_when: The selected provider uses golang.org/x/oauth2 for HTTPS requests.
         feature: OAuth request transport for provider integrations
         source_refs:
           - registry-1
@@ -160,4 +160,4 @@ dependencies:
     basis: declared
 ---
 
-Check provider libraries and Go net/http for the effective algorithms.
+Goth supports multiple authentication providers. The chosen provider client and HTTP transport determine the TLS settings for outbound requests.

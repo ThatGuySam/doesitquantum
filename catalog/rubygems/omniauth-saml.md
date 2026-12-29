@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "A generic SAML strategy for OmniAuth."
-summary: "Check ruby-saml for the effective algorithms."
+summary: "The OmniAuth SAML strategy depends on ruby-saml for assertion processing. The selected XML signature algorithm remains unverified."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: assertion-signing
@@ -69,7 +69,7 @@ scopes:
     label: OmniAuth SAML assertion verification
     operation: assertion-signing
     plane: data
-    applies_when: Check ruby-saml for the effective algorithms.
+    applies_when: OmniAuth verifies a SAML assertion during sign-in.
     roles:
       - local
     role_coverage: complete
@@ -88,7 +88,7 @@ scopes:
         group: ruby-saml
         target: rubygems/ruby-saml
         version_constraint: ~> 1.18
-        applies_when: Check ruby-saml for the effective algorithms.
+        applies_when: The strategy calls ruby-saml to process the signed assertion.
         feature: SAML assertion handling implementation
         source_refs:
           - registry-1
@@ -109,4 +109,4 @@ dependencies:
     basis: declared
 ---
 
-Check ruby-saml for the effective algorithms.
+The OmniAuth SAML strategy depends on ruby-saml for assertion processing. The selected XML signature algorithm remains unverified.

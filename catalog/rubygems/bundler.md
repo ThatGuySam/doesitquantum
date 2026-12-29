@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Bundler manages an application's dependencies through its entire life, across many machines, systematically and repeatably"
-summary: "Check RubyGems and Ruby OpenSSL for network access for the effective algorithms."
+summary: "Bundler relies on RubyGems and Ruby OpenSSL for HTTPS downloads. Gem signature checks depend on the RubyGems verification policy."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: Outbound HTTPS client
     operation: tls
     plane: data
-    applies_when: Check RubyGems and Ruby OpenSSL for network access for the effective algorithms.
+    applies_when: Bundler connects to a gem source over HTTPS.
     roles:
       - client
     role_coverage: complete
@@ -133,4 +133,4 @@ scopes:
 dependencies: []
 ---
 
-Check RubyGems and Ruby OpenSSL for network access for the effective algorithms.
+Bundler relies on RubyGems and Ruby OpenSSL for HTTPS downloads. Gem signature checks depend on the RubyGems verification policy.

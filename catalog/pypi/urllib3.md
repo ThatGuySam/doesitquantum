@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-21"
       quote: "context = SSLContext("
-summary: "Check Python ssl and linked OpenSSL for the effective algorithms."
+summary: "urllib3 can create a Python SSL context for HTTPS. The linked OpenSSL library and context settings determine which TLS groups the client offers."
 last_verified: "2026-12-21"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: urllib3 HTTPS using Python SSL
     operation: tls
     plane: data
-    applies_when: Check Python ssl and linked OpenSSL for the effective algorithms.
+    applies_when: The application sends an HTTPS request through urllib3 with Python SSL.
     roles:
       - client
     role_coverage: complete
@@ -94,7 +94,7 @@ scopes:
         group: python
         target: runtime/python
         version_constraint: The running Python interpreter and ssl/OpenSSL build
-        applies_when: Check Python ssl and linked OpenSSL for the effective algorithms.
+        applies_when: The connection uses Python’s SSLContext with a client TLS configuration.
         feature: CPython SSLContext for this TLS operation
         source_refs:
           - urllib3-ssl
@@ -130,4 +130,4 @@ dependencies:
     basis: declared
 ---
 
-Check Python ssl and linked OpenSSL for the effective algorithms.
+urllib3 can create a Python SSL context for HTTPS. The linked OpenSSL library and context settings determine which TLS groups the client offers.

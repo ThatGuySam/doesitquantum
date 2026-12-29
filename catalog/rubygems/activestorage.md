@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Attach cloud and local files in Rails applications."
-summary: "Check configured cloud storage client for the effective algorithms."
+summary: "Active Storage passes S3 options to the AWS client. The configured storage service and transport determine TLS negotiation for cloud transfers."
 last_verified: "2026-12-25"
 confidence: "primary"
 headline_scope: tls
@@ -74,7 +74,7 @@ scopes:
     label: Configured cloud storage transport
     operation: tls
     plane: data
-    applies_when: Check configured cloud storage client for the effective algorithms.
+    applies_when: Active Storage transfers a file over HTTPS using a configured cloud storage client.
     roles:
       - client
     role_coverage: complete
@@ -122,4 +122,4 @@ dependencies:
     basis: declared
 ---
 
-Check configured cloud storage client for the effective algorithms.
+Active Storage passes S3 options to the AWS client. The configured storage service and transport determine TLS negotiation for cloud transfers.

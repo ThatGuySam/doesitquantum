@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "GORM PostgreSQL driver"
-summary: "Check pgx through database/sql for the effective algorithms."
+summary: "GORM’s PostgreSQL adapter depends on pgx. For connections through database/sql, the driver configuration and server determine TLS negotiation."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: GORM PostgreSQL driver TLS
     operation: tls
     plane: data
-    applies_when: Check pgx through database/sql for the effective algorithms.
+    applies_when: GORM opens a TLS connection to a PostgreSQL server.
     roles:
       - client
     role_coverage: complete
@@ -94,7 +94,7 @@ scopes:
         group: v5
         target: go/github.com/jackc/pgx/v5
         version_constraint: v5.10.0
-        applies_when: Check pgx through database/sql for the effective algorithms.
+        applies_when: The application uses pgx through database/sql for the PostgreSQL connection.
         feature: Database connection driver
         source_refs:
           - registry-1
@@ -115,4 +115,4 @@ dependencies:
     basis: declared
 ---
 
-Check pgx through database/sql for the effective algorithms.
+GORM’s PostgreSQL adapter depends on pgx. For connections through database/sql, the driver configuration and server determine TLS negotiation.

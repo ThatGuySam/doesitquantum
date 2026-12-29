@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "A client library for making HTTP requests from Ruby."
-summary: "Check Ruby OpenSSL for the effective algorithms."
+summary: "HTTPX uses a Ruby OpenSSL socket for HTTPS. The client’s SSL context and server determine TLS negotiation."
 last_verified: "2026-12-20"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: Outbound HTTPS client
     operation: tls
     plane: data
-    applies_when: Check Ruby OpenSSL for the effective algorithms.
+    applies_when: The HTTPX client opens an HTTPS connection using Ruby OpenSSL.
     roles:
       - client
     role_coverage: complete
@@ -138,4 +138,4 @@ dependencies:
     basis: declared
 ---
 
-Check Ruby OpenSSL for the effective algorithms.
+HTTPX uses a Ruby OpenSSL socket for HTTPS. The client’s SSL context and server determine TLS negotiation.

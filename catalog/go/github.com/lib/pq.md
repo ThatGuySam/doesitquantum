@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Go PostgreSQL driver for database/sql"
-summary: "Check Go crypto/tls for the effective algorithms."
+summary: "The lib/pq PostgreSQL driver uses Go’s TLS client for encrypted database connections. The configured client and server determine the negotiated algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: TLS database client connection
     operation: tls
     plane: data
-    applies_when: Check Go crypto/tls for the effective algorithms.
+    applies_when: The application connects to PostgreSQL over TLS through lib/pq.
     roles:
       - client
     role_coverage: complete
@@ -133,4 +133,4 @@ scopes:
 dependencies: []
 ---
 
-Check Go crypto/tls for the effective algorithms.
+The lib/pq PostgreSQL driver uses Go’s TLS client for encrypted database connections. The configured client and server determine the negotiated algorithms.

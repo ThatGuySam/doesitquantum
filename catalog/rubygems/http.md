@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "An easy-to-use client library for making requests from Ruby. It uses a simple method chaining system for building requests, similar to Python's"
-summary: "Check Ruby OpenSSL for the effective algorithms."
+summary: "The Ruby http gem uses a Ruby OpenSSL socket by default for HTTPS. The selected socket class and TLS settings determine the offered algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: Outbound HTTPS client
     operation: tls
     plane: data
-    applies_when: Check Ruby OpenSSL for the effective algorithms.
+    applies_when: The Ruby http client connects to an HTTPS endpoint with its default SSL socket class.
     roles:
       - client
     role_coverage: complete
@@ -143,4 +143,4 @@ dependencies:
     basis: declared
 ---
 
-Check Ruby OpenSSL for the effective algorithms.
+The Ruby http gem uses a Ruby OpenSSL socket by default for HTTPS. The selected socket class and TLS settings determine the offered algorithms.

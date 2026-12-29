@@ -168,7 +168,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Fast and efficient ed25519 EdDSA key generations"
-summary: "Check Ed25519 where this dependency is used."
+summary: "The ed25519-dalek crate generates keys and signs and verifies messages with classical Ed25519."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: primitive-api
@@ -190,7 +190,7 @@ scopes:
     label: Local public-key cryptography APIs
     operation: primitive-api
     plane: data
-    applies_when: Check Ed25519 where this dependency is used.
+    applies_when: The application uses ed25519-dalek to sign a message or verify an Ed25519 signature.
     roles:
       - local
     role_coverage: complete
@@ -201,7 +201,7 @@ scopes:
       - role: local
         capability: key_exchange
         status: not-applicable
-        note: Check Ed25519 where this dependency is used.
+        note: The Ed25519 signature API does not establish shared keys.
         basis: primary
         since_version: null
         algorithm: null
@@ -222,4 +222,4 @@ scopes:
     requirements: []
 ---
 
-Check Ed25519 where this dependency is used.
+The ed25519-dalek crate generates keys and signs and verifies messages with classical Ed25519.

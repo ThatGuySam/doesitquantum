@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "🔐 A Ruby wrapper for the OAuth 2.0 Authorization Framework, including the OAuth 2.1 draft spec, and OpenID Connect (OIDC)"
-summary: "Check Faraday and its selected adapter for the effective algorithms."
+summary: "The oauth2 gem depends on Faraday for HTTP requests. The selected adapter handles HTTPS, while the OAuth flow determines how the client authenticates."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: Ruby OAuth2 outbound HTTPS
     operation: tls
     plane: data
-    applies_when: Check Faraday and its selected adapter for the effective algorithms.
+    applies_when: The Ruby OAuth client sends a token request over HTTPS.
     roles:
       - client
     role_coverage: complete
@@ -94,7 +94,7 @@ scopes:
         group: faraday
         target: rubygems/faraday
         version_constraint: '>= 0.17.3, < 4.0'
-        applies_when: Check Faraday and its selected adapter for the effective algorithms.
+        applies_when: The token request uses Faraday and its configured HTTP adapter.
         feature: HTTP transport for token requests
         source_refs:
           - registry-1
@@ -150,4 +150,4 @@ dependencies:
     basis: declared
 ---
 
-Check Faraday and its selected adapter for the effective algorithms.
+The oauth2 gem depends on Faraday for HTTP requests. The selected adapter handles HTTPS, while the OAuth flow determines how the client authenticates.

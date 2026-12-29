@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "A pure Ruby implementation of the SCP client protocol"
-summary: "Check net-ssh for the effective algorithms."
+summary: "Net::SCP depends on Net::SSH for file transfers. SSH key exchange and host authentication depend on the client configuration and remote server."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: ssh
@@ -69,7 +69,7 @@ scopes:
     label: Net::SCP SSH transport
     operation: ssh
     plane: data
-    applies_when: Check net-ssh for the effective algorithms.
+    applies_when: The Ruby application transfers files over SCP.
     roles:
       - client
     role_coverage: complete
@@ -94,7 +94,7 @@ scopes:
         group: net-ssh
         target: rubygems/net-ssh
         version_constraint: '>= 2.6.5, < 9.0.0'
-        applies_when: Check net-ssh for the effective algorithms.
+        applies_when: Net::SCP uses Net::SSH to establish the SSH transport for the transfer.
         feature: SSH client transport used for file transfer
         source_refs:
           - registry-1
@@ -112,4 +112,4 @@ dependencies:
     scope: SSH transport. The selected Net::SSH release, Ruby/OpenSSL support and crypto backend determine the available exchange.
 ---
 
-Check net-ssh for the effective algorithms.
+Net::SCP depends on Net::SSH for file transfers. SSH key exchange and host authentication depend on the client configuration and remote server.

@@ -56,7 +56,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "AWS SDK for the Go programming language."
-summary: "Check Go net/http and crypto/tls for the effective algorithms."
+summary: "Outside FIPS mode, the default AWS SDK for Go v2 transport follows Go’s TLS group preferences, which include X25519MLKEM768 from Go 1.24. FIPS mode uses a separate list."
 last_verified: "2026-12-14"
 confidence: "primary"
 headline_scope: tls
@@ -146,4 +146,4 @@ dependencies:
     basis: declared
 ---
 
-Check Go net/http and crypto/tls for the effective algorithms.
+Outside FIPS mode, the default AWS SDK for Go v2 transport follows Go’s TLS group preferences, which include X25519MLKEM768 from Go 1.24. FIPS mode uses a separate list.

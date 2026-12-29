@@ -92,7 +92,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "RS256"
-summary: "Check RSA, ECDSA and HMAC JWT where this dependency is used."
+summary: "The Node.js jsonwebtoken package supports classical and symmetric JWT algorithms, including RS256."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: token-signing
@@ -120,7 +120,7 @@ scopes:
     label: JWT signing and verification
     operation: token-signing
     plane: data
-    applies_when: Check RSA, ECDSA and HMAC JWT where this dependency is used.
+    applies_when: The application uses jsonwebtoken to sign or verify a JWT.
     roles:
       - local
     role_coverage: complete
@@ -148,7 +148,7 @@ scopes:
         group: jws
         target: npm/jws
         version_constraint: ^4.0.1
-        applies_when: Check RSA, ECDSA and HMAC JWT where this dependency is used.
+        applies_when: The package calls jws to create or verify the token’s signature.
         feature: JWS creation and verification
         source_refs:
           - registry-1
@@ -158,4 +158,4 @@ scopes:
           note: The 9.0.3 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
-Check RSA, ECDSA and HMAC JWT where this dependency is used.
+The Node.js jsonwebtoken package supports classical and symmetric JWT algorithms, including RS256.

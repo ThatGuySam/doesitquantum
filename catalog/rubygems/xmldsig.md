@@ -57,7 +57,7 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: OpenSSL::PKey::RSA.new
-summary: "Check XML digital signatures where this dependency is used."
+summary: "The xmldsig 0.7.0 documentation shows XML signing and verification with RSA and SHA-256. Callers can also supply a signing block."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: assertion-signing
@@ -79,7 +79,7 @@ scopes:
     label: XML signature operations
     operation: assertion-signing
     plane: data
-    applies_when: Check XML digital signatures where this dependency is used.
+    applies_when: The application signs or verifies XML with the built-in RSA method and a supplied key or certificate.
     roles:
       - local
     role_coverage: complete
@@ -93,4 +93,4 @@ scopes:
     requirements: []
 ---
 
-Check XML digital signatures where this dependency is used.
+The xmldsig 0.7.0 documentation shows XML signing and verification with RSA and SHA-256. Callers can also supply a signing block.

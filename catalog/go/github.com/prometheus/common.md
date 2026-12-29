@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Go libraries shared across Prometheus components and libraries."
-summary: "Check Go net/http and crypto/tls for the effective algorithms."
+summary: "Prometheus Common passes the configured minimum and maximum TLS versions to Go’s TLS client. The selected key exchange and signature algorithms remain unverified."
 last_verified: "2026-12-15"
 confidence: "primary"
 headline_scope: tls
@@ -74,7 +74,7 @@ scopes:
     label: Prometheus common outbound HTTP TLS
     operation: tls
     plane: data
-    applies_when: Check Go net/http and crypto/tls for the effective algorithms.
+    applies_when: A Prometheus component uses the common Go library to create an HTTPS client.
     roles:
       - client
     role_coverage: complete
@@ -166,7 +166,7 @@ dependencies:
     basis: declared
 ---
 
-Check Go net/http and crypto/tls for the effective algorithms.
+Prometheus Common passes the configured minimum and maximum TLS versions to Go’s TLS client. The selected key exchange and signature algorithms remain unverified.
 
 [github.com/prometheus/common v0.74.0 TLS configuration](https://raw.githubusercontent.com/prometheus/common/v0.74.0/config/http_config.go) · Prometheus Common passes the configured minimum and maximum TLS versions to Go’s TLS client. The Go runtime, connection settings and peer determine which algorithms a TLS connection uses.
 

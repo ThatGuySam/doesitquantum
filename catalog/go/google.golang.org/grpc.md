@@ -57,7 +57,7 @@ signatures:
       published: null
       accessed: 2026-12-14
       quote: "crypto/tls now supports ML-DSA signatures in TLS 1.3"
-summary: "Check Go crypto/tls or configured transport credentials for the effective algorithms."
+summary: "A gRPC application can select Go TLS credentials. Go 1.24 includes X25519MLKEM768 in its default groups unless the application overrides them."
 last_verified: "2026-12-14"
 confidence: "primary"
 headline_scope: tls
@@ -97,7 +97,7 @@ scopes:
     label: gRPC with Go TLS credentials
     operation: tls
     plane: data
-    applies_when: Check Go crypto/tls or configured transport credentials for the effective algorithms.
+    applies_when: The gRPC client or server configures TLS transport credentials with NewTLS.
     roles:
       - client
       - server
@@ -140,7 +140,7 @@ scopes:
         group: tls
         target: go/crypto/tls
         version_constraint: Go 1.24 or later for standardized ML-KEM
-        applies_when: Check Go crypto/tls or configured transport credentials for the effective algorithms.
+        applies_when: The credentials use Go’s TLS configuration and retain the hybrid key exchange groups.
         feature: Go crypto/tls implementation
         source_refs:
           - grpc-tls
@@ -266,4 +266,4 @@ dependencies:
     basis: declared
 ---
 
-Check Go crypto/tls or configured transport credentials for the effective algorithms.
+A gRPC application can select Go TLS credentials. Go 1.24 includes X25519MLKEM768 in its default groups unless the application overrides them.

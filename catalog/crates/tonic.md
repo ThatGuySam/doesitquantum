@@ -48,7 +48,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "tls-aws-lc"
-summary: "Check rustls when TLS features are enabled for the effective algorithms."
+summary: "With tls-aws-lc enabled and Rustls 0.23.48, Tonic prefers X25519MLKEM768 for TLS key exchange with compatible peers."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -82,7 +82,7 @@ scopes:
     label: Tonic TLS with AWS-LC
     operation: tls
     plane: data
-    applies_when: Check rustls when TLS features are enabled for the effective algorithms.
+    applies_when: The gRPC client or server enables TLS through Tonic’s tls-aws-lc feature.
     roles:
       - client
       - server
@@ -123,7 +123,7 @@ scopes:
         group: tokio-rustls
         target: crates/tokio-rustls
         version_constraint: ^0.26.1 (optional)
-        applies_when: Check rustls when TLS features are enabled for the effective algorithms.
+        applies_when: Tonic enables the AWS-LC provider in tokio-rustls and resolves Rustls 0.23.48 or later in the 0.23 series.
         feature: Optional TLS integration
         source_refs:
           - registry-1
@@ -321,4 +321,4 @@ dependencies:
     phase: runtime
 ---
 
-Check rustls when TLS features are enabled for the effective algorithms.
+With tls-aws-lc enabled and Rustls 0.23.48, Tonic prefers X25519MLKEM768 for TLS key exchange with compatible peers.

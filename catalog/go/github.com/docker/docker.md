@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "The Moby Project - a collaborative project for the container ecosystem to assemble container-based systems"
-summary: "Check Go crypto/tls for daemon and registry transport for the effective algorithms."
+summary: "Docker daemon and registry connections can use Go TLS settings. The configured transport determines the key exchange and authentication algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: Docker daemon and registry TLS
     operation: tls
     plane: data
-    applies_when: Check Go crypto/tls for daemon and registry transport for the effective algorithms.
+    applies_when: A Go client connects to a Docker daemon or registry over TLS.
     roles:
       - client
       - server
@@ -140,4 +140,4 @@ scopes:
 dependencies: []
 ---
 
-Check Go crypto/tls for daemon and registry transport for the effective algorithms.
+Docker daemon and registry connections can use Go TLS settings. The configured transport determines the key exchange and authentication algorithms.

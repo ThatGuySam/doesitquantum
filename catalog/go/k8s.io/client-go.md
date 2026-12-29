@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Go client for Kubernetes."
-summary: "Check Go net/http and crypto/tls for the effective algorithms."
+summary: "Kubernetes client-go sets TLS 1.2 as the minimum in TLSConfigFor. The key exchange group and authentication algorithm remain unverified."
 last_verified: "2026-12-23"
 confidence: "primary"
 headline_scope: tls
@@ -74,7 +74,7 @@ scopes:
     label: Outbound HTTPS client
     operation: tls
     plane: data
-    applies_when: Check Go net/http and crypto/tls for the effective algorithms.
+    applies_when: The Kubernetes API client connects over HTTPS using a configuration built by TLSConfigFor.
     roles:
       - client
     role_coverage: complete
@@ -236,7 +236,7 @@ dependencies:
     basis: declared
 ---
 
-Check Go net/http and crypto/tls for the effective algorithms.
+Kubernetes client-go sets TLS 1.2 as the minimum in TLSConfigFor. The key exchange group and authentication algorithm remain unverified.
 
 [k8s.io/client-go v0.38.0 TLS configuration](https://raw.githubusercontent.com/kubernetes/client-go/v0.38.0/transport/transport.go) · When TLSConfigFor builds a TLS configuration, it sets TLS 1.2 as the minimum. The Go runtime, connection settings and peer determine which algorithms a TLS connection uses.
 

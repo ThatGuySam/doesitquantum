@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Async client for aws services using botocore and aiohttp"
-summary: "Check aiohttp and Python ssl for the effective algorithms."
+summary: "The default aiobotocore session uses aiohttp and builds its SSL context with create_urllib3_context(). The Python TLS settings and peer determine key exchange."
 last_verified: "2026-12-25"
 confidence: "primary"
 headline_scope: tls
@@ -80,7 +80,7 @@ scopes:
     label: aiobotocore default HTTP session
     operation: tls
     plane: data
-    applies_when: Check aiohttp and Python ssl for the effective algorithms.
+    applies_when: The application sends AWS requests through the default aiobotocore HTTPS session.
     roles:
       - client
     role_coverage: complete
@@ -107,7 +107,7 @@ scopes:
         group: aiohttp
         target: pypi/aiohttp
         version_constraint: aiohttp<4.0.0,>=3.14.0
-        applies_when: Check aiohttp and Python ssl for the effective algorithms.
+        applies_when: The default session uses aiohttp as the asynchronous HTTP client.
         feature: Default asynchronous HTTP transport
         source_refs:
           - registry-1
@@ -178,4 +178,4 @@ dependencies:
     basis: declared
 ---
 
-Check aiohttp and Python ssl for the effective algorithms.
+The default aiobotocore session uses aiohttp and builds its SSL context with create_urllib3_context(). The Python TLS settings and peer determine key exchange.

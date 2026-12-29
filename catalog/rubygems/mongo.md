@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "A pure-Ruby driver for connecting to, querying, and manipulating MongoDB databases. Officially developed and supported by MongoDB, with love for the Ruby"
-summary: "Check Ruby OpenSSL or configured client-side encryption backend for the effective algorithms."
+summary: "The MongoDB Ruby driver can use Ruby OpenSSL for TLS connections. Client-side encryption depends on its own configured backend."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: Database client TLS
     operation: tls
     plane: data
-    applies_when: Check Ruby OpenSSL or configured client-side encryption backend for the effective algorithms.
+    applies_when: The driver connects to MongoDB over TLS using Ruby OpenSSL.
     roles:
       - client
     role_coverage: complete
@@ -143,4 +143,4 @@ dependencies:
     basis: declared
 ---
 
-Check Ruby OpenSSL or configured client-side encryption backend for the effective algorithms.
+The MongoDB Ruby driver can use Ruby OpenSSL for TLS connections. Client-side encryption depends on its own configured backend.

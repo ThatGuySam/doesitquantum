@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Send RPCs from Ruby using GRPC"
-summary: "Check gRPC C-core TLS provider for the effective algorithms."
+summary: "The Ruby gRPC gem uses the gRPC C core. Its TLS provider and endpoint configuration determine the negotiated algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: gRPC TLS endpoint
     operation: tls
     plane: data
-    applies_when: Check gRPC C-core TLS provider for the effective algorithms.
+    applies_when: A Ruby gRPC client or server configures a TLS connection through the C core.
     roles:
       - client
       - server
@@ -150,4 +150,4 @@ dependencies:
     basis: declared
 ---
 
-Check gRPC C-core TLS provider for the effective algorithms.
+The Ruby gRPC gem uses the gRPC C core. Its TLS provider and endpoint configuration determine the negotiated algorithms.

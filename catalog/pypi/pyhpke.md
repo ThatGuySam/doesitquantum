@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "A Python implementation of HPKE."
-summary: "Check HPKE KEMs where this dependency is used."
+summary: "PyHPKE 0.6.5 lists classical Diffie–Hellman schemes in its built-in key encapsulation registry."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: kem
@@ -69,7 +69,7 @@ scopes:
     label: HPKE KEM selection
     operation: kem
     plane: data
-    applies_when: Check HPKE KEMs where this dependency is used.
+    applies_when: The application selects one of PyHPKE 0.6.5’s built-in HPKE key encapsulation mechanisms.
     roles:
       - local
     role_coverage: complete
@@ -90,7 +90,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-applicable
-        note: Check HPKE KEMs where this dependency is used.
+        note: The HPKE key encapsulation step does not sign messages.
         basis: primary
         since_version: null
         algorithm: null
@@ -106,7 +106,7 @@ scopes:
         group: cryptography
         target: pypi/cryptography
         version_constraint: cryptography<52,>=42.0.1
-        applies_when: Check HPKE KEMs where this dependency is used.
+        applies_when: PyHPKE uses the cryptography package for the selected Diffie–Hellman operation.
         feature: Cryptographic implementation used by the HPKE binding
         source_refs:
           - registry-1
@@ -122,4 +122,4 @@ dependencies:
     basis: declared
 ---
 
-Check HPKE KEMs where this dependency is used.
+PyHPKE 0.6.5 lists classical Diffie–Hellman schemes in its built-in key encapsulation registry.

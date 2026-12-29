@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "GPG/MIME encryption plugin for the Ruby Mail Library This tiny gem adds GPG capabilities to Mail::Message and ActionMailer::Base. Because privacy matters."
-summary: "Check GPGME and installed GnuPG for the effective algorithms."
+summary: "The mail-gpg plugin uses GPGME for OpenPGP mail encryption and signing. The installed GnuPG implementation and selected keys determine the algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: file-encryption
@@ -75,7 +75,7 @@ scopes:
     label: GPG/MIME message encryption and signing
     operation: file-encryption
     plane: at-rest
-    applies_when: Check GPGME and installed GnuPG for the effective algorithms.
+    applies_when: The Ruby Mail application uses mail-gpg to encrypt or sign a GPG/MIME message.
     roles:
       - local
     role_coverage: complete
@@ -95,7 +95,7 @@ scopes:
         group: gpgme
         target: rubygems/gpgme
         version_constraint: ~> 2.0, >= 2.0.2
-        applies_when: Check GPGME and installed GnuPG for the effective algorithms.
+        applies_when: The plugin calls GPGME to encrypt the message for its recipients.
         feature: OpenPGP encryption binding
         source_refs:
           - registry-1
@@ -109,7 +109,7 @@ scopes:
         group: gpgme
         target: rubygems/gpgme
         version_constraint: ~> 2.0, >= 2.0.2
-        applies_when: Check GPGME and installed GnuPG for the effective algorithms.
+        applies_when: The plugin calls GPGME to sign the message with the selected key.
         feature: OpenPGP signing binding
         source_refs:
           - registry-2
@@ -130,4 +130,4 @@ dependencies:
     basis: declared
 ---
 
-Check GPGME and installed GnuPG for the effective algorithms.
+The mail-gpg plugin uses GPGME for OpenPGP mail encryption and signing. The installed GnuPG implementation and selected keys determine the algorithms.

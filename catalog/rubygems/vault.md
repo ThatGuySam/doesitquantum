@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Vault is a Ruby API client for interacting with a Vault server."
-summary: "Check Net::HTTP TLS and explicitly selected Vault operations for the effective algorithms."
+summary: "The Ruby Vault client uses Net::HTTP for HTTPS. The transport settings and algorithms selected for Vault operations are separate."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: Outbound HTTPS client
     operation: tls
     plane: data
-    applies_when: Check Net::HTTP TLS and explicitly selected Vault operations for the effective algorithms.
+    applies_when: The application sends an HTTPS API request to Vault.
     roles:
       - client
     role_coverage: complete
@@ -148,4 +148,4 @@ dependencies:
     basis: declared
 ---
 
-Check Net::HTTP TLS and explicitly selected Vault operations for the effective algorithms.
+The Ruby Vault client uses Net::HTTP for HTTPS. The transport settings and algorithms selected for Vault operations are separate.

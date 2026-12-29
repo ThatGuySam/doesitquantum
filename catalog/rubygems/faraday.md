@@ -51,7 +51,7 @@ signatures:
       published: null
       accessed: "2026-12-21"
       quote: "self.default_adapter = :net_http"
-summary: "Check configured Faraday adapter, usually net-http for the effective algorithms."
+summary: "Faraday 2.16.0 defaults to the net_http adapter. The selected adapter and its TLS provider determine HTTPS negotiation."
 last_verified: "2026-12-21"
 confidence: "primary"
 headline_scope: tls
@@ -79,7 +79,7 @@ scopes:
     label: Faraday Net::HTTP adapter TLS
     operation: tls
     plane: data
-    applies_when: Check configured Faraday adapter, usually net-http for the effective algorithms.
+    applies_when: The application sends an HTTPS request through Faraday’s net_http adapter.
     roles:
       - client
     role_coverage: complete
@@ -104,7 +104,7 @@ scopes:
         group: faraday-net-http
         target: rubygems/faraday-net_http
         version_constraint: '>= 2.0, < 3.6'
-        applies_when: Check configured Faraday adapter, usually net-http for the effective algorithms.
+        applies_when: The application keeps the default adapter or explicitly selects faraday-net_http.
         feature: Default HTTP adapter when selected
         source_refs:
           - registry-1
@@ -130,4 +130,4 @@ dependencies:
     basis: declared
 ---
 
-Check configured Faraday adapter, usually net-http for the effective algorithms.
+Faraday 2.16.0 defaults to the net_http adapter. The selected adapter and its TLS provider determine HTTPS negotiation.

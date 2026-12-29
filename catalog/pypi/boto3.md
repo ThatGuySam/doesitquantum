@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "self._session = botocore.session.get_session()"
-summary: "Check botocore and urllib3 for the effective algorithms."
+summary: "Boto3 creates its default session through botocore. TLS negotiation depends on the Python build and transport configuration. AWS request signing is separate."
 last_verified: "2026-12-22"
 confidence: "primary"
 statement_hosts:
@@ -84,7 +84,7 @@ scopes:
     label: Boto3 AWS API HTTPS
     operation: tls
     plane: data
-    applies_when: Check botocore and urllib3 for the effective algorithms.
+    applies_when: The application sends an AWS API request over HTTPS using Boto3.
     roles:
       - client
     role_coverage: complete
@@ -109,7 +109,7 @@ scopes:
         group: botocore
         target: pypi/botocore
         version_constraint: botocore<1.46.0,>=1.45.6
-        applies_when: Check botocore and urllib3 for the effective algorithms.
+        applies_when: Boto3 uses a botocore session for the service request.
         feature: Service request and HTTPS transport
         source_refs:
           - registry-1
@@ -140,7 +140,7 @@ dependencies:
     basis: declared
 ---
 
-Check botocore and urllib3 for the effective algorithms.
+Boto3 creates its default session through botocore. TLS negotiation depends on the Python build and transport configuration. AWS request signing is separate.
 
 ## Official statements
 

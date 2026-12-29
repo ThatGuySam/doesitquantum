@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Simple to use, blazing fast and thoroughly tested websocket client and server for Node.js"
-summary: "Check Node.js tls via HTTPS for the effective algorithms."
+summary: "The ws client can open secure WebSocket connections through Node.js TLS. The client and HTTPS server settings determine the handshake algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: Secure WebSocket endpoint
     operation: tls
     plane: data
-    applies_when: Check Node.js tls via HTTPS for the effective algorithms.
+    applies_when: A ws client or server establishes a secure WebSocket connection over WSS.
     roles:
       - client
       - server
@@ -103,7 +103,7 @@ scopes:
         group: requirement-1
         target: runtime/nodejs
         version_constraint: Installed provider and application settings
-        applies_when: Check Node.js tls via HTTPS for the effective algorithms.
+        applies_when: Node.js handles TLS for the secure WebSocket connection.
         feature: TLS group implementation
         source_refs:
           - provider-evidence
@@ -124,4 +124,4 @@ dependencies:
     basis: declared
 ---
 
-Check Node.js tls via HTTPS for the effective algorithms.
+The ws client can open secure WebSocket connections through Node.js TLS. The client and HTTPS server settings determine the handshake algorithms.

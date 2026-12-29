@@ -47,7 +47,7 @@ signatures:
       published: null
       accessed: 2026-12-03
       quote: The Official Golang driver for MongoDB
-summary: Check Go crypto/tls or client-side encryption backend for the effective algorithms.
+summary: The MongoDB Go driver relies on Go TLS for database connections. Client-side encryption uses a separately configured backend.
 last_verified: 2026-12-12
 confidence: primary
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: TLS database client connection
     operation: tls
     plane: data
-    applies_when: Check Go crypto/tls or client-side encryption backend for the effective algorithms.
+    applies_when: The driver connects to a MongoDB server over TLS.
     roles:
       - client
     role_coverage: complete
@@ -272,4 +272,4 @@ dependencies:
     basis: declared
 ---
 
-Check Go crypto/tls or client-side encryption backend for the effective algorithms.
+The MongoDB Go driver relies on Go TLS for database connections. Client-side encryption uses a separately configured backend.

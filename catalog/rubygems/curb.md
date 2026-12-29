@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Curb (probably CUrl-RuBy or something) provides Ruby-language bindings for the libcurl(3), a fully-featured client-side URL transfer library. cURL and libcurl live at"
-summary: "Check libcurl and its configured TLS backend for the effective algorithms."
+summary: "Curb binds to libcurl. For HTTPS, the selected libcurl TLS backend and connection settings determine the handshake algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -63,7 +63,7 @@ scopes:
     label: Curb outbound HTTPS
     operation: tls
     plane: data
-    applies_when: Check libcurl and its configured TLS backend for the effective algorithms.
+    applies_when: A Ruby application sends an HTTPS request with Curb.
     roles:
       - client
     role_coverage: complete
@@ -87,7 +87,7 @@ scopes:
         group: curl
         target: tool/curl
         version_constraint: libcurl and active TLS backend used by Curb
-        applies_when: Check libcurl and its configured TLS backend for the effective algorithms.
+        applies_when: The linked libcurl build handles TLS for the request.
         feature: libcurl HTTPS implementation
         source_refs:
           - key-exchange-1
@@ -98,4 +98,4 @@ scopes:
 dependencies: []
 ---
 
-Check libcurl and its configured TLS backend for the effective algorithms.
+Curb binds to libcurl. For HTTPS, the selected libcurl TLS backend and connection settings determine the handshake algorithms.

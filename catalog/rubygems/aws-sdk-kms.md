@@ -56,7 +56,7 @@ signatures:
       published: null
       accessed: "2026-12-25"
       quote: "This release adds support for ML-DSA (Module-Lattice-Based Digital Signature Algorithm) data key pairs with the GenerateDataKeyPair and GenerateDataKeyPairWithoutPlaintext APIs in AWS KMS."
-summary: "Check aws-sdk-core transport and remote AWS KMS operations for the effective algorithms."
+summary: "The Ruby AWS KMS client supports ML-DSA key operations. The SDK’s HTTPS connection and AWS request signature use separate settings."
 last_verified: "2026-12-25"
 confidence: "primary"
 headline_scope: tls
@@ -84,7 +84,7 @@ scopes:
     label: AWS KMS Ruby SDK HTTPS
     operation: tls
     plane: data
-    applies_when: Check aws-sdk-core transport and remote AWS KMS operations for the effective algorithms.
+    applies_when: The Ruby client sends an AWS KMS request over HTTPS.
     roles:
       - client
     role_coverage: complete
@@ -109,7 +109,7 @@ scopes:
         group: aws-sdk-core
         target: rubygems/aws-sdk-core
         version_constraint: ~> 3, >= 3.278.0
-        applies_when: Check aws-sdk-core transport and remote AWS KMS operations for the effective algorithms.
+        applies_when: The KMS client uses aws-sdk-core to transport the API request.
         feature: Shared AWS API HTTPS transport
         source_refs:
           - registry-1
@@ -130,6 +130,6 @@ dependencies:
     basis: declared
 ---
 
-Check aws-sdk-core transport and remote AWS KMS operations for the effective algorithms.
+The Ruby AWS KMS client supports ML-DSA key operations. The SDK’s HTTPS connection and AWS request signature use separate settings.
 
 Version 1.136.0 added API support for ML-KEM keys in AWS KMS. Encapsulation and decapsulation use AWS KMS operations. The HTTPS transport has a separate key exchange.

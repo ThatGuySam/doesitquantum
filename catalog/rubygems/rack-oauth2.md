@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "OAuth 2.0 Server & Client Library. Both Bearer token type are supported."
-summary: "Check configured HTTPS transport for the effective algorithms."
+summary: "Rack OAuth2 can send HTTPS requests through Faraday and process signed assertions with json-jwt. The transport and token algorithms are configured separately."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: Rack OAuth outbound HTTPS
     operation: tls
     plane: data
-    applies_when: Check configured HTTPS transport for the effective algorithms.
+    applies_when: The Rack OAuth2 client sends an HTTPS request.
     roles:
       - client
     role_coverage: complete
@@ -94,7 +94,7 @@ scopes:
         group: faraday
         target: rubygems/faraday
         version_constraint: ~> 2.0
-        applies_when: Check configured HTTPS transport for the effective algorithms.
+        applies_when: The OAuth client uses the configured Faraday adapter for the request.
         feature: OAuth HTTP transport
         source_refs:
           - registry-1
@@ -106,7 +106,7 @@ scopes:
     label: Rack OAuth token processing
     operation: token-signing
     plane: data
-    applies_when: Check configured HTTPS transport for the effective algorithms.
+    applies_when: The application processes a signed OAuth assertion.
     roles:
       - local
     role_coverage: complete
@@ -125,7 +125,7 @@ scopes:
         group: json-jwt
         target: rubygems/json-jwt
         version_constraint: '>= 1.11.0'
-        applies_when: Check configured HTTPS transport for the effective algorithms.
+        applies_when: The application uses json-jwt to handle the assertion’s signature.
         feature: JWT token signature processing
         source_refs:
           - registry-1
@@ -166,4 +166,4 @@ dependencies:
     basis: declared
 ---
 
-Check configured HTTPS transport for the effective algorithms.
+Rack OAuth2 can send HTTPS requests through Faraday and process signed assertions with json-jwt. The transport and token algorithms are configured separately.

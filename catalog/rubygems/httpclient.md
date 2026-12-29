@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "gives something like the functionality of libwww-perl (LWP) in Ruby"
-summary: "Check Ruby OpenSSL for the effective algorithms."
+summary: "HTTPClient creates a Ruby OpenSSL socket for HTTPS. The SSL context and server determine the negotiated algorithms."
 last_verified: "2026-12-20"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: Outbound HTTPS client
     operation: tls
     plane: data
-    applies_when: Check Ruby OpenSSL for the effective algorithms.
+    applies_when: The HTTPClient gem opens an HTTPS connection using Ruby OpenSSL.
     roles:
       - client
     role_coverage: complete
@@ -138,4 +138,4 @@ dependencies:
     basis: declared
 ---
 
-Check Ruby OpenSSL for the effective algorithms.
+HTTPClient creates a Ruby OpenSSL socket for HTTPS. The SSL context and server determine the negotiated algorithms.

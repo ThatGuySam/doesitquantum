@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "GORM V1, V2 moved to https://github.com/go-gorm/gorm"
-summary: "Check selected database driver for the effective algorithms."
+summary: "GORM v1 delegates database connections to the selected driver. TLS support and settings depend on that driver."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -63,7 +63,7 @@ scopes:
     label: TLS database client connection
     operation: tls
     plane: data
-    applies_when: Check selected database driver for the effective algorithms.
+    applies_when: The Go application opens a TLS database connection through a GORM v1 driver.
     roles:
       - client
     role_coverage: complete
@@ -119,4 +119,4 @@ dependencies:
     basis: declared
 ---
 
-Check selected database driver for the effective algorithms.
+GORM v1 delegates database connections to the selected driver. TLS support and settings depend on that driver.

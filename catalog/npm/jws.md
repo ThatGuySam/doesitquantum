@@ -52,7 +52,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "RS256"
-summary: "Check JOSE JWS algorithm selection via jwa where this dependency is used."
+summary: "The jws package supports classical and symmetric JSON Web Signature algorithms, including RS256."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: token-signing
@@ -74,7 +74,7 @@ scopes:
     label: JWS signing and verification
     operation: token-signing
     plane: data
-    applies_when: Check JOSE JWS algorithm selection via jwa where this dependency is used.
+    applies_when: The Node.js application selects a JWS algorithm for signing or verification.
     roles:
       - local
     role_coverage: complete
@@ -97,4 +97,4 @@ scopes:
     requirements: []
 ---
 
-Check JOSE JWS algorithm selection via jwa where this dependency is used.
+The jws package supports classical and symmetric JSON Web Signature algorithms, including RS256.

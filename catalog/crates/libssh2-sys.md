@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "name = \"libssh2-sys\""
-summary: "Check libssh2 and its crypto backend for the effective algorithms."
+summary: "The libssh2-sys crate binds to native libssh2. The SSH key exchange and signature algorithms depend on that build and its crypto provider."
 last_verified: "2026-12-08"
 confidence: "primary"
 headline_scope: ssh
@@ -69,7 +69,7 @@ scopes:
     label: Native libssh2 outbound SSH binding
     operation: ssh
     plane: data
-    applies_when: Check libssh2 and its crypto backend for the effective algorithms.
+    applies_when: A Rust client calls the native libssh2 library through libssh2-sys to establish an SSH session.
     roles:
       - client
     role_coverage: complete
@@ -175,4 +175,4 @@ dependencies:
     phase: build
 ---
 
-Check libssh2 and its crypto backend for the effective algorithms.
+The libssh2-sys crate binds to native libssh2. The SSH key exchange and signature algorithms depend on that build and its crypto provider.

@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "X25519 elliptic curve Diffie-Hellman key exchange in pure-Rust, using curve25519-dalek."
-summary: "Check X25519 where this dependency is used."
+summary: "The x25519-dalek crate implements classical X25519 Diffie–Hellman key agreement."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: kem
@@ -63,7 +63,7 @@ scopes:
     label: Local KEM or key agreement API
     operation: kem
     plane: data
-    applies_when: Check X25519 where this dependency is used.
+    applies_when: The Rust application calls x25519-dalek to establish a shared secret.
     roles:
       - local
     role_coverage: complete
@@ -83,7 +83,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-applicable
-        note: Check X25519 where this dependency is used.
+        note: The X25519 key agreement API does not sign messages.
         basis: primary
         since_version: null
         algorithm: null
@@ -138,4 +138,4 @@ dependencies:
     phase: runtime
 ---
 
-Check X25519 where this dependency is used.
+The x25519-dalek crate implements classical X25519 Diffie–Hellman key agreement.

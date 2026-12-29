@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "aws-lc-rs = [\"rustls/aws_lc_rs\"]"
-summary: "Check rustls and its selected crypto provider for the effective algorithms."
+summary: "The hyper-rustls HTTPS connector uses Rustls. With AWS-LC, Rustls 0.23.48 prefers X25519MLKEM768. Other provider and version combinations can differ."
 last_verified: "2026-12-27"
 confidence: "primary"
 headline_scope: tls
@@ -92,7 +92,7 @@ scopes:
     label: hyper Rustls outbound HTTPS
     operation: tls
     plane: data
-    applies_when: Check rustls and its selected crypto provider for the effective algorithms.
+    applies_when: The Hyper client uses the hyper-rustls connector for HTTPS.
     roles:
       - client
     role_coverage: complete
@@ -124,7 +124,7 @@ scopes:
         group: rustls
         target: crates/rustls
         version_constraint: ^0.23
-        applies_when: Check rustls and its selected crypto provider for the effective algorithms.
+        applies_when: The connector uses the resolved Rustls version and selected provider to negotiate TLS.
         feature: Rustls TLS engine
         source_refs:
           - registry-2
@@ -139,7 +139,7 @@ scopes:
         group: tokio-rustls
         target: crates/tokio-rustls
         version_constraint: ^0.26
-        applies_when: Check rustls and its selected crypto provider for the effective algorithms.
+        applies_when: The asynchronous connector uses tokio-rustls for the TLS session.
         feature: Tokio TLS connector
         source_refs:
           - registry-3
@@ -239,7 +239,7 @@ statements:
     quote: "this release deprecates API that depends on implicit CryptoProvider selection, because the ring provider does not support post-quantum algorithms."
 ---
 
-Check rustls and its selected crypto provider for the effective algorithms.
+The hyper-rustls HTTPS connector uses Rustls. With AWS-LC, Rustls 0.23.48 prefers X25519MLKEM768. Other provider and version combinations can differ.
 
 hyper-rustls 0.27.11 deprecates APIs that rely on implicit provider selection because ring lacks post-quantum support.
 

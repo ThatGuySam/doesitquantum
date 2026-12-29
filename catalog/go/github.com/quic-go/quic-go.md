@@ -51,7 +51,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "A production-ready QUIC implementation in pure Go"
-summary: "Check Go crypto/tls for QUIC for the effective algorithms."
+summary: "The quic-go client and server use Go TLS for the QUIC handshake. The TLS configuration and peer determine which key exchange group they negotiate."
 last_verified: "2026-12-28"
 confidence: "primary"
 headline_scope: tls
@@ -79,7 +79,7 @@ scopes:
     label: QUIC handshake using Go TLS
     operation: tls
     plane: data
-    applies_when: Check Go crypto/tls for QUIC for the effective algorithms.
+    applies_when: A quic-go client or server establishes a QUIC connection.
     roles:
       - client
       - server
@@ -111,7 +111,7 @@ scopes:
         group: tls
         target: go/crypto/tls
         version_constraint: Go 1.24 or later for standardized ML-KEM
-        applies_when: Check Go crypto/tls for QUIC for the effective algorithms.
+        applies_when: The application supplies the TLS configuration used by Go’s QUIC client or server.
         feature: Go crypto/tls implementation
         source_refs:
           - quic-go-tls
@@ -162,4 +162,4 @@ dependencies:
     basis: declared
 ---
 
-Check Go crypto/tls for QUIC for the effective algorithms.
+The quic-go client and server use Go TLS for the QUIC handshake. The TLS configuration and peer determine which key exchange group they negotiate.

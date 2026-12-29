@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "AWS SDK for the Go programming language."
-summary: "Check Go HTTPS and AWS KMS operations for the effective algorithms."
+summary: "The AWS KMS client for Go relies on its SDK transport for HTTPS. A KMS operation can use a separate key and algorithm."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: AWS KMS Go API HTTPS
     operation: tls
     plane: data
-    applies_when: Check Go HTTPS and AWS KMS operations for the effective algorithms.
+    applies_when: The Go application makes an AWS KMS request over HTTPS.
     roles:
       - client
     role_coverage: complete
@@ -94,7 +94,7 @@ scopes:
         group: aws-sdk-go-v2
         target: go/github.com/aws/aws-sdk-go-v2
         version_constraint: v1.49.0
-        applies_when: Check Go HTTPS and AWS KMS operations for the effective algorithms.
+        applies_when: The KMS client uses the AWS SDK for Go v2 HTTP transport for the request.
         feature: Shared AWS SDK request transport
         source_refs:
           - registry-1
@@ -125,4 +125,4 @@ dependencies:
     basis: declared
 ---
 
-Check Go HTTPS and AWS KMS operations for the effective algorithms.
+The AWS KMS client for Go relies on its SDK transport for HTTPS. A KMS operation can use a separate key and algorithm.

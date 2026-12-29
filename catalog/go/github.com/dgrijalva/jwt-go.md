@@ -42,7 +42,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "SigningMethodRS256"
-summary: "Check JWT signature algorithm selection where this dependency is used."
+summary: "The archived dgrijalva/jwt-go implementation bundles classical and symmetric JWT signing methods, including RS256."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: token-signing
@@ -64,7 +64,7 @@ scopes:
     label: Local JWT signing and verification
     operation: token-signing
     plane: data
-    applies_when: Check JWT signature algorithm selection where this dependency is used.
+    applies_when: The Go application signs or verifies JWTs with the archived jwt-go module.
     roles:
       - local
     role_coverage: complete
@@ -87,4 +87,4 @@ scopes:
     requirements: []
 ---
 
-Check JWT signature algorithm selection where this dependency is used.
+The archived dgrijalva/jwt-go implementation bundles classical and symmetric JWT signing methods, including RS256.

@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Makes http fun! Also, makes consuming restful web services dead easy."
-summary: "Check Net::HTTP and Ruby OpenSSL for the effective algorithms."
+summary: "HTTParty uses Net::HTTP for requests. The Ruby OpenSSL configuration and server determine TLS negotiation for HTTPS."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: Outbound HTTPS client
     operation: tls
     plane: data
-    applies_when: Check Net::HTTP and Ruby OpenSSL for the effective algorithms.
+    applies_when: HTTParty sends an HTTPS request through Net::HTTP.
     roles:
       - client
     role_coverage: complete
@@ -148,4 +148,4 @@ dependencies:
     basis: declared
 ---
 
-Check Net::HTTP and Ruby OpenSSL for the effective algorithms.
+HTTParty uses Net::HTTP for requests. The Ruby OpenSSL configuration and server determine TLS negotiation for HTTPS.

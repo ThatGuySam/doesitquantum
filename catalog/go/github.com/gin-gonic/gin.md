@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Gin is a high-performance HTTP web framework written in Go. It provides a Martini-like API but with significantly better performance—up to 40"
-summary: "Check Go net/http and crypto/tls when serving TLS for the effective algorithms."
+summary: "Gin v1.12.0 calls Go’s ListenAndServeTLS with the supplied certificate and key files. TLS negotiation depends on the Go build, settings and client."
 last_verified: "2026-12-22"
 confidence: "primary"
 headline_scope: tls
@@ -68,7 +68,7 @@ scopes:
     label: Go HTTPS server
     operation: tls
     plane: data
-    applies_when: Check Go net/http and crypto/tls when serving TLS for the effective algorithms.
+    applies_when: Gin serves HTTPS through the Go HTTP server using the supplied certificate and key.
     roles:
       - server
     role_coverage: complete
@@ -164,4 +164,4 @@ dependencies:
     basis: declared
 ---
 
-Check Go net/http and crypto/tls when serving TLS for the effective algorithms.
+Gin v1.12.0 calls Go’s ListenAndServeTLS with the supplied certificate and key files. TLS negotiation depends on the Go build, settings and client.

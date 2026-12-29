@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "A Ruby client that tries to match Redis' API one-to-one, while still providing an idiomatic interface."
-summary: "Check redis-client and Ruby OpenSSL for the effective algorithms."
+summary: "The redis gem depends on redis-client for database connections. For TLS, the client settings and Ruby OpenSSL provider determine the algorithms offered."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: Redis gem TLS connection
     operation: tls
     plane: data
-    applies_when: Check redis-client and Ruby OpenSSL for the effective algorithms.
+    applies_when: The Ruby application opens a Redis connection with TLS enabled.
     roles:
       - client
     role_coverage: complete
@@ -94,7 +94,7 @@ scopes:
         group: redis-client
         target: rubygems/redis-client
         version_constraint: = 0.31.0
-        applies_when: Check redis-client and Ruby OpenSSL for the effective algorithms.
+        applies_when: The redis gem calls redis-client to establish the TLS connection.
         feature: Underlying Redis client
         source_refs:
           - registry-1
@@ -110,4 +110,4 @@ dependencies:
     basis: declared
 ---
 
-Check redis-client and Ruby OpenSSL for the effective algorithms.
+The redis gem depends on redis-client for database connections. For TLS, the client settings and Ruby OpenSSL provider determine the algorithms offered.

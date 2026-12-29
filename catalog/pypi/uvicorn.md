@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "The lightning-fast ASGI server."
-summary: "Check Python ssl and linked OpenSSL for the effective algorithms."
+summary: "Uvicorn creates a Python SSL context when serving HTTPS. The context, linked OpenSSL library and connecting client determine TLS negotiation."
 last_verified: "2026-12-24"
 confidence: "primary"
 headline_scope: tls
@@ -80,7 +80,7 @@ scopes:
     label: Uvicorn HTTPS listener
     operation: tls
     plane: data
-    applies_when: Check Python ssl and linked OpenSSL for the effective algorithms.
+    applies_when: Uvicorn handles HTTPS on its own listener.
     roles:
       - server
     role_coverage: complete
@@ -107,7 +107,7 @@ scopes:
         group: requirement-1
         target: runtime/python
         version_constraint: Installed provider and application settings
-        applies_when: Check Python ssl and linked OpenSSL for the effective algorithms.
+        applies_when: The Uvicorn listener uses Python’s SSLContext to negotiate TLS.
         feature: TLS group implementation
         source_refs:
           - provider-evidence
@@ -158,6 +158,6 @@ dependencies:
     basis: declared
 ---
 
-Check Python ssl and linked OpenSSL for the effective algorithms.
+Uvicorn creates a Python SSL context when serving HTTPS. The context, linked OpenSSL library and connecting client determine TLS negotiation.
 
 [Uvicorn 0.58.0](https://raw.githubusercontent.com/Kludex/uvicorn/0.58.0/uvicorn/config.py) builds a Python SSLContext for HTTPS. Applications can also [supply their own context factory](https://uvicorn.dev/settings/).

@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "The fantastic ORM library for Golang, aims to be developer friendly"
-summary: "Check selected database driver for the effective algorithms."
+summary: "GORM delegates database connections to the selected driver. The driver configuration and server determine TLS negotiation."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -63,7 +63,7 @@ scopes:
     label: TLS database client connection
     operation: tls
     plane: data
-    applies_when: Check selected database driver for the effective algorithms.
+    applies_when: The application connects to a database over TLS using a GORM driver.
     roles:
       - client
     role_coverage: complete
@@ -99,4 +99,4 @@ dependencies:
     basis: declared
 ---
 
-Check selected database driver for the effective algorithms.
+GORM delegates database connections to the selected driver. The driver configuration and server determine TLS negotiation.

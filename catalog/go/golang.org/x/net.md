@@ -61,7 +61,7 @@ signatures:
       published: null
       accessed: "2026-12-21"
       quote: "crypto/tls now supports ML-DSA signatures in TLS 1.3"
-summary: "Check Go crypto/tls in HTTP/2 and other network packages for the effective algorithms."
+summary: "The x/net HTTP/2 transport uses Go’s tls.Dial unless the application supplies its own TLS dialer. The selected dialer and peer determine the handshake algorithms."
 last_verified: "2026-12-21"
 confidence: "primary"
 headline_scope: tls
@@ -83,7 +83,7 @@ scopes:
     label: HTTP/2 or WebSocket TLS endpoints
     operation: tls
     plane: data
-    applies_when: Check Go crypto/tls in HTTP/2 and other network packages for the effective algorithms.
+    applies_when: The application connects over HTTPS using the HTTP/2 transport in golang.org/x/net.
     roles:
       - client
       - server
@@ -131,4 +131,4 @@ dependencies:
     basis: declared
 ---
 
-Check Go crypto/tls in HTTP/2 and other network packages for the effective algorithms.
+The x/net HTTP/2 transport uses Go’s tls.Dial unless the application supplies its own TLS dialer. The selected dialer and peer determine the handshake algorithms.

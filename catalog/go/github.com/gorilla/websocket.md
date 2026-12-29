@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Package gorilla/websocket is a fast, well-tested and widely used WebSocket implementation for Go."
-summary: "Check Go net/http and crypto/tls for WSS for the effective algorithms."
+summary: "Gorilla WebSocket uses Go’s TLS client for secure WebSocket connections. The Go TLS settings and peer determine the negotiated algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: HTTP/2 or WebSocket TLS endpoints
     operation: tls
     plane: data
-    applies_when: Check Go net/http and crypto/tls for WSS for the effective algorithms.
+    applies_when: The client opens a secure WebSocket connection over WSS.
     roles:
       - client
       - server
@@ -140,4 +140,4 @@ scopes:
 dependencies: []
 ---
 
-Check Go net/http and crypto/tls for WSS for the effective algorithms.
+Gorilla WebSocket uses Go’s TLS client for secure WebSocket connections. The Go TLS settings and peer determine the negotiated algorithms.

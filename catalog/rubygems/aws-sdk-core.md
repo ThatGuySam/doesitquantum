@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Provides API clients for AWS. This gem is part of the official AWS SDK for Ruby."
-summary: "Check Net::HTTP and Ruby OpenSSL for the effective algorithms."
+summary: "The AWS SDK for Ruby uses Net::HTTP for API requests. The Ruby OpenSSL configuration governs HTTPS, and aws-sigv4 handles request signing."
 last_verified: "2026-12-06"
 confidence: "primary"
 statement_hosts:
@@ -79,7 +79,7 @@ scopes:
     label: AWS Ruby SDK HTTPS
     operation: tls
     plane: data
-    applies_when: Check Net::HTTP and Ruby OpenSSL for the effective algorithms.
+    applies_when: The Ruby SDK sends an AWS service request over HTTPS.
     roles:
       - client
     role_coverage: complete
@@ -183,7 +183,7 @@ dependencies:
     basis: declared
 ---
 
-Check Net::HTTP and Ruby OpenSSL for the effective algorithms.
+The AWS SDK for Ruby uses Net::HTTP for API requests. The Ruby OpenSSL configuration governs HTTPS, and aws-sigv4 handles request signing.
 
 ## Official statements
 

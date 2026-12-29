@@ -56,7 +56,7 @@ signatures:
       published: null
       accessed: "2026-12-13"
       quote: "The second commit adds a TLS test with an X25519MLKEM768 key exchange and ML-DSA-65 certificates on both the server and the client."
-summary: "Check Ruby OpenSSL for the effective algorithms."
+summary: "Net::HTTP 0.11.0 tests X25519MLKEM768 with ML-DSA-65 certificates on both peers. Actual HTTPS connections depend on Ruby OpenSSL and the server."
 last_verified: "2026-12-21"
 confidence: "primary"
 headline_scope: tls
@@ -78,7 +78,7 @@ scopes:
     label: Net::HTTP outbound HTTPS
     operation: tls
     plane: data
-    applies_when: Check Ruby OpenSSL for the effective algorithms.
+    applies_when: The Ruby application sends an HTTPS request using Net::HTTP.
     roles:
       - client
     role_coverage: complete
@@ -102,7 +102,7 @@ scopes:
         group: openssl
         target: rubygems/openssl
         version_constraint: Installed Ruby/OpenSSL gem and loaded TLS library
-        applies_when: Check Ruby OpenSSL for the effective algorithms.
+        applies_when: Net::HTTP creates an SSL socket with the Ruby OpenSSL context for the connection.
         feature: Ruby OpenSSL TLS context
         source_refs:
           - key-exchange-1
@@ -123,4 +123,4 @@ dependencies:
     basis: declared
 ---
 
-Check Ruby OpenSSL for the effective algorithms.
+Net::HTTP 0.11.0 tests X25519MLKEM768 with ML-DSA-65 certificates on both peers. Actual HTTPS connections depend on Ruby OpenSSL and the server.

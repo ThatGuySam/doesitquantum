@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "EXtended http(s) CONnections"
-summary: "Check Ruby OpenSSL for the effective algorithms."
+summary: "Excon wraps HTTPS connections in a Ruby OpenSSL socket. The SSL context and server determine the negotiated algorithms."
 last_verified: "2026-12-24"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: Outbound HTTPS client
     operation: tls
     plane: data
-    applies_when: Check Ruby OpenSSL for the effective algorithms.
+    applies_when: The Excon client connects to an HTTPS endpoint through Ruby OpenSSL.
     roles:
       - client
     role_coverage: complete
@@ -133,6 +133,6 @@ scopes:
 dependencies: []
 ---
 
-Check Ruby OpenSSL for the effective algorithms.
+Excon wraps HTTPS connections in a Ruby OpenSSL socket. The SSL context and server determine the negotiated algorithms.
 
 The [RubyGems release record](https://rubygems.org/api/v2/rubygems/excon/versions/1.24.0.json), accessed 2026-12-24, lists `"version":"1.24.0"`.

@@ -51,7 +51,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "An Amazon S3 Transfer Manager"
-summary: "Check botocore or AWS CRT for the effective algorithms."
+summary: "s3transfer can use botocore or the AWS CRT client. The CRT client enables TLS by default. The selected client and settings determine the negotiated algorithms."
 last_verified: "2026-12-28"
 confidence: "primary"
 headline_scope: tls
@@ -79,7 +79,7 @@ scopes:
     label: S3 transfer API HTTPS
     operation: tls
     plane: data
-    applies_when: Check botocore or AWS CRT for the effective algorithms.
+    applies_when: The application transfers an S3 object over HTTPS.
     roles:
       - client
     role_coverage: complete
@@ -104,7 +104,7 @@ scopes:
         group: botocore
         target: pypi/botocore
         version_constraint: botocore<2.0a.0,>=1.37.4
-        applies_when: Check botocore or AWS CRT for the effective algorithms.
+        applies_when: The transfer uses the standard botocore S3 client.
         feature: Standard S3 request transport
         source_refs:
           - registry-1
@@ -125,4 +125,4 @@ dependencies:
     basis: declared
 ---
 
-Check botocore or AWS CRT for the effective algorithms.
+s3transfer can use botocore or the AWS CRT client. The CRT client enables TLS by default. The selected client and settings determine the negotiated algorithms.

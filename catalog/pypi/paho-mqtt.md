@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "MQTT version 5.0/3.1.1 client class"
-summary: "Check Python ssl for the effective algorithms."
+summary: "The Paho MQTT client accepts a Python SSL context for TLS. The context settings and broker determine which algorithms the connection uses."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: MQTT or database client TLS
     operation: tls
     plane: data
-    applies_when: Check Python ssl for the effective algorithms.
+    applies_when: The MQTT client connects to a broker with TLS enabled.
     roles:
       - client
     role_coverage: complete
@@ -138,4 +138,4 @@ dependencies:
     basis: declared
 ---
 
-Check Python ssl for the effective algorithms.
+The Paho MQTT client accepts a Python SSL context for TLS. The context settings and broker determine which algorithms the connection uses.

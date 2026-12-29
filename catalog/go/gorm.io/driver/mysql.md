@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "GORM mysql driver"
-summary: "Check go-sql-driver/mysql for the effective algorithms."
+summary: "GORM’s MySQL adapter depends on go-sql-driver/mysql. The selected driver settings and database server determine the TLS algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: GORM MySQL driver TLS
     operation: tls
     plane: data
-    applies_when: Check go-sql-driver/mysql for the effective algorithms.
+    applies_when: GORM opens a TLS connection to a MySQL server.
     roles:
       - client
     role_coverage: complete
@@ -94,7 +94,7 @@ scopes:
         group: mysql
         target: go/github.com/go-sql-driver/mysql
         version_constraint: v1.8.1
-        applies_when: Check go-sql-driver/mysql for the effective algorithms.
+        applies_when: The adapter connects through go-sql-driver/mysql with TLS enabled.
         feature: Database connection driver
         source_refs:
           - registry-1
@@ -117,4 +117,4 @@ dependencies:
     basis: declared
 ---
 
-Check go-sql-driver/mysql for the effective algorithms.
+GORM’s MySQL adapter depends on go-sql-driver/mysql. The selected driver settings and database server determine the TLS algorithms.

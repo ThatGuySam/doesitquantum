@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Ruby on Rails is a full-stack web framework optimized for programmer happiness and sustainable productivity. It encourages beautiful code by favoring convention"
-summary: "Check configured Rails components and their transports for the effective algorithms."
+summary: "For Rails applications that serve HTTPS, the configured application server and its TLS provider determine handshake algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -63,7 +63,7 @@ scopes:
     label: Rails HTTPS application server
     operation: tls
     plane: data
-    applies_when: Check configured Rails components and their transports for the effective algorithms.
+    applies_when: The Rails application server accepts incoming HTTPS connections.
     roles:
       - server
     role_coverage: complete
@@ -149,4 +149,4 @@ dependencies:
     basis: declared
 ---
 
-Check configured Rails components and their transports for the effective algorithms.
+For Rails applications that serve HTTPS, the configured application server and its TLS provider determine handshake algorithms.

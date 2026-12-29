@@ -51,7 +51,7 @@ signatures:
       published: null
       accessed: "2026-12-21"
       quote: "http.use_ssl = true if http.respond_to?(:use_ssl=)"
-summary: "Check net-http and Ruby OpenSSL for the effective algorithms."
+summary: "The faraday-net_http adapter enables SSL on Net::HTTP for HTTPS requests. Negotiation depends on Ruby OpenSSL and the server."
 last_verified: "2026-12-21"
 confidence: "primary"
 headline_scope: tls
@@ -79,7 +79,7 @@ scopes:
     label: Faraday Net::HTTP adapter TLS
     operation: tls
     plane: data
-    applies_when: Check net-http and Ruby OpenSSL for the effective algorithms.
+    applies_when: Faraday sends an HTTPS request through its Net::HTTP adapter.
     roles:
       - client
     role_coverage: complete
@@ -104,7 +104,7 @@ scopes:
         group: net-http
         target: rubygems/net-http
         version_constraint: ~> 0.5
-        applies_when: Check net-http and Ruby OpenSSL for the effective algorithms.
+        applies_when: The adapter uses Net::HTTP with SSL enabled for the request.
         feature: Ruby HTTP/TLS runtime adapter
         source_refs:
           - registry-1
@@ -120,4 +120,4 @@ dependencies:
     basis: declared
 ---
 
-Check net-http and Ruby OpenSSL for the effective algorithms.
+The faraday-net_http adapter enables SSL on Net::HTTP for HTTPS requests. Negotiation depends on Ruby OpenSSL and the server.

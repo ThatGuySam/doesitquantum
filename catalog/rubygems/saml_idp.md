@@ -72,7 +72,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "SAML IdP (Identity Provider) Library for Ruby"
-summary: "Check SAML assertions and XML signatures where this dependency is used."
+summary: "The saml_idp gem issues SAML assertions. The XML signature algorithm used by the identity provider remains unverified."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: assertion-signing
@@ -94,7 +94,7 @@ scopes:
     label: SAML assertion issuance
     operation: assertion-signing
     plane: data
-    applies_when: Check SAML assertions and XML signatures where this dependency is used.
+    applies_when: The Ruby identity provider issues a signed SAML assertion.
     roles:
       - server
     role_coverage: complete
@@ -108,4 +108,4 @@ scopes:
     requirements: []
 ---
 
-Check SAML assertions and XML signatures where this dependency is used.
+The saml_idp gem issues SAML assertions. The XML signature algorithm used by the identity provider remains unverified.

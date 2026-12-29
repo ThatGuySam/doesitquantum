@@ -47,7 +47,7 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: Ellipctic Curve Digital Signature Algorithm (ECDSA)
-summary: "Check ECDSA where this dependency is used."
+summary: "The Ruby ecdsa gem signs and verifies messages with classical ECDSA."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: primitive-api
@@ -69,7 +69,7 @@ scopes:
     label: Local public-key operations
     operation: primitive-api
     plane: data
-    applies_when: Check ECDSA where this dependency is used.
+    applies_when: The application calls the ecdsa gem to create or verify a signature.
     roles:
       - local
     role_coverage: complete
@@ -80,7 +80,7 @@ scopes:
       - role: local
         capability: key_exchange
         status: not-applicable
-        note: Check ECDSA where this dependency is used.
+        note: The ECDSA signature API does not negotiate shared keys.
         basis: primary
         since_version: null
         algorithm: null
@@ -101,4 +101,4 @@ scopes:
     requirements: []
 ---
 
-Check ECDSA where this dependency is used.
+The Ruby ecdsa gem signs and verifies messages with classical ECDSA.

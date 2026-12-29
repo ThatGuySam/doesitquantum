@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "A HTTP client and server library."
-summary: "Check async-io or io-endpoint and Ruby OpenSSL for the effective algorithms."
+summary: "Async HTTP can use an IO::Endpoint SSL endpoint. The endpoint implementation and Ruby OpenSSL settings determine TLS negotiation."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: Async HTTP client or listener TLS
     operation: tls
     plane: data
-    applies_when: Check async-io or io-endpoint and Ruby OpenSSL for the effective algorithms.
+    applies_when: An Async HTTP client or server establishes an HTTPS connection.
     roles:
       - client
       - server
@@ -180,4 +180,4 @@ dependencies:
     basis: declared
 ---
 
-Check async-io or io-endpoint and Ruby OpenSSL for the effective algorithms.
+Async HTTP can use an IO::Endpoint SSL endpoint. The endpoint implementation and Ruby OpenSSL settings determine TLS negotiation.

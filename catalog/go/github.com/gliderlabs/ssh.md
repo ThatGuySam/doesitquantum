@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Easy SSH servers in Golang"
-summary: "Check golang.org/x/crypto/ssh for the effective algorithms."
+summary: "Glider Labs SSH wraps Go’s x/crypto/ssh package. The resolved package version and server configuration determine the SSH algorithms offered."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: ssh
@@ -75,7 +75,7 @@ scopes:
     label: Go wrapper SSH listener
     operation: ssh
     plane: data
-    applies_when: Check golang.org/x/crypto/ssh for the effective algorithms.
+    applies_when: The Go application uses the Glider Labs SSH server to accept incoming connections.
     roles:
       - server
     role_coverage: complete
@@ -101,7 +101,7 @@ scopes:
         group: ssh
         target: go/golang.org/x/crypto/ssh
         version_constraint: Resolved golang.org/x/crypto/ssh build
-        applies_when: Check golang.org/x/crypto/ssh for the effective algorithms.
+        applies_when: The server uses golang.org/x/crypto/ssh to negotiate SSH key exchange.
         feature: SSH subpackage used by the listener
         source_refs:
           - ssh-server-wrapper
@@ -115,7 +115,7 @@ scopes:
         group: crypto
         target: go/golang.org/x/crypto
         version_constraint: v0.31.0
-        applies_when: Check golang.org/x/crypto/ssh for the effective algorithms.
+        applies_when: The build resolves the SSH implementation through the golang.org/x/crypto module.
         feature: SSH exchange implementation from the module
         source_refs:
           - registry-2
@@ -137,4 +137,4 @@ dependencies:
     basis: declared
 ---
 
-Check golang.org/x/crypto/ssh for the effective algorithms.
+Glider Labs SSH wraps Go’s x/crypto/ssh package. The resolved package version and server configuration determine the SSH algorithms offered.

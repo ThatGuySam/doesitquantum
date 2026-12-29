@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "from urllib3.poolmanager import PoolManager"
-summary: "Check urllib3 and Python ssl for the effective algorithms."
+summary: "Requests 2.34.2 uses urllib3 for its standard connection pool. The adapter and Python SSL context determine which TLS groups the client offers."
 last_verified: "2026-12-22"
 confidence: "primary"
 headline_scope: tls
@@ -74,7 +74,7 @@ scopes:
     label: Requests HTTPS adapters
     operation: tls
     plane: data
-    applies_when: Check urllib3 and Python ssl for the effective algorithms.
+    applies_when: The application uses the standard Requests HTTPS adapter.
     roles:
       - client
     role_coverage: complete
@@ -99,7 +99,7 @@ scopes:
         group: urllib3
         target: pypi/urllib3
         version_constraint: urllib3<3,>=1.26
-        applies_when: Check urllib3 and Python ssl for the effective algorithms.
+        applies_when: The adapter opens HTTPS connections through the urllib3 pool manager.
         feature: Standard HTTPS connection pool
         source_refs:
           - registry-1
@@ -140,4 +140,4 @@ dependencies:
     basis: declared
 ---
 
-Check urllib3 and Python ssl for the effective algorithms.
+Requests 2.34.2 uses urllib3 for its standard connection pool. The adapter and Python SSL context determine which TLS groups the client offers.

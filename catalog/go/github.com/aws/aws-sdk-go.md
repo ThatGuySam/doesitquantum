@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "This SDK has reached end-of-support. The AWS SDK for Go v2 is available here: https://github.com/aws/aws-sdk-go-v2"
-summary: "Check Go net/http and crypto/tls for the effective algorithms."
+summary: "The AWS SDK for Go v1 relies on the Go HTTP client for HTTPS. The selected TLS settings and AWS service authentication determine the algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: Outbound HTTPS client
     operation: tls
     plane: data
-    applies_when: Check Go net/http and crypto/tls for the effective algorithms.
+    applies_when: A v1 SDK client sends an AWS service request over HTTPS.
     roles:
       - client
     role_coverage: complete
@@ -138,4 +138,4 @@ dependencies:
     basis: declared
 ---
 
-Check Go net/http and crypto/tls for the effective algorithms.
+The AWS SDK for Go v1 relies on the Go HTTP client for HTTPS. The selected TLS settings and AWS service authentication determine the algorithms.

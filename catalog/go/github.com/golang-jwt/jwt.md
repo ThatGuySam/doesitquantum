@@ -49,7 +49,7 @@ signatures:
       published: null
       accessed: 2026-12-07
       quote: "Add ML-DSA signing methods for Go 1.27 and later"
-summary: Check JWT signature algorithm selection where this dependency is used.
+summary: The golang-jwt v5.4.0 release bundles classical and symmetric signing methods. ML-DSA support for Go 1.27 was merged after that release.
 last_verified: 2026-12-15
 confidence: primary
 headline_scope: token-signing
@@ -77,7 +77,7 @@ scopes:
     label: Local JWT signing and verification
     operation: token-signing
     plane: data
-    applies_when: Check JWT signature algorithm selection where this dependency is used.
+    applies_when: The application signs or verifies a token with the built-in methods in golang-jwt v5.4.0.
     roles:
       - local
     role_coverage: complete
@@ -332,6 +332,6 @@ versions:
       reason: The product has documented network or public-key operations.
 ---
 
-Check JWT signature algorithm selection where this dependency is used.
+The golang-jwt v5.4.0 release bundles classical and symmetric signing methods. ML-DSA support for Go 1.27 was merged after that release.
 
 The [v5.4.0 source](https://raw.githubusercontent.com/golang-jwt/jwt/v5.4.0/ed25519.go) documents EdDSA. The [ML-DSA implementation on main](https://raw.githubusercontent.com/golang-jwt/jwt/main/mldsa.go), accessed 2026-12-15, says “Requires Go 1.27 or later.” [PR 561](https://github.com/golang-jwt/jwt/pull/561) merged on December 4, after the [November 30 release](https://proxy.golang.org/github.com/golang-jwt/jwt/v5/@latest).

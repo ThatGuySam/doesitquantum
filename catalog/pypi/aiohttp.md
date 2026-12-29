@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "When supplying a custom ssl.SSLContext instance"
-summary: "Check asyncio and Python ssl for the effective algorithms."
+summary: "The aiohttp client accepts a Python SSL context for HTTPS. The context settings, linked OpenSSL version and peer determine the negotiated algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -75,7 +75,7 @@ scopes:
     label: aiohttp client HTTPS
     operation: tls
     plane: data
-    applies_when: Check asyncio and Python ssl for the effective algorithms.
+    applies_when: The aiohttp client sends an HTTPS request.
     roles:
       - client
     role_coverage: complete
@@ -100,7 +100,7 @@ scopes:
         group: python
         target: runtime/python
         version_constraint: The running Python interpreter and ssl/OpenSSL build
-        applies_when: Check asyncio and Python ssl for the effective algorithms.
+        applies_when: The client uses the default Python SSL context or one supplied by the application.
         feature: CPython SSLContext for this TLS operation
         source_refs:
           - aiohttp-ssl
@@ -219,4 +219,4 @@ dependencies:
     basis: declared
 ---
 
-Check asyncio and Python ssl for the effective algorithms.
+The aiohttp client accepts a Python SSL context for HTTPS. The context settings, linked OpenSSL version and peer determine the negotiated algorithms.

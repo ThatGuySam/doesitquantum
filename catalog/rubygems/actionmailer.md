@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Email on Rails. Compose, deliver, and test emails using the familiar controller/view pattern. First-class support for multipart email and attachments."
-summary: "Check Mail and Net::SMTP using Ruby OpenSSL for the effective algorithms."
+summary: "Action Mailer registers Mail::SMTP for SMTP delivery. TLS depends on the configured mail transport and receiving SMTP server."
 last_verified: "2026-12-25"
 confidence: "primary"
 headline_scope: tls
@@ -80,7 +80,7 @@ scopes:
     label: Action Mailer SMTP delivery
     operation: tls
     plane: data
-    applies_when: Check Mail and Net::SMTP using Ruby OpenSSL for the effective algorithms.
+    applies_when: The Rails application sends mail through an SMTP server using TLS.
     roles:
       - client
     role_coverage: complete
@@ -107,7 +107,7 @@ scopes:
         group: mail
         target: rubygems/mail
         version_constraint: '>= 2.8.0'
-        applies_when: Check Mail and Net::SMTP using Ruby OpenSSL for the effective algorithms.
+        applies_when: Action Mailer selects the Mail gem’s SMTP delivery method.
         feature: SMTP delivery through Mail
         source_refs:
           - registry-1
@@ -148,4 +148,4 @@ dependencies:
     basis: declared
 ---
 
-Check Mail and Net::SMTP using Ruby OpenSSL for the effective algorithms.
+Action Mailer registers Mail::SMTP for SMTP delivery. TLS depends on the configured mail transport and receiving SMTP server.

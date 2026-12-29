@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "PostgreSQL client - pure javascript & libpq with the same API"
-summary: "Check Node.js tls or libpq with pg-native for the effective algorithms."
+summary: "The JavaScript pg client passes TLS options to Node.js. Connections through pg-native use libpq and its TLS provider."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: Database client TLS
     operation: tls
     plane: data
-    applies_when: Check Node.js tls or libpq with pg-native for the effective algorithms.
+    applies_when: The application opens a PostgreSQL connection over TLS.
     roles:
       - client
     role_coverage: complete
@@ -96,7 +96,7 @@ scopes:
         group: requirement-1
         target: runtime/nodejs
         version_constraint: Installed provider and application settings
-        applies_when: Check Node.js tls or libpq with pg-native for the effective algorithms.
+        applies_when: The JavaScript client uses Node.js TLS for the PostgreSQL connection.
         feature: TLS group implementation
         source_refs:
           - provider-evidence
@@ -142,4 +142,4 @@ dependencies:
     basis: declared
 ---
 
-Check Node.js tls or libpq with pg-native for the effective algorithms.
+The JavaScript pg client passes TLS options to Node.js. Connections through pg-native use libpq and its TLS provider.

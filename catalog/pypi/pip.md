@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "The PyPA recommended tool for installing Python packages."
-summary: "Check vendored requests and Python ssl for the effective algorithms."
+summary: "pip uses its bundled Requests library for downloads. For HTTPS, the Python SSL configuration and package server determine the negotiated algorithms."
 last_verified: "2026-12-10"
 confidence: "primary"
 headline_scope: tls
@@ -74,7 +74,7 @@ scopes:
     label: Outbound HTTPS client
     operation: tls
     plane: data
-    applies_when: Check vendored requests and Python ssl for the effective algorithms.
+    applies_when: pip downloads a package or reads a package index over HTTPS.
     roles:
       - client
     role_coverage: complete
@@ -138,4 +138,4 @@ scopes:
 dependencies: []
 ---
 
-Check vendored requests and Python ssl for the effective algorithms.
+pip uses its bundled Requests library for downloads. For HTTPS, the Python SSL configuration and package server determine the negotiated algorithms.

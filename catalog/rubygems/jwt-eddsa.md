@@ -62,7 +62,7 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: "Two algorithm names are supported for Ed25519 keys:"
-summary: "Check EdDSA for ruby-jwt where this dependency is used."
+summary: "The jwt-eddsa extension adds Ed25519 signing and verification to ruby-jwt."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: token-signing
@@ -96,7 +96,7 @@ scopes:
     label: Ruby JWT EdDSA signing extension
     operation: token-signing
     plane: data
-    applies_when: Check EdDSA for ruby-jwt where this dependency is used.
+    applies_when: The application selects the EdDSA extension to sign or verify a JWT with an Ed25519 key.
     roles:
       - local
     role_coverage: complete
@@ -125,7 +125,7 @@ scopes:
         group: ed25519
         target: rubygems/ed25519
         version_constraint: '>= 0'
-        applies_when: Check EdDSA for ruby-jwt where this dependency is used.
+        applies_when: The extension calls the ed25519 gem for the signature operation.
         feature: Ed25519 signature implementation
         source_refs:
           - registry-1
@@ -139,7 +139,7 @@ scopes:
         group: jwt
         target: rubygems/jwt
         version_constraint: '>= 2.9.0'
-        applies_when: Check EdDSA for ruby-jwt where this dependency is used.
+        applies_when: The application uses the jwt gem to serialize or verify the signed token.
         feature: JWS serialization and verification API
         source_refs:
           - registry-2
@@ -149,4 +149,4 @@ scopes:
           note: The 2.0.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
-Check EdDSA for ruby-jwt where this dependency is used.
+The jwt-eddsa extension adds Ed25519 signing and verification to ruby-jwt.

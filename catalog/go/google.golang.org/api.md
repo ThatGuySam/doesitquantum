@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Auto-generated Google APIs for Go."
-summary: "Check Go net/http or gRPC TLS for the effective algorithms."
+summary: "Google’s Go API clients can use HTTP or gRPC. The selected transport determines TLS settings, and the authentication configuration controls request credentials."
 last_verified: "2026-12-23"
 confidence: "primary"
 headline_scope: tls
@@ -63,7 +63,7 @@ scopes:
     label: Outbound HTTPS client
     operation: tls
     plane: data
-    applies_when: Check Go net/http or gRPC TLS for the effective algorithms.
+    applies_when: A Google API client connects to a service using HTTPS or gRPC with TLS.
     roles:
       - client
     role_coverage: complete
@@ -179,7 +179,7 @@ dependencies:
     basis: declared
 ---
 
-Check Go net/http or gRPC TLS for the effective algorithms.
+Google’s Go API clients can use HTTP or gRPC. The selected transport determines TLS settings, and the authentication configuration controls request credentials.
 
 On 2026-12-15, [the Go module proxy](https://proxy.golang.org/google.golang.org/api/@latest) reported `"Version":"v0.319.0"`.
 

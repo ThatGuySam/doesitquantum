@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "A simple, fast Mysql library for Ruby, binding to libmysql"
-summary: "Check libmysqlclient or MariaDB client and its TLS provider for the effective algorithms."
+summary: "The mysql2 gem relies on the linked MySQL or MariaDB client library for TLS. Its provider and the database server determine the negotiated algorithms."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: Database client TLS
     operation: tls
     plane: data
-    applies_when: Check libmysqlclient or MariaDB client and its TLS provider for the effective algorithms.
+    applies_when: The Ruby application uses mysql2 to open a TLS connection to the database.
     roles:
       - client
     role_coverage: complete
@@ -138,4 +138,4 @@ dependencies:
     basis: declared
 ---
 
-Check libmysqlclient or MariaDB client and its TLS provider for the effective algorithms.
+The mysql2 gem relies on the linked MySQL or MariaDB client library for TLS. Its provider and the database server determine the negotiated algorithms.

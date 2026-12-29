@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Pg is the Ruby interface to the PostgreSQL RDBMS. It works with PostgreSQL 10 and later."
-summary: "Check libpq and its TLS provider for the effective algorithms."
+summary: "The Ruby pg gem uses libpq for PostgreSQL connections. TLS algorithms depend on that library’s provider and the database server."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: Database client TLS
     operation: tls
     plane: data
-    applies_when: Check libpq and its TLS provider for the effective algorithms.
+    applies_when: The application connects to PostgreSQL over TLS through the pg gem.
     roles:
       - client
     role_coverage: complete
@@ -133,4 +133,4 @@ scopes:
 dependencies: []
 ---
 
-Check libpq and its TLS provider for the effective algorithms.
+The Ruby pg gem uses libpq for PostgreSQL connections. TLS algorithms depend on that library’s provider and the database server.

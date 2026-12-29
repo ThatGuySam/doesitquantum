@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Rails internals: application bootup, plugins, generators, and rake tasks."
-summary: "Check Rails HTTP or DB component and runtime configured by the app for the effective algorithms."
+summary: "Railties integrates Rails components. TLS settings depend on the HTTP server, HTTP client or database driver selected by the application."
 last_verified: "2026-12-23"
 confidence: "primary"
 headline_scope: tls
@@ -63,7 +63,7 @@ scopes:
     label: Rails integration TLS
     operation: tls
     plane: data
-    applies_when: Check Rails HTTP or DB component and runtime configured by the app for the effective algorithms.
+    applies_when: A Rails component handles HTTPS or opens a TLS connection to a database.
     roles:
       - client
       - server
@@ -131,6 +131,6 @@ dependencies:
     basis: declared
 ---
 
-Check Rails HTTP or DB component and runtime configured by the app for the effective algorithms.
+Railties integrates Rails components. TLS settings depend on the HTTP server, HTTP client or database driver selected by the application.
 
 The Rails server command defines its server as `class Server < Rackup::Server` ([Railties 8.1.4.1 server command](https://raw.githubusercontent.com/rails/rails/v8.1.4.1/railties/lib/rails/commands/server/server_command.rb), accessed 2026-12-23).

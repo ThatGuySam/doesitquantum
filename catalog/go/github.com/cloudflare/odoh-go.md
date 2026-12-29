@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Oblivious DoH library in Go"
-summary: "Check ODoH HPKE encryption where this dependency is used."
+summary: "Cloudflare’s odoh-go v1.0.0 uses classical X25519 in the default HPKE suite for Oblivious DNS over HTTPS messages."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: kem
@@ -74,7 +74,7 @@ scopes:
     label: Oblivious DoH message encryption
     operation: kem
     plane: data
-    applies_when: Check ODoH HPKE encryption where this dependency is used.
+    applies_when: The application uses the default HPKE suite in odoh-go to encrypt an Oblivious DNS message.
     roles:
       - local
     role_coverage: complete
@@ -96,7 +96,7 @@ scopes:
       - role: local
         capability: signatures
         status: not-applicable
-        note: Check ODoH HPKE encryption where this dependency is used.
+        note: The HPKE encryption step does not sign DNS messages.
         basis: primary
         since_version: null
         algorithm: null
@@ -114,4 +114,4 @@ dependencies:
     basis: declared
 ---
 
-Check ODoH HPKE encryption where this dependency is used.
+Cloudflare’s odoh-go v1.0.0 uses classical X25519 in the default HPKE suite for Oblivious DNS over HTTPS messages.

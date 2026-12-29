@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "AWS SDK for the Go programming language."
-summary: "Check AWS credential and service clients using Go HTTPS for the effective algorithms."
+summary: "The AWS SDK for Go v2 config module supplies configuration to credential and service clients. TLS key exchange depends on the HTTP client used for each HTTPS request."
 last_verified: "2026-12-25"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: AWS Go SDK credential and service HTTPS
     operation: tls
     plane: data
-    applies_when: Check AWS credential and service clients using Go HTTPS for the effective algorithms.
+    applies_when: A configured AWS credential provider or service client makes an HTTPS request.
     roles:
       - client
     role_coverage: complete
@@ -94,7 +94,7 @@ scopes:
         group: aws-sdk-go-v2
         target: go/github.com/aws/aws-sdk-go-v2
         version_constraint: v1.51.2
-        applies_when: Check AWS credential and service clients using Go HTTPS for the effective algorithms.
+        applies_when: The AWS SDK for Go v2 client uses the loaded configuration for outbound HTTPS.
         feature: Shared AWS SDK request transport
         source_refs:
           - registry-1
@@ -145,4 +145,4 @@ dependencies:
     basis: declared
 ---
 
-Check AWS credential and service clients using Go HTTPS for the effective algorithms.
+The AWS SDK for Go v2 config module supplies configuration to credential and service clients. TLS key exchange depends on the HTTP client used for each HTTPS request.

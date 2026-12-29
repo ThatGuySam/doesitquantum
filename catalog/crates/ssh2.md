@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "This library depends on OpenSSL."
-summary: "Check libssh2 and its crypto backend for the effective algorithms."
+summary: "The Rust ssh2 crate wraps libssh2. Its SSH key exchange and host key algorithms depend on the native library and configured provider."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: ssh
@@ -75,7 +75,7 @@ scopes:
     label: Rust ssh2 outbound SSH
     operation: ssh
     plane: data
-    applies_when: Check libssh2 and its crypto backend for the effective algorithms.
+    applies_when: A Rust application uses ssh2 to open an SSH session.
     roles:
       - client
     role_coverage: complete
@@ -100,7 +100,7 @@ scopes:
         group: libssh2-sys
         target: crates/libssh2-sys
         version_constraint: ^0.3.4
-        applies_when: Check libssh2 and its crypto backend for the effective algorithms.
+        applies_when: The ssh2 crate calls libssh2 through libssh2-sys for SSH key exchange.
         feature: Native libssh2 binding
         source_refs:
           - registry-1
@@ -184,4 +184,4 @@ dependencies:
     phase: build
 ---
 
-Check libssh2 and its crypto backend for the effective algorithms.
+The Rust ssh2 crate wraps libssh2. Its SSH key exchange and host key algorithms depend on the native library and configured provider.

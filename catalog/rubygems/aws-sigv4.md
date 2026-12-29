@@ -57,7 +57,7 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: AWS4-ECDSA-P256-SHA256
-summary: "Check SigV4 HMAC and SigV4a ECDSA where this dependency is used."
+summary: "The aws-sigv4 gem signs AWS requests with HMAC-SHA-256 by default. Selecting SigV4a uses ECDSA on P-256 with SHA-256."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: token-signing
@@ -102,4 +102,4 @@ scopes:
     requirements: []
 ---
 
-Check SigV4 HMAC and SigV4a ECDSA where this dependency is used.
+The aws-sigv4 gem signs AWS requests with HMAC-SHA-256 by default. Selecting SigV4a uses ECDSA on P-256 with SHA-256.

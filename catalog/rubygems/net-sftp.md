@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "A pure Ruby implementation of the SFTP client protocol"
-summary: "Check net-ssh for the effective algorithms."
+summary: "Net::SFTP depends on Net::SSH for its SSH connection. The client and server negotiate key exchange and host authentication before the SFTP transfer."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: ssh
@@ -69,7 +69,7 @@ scopes:
     label: Net::SFTP SSH transport
     operation: ssh
     plane: data
-    applies_when: Check net-ssh for the effective algorithms.
+    applies_when: The Ruby application opens an SFTP session.
     roles:
       - client
     role_coverage: complete
@@ -94,7 +94,7 @@ scopes:
         group: net-ssh
         target: rubygems/net-ssh
         version_constraint: '>= 5.0.0, < 9.0.0'
-        applies_when: Check net-ssh for the effective algorithms.
+        applies_when: Net::SFTP uses Net::SSH to establish the SSH transport for the session.
         feature: SSH client transport used for file transfer
         source_refs:
           - registry-1
@@ -112,4 +112,4 @@ dependencies:
     scope: SSH transport. The selected Net::SSH release, Ruby/OpenSSL support and crypto backend determine the available exchange.
 ---
 
-Check net-ssh for the effective algorithms.
+Net::SFTP depends on Net::SSH for its SSH connection. The client and server negotiate key exchange and host authentication before the SFTP transfer.

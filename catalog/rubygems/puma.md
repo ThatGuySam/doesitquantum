@@ -41,7 +41,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "MiniSSL"
-summary: "Check MiniSSL and linked OpenSSL or platform TLS provider for the effective algorithms."
+summary: "Puma can handle HTTPS through MiniSSL. The linked OpenSSL library or platform TLS provider determines which algorithms the server supports."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: tls
@@ -69,7 +69,7 @@ scopes:
     label: Rails HTTPS application server
     operation: tls
     plane: data
-    applies_when: Check MiniSSL and linked OpenSSL or platform TLS provider for the effective algorithms.
+    applies_when: The Puma application server handles incoming TLS connections.
     roles:
       - server
     role_coverage: complete
@@ -138,4 +138,4 @@ dependencies:
     basis: declared
 ---
 
-Check MiniSSL and linked OpenSSL or platform TLS provider for the effective algorithms.
+Puma can handle HTTPS through MiniSSL. The linked OpenSSL library or platform TLS provider determines which algorithms the server supports.

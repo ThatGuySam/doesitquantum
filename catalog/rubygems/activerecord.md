@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Databases on Rails. Build a persistent domain model by mapping database tables to Ruby classes. Strong conventions for associations, validations, aggregations, migrations,"
-summary: "Check configured database adapter for the effective algorithms."
+summary: "Active Record delegates TLS settings to the selected database adapter. Its PostgreSQL adapter passes connection parameters to PG.connect."
 last_verified: "2026-12-25"
 confidence: "primary"
 headline_scope: tls
@@ -74,7 +74,7 @@ scopes:
     label: Database client TLS
     operation: tls
     plane: data
-    applies_when: Check configured database adapter for the effective algorithms.
+    applies_when: The Rails application uses an Active Record adapter to open an encrypted database connection.
     roles:
       - client
     role_coverage: complete
@@ -112,4 +112,4 @@ dependencies:
     basis: declared
 ---
 
-Check configured database adapter for the effective algorithms.
+Active Record delegates TLS settings to the selected database adapter. Its PostgreSQL adapter passes connection parameters to PG.connect.

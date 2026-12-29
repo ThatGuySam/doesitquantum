@@ -167,7 +167,7 @@ signatures:
       published: "2026-08-12"
       accessed: "2026-12-03"
       quote: "Support for ML-DSA signed JWTs"
-summary: "Check JWT signing and verification where this dependency is used."
+summary: "The Rust jsonwebtoken crate lists classical and symmetric methods for JWT signatures. Its ML-DSA issue tracks proposed support."
 last_verified: "2026-12-03"
 confidence: "primary"
 headline_scope: token-signing
@@ -201,7 +201,7 @@ scopes:
     label: Rust JWT signing and verification
     operation: token-signing
     plane: data
-    applies_when: Check JWT signing and verification where this dependency is used.
+    applies_when: The Rust application signs or verifies a JWT with a built-in jsonwebtoken algorithm.
     roles:
       - local
     role_coverage: complete
@@ -231,7 +231,7 @@ scopes:
         group: aws-lc-rs
         target: crates/aws-lc-rs
         version_constraint: ^1.15.0 (optional)
-        applies_when: Check JWT signing and verification where this dependency is used.
+        applies_when: The application selects the optional aws-lc-rs backend for JWT signatures.
         feature: Optional signing provider
         source_refs:
           - registry-1
@@ -241,4 +241,4 @@ scopes:
           note: The 12.0.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
 ---
 
-Check JWT signing and verification where this dependency is used.
+The Rust jsonwebtoken crate lists classical and symmetric methods for JWT signatures. Its ML-DSA issue tracks proposed support.

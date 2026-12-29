@@ -46,7 +46,7 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Structure many real-time application concerns into channels over a single WebSocket connection."
-summary: "Check configured WebSocket server and client adapters for the effective algorithms."
+summary: "Action Cable passes the connection URL and protocols to its WebSocket adapter. For secure WebSockets, the adapter and server determine TLS negotiation."
 last_verified: "2026-12-25"
 confidence: "primary"
 headline_scope: tls
@@ -74,7 +74,7 @@ scopes:
     label: WebSocket transport
     operation: tls
     plane: data
-    applies_when: Check configured WebSocket server and client adapters for the effective algorithms.
+    applies_when: An Action Cable client connects to the server over a secure WebSocket.
     roles:
       - client
       - server
@@ -129,4 +129,4 @@ dependencies:
     basis: declared
 ---
 
-Check configured WebSocket server and client adapters for the effective algorithms.
+Action Cable passes the connection URL and protocols to its WebSocket adapter. For secure WebSockets, the adapter and server determine TLS negotiation.
