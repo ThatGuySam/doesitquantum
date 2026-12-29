@@ -3,6 +3,7 @@ import type { DirectDependency, ProductFields, VersionNote } from "../../../../.
 import { calendarDate, claimsEvidence, nonEmpty, type Source, type Status } from "../../../../../scripts/schema"
 import { normalizeKey } from "../map"
 import { compareText, type CatalogInput } from "../types"
+import { goHistory } from "./go-history"
 import { versionTarget } from "./versions"
 
 export interface ReviewOptions {
@@ -166,5 +167,6 @@ export function maintenanceReview(catalog: CatalogInput[], options: ReviewOption
   if (!calendarDate(date)) throw new Error("Use --date YYYY-MM-DD")
   if (!Number.isSafeInteger(maxAgeDays) || maxAgeDays < 1) throw new Error("Use --max-age-days with a positive integer")
   if (limit !== undefined && (!Number.isSafeInteger(limit) || limit < 1)) throw new Error("Use --limit with a positive integer")
-  return { evidence: evidenceReview(catalog, date, maxAgeDays, limit), discovery: discoveryReview(catalog, limit) }
+  return { evidence: evidenceReview(catalog, date, maxAgeDays, limit), discovery: discoveryReview(catalog, limit),
+    go_history: goHistory(catalog, limit) }
 }

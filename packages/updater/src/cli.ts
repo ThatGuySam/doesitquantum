@@ -10,6 +10,7 @@ import { latestFlags } from "../../../scripts/flags"
 import { catalogCoverage, digestChanges, digestRange, discoverApps, discoverImages, discoverPackages, encodeChanges, parseSignals, parseSignalState, reviewDevTools, updateDependencies, updateSignals, updateVersions, type RunResult } from "./core"
 import { isPackageEcosystem } from "./core/map"
 import { ADDITIONAL_APP_STORES, discoverStoreApps } from "./core/commands/discover-store-apps"
+import { checkGoHistory } from "./core/commands/go-history"
 import { APP_STORES } from "./core/sources/apple"
 import { CITED_ECOSYSTEMS } from "./core/sources/cited"
 import { digestLocal } from "./digest-local"
@@ -22,6 +23,7 @@ const HELP = `Does It Quantum catalog updater
 
 Usage
   diq-update coverage [--date YYYY-MM-DD] [--max-age-days N] [--limit N] [--out FILE]
+  diq-update check go-history [--limit N] [--cursor KEY] [--out FILE]
   diq-update flags [--open] [--out FILE]
   diq-update apply <changes.jsonl> [--dry-run] [--date YYYY-MM-DD]
   diq-update apply --generated-docs
@@ -44,7 +46,9 @@ Coverage reports recorded dates older than 30 days by default, missing evidence
 and unlisted dependencies. Discovery ranks by distinct consumers, considering
 runtime use first, then possible, build and contextual references. --limit caps
 each review list for evidence and discovery without changing the totals.
-The report makes no network requests.`
+The coverage report makes no network requests.
+check go-history reads secondary module metadata from the Go proxy. It writes
+a review report only. The cursor is the last reviewed go/ module key.`
 
 async function writeResult(result: RunResult, out?: string): Promise<number> {
   const { changes, ...report } = result
@@ -86,6 +90,7 @@ async function main(args: string[]): Promise<number> {
       { stdin: "inherit", stdout: "inherit", stderr: "inherit" }).exitCode
   }
   const selection: Record<string, string[]> = {
+    "check go-history": ["limit", "cursor", "out"],
     coverage: ["date", "max-age-days", "limit", "out"],
     flags: ["open", "out"],
     apply: ["date", "dry-run"],
@@ -112,6 +117,15 @@ async function main(args: string[]): Promise<number> {
     if (values.out) await Bun.write(values.out, result)
     else process.stdout.write(result)
     return 0
+  }
+  if (route === "check go-history") {
+    const report = await checkGoHistory(readCatalog(root), { fetch }, {
+      limit: positiveNumber(values.limit, "limit"), cursor: values.cursor,
+    })
+    const result = `${JSON.stringify(report, null, 2)}\n`
+    if (values.out) await Bun.write(values.out, result)
+    else process.stdout.write(result)
+    return report.errors.length ? 3 : 0
   }
   if (route === "flags") {
     const records = [...latestFlags(readCatalogFlags(root)).values()].filter(({ state }) => !values.open || state === "open")

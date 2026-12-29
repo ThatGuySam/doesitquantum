@@ -12,6 +12,7 @@ Run `bun run update` from the catalog checkout. The `diq-update` executable expo
 | `discover packages --registry E [--count N]` | Proposes up to 100 new packages by default and a snapshot of up to 300 ranks. |
 | `discover images [--image NAME] [--limit N] [--cursor OFFSET]` | Proposes Docker Official Images scoped to the Linux/amd64 `latest` manifest. Bounded layer inspection observes installed libraries when the image fits the inspection budget. |
 | `discover apps --store ios\|mas\|play\|winget [--country CC] [--count N]` | Proposes entries and a chart snapshot for up to 100 free apps in one store. The default country is `us`. Windows ranks come from the Microsoft Store US top-free PC chart and use Microsoft Store IDs in WinGet. Android ranks come from AppGoat’s US Google Play chart. |
+| `check go-history [--cursor KEY] [--limit N] [--out FILE]` | Reviews secondary Go registries against their own latest release and manifest. |
 | `coverage [--date YYYY-MM-DD] [--max-age-days N] [--limit N] [--out FILE]` | Reports command coverage, review dates and unlisted dependencies offline. |
 | `apply changes.jsonl [--dry-run]` | Validates each proposal against the current checkout and reports the result. With `--dry-run`, `applied` means the proposal can be applied. |
 
@@ -31,6 +32,21 @@ Go version checks use one official release list per batch for the runtime and fi
 packages with matching Go download citations (`net/http`, `crypto/tls`, `crypto/x509`, `crypto/mlkem`
 and `crypto/mldsa`). These packages do not have separate module manifests. External module checks
 use the Go proxy, including for a module at a domain root such as `go.opencensus.io`.
+A single product can cover multiple Go modules. The normal version and dependency
+updaters track the primary module. Offline `coverage` lists secondary registries
+from explicit version notes in `review.go_history`. The report groups exact
+declarations by constraint and counts distinct consumers. Declared versions
+do not establish what a consumer installed.
+
+Run `bun run update check go-history` to check up to 25 secondary paths in key order.
+Use the returned `next_cursor` as `--cursor` to continue. Each path gets its own
+Go proxy release and module identity check. A `review` row means a release is
+missing, direct declarations changed or the record lacks reported requirements.
+An empty proxy manifest can be synthetic on older releases. It cannot prove
+the product has no dependencies. Blocked and skipped rows need individual
+review. Source failures preserve the rest of the JSON report and exit 3.
+The command produces no patches and does not change the primary registry.
+
 The `review.subpackages` section of `coverage` lists packages whose release comes from a
 containing module. For example, `golang.org/x/crypto/ssh` shares the version of `golang.org/x/crypto`.
 Dependency checks run on the module. The subpackage needs separate review of its imports.
