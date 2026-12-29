@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Uber for Android lets riders request rides.
+description_source: https://raw.githubusercontent.com/uber/rides-android-sdk/f65ac92966718c1387913c03a3ae5de397113988/rides-android/src/main/java/com/uber/sdk/android/rides/RideRequestDeeplink.java
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Snapchat for Android lets people share photos, videos and stickers from other apps.
+description_source: https://raw.githubusercontent.com/Snapchat/creative-kit-sample/d5130ce0922448c4caca8a1b2d4154f2a659dd76/react-native/android/app/src/main/AndroidManifest.xml
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

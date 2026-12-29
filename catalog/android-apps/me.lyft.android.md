@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Lyft for Android lets riders start a ride request with a pickup location, destination and ride type.
+description_source: https://raw.githubusercontent.com/lyft/lyft-android-sdk/4ba28e33346da908ff15dea84ab7c7c42231beec/README.md
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

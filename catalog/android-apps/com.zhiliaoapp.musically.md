@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: TikTok for Android lets people share photos and videos on their TikTok profiles.
+description_source: https://raw.githubusercontent.com/tiktok/tiktok-opensdk-android/336b59cea9dfb23c0129c2cb03275e05f472c96a/README.md
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

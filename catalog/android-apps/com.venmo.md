@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Venmo for Android lets customers authorize payments initiated in a merchant’s app.
+description_source: https://raw.githubusercontent.com/braintree/braintree_android/91b15705f2b2adce97438366213c64078298ee0b/Venmo/src/main/java/com/braintreepayments/api/venmo/VenmoLauncher.kt
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null
