@@ -169,3 +169,49 @@ test("a summary distinguishes optional and build dependencies without changing t
   expect(summary(possible, edge(), build)).toBe(summary(edge(), build, possible))
   expect(summary(possible, edge(), build)).toBe("Quantum-vulnerable dependencies: Provider.")
 })
+
+test("a single-operation scope selects its own evidence even when the headline differs", () => {
+  const scoped: Scope = {
+    id: "transport",
+    label: "Optional peer transport",
+    operation: "tls",
+    plane: "data",
+    applies_when: "A peer connects.",
+    roles: ["peer"],
+    role_coverage: "complete",
+    claims: [{
+      role: "peer", capability: "key_exchange", status: "not-pq", basis: "primary",
+      algorithm: "Classical exchange", since_version: null, note: "Peer exchange.",
+      source_refs: ["transport-ref"],
+    }],
+    requirements: [],
+    dependency_review: { key_exchange: "partial", signatures: "unreviewed" },
+  }
+  const exchange = assessCells(supplier({ key_exchange: na, signatures: capability(),
+    headline_scope: scoped.id, scopes: [scoped] }))
+  expect(exchange.feature).toBe("key_exchange")
+  expect(exchange.cells.client).toMatchObject({ status: "not-pq", source_refs: ["transport-ref"] })
+  expect(exchange.cells.dependencies.status).toBe("needs-info")
+  const local: Scope = { ...scoped, id: "signer", roles: ["local"],
+    claims: [{ role: "local", capability: "signatures", status: "not-pq", basis: "primary",
+      note: "Local signing.", algorithm: "ECDSA", since_version: null, source_refs: ["signer-ref"] }] }
+  const signing = assessCells(supplier({ headline_scope: local.id, scopes: [local] }))
+  expect(signing.feature).toBe("signatures")
+  expect(signing.capabilities?.signatures.local?.status).toBe("not-pq")
+  expect(signing.cells.client.status).toBe("not-applicable")
+  const noClaims = supplier({ key_exchange: na, headline_scope: scoped.id, scopes: [{ ...scoped, claims: [] }] })
+  expect(assessCells(noClaims).feature).toBe("signatures")
+})
+
+test("inherited results label the same phase used for dependency assessment", () => {
+  for (const phase of ["build", "runtime"] as const) {
+    const item = consumer(edge({ phase }))
+    item.applicability = { ...dependency, phase }
+    applyDependencyAssessments([item, supplier()])
+    const answer = assessCells(item)
+    const label = phase === "build" ? "Build-time dependencies" : "Runtime dependencies"
+    expect(answer.label).toBe(label)
+    expect(answer.cells.dependencies.label).toBe(label)
+    expect(answer.cells.dependencies.status).toBe("not-pq")
+  }
+})

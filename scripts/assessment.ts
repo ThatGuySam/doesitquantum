@@ -404,10 +404,11 @@ function dependencyCell(scope: Scope, feature: Feature, excluded?: ReadonlySet<s
 }
 
 function scopeAssessment(entry: Entry, scope: Scope, excluded?: ReadonlySet<string>) {
-  const feature = entry.key_exchange.status === "not-applicable" ||
-    (scope.claims.some(({ capability }) => capability === "signatures") &&
-      !scope.claims.some(({ capability }) => capability === "key_exchange"))
-    ? "signatures" : "key_exchange"
+  // A single assessed capability belongs to this operation even when the headline covers another.
+  const exchange = scope.claims.some(({ capability }) => capability === "key_exchange")
+  const signing = scope.claims.some(({ capability }) => capability === "signatures")
+  const preferSigning = signing === exchange ? entry.key_exchange.status === "not-applicable" : signing
+  const feature = preferSigning ? "signatures" : "key_exchange"
   const client = scope.roles.includes("peer") ? "peer" : "client"
   function assessFeature(capability: Feature) {
     return {
@@ -429,7 +430,10 @@ function scopeAssessment(entry: Entry, scope: Scope, excluded?: ReadonlySet<stri
 export function assessCells(entry: Entry, excluded?: ReadonlySet<string>) {
   if (entry.dependency_assessment) {
     const dependency = entry.dependency_assessment
-    const label = "Runtime dependencies"
+    const label =
+      entry.applicability?.value === "applicable" && entry.applicability.phase === "build"
+        ? "Build-time dependencies"
+        : "Runtime dependencies"
     const own = projectCell(label, "not-applicable",
       "The product has no in-scope client or server operation of its own.")
     return {
