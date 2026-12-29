@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Date and time library for Rust.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/chrono/0.4.46
 latest_known_version: 0.4.46
 latest_known_version_source: https://index.crates.io/ch/ro/chrono
 latest_known_version_checked: 2026-12-13

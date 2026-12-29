@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Detect when another Future wants a result.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/want/0.3.2
 latest_known_version: 0.3.2
 latest_known_version_source: https://index.crates.io/wa/nt/want
 latest_known_version_checked: 2026-12-09

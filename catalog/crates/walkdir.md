@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Recursively walk a directory.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/walkdir/3.1.1
 latest_known_version: 3.1.1
 latest_known_version_source: https://index.crates.io/wa/lk/walkdir
 latest_known_version_checked: 2026-12-13

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Custom derive for the yoke crate.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/yoke-derive/0.8.4
 latest_known_version: 0.8.4
 latest_known_version_source: https://index.crates.io/yo/ke/yoke-derive
 latest_known_version_checked: 2026-12-09

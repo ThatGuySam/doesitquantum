@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: A simple to use, efficient, and full-featured Command Line Argument Parser.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/clap_builder/4.6.10
 latest_known_version: 4.6.10
 latest_known_version_source: https://index.crates.io/cl/ap/clap_builder
 latest_known_version_checked: 2026-12-09

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Epoch-based garbage collection.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/crossbeam-epoch/0.9.21
 latest_known_version: 0.9.21
 latest_known_version_source: https://index.crates.io/cr/os/crossbeam-epoch
 latest_known_version_checked: 2026-12-09

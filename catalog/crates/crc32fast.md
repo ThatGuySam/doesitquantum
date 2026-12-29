@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Fast, SIMD-accelerated CRC32 (IEEE) checksum computation.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/crc32fast/1.5.6
 latest_known_version: 1.5.6
 latest_known_version_source: https://index.crates.io/cr/c3/crc32fast
 latest_known_version_checked: 2026-12-09

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Find windows-specific tools, read MSVC versions from the registry and from COM interfaces.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/find-msvc-tools/0.1.18
 latest_known_version: 0.1.18
 latest_known_version_source: https://index.crates.io/fi/nd/find-msvc-tools
 latest_known_version_checked: 2026-12-13

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Definitions for Unicode properties.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/icu_properties/2.4.0
 latest_known_version: 2.4.0
 latest_known_version_source: https://index.crates.io/ic/u_/icu_properties
 latest_known_version_checked: 2026-12-09

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: "Determine displayed width of `char` and `str` types according to Unicode Standard Annex #11 rules."
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/unicode-width/0.2.3
 latest_known_version: 0.2.3
 latest_known_version_source: https://index.crates.io/un/ic/unicode-width
 latest_known_version_checked: 2026-12-09

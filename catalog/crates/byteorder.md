@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Library for reading/writing numbers in big-endian and little-endian.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/byteorder/1.5.1
 latest_known_version: 1.5.1
 latest_known_version_source: https://index.crates.io/by/te/byteorder
 latest_known_version_checked: 2026-12-09

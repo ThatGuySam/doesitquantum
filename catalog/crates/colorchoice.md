@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Global override of color control.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/colorchoice/1.0.6
 latest_known_version: 1.0.6
 latest_known_version_source: https://index.crates.io/co/lo/colorchoice
 latest_known_version_checked: 2026-12-09

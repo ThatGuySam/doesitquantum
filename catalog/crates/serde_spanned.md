@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Serde-compatible spanned Value.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/serde_spanned/1.1.3
 latest_known_version: 1.1.3
 latest_known_version_source: https://index.crates.io/se/rd/serde_spanned
 latest_known_version_checked: 2026-12-09

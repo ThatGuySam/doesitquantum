@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Runtime support for perfect hash function data structures.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/phf/0.14.0
 latest_known_version: 0.14.0
 latest_known_version_source: https://index.crates.io/3/p/phf
 latest_known_version_checked: 2026-12-09

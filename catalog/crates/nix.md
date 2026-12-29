@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Rust friendly bindings to *nix APIs.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/nix/0.32.0
 latest_known_version: 0.32.0
 latest_known_version_source: https://index.crates.io/3/n/nix
 latest_known_version_checked: 2026-12-09

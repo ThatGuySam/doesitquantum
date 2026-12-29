@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Safe, fast, zero-panic, zero-crashing, zero-allocation parsing of untrusted inputs in Rust.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/untrusted/0.9.0
 latest_known_version: 0.9.0
 latest_known_version_source: https://index.crates.io/un/tr/untrusted
 latest_known_version_checked: 2026-12-09

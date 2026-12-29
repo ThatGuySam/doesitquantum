@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Helper crate for proc-macro library for reading attributes into structs when implementing custom derives.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/darling_core/0.24.1
 latest_known_version: 0.24.1
 latest_known_version_source: https://index.crates.io/da/rl/darling_core
 latest_known_version_checked: 2026-12-09

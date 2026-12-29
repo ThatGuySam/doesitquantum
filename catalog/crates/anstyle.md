@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: ANSI text styling.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/anstyle/1.0.15
 latest_known_version: 1.0.15
 latest_known_version_source: https://index.crates.io/an/st/anstyle
 latest_known_version_checked: 2026-12-09

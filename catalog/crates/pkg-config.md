@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: A library to run the pkg-config system tool at build time in order to be used in Cargo build scripts.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/pkg-config/0.3.34
 latest_known_version: 0.3.34
 latest_known_version_source: https://index.crates.io/pk/g-/pkg-config
 latest_known_version_checked: 2026-12-09

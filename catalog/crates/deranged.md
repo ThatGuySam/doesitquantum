@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Ranged integers.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/deranged/0.5.9
 latest_known_version: 0.5.9
 latest_known_version_source: https://index.crates.io/de/ra/deranged
 latest_known_version_checked: 2026-12-09

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: A fast, non-cryptographic, minimally DoS-resistant hashing algorithm.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/foldhash/0.2.0
 latest_known_version: 0.2.0
 latest_known_version_source: https://index.crates.io/fo/ld/foldhash
 latest_known_version_checked: 2026-12-09

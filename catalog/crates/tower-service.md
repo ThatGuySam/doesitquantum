@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Trait representing an asynchronous, request / response based, client or server.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/tower-service/0.3.3
 latest_known_version: 0.3.3
 latest_known_version_source: https://index.crates.io/to/we/tower-service
 latest_known_version_checked: 2026-12-09

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Custom derive for the zerofrom crate.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/zerofrom-derive/0.1.8
 latest_known_version: 0.1.8
 latest_known_version_source: https://index.crates.io/ze/ro/zerofrom-derive
 latest_known_version_checked: 2026-12-09

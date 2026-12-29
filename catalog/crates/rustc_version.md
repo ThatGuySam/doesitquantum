@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: A library for querying the version of a installed rustc compiler.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/rustc_version/0.4.1
 latest_known_version: 0.4.1
 latest_known_version_source: https://index.crates.io/ru/st/rustc_version
 latest_known_version_checked: 2026-12-09

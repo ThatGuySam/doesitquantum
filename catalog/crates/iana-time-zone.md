@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: get the IANA time zone for the current system.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/iana-time-zone/0.1.65
 latest_known_version: 0.1.65
 latest_known_version_source: https://index.crates.io/ia/na/iana-time-zone
 latest_known_version_checked: 2026-12-09

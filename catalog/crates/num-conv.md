@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: "`num_conv` is a crate to convert between integer types without using `as` casts."
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=3
+description_source: https://crates.io/api/v1/crates/num-conv/0.2.2
 latest_known_version: 0.2.2
 latest_known_version_source: https://index.crates.io/nu/m-/num-conv
 latest_known_version_checked: 2026-12-09

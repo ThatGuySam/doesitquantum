@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: An implementation of futures and streams featuring zero allocations, composability, and iterator-like interfaces.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/futures/0.3.34
 latest_known_version: 0.3.34
 latest_known_version_source: https://index.crates.io/fu/tu/futures
 latest_known_version_checked: 2026-12-09

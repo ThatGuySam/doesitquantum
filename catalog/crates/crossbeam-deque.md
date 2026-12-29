@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Concurrent work-stealing deque.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/crossbeam-deque/0.8.8
 latest_known_version: 0.8.8
 latest_known_version_source: https://index.crates.io/cr/os/crossbeam-deque
 latest_known_version_checked: 2026-12-09

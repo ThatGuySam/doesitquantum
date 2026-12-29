@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: A tool for enlisting the compiler's help in proving the absence of concurrency.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/sync_wrapper/1.0.3
 latest_known_version: 1.0.3
 latest_known_version_source: https://index.crates.io/sy/nc/sync_wrapper
 latest_known_version_checked: 2026-12-09

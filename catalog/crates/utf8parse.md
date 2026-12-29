@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Table-driven UTF-8 parser.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/utf8parse/0.2.2
 latest_known_version: 0.2.2
 latest_known_version_source: https://index.crates.io/ut/f8/utf8parse
 latest_known_version_checked: 2026-12-09

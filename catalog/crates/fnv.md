@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Fowler–Noll–Vo hash function.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/fnv/1.0.7
 latest_known_version: 1.0.7
 latest_known_version_source: https://index.crates.io/3/f/fnv
 latest_known_version_checked: 2026-12-09

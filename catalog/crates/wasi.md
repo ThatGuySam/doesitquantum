@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: WASI API bindings for Rust.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/wasi/0.14.7+wasi-0.2.4
 latest_known_version: 0.14.7+wasi-0.2.4
 latest_known_version_source: https://index.crates.io/wa/si/wasi
 latest_known_version_checked: 2026-12-09

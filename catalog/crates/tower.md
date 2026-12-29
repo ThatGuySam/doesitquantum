@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Tower is a library of modular and reusable components for building robust clients and servers.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/tower/0.5.3
 latest_known_version: 0.5.3
 latest_known_version_source: https://index.crates.io/to/we/tower
 latest_known_version_checked: 2026-12-09

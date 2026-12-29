@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Support for matching file paths against Unix shell style patterns.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=3
+description_source: https://crates.io/api/v1/crates/glob/0.3.4
 latest_known_version: 0.3.4
 latest_known_version_source: https://index.crates.io/gl/ob/glob
 latest_known_version_checked: 2026-12-09

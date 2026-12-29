@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: A derive macro for implementing the display Trait via a doc comment and string interpolation.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/displaydoc/0.2.7
 latest_known_version: 0.2.7
 latest_known_version_source: https://index.crates.io/di/sp/displaydoc
 latest_known_version_checked: 2026-12-09

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: A double-to-string conversion algorithm based on Schubfach and xjb.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/zmij/1.0.23
 latest_known_version: 1.0.23
 latest_known_version_source: https://index.crates.io/zm/ij/zmij
 latest_known_version_checked: 2026-12-09

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: offset_of functionality for Rust structs.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/memoffset/0.9.1
 latest_known_version: 0.9.1
 latest_known_version_source: https://index.crates.io/me/mo/memoffset
 latest_known_version_checked: 2026-12-09

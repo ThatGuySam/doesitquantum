@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: A fast bump allocation arena for Rust.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=3
+description_source: https://crates.io/api/v1/crates/bumpalo/3.20.4
 latest_known_version: 3.20.4
 latest_known_version_source: https://index.crates.io/bu/mp/bumpalo
 latest_known_version_checked: 2026-12-09

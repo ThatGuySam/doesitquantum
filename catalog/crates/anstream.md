@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: IO stream adapters for writing colored text that will gracefully degrade according to your terminal's capabilities.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/anstream/1.0.1
 latest_known_version: 1.0.1
 latest_known_version_source: https://index.crates.io/an/st/anstream
 latest_known_version_checked: 2026-12-09

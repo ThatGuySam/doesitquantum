@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Parser and serializer for the application/x-www-form-urlencoded syntax, as used by HTML forms.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/form_urlencoded/1.2.3
 latest_known_version: 1.2.3
 latest_known_version_source: https://index.crates.io/fo/rm/form_urlencoded
 latest_known_version_checked: 2026-12-09

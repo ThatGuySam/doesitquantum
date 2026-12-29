@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Back end adapter for idna.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/idna_adapter/1.2.2
 latest_known_version: 1.2.2
 latest_known_version_source: https://index.crates.io/id/na/idna_adapter
 latest_known_version_checked: 2026-12-09

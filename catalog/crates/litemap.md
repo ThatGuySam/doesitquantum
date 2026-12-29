@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: A key-value Map implementation based on a flat, sorted Vec.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/litemap/0.8.3
 latest_known_version: 0.8.3
 latest_known_version_source: https://index.crates.io/li/te/litemap
 latest_known_version_checked: 2026-12-09

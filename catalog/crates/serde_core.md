@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Serde traits only, with no support for derive -- use the `serde` crate instead.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/serde_core/1.0.230
 latest_known_version: 1.0.230
 latest_known_version_source: https://index.crates.io/se/rd/serde_core
 latest_known_version_checked: 2026-12-09

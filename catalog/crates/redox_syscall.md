@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: A Rust library to access raw Redox system calls.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/redox_syscall/0.10.0
 latest_known_version: 0.10.0
 latest_known_version_source: https://index.crates.io/re/do/redox_syscall
 latest_known_version_checked: 2026-12-09

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
 description: Parse ANSI Style Escapes.
-description_source: https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=2
+description_source: https://crates.io/api/v1/crates/anstyle-parse/1.0.1
 latest_known_version: 1.0.1
 latest_known_version_source: https://index.crates.io/an/st/anstyle-parse
 latest_known_version_checked: 2026-12-09
