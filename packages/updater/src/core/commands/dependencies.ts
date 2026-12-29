@@ -1,7 +1,7 @@
 import { dependencyPhase, type DirectDependency } from "../../../../../scripts/product"
 import { calendarDate, type Entry } from "../../../../../scripts/schema"
 import { HttpClient } from "../http"
-import { packageCoordinate } from "../map"
+import { containingGoModule, packageCoordinate } from "../map"
 import { sameValue } from "../patch"
 import { homebrewDependencies, homebrewFormula } from "../sources/homebrew"
 import { registryDependencies } from "../sources/registries"
@@ -82,6 +82,7 @@ export function dependencyTarget(entry: Entry, key: string) {
   if (entry.priority === "low") return null
   const version = entry.latest_known_version
   const coordinate = entry.registry ? packageCoordinate(entry) : null
+  if (coordinate?.ecosystem === "go" && containingGoModule(coordinate.name)) return null
   if (coordinate && version) return { kind: "registry" as const, ...coordinate, version }
   const formula = entry.ecosystem === "tool" ? homebrewFormula(key) : undefined
   return formula ? { kind: "homebrew" as const, formula } : null
@@ -123,10 +124,6 @@ export async function updateDependencies(input: RunInput<{ ecosystem?: string }>
       return propose(result.value, target.version, `${target.ecosystem}-declared-dependencies`, result.evidence)
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error)
-      // This mapped package has a release, but its containing module does not identify its dependencies.
-      if (target.kind === "registry" && target.ecosystem === "go" && target.name === "golang.org/x/crypto/ssh") {
-        return { skipped: skipped(message) }
-      }
       // HTTP failures already have their own receipts. Local failures have no remote URL or status.
       return { error: { host: "local", url: path, status: null, message: `${key}: ${message}` } }
     }
@@ -134,7 +131,7 @@ export async function updateDependencies(input: RunInput<{ ecosystem?: string }>
   return {
     changes: results.flatMap((result) => "change" in result && result.change ? [result.change] : []).sort((a, b) => compareText(a.path, b.path)),
     errors: results.flatMap((result) => "error" in result && result.error ? [result.error] : []),
-    skipped: results.flatMap(({ skipped }) => skipped ? [skipped] : []),
+    skipped: results.flatMap((result) => "skipped" in result && result.skipped ? [result.skipped] : []),
     sources_succeeded: results.filter((result) => "success" in result && result.success).length,
     cursor: batch.length < entries.length ? batch.at(-1)?.key ?? null : null,
   }

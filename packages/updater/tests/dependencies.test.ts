@@ -2,6 +2,7 @@ import { expect, test } from "bun:test"
 import { entryFile, entryKey, parseEntryFields, renderEntry } from "../../../scripts/entry-text"
 import type { DirectDependency } from "../../../scripts/product"
 import type { Entry } from "../../../scripts/schema"
+import { catalogCoverage } from "../src/core/commands/coverage"
 import { updateDependencies } from "../src/core/commands/dependencies"
 import { PACKAGE_ECOSYSTEMS } from "../src/core/map"
 import { applyChange } from "../src/core/patch"
@@ -180,5 +181,12 @@ test("does not record a containing module's requirements as a Go subpackage's de
   })
   expect(result.changes).toEqual([])
   expect(result.errors).toEqual([])
-  expect(result.skipped).toEqual([{ key: target.key, reason: "Go module requirements do not identify one package's dependencies" }])
+  expect(result.skipped).toEqual([])
+  const module = item({ ecosystem: "go", id: "golang.org/x/crypto", registry: "go/golang.org/x/crypto" })
+  const coverage = catalogCoverage([module, target])
+  expect(coverage.review.subpackages).toEqual([{ key: target.key, module: module.key }])
+  expect(coverage.entries).toEqual([
+    { key: module.key, commands: ["update versions", "update dependencies"] },
+    { key: target.key, commands: ["update versions"] },
+  ])
 })

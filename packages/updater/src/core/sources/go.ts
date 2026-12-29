@@ -1,6 +1,6 @@
 import { httpsUrl, isRecord, utcTimestamp } from "../../../../../scripts/schema"
 import type { HttpClient, SourceResult } from "../http"
-import { isGoModulePath } from "../map"
+import { containingGoModule, isGoModulePath } from "../map"
 import { compareText } from "../types"
 import { compareVersions } from "../version"
 import { dependency, sortedDependencies, sourceMetadata, type DependencySource } from "./metadata"
@@ -16,9 +16,6 @@ export function goModuleUrl(name: string) {
   }
   return `https://proxy.golang.org/${name.split("/").map(goEscape).join("/")}`
 }
-
-// The ssh package ships with x/crypto. Its registry identity stays distinct.
-const sshPackage = "golang.org/x/crypto/ssh"
 
 const MISMATCH = "Manifest does not match the requested Go module"
 const LEGACY_SCAN_LIMIT = 32
@@ -54,7 +51,7 @@ type Tracking = { current: string | null | undefined; date: string }
 // A rename stays in the daily error report. The bounded lookup only adds context for a reviewer.
 export async function goLatest(client: HttpClient, requested: string, mode?: boolean | Tracking): Promise<SourceResult<Release>> {
   const withDependencies = mode === true
-  const name = requested === sshPackage ? "golang.org/x/crypto" : requested
+  const name = containingGoModule(requested) ?? requested
   const latest = await client.get(
     `${goModuleUrl(name)}/@latest`,
     (body): Release => {
@@ -164,7 +161,7 @@ function requirements(body: string, url: string) {
 }
 
 export const goDependencies: DependencySource = (client, name, version) => {
-  if (name === sshPackage) {
+  if (containingGoModule(name)) {
     return Promise.reject(new Error("Go module requirements do not identify one package's dependencies"))
   }
   const url = manifestUrl(name, version)

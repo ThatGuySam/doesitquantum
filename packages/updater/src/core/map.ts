@@ -24,6 +24,11 @@ export function isGoModulePath(name: string): boolean {
   return /^[a-z0-9.-]+\.[a-z0-9-]+\//i.test(name)
 }
 
+// A module can publish a package's version without describing that package's own imports.
+export function containingGoModule(name: string): string | undefined {
+  return name === "golang.org/x/crypto/ssh" ? "golang.org/x/crypto" : undefined
+}
+
 export function packageCoordinate(entry: Entry): { ecosystem: PackageEcosystem; name: string } | null {
   const { ecosystem } = entry
   if (!isPackageEcosystem(ecosystem)) return null

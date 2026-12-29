@@ -25,6 +25,9 @@ Go version checks use one official release list per batch for the runtime and fi
 packages with matching Go download citations (`net/http`, `crypto/tls`, `crypto/x509`, `crypto/mlkem`
 and `crypto/mldsa`). These packages do not have separate module manifests. External module checks
 use the Go proxy, including for a module at a domain root such as `go.opencensus.io`.
+The `review.subpackages` section of `coverage` lists packages whose release comes from a
+containing module. For example, `golang.org/x/crypto/ssh` shares the version of `golang.org/x/crypto`.
+Dependency checks run on the module. The subpackage needs separate review of its imports.
 
 Go discovery accepts stable tags. To track a module that has no tagged release, review and record
 its initial pseudo-version manually. The updater follows an existing `vN.0.0-YYYYMMDDHHMMSS-abcdef123456`

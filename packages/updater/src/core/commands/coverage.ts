@@ -1,5 +1,5 @@
 import { nonEmpty } from "../../../../../scripts/schema"
-import { entryIdentities, normalizeKey } from "../map"
+import { containingGoModule, entryIdentities, normalizeKey, packageCoordinate } from "../map"
 import { compareText, type CatalogInput } from "../types"
 import { dependencyTarget } from "./dependencies"
 import { maintenanceReview, type ReviewOptions } from "./maintenance"
@@ -12,8 +12,14 @@ export function catalogCoverage(catalog: CatalogInput[], options: ReviewOptions 
   const counts = { entries: eligible.length, automated: 0, agent: 0 }
   const commands: Record<Command, number> = { "update versions": 0, "update dependencies": 0, "discover apps": 0 }
   const ecosystems = new Map<string, { entries: number; automated: number; agent: number }>()
+  const subpackages: { key: string; module: string }[] = []
   const entries = eligible.sort((a, b) => compareText(a.key, b.key)).map(({ entry, key }) => {
     const available: Command[] = []
+    if (entry.ecosystem === "go") {
+      const coordinate = packageCoordinate(entry)
+      const parent = coordinate && containingGoModule(coordinate.name)
+      if (parent) subpackages.push({ key, module: `go/${parent}` })
+    }
     if (versionTarget(entry)) available.push("update versions")
     if (dependencyTarget(entry, key)) available.push("update dependencies")
     if (entry.distributions?.length) available.push("discover apps")
@@ -31,7 +37,7 @@ export function catalogCoverage(catalog: CatalogInput[], options: ReviewOptions 
     entry.applicability?.value === "applicable" ? entryIdentities(entry) : []))
   const required = new Set(catalog.flatMap(({ entry }) =>
     entry.scopes?.flatMap(scope => scope.requirements.flatMap(edge => "target" in edge ? [normalizeKey(edge.target)] : [])) ?? []))
-  const review = { applicability: [] as string[], suppliers: [] as string[], ...maintenanceReview(catalog, options) }
+  const review = { subpackages, applicability: [] as string[], suppliers: [] as string[], ...maintenanceReview(catalog, options) }
   for (const { entry, key } of catalog) {
     if (entry.applicability?.value === "not-applicable" && entry.dependencies?.some(edge =>
       // A reviewed context note can isolate a local import within a network-capable module.
