@@ -55,6 +55,8 @@ dependencies:
     source: https://pypi.org/pypi/pytest-timeout/2.4.0/json
     basis: declared
     phase: build
+    relationship: context
+    scope: The pytest-timeout plugin uses pytest’s test protocol to start and cancel timers. Pytest updates its plugin list in a separate maintenance task.
 upstream_url: https://github.com/pytest-dev/pytest-timeout
 ---
 

@@ -54,6 +54,8 @@ dependencies:
     source: https://pypi.org/pypi/tzlocal/5.4.5/json
     basis: declared
     phase: build
+    relationship: context
+    scope: The tzlocal testing extra includes pytest and directs discovery to the tests directory. Pytest updates its plugin list in a separate maintenance task.
   - target: pypi/pytest-cov
     constraint: ; extra == "testing"
     usage: possible

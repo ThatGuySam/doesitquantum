@@ -10,6 +10,7 @@ applicability:
   value: applicable
   reason_code: direct
   reason: Minipass fetch uses Node.js HTTP and HTTPS client APIs.
+  phase: runtime
 aliases: []
 registry: npm/minipass-fetch
 id: minipass-fetch
@@ -76,6 +77,105 @@ dependencies:
     usage: possible
     constraint: Native Node HTTPS requests
     source: https://raw.githubusercontent.com/npm/minipass-fetch/v6.0.1/lib/index.js
+scope_sources:
+  - id: minilib1
+    url: https://raw.githubusercontent.com/npm/minipass-fetch/v6.0.1/lib/index.js
+    title: Minipass Fetch 6.0.1 request path
+    published: null
+    accessed: 2026-12-29
+    quote: const https = require('https')
+  - id: minilib2
+    url: https://raw.githubusercontent.com/npm/minipass-fetch/v6.0.1/lib/index.js
+    title: Minipass Fetch 6.0.1 request path
+    published: null
+    accessed: 2026-12-29
+    quote: "const send = (options.protocol === 'https:' ? https : http).request"
+  - id: minilib3
+    url: https://raw.githubusercontent.com/npm/minipass-fetch/v6.0.1/lib/index.js
+    title: Minipass Fetch 6.0.1 request path
+    published: null
+    accessed: 2026-12-29
+    quote: const req = send(options)
+  - id: npmpkg1
+    url: https://raw.githubusercontent.com/npm/minipass-fetch/v6.0.1/package.json
+    title: Minipass Fetch 6.0.1 engine range
+    published: null
+    accessed: 2026-12-29
+    quote: |-
+      "engines": {
+          "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+headline_scope: node-https
+scopes:
+  - id: node-https
+    label: Minipass Fetch HTTPS client
+    operation: tls
+    plane: data
+    applies_when: Minipass Fetch 6.0.1 sends a remote HTTPS request with Node.js.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - minilib1
+      - minilib2
+      - minilib3
+      - npmpkg1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        source_refs:
+          - minilib1
+          - minilib2
+          - minilib3
+          - npmpkg1
+        note: The engine range does not identify the installed TLS library, agent settings or peer groups.
+      - role: client
+        capability: signatures
+        status: unknown
+        source_refs:
+          - minilib1
+          - minilib2
+          - minilib3
+          - npmpkg1
+        note: Server authentication depends on the HTTPS agent, certificate settings and peer.
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: client-exchange
+        role: client
+        capability: key_exchange
+        group: tls
+        target: runtime/nodejs
+        version_constraint: ^22.22.2 || ^24.15.0 || >=26.0.0
+        applies_when: Minipass Fetch 6.0.1 sends a remote HTTPS request with Node.js.
+        feature: Minipass Fetch HTTPS client
+        source_refs:
+          - minilib1
+          - minilib2
+          - minilib3
+          - npmpkg1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The engine range does not identify the installed TLS library, agent settings or peer groups.
+      - id: client-authentication
+        role: client
+        capability: signatures
+        group: tls
+        target: runtime/nodejs
+        version_constraint: ^22.22.2 || ^24.15.0 || >=26.0.0
+        applies_when: Minipass Fetch 6.0.1 sends a remote HTTPS request with Node.js.
+        feature: Minipass Fetch HTTPS client
+        source_refs:
+          - minilib1
+          - minilib2
+          - minilib3
+          - npmpkg1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: Server authentication depends on the HTTPS agent, certificate settings and peer.
 ---
 
 Minipass fetch uses Node.js HTTP and HTTPS client APIs.

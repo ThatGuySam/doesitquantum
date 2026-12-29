@@ -42,6 +42,8 @@ dependencies:
     source: https://pypi.org/pypi/exceptiongroup/1.3.2/json
     basis: declared
     phase: build
+    relationship: context
+    scope: ExceptionGroup invokes python -m pytest to run its tests. Pytest updates its plugin list in a separate maintenance task.
   - target: pypi/typing-extensions
     constraint: '>=4.6.0; python_version < "3.13"'
     usage: possible

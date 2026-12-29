@@ -58,6 +58,8 @@ dependencies:
     source: https://pypi.org/pypi/jeepney/0.9.0/json
     basis: declared
     phase: build
+    relationship: context
+    scope: Jeepney uses pytest.raises to check how its D-Bus address parser handles unsupported addresses. Pytest updates its plugin list in a separate maintenance task.
   - target: pypi/pytest-asyncio
     constraint: '>=0.17; extra == "test"'
     usage: possible

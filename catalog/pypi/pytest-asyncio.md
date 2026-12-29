@@ -58,6 +58,9 @@ dependencies:
     usage: runtime
     source: https://pypi.org/pypi/pytest-asyncio/1.5.0/json
     basis: declared
+    relationship: context
+    phase: build
+    scope: The pytest-asyncio plugin uses pytest hooks to collect and run asynchronous tests. Pytest updates its plugin list in a separate maintenance task.
   - target: pypi/sphinx
     constraint: '>=5.3; extra == "docs"'
     usage: possible

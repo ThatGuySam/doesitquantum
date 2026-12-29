@@ -70,6 +70,8 @@ dependencies:
     source: https://pypi.org/pypi/asgiref/3.14.0/json
     basis: declared
     phase: build
+    relationship: context
+    scope: The asgiref test environment runs pytest with the tests extra. Pytest updates its plugin list in a separate maintenance task.
   - target: pypi/pytest-asyncio
     constraint: ; extra == "tests"
     usage: possible
