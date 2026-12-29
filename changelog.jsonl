@@ -6246,3 +6246,7 @@
 {"date":"2026-12-29","type":"corrected","ecosystem":"crates","id":"sha1","summary":"Separate build and runtime declarations for digest in sha1.","recorded_at":"2026-12-29T01:38:50.746Z","source":"https://index.crates.io/sh/a1/sha1"}
 {"date":"2026-12-29","type":"corrected","ecosystem":"crates","id":"sha3","summary":"Separate build and runtime declarations for digest in sha3.","recorded_at":"2026-12-29T01:38:50.746Z","source":"https://index.crates.io/sh/a3/sha3"}
 {"date":"2026-12-29","type":"corrected","ecosystem":"crates","id":"shake","summary":"Separate build and runtime declarations for digest in shake.","recorded_at":"2026-12-29T01:38:50.746Z","source":"https://index.crates.io/sh/ak/shake"}
+{"date":"2026-12-29","type":"corrected","ecosystem":"server","id":"openssh-sshd","summary":"OpenSSH 10.6 can offer a hybrid host signature with a matching server key. Key exchange is negotiated separately."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"tool","id":"openssh-client","summary":"OpenSSH prefers hybrid key exchange from 9.0. Hybrid host authentication in 10.6 depends on the server key and client preferences."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"tool","id":"ssh","summary":"OpenSSH offers hybrid key exchange by default from 9.0. Hybrid host authentication in 10.6 also needs a matching server key."}
+{"date":"2026-12-29","type":"corrected","ecosystem":"tool","id":"termius","summary":"Termius negotiates hybrid key exchange with a compatible server. Client authentication with an ML-DSA key also needs server support."}

@@ -33,7 +33,9 @@ signatures:
   status: "pq-opt-in"
   since_version: null
   algorithm: "ssh-mldsa44-ed25519"
-  note: "OpenSSH 10.6 enables ssh-mldsa44-ed25519 in supported builds. The server needs a matching host key. The client normally prefers classical host keys unless its preferences or known hosts change the order."
+  note: "Supported OpenSSH 10.6 builds enable ssh-mldsa44-ed25519. The server needs a matching host key and both peers must allow the algorithm. The default list puts raw classical keys before the raw hybrid. Known hosts and client preferences affect selection."
+  requires:
+    - signing-key
   sources:
     - url: "https://www.openssh.org/releasenotes.html"
       title: "OpenSSH: Release Notes"
@@ -60,7 +62,17 @@ signatures:
       published: null
       accessed: "2026-12-28"
       quote: "If hostkeys are known for the destination host then this default is modified\nto prefer their algorithms."
-summary: "OpenSSH offers hybrid SSH key exchange by default from 9.0. Check the negotiated group and host key separately."
+    - url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/kexgen.c"
+      title: "OpenSSH 10.6p1 client host verification"
+      published: null
+      accessed: "2026-12-29"
+      quote: "sshkey_verify(server_host_key, signature, slen, hash, hashlen,"
+    - url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/kexgen.c"
+      title: "OpenSSH 10.6p1 server host signing"
+      published: null
+      accessed: "2026-12-29"
+      quote: "kex->sign(ssh, server_host_private, server_host_public,"
+summary: "OpenSSH offers hybrid key exchange by default from 9.0. Hybrid host authentication in 10.6 also needs a matching server key."
 last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: ssh
@@ -101,6 +113,18 @@ scope_sources:
     published: null
     accessed: "2026-12-28"
     quote: "If hostkeys are known for the destination host then this default is modified\nto prefer their algorithms."
+  - id: "ssh-host-key-client"
+    url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/kexgen.c"
+    title: "OpenSSH 10.6p1 client host verification"
+    published: null
+    accessed: "2026-12-29"
+    quote: "sshkey_verify(server_host_key, signature, slen, hash, hashlen,"
+  - id: "ssh-host-key-server"
+    url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/kexgen.c"
+    title: "OpenSSH 10.6p1 server host signing"
+    published: null
+    accessed: "2026-12-29"
+    quote: "kex->sign(ssh, server_host_private, server_host_public,"
 scopes:
   - id: ssh
     label: OpenSSH-based protocol transport
@@ -127,7 +151,7 @@ scopes:
       - role: client
         capability: signatures
         status: pq-opt-in
-        note: "OpenSSH 10.6 enables ssh-mldsa44-ed25519 in supported builds. The server needs a matching host key. The client normally prefers classical host keys unless its preferences or known hosts change the order."
+        note: "The client verifies the server’s hybrid host signature. The server needs the matching host key. Client preferences and known hosts affect selection."
         basis: primary
         since_version: null
         algorithm: ssh-mldsa44-ed25519
@@ -137,6 +161,7 @@ scopes:
           - signatures-setup-2
           - signatures-setup-3
           - signatures-setup-4
+          - ssh-host-key-client
       - role: server
         capability: key_exchange
         status: pq-default
@@ -149,7 +174,7 @@ scopes:
       - role: server
         capability: signatures
         status: pq-opt-in
-        note: "OpenSSH 10.6 enables ssh-mldsa44-ed25519 in supported builds. The server needs a matching host key. The client normally prefers classical host keys unless its preferences or known hosts change the order."
+        note: "The server can offer ssh-mldsa44-ed25519 when it has a matching host key and its policy allows that algorithm. Supported installations can generate the key automatically."
         basis: primary
         since_version: null
         algorithm: ssh-mldsa44-ed25519
@@ -159,10 +184,11 @@ scopes:
           - signatures-setup-2
           - signatures-setup-3
           - signatures-setup-4
+          - ssh-host-key-server
     dependency_review:
       key_exchange: unreviewed
       signatures: unreviewed
     requirements: []
 ---
 
-OpenSSH offers hybrid SSH key exchange by default from 9.0. Check the negotiated group and host key separately.
+OpenSSH offers hybrid key exchange by default from 9.0. Hybrid host authentication in 10.6 also needs a matching server key.

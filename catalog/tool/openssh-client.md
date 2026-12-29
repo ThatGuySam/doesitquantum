@@ -43,7 +43,9 @@ signatures:
   status: "pq-opt-in"
   since_version: "10.4 (experimental); 10.6 (stable)"
   algorithm: "ssh-mldsa44-ed25519"
-  note: "OpenSSH 10.4 required explicit configuration of its experimental algorithm. OpenSSH 10.6 enables ssh-mldsa44-ed25519 in supported builds. The server needs a matching host key. The client normally prefers classical host keys unless its preferences or known hosts change the order."
+  note: "OpenSSH 10.4 required configuration for its experimental scheme. In supported 10.6 builds the client can verify ssh-mldsa44-ed25519 with the server’s hybrid host key. Classical raw keys precede the raw hybrid in the default list. Client preferences and known hosts can change the order."
+  requires:
+    - signing-key
   sources:
     - url: "https://www.openssh.org/releasenotes.html"
       title: "OpenSSH: Release Notes"
@@ -75,7 +77,12 @@ signatures:
       published: null
       accessed: "2026-12-28"
       quote: "If hostkeys are known for the destination host then this default is modified\nto prefer their algorithms."
-summary: "OpenSSH has used a hybrid post-quantum key exchange by default since 9.0 and the ML-KEM hybrid since 10.0. The ML-DSA hybrid signature scheme is enabled from 10.6, but classical keys are still preferred."
+    - url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/kexgen.c"
+      title: "OpenSSH 10.6p1 client host verification"
+      published: null
+      accessed: "2026-12-29"
+      quote: "sshkey_verify(server_host_key, signature, slen, hash, hashlen,"
+summary: "OpenSSH prefers hybrid key exchange from 9.0. Hybrid host authentication in 10.6 depends on the server key and client preferences."
 last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
@@ -126,6 +133,12 @@ scope_sources:
     published: null
     accessed: "2026-12-28"
     quote: "If hostkeys are known for the destination host then this default is modified\nto prefer their algorithms."
+  - id: "ssh-host-key-client"
+    url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/kexgen.c"
+    title: "OpenSSH 10.6p1 client host verification"
+    published: null
+    accessed: "2026-12-29"
+    quote: "sshkey_verify(server_host_key, signature, slen, hash, hashlen,"
 scopes:
   - id: ssh-transport
     label: SSH transport
@@ -158,7 +171,8 @@ scopes:
           - ssh-manual
           - signatures-setup
           - signatures-setup-2
-        note: OpenSSH 10.6 enables the hybrid signature algorithm. Its use depends on the chosen keys and the peer’s support.
+          - ssh-host-key-client
+        note: "The client verifies the server’s hybrid host signature. The server needs the matching host key. Client preferences and known hosts affect selection."
         since_version: "10.6"
         algorithm: ssh-mldsa44-ed25519
     dependency_review:
@@ -190,7 +204,7 @@ dependencies:
     basis: declared
 ---
 
-OpenSSH has used a hybrid post-quantum key exchange by default since 9.0 and the ML-KEM hybrid since 10.0. The ML-DSA hybrid signature scheme is enabled from 10.6, but classical keys are still preferred.
+OpenSSH prefers hybrid key exchange from 9.0. Hybrid host authentication in 10.6 depends on the server key and client preferences.
 
 ## Official statements
 

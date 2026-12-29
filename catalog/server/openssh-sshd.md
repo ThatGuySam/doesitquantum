@@ -43,7 +43,9 @@ signatures:
   status: "pq-opt-in"
   since_version: "10.4 (experimental); 10.6 (stable)"
   algorithm: "ssh-mldsa44-ed25519"
-  note: "OpenSSH 10.4 required explicit configuration of its experimental algorithm. OpenSSH 10.6 enables ssh-mldsa44-ed25519 in supported builds. The server needs a matching host key. The client normally prefers classical host keys unless its preferences or known hosts change the order."
+  note: "OpenSSH 10.4 required configuration for its experimental scheme. In supported 10.6 builds the server can offer ssh-mldsa44-ed25519 when it has a matching host key and policy allows it. The installer can generate this key automatically. The client must select the algorithm."
+  requires:
+    - signing-key
   sources:
     - url: "https://www.openssh.org/releasenotes.html"
       title: "OpenSSH: Release Notes"
@@ -80,7 +82,12 @@ signatures:
       published: null
       accessed: "2026-12-29"
       quote: "key = host_pubkeys[i];\n\t\tif (key == NULL)\n\t\t\tcontinue;"
-summary: "Check the host key actually negotiated as well as KexAlgorithms."
+    - url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/kexgen.c"
+      title: "OpenSSH 10.6p1 server host signing"
+      published: null
+      accessed: "2026-12-29"
+      quote: "kex->sign(ssh, server_host_private, server_host_public,"
+summary: "OpenSSH 10.6 can offer a hybrid host signature with a matching server key. Key exchange is negotiated separately."
 last_verified: "2026-12-09"
 confidence: "primary"
 statement_hosts:
@@ -144,6 +151,12 @@ scope_sources:
     published: null
     accessed: "2026-12-29"
     quote: "key = host_pubkeys[i];\n\t\tif (key == NULL)\n\t\t\tcontinue;"
+  - id: "ssh-host-key-server"
+    url: "https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/kexgen.c"
+    title: "OpenSSH 10.6p1 server host signing"
+    published: null
+    accessed: "2026-12-29"
+    quote: "kex->sign(ssh, server_host_private, server_host_public,"
 scopes:
   - id: ssh-transport
     label: SSH transport
@@ -177,7 +190,8 @@ scopes:
           - signatures-setup
           - signatures-setup-2
           - signatures-setup-3
-        note: OpenSSH 10.6 enables the hybrid signature algorithm. Configure suitable hybrid host key material to use it.
+          - ssh-host-key-server
+        note: "The server can offer ssh-mldsa44-ed25519 when it has a matching host key and its policy allows that algorithm. Supported installations can generate the key automatically."
         since_version: "10.6"
         algorithm: ssh-mldsa44-ed25519
     dependency_review:
@@ -194,7 +208,7 @@ dependencies:
     source: https://raw.githubusercontent.com/openssh/openssh-portable/V_10_6_P1/myproposal.h
 ---
 
-Check the host key actually negotiated as well as KexAlgorithms.
+OpenSSH 10.6 can offer a hybrid host signature with a matching server key. Key exchange is negotiated separately.
 
 ## Official statements
 

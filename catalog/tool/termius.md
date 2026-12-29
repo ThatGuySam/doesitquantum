@@ -38,14 +38,16 @@ signatures:
   status: "pq-opt-in"
   since_version: "9.37.0"
   algorithm: "ML-DSA"
-  note: "Authentication needs an ML-DSA key and a server that supports it."
+  note: "The Termius client needs an ML-DSA authentication key and a server that supports ML-DSA. This requirement concerns user authentication."
+  requires:
+    - signing-key
   sources:
     - url: "https://docs.termius.com/changelog"
       title: "Termius release history"
       published: null
       accessed: "2026-12-03"
       quote: "Added support for ML-DSA key generation and authentication (requires server-side ML-DSA support)."
-summary: "Termius automatically negotiates hybrid SSH key exchange with a compatible server. Users can also configure ML-DSA keys for authentication."
+summary: "Termius negotiates hybrid key exchange with a compatible server. Client authentication with an ML-DSA key also needs server support."
 last_verified: "2026-12-09"
 confidence: "primary"
 headline_scope: ssh
@@ -95,7 +97,7 @@ scopes:
       - role: client
         capability: signatures
         status: pq-opt-in
-        note: Authentication needs an ML-DSA key and a server that supports it.
+        note: "The Termius client needs an ML-DSA authentication key and a server that supports ML-DSA. This requirement concerns user authentication."
         basis: primary
         since_version: 9.37.0
         algorithm: ML-DSA
@@ -115,4 +117,4 @@ dependencies:
     source: https://termius.com/blog/post-quantum-cryptography
 ---
 
-Termius automatically negotiates hybrid SSH key exchange with a compatible server. Users can also configure ML-DSA keys for authentication.
+Termius negotiates hybrid key exchange with a compatible server. Client authentication with an ML-DSA key also needs server support.
