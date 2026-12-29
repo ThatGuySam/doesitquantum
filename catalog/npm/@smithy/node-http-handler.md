@@ -10,6 +10,7 @@ applicability:
   value: applicable
   reason_code: direct
   reason: The Smithy Node HTTP handler uses the Node HTTPS request API for HTTPS.
+  phase: runtime
 aliases: []
 registry: npm/@smithy/node-http-handler
 id: "@smithy/node-http-handler"
@@ -66,6 +67,106 @@ dependencies:
     usage: possible
     constraint: Node HTTPS request path in the installed handler
     source: https://raw.githubusercontent.com/smithy-lang/smithy-typescript/main/packages/node-http-handler/src/node-http-handler.ts
+scope_sources:
+  - id: smith1
+    url: https://raw.githubusercontent.com/smithy-lang/smithy-typescript/@smithy/node-http-handler@4.14.2/packages/node-http-handler/src/node-http-handler.ts
+    title: Smithy Node handler 4.14.2 request path
+    published: null
+    accessed: 2026-12-29
+    quote: const isSSL = request.protocol === "https:";
+  - id: smith2
+    url: https://raw.githubusercontent.com/smithy-lang/smithy-typescript/@smithy/node-http-handler@4.14.2/packages/node-http-handler/src/node-http-handler.ts
+    title: Smithy Node handler 4.14.2 request path
+    published: null
+    accessed: 2026-12-29
+    quote: "const requestFunc = isSSL ? node_https.request : hRequest!;"
+  - id: smithhttps1
+    url: https://raw.githubusercontent.com/smithy-lang/smithy-typescript/@smithy/node-http-handler@4.14.2/packages/node-http-handler/src/node-https.ts
+    title: Smithy Node handler 4.14.2 HTTPS import
+    published: null
+    accessed: 2026-12-29
+    quote: import node_https from "node:https";
+  - id: smithmeta1
+    url: https://raw.githubusercontent.com/smithy-lang/smithy-typescript/@smithy/node-http-handler@4.14.2/packages/node-http-handler/package.json
+    title: Smithy Node handler 4.14.2 engine requirement
+    published: null
+    accessed: 2026-12-29
+    quote: |-
+      "engines": {
+          "node": ">=18.0.0"
+        }
+headline_scope: node-https
+scopes:
+  - id: node-https
+    label: Smithy Node HTTPS client
+    operation: tls
+    plane: data
+    applies_when: NodeHttpHandler 4.14.2 sends an HTTPS request with the standard Node.js transport.
+    roles:
+      - client
+    role_coverage: complete
+    role_source_refs:
+      - smith1
+      - smith2
+      - smithhttps1
+      - smithmeta1
+    claims:
+      - role: client
+        capability: key_exchange
+        status: unknown
+        source_refs:
+          - smith1
+          - smith2
+          - smithhttps1
+          - smithmeta1
+        note: The engine minimum does not identify the TLS library, agent settings or peer groups.
+      - role: client
+        capability: signatures
+        status: unknown
+        source_refs:
+          - smith1
+          - smith2
+          - smithhttps1
+          - smithmeta1
+        note: The Node.js HTTPS agent, certificate chain and peer determine TLS authentication.
+    dependency_review:
+      key_exchange: partial
+      signatures: partial
+    requirements:
+      - id: client-exchange
+        role: client
+        capability: key_exchange
+        group: tls
+        target: runtime/nodejs
+        version_constraint: ">=18.0.0"
+        applies_when: NodeHttpHandler 4.14.2 sends an HTTPS request with the standard Node.js transport.
+        feature: Smithy Node HTTPS client
+        source_refs:
+          - smith1
+          - smith2
+          - smithhttps1
+          - smithmeta1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The engine minimum does not identify the TLS library, agent settings or peer groups.
+      - id: client-authentication
+        role: client
+        capability: signatures
+        group: tls
+        target: runtime/nodejs
+        version_constraint: ">=18.0.0"
+        applies_when: NodeHttpHandler 4.14.2 sends an HTTPS request with the standard Node.js transport.
+        feature: Smithy Node HTTPS client
+        source_refs:
+          - smith1
+          - smith2
+          - smithhttps1
+          - smithmeta1
+        selection: selected
+        evaluation:
+          status: unresolved
+          note: The Node.js HTTPS agent, certificate chain and peer determine TLS authentication.
 ---
 
 The Smithy Node HTTP handler uses the Node HTTPS request API for HTTPS.
