@@ -1,3 +1,5 @@
+import type { DirectDependency } from "../../../../../scripts/product"
+import { nonEmpty } from "../../../../../scripts/schema"
 import { compareVersions } from "../version"
 import { dependency, sortedDependencies, type DependencySource } from "./metadata"
 import { matchPackage, record, release, type Release, type ReleaseSource } from "./release"
@@ -20,13 +22,31 @@ function indexRows(name: string, body: string) {
 
 function crateEdges(row: Record<string, unknown>, url: string) {
   if (!Array.isArray(row.deps)) throw new Error("Sparse index is missing dependencies")
-  return sortedDependencies(row.deps.map(record).flatMap((dep) => {
+  const groups = new Map<string, { edge: DirectDependency; runtime: Set<string | null>; build: Set<string | null> }>()
+  for (const dep of row.deps.map(record)) {
     const runtime = dep.kind === null || dep.kind === "normal"
-    if (!runtime && dep.kind !== "build" && dep.kind !== "dev") return []
+    if (!runtime && dep.kind !== "build" && dep.kind !== "dev") continue
+    const selector = dep.target ?? null
+    if (selector !== null && !nonEmpty(selector)) throw new Error("Invalid Cargo target selector")
     const edge = dependency("crates", dep.package ?? dep.name, dep.req, url,
-      !runtime || dep.optional === true || Boolean(dep.target))
-    return [{ ...edge, phase: runtime ? "runtime" : "build" }]
-  }))
+      !runtime || dep.optional === true || selector !== null)
+    const key = JSON.stringify([edge.target, edge.constraint, edge.usage])
+    const group = groups.get(key) ?? { edge, runtime: new Set<string | null>(), build: new Set<string | null>() }
+    group[runtime ? "runtime" : "build"].add(selector)
+    groups.set(key, group)
+  }
+  // Combine phases only when both apply to the same set of compilation targets.
+  // Feature lists do not establish an additional package or version constraint.
+  const edges: DirectDependency[] = []
+  for (const { edge, runtime, build } of groups.values()) {
+    if (runtime.size === build.size && [...runtime].every((selector) => build.has(selector))) {
+      edges.push({ ...edge, phase: "both" })
+    } else {
+      if (runtime.size) edges.push({ ...edge, phase: "runtime" })
+      if (build.size) edges.push({ ...edge, phase: "build" })
+    }
+  }
+  return sortedDependencies(edges)
 }
 
 export const cratesLatest: ReleaseSource = (client, name, withDependencies) => {

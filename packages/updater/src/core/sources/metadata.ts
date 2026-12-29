@@ -35,11 +35,12 @@ export function dependency(
 export function sortedDependencies(edges: DirectDependency[]): DirectDependency[] {
   const unique = new Map<string, DirectDependency>()
   for (const edge of edges) {
-    const key = `${edge.target}\n${edge.constraint}`
-    const previous = unique.get(key)
-    const preferred = previous?.usage === "runtime" ? previous : edge
-    const phase = previous?.phase && edge.phase && previous.phase !== edge.phase ? "both" : preferred.phase
-    unique.set(key, phase ? { ...preferred, phase } : preferred)
+    // A shared version range does not make two observations interchangeable.
+    const key = JSON.stringify([edge.target, edge.constraint, edge.usage, edge.phase,
+      edge.source, edge.basis, edge.relationship, edge.scope])
+    unique.set(key, edge)
   }
-  return [...unique.values()].sort((a, b) => compareText(a.target, b.target) || compareText(a.constraint, b.constraint))
+  return [...unique].sort(([left, a], [right, b]) => compareText(a.target, b.target) ||
+    compareText(a.constraint, b.constraint) || compareText(b.usage, a.usage) || compareText(left, right))
+    .map(([, edge]) => edge)
 }

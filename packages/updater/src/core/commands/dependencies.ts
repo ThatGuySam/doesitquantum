@@ -1,4 +1,4 @@
-import type { DirectDependency } from "../../../../../scripts/product"
+import { dependencyPhase, type DirectDependency } from "../../../../../scripts/product"
 import { calendarDate, type Entry } from "../../../../../scripts/schema"
 import { HttpClient } from "../http"
 import { packageCoordinate } from "../map"
@@ -45,9 +45,20 @@ function refreshDeclarations(previous: DirectDependency[], declared: DirectDepen
   const incoming = Map.groupBy(declared, (edge) => edge.target)
   for (const edge of declared) {
     const candidates = prior.get(edge.target) ?? []
-    const exact = candidates.filter((row) => row.constraint === edge.constraint)
-    // Carry a reviewed role across a changed constraint only for a one-to-one match.
     const next = incoming.get(edge.target) ?? []
+    const variants = next.filter((row) => row.constraint === edge.constraint)
+    let exact = candidates.filter((row) => row.constraint === edge.constraint)
+    // Splitting a declaration must not copy a runtime review onto a build or optional variant.
+    if (variants.length > 1) {
+      const matches = (row: DirectDependency, variant: DirectDependency) =>
+        row.usage === variant.usage && (!variant.phase || dependencyPhase(row) === variant.phase)
+      if (exact.some((row) => (row.scope || row.relationship || (!edge.phase && row.phase)) &&
+        !variants.some((variant) => matches(row, variant)))) {
+        throw new Error(`Conflicting dependency annotations for ${edge.target}`)
+      }
+      exact = exact.filter((row) => matches(row, edge))
+    }
+    // Carry a reviewed role across a changed constraint only for a one-to-one match.
     const review = exact[0] ?? (candidates.length === 1 && next.length === 1 ? candidates[0] : undefined)
     // A phase inferred from a PyPI extra name is weaker than a review of this exact declaration.
     const keepPhase = !edge.phase || (edge.phase === "build" && edge.target.startsWith("pypi/"))
