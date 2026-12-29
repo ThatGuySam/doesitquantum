@@ -1,5 +1,6 @@
 import type { DirectDependency } from "../../../../../scripts/product"
 import { nonEmpty } from "../../../../../scripts/schema"
+import type { HttpClient } from "../http"
 import { compareVersions } from "../version"
 import { dependency, sortedDependencies, type DependencySource } from "./metadata"
 import { matchPackage, record, release, type Release, type ReleaseSource } from "./release"
@@ -47,6 +48,18 @@ function crateEdges(row: Record<string, unknown>, url: string) {
     }
   }
   return sortedDependencies(edges)
+}
+
+// Discovery alone needs the publisher description. A downloads page can
+// lose its row as the ranking changes, even for a previously recorded release.
+export function crateDescription(client: HttpClient, name: string, version: string) {
+  const url = `https://crates.io/api/v1/crates/${encodeURIComponent(name)}/${encodeURIComponent(version)}`
+  return client.get(url, (body) => {
+    const item = record(record(JSON.parse(body)).version)
+    matchPackage("crates", name, item.crate)
+    if (item.num !== version || item.yanked !== false) throw new Error("Expected the selected non-yanked crate release")
+    return nonEmpty(item.description) ? item.description.trim() : undefined
+  })
 }
 
 export const cratesLatest: ReleaseSource = (client, name, withDependencies) => {

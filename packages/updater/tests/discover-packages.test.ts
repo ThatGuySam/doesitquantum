@@ -307,3 +307,43 @@ test("reports a duplicate Go fallback ranking without emitting any ranks", async
   expect(result.complete).toBe(false)
   expect(result.errors).toMatchObject([{ url: fallback, message: "Repeated package in ranking: example.com/demo" }])
 })
+
+test("Rust discovery attributes descriptions to the selected release and keeps ranking evidence separate", async () => {
+  const name = "example-crate"
+  const version = "1.2.3"
+  const metadata = "https://crates.io/api/v1/crates/example-crate/1.2.3"
+  const ranking = "https://crates.io/api/v1/crates?sort=downloads&per_page=100&page=1"
+  const sparse = "https://index.crates.io/ex/am/example-crate"
+  const release = { crate: name, num: version, yanked: false, description: "Release description" }
+  const check = async (details: object) => {
+    const requests: string[] = []
+    const report = await discoverPackages({ catalog: [], date, options: { registry: "crates", count: 1 } }, {
+      now: () => Date.parse(date), wait: async () => {},
+      fetch: async (input) => {
+        requests.push(String(input))
+        if (String(input) === ranking) return Response.json({ crates: [{ name, downloads: 500, description: "Old ranking." }] })
+        if (String(input) === sparse) return Response.json({ name, vers: version, yanked: false, deps: [] })
+        if (String(input) === metadata) return Response.json({ version: details })
+        throw new Error("Unexpected fixture URL")
+      },
+    })
+    expect(requests).toEqual([ranking, sparse, metadata])
+    return report
+  }
+  const report = await check(release)
+  expect(report.errors).toEqual([])
+  const addition = report.changes.find(({ op }) => op === "add-entry")
+  expect(addition).toMatchObject({
+    entry: { description: "Release description.", description_source: metadata, latest_known_version_source: sparse },
+    evidence: [{ url: ranking }, { url: sparse }, { url: metadata }],
+  })
+  const absent = await check({ ...release, description: null })
+  expect(absent.changes.find(({ op }) => op === "add-entry")).toMatchObject({
+    entry: { description: null, description_source: null },
+  })
+  for (const changes of [{ crate: "other" }, { num: "1.1.0" }, { yanked: true }, { yanked: undefined }]) {
+    const bad = await check({ ...release, ...changes })
+    expect(bad.errors).toMatchObject([{ url: metadata }])
+    expect(bad.changes.some(({ op }) => op === "add-entry")).toBe(false)
+  }
+})

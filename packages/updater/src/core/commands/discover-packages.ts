@@ -4,6 +4,7 @@ import { calendarDate, entryProblems } from "../../../../../scripts/schema"
 import { classifyPackage } from "../classify"
 import { HttpClient, sha256 } from "../http"
 import { entryIdentities, isPackageEcosystem, normalizeKey, normalizeName, type PackageEcosystem } from "../map"
+import { crateDescription } from "../sources/crates"
 import { readPackageRanking, type RankedPackage } from "../sources/ecosystems"
 import { registryDependencies, registryLatest } from "../sources/registries"
 import { packageEntry } from "../template"
@@ -69,15 +70,29 @@ export async function discoverPackages(input: RunInput<{ registry: PackageEcosys
       }
     }
     const latestDescription = descriptionSentence(latest.value.description)
-    const description = latestDescription ?? descriptionSentence(row.description)
+    let description = latestDescription ?? descriptionSentence(row.description)
+    let descriptionSource = latestDescription ? latest.evidence.url : row.evidence.url
+    let classificationText = latest.value.description ?? row.description
+    if (ecosystem === "crates") {
+      const publication = await crateDescription(client, row.name, version)
+      if ("error" in publication) {
+        errors.push(publication.error)
+        return null
+      }
+      sources_succeeded++
+      evidence.push(publication.evidence)
+      description = descriptionSentence(publication.value)
+      classificationText = publication.value
+      descriptionSource = publication.evidence.url
+    }
     const upstream_url = upstream ?? row.upstream
     const entry = packageEntry({
       id, name: row.name, ecosystem, date, description,
-      description_source: latestDescription ? latest.evidence.url : description ? row.evidence.url : null,
+      description_source: description ? descriptionSource : null,
       latest_known_version: version, latest_known_version_source: latest.evidence.url,
       ...(upstream_url ? { upstream_url } : {}), ...(dependencies ? { dependencies } : {}),
       ...classifyPackage({
-        name: row.name, description: latest.value.description ?? row.description,
+        name: row.name, description: classificationText,
         keywords: [...row.keywords ?? [], ...keywords ?? []], dependencies, installScript: latest.value.installScript,
       }, applicable),
     })

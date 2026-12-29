@@ -17,6 +17,12 @@ Run `bun run update` from the catalog checkout. The `diq-update` executable expo
 
 The package registries are `npm`, `crates`, `pypi`, `rubygems`, and `go`. Version checks also accept `tool`, `server`, and `runtime` and use their existing citations to select machine endpoints. GitHub checks read Atom first. Set `DIQ_GITHUB_TOKEN` to enable the API fallback. Dependency checks accept `tool` for mapped Homebrew formulae.
 
+Rust discovery reads download rank from crates.io and selects the stable
+release and dependencies from the sparse index. It checks the crate name,
+version and yank status in that release’s crates.io record before citing its
+description. A missing description stays empty. A conflicting release or a
+failed lookup is reported and the affected proposal is withheld.
+
 PyPI dependency checks keep environment markers in the constraint and mark the dependency
 as possible. They classify a requirement as build time when every alternative needs a build,
 development, documentation or test extra. A reviewed phase on an exact declaration takes priority.
