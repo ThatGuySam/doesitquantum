@@ -36,10 +36,10 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: The CapCut version in Apple’s lookup applies to iOS. The Mac version, key exchange and signature algorithms remain unverified.
 last_verified: 2026-12-09
 confidence: unverified
-upstream_url: https://apps.apple.com/us/app/capcut-video-photo-editor/id1500855883
+upstream_url: https://apps.apple.com/us/app/capcut-video-photo-editor/id1500855883?platform=mac
 dependencies:
   - target: tool/network-framework
     constraint: system
@@ -49,4 +49,4 @@ dependencies:
 priority: low
 ---
 
-Mac App Store distribution. The shared Apple ID returned iOS metadata, so the Mac build version requires its own source.
+The CapCut version in Apple’s lookup applies to iOS. The Mac version, key exchange and signature algorithms remain unverified.

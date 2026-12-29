@@ -36,11 +36,11 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Spotify’s Android SDK documents playback control through the Spotify app. That integration leaves the app’s own key exchange and signature algorithms unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://play.google.com/store/apps/details?id=com.spotify.music&hl=en_US&gl=US
 priority: low
 ---
 
-Not reviewed yet.
+Spotify’s Android SDK documents playback control through the Spotify app. That integration leaves the app’s own key exchange and signature algorithms unverified.

@@ -36,10 +36,10 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Microsoft To Do 2.183 lists macOS 13.0 as its minimum. The Mac listing leaves the app’s TLS provider and signature algorithms unverified.
 last_verified: 2026-12-09
 confidence: unverified
-upstream_url: https://apps.apple.com/us/app/microsoft-to-do/id1274495053
+upstream_url: https://apps.apple.com/us/app/microsoft-to-do/id1274495053?platform=mac
 dependencies:
   - target: tool/network-framework
     constraint: system
@@ -49,4 +49,4 @@ dependencies:
 priority: high
 ---
 
-Not reviewed yet.
+Microsoft To Do 2.183 lists macOS 13.0 as its minimum. The Mac listing leaves the app’s TLS provider and signature algorithms unverified.

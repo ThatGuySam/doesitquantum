@@ -36,7 +36,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Google identifies the public Android code as a fork of the proprietary Play Store app. The shipped app’s key exchange and signature algorithms remain unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&hl=en_US&gl=US
@@ -52,4 +52,4 @@ dependencies:
     scope: Android platform JSSE provider. The app's selected transport is unverified.
 ---
 
-Not reviewed yet.
+Google identifies the public Android code as a fork of the proprietary Play Store app. The shipped app’s key exchange and signature algorithms remain unverified.

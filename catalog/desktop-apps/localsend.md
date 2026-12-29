@@ -44,10 +44,10 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: LocalSend’s Mac, Windows and Linux builds share this entry. The iOS lookup leaves desktop versions, key exchange and signatures unverified.
 last_verified: 2026-12-09
 confidence: unverified
-upstream_url: https://apps.apple.com/us/app/localsend/id1661733229
+upstream_url: https://apps.apple.com/us/app/localsend/id1661733229?platform=mac
 dependencies:
   - target: tool/network-framework
     constraint: system
@@ -57,4 +57,4 @@ dependencies:
 priority: high
 ---
 
-Mac App Store distribution. The shared Apple ID returned iOS metadata, so the Mac build version requires its own source.
+LocalSend’s Mac, Windows and Linux builds share this entry. The iOS lookup leaves desktop versions, key exchange and signatures unverified.

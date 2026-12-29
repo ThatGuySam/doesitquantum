@@ -40,11 +40,13 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Spotify’s recorded version 1.313.2972.0 is the Windows package. Key exchange and signatures remain unverified on both Windows and Mac.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9NCBCSZSJRSB?hl=en-US&gl=US
 priority: low
 ---
 
-Spotify Engineering describes the Windows and Mac CEF desktop app and the UI they share. The Linux build stays outside this proposal.
+Spotify’s recorded version 1.313.2972.0 is the Windows package. Key exchange and signatures remain unverified on both Windows and Mac.
+
+[Spotify Engineering](https://engineering.atspotify.com/2021/04/building-the-future-of-our-desktop-apps) describes the interface shared by its Windows and Mac apps. The Linux distribution is outside this entry.

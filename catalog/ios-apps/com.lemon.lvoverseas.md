@@ -36,7 +36,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Apple reports CapCut 20.5.0 for iOS under the same ID as its Mac listing. The iOS app’s key exchange and signatures remain unverified.
 last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://apps.apple.com/us/app/capcut-video-photo-editor/id1500855883
@@ -49,4 +49,4 @@ dependencies:
 priority: low
 ---
 
-Not reviewed yet.
+Apple reports CapCut 20.5.0 for iOS under the same ID as its Mac listing. The iOS app’s key exchange and signatures remain unverified.

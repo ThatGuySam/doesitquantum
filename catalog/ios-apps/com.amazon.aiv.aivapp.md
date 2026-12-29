@@ -36,7 +36,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: The shared Prime Video listing reports version 10.160.1 for iOS. Its key exchange and signature support on iOS remain unknown.
 last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://apps.apple.com/us/app/amazon-prime-video/id545519333
@@ -49,4 +49,4 @@ dependencies:
 priority: low
 ---
 
-Not reviewed yet.
+The shared Prime Video listing reports version 10.160.1 for iOS. Its key exchange and signature support on iOS remain unknown.

@@ -36,10 +36,10 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Apple lists macOS 10.15 as the minimum for HP Easy Scan 2.0.0. The app’s use of system TLS and its signature support remain unverified.
 last_verified: 2026-12-09
 confidence: unverified
-upstream_url: https://apps.apple.com/us/app/hp-easy-scan/id967004861
+upstream_url: https://apps.apple.com/us/app/hp-easy-scan/id967004861?platform=mac
 dependencies:
   - target: tool/network-framework
     constraint: system
@@ -49,4 +49,4 @@ dependencies:
 priority: high
 ---
 
-Not reviewed yet.
+Apple lists macOS 10.15 as the minimum for HP Easy Scan 2.0.0. The app’s use of system TLS and its signature support remain unverified.

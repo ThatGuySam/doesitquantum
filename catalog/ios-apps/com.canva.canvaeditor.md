@@ -36,7 +36,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Canva’s iOS and Mac listings share an Apple ID. Version 4.239.0 applies to iOS, where key exchange and signature support remain unverified.
 last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://apps.apple.com/us/app/canva-ai-video-photo-editor/id897446215
@@ -49,4 +49,4 @@ dependencies:
 priority: high
 ---
 
-Not reviewed yet.
+Canva’s iOS and Mac listings share an Apple ID. Version 4.239.0 applies to iOS, where key exchange and signature support remain unverified.

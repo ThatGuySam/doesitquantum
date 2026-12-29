@@ -36,10 +36,10 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Apple returned Kindle’s iOS record for the Mac listing. The Mac version, key exchange and signature support remain unverified.
 last_verified: 2026-12-09
 confidence: unverified
-upstream_url: https://apps.apple.com/us/app/amazon-kindle-reading-app/id302584613
+upstream_url: https://apps.apple.com/us/app/amazon-kindle-reading-app/id302584613?platform=mac
 dependencies:
   - target: tool/network-framework
     constraint: system
@@ -49,4 +49,4 @@ dependencies:
 priority: low
 ---
 
-Mac App Store distribution. The shared Apple ID returned iOS metadata, so the Mac build version requires its own source.
+Apple returned Kindle’s iOS record for the Mac listing. The Mac version, key exchange and signature support remain unverified.

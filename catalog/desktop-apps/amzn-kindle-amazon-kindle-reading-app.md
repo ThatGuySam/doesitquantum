@@ -36,11 +36,11 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Kindle 1.2.4426.0 is the Windows Store package. Its key exchange and signature algorithms remain unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9P8JQ0JJSTLL?hl=en-US&gl=US
 priority: low
 ---
 
-Not reviewed yet.
+Kindle 1.2.4426.0 is the Windows Store package. Its key exchange and signature algorithms remain unverified.

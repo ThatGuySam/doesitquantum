@@ -36,10 +36,10 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Apple lists macOS 10.13 as the minimum for WPS Office 12.1.29697. The Mac build’s key exchange and signature support remain unverified.
 last_verified: 2026-12-09
 confidence: unverified
-upstream_url: https://apps.apple.com/us/app/wps-office-ai-doc-pdf-sheet/id1468073139
+upstream_url: https://apps.apple.com/us/app/wps-office-ai-doc-pdf-sheet/id1468073139?platform=mac
 dependencies:
   - target: tool/network-framework
     constraint: system
@@ -49,4 +49,4 @@ dependencies:
 priority: high
 ---
 
-Not reviewed yet.
+Apple lists macOS 10.13 as the minimum for WPS Office 12.1.29697. The Mac build’s key exchange and signature support remain unverified.

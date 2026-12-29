@@ -36,7 +36,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: WinDbg can download symbols from a configured server. For HTTPS requests, its use of Schannel and its key exchange and signature algorithms remain unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9PGJGD53TN86?hl=en-US&gl=US
@@ -50,4 +50,4 @@ dependencies:
     source: https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/using-a-symbol-server
 ---
 
-Not reviewed yet.
+WinDbg can download symbols from a configured server. For HTTPS requests, its use of Schannel and its key exchange and signature algorithms remain unverified.

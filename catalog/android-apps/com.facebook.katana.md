@@ -36,11 +36,11 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Meta’s Android SDK offers both native and web sharing dialogs. Those choices leave the Facebook app’s own key exchange and signature support unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://play.google.com/store/apps/details?id=com.facebook.katana&hl=en_US&gl=US
 priority: low
 ---
 
-Not reviewed yet.
+Meta’s Android SDK offers both native and web sharing dialogs. Those choices leave the Facebook app’s own key exchange and signature support unverified.

@@ -36,10 +36,10 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Speedtest 1.30 lists macOS 12.0 as its minimum. Its key exchange and signature algorithms on Mac remain unknown.
 last_verified: 2026-12-09
 confidence: unverified
-upstream_url: https://apps.apple.com/us/app/speedtest-by-ookla/id1153157709
+upstream_url: https://apps.apple.com/us/app/speedtest-by-ookla/id1153157709?platform=mac
 dependencies:
   - target: tool/network-framework
     constraint: system
@@ -49,4 +49,4 @@ dependencies:
 priority: high
 ---
 
-Not reviewed yet.
+Speedtest 1.30 lists macOS 12.0 as its minimum. Its key exchange and signature algorithms on Mac remain unknown.
