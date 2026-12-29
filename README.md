@@ -21,6 +21,8 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2026-12-29 | [dnspython](catalog/pypi/dnspython.md) | Key exchange | ❓ → 🔶 | dnspython can use hybrid key exchange for DNS over TLS with a configured Python SSL context. The op… |
+| 2026-12-29 | [oauthlib](catalog/pypi/oauthlib.md) | Key exchange | ❓ → ➖ | OAuthLib returns request components to the HTTP client, which handles TLS. Its OAuth 1 RSA signing … |
 | 2026-12-28 | [asyncssh](catalog/pypi/asyncssh.md) | Key exchange | 🔶 → ✅ | AsyncSSH 2.24.0 and later offer hybrid ML-KEM by default with standard PyCA wheels. A compatible SS… |
 | 2026-12-28 | [Cloudflare Tunnel &#40;cloudflared&#41;](catalog/cloud/cloudflare/cloudflare-tunnel.md) | Signatures | ❌ → 🔶 | Cloudflared 2026.12.2 adds beta ML-DSA-44 endpoint authentication with --pq on each replica. Trust … |
 | 2026-12-28 | [golang.org/x/mod](catalog/go/golang.org/x/mod.md) | Signatures | ➖ → 🔶 | The sumdb/note package supports ML-DSA-44 checkpoint cosignatures with explicitly configured keys o… |
@@ -34,8 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-12 | [GNU Wget](catalog/tool/wget.md) | Signatures | ❓ → 🔶 | Signatures: unknown to pq-opt-in. Wget can authenticate an ML-DSA TLS endpoint with its OpenSSL 3.5… |
 | 2026-12-12 | [GNU Wget](catalog/tool/wget.md) | Key exchange | ❓ → 🔶 | Key exchange: unknown to pq-opt-in. GNU Wget 1.25.0 can be built with OpenSSL 3.5 or newer by selec… |
 | 2026-12-12 | [Tectia SSH Client &#40;Quantum Safe Edition&#41;](catalog/tool/tectia-quantum-safe-client.md) | Signatures | ❓ → ❌ | Signatures: unknown to not-pq. The Tectia Client 7.0 manual lists RSA, DSA, ECDSA and Ed25519 for s… |
-| 2026-12-12 | [Mbed TLS](catalog/tool/mbedtls.md) | Key exchange | ❓ → ❌ | Key exchange: unknown to not-pq. The tagged Mbed TLS 4.3.0 TLS implementation builds its default gr… |
-| 2026-12-12 | [LibreSSL](catalog/tool/libressl.md) | Signatures | ❓ → ❌ | Signatures: unknown to not-pq. LibreSSL portable 4.4.1’s TLS signature implementation lists RSA and… |
 
 <!-- END GENERATED: recent -->
 
@@ -126,7 +126,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [execnet](catalog/pypi/execnet.md) | ❓ | ❓ | ❓ | Creates gateways to remote Python interpreters over sockets… |
 | [google-auth](catalog/pypi/google-auth.md) | ❌ | ➖ | ❌ | Google Auth signs service-account JWTs with classical algor… |
 | [distlib](catalog/pypi/distlib.md) | 🟠 | 🟠 | ❓ | The package queries package indexes and can upload distribu… |
-| [dnspython](catalog/pypi/dnspython.md) | ❓ | ❓ | 🔶 | The package makes DNS queries over UDP, TCP, TLS, HTTPS and… |
+| [dnspython](catalog/pypi/dnspython.md) | 🔶 | 🔶 | 🔶 | dnspython can use hybrid key exchange for DNS over TLS with… |
 | [rustls-webpki](catalog/crates/rustls-webpki.md) | 🔶 | ➖ | 🔶 | Enable the aws-lc-rs feature for ML-DSA certificate signatu… |
 | [github.com/go-sql-driver/mysql](catalog/go/github.com/go-sql-driver/mysql.md) | ❌ | ❌ | ❓ | The driver uses RSA-OAEP for RSA password wrapping. Go hand… |
 | [ring](catalog/crates/ring.md) | ❌ | ❌ | ❌ | The ring crate supports X25519 and ECDH on P-256 or P-384 f… |
@@ -156,7 +156,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [net-ssh](catalog/rubygems/net-ssh.md) | ❌ | ❌ | ❌ | Net::SSH 8.2.0 lists classical algorithms for SSH key excha… |
 | [hf-xet](catalog/pypi/hf-xet.md) | ❓ | ❓ | ❓ | The package uploads and downloads data from Hugging Face Xe… |
 | [github.com/dgrijalva/jwt-go](catalog/go/github.com/dgrijalva/jwt-go.md) | ❌ | ➖ | ❌ | The archived dgrijalva/jwt-go implementation bundles classi… |
-| [oauthlib](catalog/pypi/oauthlib.md) | ❓ | ❓ | 🟠 | The library implements OAuth protocol logic and request sig… |
+| [oauthlib](catalog/pypi/oauthlib.md) | ❌ | ➖ | ❌ | OAuthLib returns request components to the HTTP client, whi… |
 | [webrick](catalog/rubygems/webrick.md) | ❓ | ❓ | ❓ | The web server listens for HTTP and HTTPS requests and can … |
 | [Network.framework / URLSession](catalog/tool/network-framework.md) | ✅ | ✅ | ❓ | Apple’s Network framework offers hybrid ML-KEM by default f… |
 | [scikit-learn](catalog/pypi/scikit-learn.md) | ❓ | ❓ | ❓ | The dataset utilities can download data over HTTPS. |
@@ -475,7 +475,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [thiserror](catalog/crates/thiserror.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [github.com/davecgh/go-spew](catalog/go/github.com/davecgh/go-spew.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [base64 &#40;Rust crate&#41;](catalog/crates/base64.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [dnspython](catalog/pypi/dnspython.md) | ❓ | ❓ | 🔶 | The package makes DNS queries over UDP, TCP, TLS, HTTPS and… |
+| [dnspython](catalog/pypi/dnspython.md) | 🔶 | 🔶 | 🔶 | dnspython can use hybrid key exchange for DNS over TLS with… |
 | [click](catalog/pypi/click.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [concurrent-ruby](catalog/rubygems/concurrent-ruby.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [i18n](catalog/rubygems/i18n.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
