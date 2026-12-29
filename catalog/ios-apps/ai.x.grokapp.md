@@ -42,7 +42,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
+summary: iOS 26 offers X25519MLKEM768 through system TLS. Whether Grok uses those defaults for outbound connections remains unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.apple.com/us/app/grok/id6670324846
@@ -55,4 +55,4 @@ dependencies:
 priority: high
 ---
 
-First-party sources checked 2026-12-10.
+iOS 26 offers X25519MLKEM768 through system TLS. Whether Grok uses those defaults for outbound connections remains unverified.

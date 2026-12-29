@@ -42,7 +42,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
+summary: macOS 26 can offer hybrid key exchange for system TLS. The TLS provider and VPN tunnel protocol used by VPN Proxy Maste remain unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.apple.com/us/app/vpn-proxy-maste-unlimited-vpn/id1475620342
@@ -55,4 +55,4 @@ dependencies:
 priority: high
 ---
 
-First-party sources checked 2026-12-10.
+macOS 26 can offer hybrid key exchange for system TLS. The TLS provider and VPN tunnel protocol used by VPN Proxy Maste remain unverified.

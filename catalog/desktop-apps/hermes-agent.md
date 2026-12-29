@@ -36,7 +36,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: The Hermes Agent desktop manifest lists Electron. The TLS provider and key exchange used for individual requests remain unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9PMXK8CZC7KR?hl=en-US&gl=US
@@ -50,4 +50,4 @@ dependencies:
     basis: declared
 ---
 
-Not reviewed yet.
+The Hermes Agent desktop manifest lists Electron. The TLS provider and key exchange used for individual requests remain unverified.

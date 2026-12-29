@@ -36,7 +36,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
+summary: Quick Share can create a link that the recipient opens in a browser. Browser TLS applies to that download. The app’s own key exchange remains unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9PCTGDFXVZLJ?hl=en-US&gl=US
@@ -53,7 +53,7 @@ scopes:
     label: Existing catalog assessment
     operation: tls
     plane: data
-    applies_when: First-party sources checked 2026-12-10.
+    applies_when: The Windows Quick Share app makes HTTPS requests. The recipient’s browser handles shared links separately.
     roles:
       - client
     role_coverage: partial
@@ -119,4 +119,4 @@ scopes:
 headline_scope: catalog-assessment
 ---
 
-First-party sources checked 2026-12-10.
+Quick Share can create a link that the recipient opens in a browser. Browser TLS applies to that download. The app’s own key exchange remains unverified.

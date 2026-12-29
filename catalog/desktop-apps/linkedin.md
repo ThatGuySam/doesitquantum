@@ -36,7 +36,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
+summary: LinkedIn for Windows can redirect sign-in to a browser. The browser handles TLS for that page. The app’s own key exchange remains unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9WZDNCRFJ4Q7?hl=en-US&gl=US
@@ -53,7 +53,7 @@ scopes:
     label: Existing catalog assessment
     operation: tls
     plane: data
-    applies_when: First-party sources checked 2026-12-10.
+    applies_when: The LinkedIn Windows app makes its own HTTPS requests. Browser sign-in is assessed separately.
     roles:
       - client
     role_coverage: partial
@@ -119,4 +119,4 @@ scopes:
 headline_scope: catalog-assessment
 ---
 
-First-party sources checked 2026-12-10.
+LinkedIn for Windows can redirect sign-in to a browser. The browser handles TLS for that page. The app’s own key exchange remains unverified.

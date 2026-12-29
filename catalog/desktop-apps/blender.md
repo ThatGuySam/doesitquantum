@@ -44,7 +44,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: Blender uses its Python downloader to fetch remote extensions. The default TLS key exchange for those downloads remains unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9PP3C07GTVRH?hl=en-US&gl=US
@@ -61,7 +61,7 @@ scopes:
     label: Existing catalog assessment
     operation: tls
     plane: data
-    applies_when: Not reviewed yet.
+    applies_when: Blender connects to a remote extension repository over HTTPS.
     roles:
       - client
     role_coverage: partial
@@ -125,5 +125,7 @@ scopes:
           note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 headline_scope: catalog-assessment
 ---
+
+Blender uses its Python downloader to fetch remote extensions. The default TLS key exchange for those downloads remains unverified.
 
 The Blender project publishes one source tree and a Buildbot process for the Windows Store MSIX. Blender distributes macOS builds directly and publishes the Linux Snap.

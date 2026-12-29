@@ -44,7 +44,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: The reviewed TradingView Mac package includes Node.js and BoringSSL. Which library handles each connection and which TLS groups it offers remain unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://www.tradingview.com/desktop/
@@ -62,4 +62,4 @@ dependencies:
     usage: possible
 ---
 
-Not reviewed yet.
+The reviewed TradingView Mac package includes Node.js and BoringSSL. Which library handles each connection and which TLS groups it offers remain unverified.

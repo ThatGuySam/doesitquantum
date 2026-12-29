@@ -36,7 +36,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: The reviewed Todoist Mac package includes Node.js and BoringSSL. Which library handles each connection and which TLS groups it offers remain unverified.
 last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://apps.apple.com/us/app/todoist-to-do-list-calendar/id585829637
@@ -59,4 +59,4 @@ dependencies:
 priority: high
 ---
 
-Not reviewed yet.
+The reviewed Todoist Mac package includes Node.js and BoringSSL. Which library handles each connection and which TLS groups it offers remain unverified.

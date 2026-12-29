@@ -48,7 +48,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
+summary: The new Outlook for Windows uses WebView2 for its web client. The default TLS key exchange for those requests remains unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9NRX63209R7B?hl=en-US&gl=US
@@ -65,7 +65,7 @@ scopes:
     label: Existing catalog assessment
     operation: tls
     plane: data
-    applies_when: First-party sources checked 2026-12-10.
+    applies_when: Outlook for Windows connects to services over HTTPS. The embedded WebView2 client has a separate assessment.
     roles:
       - client
     role_coverage: partial
@@ -131,4 +131,4 @@ scopes:
 headline_scope: catalog-assessment
 ---
 
-First-party sources checked 2026-12-10.
+The new Outlook for Windows uses WebView2 for its web client. The default TLS key exchange for those requests remains unverified.

@@ -36,7 +36,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: The reviewed Scratch 3 Mac package includes Node.js and BoringSSL. Which library handles each connection and which TLS groups it offers remain unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9PFGJ25JL6X3?hl=en-US&gl=US
@@ -54,4 +54,4 @@ dependencies:
     usage: possible
 ---
 
-Not reviewed yet.
+The reviewed Scratch 3 Mac package includes Node.js and BoringSSL. Which library handles each connection and which TLS groups it offers remain unverified.

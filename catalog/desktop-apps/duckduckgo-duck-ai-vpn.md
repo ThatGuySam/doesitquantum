@@ -54,7 +54,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: DuckDuckGo documents WireGuard for its VPN. The Windows VPN assessment infers classical Curve25519 key exchange from the standard WireGuard protocol.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9N74NHXCH1N6?hl=en-US&gl=US
@@ -68,4 +68,4 @@ dependencies:
     source: https://duckduckgo.com/duckduckgo-help-pages/privacy-pro/vpn/protocols
 ---
 
-Not reviewed yet.
+DuckDuckGo documents WireGuard for its VPN. The Windows VPN assessment infers classical Curve25519 key exchange from the standard WireGuard protocol.

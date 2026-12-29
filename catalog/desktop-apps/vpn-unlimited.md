@@ -36,7 +36,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: VPN Unlimited documents an optional WireGuard configuration on Windows. The default tunnel protocol and key exchange remain unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9NRQBLR605RG?hl=en-US&gl=US
@@ -50,4 +50,4 @@ dependencies:
     source: https://www.vpnunlimited.com/help/manuals/wireguard/windows
 ---
 
-Not reviewed yet.
+VPN Unlimited documents an optional WireGuard configuration on Windows. The default tunnel protocol and key exchange remain unverified.

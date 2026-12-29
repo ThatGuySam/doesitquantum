@@ -48,7 +48,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
+summary: Google describes post-quantum protection for traffic in transit. The default TLS key exchange used by Google Drive on iOS remains unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.apple.com/us/app/google-drive/id507874739
@@ -61,4 +61,4 @@ dependencies:
 priority: high
 ---
 
-First-party sources checked 2026-12-10.
+Google describes post-quantum protection for traffic in transit. The default TLS key exchange used by Google Drive on iOS remains unverified.

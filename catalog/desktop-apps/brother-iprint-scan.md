@@ -46,7 +46,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
+summary: macOS 26 can offer hybrid key exchange for system TLS. The default TLS settings for Brother iPrint&Scan on macOS and Windows remain unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://support.brother.com/g/b/faqend.aspx?c=us&faqid=faq00100479_000&lang=en&prod=mfcl2750dw_us_eu_as
@@ -59,4 +59,4 @@ dependencies:
 priority: high
 ---
 
-First-party sources checked 2026-12-10.
+macOS 26 can offer hybrid key exchange for system TLS. The default TLS settings for Brother iPrint&Scan on macOS and Windows remain unverified.

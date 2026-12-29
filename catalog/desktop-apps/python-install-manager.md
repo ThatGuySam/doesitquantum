@@ -36,7 +36,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
+summary: Python Install Manager can switch from BITS to WinHTTP for downloads. Its default TLS key exchange remains unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9NQ7512CXL7T?hl=en-US&gl=US
@@ -53,7 +53,7 @@ scopes:
     label: Existing catalog assessment
     operation: tls
     plane: data
-    applies_when: First-party sources checked 2026-12-10.
+    applies_when: Python Install Manager downloads packages over HTTPS. The WinHTTP fallback has a separate assessment.
     roles:
       - client
     role_coverage: partial
@@ -119,4 +119,4 @@ scopes:
 headline_scope: catalog-assessment
 ---
 
-First-party sources checked 2026-12-10.
+Python Install Manager can switch from BITS to WinHTTP for downloads. Its default TLS key exchange remains unverified.

@@ -36,7 +36,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: The reviewed Surfshark Mac package includes Cloudflare CIRCL. The key exchange used for VPN tunnels remains unverified.
 last_verified: 2026-12-09
 confidence: unverified
 upstream_url: https://apps.apple.com/us/app/surfshark-vpn-stable-fast/id1437809329
@@ -84,4 +84,4 @@ dependencies:
 priority: high
 ---
 
-Not reviewed yet.
+The reviewed Surfshark Mac package includes Cloudflare CIRCL. The key exchange used for VPN tunnels remains unverified.

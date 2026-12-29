@@ -36,7 +36,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Not reviewed yet.
+summary: The v2rayN HTTP helper uses .NET HttpClient for requests including downloads. Its TLS key exchange remains unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9PG6VWGV9454?hl=en-US&gl=US
@@ -53,7 +53,7 @@ scopes:
     label: Existing catalog assessment
     operation: tls
     plane: data
-    applies_when: Not reviewed yet.
+    applies_when: The v2rayN desktop client makes outbound HTTPS requests.
     roles:
       - client
     role_coverage: partial
@@ -118,4 +118,4 @@ scopes:
 headline_scope: catalog-assessment
 ---
 
-Not reviewed yet.
+The v2rayN HTTP helper uses .NET HttpClient for requests including downloads. Its TLS key exchange remains unverified.

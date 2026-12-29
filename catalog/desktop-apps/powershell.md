@@ -76,7 +76,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
+summary: PowerShell 7.6.0 uses .NET HttpClient for web requests. The default TLS key exchange remains unverified across operating systems.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9MZ1SNWT0N5D?hl=en-US&gl=US
@@ -93,7 +93,7 @@ scopes:
     label: Existing catalog assessment
     operation: tls
     plane: data
-    applies_when: First-party sources checked 2026-12-10.
+    applies_when: PowerShell makes outbound HTTPS requests on Windows, macOS or Linux.
     roles:
       - client
     role_coverage: partial
@@ -158,5 +158,7 @@ scopes:
           note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 headline_scope: catalog-assessment
 ---
+
+PowerShell 7.6.0 uses .NET HttpClient for web requests. The default TLS key exchange remains unverified across operating systems.
 
 Microsoft publishes one PowerShell source tree and documents its Windows Store, macOS package and Ubuntu builds.

@@ -48,7 +48,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
+summary: Microsoft’s post-quantum roadmap leaves the default key exchange for Power BI Desktop unverified. Individual data connectors can use different transports.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9NTXR16HNW1T?hl=en-US&gl=US
@@ -62,4 +62,4 @@ dependencies:
     source: https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-power-bi-security
 ---
 
-First-party sources checked 2026-12-10.
+Microsoft’s post-quantum roadmap leaves the default key exchange for Power BI Desktop unverified. Individual data connectors can use different transports.

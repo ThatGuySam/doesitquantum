@@ -67,7 +67,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
+summary: Microsoft Authenticator would offer classical key exchange if it used Android 17’s default Conscrypt TLS groups. The app’s actual TLS provider is unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://play.google.com/store/apps/details?id=com.azure.authenticator&hl=en_US&gl=US
@@ -83,4 +83,4 @@ dependencies:
     scope: Android platform JSSE provider. The app's selected transport is unverified.
 ---
 
-First-party sources checked 2026-12-10.
+Microsoft Authenticator would offer classical key exchange if it used Android 17’s default Conscrypt TLS groups. The app’s actual TLS provider is unverified.

@@ -90,15 +90,15 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Trump Accounts for Android](catalog/android-apps/gov.trumpaccounts.goldeneagle.md) | ❌ | ❌ | ❓ | Inferred from Android Conscrypt |
 | [Telegram Messenger](catalog/ios-apps/ph.telegra.telegraph.md) | ❌ | ❌ | ❓ | Telegram documents classical Diffie–Hellman for MTProto cli… |
 | [WhatsApp &#40;Android&#41;](catalog/android-apps/com.whatsapp.md) | ❌ | ❌ | ❌ | WhatsApp’s October 2026 specification uses Curve25519 for c… |
-| [Trump Accounts for iOS](catalog/ios-apps/gov.trumpaccounts.release.goldeneagle.md) | ❓ | 🟠 | ❓ | First-party sources checked 2026-12-10. |
+| [Trump Accounts for iOS](catalog/ios-apps/gov.trumpaccounts.release.goldeneagle.md) | ❓ | 🟠 | ❓ | Apple documents hybrid key exchange for system TLS on iOS 2… |
 | [مبادرة وطن](catalog/android-apps/iq.gov.ur.mubadarat.md) | ❌ | ❌ | ❓ | Inferred from Android Conscrypt |
 | [Windows Scan](catalog/desktop-apps/windows-scan.md) | ❓ | ❓ | ❓ | First-party sources checked 2026-12-10. |
 | [Claude for iOS](catalog/ios-apps/com.anthropic.claude.md) | 🟠 | 🟠 | ❓ | Anthropic and OpenAI announced an accelerated systems migra… |
 | [Apple Devices](catalog/desktop-apps/apple-devices.md) | ❓ | ❓ | ❓ | First-party sources checked 2026-12-10. |
-| [Shop for iOS](catalog/ios-apps/com.jadedlabs.arrive.md) | 🟠 | 🟠 | ❓ | First-party sources checked 2026-12-10. |
+| [Shop for iOS](catalog/ios-apps/com.jadedlabs.arrive.md) | 🟠 | 🟠 | ❓ | iOS 26 offers X25519MLKEM768 through system TLS. Whether Sh… |
 | [HP](catalog/desktop-apps/hp.md) | ❓ | ❓ | ❓ | First-party sources checked 2026-12-10. |
-| [Google Gemini for iOS](catalog/ios-apps/com.google.gemini.md) | 🟠 | 🟠 | ❓ | First-party sources checked 2026-12-10. |
-| [Health100 for iOS](catalog/ios-apps/com.health100.h100.app.md) | 🟠 | 🟠 | ❓ | First-party sources checked 2026-12-10. |
+| [Google Gemini for iOS](catalog/ios-apps/com.google.gemini.md) | 🟠 | 🟠 | ❓ | Google describes post-quantum protection for traffic in tra… |
+| [Health100 for iOS](catalog/ios-apps/com.health100.h100.app.md) | 🟠 | 🟠 | ❓ | iOS 26 offers X25519MLKEM768 through system TLS. Whether He… |
 
 <!-- END GENERATED: apps -->
 

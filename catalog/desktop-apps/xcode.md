@@ -42,7 +42,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
+summary: macOS 26 offers X25519MLKEM768 through system TLS. Whether Xcode uses those defaults for outbound connections remains unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.apple.com/us/app/xcode/id497799835
@@ -55,4 +55,4 @@ dependencies:
 priority: high
 ---
 
-First-party sources checked 2026-12-10.
+macOS 26 offers X25519MLKEM768 through system TLS. Whether Xcode uses those defaults for outbound connections remains unverified.

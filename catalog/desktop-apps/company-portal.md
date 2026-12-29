@@ -48,7 +48,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
+summary: Microsoft describes a company-wide migration to post-quantum cryptography. The default key exchange for Company Portal enrollment on Windows remains unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9WZDNCRFJ3PZ?hl=en-US&gl=US
@@ -62,4 +62,4 @@ dependencies:
     source: https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=9WZDNCRFJ3PZ&market=US&languages=en-us
 ---
 
-First-party sources checked 2026-12-10.
+Microsoft describes a company-wide migration to post-quantum cryptography. The default key exchange for Company Portal enrollment on Windows remains unverified.

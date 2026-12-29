@@ -48,7 +48,7 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: First-party sources checked 2026-12-10.
+summary: Microsoft’s post-quantum roadmap leaves the default key exchange for Windows App remote sessions on Windows unverified.
 last_verified: 2026-12-10
 confidence: unverified
 upstream_url: https://apps.microsoft.com/detail/9N1F85V9T8BN?hl=en-US&gl=US
@@ -62,4 +62,4 @@ dependencies:
     source: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-rdpbcgr/592a0337-dc91-4de3-a901-e1829665291d
 ---
 
-First-party sources checked 2026-12-10.
+Microsoft’s post-quantum roadmap leaves the default key exchange for Windows App remote sessions on Windows unverified.
