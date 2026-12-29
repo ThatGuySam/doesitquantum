@@ -10,7 +10,7 @@ import { compareText } from "./core/types"
 const help = `bun --no-install packages/updater/src/citation-audit.ts --catalog ROOT --snapshots FILE [--url HTTPS_URL]... [--fail-on-drift]
 
 ROOT contains catalog/. Use - for a JSONL stream on stdin. Supply one snapshot
-per URL with url, body (text or public HTML), optional content_type, status
+per URL with url, body (text, JSON or public HTML), optional content_type, status
 (HTTP code or null for unreachable), and optional retrieved_at (UTC date or
 timestamp). A status can be supplied without a body. Use truncated: true for
 incomplete excerpts. These may report a text match but remain inconclusive.
@@ -30,7 +30,7 @@ type Kind = typeof kinds[number]
 type Ref = [key: string, path: string]
 type Citation = { url: string; quote: string | null; quote_sha256: string | null; refs: Ref[]; accessed?: string }
 type Check = { url: string; http_status: number | null; retrieved_at: string | null; sha256: string | null }
-type Result = { kind: Kind; match?: "exact" | "normalized" | "html-exact" | "html-normalized"; reason?: string }
+type Result = { kind: Kind; match?: "exact" | "normalized" | "html-exact" | "html-normalized" | "json-exact" | "json-normalized"; reason?: string }
 class InputError extends Error {}
 
 function sha256(value: string) {
@@ -183,6 +183,33 @@ function normalize(text: string) {
   return text.normalize("NFC").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim()
 }
 
+// Search one decoded value at a time. Joining fields could manufacture a quote.
+// An embedded page in a registry description must not hide other JSON fields.
+function jsonStrings(data: unknown) {
+  const pending = [data]
+  const values: string[] = []
+  while (pending.length) {
+    const item = pending.pop()
+    if (typeof item === "string") {
+      if (item && !hiddenMarkup.test(item)) values.push(item)
+    } else if (isRecord(item) || Array.isArray(item)) {
+      for (const value of Object.values(item)) pending.push(value)
+    }
+  }
+  return values
+}
+
+const hiddenMarkup = /<!--|<(?:script|style|template|noscript|title)\b|<[^<>]*\s(?:hidden|aria-hidden)\b/i
+const pageMarkup = /<!doctype html|<(?:html|head|body)\b/i
+
+function literalSource(url: string, type: string | undefined, body: string) {
+  // A raw code file may document HTML or include templates partway through a file.
+  const { hostname, pathname } = new URL(url)
+  return type === "text/plain" && hostname === "raw.githubusercontent.com" &&
+    /\.(?:go|ya?ml|rs|toml|py|js|ts|c|cc|cpp|h|java|kt|rb|swift)$/i.test(pathname) &&
+    !/^\s*</.test(body)
+}
+
 function inspect({ url, body, type, status, retrieved, truncated }: ReturnType<typeof snapshot>): (group: Citation) => Result {
   if (status === null || status < 200 || status >= 300) return () => ({ kind: "source-unreachable" })
   if (status !== 200 || !body?.trim()) return () => ({ kind: "could-not-check", reason: "incomplete" })
@@ -190,29 +217,32 @@ function inspect({ url, body, type, status, retrieved, truncated }: ReturnType<t
     (type && !["text/html", "application/xhtml+xml", "text/plain", "text/markdown", "application/json"].includes(type))) {
     return () => ({ kind: "could-not-check", reason: "unsupported-format" })
   }
+  let values: string[] | undefined
   if (type === "application/json") {
-    try { JSON.parse(body) } catch { return () => ({ kind: "could-not-check", reason: "invalid-json" }) }
+    try { values = jsonStrings(JSON.parse(body)) } catch { return () => ({ kind: "could-not-check", reason: "invalid-json" }) }
   }
-  if (/<title>\s*(?:just a moment|access denied|attention required|request blocked|sign in)\b|\bcf-browser-verification\b/i.test(body)) {
+  const literal = literalSource(url, type, body)
+  if (!literal && !values && /<title>\s*(?:just a moment|access denied|attention required|request blocked|sign in)\b|\bcf-browser-verification\b/i.test(body)) {
     return () => ({ kind: "could-not-check", reason: "interstitial" })
   }
-  // Raw source files contain literal markup, including Rust generics and POD.
-  // Treat a declared source format as text unless it is a page or hides content.
-  const html = type === "text/html" || type === "application/xhtml+xml" ||
-    /<!doctype html|<(?:html|head|body)\b/i.test(body) ||
-    (!type && /<!--|<(?:p|a|div|span|strong|b|i|em|code|h[1-6]|section|article|meta|img|li|table)\b/i.test(body))
-  const hiddenMarkup = /<!--|<(?:script|style|template|noscript|title)\b|<[^<>]*\s(?:hidden|aria-hidden)\b/i.test(body)
+  const html = !literal && !values && (type === "text/html" || type === "application/xhtml+xml" ||
+    pageMarkup.test(body) ||
+    (!type && /<!--|<(?:p|a|div|span|strong|b|i|em|code|h[1-6]|section|article|meta|img|li|table)\b/i.test(body)))
   let text = body
-  if (html || hiddenMarkup) {
-    try { text = visibleHtml(body, !html) } catch { return () => ({ kind: "could-not-check", reason: "invalid-html" }) }
+  if (!literal && (html || hiddenMarkup.test(body))) {
+    // Do not feed an entire JSON document through an HTML parser.
+    try { text = values ? "" : visibleHtml(body, !html) } catch { return () => ({ kind: "could-not-check", reason: "invalid-html" }) }
   }
   const normalized = normalize(text)
   return ({ quote, accessed }) => {
-    if (!normalized) return { kind: "could-not-check", reason: "empty" }
+    if (!normalized && !values?.length) return { kind: "could-not-check", reason: "empty" }
     if (retrieved && accessed && retrieved.slice(0, 10) < accessed) return { kind: "could-not-check", reason: "older-than-citation" }
     if (quote === null) return { kind: "unquoted" }
+    const needle = normalize(quote)
     const match = text.includes(quote) ? (html ? "html-exact" : "exact")
-      : normalized.includes(normalize(quote)) ? (html ? "html-normalized" : "normalized") : undefined
+      : normalized.includes(needle) ? (html ? "html-normalized" : "normalized")
+      : values?.some((value) => value.includes(quote)) ? "json-exact"
+      : values?.some((value) => normalize(value).includes(needle)) ? "json-normalized" : undefined
     if (truncated) return { kind: "could-not-check", reason: "incomplete", match }
     return match ? { kind: "found", match } : { kind: "quote-missing" }
   }

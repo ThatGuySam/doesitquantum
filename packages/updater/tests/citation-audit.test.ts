@@ -59,6 +59,41 @@ test("exact, normalized and visible HTML matches preserve punctuation and case",
   }
 })
 
+test("registry JSON isolates escaped fields, markup and literal evidence", async () => {
+  async function check(body: string) {
+    const line = { url, body, content_type: "application/json; charset=utf-8" }
+    return (await auditCitations([entry], lines([line]))).rows[0]
+  }
+  expect(await check(JSON.stringify({ info: { description: "<script>hidden</script>", summary: quote } })))
+    .toMatchObject({ kind: "found", match: "json-exact" })
+  expect(await check(JSON.stringify({ info: [{ summary: "It’s enabled\nfor clients." }] })))
+    .toMatchObject({ kind: "found", match: "json-normalized" })
+  expect(await check('{"x":"It\\u0027s enabled for clients."}')).toMatchObject({ kind: "found", match: "json-exact" })
+  expect(await check(JSON.stringify({ first: "It's enabled", second: "for clients." }))).toMatchObject({ kind: "quote-missing" })
+  expect(await check(JSON.stringify({ other: "replace", script: "<script>" + quote + "</script>" })))
+    .toMatchObject({ kind: "quote-missing" })
+  expect(await check("{")).toMatchObject({ kind: "could-not-check", reason: "invalid-json" })
+  const version = { ...source, quote: '"Version":"v1.2.3"' }
+  const raw = { url, body: '{"Version":"v1.2.3"}', content_type: "application/json" }
+  const rows = (await auditCitations([{ ...entry, scope_sources: [version] }], lines([raw]))).rows
+  expect(rows.find((row) => row.quote_sha256 === digest(version.quote))).toMatchObject({ kind: "found", match: "exact" })
+})
+
+test("raw source templates and comments do not turn a code file into an HTML page", async () => {
+  for (const [file, body] of [
+    ["config.go", "package example\nconst page = `<!DOCTYPE html><html><head></head></html>`\n" + quote],
+    ["config.yaml", "# <html> and <script> are examples\nlabel: " + quote],
+  ] as const) {
+    const url = "https://raw.githubusercontent.com/example/repo/v1/" + file
+    const raw = { ...source, url }
+    const data = { ...entry, key_exchange: { ...axis, sources: [raw] }, signatures: { ...axis, sources: [] } }
+    const check = async (body: string) =>
+      (await auditCitations([data], lines([{ url, body, content_type: "text/plain" }]))).rows[0]
+    expect(await check(body)).toMatchObject({ kind: "found", match: "exact" })
+    expect((await check("<script>" + quote + "</script>"))?.kind).toBe("could-not-check")
+  }
+})
+
 test("incomplete or unavailable pages never confirm or disprove a quote", async () => {
   expect((await auditCitations([entry], lines([]))).rows[0]).toMatchObject({ kind: "snapshot-missing", checks: [] })
   for (const status of [403, 404, 429, 503, null]) {

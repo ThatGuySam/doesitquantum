@@ -268,7 +268,10 @@ Each input line describes one HTTPS page. This example is a fixture.
 Supply the full body, or mark partial captures with `"truncated":true`. Use
 `status` with an HTTP code or `null` for an unreachable source. Set
 `content_type` to distinguish literal code, Markdown and JSON from rendered
-HTML. Use `--snapshots -` for stdin and repeat `--url` for selected pages.
+HTML. For JSON responses the checker also searches decoded string values
+individually, including escaped quotes and newlines. Literal version fragments
+can match the original JSON. Raw GitHub source files can include HTML examples
+inside code comments and templates. Use `--snapshots -` for stdin and repeat `--url` for selected pages.
 The input limits are 4 MB per body, 8 MB per line and 512 MB per stream.
 
 The checker groups matching references by source URL and quote digest. It
