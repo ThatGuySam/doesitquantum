@@ -4,7 +4,7 @@ description: PostgreSQL database adapter for Python.
 description_source: https://pypi.org/pypi/psycopg/json
 latest_known_version: 3.3.11
 latest_known_version_source: https://pypi.org/pypi/psycopg/json
-latest_known_version_checked: 2026-12-24
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -23,19 +23,19 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: Psycopg 3.3.10 offers system libpq and a binary extra with a bundled copy. The libpq/libssl version for the selected artifact, its group settings and the PostgreSQL server policy are needed.
+  note: Psycopg 3.3.11 offers system libpq and a binary extra with a bundled copy. The libpq/libssl version for the selected artifact, its group settings and the PostgreSQL server policy are needed.
   sources:
     - id: search-key-exchange-1
-      url: https://raw.githubusercontent.com/psycopg/psycopg/3.3.10/docs/basic/install.rst
-      title: Psycopg 3.3.10 installation guide
+      url: https://raw.githubusercontent.com/psycopg/psycopg/3.3.11/docs/basic/install.rst
+      title: Psycopg 3.3.11 installation guide
       published: null
-      accessed: 2026-12-11
+      accessed: 2026-12-30
       quote: which packages its own copy of the ``libpq``.
     - id: search-key-exchange-2
-      url: https://raw.githubusercontent.com/psycopg/psycopg/3.3.10/docs/basic/install.rst
-      title: Psycopg 3.3.10 local installation
+      url: https://raw.githubusercontent.com/psycopg/psycopg/3.3.11/docs/basic/install.rst
+      title: Psycopg 3.3.11 local installation
       published: null
-      accessed: 2026-12-11
+      accessed: 2026-12-30
       quote: libraries (``libpq``, ``libssl``...)
 signatures:
   status: unknown
@@ -44,19 +44,19 @@ signatures:
   note: Psycopg can use system libpq/libssl or the binary extra. The chosen libssl build and the PostgreSQL peer certificate are needed to determine TLS authentication.
   sources:
     - id: search-signatures-1
-      url: https://raw.githubusercontent.com/psycopg/psycopg/3.3.10/docs/basic/install.rst
-      title: Psycopg 3.3.10 installation guide
+      url: https://raw.githubusercontent.com/psycopg/psycopg/3.3.11/docs/basic/install.rst
+      title: Psycopg 3.3.11 installation guide
       published: null
-      accessed: 2026-12-11
+      accessed: 2026-12-30
       quote: which packages its own copy of the ``libpq``.
     - id: search-signatures-2
-      url: https://raw.githubusercontent.com/psycopg/psycopg/3.3.10/docs/basic/install.rst
-      title: Psycopg 3.3.10 local installation
+      url: https://raw.githubusercontent.com/psycopg/psycopg/3.3.11/docs/basic/install.rst
+      title: Psycopg 3.3.11 local installation
       published: null
-      accessed: 2026-12-11
+      accessed: 2026-12-30
       quote: libraries (``libpq``, ``libssl``...)
-summary: Psycopg 3.3.10 can use system or bundled libpq. Post-quantum TLS depends on the linked libssl, connection settings and PostgreSQL server.
-last_verified: "2026-12-03"
+summary: Psycopg 3.3.11 can use system or bundled libpq. Post-quantum TLS depends on the linked libssl, connection settings and PostgreSQL server.
+last_verified: "2026-12-30"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -83,7 +83,7 @@ scopes:
     label: MQTT or database client TLS
     operation: tls
     plane: data
-    applies_when: Psycopg 3.3.10 can use system or bundled libpq. Post-quantum TLS depends on the linked libssl, connection settings and PostgreSQL server.
+    applies_when: Psycopg 3.3.11 can use system or bundled libpq. Post-quantum TLS depends on the linked libssl, connection settings and PostgreSQL server.
     roles:
       - client
     role_coverage: complete
@@ -96,7 +96,7 @@ scopes:
         source_refs:
           - search-key-exchange-1
           - search-key-exchange-2
-        note: Psycopg 3.3.10 offers system libpq and a binary extra with a bundled copy. The libpq/libssl version for the selected artifact, its group settings and the PostgreSQL server policy are needed.
+        note: Psycopg 3.3.11 offers system libpq and a binary extra with a bundled copy. The libpq/libssl version for the selected artifact, its group settings and the PostgreSQL server policy are needed.
         status: unknown
       - role: client
         capability: signatures
@@ -312,4 +312,4 @@ dependencies:
     phase: build
 ---
 
-Psycopg 3.3.10 can use system or bundled libpq. Post-quantum TLS depends on the linked libssl, connection settings and PostgreSQL server.
+Psycopg 3.3.11 can use system or bundled libpq. Post-quantum TLS depends on the linked libssl, connection settings and PostgreSQL server.
