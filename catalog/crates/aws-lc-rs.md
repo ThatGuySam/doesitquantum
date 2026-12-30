@@ -4,7 +4,7 @@ description: Aws-lc-rs is a cryptographic library using AWS-LC for its cryptogra
 description_source: https://crates.io/api/v1/crates/aws-lc-rs
 latest_known_version: 1.20.0
 latest_known_version_source: https://index.crates.io/aw/s-/aws-lc-rs
-latest_known_version_checked: 2026-12-13
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -43,7 +43,7 @@ signatures:
   status: "pq-opt-in"
   since_version: "1.13.0"
   algorithm: "ML-DSA"
-  note: "The ML-DSA APIs shipped in the unstable module in 1.13.0 and stabilized in 1.18.0. Version 1.20.0 adds context strings behind the unstable feature flag."
+  note: "The ML-DSA APIs shipped in the unstable module in 1.13.0 and stabilized in 1.18.0. Version 1.20.0 adds context strings behind the unstable feature flag. It also adds an API to retrieve the ML-DSA private key seed."
   sources:
     - url: "https://github.com/aws/aws-lc-rs/releases/tag/v1.13.0"
       title: "aws/aws-lc-rs v1.13.0 release notes"
@@ -60,8 +60,13 @@ signatures:
       published: null
       accessed: "2026-12-13"
       quote: "Add ML-DSA signature context strings behind the \"unstable\" feature flag"
+    - url: https://github.com/aws/aws-lc-rs/releases/tag/v1.20.0
+      title: "aws-lc-rs 1.20.0 release notes"
+      published: null
+      accessed: 2026-12-30
+      quote: "Add API to retrieve the ML-DSA private key seed"
 summary: "Applications can select ML-KEM for key encapsulation and ML-DSA for signatures. The APIs became stable in aws-lc-rs 1.12.0 and 1.18.0 respectively."
-last_verified: "2026-12-13"
+last_verified: "2026-12-30"
 confidence: "primary"
 statement_hosts:
   - "github.com/aws"
@@ -126,7 +131,7 @@ scopes:
       - role: local
         capability: signatures
         status: pq-opt-in
-        note: The ML-DSA APIs shipped in the unstable module in 1.13.0 and stabilized in 1.18.0. Version 1.20.0 adds context strings behind the unstable feature flag.
+        note: The ML-DSA APIs shipped in the unstable module in 1.13.0 and stabilized in 1.18.0. Version 1.20.0 adds context strings behind the unstable feature flag. It also adds an API to retrieve the ML-DSA private key seed.
         basis: primary
         since_version: 1.13.0
         algorithm: ML-DSA
