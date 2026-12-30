@@ -4,7 +4,7 @@ description: Cryptography is a package which provides cryptographic recipes and 
 description_source: https://pypi.org/pypi/cryptography/json
 latest_known_version: 51.0.1
 latest_known_version_source: https://pypi.org/pypi/cryptography/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -46,7 +46,7 @@ signatures:
   requires: [api-call]
   since_version: "47.0.0"
   algorithm: "ML-DSA and ML-DSA-44/Ed25519 composite"
-  note: "OpenSSL wheels support ML-DSA from 48.0.0. Since 50.0.0 the X.509 verification APIs accept ML-DSA-44, ML-DSA-65 and ML-DSA-87 by default. Version 51.0.0 adds composite OpenSSH keys."
+  note: "OpenSSL wheels support ML-DSA from 48.0.0. Since 50.0.0 the X.509 verification APIs accept ML-DSA-44, ML-DSA-65 and ML-DSA-87 by default. Version 51.0.0 adds composite OpenSSH keys. The unreleased 52.0.0 changelog also lists support for these keys in SSH certificates."
   sources:
     - url: "https://cryptography.io/en/latest/changelog/#v47-0-0"
       title: "cryptography.io · v47-0-0"
@@ -73,8 +73,18 @@ signatures:
       published: null
       accessed: "2026-12-28"
       quote: "private_key = MLDSA65PrivateKey.generate()"
+    - url: https://raw.githubusercontent.com/pyca/cryptography/main/CHANGELOG.rst
+      title: "cryptography 52.0.0 development changelog"
+      published: null
+      accessed: 2026-12-30
+      quote: "Added support for OpenSSH ``ssh-mldsa44-ed25519`` keys in SSH certificates."
+    - url: https://raw.githubusercontent.com/pyca/cryptography/main/CHANGELOG.rst
+      title: "cryptography 52.0.0 release status"
+      published: null
+      accessed: 2026-12-30
+      quote: "This version is not yet released and is under active development."
 summary: "Use the ML-KEM and ML-DSA APIs in a compatible cryptography build. Upstream OpenSSL wheels support both from version 48.0.0."
-last_verified: "2026-12-13"
+last_verified: "2026-12-30"
 confidence: "primary"
 statement_hosts:
   - "cryptography.io"
@@ -167,7 +177,7 @@ scopes:
       - role: local
         capability: signatures
         status: pq-opt-in
-        note: OpenSSL wheels support ML-DSA from 48.0.0. Since 50.0.0 the X.509 verification APIs accept ML-DSA-44, ML-DSA-65 and ML-DSA-87 by default. Version 51.0.0 adds composite OpenSSH keys.
+        note: OpenSSL wheels support ML-DSA from 48.0.0. Since 50.0.0 the X.509 verification APIs accept ML-DSA-44, ML-DSA-65 and ML-DSA-87 by default. Version 51.0.0 adds composite OpenSSH keys. The unreleased 52.0.0 changelog also lists support for these keys in SSH certificates.
         basis: primary
         since_version: 47.0.0
         algorithm: ML-DSA and ML-DSA-44/Ed25519 composite
