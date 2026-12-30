@@ -4,7 +4,7 @@ description: liboqs is a C library of cryptographic algorithms for key exchange 
 description_source: https://github.com/open-quantum-safe/liboqs
 latest_known_version: 0.17.0
 latest_known_version_source: https://github.com/open-quantum-safe/liboqs/releases.atom
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -23,7 +23,7 @@ key_exchange:
   requires: [api-call]
   since_version: 0.11.0 (final ML-KEM)
   algorithm: ML-KEM
-  note: Version 0.11.0 updated ML-KEM to FIPS 203 and retained pre-standard Kyber. Open Quantum Safe describes liboqs as a research and prototyping library. Its separate oqs-provider prototype integrates hybrid exchange with TLS 1.3.
+  note: Version 0.11.0 updated ML-KEM to FIPS 203 and retained pre-standard Kyber. Version 0.17.0 removed the libjade Kyber implementations. Open Quantum Safe describes liboqs as a research and prototyping library. Its separate oqs-provider prototype integrates hybrid exchange with TLS 1.3.
   sources:
     - url: https://github.com/open-quantum-safe/liboqs/blob/0.17.0/README.md
       title: liboqs README (0.17.0)
@@ -50,6 +50,11 @@ key_exchange:
       published: null
       accessed: "2026-12-28"
       quote: "kem = OQS_KEM_new(OQS_KEM_alg_ml_kem_768);"
+    - url: https://github.com/open-quantum-safe/liboqs/releases/tag/0.17.0
+      title: "liboqs 0.17.0 release notes"
+      published: null
+      accessed: 2026-12-30
+      quote: "The libjade Kyber implementations were removed"
 signatures:
   status: pq-opt-in
   requires: [api-call]
@@ -78,7 +83,7 @@ signatures:
       accessed: "2026-12-28"
       quote: "sig = OQS_SIG_new(OQS_SIG_alg_ml_dsa_65);"
 summary: "Choose the algorithm and check the integration that puts it on the wire."
-last_verified: "2026-12-13"
+last_verified: "2026-12-30"
 confidence: "primary"
 headline_scope: primitive-api
 scope_sources:
