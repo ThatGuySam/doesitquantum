@@ -4,7 +4,7 @@ description: GnuTLS is a library that implements TLS and related protocols.
 description_source: https://www.gnutls.org/
 latest_known_version: 3.8.14
 latest_known_version_source: https://www.gnupg.org/ftp/gcrypt/gnutls/v3.8/
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -23,7 +23,7 @@ key_exchange:
   requires: [flag]
   since_version: "3.8.7"
   algorithm: "X25519MLKEM768"
-  note: "3.8.7 offered draft Kyber via liboqs; 3.8.8 added final ML-KEM, 3.8.9 added leancrypto and 3.8.10 retained leancrypto only."
+  note: "Version 3.8.7 offered draft Kyber via liboqs. Version 3.8.8 added final ML-KEM and 3.8.9 added ML-KEM-1024 and leancrypto. Version 3.8.10 retained leancrypto only."
   sources:
     - url: "https://raw.githubusercontent.com/gnutls/gnutls/master/NEWS"
       title: "raw.githubusercontent.com/gnutls/gnutls/master/NEWS"
@@ -45,6 +45,11 @@ key_exchange:
       published: null
       accessed: "2026-12-28"
       quote: "[--with-leancrypto], [enable leancrypto support]"
+    - url: https://raw.githubusercontent.com/gnutls/gnutls/3.8.14/NEWS
+      title: "GnuTLS 3.8.9 changes in the 3.8.14 release history"
+      published: null
+      accessed: 2026-12-30
+      quote: "Support for ML-KEM-1024 key encapsulation mechanism"
 signatures:
   status: "pq-opt-in"
   requires: [flag]
@@ -68,7 +73,7 @@ signatures:
       accessed: "2026-12-28"
       quote: "[--with-leancrypto], [enable leancrypto support]"
 summary: "Check the distribution build and effective priority string."
-last_verified: "2026-12-13"
+last_verified: "2026-12-30"
 confidence: "primary"
 statement_hosts:
   - "raw.githubusercontent.com/gnutls"
@@ -137,7 +142,7 @@ scopes:
       - role: client
         capability: key_exchange
         status: pq-opt-in
-        note: 3.8.7 offered draft Kyber via liboqs; 3.8.8 added final ML-KEM, 3.8.9 added leancrypto and 3.8.10 retained leancrypto only.
+        note: Version 3.8.7 offered draft Kyber via liboqs. Version 3.8.8 added final ML-KEM and 3.8.9 added ML-KEM-1024 and leancrypto. Version 3.8.10 retained leancrypto only.
         basis: primary
         since_version: 3.8.7
         algorithm: X25519MLKEM768
@@ -159,7 +164,7 @@ scopes:
       - role: server
         capability: key_exchange
         status: pq-opt-in
-        note: 3.8.7 offered draft Kyber via liboqs; 3.8.8 added final ML-KEM, 3.8.9 added leancrypto and 3.8.10 retained leancrypto only.
+        note: Version 3.8.7 offered draft Kyber via liboqs. Version 3.8.8 added final ML-KEM and 3.8.9 added ML-KEM-1024 and leancrypto. Version 3.8.10 retained leancrypto only.
         basis: primary
         since_version: 3.8.7
         algorithm: X25519MLKEM768
@@ -214,7 +219,7 @@ scopes:
       - role: client
         capability: key_exchange
         status: pq-opt-in
-        note: 3.8.7 offered draft Kyber via liboqs; 3.8.8 added final ML-KEM, 3.8.9 added leancrypto and 3.8.10 retained leancrypto only.
+        note: Version 3.8.7 offered draft Kyber via liboqs. Version 3.8.8 added final ML-KEM and 3.8.9 added ML-KEM-1024 and leancrypto. Version 3.8.10 retained leancrypto only.
         basis: primary
         since_version: 3.8.7
         algorithm: X25519MLKEM768
@@ -223,7 +228,7 @@ scopes:
       - role: server
         capability: key_exchange
         status: pq-opt-in
-        note: 3.8.7 offered draft Kyber via liboqs; 3.8.8 added final ML-KEM, 3.8.9 added leancrypto and 3.8.10 retained leancrypto only.
+        note: Version 3.8.7 offered draft Kyber via liboqs. Version 3.8.8 added final ML-KEM and 3.8.9 added ML-KEM-1024 and leancrypto. Version 3.8.10 retained leancrypto only.
         basis: primary
         since_version: 3.8.7
         algorithm: X25519MLKEM768
