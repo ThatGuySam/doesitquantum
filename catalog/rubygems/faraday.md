@@ -4,7 +4,7 @@ description: HTTP/REST API client library.
 description_source: https://rubygems.org/api/v1/gems/faraday.json
 latest_known_version: 2.17.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/faraday.json
-latest_known_version_checked: 2026-12-22
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -23,36 +23,36 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Faraday 2.16.0 defaults to the net_http adapter. Check the configured adapter and its TLS provider."
+  note: "Faraday 2.17.0 defaults to the net_http adapter. Check the configured adapter and its TLS provider."
   sources:
     - url: "https://rubygems.org/api/v1/gems/faraday.json"
       title: "RubyGems publisher metadata for faraday"
       published: null
       accessed: "2026-12-03"
       quote: "HTTP/REST API client library."
-    - url: https://raw.githubusercontent.com/lostisland/faraday/v2.16.0/lib/faraday.rb
-      title: "Faraday 2.16.0 default adapter"
+    - url: https://raw.githubusercontent.com/lostisland/faraday/v2.17.0/lib/faraday.rb
+      title: "Faraday 2.17.0 default adapter"
       published: null
-      accessed: "2026-12-21"
+      accessed: "2026-12-30"
       quote: "self.default_adapter = :net_http"
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Faraday 2.16.0 defaults to the net_http adapter. Check the configured adapter and its TLS provider."
+  note: "Faraday 2.17.0 defaults to the net_http adapter. Check the configured adapter and its TLS provider."
   sources:
     - url: "https://rubygems.org/api/v1/gems/faraday.json"
       title: "RubyGems publisher metadata for faraday"
       published: null
       accessed: "2026-12-03"
       quote: "HTTP/REST API client library."
-    - url: https://raw.githubusercontent.com/lostisland/faraday/v2.16.0/lib/faraday.rb
-      title: "Faraday 2.16.0 default adapter"
+    - url: https://raw.githubusercontent.com/lostisland/faraday/v2.17.0/lib/faraday.rb
+      title: "Faraday 2.17.0 default adapter"
       published: null
-      accessed: "2026-12-21"
+      accessed: "2026-12-30"
       quote: "self.default_adapter = :net_http"
-summary: "Faraday 2.16.0 defaults to the net_http adapter. The selected adapter and its TLS provider determine HTTPS negotiation."
-last_verified: "2026-12-21"
+summary: "Faraday 2.17.0 defaults to the net_http adapter. The selected adapter and its TLS provider determine HTTPS negotiation."
+last_verified: "2026-12-30"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -69,11 +69,11 @@ scope_sources:
     quote: HTTP/REST API client library.
     id: signatures-1
   - id: registry-1
-    url: https://rubygems.org/api/v2/rubygems/faraday/versions/2.15.1.json
-    title: faraday 2.15.1 registry dependency declaration
+    url: https://rubygems.org/api/v2/rubygems/faraday/versions/2.17.0.json
+    title: faraday 2.17.0 registry dependency declaration
     quote: '{"name":"faraday-net_http","requirements":">= 2.0, < 3.6"}'
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-30'
 scopes:
   - id: tls
     label: Faraday Net::HTTP adapter TLS
@@ -111,7 +111,7 @@ scopes:
         selection: eligible
         evaluation:
           status: unresolved
-          note: The 2.15.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
+          note: The 2.17.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
 dependencies:
   - target: rubygems/faraday-net_http
     constraint: ">= 2.0, < 3.6"
@@ -130,4 +130,4 @@ dependencies:
     basis: declared
 ---
 
-Faraday 2.16.0 defaults to the net_http adapter. The selected adapter and its TLS provider determine HTTPS negotiation.
+Faraday 2.17.0 defaults to the net_http adapter. The selected adapter and its TLS provider determine HTTPS negotiation.

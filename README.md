@@ -520,7 +520,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [github.com/spf13/pflag](catalog/go/github.com/spf13/pflag.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [jinja2](catalog/pypi/jinja2.md) | ➖ | ➖ | ➖ | The package renders templates against caller-supplied data. |
 | [tokio](catalog/crates/tokio.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
-| [faraday](catalog/rubygems/faraday.md) | ❓ | ❓ | ❓ | Faraday 2.16.0 defaults to the net&#95;http adapter. The select… |
+| [faraday](catalog/rubygems/faraday.md) | ❓ | ❓ | ❓ | Faraday 2.17.0 defaults to the net&#95;http adapter. The select… |
 | [reqwest](catalog/crates/reqwest.md) | 🟠 | 🟠 | ❓ | Reqwest 0.13.5 defaults to Rustls on native targets. An ins… |
 | [fastrand](catalog/crates/fastrand.md) | ➖ | ➖ | ➖ | The crate produces pseudorandom values for local callers. |
 | [digest](catalog/crates/digest.md) | ➖ | ➖ | ➖ | The crate defines traits and wrappers for hash and message … |
