@@ -2,9 +2,9 @@
 schema_version: 3
 description: A macro to generate structures which behave like bitflags.
 description_source: https://crates.io/api/v1/crates/bitflags
-latest_known_version: 2.13.2
-latest_known_version_source: https://crates.io/api/v1/crates/bitflags
-latest_known_version_checked: 2026-12-04
+latest_known_version: 2.13.3
+latest_known_version_source: https://index.crates.io/bi/tf/bitflags
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

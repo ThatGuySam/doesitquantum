@@ -2,9 +2,9 @@
 schema_version: 3
 description: Low-level, data-driven core of boto 3.
 description_source: https://pypi.org/pypi/botocore/json
-latest_known_version: 1.45.8
+latest_known_version: 1.45.9
 latest_known_version_source: https://pypi.org/pypi/botocore/json
-latest_known_version_checked: 2026-12-24
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -142,22 +142,22 @@ dependencies:
   - target: pypi/awscrt
     constraint: ==0.38.3; extra == "crt"
     usage: possible
-    source: https://pypi.org/pypi/botocore/1.45.8/json
+    source: https://pypi.org/pypi/botocore/1.45.9/json
     basis: declared
   - target: pypi/jmespath
     constraint: <2.0.0,>=0.7.1
     usage: runtime
-    source: https://pypi.org/pypi/botocore/1.45.8/json
+    source: https://pypi.org/pypi/botocore/1.45.9/json
     basis: declared
   - target: pypi/python-dateutil
     constraint: <5,>=2.1
     usage: runtime
-    source: https://pypi.org/pypi/botocore/1.45.8/json
+    source: https://pypi.org/pypi/botocore/1.45.9/json
     basis: declared
   - target: pypi/urllib3
     constraint: "!=2.2.0,<3,>=1.25.4"
     usage: runtime
-    source: https://pypi.org/pypi/botocore/1.45.8/json
+    source: https://pypi.org/pypi/botocore/1.45.9/json
     basis: declared
 ---
 

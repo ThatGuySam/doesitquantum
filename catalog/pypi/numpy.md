@@ -2,9 +2,9 @@
 schema_version: 3
 description: Fundamental package for array computing in Python.
 description_source: https://pypi.org/pypi/numpy/json
-latest_known_version: 2.5.5
+latest_known_version: 2.6.0
 latest_known_version_source: https://pypi.org/pypi/numpy/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

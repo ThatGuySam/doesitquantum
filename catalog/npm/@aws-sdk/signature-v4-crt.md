@@ -2,9 +2,9 @@
 schema_version: 3
 description: The AWS SDK CRT signer delegates SigV4a signing to the AWS Common Runtime through its loader.
 description_source: https://raw.githubusercontent.com/aws/aws-sdk-js-v3/v3.1188.0/packages/signature-v4-crt/src/CrtSignerV4.ts
-latest_known_version: 3.1197.0
+latest_known_version: 3.1198.0
 latest_known_version_source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/latest
-latest_known_version_checked: 2026-12-24
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -87,39 +87,39 @@ dependencies:
     source: https://raw.githubusercontent.com/aws/aws-sdk-js-v3/v3.1188.0/packages/signature-v4-crt/src/CrtSignerV4.ts
     basis: declared
   - target: npm/@aws-sdk/crt-loader
-    constraint: ^3.972.95
+    constraint: ^3.972.96
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1197.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1198.0
     basis: declared
   - target: npm/@aws-sdk/signature-v4-multi-region
-    constraint: ^3.996.53
+    constraint: ^3.996.54
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1197.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1198.0
     basis: declared
   - target: npm/@aws-sdk/types
-    constraint: ^3.975.2
+    constraint: ^3.975.3
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1197.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1198.0
     basis: declared
   - target: npm/@smithy/core
-    constraint: ^3.43.2
+    constraint: ^3.44.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1197.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1198.0
     basis: declared
   - target: npm/@smithy/signature-v4
-    constraint: ^5.7.6
+    constraint: ^5.8.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1197.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1198.0
     basis: declared
   - target: npm/@smithy/types
-    constraint: ^4.21.0
+    constraint: ^4.22.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1197.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1198.0
     basis: declared
   - target: npm/tslib
     constraint: ^2.6.2
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1197.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1198.0
     basis: declared
 headline_scope: request-signing
 scopes:

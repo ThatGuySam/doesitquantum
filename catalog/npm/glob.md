@@ -2,9 +2,9 @@
 schema_version: 3
 description: The correct fast glob implementation in JavaScript.
 description_source: https://registry.npmjs.org/glob/latest
-latest_known_version: 15.0.17
+latest_known_version: 15.0.19
 latest_known_version_source: https://registry.npmjs.org/glob/latest
-latest_known_version_checked: 2026-12-28
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-04
 applicability:
   value: not-applicable
@@ -14,14 +14,14 @@ aliases: []
 registry: npm/glob
 dependencies:
   - target: npm/minimatch
-    constraint: ^11.0.28
+    constraint: ^11.0.30
     usage: runtime
-    source: https://registry.npmjs.org/glob/15.0.17
+    source: https://registry.npmjs.org/glob/15.0.19
     basis: declared
   - target: npm/path-scurry
-    constraint: ^4.1.6
+    constraint: ^4.1.8
     usage: runtime
-    source: https://registry.npmjs.org/glob/15.0.17
+    source: https://registry.npmjs.org/glob/15.0.19
     basis: declared
 id: "glob"
 name: "glob"

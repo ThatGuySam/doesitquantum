@@ -2,9 +2,9 @@
 schema_version: 3
 description: Package jwx contains tools that deal with the various JWx (JOSE) technologies such as JWT, JWS, JWE, etc in Go.
 description_source: https://pkg.go.dev/github.com/lestrrat-go/jwx/v4
-latest_known_version: v4.8.0
+latest_known_version: v4.9.0
 latest_known_version_source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@latest
-latest_known_version_checked: 2026-12-23
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -633,19 +633,19 @@ versions:
       reason: The product has documented network or public-key operations.
 dependencies:
   - target: go/github.com/lestrrat-go/dsig
-    constraint: v1.5.0
+    constraint: v1.5.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@v/v4.8.0.mod
+    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@v/v4.9.0.mod
     basis: declared
   - target: go/github.com/lestrrat-go/option/v3
     constraint: v3.0.0-alpha1
     usage: runtime
-    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@v/v4.8.0.mod
+    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@v/v4.9.0.mod
     basis: declared
   - target: go/github.com/stretchr/testify
     constraint: v1.12.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@v/v4.8.0.mod
+    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@v/v4.9.0.mod
     basis: declared
 ---
 

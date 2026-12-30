@@ -2,9 +2,9 @@
 schema_version: 3
 description: JavaScript implementations of network transports, cryptography, ciphers, PKI, message digests, and various utilities.
 description_source: https://registry.npmjs.org/node-forge/latest
-latest_known_version: 1.5.0
+latest_known_version: 1.6.0
 latest_known_version_source: https://registry.npmjs.org/node-forge/latest
-latest_known_version_checked: 2026-12-28
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-03
 applicability:
   value: applicable

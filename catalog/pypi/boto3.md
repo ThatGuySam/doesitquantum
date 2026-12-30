@@ -2,9 +2,9 @@
 schema_version: 3
 description: The AWS SDK for Python (Boto3).
 description_source: https://pypi.org/pypi/boto3/json
-latest_known_version: 1.45.8
+latest_known_version: 1.45.9
 latest_known_version_source: https://pypi.org/pypi/boto3/json
-latest_known_version_checked: 2026-12-24
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -119,24 +119,24 @@ scopes:
           note: The 1.45.6 registry record declares this package. Check the installed version and selected configuration for the named operation.
 dependencies:
   - target: pypi/botocore
-    constraint: <1.46.0,>=1.45.8
+    constraint: <1.46.0,>=1.45.9
     usage: runtime
-    source: https://pypi.org/pypi/boto3/1.45.8/json
+    source: https://pypi.org/pypi/boto3/1.45.9/json
     basis: declared
   - target: pypi/botocore
     constraint: '[crt]<2.0a0,>=1.21.0; extra == "crt"'
     usage: possible
-    source: https://pypi.org/pypi/boto3/1.45.8/json
+    source: https://pypi.org/pypi/boto3/1.45.9/json
     basis: declared
   - target: pypi/jmespath
     constraint: <2.0.0,>=0.7.1
     usage: runtime
-    source: https://pypi.org/pypi/boto3/1.45.8/json
+    source: https://pypi.org/pypi/boto3/1.45.9/json
     basis: declared
   - target: pypi/s3transfer
     constraint: <0.20.0,>=0.19.0
     usage: runtime
-    source: https://pypi.org/pypi/boto3/1.45.8/json
+    source: https://pypi.org/pypi/boto3/1.45.9/json
     basis: declared
 ---
 

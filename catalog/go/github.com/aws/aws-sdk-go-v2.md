@@ -2,9 +2,9 @@
 schema_version: 3
 description: Package sdk is the official AWS SDK v2 for the Go programming language.
 description_source: https://pkg.go.dev/github.com/aws/aws-sdk-go-v2
-latest_known_version: v1.51.2
+latest_known_version: v1.51.3
 latest_known_version_source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/@latest
-latest_known_version_checked: 2026-12-23
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -140,9 +140,9 @@ scopes:
           note: The compiled Go toolchain and supplied tls.Config determine the supported groups.
 dependencies:
   - target: go/github.com/aws/smithy-go
-    constraint: v1.32.0
+    constraint: v1.33.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/@v/v1.51.2.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/@v/v1.51.3.mod
     basis: declared
 ---
 

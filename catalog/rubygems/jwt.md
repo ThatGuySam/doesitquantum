@@ -2,9 +2,9 @@
 schema_version: 3
 description: A pure ruby implementation of the RFC 7519 OAuth JSON Web Token (JWT) standard.
 description_source: https://rubygems.org/api/v1/gems/jwt.json
-latest_known_version: 3.5.0
+latest_known_version: 3.6.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/jwt.json
-latest_known_version_checked: 2026-12-20
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-22
 applicability:
   value: applicable
@@ -16,7 +16,7 @@ dependencies:
   - target: rubygems/base64
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/jwt/versions/3.5.0.json
+    source: https://rubygems.org/api/v2/rubygems/jwt/versions/3.6.0.json
     basis: declared
 id: "jwt"
 name: "jwt"

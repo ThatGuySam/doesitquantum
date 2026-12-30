@@ -2,9 +2,9 @@
 schema_version: 3
 description: Modify strings, generate sourcemaps.
 description_source: https://registry.npmjs.org/magic-string/latest
-latest_known_version: 1.5.3
+latest_known_version: 1.5.4
 latest_known_version_source: https://registry.npmjs.org/magic-string/latest
-latest_known_version_checked: 2026-12-23
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-03
 applicability:
   value: not-applicable
@@ -16,7 +16,7 @@ dependencies:
   - target: npm/@jridgewell/sourcemap-codec
     constraint: ^1.6.0
     usage: runtime
-    source: https://registry.npmjs.org/magic-string/1.5.3
+    source: https://registry.npmjs.org/magic-string/1.5.4
     basis: declared
 id: "magic-string"
 name: "magic-string"

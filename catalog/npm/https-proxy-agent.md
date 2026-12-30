@@ -2,9 +2,9 @@
 schema_version: 3
 description: An HTTP(s) proxy http.Agent implementation for HTTPS.
 description_source: https://registry.npmjs.org/https-proxy-agent/latest
-latest_known_version: 9.1.1
+latest_known_version: 9.1.2
 latest_known_version_source: https://registry.npmjs.org/https-proxy-agent/latest
-latest_known_version_checked: 2026-12-26
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-11
 applicability:
   value: applicable
@@ -144,17 +144,17 @@ dependencies:
   - target: npm/agent-base
     constraint: 9.0.1
     usage: runtime
-    source: https://registry.npmjs.org/https-proxy-agent/9.1.1
+    source: https://registry.npmjs.org/https-proxy-agent/9.1.2
     basis: declared
   - target: npm/debug
     constraint: ^4.3.4
     usage: runtime
-    source: https://registry.npmjs.org/https-proxy-agent/9.1.1
+    source: https://registry.npmjs.org/https-proxy-agent/9.1.2
     basis: declared
   - target: npm/proxy-agent-negotiate
     constraint: 1.1.1
     usage: runtime
-    source: https://registry.npmjs.org/https-proxy-agent/9.1.1
+    source: https://registry.npmjs.org/https-proxy-agent/9.1.2
     basis: declared
 ---
 

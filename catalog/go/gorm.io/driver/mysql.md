@@ -2,9 +2,9 @@
 schema_version: 3
 description: This driver connects GORM applications to MySQL databases.
 description_source: https://raw.githubusercontent.com/go-gorm/mysql/v1.6.0/README.md
-latest_known_version: v1.6.0
+latest_known_version: v1.6.1
 latest_known_version_source: https://proxy.golang.org/gorm.io/driver/mysql/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -106,14 +106,14 @@ dependencies:
   - target: go/github.com/go-sql-driver/mysql
     constraint: v1.8.1
     usage: runtime
-    source: https://proxy.golang.org/gorm.io/driver/mysql/@v/v1.6.0.mod
+    source: https://proxy.golang.org/gorm.io/driver/mysql/@v/v1.6.1.mod
     basis: declared
     relationship: context
     scope: MySQL driver. The driver's RSA password wrapping assessment is separate from Go crypto/tls negotiation.
   - target: go/gorm.io/gorm
     constraint: v1.30.0
     usage: runtime
-    source: https://proxy.golang.org/gorm.io/driver/mysql/@v/v1.6.0.mod
+    source: https://proxy.golang.org/gorm.io/driver/mysql/@v/v1.6.1.mod
     basis: declared
 ---
 

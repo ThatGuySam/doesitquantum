@@ -2,9 +2,9 @@
 schema_version: 3
 description: Visitor keys used to help traverse the TypeScript-ESTree AST.
 description_source: https://registry.npmjs.org/%40typescript-eslint%2Fvisitor-keys/latest
-latest_known_version: 8.77.0
+latest_known_version: 8.79.0
 latest_known_version_source: https://registry.npmjs.org/%40typescript-eslint%2Fvisitor-keys/latest
-latest_known_version_checked: 2026-12-22
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-09
 applicability:
   value: not-applicable
@@ -37,14 +37,14 @@ confidence: unverified
 upstream_url: https://github.com/typescript-eslint/typescript-eslint.git
 dependencies:
   - target: npm/@typescript-eslint/types
-    constraint: 8.77.0
+    constraint: 8.79.0
     usage: runtime
-    source: https://registry.npmjs.org/%40typescript-eslint%2Fvisitor-keys/8.77.0
+    source: https://registry.npmjs.org/%40typescript-eslint%2Fvisitor-keys/8.79.0
     basis: declared
   - target: npm/eslint-visitor-keys
     constraint: ^5.0.0
     usage: runtime
-    source: https://registry.npmjs.org/%40typescript-eslint%2Fvisitor-keys/8.77.0
+    source: https://registry.npmjs.org/%40typescript-eslint%2Fvisitor-keys/8.79.0
     basis: declared
 ---
 

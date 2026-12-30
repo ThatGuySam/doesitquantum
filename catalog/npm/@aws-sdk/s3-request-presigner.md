@@ -2,9 +2,9 @@
 schema_version: 3
 description: This AWS SDK package generates signed URLs for Amazon S3 requests.
 description_source: https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-s3-request-presigner/
-latest_known_version: 3.1197.0
+latest_known_version: 3.1198.0
 latest_known_version_source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/latest
-latest_known_version_checked: 2026-12-24
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -14,34 +14,34 @@ aliases: []
 registry: npm/@aws-sdk/s3-request-presigner
 dependencies:
   - target: npm/@aws-sdk/core
-    constraint: ^3.982.2
+    constraint: ^3.982.3
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1197.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1198.0
     basis: declared
   - target: npm/@aws-sdk/signature-v4-multi-region
-    constraint: ^3.996.53
+    constraint: ^3.996.54
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1197.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1198.0
     basis: declared
   - target: npm/@aws-sdk/types
-    constraint: ^3.975.2
+    constraint: ^3.975.3
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1197.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1198.0
     basis: declared
   - target: npm/@smithy/core
-    constraint: ^3.43.2
+    constraint: ^3.44.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1197.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1198.0
     basis: declared
   - target: npm/@smithy/types
-    constraint: ^4.21.0
+    constraint: ^4.22.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1197.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1198.0
     basis: declared
   - target: npm/tslib
     constraint: ^2.6.2
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1197.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/3.1198.0
     basis: declared
 id: "@aws-sdk/s3-request-presigner"
 name: "@aws-sdk/s3-request-presigner"

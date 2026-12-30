@@ -2,9 +2,9 @@
 schema_version: 3
 description: The multi-region presigner uses the optional AWS CRT signer for an all-region SigV4a request.
 description_source: https://registry.npmjs.org/@aws-sdk/signature-v4-multi-region/-/signature-v4-multi-region-3.996.53.tgz
-latest_known_version: 3.996.53
-latest_known_version_source: https://registry.npmjs.org/@aws-sdk%2Fsignature-v4-multi-region/3.996.53
-latest_known_version_checked: 2026-12-10
+latest_known_version: 3.996.54
+latest_known_version_source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/latest
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -64,24 +64,24 @@ dependencies:
     phase: runtime
     source: https://registry.npmjs.org/@aws-sdk/signature-v4-multi-region/-/signature-v4-multi-region-3.996.53.tgz
   - target: npm/@aws-sdk/types
-    constraint: ^3.975.2
+    constraint: ^3.975.3
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.53
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.54
     basis: declared
   - target: npm/@smithy/signature-v4
-    constraint: ^5.7.6
+    constraint: ^5.8.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.53
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.54
     basis: declared
   - target: npm/@smithy/types
-    constraint: ^4.21.0
+    constraint: ^4.22.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.53
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.54
     basis: declared
   - target: npm/tslib
     constraint: ^2.6.2
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.53
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.54
     basis: declared
 headline_scope: request-signing
 scopes:

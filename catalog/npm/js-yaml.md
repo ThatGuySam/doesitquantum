@@ -2,9 +2,9 @@
 schema_version: 3
 description: YAML 1.2 parser and serializer.
 description_source: https://registry.npmjs.org/js-yaml/latest
-latest_known_version: 5.6.1
+latest_known_version: 5.6.2
 latest_known_version_source: https://registry.npmjs.org/js-yaml/latest
-latest_known_version_checked: 2026-12-19
+latest_known_version_checked: 2026-12-29
 status_changed: 2026-12-03
 applicability:
   value: not-applicable
@@ -16,7 +16,7 @@ dependencies:
   - target: npm/argparse
     constraint: ^3.0.3
     usage: runtime
-    source: https://registry.npmjs.org/js-yaml/5.6.1
+    source: https://registry.npmjs.org/js-yaml/5.6.2
     basis: declared
 id: "js-yaml"
 name: "js-yaml"
