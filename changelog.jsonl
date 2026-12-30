@@ -6790,3 +6790,4 @@
 {"date":"2026-12-30","type":"corrected","ecosystem":"tool","id":"liboqs","summary":"Document removal of the libjade Kyber implementations in liboqs 0.17.0.","source":"https://github.com/open-quantum-safe/liboqs/releases/tag/0.17.0"}
 {"date":"2026-12-30","type":"corrected","ecosystem":"pypi","id":"psycopg","summary":"Verify system and bundled libpq options in Psycopg 3.3.11.","source":"https://raw.githubusercontent.com/psycopg/psycopg/3.3.11/docs/basic/install.rst"}
 {"date":"2026-12-30","type":"corrected","ecosystem":"tool","id":"gnutls","summary":"Document ML-KEM-1024 support in GnuTLS 3.8.9.","source":"https://raw.githubusercontent.com/gnutls/gnutls/3.8.14/NEWS"}
+{"date":"2026-12-30","type":"corrected","ecosystem":"go","id":"k8s.io/streaming","summary":"Cite the Go TLS client call in the Kubernetes SPDY transport.","source":"https://raw.githubusercontent.com/kubernetes/streaming/c0608bcbb62928833bccf83f4e4ab5f76bef86e7/pkg/httpstream/spdy/roundtripper.go"}

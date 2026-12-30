@@ -4,7 +4,7 @@ description: The Kubernetes streaming module provides HTTP stream upgrades and S
 description_source: https://raw.githubusercontent.com/kubernetes/streaming/c0608bcbb62928833bccf83f4e4ab5f76bef86e7/README.md
 latest_known_version: v0.38.0
 latest_known_version_source: https://proxy.golang.org/k8s.io/streaming/@latest
-latest_known_version_checked: 2026-12-28
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-29
 applicability:
   value: applicable
@@ -42,6 +42,11 @@ key_exchange:
       quote: |-
         NewRoundTripper creates a new SpdyRoundTripper that will use the specified
         // tlsConfig.
+    - url: https://raw.githubusercontent.com/kubernetes/streaming/c0608bcbb62928833bccf83f4e4ab5f76bef86e7/pkg/httpstream/spdy/roundtripper.go
+      title: "k8s.io/streaming v0.38.0 SPDY TLS client"
+      published: null
+      accessed: 2026-12-30
+      quote: "tlsConn := tls.Client(rwc, tlsConfig)"
 signatures:
   status: unknown
   since_version: null
@@ -66,7 +71,7 @@ signatures:
         NewRoundTripper creates a new SpdyRoundTripper that will use the specified
         // tlsConfig.
 summary: The SPDY transport accepts Go TLS settings. Key exchange and certificate signatures remain unknown.
-last_verified: 2026-12-29
+last_verified: 2026-12-30
 confidence: unverified
 upstream_url: https://github.com/kubernetes/streaming
 dependencies:
