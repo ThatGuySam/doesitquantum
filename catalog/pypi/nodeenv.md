@@ -4,12 +4,12 @@ description: Node.js virtual environment builder.
 description_source: https://pypi.org/pypi/nodeenv/json
 latest_known_version: 1.12.0
 latest_known_version_source: https://pypi.org/pypi/nodeenv/json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-09
 applicability:
   value: applicable
   reason_code: direct
-  reason: Downloads Node.js distributions from nodejs.org over HTTPS (urllib with certifi).
+  reason: Nodeenv downloads Node.js over HTTPS with urllib.
 aliases: []
 registry: pypi/nodeenv
 id: nodeenv
@@ -31,8 +31,8 @@ signatures:
   algorithm: null
   note: ""
   sources: []
-summary: Downloads Node.js distributions from nodejs.org over HTTPS (urllib with certifi).
-last_verified: 2026-12-09
+summary: Nodeenv downloads Node.js over HTTPS with urllib. The --with-certifi option requests the certifi certificate bundle when installed.
+last_verified: 2026-12-30
 confidence: unverified
 dependencies:
   - target: pypi/certifi
@@ -52,17 +52,31 @@ scope_sources:
     published: null
     accessed: 2026-12-10
     quote: context = ssl.SSLContext(ssl.PROTOCOL_TLS)
+  - id: certifi-choice
+    url: https://raw.githubusercontent.com/ekalinin/nodeenv/1.12.0/nodeenv.py
+    title: "nodeenv 1.12.0 certificate handling"
+    published: null
+    accessed: 2026-12-30
+    quote: "Use certifi certificates if they were requested and are available"
+  - id: certifi-flag
+    url: https://raw.githubusercontent.com/ekalinin/nodeenv/1.12.0/nodeenv.py
+    title: "nodeenv 1.12.0 certificate option"
+    published: null
+    accessed: 2026-12-30
+    quote: "when --with-certifi is given and certifi is importable"
 scopes:
   - id: catalog-assessment
     label: Existing catalog assessment
     operation: tls
     plane: data
-    applies_when: Downloads Node.js distributions from nodejs.org over HTTPS (urllib with certifi).
+    applies_when: Nodeenv downloads Node.js over HTTPS with urllib. The --with-certifi option requests the certifi certificate bundle when installed.
     roles:
       - client
     role_coverage: partial
     role_source_refs:
       - trace-provider-1
+      - certifi-choice
+      - certifi-flag
     claims:
       - role: client
         capability: key_exchange
@@ -86,6 +100,8 @@ scopes:
     role_coverage: partial
     role_source_refs:
       - trace-provider-1
+      - certifi-choice
+      - certifi-flag
     claims: []
     dependency_review:
       key_exchange: partial
@@ -122,4 +138,4 @@ scopes:
 headline_scope: catalog-assessment
 ---
 
-Downloads Node.js distributions from nodejs.org over HTTPS (urllib with certifi).
+Nodeenv downloads Node.js over HTTPS with urllib. The --with-certifi option requests the certifi certificate bundle when installed.

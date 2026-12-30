@@ -137,7 +137,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [uvloop](catalog/pypi/uvloop.md) | ❓ | ❓ | ❓ | The event loop implements TCP and UDP transports using libu… |
 | [psycopg2-binary](catalog/pypi/psycopg2-binary.md) | ❓ | ❓ | ❓ | PostgreSQL adapter whose bundled libpq connects to servers;… |
 | [Mozilla Firefox](catalog/tool/firefox.md) | ✅ | ✅ | 🔶 | Firefox offers hybrid post-quantum key exchange for HTTPS b… |
-| [nodeenv](catalog/pypi/nodeenv.md) | ❓ | ❓ | ❓ | Downloads Node.js distributions from nodejs.org over HTTPS … |
+| [nodeenv](catalog/pypi/nodeenv.md) | ❓ | ❓ | ❓ | Nodeenv downloads Node.js over HTTPS with urllib. The --wit… |
 | [net-imap](catalog/rubygems/net-imap.md) | ❓ | ❓ | ❓ | IMAP client that opens connections; TLS via Ruby&#39;s openssl … |
 | [Pexpect](catalog/pypi/pexpect.md) | 🟠 | 🟠 | 🟠 | For remote sessions, the selected child program controls th… |
 | [mcp](catalog/pypi/mcp.md) | ❓ | ❓ | ❓ | The MCP SDK supports network connections over streamable HT… |
@@ -571,7 +571,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [public&#95;suffix](catalog/rubygems/public_suffix.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [httpx &#40;Python package&#41;](catalog/pypi/httpx.md) | ❓ | ❓ | ❓ | HTTPX 0.29.0 uses Python’s SSL context by default. Hybrid e… |
 | [github.com/spf13/cobra](catalog/go/github.com/spf13/cobra.md) | ➖ | ➖ | ➖ | The package parses arguments and defines command trees for … |
-| [nodeenv](catalog/pypi/nodeenv.md) | ❓ | ❓ | ❓ | Downloads Node.js distributions from nodejs.org over HTTPS … |
+| [nodeenv](catalog/pypi/nodeenv.md) | ❓ | ❓ | ❓ | Nodeenv downloads Node.js over HTTPS with urllib. The --wit… |
 | [net-imap](catalog/rubygems/net-imap.md) | ❓ | ❓ | ❓ | IMAP client that opens connections; TLS via Ruby&#39;s openssl … |
 | [addressable](catalog/rubygems/addressable.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [wheel](catalog/pypi/wheel.md) | ➖ | ➖ | ➖ | Build-time command line tool for manipulating wheel archive… |
