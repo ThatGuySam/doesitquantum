@@ -6780,3 +6780,4 @@
 {"date":"2026-12-30","type":"corrected","ecosystem":"crates","id":"aws-lc-rs","summary":"Document the ML-DSA private key seed API in aws-lc-rs 1.20.0.","source":"https://github.com/aws/aws-lc-rs/releases/tag/v1.20.0"}
 {"date":"2026-12-30","type":"corrected","ecosystem":"pypi","id":"nodeenv","summary":"Clarify that nodeenv uses certifi only when requested and available.","source":"https://raw.githubusercontent.com/ekalinin/nodeenv/1.12.0/nodeenv.py"}
 {"date":"2026-12-30","type":"corrected","ecosystem":"pypi","id":"pexpect","summary":"Cite the configurable SSH client in Pexpect pxssh.","source":"https://raw.githubusercontent.com/pexpect/pexpect/4.9/pexpect/pxssh.py"}
+{"date":"2026-12-30","type":"corrected","ecosystem":"go","id":"golang.org/x/net","summary":"Document the Go x/net HTTP/2 transport deprecation.","source":"https://raw.githubusercontent.com/golang/net/v0.65.0/http2/transport_common.go"}

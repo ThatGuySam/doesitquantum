@@ -4,7 +4,7 @@ description: This repository holds supplementary Go networking packages.
 description_source: https://pkg.go.dev/golang.org/x/net
 latest_known_version: v0.65.0
 latest_known_version_source: https://proxy.golang.org/golang.org/x/net/@latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -23,7 +23,7 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "The HTTP/2 transport uses tls.Dial unless a custom TLS dialer is set. Go 1.26 enables SecP256r1MLKEM768 and SecP384r1MLKEM1024 by default. Check the Go version, TLS configuration and peer."
+  note: "Go recommends http.Transport in place of the deprecated http2.Transport. The HTTP/2 transport uses tls.Dial unless a custom TLS dialer is set. Go 1.26 enables SecP256r1MLKEM768 and SecP384r1MLKEM1024 by default. Check the Go version, TLS configuration and peer."
   sources:
     - url: "https://github.com/golang/net"
       title: "golang/net repository description"
@@ -40,6 +40,11 @@ key_exchange:
       published: null
       accessed: "2026-12-21"
       quote: "The hybrid SecP256r1MLKEM768 and SecP384r1MLKEM1024 post-quantum key exchanges are now enabled by default."
+    - url: https://raw.githubusercontent.com/golang/net/v0.65.0/http2/transport_common.go
+      title: "Go x/net v0.65.0 HTTP/2 Transport declaration"
+      published: null
+      accessed: 2026-12-30
+      quote: "Deprecated: Use [http.Transport] instead.\ntype Transport struct {"
 signatures:
   status: "unknown"
   since_version: null
@@ -62,7 +67,7 @@ signatures:
       accessed: "2026-12-21"
       quote: "crypto/tls now supports ML-DSA signatures in TLS 1.3"
 summary: "The x/net HTTP/2 transport uses Go’s tls.Dial unless the application supplies its own TLS dialer. The selected dialer and peer determine the handshake algorithms."
-last_verified: "2026-12-21"
+last_verified: "2026-12-30"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
