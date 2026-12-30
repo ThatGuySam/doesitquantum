@@ -4,7 +4,7 @@ description: A minimal low-level HTTP client.
 description_source: https://pypi.org/pypi/httpcore2/json
 latest_known_version: 2.18.4
 latest_known_version_source: https://pypi.org/pypi/httpcore2/json
-latest_known_version_checked: 2026-12-29
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -23,13 +23,13 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: HTTPCore2 2.18.1 creates a stdlib SSL context on Linux under normal trust settings and uses Truststore on other platforms. The linked OpenSSL build and the HTTPS peer set the key exchange.
+  note: HTTPCore2 2.18.4 uses Truststore on Windows and macOS and a Python SSL context elsewhere. When enabled, SSL_CERT_FILE and SSL_CERT_DIR overrides take precedence. The linked OpenSSL build and the HTTPS peer set the key exchange.
   sources:
     - id: search-key-exchange-1
-      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.1/src/httpcore2/httpcore2/_ssl.py
-      title: HTTPCore2 2.18.1 SSL configuration
+      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.4/src/httpcore2/httpcore2/_ssl.py
+      title: HTTPCore2 2.18.4 SSL configuration
       published: null
-      accessed: 2026-12-11
+      accessed: 2026-12-30
       quote: ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
     - id: search-key-exchange-2
       url: https://raw.githubusercontent.com/sethmlarson/truststore/v0.10.5/src/truststore/_api.py
@@ -43,6 +43,21 @@ key_exchange:
       published: null
       accessed: 2026-12-11
       quote: This module uses the OpenSSL library.
+    - url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.4/src/httpcore2/httpcore2/_ssl.py
+      title: "HTTPCore2 2.18.4 platform selection"
+      published: null
+      accessed: 2026-12-30
+      quote: "if platform.system() in (\"Windows\", \"Darwin\"):  # pragma: no cover\n        return truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)"
+    - url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.4/src/httpcore2/httpcore2/_ssl.py
+      title: "HTTPCore2 2.18.4 CA file setting"
+      published: null
+      accessed: 2026-12-30
+      quote: "if _trust_env and (cafile := os.environ.get(\"SSL_CERT_FILE\")):"
+    - url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.4/src/httpcore2/httpcore2/_ssl.py
+      title: "HTTPCore2 2.18.4 CA directory setting"
+      published: null
+      accessed: 2026-12-30
+      quote: "if _trust_env and (capath := os.environ.get(\"SSL_CERT_DIR\")):"
 signatures:
   status: unknown
   since_version: null
@@ -50,10 +65,10 @@ signatures:
   note: The default context construction is platform-specific. The TLS provider, native trust backend and the peer certificate are needed before assigning a signature status.
   sources:
     - id: search-signatures-1
-      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.1/src/httpcore2/httpcore2/_ssl.py
-      title: HTTPCore2 2.18.1 SSL configuration
+      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.4/src/httpcore2/httpcore2/_ssl.py
+      title: HTTPCore2 2.18.4 SSL configuration
       published: null
-      accessed: 2026-12-11
+      accessed: 2026-12-30
       quote: ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
     - id: search-signatures-2
       url: https://raw.githubusercontent.com/sethmlarson/truststore/v0.10.5/src/truststore/_api.py
@@ -67,8 +82,8 @@ signatures:
       published: null
       accessed: 2026-12-11
       quote: This module uses the OpenSSL library.
-summary: HTTPCore2 2.18.1 selects its TLS context by platform. Post-quantum support depends on that provider, its configuration and the peer.
-last_verified: "2026-12-03"
+summary: HTTPCore2 2.18.4 selects its TLS context by platform. Post-quantum support depends on that provider, its configuration and the peer.
+last_verified: "2026-12-30"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -85,23 +100,23 @@ scope_sources:
     quote: A minimal low-level HTTP client.
     id: signatures-1
   - id: registry-1
-    url: https://pypi.org/pypi/httpcore2/2.17.1/json
-    title: httpcore2 2.17.1 registry dependency declaration
+    url: https://pypi.org/pypi/httpcore2/2.18.4/json
+    title: httpcore2 2.18.4 registry dependency declaration
     quote: truststore>=0.10
     published: null
-    accessed: 2026-12-03
+    accessed: 2026-12-30
   - id: trace-provider-4
-    url: https://raw.githubusercontent.com/pydantic/httpx2/main/src/httpcore2/httpcore2/_ssl.py
+    url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.4/src/httpcore2/httpcore2/_ssl.py
     title: HTTP Core 2 system SSL context
     published: null
-    accessed: 2026-12-10
+    accessed: 2026-12-30
     quote: ssl.create_default_context
 scopes:
   - id: tls
     label: HTTPCore2 outbound HTTPS
     operation: tls
     plane: data
-    applies_when: HTTPCore2 2.18.1 selects its TLS context by platform. Post-quantum support depends on that provider, its configuration and the peer.
+    applies_when: HTTPCore2 2.18.4 selects its TLS context by platform. Post-quantum support depends on that provider, its configuration and the peer.
     roles:
       - client
     role_coverage: complete
@@ -116,7 +131,7 @@ scopes:
           - search-key-exchange-1
           - search-key-exchange-2
           - search-key-exchange-3
-        note: HTTPCore2 2.18.1 creates a stdlib SSL context on Linux under normal trust settings and uses Truststore on other platforms. The linked OpenSSL build and the HTTPS peer set the key exchange.
+        note: HTTPCore2 2.18.4 uses Truststore on Windows and macOS and a Python SSL context elsewhere. When enabled, SSL_CERT_FILE and SSL_CERT_DIR overrides take precedence. The linked OpenSSL build and the HTTPS peer set the key exchange.
         status: unknown
       - role: client
         capability: signatures
@@ -143,7 +158,7 @@ scopes:
         selection: selected
         evaluation:
           status: unresolved
-          note: The 2.17.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
+          note: The 2.18.4 registry record declares this package. Check the installed version and selected configuration for the named operation.
   - id: trace-2
     label: HTTP Core 2 system SSL context
     operation: tls
@@ -220,4 +235,4 @@ dependencies:
     basis: declared
 ---
 
-HTTPCore2 2.18.1 selects its TLS context by platform. Post-quantum support depends on that provider, its configuration and the peer.
+HTTPCore2 2.18.4 selects its TLS context by platform. Post-quantum support depends on that provider, its configuration and the peer.
