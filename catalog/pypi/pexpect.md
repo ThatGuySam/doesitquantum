@@ -4,7 +4,7 @@ description: Pexpect lets Python applications control interactive programs and r
 description_source: https://pypi.org/pypi/pexpect/4.9.0/json
 latest_known_version: 4.9.0
 latest_known_version_source: https://pypi.org/pypi/pexpect/json
-latest_known_version_checked: 2026-12-28
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-29
 applicability:
   value: applicable
@@ -24,7 +24,7 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: The child program negotiates any remote key exchange with the peer.
+  note: The pxssh login method defaults to ssh and accepts a different client through cmd. The child program negotiates any remote key exchange with the peer.
   sources:
     - url: https://pypi.org/pypi/pexpect/4.9.0/json
       title: Pexpect 4.9.0 release description
@@ -36,6 +36,16 @@ key_exchange:
       published: null
       accessed: 2026-12-28
       quote: Pexpect can be used for automating interactive applications such as ssh
+    - url: https://raw.githubusercontent.com/pexpect/pexpect/4.9/pexpect/pxssh.py
+      title: "Pexpect pxssh login parameters"
+      published: null
+      accessed: 2026-12-30
+      quote: "ssh_config=None, cmd='ssh')"
+    - url: https://raw.githubusercontent.com/pexpect/pexpect/4.9/pexpect/pxssh.py
+      title: "Pexpect pxssh client selection"
+      published: null
+      accessed: 2026-12-30
+      quote: "Alter the ``cmd`` to change the ssh client used"
 signatures:
   status: unknown
   since_version: null
@@ -53,7 +63,7 @@ signatures:
       accessed: 2026-12-28
       quote: Pexpect can be used for automating interactive applications such as ssh
 summary: For remote sessions, the selected child program controls the connection. Key exchange and peer signatures remain unknown.
-last_verified: 2026-12-29
+last_verified: 2026-12-30
 confidence: unverified
 upstream_url: https://github.com/pexpect/pexpect
 dependencies:
