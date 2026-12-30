@@ -2,9 +2,9 @@
 schema_version: 3
 description: Low-level, data-driven core of boto 3.
 description_source: https://pypi.org/pypi/botocore/json
-latest_known_version: 1.45.9
+latest_known_version: 1.45.10
 latest_known_version_source: https://pypi.org/pypi/botocore/json
-latest_known_version_checked: 2026-12-29
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -23,19 +23,19 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: The standard botocore 1.45.5 HTTPS session uses urllib3 with a stdlib SSL context. The linked OpenSSL build and the target AWS endpoint or proxy's group selection are needed. AWS CRT paths require separate review.
+  note: The standard botocore 1.45.10 HTTPS session uses urllib3 with a stdlib SSL context. The linked OpenSSL build and the target AWS endpoint or proxy's group selection are needed. AWS CRT paths require separate review.
   sources:
     - id: search-key-exchange-1
-      url: https://raw.githubusercontent.com/boto/botocore/1.45.5/botocore/httpsession.py
-      title: botocore 1.45.5 HTTPS session
+      url: https://raw.githubusercontent.com/boto/botocore/1.45.10/botocore/httpsession.py
+      title: botocore 1.45.10 HTTPS session
       published: null
-      accessed: 2026-12-21
+      accessed: 2026-12-30
       quote: always use the std lib SSLContext instead of pyopenssl.
     - id: search-key-exchange-2
-      url: https://raw.githubusercontent.com/boto/botocore/1.45.5/botocore/httpsession.py
-      title: botocore 1.45.5 HTTPS session
+      url: https://raw.githubusercontent.com/boto/botocore/1.45.10/botocore/httpsession.py
+      title: botocore 1.45.10 HTTPS session
       published: null
-      accessed: 2026-12-21
+      accessed: 2026-12-30
       quote: self._manager = PoolManager(**self._get_pool_manager_kwargs())
     - id: search-key-exchange-3
       url: https://docs.python.org/3/library/ssl.html
@@ -50,16 +50,16 @@ signatures:
   note: The default botocore HTTPS session uses urllib3 with a stdlib SSL context. The linked OpenSSL build and endpoint or proxy certificate are needed. AWS CRT paths require separate review.
   sources:
     - id: search-signatures-1
-      url: https://raw.githubusercontent.com/boto/botocore/1.45.5/botocore/httpsession.py
-      title: botocore 1.45.5 HTTPS session
+      url: https://raw.githubusercontent.com/boto/botocore/1.45.10/botocore/httpsession.py
+      title: botocore 1.45.10 HTTPS session
       published: null
-      accessed: 2026-12-21
+      accessed: 2026-12-30
       quote: always use the std lib SSLContext instead of pyopenssl.
     - id: search-signatures-2
-      url: https://raw.githubusercontent.com/boto/botocore/1.45.5/botocore/httpsession.py
-      title: botocore 1.45.5 HTTPS session
+      url: https://raw.githubusercontent.com/boto/botocore/1.45.10/botocore/httpsession.py
+      title: botocore 1.45.10 HTTPS session
       published: null
-      accessed: 2026-12-21
+      accessed: 2026-12-30
       quote: self._manager = PoolManager(**self._get_pool_manager_kwargs())
     - id: search-signatures-3
       url: https://docs.python.org/3/library/ssl.html
@@ -67,29 +67,29 @@ signatures:
       published: null
       accessed: 2026-12-11
       quote: This module uses the OpenSSL library.
-summary: Botocore 1.45.5 delegates HTTPS to urllib3 and Python’s SSL context. Hybrid key exchange and certificate verification depend on the linked OpenSSL and AWS endpoint.
-last_verified: "2026-12-21"
+summary: Botocore 1.45.10 delegates HTTPS to urllib3 and Python’s SSL context. Hybrid key exchange and certificate verification depend on the linked OpenSSL and AWS endpoint.
+last_verified: "2026-12-30"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
-  - url: https://raw.githubusercontent.com/boto/botocore/develop/botocore/httpsession.py
+  - url: https://raw.githubusercontent.com/boto/botocore/1.45.10/botocore/httpsession.py
     title: botocore HTTPS session source
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-30'
     quote: from urllib3.poolmanager import PoolKey
     id: key-exchange-1
-  - url: https://raw.githubusercontent.com/boto/botocore/develop/botocore/httpsession.py
+  - url: https://raw.githubusercontent.com/boto/botocore/1.45.10/botocore/httpsession.py
     title: botocore HTTPS session source
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-30'
     quote: from urllib3.poolmanager import PoolKey
     id: signatures-1
   - id: registry-1
-    url: https://pypi.org/pypi/botocore/1.44.18/json
-    title: botocore 1.44.18 registry dependency declaration
+    url: https://pypi.org/pypi/botocore/1.45.10/json
+    title: botocore 1.45.10 registry dependency declaration
     quote: urllib3!=2.2.0,<3,>=1.25.4
     published: null
-    accessed: '2026-12-03'
+    accessed: '2026-12-30'
 scopes:
   - id: tls
     label: Botocore standard AWS HTTPS
@@ -110,7 +110,7 @@ scopes:
           - search-key-exchange-1
           - search-key-exchange-2
           - search-key-exchange-3
-        note: The standard botocore 1.45.5 HTTPS session uses urllib3 with a stdlib SSL context. The linked OpenSSL build and the target AWS endpoint or proxy's group selection are needed. AWS CRT paths require separate review.
+        note: The standard botocore 1.45.10 HTTPS session uses urllib3 with a stdlib SSL context. The linked OpenSSL build and the target AWS endpoint or proxy's group selection are needed. AWS CRT paths require separate review.
         status: unknown
       - role: client
         capability: signatures
@@ -137,28 +137,28 @@ scopes:
         selection: selected
         evaluation:
           status: unresolved
-          note: The 1.44.18 registry record declares this package. Check the installed version and selected configuration for the named operation.
+          note: The 1.45.10 registry record declares this package. Check the installed version and selected configuration for the named operation.
 dependencies:
   - target: pypi/awscrt
     constraint: ==0.38.3; extra == "crt"
     usage: possible
-    source: https://pypi.org/pypi/botocore/1.45.9/json
+    source: https://pypi.org/pypi/botocore/1.45.10/json
     basis: declared
   - target: pypi/jmespath
     constraint: <2.0.0,>=0.7.1
     usage: runtime
-    source: https://pypi.org/pypi/botocore/1.45.9/json
+    source: https://pypi.org/pypi/botocore/1.45.10/json
     basis: declared
   - target: pypi/python-dateutil
     constraint: <5,>=2.1
     usage: runtime
-    source: https://pypi.org/pypi/botocore/1.45.9/json
+    source: https://pypi.org/pypi/botocore/1.45.10/json
     basis: declared
   - target: pypi/urllib3
     constraint: "!=2.2.0,<3,>=1.25.4"
     usage: runtime
-    source: https://pypi.org/pypi/botocore/1.45.9/json
+    source: https://pypi.org/pypi/botocore/1.45.10/json
     basis: declared
 ---
 
-Botocore 1.45.5 delegates HTTPS to urllib3 and Python’s SSL context. Hybrid key exchange and certificate verification depend on the linked OpenSSL and AWS endpoint.
+Botocore 1.45.10 delegates HTTPS to urllib3 and Python’s SSL context. Hybrid key exchange and certificate verification depend on the linked OpenSSL and AWS endpoint.
