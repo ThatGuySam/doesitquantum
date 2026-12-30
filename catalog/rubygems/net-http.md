@@ -4,7 +4,7 @@ description: HTTP client api for Ruby.
 description_source: https://rubygems.org/api/v1/gems/net-http.json
 latest_known_version: 0.11.1
 latest_known_version_source: https://rubygems.org/api/v1/gems/net-http.json
-latest_known_version_checked: 2026-12-17
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -23,7 +23,7 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Ruby tests X25519MLKEM768 with ML-DSA-65 certificates on both peers in 0.11.0. The test requires a successful loopback handshake. Actual connections depend on Ruby OpenSSL and the peer."
+  note: "Ruby tests X25519MLKEM768 with ML-DSA-65 certificates on both peers in 0.11.0. The 0.11.1 test requires OpenSSL 3.5, the openssl gem 4.0 and a successful loopback handshake. Actual connections depend on Ruby OpenSSL and the peer."
   sources:
     - url: "https://raw.githubusercontent.com/ruby/net-http/v0.11.1/lib/net/http.rb"
       title: "raw.githubusercontent.com · http.rb"
@@ -40,11 +40,16 @@ key_exchange:
       published: null
       accessed: "2026-12-13"
       quote: "The second commit adds a TLS test with an X25519MLKEM768 key exchange and ML-DSA-65 certificates on both the server and the client."
+    - url: https://raw.githubusercontent.com/ruby/net-http/v0.11.1/test/net/http/test_https.rb
+      title: "net-http 0.11.1 HTTPS test prerequisites"
+      published: null
+      accessed: 2026-12-30
+      quote: "ML-KEM and ML-DSA need OpenSSL 3.5 and the openssl gem 4.0"
 signatures:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Ruby tests X25519MLKEM768 with ML-DSA-65 certificates on both peers in 0.11.0. The test requires a successful loopback handshake. Actual connections depend on Ruby OpenSSL and the peer."
+  note: "Ruby tests X25519MLKEM768 with ML-DSA-65 certificates on both peers in 0.11.0. The 0.11.1 test requires OpenSSL 3.5, the openssl gem 4.0 and a successful loopback handshake. Actual connections depend on Ruby OpenSSL and the peer."
   sources:
     - url: "https://raw.githubusercontent.com/ruby/net-http/v0.11.1/lib/net/http.rb"
       title: "raw.githubusercontent.com · http.rb"
@@ -56,8 +61,13 @@ signatures:
       published: null
       accessed: "2026-12-13"
       quote: "The second commit adds a TLS test with an X25519MLKEM768 key exchange and ML-DSA-65 certificates on both the server and the client."
+    - url: https://raw.githubusercontent.com/ruby/net-http/v0.11.1/test/net/http/test_https.rb
+      title: "net-http 0.11.1 HTTPS test prerequisites"
+      published: null
+      accessed: 2026-12-30
+      quote: "ML-KEM and ML-DSA need OpenSSL 3.5 and the openssl gem 4.0"
 summary: "Net::HTTP 0.11.0 tests X25519MLKEM768 with ML-DSA-65 certificates on both peers. Actual HTTPS connections depend on Ruby OpenSSL and the server."
-last_verified: "2026-12-21"
+last_verified: "2026-12-30"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -89,7 +99,7 @@ scopes:
       - role: client
         capability: key_exchange
         status: unknown
-        note: Ruby tests X25519MLKEM768 with ML-DSA-65 certificates on both peers in 0.11.0. The test requires a successful loopback handshake. Actual connections depend on Ruby OpenSSL and the peer.
+        note: Ruby tests X25519MLKEM768 with ML-DSA-65 certificates on both peers in 0.11.0. The 0.11.1 test requires OpenSSL 3.5, the openssl gem 4.0 and a successful loopback handshake. Actual connections depend on Ruby OpenSSL and the peer.
         source_refs:
           - key-exchange-1
     dependency_review:
