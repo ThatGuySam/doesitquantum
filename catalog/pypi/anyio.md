@@ -2,9 +2,9 @@
 schema_version: 3
 description: High-level concurrency and networking framework on top of asyncio or Trio.
 description_source: https://pypi.org/pypi/anyio/json
-latest_known_version: 4.16.0
+latest_known_version: 4.17.0
 latest_known_version_source: https://pypi.org/pypi/anyio/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-04
 applicability:
   value: applicable

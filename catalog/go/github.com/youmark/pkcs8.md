@@ -2,9 +2,9 @@
 schema_version: 3
 description: This Go package processes private keys in PKCS#8 format.
 description_source: https://raw.githubusercontent.com/youmark/pkcs8/a2c0da244d782506f23dd28c916a6efc2b33f9d6/README.md
-latest_known_version: v0.0.0-20240726163527-a2c0da244d78
+latest_known_version: v0.0.0-20261229062344-9cfb1fd311db
 latest_known_version_source: https://proxy.golang.org/github.com/youmark/pkcs8/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-04
 applicability:
   value: applicable

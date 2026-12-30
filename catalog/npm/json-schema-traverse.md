@@ -2,9 +2,9 @@
 schema_version: 3
 description: Traverse JSON Schema passing each schema object to callback.
 description_source: https://registry.npmjs.org/json-schema-traverse/latest
-latest_known_version: 1.0.0
+latest_known_version: 1.1.0
 latest_known_version_source: https://registry.npmjs.org/json-schema-traverse/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

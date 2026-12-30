@@ -2,9 +2,9 @@
 schema_version: 3
 description: This internal package supplies shared key encapsulation code for the hpke-js modules.
 description_source: https://raw.githubusercontent.com/dajiaji/hpke-js/9663a3d7f56d44f375357cb2f24a6175c23cad93/packages/common/mod.ts
-latest_known_version: 1.13.0
+latest_known_version: 1.14.0
 latest_known_version_source: https://registry.npmjs.org/%40hpke%2Fcommon/latest
-latest_known_version_checked: 2026-12-29
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-29
 applicability:
   value: applicable

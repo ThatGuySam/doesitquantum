@@ -2,9 +2,9 @@
 schema_version: 3
 description: This package shares request processing and authentication code across AWS SDK for JavaScript clients.
 description_source: https://raw.githubusercontent.com/aws/aws-sdk-js-v3/818465bb00b5ac4b51c4a91181e0d9ddcfac5d0a/packages-internal/core/README.md
-latest_known_version: 3.982.3
+latest_known_version: 3.982.4
 latest_known_version_source: https://registry.npmjs.org/%40aws-sdk%2Fcore/latest
-latest_known_version_checked: 2026-12-29
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-29
 applicability:
   value: applicable

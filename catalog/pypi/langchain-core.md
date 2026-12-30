@@ -2,9 +2,9 @@
 schema_version: 3
 description: LangChain Core supplies Python interfaces and utilities for language model applications.
 description_source: https://pypi.org/pypi/langchain-core/1.9.7/json
-latest_known_version: 1.9.7
+latest_known_version: 1.9.8
 latest_known_version_source: https://pypi.org/pypi/langchain-core/json
-latest_known_version_checked: 2026-12-28
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-29
 applicability:
   value: applicable

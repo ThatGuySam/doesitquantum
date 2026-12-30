@@ -2,9 +2,9 @@
 schema_version: 3
 description: Rspec-expectations provides a simple, readable API to express expected outcomes of a code example.
 description_source: https://rubygems.org/api/v1/gems/rspec-expectations.json
-latest_known_version: 3.13.6
+latest_known_version: 3.13.7
 latest_known_version_source: https://rubygems.org/api/v1/gems/rspec-expectations.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

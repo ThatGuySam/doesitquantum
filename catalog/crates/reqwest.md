@@ -2,9 +2,9 @@
 schema_version: 3
 description: Higher level HTTP client library.
 description_source: https://crates.io/api/v1/crates/reqwest
-latest_known_version: 0.13.5
-latest_known_version_source: https://crates.io/api/v1/crates/reqwest
-latest_known_version_checked: 2026-12-04
+latest_known_version: 0.13.6
+latest_known_version_source: https://index.crates.io/re/qw/reqwest
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-03
 applicability:
   value: applicable

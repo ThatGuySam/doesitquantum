@@ -2,9 +2,9 @@
 schema_version: 3
 description: Provides API clients for AWS.
 description_source: https://rubygems.org/api/v1/gems/aws-sdk-core.json
-latest_known_version: 3.278.2
+latest_known_version: 3.279.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/aws-sdk-core.json
-latest_known_version_checked: 2026-12-29
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-03
 applicability:
   value: applicable
