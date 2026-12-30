@@ -18,16 +18,19 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/filelock
     constraint: '>=3.4.0; extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/furo
     constraint: ; extra == "doc"
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/importlib-metadata
     constraint: '>=6; python_version < "3.10" and extra == "core"'
     usage: possible
@@ -43,11 +46,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/jaraco-develop
     constraint: '>=7.21; (python_version >= "3.9" and sys_platform != "cygwin") and extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/jaraco-develop
     constraint: '>=7.21; sys_platform != "cygwin" and extra == "type"'
     usage: possible
@@ -58,6 +63,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/jaraco-functools
     constraint: '>=4; extra == "core"'
     usage: possible
@@ -68,16 +74,19 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/jaraco-path
     constraint: '>=3.7.2; extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/jaraco-test
     constraint: '>=5.5; extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/jaraco-text
     constraint: '>=3.7; extra == "core"'
     usage: possible
@@ -88,6 +97,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/more-itertools
     constraint: ; extra == "core"
     usage: possible
@@ -113,31 +123,37 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/pip
     constraint: '>=19.1; extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/pygments-github-lexers
     constraint: ==0.0.5; extra == "doc"
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/pyproject-hooks
     constraint: '!=1.1; extra == "doc"'
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/pyproject-hooks
     constraint: '!=1.1; extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: '!=8.1.*,>=6; extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest-checkdocs
     constraint: '>=2.14; extra == "check"'
     usage: possible
@@ -158,6 +174,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest-mypy
     constraint: '>=1.0.1; platform_python_implementation != "PyPy" and extra == "type"'
     usage: possible
@@ -168,6 +185,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest-ruff
     constraint: '>=0.2.1; sys_platform != "cygwin" and extra == "check"'
     usage: possible
@@ -178,21 +196,25 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest-timeout
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest-xdist
     constraint: '>=3; extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/rst-linker
     constraint: '>=1.9; extra == "doc"'
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/ruff
     constraint: '>=0.13.0; sys_platform != "cygwin" and extra == "check"'
     usage: possible
@@ -203,36 +225,43 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-favicon
     constraint: ; extra == "doc"
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-inline-tabs
     constraint: ; extra == "doc"
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-lint
     constraint: ; extra == "doc"
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-notfound-page
     constraint: <2,>=1; extra == "doc"
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-reredirects
     constraint: ; extra == "doc"
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/sphinxcontrib-towncrier
     constraint: ; extra == "doc"
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/tomli
     constraint: '>=2.0.1; python_version < "3.11" and extra == "core"'
     usage: possible
@@ -243,16 +272,19 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/towncrier
     constraint: <24.7; extra == "doc"
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/virtualenv
     constraint: '>=13.0.0; extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
   - target: pypi/wheel
     constraint: '>=0.43.0; extra == "core"'
     usage: possible
@@ -263,6 +295,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/setuptools/84.2.1/json
     basis: declared
+    phase: build
 id: "setuptools"
 name: "setuptools"
 kind: "package"

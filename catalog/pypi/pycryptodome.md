@@ -165,11 +165,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/pycryptodome/4.8.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/pycryptodome/4.8.1/json
     basis: declared
+    phase: build
 ---
 
 PyCryptodome 4.8.0 adds composite ML-DSA signatures and two provisional hybrid HPKE suites. Applications select the algorithms.

@@ -37,41 +37,41 @@ confidence: unverified
 upstream_url: https://github.com/go-openapi/strfmt
 dependencies:
   - target: go/github.com/go-openapi/errors
-    constraint: v0.22.9
+    constraint: v0.23.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.29.0.mod
+    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.30.0.mod
     basis: declared
   - target: go/github.com/go-openapi/testify/v2
     constraint: v2.9.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.29.0.mod
+    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.30.0.mod
     basis: declared
   - target: go/github.com/go-viper/mapstructure/v2
     constraint: v2.6.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.29.0.mod
+    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.30.0.mod
     basis: declared
   - target: go/github.com/google/uuid
     constraint: v1.6.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.29.0.mod
+    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.30.0.mod
     basis: declared
   - target: go/github.com/oklog/ulid/v2
     constraint: v2.1.2
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.29.0.mod
+    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.30.0.mod
     basis: declared
   - target: go/golang.org/x/net
     constraint: v0.65.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.29.0.mod
+    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.30.0.mod
     basis: declared
     relationship: context
     scope: The host validator converts domain names to ASCII with IDNA.
   - target: go/golang.org/x/text
     constraint: v0.45.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.29.0.mod
+    source: https://proxy.golang.org/github.com/go-openapi/strfmt/@v/v0.30.0.mod
     basis: declared
     relationship: context
     scope: The currency validator parses ISO currency codes.

@@ -18,46 +18,55 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/zipp/4.1.2/json
     basis: declared
+    phase: build
   - target: pypi/furo
     constraint: ; extra == "doc"
     usage: possible
     source: https://pypi.org/pypi/zipp/4.1.2/json
     basis: declared
+    phase: build
   - target: pypi/jaraco-functools
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/zipp/4.1.2/json
     basis: declared
+    phase: build
   - target: pypi/jaraco-itertools
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/zipp/4.1.2/json
     basis: declared
+    phase: build
   - target: pypi/jaraco-packaging
     constraint: '>=9.3; extra == "doc"'
     usage: possible
     source: https://pypi.org/pypi/zipp/4.1.2/json
     basis: declared
+    phase: build
   - target: pypi/jaraco-test
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/zipp/4.1.2/json
     basis: declared
+    phase: build
   - target: pypi/jaraco-tidelift
     constraint: '>=1.4; extra == "doc"'
     usage: possible
     source: https://pypi.org/pypi/zipp/4.1.2/json
     basis: declared
+    phase: build
   - target: pypi/more-itertools
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/zipp/4.1.2/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: '!=8.1.*,>=6; extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/zipp/4.1.2/json
     basis: declared
+    phase: build
   - target: pypi/pytest-checkdocs
     constraint: '>=2.14; extra == "check"'
     usage: possible
@@ -78,6 +87,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/zipp/4.1.2/json
     basis: declared
+    phase: build
   - target: pypi/pytest-mypy
     constraint: '>=1.0.1; platform_python_implementation != "PyPy" and extra == "type"'
     usage: possible
@@ -93,16 +103,19 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/zipp/4.1.2/json
     basis: declared
+    phase: build
   - target: pypi/sphinx
     constraint: '>=3.5; extra == "doc"'
     usage: possible
     source: https://pypi.org/pypi/zipp/4.1.2/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-lint
     constraint: ; extra == "doc"
     usage: possible
     source: https://pypi.org/pypi/zipp/4.1.2/json
     basis: declared
+    phase: build
 id: "zipp"
 name: "zipp"
 kind: "package"

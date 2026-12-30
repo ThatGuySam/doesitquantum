@@ -30,7 +30,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/sh/a2/sha2
     basis: declared
-    phase: both
+    phase: runtime
+  - target: crates/digest
+    constraint: ^0.11
+    usage: possible
+    source: https://index.crates.io/sh/a2/sha2
+    basis: declared
+    phase: build
   - target: crates/hex-literal
     constraint: ^1
     usage: possible

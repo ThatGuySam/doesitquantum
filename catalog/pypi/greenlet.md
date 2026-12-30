@@ -18,26 +18,31 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/greenlet/3.5.6/json
     basis: declared
+    phase: build
   - target: pypi/objgraph
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/greenlet/3.5.6/json
     basis: declared
+    phase: build
   - target: pypi/psutil
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/greenlet/3.5.6/json
     basis: declared
+    phase: build
   - target: pypi/setuptools
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/greenlet/3.5.6/json
     basis: declared
+    phase: build
   - target: pypi/sphinx
     constraint: ; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/greenlet/3.5.6/json
     basis: declared
+    phase: build
 id: "greenlet"
 name: "greenlet"
 kind: "package"

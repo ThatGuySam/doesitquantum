@@ -54,7 +54,13 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ze/ro/zerocopy
     basis: declared
-    phase: both
+    phase: build
+  - target: crates/zerocopy-derive
+    constraint: =0.8.66
+    usage: possible
+    source: https://index.crates.io/ze/ro/zerocopy
+    basis: declared
+    phase: runtime
 id: "zerocopy"
 name: "zerocopy"
 kind: "package"

@@ -41,6 +41,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/sympy/1.14.0/json
     basis: declared
+    phase: build
   - target: pypi/mpmath
     constraint: <1.4,>=1.1.0
     usage: runtime
@@ -51,6 +52,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/sympy/1.14.0/json
     basis: declared
+    phase: build
 ---
 
 Computer algebra system; pure computation.

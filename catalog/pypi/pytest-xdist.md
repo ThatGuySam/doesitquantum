@@ -46,6 +46,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/pytest-xdist/3.9.0/json
     basis: declared
+    phase: build
   - target: pypi/pluggy
     constraint: ">=1.2"
     usage: runtime

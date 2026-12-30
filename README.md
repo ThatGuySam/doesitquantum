@@ -470,7 +470,6 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [unicode-ident](catalog/crates/unicode-ident.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [execnet](catalog/pypi/execnet.md) | ❓ | ❓ | ❓ | Creates gateways to remote Python interpreters over sockets… |
 | [google-auth](catalog/pypi/google-auth.md) | ❌ | ➖ | ❌ | Google Auth signs service-account JWTs with classical algor… |
-| [once&#95;cell](catalog/crates/once_cell.md) | ➖ | ➖ | ➖ | The crate provides cells that initialize their stored value… |
 | [github.com/google/uuid](catalog/go/github.com/google/uuid.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [bitflags](catalog/crates/bitflags.md) | ➖ | ➖ | ➖ | The crate expands macros that define bit flag types. |
 | [regex &#40;Rust crate&#41;](catalog/crates/regex.md) | ➖ | ➖ | ➖ | The crate compiles regular expressions and searches caller-… |
@@ -484,6 +483,7 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [golang.org/x/term](catalog/go/golang.org/x/term.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [i18n](catalog/rubygems/i18n.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [rustls-webpki](catalog/crates/rustls-webpki.md) | 🔶 | ➖ | 🔶 | Enable the aws-lc-rs feature for ML-DSA certificate signatu… |
+| [once&#95;cell](catalog/crates/once_cell.md) | ➖ | ➖ | ➖ | The crate provides cells that initialize their stored value… |
 | [pip](catalog/pypi/pip.md) | ❓ | ❓ | ❓ | pip uses its bundled Requests library for downloads. For HT… |
 | [filelock](catalog/pypi/filelock.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [activesupport](catalog/rubygems/activesupport.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
@@ -492,8 +492,8 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [cc](catalog/crates/cc.md) | ➖ | ➖ | ➖ | The crate launches a C compiler as a local Cargo build step. |
 | [bytes](catalog/crates/bytes.md) | ➖ | ➖ | ➖ | The crate provides byte buffers and interfaces for manipula… |
 | [rack](catalog/rubygems/rack.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [regex-syntax](catalog/crates/regex-syntax.md) | ➖ | ➖ | ➖ | The crate parses regular expressions and represents their s… |
 | [tzinfo](catalog/rubygems/tzinfo.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
+| [regex-syntax](catalog/crates/regex-syntax.md) | ➖ | ➖ | ➖ | The crate parses regular expressions and represents their s… |
 | [minitest](catalog/rubygems/minitest.md) | 🟠 | ➖ | ➖ | No public-key cryptography in the package’s documented role. |
 | [google.golang.org/grpc](catalog/go/google.golang.org/grpc.md) | 🔶 | 🔶 | ❓ | A gRPC application can select Go TLS credentials. Go 1.24 i… |
 | [python-dateutil](catalog/pypi/python-dateutil.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
@@ -512,8 +512,8 @@ The full registry pages in the [sitemap](#sitemap) include package scope and dep
 | [smallvec](catalog/crates/smallvec.md) | ➖ | ➖ | ➖ | The crate stores vector elements inline until the collectio… |
 | [pin-project-lite](catalog/crates/pin-project-lite.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
 | [markupsafe](catalog/pypi/markupsafe.md) | ➖ | ➖ | ➖ | The documented operation does not open network connections … |
-| [aho-corasick](catalog/crates/aho-corasick.md) | ➖ | ➖ | ➖ | The crate performs local multi-pattern substring searches o… |
 | [pathspec](catalog/pypi/pathspec.md) | ➖ | ➖ | ➖ | The package matches paths against caller-supplied patterns. |
+| [aho-corasick](catalog/crates/aho-corasick.md) | ➖ | ➖ | ➖ | The crate performs local multi-pattern substring searches o… |
 | [parking&#95;lot&#95;core](catalog/crates/parking_lot_core.md) | ➖ | ➖ | ➖ | The crate implements the primitives used to build synchroni… |
 | [rustversion](catalog/crates/rustversion.md) | ➖ | ➖ | ➖ | Compile-time macro for conditional compilation by rustc ver… |
 | [autocfg](catalog/crates/autocfg.md) | ➖ | ➖ | ➖ | This tool helps compile or package software during a build. |

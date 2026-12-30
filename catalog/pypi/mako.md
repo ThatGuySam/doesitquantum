@@ -55,6 +55,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/mako/1.4.3/json
     basis: declared
+    phase: build
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

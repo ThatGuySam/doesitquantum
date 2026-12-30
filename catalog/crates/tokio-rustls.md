@@ -222,7 +222,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/to/ki/tokio-rustls
     basis: declared
-    phase: both
+    phase: runtime
+  - target: crates/tokio
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio-rustls
+    basis: declared
+    phase: build
   - target: crates/webpki-roots
     constraint: ^1
     usage: possible

@@ -45,6 +45,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/bcrypt/5.1.0/json
     basis: declared
+    phase: build
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

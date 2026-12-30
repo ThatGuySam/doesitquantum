@@ -125,6 +125,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/pqcrypto/1.0.0/json
     basis: declared
+    phase: build
 ---
 
 Import the module for the desired parameter set. ML-KEM encapsulation and ML-DSA signing use separate APIs.

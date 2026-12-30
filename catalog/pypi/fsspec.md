@@ -200,6 +200,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/fsspec/2026.9.0/json
     basis: declared
+    phase: build
   - target: pypi/aiohttp
     constraint: '!=4.0.0a0,!=4.0.0a1; extra == "test-full"'
     usage: possible
@@ -365,6 +366,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/fsspec/2026.9.0/json
     basis: declared
+    phase: build
   - target: pypi/numpy
     constraint: ; extra == "test-full"
     usage: possible
@@ -375,6 +377,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/fsspec/2026.9.0/json
     basis: declared
+    phase: build
   - target: pypi/ocifs
     constraint: ; extra == "full"
     usage: possible
@@ -435,6 +438,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/fsspec/2026.9.0/json
     basis: declared
+    phase: build
   - target: pypi/pyarrow
     constraint: '>=1; extra == "arrow"'
     usage: possible
@@ -480,6 +484,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/fsspec/2026.9.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: ; extra == "test-full"
     usage: possible
@@ -490,6 +495,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/fsspec/2026.9.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-asyncio
     constraint: '!=0.22.0; extra == "test-full"'
     usage: possible
@@ -500,6 +506,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/fsspec/2026.9.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-benchmark
     constraint: ; extra == "test-full"
     usage: possible
@@ -510,6 +517,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/fsspec/2026.9.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-cov
     constraint: ; extra == "test-full"
     usage: possible
@@ -520,6 +528,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/fsspec/2026.9.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-mock
     constraint: ; extra == "test-full"
     usage: possible
@@ -530,6 +539,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/fsspec/2026.9.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-recording
     constraint: ; extra == "test-full"
     usage: possible
@@ -540,6 +550,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/fsspec/2026.9.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-rerunfailures
     constraint: ; extra == "test-full"
     usage: possible
@@ -575,6 +586,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/fsspec/2026.9.0/json
     basis: declared
+    phase: build
   - target: pypi/requests
     constraint: ; extra == "test-full"
     usage: possible
@@ -585,6 +597,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/fsspec/2026.9.0/json
     basis: declared
+    phase: build
   - target: pypi/s3fs
     constraint: '>=2026.6.0; extra == "full"'
     usage: possible
@@ -620,16 +633,19 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/fsspec/2026.9.0/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-design
     constraint: ; extra == "doc"
     usage: possible
     source: https://pypi.org/pypi/fsspec/2026.9.0/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-rtd-theme
     constraint: ; extra == "doc"
     usage: possible
     source: https://pypi.org/pypi/fsspec/2026.9.0/json
     basis: declared
+    phase: build
   - target: pypi/tqdm
     constraint: ; extra == "full"
     usage: possible
@@ -660,6 +676,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/fsspec/2026.9.0/json
     basis: declared
+    phase: build
   - target: pypi/zarr
     constraint: ; extra == "test-downstream"
     usage: possible

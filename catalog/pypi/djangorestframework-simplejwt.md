@@ -18,11 +18,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/cryptography
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/cryptography
     constraint: '>=3.3.1; extra == "crypto"'
     usage: possible
@@ -43,21 +45,25 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/freezegun
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/ipython
     constraint: ; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/pre-commit
     constraint: ; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/pre-commit
     constraint: ; extra == "lint"
     usage: possible
@@ -73,51 +79,61 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest-cov
     constraint: ; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest-cov
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest-django
     constraint: ; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest-django
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest-watch
     constraint: ; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest-xdist
     constraint: ; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest-xdist
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/python-jose
     constraint: ==3.3.0; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/python-jose
     constraint: ==3.3.0; extra == "python-jose"
     usage: possible
@@ -128,6 +144,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/pyupgrade
     constraint: ; extra == "lint"
     usage: possible
@@ -138,6 +155,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/ruff
     constraint: ; extra == "lint"
     usage: possible
@@ -148,46 +166,55 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/sphinx
     constraint: ; extra == "doc"
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-rtd-theme
     constraint: '>=0.1.9; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-rtd-theme
     constraint: '>=0.1.9; extra == "doc"'
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/tox
     constraint: ; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/tox
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/twine
     constraint: ; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/wheel
     constraint: ; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/yesqa
     constraint: ; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/djangorestframework-simplejwt/5.5.1/json
     basis: declared
+    phase: build
   - target: pypi/yesqa
     constraint: ; extra == "lint"
     usage: possible

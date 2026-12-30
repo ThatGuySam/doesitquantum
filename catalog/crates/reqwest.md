@@ -661,13 +661,13 @@ dependencies:
     basis: declared
     phase: runtime
   - target: crates/h3
-    constraint: ^0.0.8
+    constraint: ^0.0.9
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
     phase: runtime
   - target: crates/h3-quinn
-    constraint: ^0.0.10
+    constraint: ^0.0.12
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
@@ -721,7 +721,7 @@ dependencies:
     basis: declared
     phase: runtime
   - target: crates/hyper-util
-    constraint: ^0.1.12
+    constraint: ^0.1.23
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
@@ -768,12 +768,6 @@ dependencies:
     source: https://index.crates.io/re/qw/reqwest
     basis: declared
     phase: build
-  - target: crates/once_cell
-    constraint: ^1.18
-    usage: possible
-    source: https://index.crates.io/re/qw/reqwest
-    basis: declared
-    phase: runtime
   - target: crates/percent-encoding
     constraint: ^2.3
     usage: possible
@@ -877,7 +871,7 @@ dependencies:
     basis: declared
     phase: runtime
   - target: crates/tower-http
-    constraint: ^0.6.8
+    constraint: ^0.7.1
     usage: possible
     source: https://index.crates.io/re/qw/reqwest
     basis: declared

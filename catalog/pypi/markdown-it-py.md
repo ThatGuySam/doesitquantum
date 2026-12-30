@@ -23,6 +23,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
+    phase: build
   - target: pypi/gprof2dot
     constraint: ; extra == "profiling"
     usage: possible
@@ -103,6 +104,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-benchmark
     constraint: ; extra == "benchmarking"
     usage: possible
@@ -118,11 +120,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-timeout
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
+    phase: build
   - target: pypi/pyyaml
     constraint: ; extra == "rtd"
     usage: possible
@@ -133,6 +137,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/markdown-it-py/4.4.0/json
     basis: declared
+    phase: build
   - target: pypi/sphinx
     constraint: ; extra == "rtd"
     usage: possible

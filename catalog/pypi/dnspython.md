@@ -141,11 +141,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/dnspython/2.9.2/json
     basis: declared
+    phase: build
   - target: pypi/coverage
     constraint: '>=7.15; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/dnspython/2.9.2/json
     basis: declared
+    phase: build
   - target: pypi/cryptography
     constraint: '>=50; extra == "dnssec"'
     usage: possible
@@ -171,6 +173,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/dnspython/2.9.2/json
     basis: declared
+    phase: build
   - target: pypi/idna
     constraint: '>=3.20; extra == "idna"'
     usage: possible
@@ -181,36 +184,43 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/dnspython/2.9.2/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: '>=9.1; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/dnspython/2.9.2/json
     basis: declared
+    phase: build
   - target: pypi/pytest-cov
     constraint: '>=7.1; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/dnspython/2.9.2/json
     basis: declared
+    phase: build
   - target: pypi/quart-trio
     constraint: '>=0.12.0; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/dnspython/2.9.2/json
     basis: declared
+    phase: build
   - target: pypi/ruff
     constraint: '>=0.16.0; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/dnspython/2.9.2/json
     basis: declared
+    phase: build
   - target: pypi/sphinx
     constraint: '>=9.1.0; python_full_version >= "3.12" and extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/dnspython/2.9.2/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-rtd-theme
     constraint: '>=3.1.0; python_full_version >= "3.12" and extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/dnspython/2.9.2/json
     basis: declared
+    phase: build
   - target: pypi/trio
     constraint: '>=0.34; extra == "trio"'
     usage: possible
@@ -221,11 +231,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/dnspython/2.9.2/json
     basis: declared
+    phase: build
   - target: pypi/ty
     constraint: '>=0.0.85; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/dnspython/2.9.2/json
     basis: declared
+    phase: build
   - target: pypi/wmi
     constraint: '>=1.5.1; sys_platform == "win32" and extra == "wmi"'
     usage: possible

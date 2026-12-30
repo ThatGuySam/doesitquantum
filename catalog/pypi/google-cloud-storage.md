@@ -40,21 +40,25 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/google-cloud-storage/3.18.2/json
     basis: declared
+    phase: build
   - target: pypi/brotli
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-cloud-storage/3.18.2/json
     basis: declared
+    phase: build
   - target: pypi/coverage
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-cloud-storage/3.18.2/json
     basis: declared
+    phase: build
   - target: pypi/flake8
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-cloud-storage/3.18.2/json
     basis: declared
+    phase: build
   - target: pypi/google-api-core
     constraint: <3.0.0,>=2.27.0
     usage: runtime
@@ -80,21 +84,25 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/google-cloud-storage/3.18.2/json
     basis: declared
+    phase: build
   - target: pypi/google-cloud-kms
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-cloud-storage/3.18.2/json
     basis: declared
+    phase: build
   - target: pypi/google-cloud-pubsub
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-cloud-storage/3.18.2/json
     basis: declared
+    phase: build
   - target: pypi/google-cloud-testutils
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-cloud-storage/3.18.2/json
     basis: declared
+    phase: build
   - target: pypi/google-crc32c
     constraint: <2.0.0,>=1.6.0
     usage: runtime
@@ -135,11 +143,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/google-cloud-storage/3.18.2/json
     basis: declared
+    phase: build
   - target: pypi/numpy
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-cloud-storage/3.18.2/json
     basis: declared
+    phase: build
   - target: pypi/opentelemetry-api
     constraint: <2.0.0,>=1.1.0; extra == "tracing"
     usage: possible
@@ -150,6 +160,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/google-cloud-storage/3.18.2/json
     basis: declared
+    phase: build
   - target: pypi/proto-plus
     constraint: <2.0.0,>=1.26.1; extra == "grpc"
     usage: possible
@@ -170,51 +181,61 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/google-cloud-storage/3.18.2/json
     basis: declared
+    phase: build
   - target: pypi/py-cpuinfo
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-cloud-storage/3.18.2/json
     basis: declared
+    phase: build
   - target: pypi/pyopenssl
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-cloud-storage/3.18.2/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-cloud-storage/3.18.2/json
     basis: declared
+    phase: build
   - target: pypi/pytest-asyncio
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-cloud-storage/3.18.2/json
     basis: declared
+    phase: build
   - target: pypi/pytest-benchmark
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-cloud-storage/3.18.2/json
     basis: declared
+    phase: build
   - target: pypi/pytest-cov
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-cloud-storage/3.18.2/json
     basis: declared
+    phase: build
   - target: pypi/pytest-rerunfailures
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-cloud-storage/3.18.2/json
     basis: declared
+    phase: build
   - target: pypi/pytest-xdist
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-cloud-storage/3.18.2/json
     basis: declared
+    phase: build
   - target: pypi/pyyaml
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/google-cloud-storage/3.18.2/json
     basis: declared
+    phase: build
   - target: pypi/requests
     constraint: <3.0.0,>=2.22.0
     usage: runtime

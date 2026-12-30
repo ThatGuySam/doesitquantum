@@ -41,26 +41,31 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/docstring-parser/0.18.0/json
     basis: declared
+    phase: build
   - target: pypi/pydoctor
     constraint: '>=25.4.0; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/docstring-parser/0.18.0/json
     basis: declared
+    phase: build
   - target: pypi/pydoctor
     constraint: '>=25.4.0; extra == "docs"'
     usage: possible
     source: https://pypi.org/pypi/docstring-parser/0.18.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: ; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/docstring-parser/0.18.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/docstring-parser/0.18.0/json
     basis: declared
+    phase: build
 ---
 
 Parses Python docstrings; pure computation.

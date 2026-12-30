@@ -42,7 +42,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/ti/me/time
     basis: declared
-    phase: both
+    phase: runtime
+  - target: crates/num-conv
+    constraint: ^0.2.2
+    usage: possible
+    source: https://index.crates.io/ti/me/time
+    basis: declared
+    phase: build
   - target: crates/num_threads
     constraint: ^0.1.2
     usage: possible

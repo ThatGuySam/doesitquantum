@@ -108,7 +108,13 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ru/st/rustls-platform-verifier
     basis: declared
-    phase: both
+    phase: build
+  - target: crates/webpki-root-certs
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/ru/st/rustls-platform-verifier
+    basis: declared
+    phase: runtime
   - target: crates/windows-sys
     constraint: ">=0.52.0, <0.62.0"
     usage: possible

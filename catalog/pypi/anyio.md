@@ -13,25 +13,20 @@ applicability:
 aliases: []
 registry: pypi/anyio
 dependencies:
-  - target: pypi/exceptiongroup
-    constraint: '>=1.0.2; python_version < "3.11"'
-    usage: possible
-    source: https://pypi.org/pypi/anyio/4.16.0/json
-    basis: declared
   - target: pypi/idna
     constraint: ">=2.8"
     usage: runtime
-    source: https://pypi.org/pypi/anyio/4.16.0/json
+    source: https://pypi.org/pypi/anyio/4.17.0/json
     basis: declared
   - target: pypi/trio
     constraint: '>=0.32.0; extra == "trio"'
     usage: possible
-    source: https://pypi.org/pypi/anyio/4.16.0/json
+    source: https://pypi.org/pypi/anyio/4.17.0/json
     basis: declared
   - target: pypi/typing-extensions
     constraint: '>=4.16.0; python_version < "3.15"'
     usage: possible
-    source: https://pypi.org/pypi/anyio/4.16.0/json
+    source: https://pypi.org/pypi/anyio/4.17.0/json
     basis: declared
 id: "anyio"
 name: "anyio"

@@ -300,7 +300,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/3/a/age
     basis: declared
-    phase: both
+    phase: runtime
+  - target: crates/i18n-embed
+    constraint: ^0.16
+    usage: possible
+    source: https://index.crates.io/3/a/age
+    basis: declared
+    phase: build
   - target: crates/i18n-embed-fl
     constraint: ^0.10
     usage: runtime

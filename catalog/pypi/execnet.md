@@ -40,21 +40,25 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/execnet/2.1.2/json
     basis: declared
+    phase: build
   - target: pypi/pre-commit
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/execnet/2.1.2/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/execnet/2.1.2/json
     basis: declared
+    phase: build
   - target: pypi/tox
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/execnet/2.1.2/json
     basis: declared
+    phase: build
 scope_sources:
   - id: trace-provider-1
     url: https://raw.githubusercontent.com/pytest-dev/execnet/v2.1.2/src/execnet/multi.py

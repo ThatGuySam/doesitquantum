@@ -169,59 +169,59 @@ scopes:
           note: The effective algorithm depends on the installed provider, its settings and the configured operation.
 dependencies:
   - target: npm/@aws-sdk/checksums
-    constraint: ^3.1003.1
+    constraint: ^3.1003.2
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1198.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1199.0
     basis: declared
   - target: npm/@aws-sdk/core
-    constraint: ^3.982.3
+    constraint: ^3.982.4
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1198.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1199.0
     basis: declared
   - target: npm/@aws-sdk/credential-provider-node
-    constraint: ^3.973.3
+    constraint: ^3.973.4
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1198.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1199.0
     basis: declared
   - target: npm/@aws-sdk/middleware-sdk-s3
-    constraint: ^3.972.100
+    constraint: ^3.972.101
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1198.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1199.0
     basis: declared
   - target: npm/@aws-sdk/signature-v4-multi-region
-    constraint: ^3.996.54
+    constraint: ^3.996.55
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1198.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1199.0
     basis: declared
   - target: npm/@aws-sdk/types
     constraint: ^3.975.3
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1198.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1199.0
     basis: declared
   - target: npm/@smithy/core
     constraint: ^3.44.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1198.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1199.0
     basis: declared
   - target: npm/@smithy/fetch-http-handler
     constraint: ^5.8.1
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1198.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1199.0
     basis: declared
   - target: npm/@smithy/node-http-handler
     constraint: ^4.14.2
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1198.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1199.0
     basis: declared
   - target: npm/@smithy/types
     constraint: ^4.22.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1198.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1199.0
     basis: declared
   - target: npm/tslib
     constraint: ^2.6.2
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1198.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/3.1199.0
     basis: declared
 ---
 

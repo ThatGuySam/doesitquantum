@@ -18,11 +18,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/wrapt/2.5.2/json
     basis: declared
+    phase: build
   - target: pypi/setuptools
     constraint: ; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/wrapt/2.5.2/json
     basis: declared
+    phase: build
 id: "wrapt"
 name: "wrapt"
 kind: "package"

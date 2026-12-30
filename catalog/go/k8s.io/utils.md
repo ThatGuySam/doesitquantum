@@ -16,12 +16,12 @@ dependencies:
   - target: go/github.com/davecgh/go-spew
     constraint: v1.1.1
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/utils/@v/v0.0.0-20261209134722-0fdc4ec4e9cd.mod
+    source: https://proxy.golang.org/k8s.io/utils/@v/v0.0.0-20261228143213-df350c747765.mod
     basis: declared
   - target: go/k8s.io/klog/v2
     constraint: v2.80.1
     usage: runtime
-    source: https://proxy.golang.org/k8s.io/utils/@v/v0.0.0-20261209134722-0fdc4ec4e9cd.mod
+    source: https://proxy.golang.org/k8s.io/utils/@v/v0.0.0-20261228143213-df350c747765.mod
     basis: declared
 id: "k8s.io/utils"
 name: "k8s.io/utils"

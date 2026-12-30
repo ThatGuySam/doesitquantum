@@ -107,6 +107,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/cryptography
     constraint: ">=46.0.5"
     usage: runtime
@@ -117,41 +118,49 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/hatchling
     constraint: ; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/hypothesis
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/mypy
     constraint: ; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/mypy-protobuf
     constraint: ; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/numpy
     constraint: '>=1.23.0; python_version < "3.12" and extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/numpy
     constraint: '>=1.26.0; (python_version >= "3.12" and python_version < "3.13") and extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/numpy
     constraint: '>=2.1.0; python_version >= "3.13" and extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/pandas
     constraint: '>=1.0.0; python_version < "3.13" and extra == "pandas"'
     usage: possible
@@ -187,41 +196,49 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-cov
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-json-report
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-randomly
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-rerunfailures
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-split
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-timeout
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-xdist
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/pytz
     constraint: "*"
     usage: runtime
@@ -232,16 +249,19 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/ruff
     constraint: ; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/tomlkit
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/tomlkit
     constraint: ">=0.13"
     usage: runtime
@@ -252,21 +272,25 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/types-pytz
     constraint: ; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/tzdata
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
   - target: pypi/zstandard
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/snowflake-connector-python/5.4.0/json
     basis: declared
+    phase: build
 ---
 
 Snowflake Connector 5.3.0 can prefer hybrid TLS key exchange when configured. TLS signatures depend on the peer and TLS provider.

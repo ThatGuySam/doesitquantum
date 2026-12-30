@@ -56,6 +56,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/contourpy/1.4.0/json
     basis: declared
+    phase: build
   - target: pypi/docutils-stubs
     constraint: ; extra == "mypy"
     usage: possible
@@ -66,6 +67,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/contourpy/1.4.0/json
     basis: declared
+    phase: build
   - target: pypi/mypy
     constraint: ==2.1.0; extra == "mypy"
     usage: possible
@@ -76,6 +78,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/contourpy/1.4.0/json
     basis: declared
+    phase: build
   - target: pypi/numpy
     constraint: ">=2.0"
     usage: runtime
@@ -86,11 +89,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/contourpy/1.4.0/json
     basis: declared
+    phase: build
   - target: pypi/pre-commit
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/contourpy/1.4.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: ; extra == "test-no-images"
     usage: possible
@@ -121,16 +126,19 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/contourpy/1.4.0/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-book-theme
     constraint: ; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/contourpy/1.4.0/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-copybutton
     constraint: ; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/contourpy/1.4.0/json
     basis: declared
+    phase: build
   - target: pypi/types-pillow
     constraint: ; extra == "mypy"
     usage: possible

@@ -92,7 +92,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/wa/sm/wasmtime-wasi-http
     basis: declared
-    phase: both
+    phase: runtime
+  - target: crates/futures
+    constraint: ^0.3.31
+    usage: possible
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: build
   - target: crates/http
     constraint: ^1.5.0
     usage: runtime
@@ -158,7 +164,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/wa/sm/wasmtime-wasi-http
     basis: declared
-    phase: both
+    phase: runtime
+  - target: crates/tokio
+    constraint: ^1.51.6
+    usage: possible
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: build
   - target: crates/tokio-rustls
     constraint: ^0.26.4
     usage: possible
@@ -194,7 +206,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/wa/sm/wasmtime-wasi-http
     basis: declared
-    phase: both
+    phase: runtime
+  - target: crates/wasmtime
+    constraint: ^52.0.1
+    usage: possible
+    source: https://index.crates.io/wa/sm/wasmtime-wasi-http
+    basis: declared
+    phase: build
   - target: crates/wasmtime-wasi
     constraint: ^52.0.1
     usage: runtime

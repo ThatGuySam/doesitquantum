@@ -145,7 +145,13 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ri/ng/ring
     basis: declared
-    phase: both
+    phase: build
+  - target: crates/libc
+    constraint: ^0.2.148
+    usage: possible
+    source: https://index.crates.io/ri/ng/ring
+    basis: declared
+    phase: runtime
   - target: crates/libc
     constraint: ^0.2.155
     usage: possible

@@ -177,7 +177,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/3/r/rsa
     basis: declared
-    phase: both
+    phase: runtime
+  - target: crates/rand_core
+    constraint: ^0.10
+    usage: possible
+    source: https://index.crates.io/3/r/rsa
+    basis: declared
+    phase: build
   - target: crates/rstest
     constraint: ^0.28
     usage: possible

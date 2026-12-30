@@ -41,11 +41,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/websocket-client/1.9.2/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/websocket-client/1.9.2/json
     basis: declared
+    phase: build
   - target: pypi/python-socks
     constraint: ; extra == "optional"
     usage: possible
@@ -56,16 +58,19 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/websocket-client/1.9.2/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-rtd-theme
     constraint: '>=1.1.0; extra == "docs"'
     usage: possible
     source: https://pypi.org/pypi/websocket-client/1.9.2/json
     basis: declared
+    phase: build
   - target: pypi/websockets
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/websocket-client/1.9.2/json
     basis: declared
+    phase: build
   - target: pypi/wsaccel
     constraint: ; extra == "optional"
     usage: possible

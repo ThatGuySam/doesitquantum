@@ -104,24 +104,24 @@ scopes:
           note: The v1.63.3 registry record declares this package. Check the installed version and selected configuration for the named operation.
 dependencies:
   - target: go/github.com/aws/aws-sdk-go-v2
-    constraint: v1.51.3
+    constraint: v1.51.4
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/service/kms/@v/v1.66.1.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/service/kms/@v/v1.66.2.mod
     basis: declared
   - target: go/github.com/aws/aws-sdk-go-v2/internal/configsources
-    constraint: v1.5.21
+    constraint: v1.5.22
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/service/kms/@v/v1.66.1.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/service/kms/@v/v1.66.2.mod
     basis: declared
   - target: go/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2
-    constraint: v2.8.21
+    constraint: v2.8.22
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/service/kms/@v/v1.66.1.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/service/kms/@v/v1.66.2.mod
     basis: declared
   - target: go/github.com/aws/smithy-go
-    constraint: v1.33.0
+    constraint: v1.33.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/service/kms/@v/v1.66.1.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/service/kms/@v/v1.66.2.mod
     basis: declared
 ---
 

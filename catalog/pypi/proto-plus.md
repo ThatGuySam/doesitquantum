@@ -41,6 +41,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/proto-plus/1.29.0/json
     basis: declared
+    phase: build
   - target: pypi/protobuf
     constraint: <8.0.0,>=6.33.5
     usage: runtime

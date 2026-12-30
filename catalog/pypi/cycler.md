@@ -41,36 +41,43 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/cycler/0.12.1/json
     basis: declared
+    phase: build
   - target: pypi/matplotlib
     constraint: ; extra == 'docs'
     usage: possible
     source: https://pypi.org/pypi/cycler/0.12.1/json
     basis: declared
+    phase: build
   - target: pypi/numpydoc
     constraint: ; extra == 'docs'
     usage: possible
     source: https://pypi.org/pypi/cycler/0.12.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: ; extra == 'tests'
     usage: possible
     source: https://pypi.org/pypi/cycler/0.12.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest-cov
     constraint: ; extra == 'tests'
     usage: possible
     source: https://pypi.org/pypi/cycler/0.12.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest-xdist
     constraint: ; extra == 'tests'
     usage: possible
     source: https://pypi.org/pypi/cycler/0.12.1/json
     basis: declared
+    phase: build
   - target: pypi/sphinx
     constraint: ; extra == 'docs'
     usage: possible
     source: https://pypi.org/pypi/cycler/0.12.1/json
     basis: declared
+    phase: build
 ---
 
 Composable style cycles for matplotlib; pure computation.

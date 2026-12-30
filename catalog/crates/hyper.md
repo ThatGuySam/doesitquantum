@@ -138,7 +138,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/hy/pe/hyper
     basis: declared
-    phase: both
+    phase: runtime
+  - target: crates/tokio
+    constraint: ^1
+    usage: possible
+    source: https://index.crates.io/hy/pe/hyper
+    basis: declared
+    phase: build
   - target: crates/tokio-test
     constraint: ^0.4
     usage: possible

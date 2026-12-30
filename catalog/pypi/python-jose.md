@@ -208,11 +208,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/python-jose/3.5.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-cov
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/python-jose/3.5.0/json
     basis: declared
+    phase: build
   - target: pypi/rsa
     constraint: "!=4.1.1,!=4.4,<5.0,>=4.0"
     usage: runtime

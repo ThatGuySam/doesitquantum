@@ -489,7 +489,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/hy/pe/hyper-rustls
     basis: declared
-    phase: both
+    phase: runtime
+  - target: crates/hyper-util
+    constraint: ^0.1
+    usage: possible
+    source: https://index.crates.io/hy/pe/hyper-rustls
+    basis: declared
+    phase: build
   - target: crates/log
     constraint: ^0.4.4
     usage: possible
@@ -501,7 +507,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/hy/pe/hyper-rustls
     basis: declared
-    phase: both
+    phase: runtime
+  - target: crates/rustls
+    constraint: ^0.23
+    usage: possible
+    source: https://index.crates.io/hy/pe/hyper-rustls
+    basis: declared
+    phase: build
   - target: crates/rustls-native-certs
     constraint: ^0.8
     usage: possible
@@ -519,7 +531,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/hy/pe/hyper-rustls
     basis: declared
-    phase: both
+    phase: runtime
+  - target: crates/tokio
+    constraint: ^1.0
+    usage: possible
+    source: https://index.crates.io/hy/pe/hyper-rustls
+    basis: declared
+    phase: build
   - target: crates/tokio-rustls
     constraint: ^0.26
     usage: runtime

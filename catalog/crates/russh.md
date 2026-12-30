@@ -464,7 +464,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
-    phase: both
+    phase: runtime
+  - target: crates/rand
+    constraint: ^0.10
+    usage: possible
+    source: https://index.crates.io/ru/ss/russh
+    basis: declared
+    phase: build
   - target: crates/rand_core
     constraint: ^0.10.0
     usage: runtime
@@ -608,7 +614,19 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/ru/ss/russh
     basis: declared
-    phase: both
+    phase: runtime
+  - target: crates/tokio
+    constraint: ^1.17.0
+    usage: possible
+    source: https://index.crates.io/ru/ss/russh
+    basis: declared
+    phase: build
+  - target: crates/tokio
+    constraint: ^1.17.0
+    usage: possible
+    source: https://index.crates.io/ru/ss/russh
+    basis: declared
+    phase: runtime
   - target: crates/tokio-fd
     constraint: ^0.3
     usage: possible

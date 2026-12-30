@@ -90,7 +90,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/sl/h-/slh-dsa
     basis: declared
-    phase: both
+    phase: runtime
+  - target: crates/pkcs8
+    constraint: ^0.11
+    usage: possible
+    source: https://index.crates.io/sl/h-/slh-dsa
+    basis: declared
+    phase: build
   - target: crates/proptest
     constraint: ^1.11.0
     usage: possible

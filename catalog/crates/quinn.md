@@ -393,7 +393,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/qu/in/quinn
     basis: declared
-    phase: both
+    phase: runtime
+  - target: crates/tokio
+    constraint: ^1.28.1
+    usage: possible
+    source: https://index.crates.io/qu/in/quinn
+    basis: declared
+    phase: build
   - target: crates/tracing
     constraint: ^0.1.10
     usage: runtime

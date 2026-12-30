@@ -61,21 +61,25 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/mpmath/1.4.1/json
     basis: declared
+    phase: build
   - target: pypi/ipython
     constraint: ; extra == "tests"
     usage: possible
     source: https://pypi.org/pypi/mpmath/1.4.1/json
     basis: declared
+    phase: build
   - target: pypi/matplotlib
     constraint: ; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/mpmath/1.4.1/json
     basis: declared
+    phase: build
   - target: pypi/matplotlib
     constraint: ; extra == "tests"
     usage: possible
     source: https://pypi.org/pypi/mpmath/1.4.1/json
     basis: declared
+    phase: build
   - target: pypi/mpmath
     constraint: '[gmpy2]; extra == "gmpy"'
     usage: possible
@@ -91,21 +95,25 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/mpmath/1.4.1/json
     basis: declared
+    phase: build
   - target: pypi/packaging
     constraint: ; extra == "tests"
     usage: possible
     source: https://pypi.org/pypi/mpmath/1.4.1/json
     basis: declared
+    phase: build
   - target: pypi/pexpect
     constraint: ; extra == "tests"
     usage: possible
     source: https://pypi.org/pypi/mpmath/1.4.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: '>=6; extra == "tests"'
     usage: possible
     source: https://pypi.org/pypi/mpmath/1.4.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest-cov
     constraint: '>=7; extra == "develop"'
     usage: possible
@@ -116,6 +124,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/mpmath/1.4.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest-xdist
     constraint: ; extra == "ci"
     usage: possible
@@ -131,11 +140,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/mpmath/1.4.1/json
     basis: declared
+    phase: build
   - target: pypi/sphinxcontrib-autoprogram
     constraint: ; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/mpmath/1.4.1/json
     basis: declared
+    phase: build
   - target: pypi/wheel
     constraint: ; extra == "develop"
     usage: possible

@@ -60,7 +60,13 @@ dependencies:
     usage: possible
     source: https://index.crates.io/to/ki/tokio
     basis: declared
-    phase: both
+    phase: build
+  - target: crates/libc
+    constraint: ^0.2.168
+    usage: possible
+    source: https://index.crates.io/to/ki/tokio
+    basis: declared
+    phase: runtime
   - target: crates/loom
     constraint: ^0.7
     usage: possible

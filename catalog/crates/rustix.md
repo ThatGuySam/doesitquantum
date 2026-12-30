@@ -30,7 +30,13 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ru/st/rustix
     basis: declared
-    phase: both
+    phase: build
+  - target: crates/errno
+    constraint: ^0.3.10
+    usage: possible
+    source: https://index.crates.io/ru/st/rustix
+    basis: declared
+    phase: runtime
   - target: crates/flate2
     constraint: ^1.0
     usage: possible
@@ -42,7 +48,13 @@ dependencies:
     usage: possible
     source: https://index.crates.io/ru/st/rustix
     basis: declared
-    phase: both
+    phase: build
+  - target: crates/libc
+    constraint: ^0.2.192
+    usage: possible
+    source: https://index.crates.io/ru/st/rustix
+    basis: declared
+    phase: runtime
   - target: crates/linux-raw-sys
     constraint: ^0.12
     usage: possible

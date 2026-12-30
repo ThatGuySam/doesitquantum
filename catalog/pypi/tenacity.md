@@ -18,21 +18,25 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/tenacity/9.2.1/json
     basis: declared
+    phase: build
   - target: pypi/reno
     constraint: ; extra == "doc"
     usage: possible
     source: https://pypi.org/pypi/tenacity/9.2.1/json
     basis: declared
+    phase: build
   - target: pypi/sphinx
     constraint: ; extra == "doc"
     usage: possible
     source: https://pypi.org/pypi/tenacity/9.2.1/json
     basis: declared
+    phase: build
   - target: pypi/tornado
     constraint: '>=6.0; extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/tenacity/9.2.1/json
     basis: declared
+    phase: build
 id: "tenacity"
 name: "tenacity"
 kind: "package"

@@ -16,12 +16,12 @@ dependencies:
   - target: go/github.com/tidwall/match
     constraint: v1.2.3
     usage: runtime
-    source: https://proxy.golang.org/github.com/tidwall/gjson/@v/v1.22.2.mod
+    source: https://proxy.golang.org/github.com/tidwall/gjson/@v/v1.22.3.mod
     basis: declared
   - target: go/github.com/tidwall/pretty
     constraint: v1.3.2
     usage: runtime
-    source: https://proxy.golang.org/github.com/tidwall/gjson/@v/v1.22.2.mod
+    source: https://proxy.golang.org/github.com/tidwall/gjson/@v/v1.22.3.mod
     basis: declared
 id: "github.com/tidwall/gjson"
 name: "github.com/tidwall/gjson"

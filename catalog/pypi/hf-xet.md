@@ -41,6 +41,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/hf-xet/1.8.2/json
     basis: declared
+    phase: build
 scope_sources:
   - id: trace-provider-1
     url: https://raw.githubusercontent.com/huggingface/xet-core/v1.8.2/xet_client/Cargo.toml

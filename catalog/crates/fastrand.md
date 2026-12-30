@@ -18,7 +18,13 @@ dependencies:
     usage: possible
     source: https://index.crates.io/fa/st/fastrand
     basis: declared
-    phase: both
+    phase: build
+  - target: crates/getrandom
+    constraint: ^0.4
+    usage: possible
+    source: https://index.crates.io/fa/st/fastrand
+    basis: declared
+    phase: runtime
   - target: crates/rand
     constraint: ^0.10
     usage: possible

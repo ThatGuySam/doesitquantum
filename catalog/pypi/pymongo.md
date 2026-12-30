@@ -155,11 +155,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/pymongo/4.20.3/json
     basis: declared
+    phase: build
   - target: pypi/importlib-metadata
     constraint: '>=7.0; python_version < "3.13" and extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/pymongo/4.20.3/json
     basis: declared
+    phase: build
   - target: pypi/pykerberos
     constraint: '>=1.2.4; os_name != "nt" and extra == "gssapi"'
     usage: possible
@@ -190,11 +192,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/pymongo/4.20.3/json
     basis: declared
+    phase: build
   - target: pypi/pytest-asyncio
     constraint: '>=0.24.0; extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/pymongo/4.20.3/json
     basis: declared
+    phase: build
   - target: pypi/python-snappy
     constraint: '>=0.7.3; extra == "snappy"'
     usage: possible
@@ -205,6 +209,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/pymongo/4.20.3/json
     basis: declared
+    phase: build
   - target: pypi/requests
     constraint: <3.0,>=2.23.0; extra == "ocsp"
     usage: possible
@@ -220,21 +225,25 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/pymongo/4.20.3/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-autobuild
     constraint: '>=2024.10.3; extra == "docs"'
     usage: possible
     source: https://pypi.org/pypi/pymongo/4.20.3/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-rtd-theme
     constraint: <4,>=3.1.0; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/pymongo/4.20.3/json
     basis: declared
+    phase: build
   - target: pypi/sphinxcontrib-shellcheck
     constraint: <2,>=1.1.2; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/pymongo/4.20.3/json
     basis: declared
+    phase: build
   - target: pypi/winkerberos
     constraint: '>=0.12.2; os_name == "nt" and extra == "gssapi"'
     usage: possible

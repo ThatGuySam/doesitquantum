@@ -97,6 +97,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/google-api-core/2.46.2/json
     basis: declared
+    phase: build
   - target: pypi/proto-plus
     constraint: <2.0.0,>=1.26.1
     usage: runtime

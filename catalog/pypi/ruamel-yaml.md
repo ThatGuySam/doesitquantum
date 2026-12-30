@@ -41,6 +41,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/ruamel-yaml/0.19.1/json
     basis: declared
+    phase: build
   - target: pypi/ruamel-yaml-clib
     constraint: ; platform_python_implementation == "CPython" and extra == "oldlibyaml"
     usage: possible
@@ -61,6 +62,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/ruamel-yaml/0.19.1/json
     basis: declared
+    phase: build
 ---
 
 The documented scope is local or type-only and supplies no indication of network requests.

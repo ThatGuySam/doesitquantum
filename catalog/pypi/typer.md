@@ -39,27 +39,27 @@ dependencies:
   - target: pypi/annotated-doc
     constraint: ">=0.0.2"
     usage: runtime
-    source: https://pypi.org/pypi/typer/0.30.3/json
+    source: https://pypi.org/pypi/typer/0.32.0/json
     basis: declared
   - target: pypi/colorama
     constraint: ; platform_system == "Windows"
     usage: possible
-    source: https://pypi.org/pypi/typer/0.30.3/json
+    source: https://pypi.org/pypi/typer/0.32.0/json
     basis: declared
   - target: pypi/pydantic
     constraint: ">=2.5.3"
     usage: runtime
-    source: https://pypi.org/pypi/typer/0.30.3/json
+    source: https://pypi.org/pypi/typer/0.32.0/json
     basis: declared
   - target: pypi/rich
     constraint: ">=13.8.0"
     usage: runtime
-    source: https://pypi.org/pypi/typer/0.30.3/json
+    source: https://pypi.org/pypi/typer/0.32.0/json
     basis: declared
   - target: pypi/shellingham
     constraint: ">=1.3.0"
     usage: runtime
-    source: https://pypi.org/pypi/typer/0.30.3/json
+    source: https://pypi.org/pypi/typer/0.32.0/json
     basis: declared
 ---
 

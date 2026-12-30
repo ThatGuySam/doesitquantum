@@ -46,61 +46,73 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/uvloop/0.24.0/json
     basis: declared
+    phase: build
   - target: pypi/cython
     constraint: ~=3.1; extra == "dev"
     usage: possible
     source: https://pypi.org/pypi/uvloop/0.24.0/json
     basis: declared
+    phase: build
   - target: pypi/flake8
     constraint: ~=6.1; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/uvloop/0.24.0/json
     basis: declared
+    phase: build
   - target: pypi/mypy
     constraint: '>=0.800; extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/uvloop/0.24.0/json
     basis: declared
+    phase: build
   - target: pypi/packaging
     constraint: '>=20; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/uvloop/0.24.0/json
     basis: declared
+    phase: build
   - target: pypi/psutil
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/uvloop/0.24.0/json
     basis: declared
+    phase: build
   - target: pypi/pycodestyle
     constraint: ~=2.11.0; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/uvloop/0.24.0/json
     basis: declared
+    phase: build
   - target: pypi/pyopenssl
     constraint: ~=26.4.0; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/uvloop/0.24.0/json
     basis: declared
+    phase: build
   - target: pypi/setuptools
     constraint: '>=60; extra == "dev"'
     usage: possible
     source: https://pypi.org/pypi/uvloop/0.24.0/json
     basis: declared
+    phase: build
   - target: pypi/sphinx
     constraint: ~=4.1.2; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/uvloop/0.24.0/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-rtd-theme
     constraint: ~=0.5.2; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/uvloop/0.24.0/json
     basis: declared
+    phase: build
   - target: pypi/sphinxcontrib-asyncio
     constraint: ~=0.3.0; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/uvloop/0.24.0/json
     basis: declared
+    phase: build
   - target: runtime/python
     constraint: uvloop 0.24.0 with a CPython ssl.SSLContext
     basis: inferred

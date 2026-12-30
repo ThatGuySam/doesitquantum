@@ -50,24 +50,27 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/pytest-cov/7.1.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: ">=7"
     usage: runtime
     source: https://pypi.org/pypi/pytest-cov/7.1.0/json
     basis: declared
-    relationship: context
     phase: build
+    relationship: context
     scope: The pytest-cov plugin hooks into the pytest run loop to finish coverage collection. Pytest updates its plugin list in a separate maintenance task.
   - target: pypi/pytest-xdist
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/pytest-cov/7.1.0/json
     basis: declared
+    phase: build
   - target: pypi/virtualenv
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/pytest-cov/7.1.0/json
     basis: declared
+    phase: build
 ---
 
 Pytest coverage plugin; test tooling.

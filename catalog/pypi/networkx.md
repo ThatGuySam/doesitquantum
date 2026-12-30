@@ -76,6 +76,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/networkx/3.7/json
     basis: declared
+    phase: build
   - target: pypi/iplotx
     constraint: '>=0.9.0; extra == "example"'
     usage: possible
@@ -106,6 +107,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/networkx/3.7/json
     basis: declared
+    phase: build
   - target: pypi/numpy
     constraint: '>=2.2; extra == "default"'
     usage: possible
@@ -116,6 +118,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/networkx/3.7/json
     basis: declared
+    phase: build
   - target: pypi/osmnx
     constraint: '>=2.0.0; extra == "example"'
     usage: possible
@@ -131,6 +134,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/networkx/3.7/json
     basis: declared
+    phase: build
   - target: pypi/pre-commit
     constraint: '>=4.1; extra == "developer"'
     usage: possible
@@ -146,6 +150,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/networkx/3.7/json
     basis: declared
+    phase: build
   - target: pypi/pydot
     constraint: '>=3.0.1; extra == "extra"'
     usage: possible
@@ -161,11 +166,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/networkx/3.7/json
     basis: declared
+    phase: build
   - target: pypi/pytest-cov
     constraint: '>=4.0; extra == "test"'
     usage: possible
     source: https://pypi.org/pypi/networkx/3.7/json
     basis: declared
+    phase: build
   - target: pypi/pytest-mpl
     constraint: ; extra == "test-extras"
     usage: possible
@@ -181,6 +188,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/networkx/3.7/json
     basis: declared
+    phase: build
   - target: pypi/scikit-learn
     constraint: '>=1.6; extra == "example"'
     usage: possible
@@ -201,11 +209,13 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/networkx/3.7/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-gallery
     constraint: '>=0.18; extra == "doc"'
     usage: possible
     source: https://pypi.org/pypi/networkx/3.7/json
     basis: declared
+    phase: build
   - target: pypi/sympy
     constraint: '>=1.10; extra == "extra"'
     usage: possible
@@ -216,6 +226,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/networkx/3.7/json
     basis: declared
+    phase: build
   - target: pypi/twine
     constraint: '>=4.0; extra == "release"'
     usage: possible

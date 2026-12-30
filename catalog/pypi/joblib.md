@@ -46,116 +46,139 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/distributed
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/lz4
     constraint: ; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/lz4
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/matplotlib
     constraint: ; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/memory-profiler
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/numpy
     constraint: ; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/numpy
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/numpydoc
     constraint: ; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/pandas
     constraint: ; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/psutil
     constraint: ; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/pydata-sphinx-theme
     constraint: ; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-asyncio
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-cov
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-run-parallel
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/pytest-timeout
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/sphinx
     constraint: ; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-copybutton
     constraint: ; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-design
     constraint: ; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/sphinx-gallery
     constraint: ; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/threadpoolctl
     constraint: ; extra == "test"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
   - target: pypi/tqdm
     constraint: ; extra == "docs"
     usage: possible
     source: https://pypi.org/pypi/joblib/1.6.0/json
     basis: declared
+    phase: build
 ---
 
 Local caching and process/thread parallelism; distributed backends are optional third-party packages.

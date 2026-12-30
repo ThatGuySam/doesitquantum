@@ -59,62 +59,62 @@ dependencies:
   - target: pypi/certifi
     constraint: ">=2026.10.19"
     usage: runtime
-    source: https://pypi.org/pypi/langchain-core/1.9.7/json
+    source: https://pypi.org/pypi/langchain-core/1.9.8/json
     basis: declared
   - target: pypi/httpx
     constraint: ">=0.23.0"
     usage: runtime
-    source: https://pypi.org/pypi/langchain-core/1.9.7/json
+    source: https://pypi.org/pypi/langchain-core/1.9.8/json
     basis: declared
   - target: pypi/jsonpatch
     constraint: ">=1.33.0"
     usage: runtime
-    source: https://pypi.org/pypi/langchain-core/1.9.7/json
+    source: https://pypi.org/pypi/langchain-core/1.9.8/json
     basis: declared
   - target: pypi/jsonpointer
     constraint: ">=1.9"
     usage: runtime
-    source: https://pypi.org/pypi/langchain-core/1.9.7/json
+    source: https://pypi.org/pypi/langchain-core/1.9.8/json
     basis: declared
   - target: pypi/langchain-protocol
     constraint: ">=0.0.22"
     usage: runtime
-    source: https://pypi.org/pypi/langchain-core/1.9.7/json
+    source: https://pypi.org/pypi/langchain-core/1.9.8/json
     basis: declared
   - target: pypi/langsmith
     constraint: <1.0.0,>=0.16.12
     usage: runtime
-    source: https://pypi.org/pypi/langchain-core/1.9.7/json
+    source: https://pypi.org/pypi/langchain-core/1.9.8/json
     basis: declared
   - target: pypi/packaging
     constraint: ">=23.2.0"
     usage: runtime
-    source: https://pypi.org/pypi/langchain-core/1.9.7/json
+    source: https://pypi.org/pypi/langchain-core/1.9.8/json
     basis: declared
   - target: pypi/pydantic
     constraint: <3.0.0,>=2.7.4
     usage: runtime
-    source: https://pypi.org/pypi/langchain-core/1.9.7/json
+    source: https://pypi.org/pypi/langchain-core/1.9.8/json
     basis: declared
   - target: pypi/pyyaml
     constraint: ">=5.3.0"
     usage: runtime
-    source: https://pypi.org/pypi/langchain-core/1.9.7/json
+    source: https://pypi.org/pypi/langchain-core/1.9.8/json
     basis: declared
   - target: pypi/tenacity
     constraint: "!=8.4.0,>=8.1.0"
     usage: runtime
-    source: https://pypi.org/pypi/langchain-core/1.9.7/json
+    source: https://pypi.org/pypi/langchain-core/1.9.8/json
     basis: declared
   - target: pypi/typing-extensions
     constraint: ">=4.7.0"
     usage: runtime
-    source: https://pypi.org/pypi/langchain-core/1.9.7/json
+    source: https://pypi.org/pypi/langchain-core/1.9.8/json
     basis: declared
   - target: pypi/uuid-utils
     constraint: ">=0.12.0"
     usage: runtime
-    source: https://pypi.org/pypi/langchain-core/1.9.7/json
+    source: https://pypi.org/pypi/langchain-core/1.9.8/json
     basis: declared
 ---
 

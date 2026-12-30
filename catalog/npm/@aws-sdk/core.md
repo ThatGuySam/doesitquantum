@@ -68,42 +68,42 @@ dependencies:
   - target: npm/@aws-sdk/types
     constraint: ^3.975.3
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fcore/3.982.3
+    source: https://registry.npmjs.org/%40aws-sdk%2Fcore/3.982.4
     basis: declared
   - target: npm/@aws-sdk/xml-builder
-    constraint: ^3.972.46
+    constraint: ^3.972.47
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fcore/3.982.3
+    source: https://registry.npmjs.org/%40aws-sdk%2Fcore/3.982.4
     basis: declared
   - target: npm/@aws/lambda-invoke-store
     constraint: ^0.3.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fcore/3.982.3
+    source: https://registry.npmjs.org/%40aws-sdk%2Fcore/3.982.4
     basis: declared
   - target: npm/@smithy/core
     constraint: ^3.44.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fcore/3.982.3
+    source: https://registry.npmjs.org/%40aws-sdk%2Fcore/3.982.4
     basis: declared
   - target: npm/@smithy/signature-v4
     constraint: ^5.8.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fcore/3.982.3
+    source: https://registry.npmjs.org/%40aws-sdk%2Fcore/3.982.4
     basis: declared
   - target: npm/@smithy/types
     constraint: ^4.22.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fcore/3.982.3
+    source: https://registry.npmjs.org/%40aws-sdk%2Fcore/3.982.4
     basis: declared
   - target: npm/bowser
-    constraint: ^2.11.0
+    constraint: ^2.15.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fcore/3.982.3
+    source: https://registry.npmjs.org/%40aws-sdk%2Fcore/3.982.4
     basis: declared
   - target: npm/tslib
     constraint: ^2.6.2
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fcore/3.982.3
+    source: https://registry.npmjs.org/%40aws-sdk%2Fcore/3.982.4
     basis: declared
 ---
 

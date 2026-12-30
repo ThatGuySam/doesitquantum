@@ -36,7 +36,13 @@ dependencies:
     usage: runtime
     source: https://index.crates.io/ed/25/ed25519-dalek
     basis: declared
-    phase: both
+    phase: runtime
+  - target: crates/curve25519-dalek
+    constraint: ^5.0.0
+    usage: possible
+    source: https://index.crates.io/ed/25/ed25519-dalek
+    basis: declared
+    phase: build
   - target: crates/ed25519
     constraint: ^3
     usage: runtime

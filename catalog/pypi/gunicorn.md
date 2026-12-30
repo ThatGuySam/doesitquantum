@@ -42,6 +42,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/gunicorn/27.0.1/json
     basis: declared
+    phase: build
   - target: pypi/gevent
     constraint: '>=24.10.1; extra == "gevent"'
     usage: possible
@@ -52,6 +53,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/gunicorn/27.0.1/json
     basis: declared
+    phase: build
   - target: pypi/gunicorn-h1c
     constraint: '>=0.6.14; extra == "fast"'
     usage: possible
@@ -67,16 +69,19 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/gunicorn/27.0.1/json
     basis: declared
+    phase: build
   - target: pypi/httpx
     constraint: '[http2]>=0.23.0; extra == "testing"'
     usage: possible
     source: https://pypi.org/pypi/gunicorn/27.0.1/json
     basis: declared
+    phase: build
   - target: pypi/inotify
     constraint: '>=0.2.10; sys_platform == "linux" and extra == "testing"'
     usage: possible
     source: https://pypi.org/pypi/gunicorn/27.0.1/json
     basis: declared
+    phase: build
   - target: pypi/packaging
     constraint: ; extra == "gevent"
     usage: possible
@@ -87,21 +92,25 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/gunicorn/27.0.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest
     constraint: '>=9.0.3; extra == "testing"'
     usage: possible
     source: https://pypi.org/pypi/gunicorn/27.0.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest-asyncio
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/gunicorn/27.0.1/json
     basis: declared
+    phase: build
   - target: pypi/pytest-cov
     constraint: ; extra == "testing"
     usage: possible
     source: https://pypi.org/pypi/gunicorn/27.0.1/json
     basis: declared
+    phase: build
   - target: pypi/setproctitle
     constraint: ; extra == "setproctitle"
     usage: possible
@@ -117,6 +126,7 @@ dependencies:
     usage: possible
     source: https://pypi.org/pypi/gunicorn/27.0.1/json
     basis: declared
+    phase: build
 scope_sources:
   - id: trace-provider-1
     url: https://raw.githubusercontent.com/benoitc/gunicorn/27.0.1/gunicorn/sock.py
