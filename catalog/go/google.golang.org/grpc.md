@@ -4,7 +4,7 @@ description: Package grpc implements an RPC system called gRPC.
 description_source: https://pkg.go.dev/google.golang.org/grpc
 latest_known_version: v1.86.0
 latest_known_version_source: https://proxy.golang.org/google.golang.org/grpc/@latest
-latest_known_version_checked: 2026-12-13
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -41,6 +41,11 @@ key_exchange:
       published: null
       accessed: 2026-12-14
       quote: "The hybrid SecP256r1MLKEM768 and SecP384r1MLKEM1024 post-quantum key\nexchanges are now enabled by default."
+    - url: https://raw.githubusercontent.com/grpc/grpc-go/v1.86.0/credentials/tls.go
+      title: "gRPC Go v1.86.0 TLS credentials"
+      published: null
+      accessed: 2026-12-30
+      quote: "conn := tls.Client(rawConn, cfg)"
 signatures:
   status: "unknown"
   since_version: null
@@ -57,8 +62,13 @@ signatures:
       published: null
       accessed: 2026-12-14
       quote: "crypto/tls now supports ML-DSA signatures in TLS 1.3"
+    - url: https://raw.githubusercontent.com/grpc/grpc-go/v1.86.0/credentials/tls.go
+      title: "gRPC Go v1.86.0 TLS credentials"
+      published: null
+      accessed: 2026-12-30
+      quote: "conn := tls.Server(rawConn, c.config)"
 summary: "A gRPC application can select Go TLS credentials. Go 1.24 includes X25519MLKEM768 in its default groups unless the application overrides them."
-last_verified: "2026-12-14"
+last_verified: "2026-12-30"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
