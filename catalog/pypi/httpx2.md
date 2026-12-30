@@ -4,7 +4,7 @@ description: The next generation HTTP client.
 description_source: https://pypi.org/pypi/httpx2/json
 latest_known_version: 2.18.4
 latest_known_version_source: https://pypi.org/pypi/httpx2/json
-latest_known_version_checked: 2026-12-29
+latest_known_version_checked: 2026-12-30
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -23,25 +23,25 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: "With verification enabled, HTTPX2 2.18.1 takes its default context from HTTPCore2, which uses Truststore on Windows and macOS unless it honors an SSL_CERT_FILE or SSL_CERT_DIR override. Key exchange depends on the TLS provider and peer."
+  note: "With verification enabled, HTTPX2 2.18.4 takes its default context from HTTPCore2, which uses Truststore on Windows and macOS unless it honors an SSL_CERT_FILE or SSL_CERT_DIR override. Key exchange depends on the TLS provider and peer."
   sources:
     - id: platform-selection
-      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.1/src/httpcore2/httpcore2/_ssl.py
-      title: HTTPX2 platform selection in HTTPCore2 2.18.1
+      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.4/src/httpcore2/httpcore2/_ssl.py
+      title: HTTPX2 platform selection in HTTPCore2 2.18.4
       published: null
-      accessed: 2026-12-22
+      accessed: 2026-12-30
       quote: "if platform.system() in (\"Windows\", \"Darwin\"):"
     - id: search-key-exchange-1
-      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.1/src/httpx2/httpx2/_config.py
-      title: HTTPX2 2.18.1 SSL configuration
+      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.4/src/httpx2/httpx2/_config.py
+      title: HTTPX2 2.18.4 SSL configuration
       published: null
-      accessed: 2026-12-11
-      quote: "if verify is True: ctx = httpcore2.default_ssl_context(_trust_env=trust_env)"
+      accessed: 2026-12-30
+      quote: "ctx = httpcore2.default_ssl_context(_trust_env=trust_env)"
     - id: search-key-exchange-2
-      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.1/src/httpcore2/httpcore2/_ssl.py
-      title: HTTPCore2 2.18.1 SSL configuration
+      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.4/src/httpcore2/httpcore2/_ssl.py
+      title: HTTPCore2 2.18.4 SSL configuration
       published: null
-      accessed: 2026-12-11
+      accessed: 2026-12-30
       quote: ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
     - id: search-key-exchange-3
       url: https://raw.githubusercontent.com/sethmlarson/truststore/v0.10.5/src/truststore/_api.py
@@ -56,22 +56,22 @@ key_exchange:
       accessed: 2026-12-11
       quote: This module uses the OpenSSL library.
     - id: platform-context
-      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.1/src/httpcore2/httpcore2/_ssl.py
+      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.4/src/httpcore2/httpcore2/_ssl.py
       title: HTTPCore2 Truststore context
       published: null
-      accessed: 2026-12-22
+      accessed: 2026-12-30
       quote: "return truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)"
     - id: file-override
-      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.1/src/httpcore2/httpcore2/_ssl.py
+      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.4/src/httpcore2/httpcore2/_ssl.py
       title: HTTPCore2 certificate file override
       published: null
-      accessed: 2026-12-22
+      accessed: 2026-12-30
       quote: "if _trust_env and (cafile := os.environ.get(\"SSL_CERT_FILE\")):"
     - id: dir-override
-      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.1/src/httpcore2/httpcore2/_ssl.py
+      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.4/src/httpcore2/httpcore2/_ssl.py
       title: HTTPCore2 certificate directory override
       published: null
-      accessed: 2026-12-22
+      accessed: 2026-12-30
       quote: "if _trust_env and (capath := os.environ.get(\"SSL_CERT_DIR\")):"
 signatures:
   status: unknown
@@ -80,16 +80,16 @@ signatures:
   note: The default context comes from HTTPCore2 and uses the configured CA sources or system trust. The TLS provider, peer certificate and signature policy are still needed.
   sources:
     - id: search-signatures-1
-      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.1/src/httpx2/httpx2/_config.py
-      title: HTTPX2 2.18.1 SSL configuration
+      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.4/src/httpx2/httpx2/_config.py
+      title: HTTPX2 2.18.4 SSL configuration
       published: null
-      accessed: 2026-12-11
-      quote: "if verify is True: ctx = httpcore2.default_ssl_context(_trust_env=trust_env)"
+      accessed: 2026-12-30
+      quote: "ctx = httpcore2.default_ssl_context(_trust_env=trust_env)"
     - id: search-signatures-2
-      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.1/src/httpcore2/httpcore2/_ssl.py
-      title: HTTPCore2 2.18.1 SSL configuration
+      url: https://raw.githubusercontent.com/pydantic/httpx2/v2.18.4/src/httpcore2/httpcore2/_ssl.py
+      title: HTTPCore2 2.18.4 SSL configuration
       published: null
-      accessed: 2026-12-11
+      accessed: 2026-12-30
       quote: ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
     - id: search-signatures-3
       url: https://raw.githubusercontent.com/sethmlarson/truststore/v0.10.5/src/truststore/_api.py
@@ -103,8 +103,8 @@ signatures:
       published: null
       accessed: 2026-12-11
       quote: This module uses the OpenSSL library.
-summary: HTTPX2 2.18.1 obtains its default SSL context from HTTPCore2. Its post-quantum capabilities depend on the platform TLS provider and server.
-last_verified: "2026-12-22"
+summary: HTTPX2 2.18.4 obtains its default SSL context from HTTPCore2. Its post-quantum capabilities depend on the platform TLS provider and server.
+last_verified: "2026-12-30"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -121,23 +121,23 @@ scope_sources:
     quote: The next generation HTTP client.
     id: signatures-1
   - id: registry-1
-    url: https://pypi.org/pypi/httpx2/2.18.1/json
-    title: httpx2 2.18.1 registry dependency declaration
-    quote: httpcore2==2.18.1
+    url: https://pypi.org/pypi/httpx2/2.18.4/json
+    title: httpx2 2.18.4 registry dependency declaration
+    quote: httpcore2==2.18.4
     published: null
-    accessed: 2026-12-22
+    accessed: 2026-12-30
   - id: trace-provider-4
-    url: https://pypi.org/pypi/httpx2/2.18.1/json
+    url: https://pypi.org/pypi/httpx2/2.18.4/json
     title: HTTPX2 native HTTP transport
     published: null
-    accessed: 2026-12-10
-    quote: httpcore2==2.18.1
+    accessed: 2026-12-30
+    quote: httpcore2==2.18.4
 scopes:
   - id: tls
     label: HTTPX2 outbound HTTPS
     operation: tls
     plane: data
-    applies_when: HTTPX2 2.18.1 obtains its default SSL context from HTTPCore2. Its post-quantum capabilities depend on the platform TLS provider and server.
+    applies_when: HTTPX2 2.18.4 obtains its default SSL context from HTTPCore2. Its post-quantum capabilities depend on the platform TLS provider and server.
     roles:
       - client
     role_coverage: complete
@@ -157,7 +157,7 @@ scopes:
           - platform-context
           - file-override
           - dir-override
-        note: With verification enabled, HTTPX2 2.18.1 takes its default context from HTTPCore2, which uses Truststore on Windows and macOS unless it honors an SSL_CERT_FILE or SSL_CERT_DIR override. Key exchange depends on the TLS provider and peer.
+        note: With verification enabled, HTTPX2 2.18.4 takes its default context from HTTPCore2, which uses Truststore on Windows and macOS unless it honors an SSL_CERT_FILE or SSL_CERT_DIR override. Key exchange depends on the TLS provider and peer.
         status: unknown
       - role: client
         capability: signatures
@@ -177,7 +177,7 @@ scopes:
         capability: key_exchange
         group: httpcore2
         target: pypi/httpcore2
-        version_constraint: httpcore2==2.18.1; sys_platform != "emscripten"
+        version_constraint: httpcore2==2.18.4; sys_platform != "emscripten"
         applies_when: Check httpcore2 and Python ssl for the effective algorithms.
         feature: HTTP transport on non-Emscripten platforms
         source_refs:
@@ -185,12 +185,12 @@ scopes:
         selection: selected
         evaluation:
           status: unresolved
-          note: The 2.18.1 registry record declares this package. Check the installed version and selected configuration for the named operation.
+          note: The 2.18.4 registry record declares this package. Check the installed version and selected configuration for the named operation.
   - id: trace-2
     label: HTTPX2 native HTTP transport
     operation: tls
     plane: data
-    applies_when: HTTPS using HTTPX2 2.18.1 default transport outside Emscripten.
+    applies_when: HTTPS using HTTPX2 2.18.4 default transport outside Emscripten.
     roles:
       - client
     role_coverage: partial
@@ -206,8 +206,8 @@ scopes:
         capability: key_exchange
         group: transport
         target: pypi/httpcore2
-        version_constraint: httpcore2==2.18.1
-        applies_when: HTTPS using HTTPX2 2.18.1 default transport outside Emscripten.
+        version_constraint: httpcore2==2.18.4
+        applies_when: HTTPS using HTTPX2 2.18.4 default transport outside Emscripten.
         feature: HTTPX2 native HTTP transport
         source_refs:
           - trace-provider-4
@@ -220,8 +220,8 @@ scopes:
         capability: signatures
         group: transport
         target: pypi/httpcore2
-        version_constraint: httpcore2==2.18.1
-        applies_when: HTTPS using HTTPX2 2.18.1 default transport outside Emscripten.
+        version_constraint: httpcore2==2.18.4
+        applies_when: HTTPS using HTTPX2 2.18.4 default transport outside Emscripten.
         feature: HTTPX2 native HTTP transport
         source_refs:
           - trace-provider-4
@@ -307,4 +307,4 @@ dependencies:
     basis: declared
 ---
 
-HTTPX2 2.18.1 obtains its default SSL context from HTTPCore2. Its post-quantum capabilities depend on the platform TLS provider and server.
+HTTPX2 2.18.4 obtains its default SSL context from HTTPCore2. Its post-quantum capabilities depend on the platform TLS provider and server.
