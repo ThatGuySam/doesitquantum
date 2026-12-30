@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: eBay is a marketplace for buying and selling new and used items, including electronics and collectibles.
+description_source: https://play.google.com/store/apps/details?id=com.ebay.mobile&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

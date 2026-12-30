@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Pluto TV combines live television channels with on-demand films and shows.
+description_source: https://play.google.com/store/apps/details?id=tv.pluto.android&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

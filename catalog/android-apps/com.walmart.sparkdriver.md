@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Spark Driver helps drivers shop for and deliver orders for Walmart and other businesses.
+description_source: https://play.google.com/store/apps/details?id=com.walmart.sparkdriver&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

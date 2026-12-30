@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: AliExpress is a shopping app for browsing products such as clothing, toys and electronics.
+description_source: https://play.google.com/store/apps/details?id=com.alibaba.aliexpresshd&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

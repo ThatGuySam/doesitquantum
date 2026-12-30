@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Google Gemini is an AI assistant for conversation, planning and help with tasks such as writing code.
+description_source: https://play.google.com/store/apps/details?id=com.google.android.apps.bard&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

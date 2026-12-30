@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Life360 lets family members and friends share their locations.
+description_source: https://play.google.com/store/apps/details?id=com.life360.android.safetymapd&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

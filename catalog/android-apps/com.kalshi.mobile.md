@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Kalshi is a prediction market where people trade on the outcomes of events such as sports matches.
+description_source: https://play.google.com/store/apps/details?id=com.kalshi.mobile&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

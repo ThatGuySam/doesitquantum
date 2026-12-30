@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Shop lets people buy from Shopify stores and track their orders in one place.
+description_source: https://play.google.com/store/apps/details?id=com.shopify.arrive&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

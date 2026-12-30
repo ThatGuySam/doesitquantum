@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Chime offers checking and savings accounts with tools for automatic saving.
+description_source: https://play.google.com/store/apps/details?id=com.onedebit.chime&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Temu is a shopping app for products ranging from clothing and cosmetics to home decor.
+description_source: https://play.google.com/store/apps/details?id=com.einnovation.temu&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

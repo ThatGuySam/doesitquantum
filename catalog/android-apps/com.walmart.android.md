@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: The Walmart app supports shopping for groceries and other products for pickup, delivery or shipping.
+description_source: https://play.google.com/store/apps/details?id=com.walmart.android&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

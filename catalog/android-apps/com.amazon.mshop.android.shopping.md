@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Amazon Shopping lets people shop on Amazon and track their deliveries.
+description_source: https://play.google.com/store/apps/details?id=com.amazon.mShop.android.shopping&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

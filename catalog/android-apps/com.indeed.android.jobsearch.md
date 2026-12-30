@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Indeed helps job seekers search listings, filter results and apply for work on their phones.
+description_source: https://play.google.com/store/apps/details?id=com.indeed.android.jobsearch&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

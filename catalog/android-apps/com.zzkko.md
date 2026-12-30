@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: SHEIN sells clothing, accessories, home goods and electronics through its shopping app.
+description_source: https://play.google.com/store/apps/details?id=com.zzkko&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

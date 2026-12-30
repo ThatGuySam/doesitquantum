@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Peacock streams films, original series and TV shows from networks including NBC and Bravo.
+description_source: https://play.google.com/store/apps/details?id=com.peacocktv.peacockandroid&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: TextNow provides a US phone number for calls and text messages over Wi-Fi.
+description_source: https://play.google.com/store/apps/details?id=com.enflick.android.TextNow&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

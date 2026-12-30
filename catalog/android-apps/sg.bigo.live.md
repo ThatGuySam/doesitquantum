@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: BIGO LIVE lets viewers watch live broadcasts and chat with other people in the stream.
+description_source: https://play.google.com/store/apps/details?id=sg.bigo.live&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Netflix offers movies, TV series and live events on mobile devices.
+description_source: https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

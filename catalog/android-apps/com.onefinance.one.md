@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: OnePay provides tools for sending money, making payments and managing spending.
+description_source: https://play.google.com/store/apps/details?id=com.onefinance.one
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Zoom Workplace brings meetings, team chat, phone calls and shared documents into one app.
+description_source: https://play.google.com/store/apps/details?id=us.zoom.videomeetings&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

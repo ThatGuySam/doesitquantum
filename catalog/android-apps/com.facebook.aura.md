@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Muse from Meta is an AI assistant for managing email, scheduling reminders and making reservations.
+description_source: https://play.google.com/store/apps/details?id=com.facebook.aura&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

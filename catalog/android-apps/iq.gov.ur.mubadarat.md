@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Iraq’s Watan initiative lets eligible families apply online for residential land.
+description_source: https://play.google.com/store/apps/details?id=iq.gov.ur.mubadarat
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

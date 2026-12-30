@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Vinted is a marketplace where members buy and sell secondhand items.
+description_source: https://play.google.com/store/apps/details?id=fr.vinted&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

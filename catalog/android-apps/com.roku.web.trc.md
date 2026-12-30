@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: The Roku app streams free films, television shows and live channels on phones, tablets and Google TV.
+description_source: https://play.google.com/store/apps/details?id=com.roku.web.trc&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

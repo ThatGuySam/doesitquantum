@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: T-Life lets T-Mobile customers manage accounts and devices, compare plans and access benefits.
+description_source: https://play.google.com/store/apps/details?id=com.tmobile.tuesdays&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

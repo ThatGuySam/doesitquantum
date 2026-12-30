@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: ChatGPT supports voice conversations and can generate or edit images from written instructions.
+description_source: https://play.google.com/store/apps/details?id=com.openai.chatgpt&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

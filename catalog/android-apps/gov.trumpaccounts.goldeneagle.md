@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Trump Accounts lets families activate and manage an eligible child’s account after enrollment.
+description_source: https://play.google.com/store/apps/details?id=gov.trumpaccounts.goldeneagle
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

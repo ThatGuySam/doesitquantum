@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: VIZIO lets people control their VIZIO devices and stream live channels through WatchFree+.
+description_source: https://play.google.com/store/apps/details?id=com.vizio.vue.launcher&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

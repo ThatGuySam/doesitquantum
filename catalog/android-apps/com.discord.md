@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Discord lets groups talk by text, voice or video, including while playing games.
+description_source: https://play.google.com/store/apps/details?id=com.discord&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

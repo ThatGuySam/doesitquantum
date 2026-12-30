@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Capital One Mobile lets account holders check balances, export statements and pay bills.
+description_source: https://play.google.com/store/apps/details?id=com.konylabs.capitalone&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null

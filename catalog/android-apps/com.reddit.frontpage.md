@@ -1,7 +1,7 @@
 ---
 schema_version: 3
-description: null
-description_source: null
+description: Reddit hosts online communities where members ask questions, share opinions and discuss common interests.
+description_source: https://play.google.com/store/apps/details?id=com.reddit.frontpage&hl=en_US&gl=US
 latest_known_version: null
 latest_known_version_source: null
 latest_known_version_checked: null
