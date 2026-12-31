@@ -2,9 +2,9 @@
 schema_version: 3
 description: Measures the displayed width of unicode strings in a terminal.
 description_source: https://pypi.org/pypi/wcwidth/json
-latest_known_version: 0.9.6
+latest_known_version: 0.9.7
 latest_known_version_source: https://pypi.org/pypi/wcwidth/json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-31
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

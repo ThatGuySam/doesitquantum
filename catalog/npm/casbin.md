@@ -2,9 +2,9 @@
 schema_version: 3
 description: An authorization library that supports access control models like ACL, RBAC, ABAC in Node.JS.
 description_source: https://registry.npmjs.org/casbin/latest
-latest_known_version: 5.51.1
+latest_known_version: 5.52.1
 latest_known_version_source: https://registry.npmjs.org/casbin/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-31
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

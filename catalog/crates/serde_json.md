@@ -2,9 +2,9 @@
 schema_version: 3
 description: The serde_json crate converts between JSON and Rust data structures using Serde.
 description_source: https://raw.githubusercontent.com/serde-rs/json/v1.0.157/README.md
-latest_known_version: 1.0.157
-latest_known_version_source: https://crates.io/api/v1/crates/serde_json
-latest_known_version_checked: 2026-12-08
+latest_known_version: 1.0.158
+latest_known_version_source: https://index.crates.io/se/rd/serde_json
+latest_known_version_checked: 2026-12-31
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

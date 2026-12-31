@@ -2,9 +2,9 @@
 schema_version: 3
 description: This Go library implements the Domain Name System.
 description_source: https://pkg.go.dev/github.com/miekg/dns
-latest_known_version: v1.1.74
+latest_known_version: v1.1.75
 latest_known_version_source: https://proxy.golang.org/github.com/miekg/dns/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2026-12-31
 status_changed: 2026-12-03
 applicability:
   value: applicable

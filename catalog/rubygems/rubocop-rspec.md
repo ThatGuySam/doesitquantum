@@ -2,9 +2,9 @@
 schema_version: 3
 description: Code style checking for RSpec files.
 description_source: https://rubygems.org/api/v1/gems/rubocop-rspec.json
-latest_known_version: 3.11.0
+latest_known_version: 3.12.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/rubocop-rspec.json
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-31
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

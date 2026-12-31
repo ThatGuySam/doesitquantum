@@ -2,9 +2,9 @@
 schema_version: 3
 description: Node.js releases data.
 description_source: https://registry.npmjs.org/node-releases/latest
-latest_known_version: 2.0.71
+latest_known_version: 2.0.72
 latest_known_version_source: https://registry.npmjs.org/node-releases/latest
-latest_known_version_checked: 2026-12-24
+latest_known_version_checked: 2026-12-31
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

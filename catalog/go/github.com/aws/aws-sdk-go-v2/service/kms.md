@@ -2,9 +2,9 @@
 schema_version: 3
 description: Package kms provides the API client, operations, and parameter types for AWS Key Management Service.
 description_source: https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/service/kms
-latest_known_version: v1.66.2
+latest_known_version: v1.66.3
 latest_known_version_source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/service/kms/@latest
-latest_known_version_checked: 2026-12-30
+latest_known_version_checked: 2026-12-31
 status_changed: 2026-12-03
 applicability:
   value: applicable

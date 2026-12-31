@@ -2,9 +2,9 @@
 schema_version: 3
 description: A Hybrid Public Key Encryption (HPKE) core module for various JavaScript runtimes.
 description_source: https://registry.npmjs.org/@hpke%2Fcore/latest
-latest_known_version: 1.10.1
-latest_known_version_source: https://registry.npmjs.org/@hpke%2Fcore/latest
-latest_known_version_checked: 2026-12-25
+latest_known_version: 1.11.0
+latest_known_version_source: https://registry.npmjs.org/%40hpke%2Fcore/latest
+latest_known_version_checked: 2026-12-31
 status_changed: 2026-12-03
 applicability:
   value: applicable
