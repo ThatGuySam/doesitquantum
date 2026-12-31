@@ -4,7 +4,7 @@ description: An HTTP(s) proxy http.Agent implementation for HTTPS.
 description_source: https://registry.npmjs.org/https-proxy-agent/latest
 latest_known_version: 9.1.2
 latest_known_version_source: https://registry.npmjs.org/https-proxy-agent/latest
-latest_known_version_checked: 2026-12-29
+latest_known_version_checked: 2026-12-31
 status_changed: 2026-12-11
 applicability:
   value: applicable
@@ -26,16 +26,16 @@ key_exchange:
   note: Configure an HTTPS proxy and run on official Node.js 22.20 or an equivalent OpenSSL 3.5+ build. The proxy TLS leg can negotiate X25519MLKEM768 with a compatible TLS 1.3 proxy.
   sources:
     - id: search-20261210-key-exchange-1
-      url: https://raw.githubusercontent.com/TooTallNate/proxy-agents/https-proxy-agent%409.1.0/packages/https-proxy-agent/src/index.ts
-      title: raw.githubusercontent.com · src/index.ts
+      url: https://raw.githubusercontent.com/TooTallNate/proxy-agents/https-proxy-agent%409.1.2/packages/https-proxy-agent/src/index.ts
+      title: https-proxy-agent 9.1.2 proxy connection
       published: null
-      accessed: 2026-12-11
+      accessed: 2026-12-31
       quote: if (proxy.protocol === 'https:')
     - id: search-20261210-key-exchange-2
-      url: https://raw.githubusercontent.com/TooTallNate/proxy-agents/https-proxy-agent%409.1.0/packages/https-proxy-agent/src/index.ts
-      title: raw.githubusercontent.com · src/index.ts
+      url: https://raw.githubusercontent.com/TooTallNate/proxy-agents/https-proxy-agent%409.1.2/packages/https-proxy-agent/src/index.ts
+      title: https-proxy-agent 9.1.2 proxy connection
       published: null
-      accessed: 2026-12-11
+      accessed: 2026-12-31
       quote: socket = tls.connect(setServernameFromNonIpHost(this.connectOpts));
     - id: search-20261210-key-exchange-3
       url: https://nodejs.org/en/blog/release/v22.20.0
@@ -58,13 +58,13 @@ signatures:
   note: The HTTPS proxy leg uses Node TLS. The effective TLS signature depends on the proxy's certificate and the Node/OpenSSL build. The origin's separate certificate chain can differ.
   sources:
     - id: search-20261210-signatures-1
-      url: https://raw.githubusercontent.com/TooTallNate/proxy-agents/https-proxy-agent%409.1.0/packages/https-proxy-agent/src/index.ts
-      title: raw.githubusercontent.com · src/index.ts
+      url: https://raw.githubusercontent.com/TooTallNate/proxy-agents/https-proxy-agent%409.1.2/packages/https-proxy-agent/src/index.ts
+      title: https-proxy-agent 9.1.2 proxy connection
       published: null
-      accessed: 2026-12-11
+      accessed: 2026-12-31
       quote: socket = tls.connect(setServernameFromNonIpHost(this.connectOpts));
 summary: https-proxy-agent can use hybrid TLS on the connection to an HTTPS proxy with a compatible Node runtime and proxy. The destination connection is separate.
-last_verified: "2026-12-03"
+last_verified: "2026-12-31"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
