@@ -6942,3 +6942,4 @@
 {"date":"2026-12-31","type":"corrected","ecosystem":"rubygems","id":"jwt","summary":"Cite the Ruby JWT 3.6.0 ML-DSA verification example.","source":"https://raw.githubusercontent.com/jwt/ruby-jwt/v3.6.0/README.md"}
 {"date":"2026-12-31","type":"corrected","ecosystem":"tool","id":"curl","summary":"Document the wolfSSL build requirement for hybrid groups.","source":"https://raw.githubusercontent.com/curl/curl/curl-8_24_0/lib/vtls/wolfssl.c"}
 {"date":"2026-12-31","type":"corrected","ecosystem":"go","id":"go.mongodb.org/mongo-driver","summary":"Cite the MongoDB Go driver’s TLS configuration API.","source":"https://raw.githubusercontent.com/mongodb/mongo-go-driver/v2.11.0/mongo/options/clientoptions.go"}
+{"date":"2026-12-31","type":"corrected","ecosystem":"pypi","id":"sse-starlette","summary":"Document the Starlette event stream handoff to ASGI.","source":"https://raw.githubusercontent.com/sysid/sse-starlette/v5.0.1/sse_starlette/sse.py"}

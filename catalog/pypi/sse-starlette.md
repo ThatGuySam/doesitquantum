@@ -4,7 +4,7 @@ description: SSE plugin for Starlette.
 description_source: https://pypi.org/pypi/sse-starlette/json
 latest_known_version: 5.0.1
 latest_known_version_source: https://pypi.org/pypi/sse-starlette/json
-latest_known_version_checked: 2026-12-30
+latest_known_version_checked: 2026-12-31
 status_changed: 2026-12-09
 applicability:
   value: applicable
@@ -23,8 +23,18 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
-  sources: []
+  note: "EventSourceResponse passes messages to the ASGI server. The server’s TLS configuration remains unverified."
+  sources:
+    - url: https://raw.githubusercontent.com/sysid/sse-starlette/v5.0.1/sse_starlette/sse.py
+      title: sse-starlette 5.0.1 response entry point
+      published: null
+      accessed: 2026-12-31
+      quote: "Entrypoint for Starlette's ASGI contract."
+    - url: https://raw.githubusercontent.com/sysid/sse-starlette/v5.0.1/sse_starlette/sse.py
+      title: sse-starlette 5.0.1 response delivery
+      published: null
+      accessed: 2026-12-31
+      quote: "Send one ASGI message, applying the response's per-send timeout."
 signatures:
   status: unknown
   since_version: null
@@ -32,8 +42,8 @@ signatures:
   note: ""
   sources: []
 summary: The package serves event streams through Starlette and an ASGI server.
-last_verified: 2026-12-12
-confidence: unverified
+last_verified: 2026-12-31
+confidence: primary
 upstream_url: https://github.com/sysid/sse-starlette
 dependencies:
   - target: pypi/aiosqlite
