@@ -4,7 +4,7 @@ description: This internal package supplies shared key encapsulation code for th
 description_source: https://raw.githubusercontent.com/dajiaji/hpke-js/9663a3d7f56d44f375357cb2f24a6175c23cad93/packages/common/mod.ts
 latest_known_version: 1.14.0
 latest_known_version_source: https://registry.npmjs.org/%40hpke%2Fcommon/latest
-latest_known_version_checked: 2026-12-30
+latest_known_version_checked: 2026-12-31
 status_changed: 2026-12-29
 applicability:
   value: applicable
@@ -22,7 +22,7 @@ parent: null
 uses_public_key_crypto: yes
 key_exchange:
   status: unknown
-  note: The shared API alone does not identify the mechanism a caller selects.
+  note: "The shared KemId list includes ML-KEM-512, ML-KEM-768, ML-KEM-1024 and X-Wing. The calling module selects the mechanism."
   since_version: null
   algorithm: null
   sources:
@@ -44,6 +44,11 @@ key_exchange:
       published: null
       accessed: 2026-12-29
       quote: "public async decap(params: RecipientContextParams): Promise<ArrayBuffer> {"
+    - url: https://raw.githubusercontent.com/dajiaji/hpke-js/34d80ab4ffd29a4a5dec98a3de990414e208231f/packages/common/src/identifiers.ts
+      title: "@hpke/common 1.14.0 KEM identifiers"
+      published: null
+      accessed: 2026-12-31
+      quote: "MlKem512: 0x0040,\n  MlKem768: 0x0041,\n  MlKem1024: 0x0042,\n  XWing: 0x647a,"
 signatures:
   status: unknown
   note: The upstream documentation identifies an internal HPKE module and leaves signing behavior unresolved.
@@ -58,7 +63,7 @@ signatures:
         Do not install this package directly, it is an internal package used by
         [@hpke/core](https://jsr.io/@hpke/core),
 summary: The hpke-js modules share this internal implementation. The calling module selects the key encapsulation mechanism.
-last_verified: 2026-12-29
+last_verified: 2026-12-31
 confidence: primary
 dependencies: []
 ---
