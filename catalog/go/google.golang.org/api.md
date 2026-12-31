@@ -4,7 +4,7 @@ description: Package api is the root of the packages used to access Google Cloud
 description_source: https://pkg.go.dev/google.golang.org/api
 latest_known_version: v0.319.0
 latest_known_version_source: https://proxy.golang.org/google.golang.org/api/@latest
-latest_known_version_checked: 2026-12-15
+latest_known_version_checked: 2026-12-31
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -23,13 +23,23 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Inherits from Go net/http or gRPC TLS."
+  note: "The HTTP transport uses a supplied DialTLSContext function when present. The gRPC transport has a separate dial path."
   sources:
     - url: "https://github.com/googleapis/google-api-go-client"
       title: "googleapis/google-api-go-client repository description"
       published: null
       accessed: "2026-12-03"
       quote: "Auto-generated Google APIs for Go."
+    - url: https://raw.githubusercontent.com/googleapis/google-api-go-client/630c9a7a1cf641faa51c4fc59c4117752d54ef04/transport/http/dial.go
+      title: Google API Go client v0.319.0 HTTP transport
+      published: null
+      accessed: 2026-12-31
+      quote: "trans.DialTLSContext = dialTLSContext"
+    - url: https://raw.githubusercontent.com/googleapis/google-api-go-client/v0.319.0/transport/grpc/dial.go
+      title: Google API Go client v0.319.0 gRPC transport
+      published: null
+      accessed: 2026-12-31
+      quote: "return dialContext(ctx, endpoint, grpcOpts...)"
 signatures:
   status: "unknown"
   since_version: null
@@ -42,7 +52,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Auto-generated Google APIs for Go."
 summary: "Google’s Go API clients can use HTTP or gRPC. The selected transport determines TLS settings, and the authentication configuration controls request credentials."
-last_verified: "2026-12-23"
+last_verified: "2026-12-31"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
