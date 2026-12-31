@@ -4,7 +4,7 @@ description: curl is a command-line tool and library for transferring data using
 description_source: https://github.com/curl/curl
 latest_known_version: curl-8_24_0
 latest_known_version_source: https://github.com/curl/curl/releases.atom
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2026-12-31
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -22,13 +22,23 @@ key_exchange:
   status: "needs-info"
   since_version: null
   algorithm: null
-  note: "The selected libcurl TLS backend and version determine the available groups and which are preferred."
+  note: "The wolfSSL backend needs OPENSSL_EXTRA for its group list API to accept X25519MLKEM768. The standard --enable-curl build sets it. The tiny build omits it."
   sources:
     - url: "https://curl.se/libcurl/c/tls-options.html"
       title: "libcurl TLS backend support"
       published: null
       accessed: "2026-12-03"
       quote: "libcurl can use different TLS backends, selected at both build-time and runtime."
+    - url: https://raw.githubusercontent.com/curl/curl/curl-8_24_0/lib/vtls/wolfssl.c
+      title: curl 8.24.0 wolfSSL group selection
+      published: null
+      accessed: 2026-12-31
+      quote: "wolfSSL_CTX_set1_groups_list() accepts PQC/hybrid groups (e.g.\n   X25519MLKEM768) that wolfSSL_CTX_set1_curves_list() rejects. It needs\n   OPENSSL_EXTRA, which wolfSSL's --enable-curl sets but --enable-curl=tiny\n   does not."
+    - url: https://curl.se/libcurl/c/CURLOPT_SSL_EC_CURVES.html
+      title: libcurl CURLOPT_SSL_EC_CURVES backend support
+      published: null
+      accessed: 2026-12-31
+      quote: "This option works only with the following TLS backends: OpenSSL and wolfSSL"
 signatures:
   status: "unknown"
   since_version: null
@@ -41,7 +51,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "libcurl can use different TLS backends, selected at both build-time and runtime."
 summary: "Hybrid key exchange depends on the TLS backend and version in your build. Run curl -V to identify them."
-last_verified: "2026-12-09"
+last_verified: "2026-12-31"
 confidence: "primary"
 headline_scope: tls
 scope_sources:

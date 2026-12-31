@@ -6940,3 +6940,4 @@
 {"date":"2026-12-31","type":"corrected","ecosystem":"npm","id":"@hpke/common","summary":"Document ML-KEM and X-Wing identifiers in the shared HPKE module.","source":"https://raw.githubusercontent.com/dajiaji/hpke-js/34d80ab4ffd29a4a5dec98a3de990414e208231f/packages/common/src/identifiers.ts"}
 {"date":"2026-12-31","type":"corrected","ecosystem":"npm","id":"axios","summary":"Verify the native Node HTTPS path in Axios 1.23.0.","source":"https://raw.githubusercontent.com/axios/axios/v1.23.0/lib/adapters/http.js"}
 {"date":"2026-12-31","type":"corrected","ecosystem":"rubygems","id":"jwt","summary":"Cite the Ruby JWT 3.6.0 ML-DSA verification example.","source":"https://raw.githubusercontent.com/jwt/ruby-jwt/v3.6.0/README.md"}
+{"date":"2026-12-31","type":"corrected","ecosystem":"tool","id":"curl","summary":"Document the wolfSSL build requirement for hybrid groups.","source":"https://raw.githubusercontent.com/curl/curl/curl-8_24_0/lib/vtls/wolfssl.c"}
