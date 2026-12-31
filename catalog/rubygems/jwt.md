@@ -4,7 +4,7 @@ description: A pure ruby implementation of the RFC 7519 OAuth JSON Web Token (JW
 description_source: https://rubygems.org/api/v1/gems/jwt.json
 latest_known_version: 3.6.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/jwt.json
-latest_known_version_checked: 2026-12-29
+latest_known_version_checked: 2026-12-31
 status_changed: 2026-12-22
 applicability:
   value: applicable
@@ -58,8 +58,13 @@ signatures:
       published: null
       accessed: 2026-12-22
       quote: "token = JWT.encode(payload, ml_dsa_private, 'ML-DSA-87')"
+    - url: https://raw.githubusercontent.com/jwt/ruby-jwt/v3.6.0/README.md
+      title: Ruby JWT 3.6.0 ML-DSA verification
+      published: null
+      accessed: 2026-12-31
+      quote: "decoded_token = JWT.decode(token, ml_dsa_public, true, { algorithm: 'ML-DSA-87' })"
 summary: "JWT 3.5.0 adds optional ML-DSA signing and verification with OpenSSL 3.5+ and the openssl gem 3.0+."
-last_verified: "2026-12-22"
+last_verified: "2026-12-31"
 confidence: "primary"
 headline_scope: token-signing
 scope_sources:
