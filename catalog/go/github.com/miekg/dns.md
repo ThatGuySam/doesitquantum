@@ -93,17 +93,17 @@ dependencies:
   - target: go/golang.org/x/net
     constraint: v0.63.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/miekg/dns/@v/v1.1.74.mod
+    source: https://proxy.golang.org/github.com/miekg/dns/@v/v1.1.75.mod
     basis: declared
   - target: go/golang.org/x/sync
     constraint: v0.23.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/miekg/dns/@v/v1.1.74.mod
+    source: https://proxy.golang.org/github.com/miekg/dns/@v/v1.1.75.mod
     basis: declared
   - target: go/golang.org/x/sys
     constraint: v0.50.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/miekg/dns/@v/v1.1.74.mod
+    source: https://proxy.golang.org/github.com/miekg/dns/@v/v1.1.75.mod
     basis: declared
 ---
 

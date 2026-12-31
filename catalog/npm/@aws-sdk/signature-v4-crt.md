@@ -87,39 +87,39 @@ dependencies:
     source: https://raw.githubusercontent.com/aws/aws-sdk-js-v3/v3.1188.0/packages/signature-v4-crt/src/CrtSignerV4.ts
     basis: declared
   - target: npm/@aws-sdk/crt-loader
-    constraint: ^3.972.97
+    constraint: ^3.972.98
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1199.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1200.0
     basis: declared
   - target: npm/@aws-sdk/signature-v4-multi-region
-    constraint: ^3.996.55
+    constraint: ^3.996.56
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1199.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1200.0
     basis: declared
   - target: npm/@aws-sdk/types
     constraint: ^3.975.3
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1199.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1200.0
     basis: declared
   - target: npm/@smithy/core
     constraint: ^3.44.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1199.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1200.0
     basis: declared
   - target: npm/@smithy/signature-v4
     constraint: ^5.8.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1199.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1200.0
     basis: declared
   - target: npm/@smithy/types
     constraint: ^4.22.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1199.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1200.0
     basis: declared
   - target: npm/tslib
     constraint: ^2.6.2
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1199.0
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-crt/3.1200.0
     basis: declared
 headline_scope: request-signing
 scopes:

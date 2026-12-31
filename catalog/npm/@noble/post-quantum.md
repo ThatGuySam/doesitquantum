@@ -154,12 +154,12 @@ dependencies:
   - target: npm/@noble/curves
     constraint: 2.5.2
     usage: runtime
-    source: https://registry.npmjs.org/%40noble%2Fpost-quantum/0.8.1
+    source: https://registry.npmjs.org/%40noble%2Fpost-quantum/0.8.2
     basis: declared
   - target: npm/@noble/hashes
     constraint: 2.5.1
     usage: runtime
-    source: https://registry.npmjs.org/%40noble%2Fpost-quantum/0.8.1
+    source: https://registry.npmjs.org/%40noble%2Fpost-quantum/0.8.2
     basis: declared
 ---
 

@@ -39,12 +39,12 @@ dependencies:
   - target: rubygems/lint_roller
     constraint: ~> 1.1
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/rubocop-rspec/versions/3.11.0.json
+    source: https://rubygems.org/api/v2/rubygems/rubocop-rspec/versions/3.12.0.json
     basis: declared
   - target: rubygems/rubocop
     constraint: ~> 1.92
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/rubocop-rspec/versions/3.11.0.json
+    source: https://rubygems.org/api/v2/rubygems/rubocop-rspec/versions/3.12.0.json
     basis: declared
 ---
 

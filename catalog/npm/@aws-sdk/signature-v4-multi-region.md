@@ -59,9 +59,9 @@ confidence: primary
 upstream_url: https://registry.npmjs.org/@aws-sdk/signature-v4-multi-region/-/signature-v4-multi-region-3.996.53.tgz
 dependencies:
   - target: npm/@aws-sdk/core
-    constraint: ^3.982.4
+    constraint: ^3.982.5
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.55
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.56
     basis: declared
   - target: npm/@aws-sdk/signature-v4-crt
     constraint: When explicitly installed and registered for presign with signingRegion set to *
@@ -71,22 +71,22 @@ dependencies:
   - target: npm/@aws-sdk/types
     constraint: ^3.975.3
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.55
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.56
     basis: declared
   - target: npm/@smithy/signature-v4
     constraint: ^5.8.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.55
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.56
     basis: declared
   - target: npm/@smithy/types
     constraint: ^4.22.0
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.55
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.56
     basis: declared
   - target: npm/tslib
     constraint: ^2.6.2
     usage: runtime
-    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.55
+    source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/3.996.56
     basis: declared
 headline_scope: request-signing
 scopes:

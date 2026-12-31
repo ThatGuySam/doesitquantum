@@ -133,9 +133,9 @@ scopes:
     requirements: []
 dependencies:
   - target: npm/@hpke/common
-    constraint: ^1.13.0
+    constraint: ^1.14.0
     usage: runtime
-    source: https://registry.npmjs.org/%40hpke%2Fcore/1.10.1
+    source: https://registry.npmjs.org/%40hpke%2Fcore/1.11.0
     basis: declared
 ---
 

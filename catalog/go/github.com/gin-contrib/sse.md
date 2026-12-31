@@ -37,9 +37,9 @@ confidence: unverified
 upstream_url: https://github.com/gin-contrib/sse
 dependencies:
   - target: go/github.com/stretchr/testify
-    constraint: v1.11.1
+    constraint: v1.12.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/gin-contrib/sse/@v/v1.2.1.mod
+    source: https://proxy.golang.org/github.com/gin-contrib/sse/@v/v1.3.0.mod
     basis: declared
 ---
 

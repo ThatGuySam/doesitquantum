@@ -60,6 +60,12 @@ dependencies:
     source: https://index.crates.io/uu/id/uuid
     basis: declared
     phase: runtime
+  - target: crates/criterion
+    constraint: ^0.8
+    usage: possible
+    source: https://index.crates.io/uu/id/uuid
+    basis: declared
+    phase: build
   - target: crates/getrandom
     constraint: ^0.4
     usage: possible
@@ -145,7 +151,7 @@ dependencies:
     basis: declared
     phase: build
   - target: crates/uuid-rng-internal
-    constraint: ^1.30.0
+    constraint: ^1.30.1
     usage: possible
     source: https://index.crates.io/uu/id/uuid
     basis: declared

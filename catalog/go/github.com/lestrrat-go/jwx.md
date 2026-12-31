@@ -635,17 +635,17 @@ dependencies:
   - target: go/github.com/lestrrat-go/dsig
     constraint: v1.5.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@v/v4.9.0.mod
+    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@v/v4.10.0.mod
     basis: declared
   - target: go/github.com/lestrrat-go/option/v3
     constraint: v3.0.0-alpha1
     usage: runtime
-    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@v/v4.9.0.mod
+    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@v/v4.10.0.mod
     basis: declared
   - target: go/github.com/stretchr/testify
     constraint: v1.12.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@v/v4.9.0.mod
+    source: https://proxy.golang.org/github.com/lestrrat-go/jwx/v4/@v/v4.10.0.mod
     basis: declared
 ---
 
