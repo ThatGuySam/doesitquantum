@@ -6931,3 +6931,4 @@
 {"date":"2026-12-31","type":"corrected","ecosystem":"pypi","id":"boto3","summary":"Update Boto3 to 1.45.11 and align its botocore requirement.","source":"https://pypi.org/pypi/boto3/1.45.11/json"}
 {"date":"2026-12-31","type":"corrected","ecosystem":"go","id":"github.com/aws/aws-sdk-go-v2","summary":"Update the AWS SDK for Go to v1.51.5 and verify the FIPS transport.","source":"https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/@v/v1.51.5.info"}
 {"date":"2026-12-31","type":"corrected","ecosystem":"npm","id":"@aws-sdk/core","summary":"Update AWS SDK core to 3.982.5 and cite the revised SigV4a call.","source":"https://registry.npmjs.org/%40aws-sdk%2Fcore/3.982.5"}
+{"date":"2026-12-31","type":"corrected","ecosystem":"tool","id":"secure-transport","summary":"Cite Apple’s migration advice for legacy TLS clients.","source":"https://developer.apple.com/videos/play/wwdc2025/314/"}

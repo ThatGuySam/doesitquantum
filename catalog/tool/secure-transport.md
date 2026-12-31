@@ -27,13 +27,18 @@ key_exchange:
     - url: https://developer.apple.com/videos/play/wwdc2025/314/
       title: Get ahead with quantum-secure cryptography - WWDC25 - Videos - Apple Developer
       published: null
-      accessed: 2026-12-03
-      quote: Secure Transport, as these will not support quantum-secure TLS.
+      accessed: 2026-12-31
+      quote: You should migrate away from legacy Networking APIs, such as Secure Transport, as these will not support quantum-secure TLS.
     - url: https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/libsecurity_ssl/lib/sslCipherSpecs.c
       title: Apple Secure Transport ECDHE cipher suite
       published: null
       accessed: 2026-12-10
       quote: TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+    - url: https://developer.apple.com/videos/play/wwdc2025/314/
+      title: Apple WWDC25 networking migration guidance
+      published: null
+      accessed: 2026-12-31
+      quote: "This is a great opportunity to migrate to URLSession, or to back your networking stack with Network.framework."
 signatures:
   status: not-pq
   since_version: null
@@ -51,15 +56,15 @@ signatures:
       accessed: 2026-12-10
       quote: TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
 summary: "Migrate legacy Secure Transport clients to Network.framework or URLSession."
-last_verified: "2026-12-23"
+last_verified: "2026-12-31"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
   - url: https://developer.apple.com/videos/play/wwdc2025/314/
     title: Get ahead with quantum-secure cryptography - WWDC25 - Videos - Apple Developer
     published: null
-    accessed: '2026-12-03'
-    quote: Secure Transport, as these will not support quantum-secure TLS.
+    accessed: '2026-12-31'
+    quote: You should migrate away from legacy Networking APIs, such as Secure Transport, as these will not support quantum-secure TLS.
     id: key-exchange-1
 scopes:
   - id: tls
