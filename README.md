@@ -186,7 +186,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Amazon Linux](catalog/os/amazon-linux.md) | 🔶 | 🔶 | 🔶 | The 2023.12.20261021 package snapshot pairs OpenSSL 3.5.8 w… |
 | [debian &#40;Docker image&#41;](catalog/docker-images/debian.md) | ❓ | ❓ | ❓ | Post-quantum TLS for the default Linux/amd64 image has not … |
 | [authlib](catalog/pypi/authlib.md) | ❌ | ❌ | ❌ | Authlib’s bundled JOSE algorithms include RSA-OAEP for JWE … |
-| [Azure Identity](catalog/pypi/azure-identity.md) | 🟠 | 🟠 | 🟠 | The default authority is in Azure Public Cloud. Key exchang… |
+| [Azure Identity](catalog/pypi/azure-identity.md) | 🟠 | 🟠 | 🟠 | CertificateCredential signs client assertions with RS256. T… |
 | [uv](catalog/pypi/uv.md) | ❓ | ❓ | ❓ | The package manager downloads packages and Python builds fr… |
 | [crypto/tls](catalog/go/crypto/tls.md) | ✅ | ✅ | 🔶 | Check CurvePreferences, GODEBUG and the Go version embedded… |
 | [Android Conscrypt](catalog/tool/conscrypt.md) | ❌ | ❌ | ❌ | Conscrypt uses a platform build of BoringSSL to provide And… |

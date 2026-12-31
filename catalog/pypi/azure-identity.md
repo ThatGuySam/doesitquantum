@@ -4,7 +4,7 @@ description: Azure Identity provides Microsoft Entra authentication for Azure SD
 description_source: https://pypi.org/pypi/azure-identity/1.27.1/json
 latest_known_version: 1.27.1
 latest_known_version_source: https://pypi.org/pypi/azure-identity/json
-latest_known_version_checked: 2026-12-28
+latest_known_version_checked: 2026-12-31
 status_changed: 2026-12-29
 applicability:
   value: applicable
@@ -39,7 +39,7 @@ signatures:
   status: unknown
   since_version: null
   algorithm: null
-  note: The authority’s certificate chain and the credential’s authentication method are separate signature questions.
+  note: "CertificateCredential requires an RSA private key and signs client assertions with RS256. The authority’s TLS certificate and other credentials are separate questions."
   sources:
     - url: https://raw.githubusercontent.com/Azure/azure-sdk-for-python/azure-identity_1.27.1/sdk/identity/azure-identity/README.md
       title: Azure Identity 1.27.1 README.md
@@ -51,8 +51,13 @@ signatures:
       published: null
       accessed: 2026-12-29
       quote: The Azure Identity library focuses on OAuth authentication with Microsoft Entra ID.
-summary: The default authority is in Azure Public Cloud. Key exchange and authentication signatures remain unknown.
-last_verified: 2026-12-29
+    - url: https://raw.githubusercontent.com/Azure/azure-sdk-for-python/azure-identity_1.27.1/sdk/identity/azure-identity/azure/identity/_credentials/certificate.py
+      title: Azure Identity 1.27.1 CertificateCredential
+      published: null
+      accessed: 2026-12-31
+      quote: "The certificate must have an RSA private key, because this credential signs assertions using RS256."
+summary: CertificateCredential signs client assertions with RS256. TLS key exchange and server authentication remain unverified.
+last_verified: 2026-12-31
 confidence: unverified
 upstream_url: https://github.com/Azure/azure-sdk-for-python
 dependencies:
@@ -83,6 +88,6 @@ dependencies:
     basis: declared
 ---
 
-The default authority is in Azure Public Cloud. Key exchange and authentication signatures remain unknown.
+CertificateCredential signs client assertions with RS256. TLS key exchange and server authentication remain unverified.
 
 The application can choose a different authority. This entry covers authentication and excludes subsequent requests to an Azure service.
