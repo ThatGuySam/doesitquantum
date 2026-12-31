@@ -2,8 +2,8 @@
   "version": 1,
   "source": "https://does-it-quantum-tls-observer.presstoward.workers.dev/v1/observations",
   "generation": "5a228ddf300b0a9f71ca5968ce207e42",
-  "cursor": 441,
-  "updated": "2026-12-30",
+  "cursor": 453,
+  "updated": "2026-12-31",
   "hosts": {
     "api.cloudflare.com": {
       "cadence": "daily",
@@ -58,7 +58,7 @@
     "checkout.stripe.com": {
       "cadence": "weekly",
       "runner": "worker",
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-31",
       "preference": "hybrid-confirmed",
       "confirmed_since": "2026-12-11",
       "classical_since": null,
@@ -91,7 +91,7 @@
     "firstdeploy-demo.onrender.com": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-30",
+      "last_checked": "2026-12-31",
       "preference": "unconfirmed",
       "confirmed_since": null,
       "classical_since": null,
@@ -118,7 +118,7 @@
     "index.crates.io": {
       "cadence": "weekly",
       "runner": "worker",
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-31",
       "preference": "hybrid-confirmed",
       "confirmed_since": "2026-12-11",
       "classical_since": null,
@@ -171,7 +171,7 @@
     "mars-ticket-to-pr-console-6ms2v.ondigitalocean.app": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-30",
+      "last_checked": "2026-12-31",
       "preference": "unconfirmed",
       "confirmed_since": null,
       "classical_since": null,
@@ -199,7 +199,7 @@
     "pypi.org": {
       "cadence": "weekly",
       "runner": "worker",
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-31",
       "preference": "hybrid-confirmed",
       "confirmed_since": "2026-12-11",
       "classical_since": null,
@@ -242,7 +242,7 @@
     "rubygems.org": {
       "cadence": "weekly",
       "runner": "worker",
-      "last_checked": "2026-12-24",
+      "last_checked": "2026-12-31",
       "preference": "hybrid-confirmed",
       "confirmed_since": "2026-12-11",
       "classical_since": null,
@@ -259,7 +259,7 @@
     "s3tables.us-east-2.amazonaws.com": {
       "cadence": "daily",
       "runner": "worker",
-      "last_checked": "2026-12-30",
+      "last_checked": "2026-12-31",
       "preference": "unconfirmed",
       "confirmed_since": null,
       "classical_since": null,
