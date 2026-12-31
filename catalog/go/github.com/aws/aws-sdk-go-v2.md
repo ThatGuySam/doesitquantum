@@ -2,9 +2,9 @@
 schema_version: 3
 description: Package sdk is the official AWS SDK v2 for the Go programming language.
 description_source: https://pkg.go.dev/github.com/aws/aws-sdk-go-v2
-latest_known_version: v1.51.4
+latest_known_version: v1.51.5
 latest_known_version_source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/@latest
-latest_known_version_checked: 2026-12-30
+latest_known_version_checked: 2026-12-31
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -35,16 +35,21 @@ key_exchange:
       published: null
       accessed: 2026-12-14
       quote: "Golang supports and prefers PQ TLS as of v1.24"
-    - url: https://raw.githubusercontent.com/aws/aws-sdk-go-v2/v1.49.1/aws/transport/http/client.go
-      title: AWS SDK for Go v2 v1.49.1 default transport
+    - url: https://raw.githubusercontent.com/aws/aws-sdk-go-v2/v1.51.5/aws/transport/http/client.go
+      title: AWS SDK for Go v2 v1.51.5 default transport
       published: null
-      accessed: 2026-12-14
+      accessed: 2026-12-31
       quote: "Outside FIPS mode it returns nil so Go's own defaults apply,\n// preserving X25519 and the post-quantum X25519MLKEM768 hybrid."
-    - url: https://raw.githubusercontent.com/aws/aws-sdk-go-v2/v1.49.1/aws/transport/http/client.go
-      title: AWS SDK for Go v2 v1.49.1 FIPS transport
+    - url: https://raw.githubusercontent.com/aws/aws-sdk-go-v2/v1.51.5/aws/transport/http/client.go
+      title: AWS SDK for Go v2 v1.51.5 FIPS transport
       published: null
-      accessed: 2026-12-14
+      accessed: 2026-12-31
       quote: "list applied to the default transport when the FIPS 140-3 module is active."
+    - url: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/@v/v1.51.5.info
+      title: AWS SDK for Go v2 module release
+      published: null
+      accessed: 2026-12-31
+      quote: "\"Version\":\"v1.51.5\""
 signatures:
   status: "unknown"
   since_version: null
@@ -57,7 +62,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "AWS SDK for the Go programming language."
 summary: "Outside FIPS mode, the default AWS SDK for Go v2 transport follows Go’s TLS group preferences, which include X25519MLKEM768 from Go 1.24. FIPS mode uses a separate list."
-last_verified: "2026-12-14"
+last_verified: "2026-12-31"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -85,16 +90,16 @@ scope_sources:
     accessed: 2026-12-14
     quote: "Golang supports and prefers PQ TLS as of v1.24"
     id: aws-go-pq
-  - url: https://raw.githubusercontent.com/aws/aws-sdk-go-v2/v1.49.1/aws/transport/http/client.go
-    title: AWS SDK for Go v2 v1.49.1 default transport
+  - url: https://raw.githubusercontent.com/aws/aws-sdk-go-v2/v1.51.5/aws/transport/http/client.go
+    title: AWS SDK for Go v2 v1.51.5 default transport
     published: null
-    accessed: 2026-12-14
+    accessed: 2026-12-31
     quote: "Outside FIPS mode it returns nil so Go's own defaults apply,\n// preserving X25519 and the post-quantum X25519MLKEM768 hybrid."
     id: aws-go-curves
-  - url: https://raw.githubusercontent.com/aws/aws-sdk-go-v2/v1.49.1/aws/transport/http/client.go
-    title: AWS SDK for Go v2 v1.49.1 FIPS transport
+  - url: https://raw.githubusercontent.com/aws/aws-sdk-go-v2/v1.51.5/aws/transport/http/client.go
+    title: AWS SDK for Go v2 v1.51.5 FIPS transport
     published: null
-    accessed: 2026-12-14
+    accessed: 2026-12-31
     quote: "list applied to the default transport when the FIPS 140-3 module is active."
     id: aws-go-fips
 scopes:
@@ -142,7 +147,7 @@ dependencies:
   - target: go/github.com/aws/smithy-go
     constraint: v1.33.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/@v/v1.51.4.mod
+    source: https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/@v/v1.51.5.mod
     basis: declared
 ---
 
