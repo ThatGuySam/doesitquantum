@@ -6941,3 +6941,4 @@
 {"date":"2026-12-31","type":"corrected","ecosystem":"npm","id":"axios","summary":"Verify the native Node HTTPS path in Axios 1.23.0.","source":"https://raw.githubusercontent.com/axios/axios/v1.23.0/lib/adapters/http.js"}
 {"date":"2026-12-31","type":"corrected","ecosystem":"rubygems","id":"jwt","summary":"Cite the Ruby JWT 3.6.0 ML-DSA verification example.","source":"https://raw.githubusercontent.com/jwt/ruby-jwt/v3.6.0/README.md"}
 {"date":"2026-12-31","type":"corrected","ecosystem":"tool","id":"curl","summary":"Document the wolfSSL build requirement for hybrid groups.","source":"https://raw.githubusercontent.com/curl/curl/curl-8_24_0/lib/vtls/wolfssl.c"}
+{"date":"2026-12-31","type":"corrected","ecosystem":"go","id":"go.mongodb.org/mongo-driver","summary":"Cite the MongoDB Go driver’s TLS configuration API.","source":"https://raw.githubusercontent.com/mongodb/mongo-go-driver/v2.11.0/mongo/options/clientoptions.go"}

@@ -4,7 +4,7 @@ description: The MongoDB supported driver for Go.
 description_source: https://pkg.go.dev/go.mongodb.org/mongo-driver/v2
 latest_known_version: "v2.11.0"
 latest_known_version_source: https://proxy.golang.org/go.mongodb.org/mongo-driver/v2/@latest
-latest_known_version_checked: 2026-12-12
+latest_known_version_checked: 2026-12-31
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -24,7 +24,7 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: Inherits from Go crypto/tls or client-side encryption backend.
+  note: "SetTLSConfig accepts a Go tls.Config for cluster connections. Client-side encryption has separate settings."
   sources:
     - url: https://github.com/mongodb/mongo-go-driver
       title: mongodb/mongo-go-driver repository description
@@ -36,6 +36,11 @@ key_exchange:
       published: null
       accessed: "2026-12-12"
       quote: "Full Changelog: v2.10.2...v2.11.0"
+    - url: https://raw.githubusercontent.com/mongodb/mongo-go-driver/v2.11.0/mongo/options/clientoptions.go
+      title: MongoDB Go driver v2.11.0 client TLS options
+      published: null
+      accessed: 2026-12-31
+      quote: "func (c *ClientOptions) SetTLSConfig(cfg *tls.Config) *ClientOptions {\n\tc.TLSConfig = cfg"
 signatures:
   status: unknown
   since_version: null
@@ -48,7 +53,7 @@ signatures:
       accessed: 2026-12-03
       quote: The Official Golang driver for MongoDB
 summary: The MongoDB Go driver relies on Go TLS for database connections. Client-side encryption uses a separately configured backend.
-last_verified: 2026-12-12
+last_verified: 2026-12-31
 confidence: primary
 headline_scope: tls
 scope_sources:
