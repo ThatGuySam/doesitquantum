@@ -6930,3 +6930,4 @@
 {"date":"2026-12-30","type":"corrected","ecosystem":"rubygems","id":"rspec-mocks","summary":"Record declared dependencies for v3.13.10.","recorded_at":"2026-12-30T11:29:24.499Z","source":"https://rubygems.org/api/v2/rubygems/rspec-mocks/versions/3.13.10.json"}
 {"date":"2026-12-31","type":"corrected","ecosystem":"pypi","id":"boto3","summary":"Update Boto3 to 1.45.11 and align its botocore requirement.","source":"https://pypi.org/pypi/boto3/1.45.11/json"}
 {"date":"2026-12-31","type":"corrected","ecosystem":"go","id":"github.com/aws/aws-sdk-go-v2","summary":"Update the AWS SDK for Go to v1.51.5 and verify the FIPS transport.","source":"https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/@v/v1.51.5.info"}
+{"date":"2026-12-31","type":"corrected","ecosystem":"npm","id":"@aws-sdk/core","summary":"Update AWS SDK core to 3.982.5 and cite the revised SigV4a call.","source":"https://registry.npmjs.org/%40aws-sdk%2Fcore/3.982.5"}
