@@ -4,7 +4,7 @@ description: Package gin implements a HTTP web framework called gin.
 description_source: https://pkg.go.dev/github.com/gin-gonic/gin
 latest_known_version: v1.13.0
 latest_known_version_source: https://proxy.golang.org/github.com/gin-gonic/gin/@latest
-latest_known_version_checked: 2026-12-26
+latest_known_version_checked: 2027-01-01
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -23,12 +23,12 @@ key_exchange:
   status: "unknown"
   since_version: null
   algorithm: null
-  note: "Gin v1.12.0 calls ListenAndServeTLS with the supplied certificate and key files. Check the Go TLS configuration for the enabled groups."
+  note: "Gin v1.13.0 calls ListenAndServeTLS with the supplied certificate and key files. Check the Go TLS configuration for the enabled groups."
   sources:
-    - url: https://raw.githubusercontent.com/gin-gonic/gin/v1.12.0/gin.go
-      title: Gin v1.12.0 RunTLS
+    - url: https://raw.githubusercontent.com/gin-gonic/gin/v1.13.0/gin.go
+      title: Gin v1.13.0 RunTLS
       published: null
-      accessed: 2026-12-22
+      accessed: 2027-01-01
       quote: "err = server.ListenAndServeTLS(certFile, keyFile)"
     - url: "https://github.com/gin-gonic/gin"
       title: "gin-gonic/gin repository description"
@@ -46,8 +46,8 @@ signatures:
       published: null
       accessed: "2026-12-03"
       quote: "Gin is a high-performance HTTP web framework written in Go. It provides a Martini-like API but with significantly better performance—up to 40"
-summary: "Gin v1.12.0 calls Go’s ListenAndServeTLS with the supplied certificate and key files. TLS negotiation depends on the Go build, settings and client."
-last_verified: "2026-12-22"
+summary: "Gin v1.13.0 calls Go’s ListenAndServeTLS with the supplied certificate and key files. TLS negotiation depends on the Go build, settings and client."
+last_verified: "2027-01-01"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
@@ -79,7 +79,7 @@ scopes:
       - role: server
         capability: key_exchange
         status: unknown
-        note: Gin v1.12.0 calls ListenAndServeTLS with the supplied certificate and key files. Check the Go TLS configuration for the enabled groups.
+        note: Gin v1.13.0 calls ListenAndServeTLS with the supplied certificate and key files. Check the Go TLS configuration for the enabled groups.
         source_refs:
           - key-exchange-1
     dependency_review:
@@ -164,4 +164,4 @@ dependencies:
     basis: declared
 ---
 
-Gin v1.12.0 calls Go’s ListenAndServeTLS with the supplied certificate and key files. TLS negotiation depends on the Go build, settings and client.
+Gin v1.13.0 calls Go’s ListenAndServeTLS with the supplied certificate and key files. TLS negotiation depends on the Go build, settings and client.
