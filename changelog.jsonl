@@ -7004,3 +7004,4 @@
 {"date":"2026-12-31","type":"corrected","ecosystem":"pypi","id":"openai","summary":"Record declared dependencies for v3.77.0.","recorded_at":"2026-12-31T11:28:56.510Z","source":"https://pypi.org/pypi/openai/3.77.0/json"}
 {"date":"2026-12-31","type":"corrected","ecosystem":"pypi","id":"typer","summary":"Record declared dependencies for v0.35.0.","recorded_at":"2026-12-31T11:28:56.510Z","source":"https://pypi.org/pypi/typer/0.35.0/json"}
 {"date":"2026-12-31","type":"corrected","ecosystem":"rubygems","id":"rubocop-rspec","summary":"Record declared dependencies for v3.12.0.","recorded_at":"2026-12-31T11:28:56.510Z","source":"https://rubygems.org/api/v2/rubygems/rubocop-rspec/versions/3.12.0.json"}
+{"date":"2027-01-01","type":"corrected","ecosystem":"runtime","id":"rust","summary":"Update Rust to 1.101.0 and cite its networking API.","source":"https://raw.githubusercontent.com/rust-lang/rust/1.101.0/RELEASES.md","recorded_at":"2027-01-01T09:18:10.824Z"}

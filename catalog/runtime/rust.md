@@ -2,9 +2,9 @@
 schema_version: 3
 description: Rust is a systems programming language and toolchain.
 description_source: https://rust-lang.org/
-latest_known_version: 1.100.1
+latest_known_version: 1.101.0
 latest_known_version_source: https://static.rust-lang.org/dist/channel-rust-stable.toml
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2027-01-01
 status_changed: 2026-12-04
 applicability:
   value: applicable
@@ -24,10 +24,15 @@ key_exchange:
   algorithm: null
   note: This entry covers the Rust standard library’s networking APIs. TLS comes from an application dependency.
   sources:
-    - url: https://doc.rust-lang.org/1.100.1/std/net/
-      title: Rust 1.100.1 standard-library networking
+    - url: https://raw.githubusercontent.com/rust-lang/rust/1.101.0/RELEASES.md
+      title: Rust 1.101.0 release notes
       published: null
-      accessed: 2026-12-16
+      accessed: 2027-01-01
+      quote: "Version 1.101.0 (2026-12-24)"
+    - url: https://doc.rust-lang.org/1.101.0/std/net/
+      title: Rust 1.101.0 standard-library networking
+      published: null
+      accessed: 2027-01-01
       quote: Networking primitives for TCP/UDP communication.
 signatures:
   status: "not-applicable"
@@ -35,26 +40,26 @@ signatures:
   algorithm: null
   note: "This entry covers the Rust standard library’s networking APIs. TLS comes from an application dependency."
   sources:
-    - url: "https://doc.rust-lang.org/1.100.1/std/net/"
-      title: "Rust 1.100.1 standard-library networking"
+    - url: "https://doc.rust-lang.org/1.101.0/std/net/"
+      title: "Rust 1.101.0 standard-library networking"
       published: null
-      accessed: "2026-12-16"
+      accessed: "2027-01-01"
       quote: "Networking primitives for TCP/UDP communication."
 summary: "Inspect Cargo.lock and enabled features to identify which TLS implementation is used."
-last_verified: "2026-12-16"
+last_verified: "2027-01-01"
 confidence: "primary"
 headline_scope: raw-socket
 scope_sources:
-  - url: https://doc.rust-lang.org/1.100.1/std/net/
-    title: Rust 1.100.1 standard-library networking
+  - url: https://doc.rust-lang.org/1.101.0/std/net/
+    title: Rust 1.101.0 standard-library networking
     published: null
-    accessed: '2026-12-16'
+    accessed: '2027-01-01'
     quote: Networking primitives for TCP/UDP communication.
     id: key-exchange-1
-  - url: https://doc.rust-lang.org/1.100.1/std/net/
-    title: Rust 1.100.1 standard-library networking
+  - url: https://doc.rust-lang.org/1.101.0/std/net/
+    title: Rust 1.101.0 standard-library networking
     published: null
-    accessed: '2026-12-16'
+    accessed: '2027-01-01'
     quote: Networking primitives for TCP/UDP communication.
     id: signatures-1
 scopes:
