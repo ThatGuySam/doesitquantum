@@ -4,7 +4,7 @@ description: The multi-region presigner uses the optional AWS CRT signer for an 
 description_source: https://registry.npmjs.org/@aws-sdk/signature-v4-multi-region/-/signature-v4-multi-region-3.996.53.tgz
 latest_known_version: 3.996.56
 latest_known_version_source: https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/latest
-latest_known_version_checked: 2026-12-31
+latest_known_version_checked: 2027-01-01
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -46,15 +46,20 @@ signatures:
   status: unknown
   since_version: null
   algorithm: null
-  note: The region, runtime and registered implementation determine signing. The additional assessment covers only all-region presign with the Node.js CRT signer.
+  note: Version 3.996.56 selects SigV4a when signingAlgorithm is sigv4a or signingRegion is *. The runtime and registered implementation determine the signer. The additional assessment covers only all-region presign with the Node.js CRT signer.
   sources:
+    - url: https://raw.githubusercontent.com/aws/aws-sdk-js-v3/v3.1200.0/packages-internal/signature-v4-multi-region/src/SignatureV4MultiRegion.ts
+      title: AWS SDK multi-region signer 3.996.56 SigV4a selection
+      published: null
+      accessed: 2027-01-01
+      quote: "return options.signingAlgorithm === \"sigv4a\" || options.signingRegion === \"*\";"
     - url: https://registry.npmjs.org/@aws-sdk/signature-v4-multi-region/-/signature-v4-multi-region-3.996.53.tgz
       title: AWS SDK multi-region signer 3.996.53 published implementation
       published: null
       accessed: '2026-12-10'
       quote: presign with signingRegion '*' is only supported when using the CRT dependency @aws-sdk/signature-v4-crt.
 summary: The multi-region presigner returns the request for the caller to send. The reviewed Node.js all-region path uses the registered CRT signer and ECDSA P-256.
-last_verified: '2026-12-29'
+last_verified: '2027-01-01'
 confidence: primary
 upstream_url: https://registry.npmjs.org/@aws-sdk/signature-v4-multi-region/-/signature-v4-multi-region-3.996.53.tgz
 dependencies:
