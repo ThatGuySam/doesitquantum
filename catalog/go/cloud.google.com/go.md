@@ -1,10 +1,10 @@
 ---
 schema_version: 3
 description: Package cloud is the root of the packages used to access Google Cloud Services.
-description_source: https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=1
+description_source: https://raw.githubusercontent.com/googleapis/google-cloud-go/v0.123.0/doc.go
 latest_known_version: v0.123.0
 latest_known_version_source: https://proxy.golang.org/cloud.google.com/go/@latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2027-01-01
 status_changed: 2026-12-09
 applicability:
   value: applicable
@@ -23,7 +23,7 @@ key_exchange:
   status: unknown
   since_version: null
   algorithm: null
-  note: ""
+  note: "Google Cloud clients use HTTP or gRPC. Check the transport used by the client."
   sources: []
 signatures:
   status: unknown
@@ -32,8 +32,18 @@ signatures:
   note: ""
   sources: []
 summary: The module provides Google Cloud clients and integration helpers that use HTTP or gRPC.
-last_verified: 2026-12-12
+last_verified: 2027-01-01
 confidence: unverified
+statement_hosts:
+  - raw.githubusercontent.com/googleapis
+statements:
+  - url: https://raw.githubusercontent.com/googleapis/google-cloud-go/v0.123.0/doc.go
+    title: Google Cloud Go v0.123.0 client transports
+    publisher: Google Cloud
+    published: null
+    accessed: 2027-01-01
+    kind: documentation
+    quote: "clients either rely on HTTP or gRPC transports to communicate\nwith Google Cloud."
 upstream_url: https://github.com/googleapis/google-cloud-go
 dependencies:
   - target: go/cloud.google.com/go/storage
@@ -99,3 +109,7 @@ dependencies:
 ---
 
 The module provides Google Cloud clients and integration helpers that use HTTP or gRPC.
+
+## Official statements
+
+- [Google Cloud Go v0.123.0 client transports](<https://raw.githubusercontent.com/googleapis/google-cloud-go/v0.123.0/doc.go>) · read 2027-01-01
