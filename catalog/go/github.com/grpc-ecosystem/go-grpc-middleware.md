@@ -1,10 +1,10 @@
 ---
 schema_version: 3
 description: "`grpc_middleware` is a collection of gRPC middleware packages: interceptors, helpers and tools."
-description_source: https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=2
+description_source: https://raw.githubusercontent.com/grpc-ecosystem/go-grpc-middleware/v1.4.0/doc.go
 latest_known_version: v1.4.0
 latest_known_version_source: https://proxy.golang.org/github.com/grpc-ecosystem/go-grpc-middleware/@latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2027-01-01
 status_changed: 2026-12-09
 applicability:
   value: applicable
@@ -32,8 +32,18 @@ signatures:
   note: ""
   sources: []
 summary: The manifest declares google.golang.org/grpc, a networking dependency that can perform requests when used.
-last_verified: 2026-12-09
+last_verified: 2027-01-01
 confidence: unverified
+statement_hosts:
+  - raw.githubusercontent.com/grpc-ecosystem
+statements:
+  - url: https://raw.githubusercontent.com/grpc-ecosystem/go-grpc-middleware/v1.4.0/doc.go
+    title: Go gRPC middleware v1.4.0 package documentation
+    publisher: gRPC Ecosystem
+    published: null
+    accessed: 2027-01-01
+    kind: documentation
+    quote: "`grpc_middleware` is a collection of gRPC middleware packages: interceptors, helpers and tools."
 upstream_url: https://github.com/grpc-ecosystem/go-grpc-middleware
 dependencies:
   - target: go/github.com/go-kit/log
@@ -89,3 +99,7 @@ dependencies:
 ---
 
 The manifest declares google.golang.org/grpc, a networking dependency that can perform requests when used.
+
+## Official statements
+
+- [Go gRPC middleware v1.4.0 package documentation](<https://raw.githubusercontent.com/grpc-ecosystem/go-grpc-middleware/v1.4.0/doc.go>) · read 2027-01-01
