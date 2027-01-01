@@ -97,32 +97,32 @@ dependencies:
   - target: rubygems/activesupport
     constraint: ">= 4.2"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/json-jwt/versions/1.17.2.json
+    source: https://rubygems.org/api/v2/rubygems/json-jwt/versions/1.17.3.json
     basis: declared
   - target: rubygems/aes_key_wrap
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/json-jwt/versions/1.17.2.json
+    source: https://rubygems.org/api/v2/rubygems/json-jwt/versions/1.17.3.json
     basis: declared
   - target: rubygems/base64
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/json-jwt/versions/1.17.2.json
+    source: https://rubygems.org/api/v2/rubygems/json-jwt/versions/1.17.3.json
     basis: declared
   - target: rubygems/bindata
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/json-jwt/versions/1.17.2.json
+    source: https://rubygems.org/api/v2/rubygems/json-jwt/versions/1.17.3.json
     basis: declared
   - target: rubygems/faraday
     constraint: ~> 2.0
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/json-jwt/versions/1.17.2.json
+    source: https://rubygems.org/api/v2/rubygems/json-jwt/versions/1.17.3.json
     basis: declared
   - target: rubygems/faraday-follow_redirects
     constraint: ">= 0"
     usage: runtime
-    source: https://rubygems.org/api/v2/rubygems/json-jwt/versions/1.17.2.json
+    source: https://rubygems.org/api/v2/rubygems/json-jwt/versions/1.17.3.json
     basis: declared
 ---
 

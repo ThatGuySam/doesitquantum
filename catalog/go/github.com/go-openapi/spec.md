@@ -49,37 +49,37 @@ dependencies:
   - target: go/github.com/go-openapi/jsonpointer
     constraint: v1.0.5
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/spec/@v/v1.0.5.mod
+    source: https://proxy.golang.org/github.com/go-openapi/spec/@v/v1.0.6.mod
     basis: declared
   - target: go/github.com/go-openapi/jsonreference
     constraint: v1.0.5
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/spec/@v/v1.0.5.mod
+    source: https://proxy.golang.org/github.com/go-openapi/spec/@v/v1.0.6.mod
     basis: declared
   - target: go/github.com/go-openapi/swag/jsonutils
     constraint: v0.31.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/spec/@v/v1.0.5.mod
+    source: https://proxy.golang.org/github.com/go-openapi/spec/@v/v1.0.6.mod
     basis: declared
   - target: go/github.com/go-openapi/swag/loading
     constraint: v0.31.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/spec/@v/v1.0.5.mod
+    source: https://proxy.golang.org/github.com/go-openapi/spec/@v/v1.0.6.mod
     basis: declared
   - target: go/github.com/go-openapi/swag/stringutils
     constraint: v0.31.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/spec/@v/v1.0.5.mod
+    source: https://proxy.golang.org/github.com/go-openapi/spec/@v/v1.0.6.mod
     basis: declared
   - target: go/github.com/go-openapi/testify/enable/go-yaml/v2
     constraint: v2.9.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/spec/@v/v1.0.5.mod
+    source: https://proxy.golang.org/github.com/go-openapi/spec/@v/v1.0.6.mod
     basis: declared
   - target: go/github.com/go-openapi/testify/v2
     constraint: v2.9.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/spec/@v/v1.0.5.mod
+    source: https://proxy.golang.org/github.com/go-openapi/spec/@v/v1.0.6.mod
     basis: declared
 ---
 
