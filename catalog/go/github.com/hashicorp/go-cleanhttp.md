@@ -1,10 +1,10 @@
 ---
 schema_version: 3
 description: Package cleanhttp offers convenience utilities for acquiring "clean" http.Transport and http.Client structs.
-description_source: https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=2
+description_source: https://raw.githubusercontent.com/hashicorp/go-cleanhttp/v0.5.2/doc.go
 latest_known_version: v0.5.2
 latest_known_version_source: https://proxy.golang.org/github.com/hashicorp/go-cleanhttp/@latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2027-01-01
 status_changed: 2026-12-09
 applicability:
   value: applicable
@@ -32,8 +32,18 @@ signatures:
   note: ""
   sources: []
 summary: The package supplies HTTP clients and transports that send requests through Go's net/http.
-last_verified: 2026-12-09
+last_verified: 2027-01-01
 confidence: unverified
+statement_hosts:
+  - raw.githubusercontent.com/hashicorp
+statements:
+  - url: https://raw.githubusercontent.com/hashicorp/go-cleanhttp/v0.5.2/doc.go
+    title: HashiCorp go-cleanhttp v0.5.2 package documentation
+    publisher: HashiCorp
+    published: null
+    accessed: 2027-01-01
+    kind: documentation
+    quote: "Package cleanhttp offers convenience utilities for acquiring \"clean\"\n// http.Transport and http.Client structs."
 upstream_url: https://github.com/hashicorp/go-cleanhttp
 dependencies: []
 scope_sources:
@@ -114,3 +124,7 @@ headline_scope: catalog-assessment
 ---
 
 The package supplies HTTP clients and transports that send requests through Go's net/http.
+
+## Official statements
+
+- [HashiCorp go-cleanhttp v0.5.2 package documentation](<https://raw.githubusercontent.com/hashicorp/go-cleanhttp/v0.5.2/doc.go>) · read 2027-01-01
