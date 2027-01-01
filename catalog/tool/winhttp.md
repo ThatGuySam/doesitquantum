@@ -21,9 +21,14 @@ uses_public_key_crypto: indirect
 key_exchange:
   status: unknown
   algorithm: null
-  note: The selected TLS configuration and peer determine the result.
+  note: Microsoft lists ML-KEM groups as disabled by default on Windows 11 24H2 and later and Windows Server 2025. Check the Schannel settings and peer for the WinHTTP connection.
   since_version: null
   sources:
+    - url: https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later
+      title: Microsoft Schannel ML-KEM groups on Windows 11 24H2 and later
+      published: null
+      accessed: 2027-01-01
+      quote: "NEW post-quantum ML-KEM groups are now available in the latest Windows builds for Windows 11 24H2+ and Windows Server 2025. These groups are disabled by default, and must be enabled using one of the configuration methods linked at the end of this article."
     - url: https://learn.microsoft.com/en-us/windows/win32/winhttp/option-flags
       title: Windows HTTP Services (WinHTTP) upstream source
       published: null
@@ -41,7 +46,7 @@ signatures:
       accessed: 2026-12-10
       quote: overruled by Secure Channel (Schannel) configuration settings
 summary: WinHTTP is a Windows HTTP client API that uses the system Schannel TLS configuration.
-last_verified: 2026-12-10
+last_verified: 2027-01-01
 confidence: primary
 dependencies:
   - target: tool/schannel
