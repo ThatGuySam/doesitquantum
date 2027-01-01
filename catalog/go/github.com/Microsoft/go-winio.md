@@ -1,10 +1,10 @@
 ---
 schema_version: 3
 description: This package provides utilities for efficiently performing Win32 IO operations in Go.
-description_source: https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100&page=2
+description_source: https://raw.githubusercontent.com/microsoft/go-winio/v0.6.4/README.md
 latest_known_version: v0.6.4
 latest_known_version_source: https://proxy.golang.org/github.com/!microsoft/go-winio/@latest
-latest_known_version_checked: 2026-12-09
+latest_known_version_checked: 2027-01-01
 status_changed: 2026-12-09
 applicability:
   value: applicable
@@ -25,6 +25,11 @@ key_exchange:
   algorithm: null
   note: "DialPipe connects to a Windows named pipe by path."
   sources:
+    - url: https://raw.githubusercontent.com/microsoft/go-winio/v0.6.4/README.md
+      title: Microsoft go-winio v0.6.4 README
+      published: null
+      accessed: 2027-01-01
+      quote: "This repository contains utilities for efficiently performing Win32 IO operations in\nGo."
     - url: https://raw.githubusercontent.com/Microsoft/go-winio/v0.6.4/pipe.go
       title: Go Windows I/O v0.6.4 named pipes
       published: null
@@ -37,7 +42,7 @@ signatures:
   note: ""
   sources: []
 summary: The package can open Windows named pipes using Win32 I/O APIs.
-last_verified: 2026-12-22
+last_verified: 2027-01-01
 confidence: primary
 upstream_url: https://github.com/Microsoft/go-winio
 dependencies:
