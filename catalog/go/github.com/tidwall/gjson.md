@@ -2,9 +2,9 @@
 schema_version: 3
 description: Package gjson provides searching for json strings.
 description_source: https://pkg.go.dev/github.com/tidwall/gjson
-latest_known_version: v1.22.3
+latest_known_version: v1.22.4
 latest_known_version_source: https://proxy.golang.org/github.com/tidwall/gjson/@latest
-latest_known_version_checked: 2026-12-30
+latest_known_version_checked: 2027-01-01
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

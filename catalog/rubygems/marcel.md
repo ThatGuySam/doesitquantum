@@ -2,9 +2,9 @@
 schema_version: 3
 description: Simple mime type detection using magic numbers, filenames, and extensions.
 description_source: https://rubygems.org/api/v1/gems/marcel.json
-latest_known_version: 2.1.0
+latest_known_version: 2.2.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/marcel.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2027-01-01
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

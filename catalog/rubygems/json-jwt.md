@@ -2,9 +2,9 @@
 schema_version: 3
 description: JSON Web Token and its family (JSON Web Signature, JSON Web Encryption and JSON Web Key) in Ruby.
 description_source: https://rubygems.org/api/v1/gems/json-jwt.json
-latest_known_version: 1.17.2
+latest_known_version: 1.17.3
 latest_known_version_source: https://rubygems.org/api/v1/gems/json-jwt.json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2027-01-01
 status_changed: 2026-12-03
 applicability:
   value: applicable

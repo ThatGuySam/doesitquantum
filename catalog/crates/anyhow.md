@@ -2,9 +2,9 @@
 schema_version: 3
 description: Flexible concrete Error type built on std::error::Error.
 description_source: https://crates.io/api/v1/crates/anyhow
-latest_known_version: 1.0.105
-latest_known_version_source: https://crates.io/api/v1/crates/anyhow
-latest_known_version_checked: 2026-12-04
+latest_known_version: 1.0.106
+latest_known_version_source: https://index.crates.io/an/yh/anyhow
+latest_known_version_checked: 2027-01-01
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

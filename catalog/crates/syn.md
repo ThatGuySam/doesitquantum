@@ -2,9 +2,9 @@
 schema_version: 3
 description: Parser for Rust source code.
 description_source: https://crates.io/api/v1/crates/syn
-latest_known_version: 3.0.14
+latest_known_version: 3.0.15
 latest_known_version_source: https://index.crates.io/3/s/syn
-latest_known_version_checked: 2026-12-31
+latest_known_version_checked: 2027-01-01
 status_changed: 2026-12-29
 applicability:
   value: applicable

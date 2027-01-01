@@ -2,9 +2,9 @@
 schema_version: 3
 description: Type erasure for async trait methods.
 description_source: https://crates.io/api/v1/crates/async-trait/0.1.95
-latest_known_version: 0.1.95
+latest_known_version: 0.1.96
 latest_known_version_source: https://index.crates.io/as/yn/async-trait
-latest_known_version_checked: 2026-12-27
+latest_known_version_checked: 2027-01-01
 status_changed: 2026-12-09
 applicability:
   value: not-applicable

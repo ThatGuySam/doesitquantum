@@ -2,9 +2,9 @@
 schema_version: 3
 description: Fast floating point to string conversion.
 description_source: https://crates.io/api/v1/crates/ryu
-latest_known_version: 1.0.23
-latest_known_version_source: https://crates.io/api/v1/crates/ryu
-latest_known_version_checked: 2026-12-04
+latest_known_version: 1.0.24
+latest_known_version_source: https://index.crates.io/3/r/ryu
+latest_known_version_checked: 2027-01-01
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

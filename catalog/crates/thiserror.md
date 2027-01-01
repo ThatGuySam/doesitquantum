@@ -2,9 +2,9 @@
 schema_version: 3
 description: The thiserror crate provides a derive macro for Rust’s standard Error trait.
 description_source: https://raw.githubusercontent.com/dtolnay/thiserror/2.0.27/README.md
-latest_known_version: 2.0.28
+latest_known_version: 2.0.30
 latest_known_version_source: https://index.crates.io/th/is/thiserror
-latest_known_version_checked: 2026-12-31
+latest_known_version_checked: 2027-01-01
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

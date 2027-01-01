@@ -2,9 +2,9 @@
 schema_version: 3
 description: The loading module fetches remote OpenAPI documents with the Go standard HTTP client by default.
 description_source: https://pkg.go.dev/github.com/go-openapi/swag/loading@v0.31.0
-latest_known_version: v0.31.0
+latest_known_version: v0.32.0
 latest_known_version_source: https://proxy.golang.org/github.com/go-openapi/swag/loading/@latest
-latest_known_version_checked: 2026-12-19
+latest_known_version_checked: 2027-01-01
 status_changed: 2026-12-10
 applicability:
   value: applicable
