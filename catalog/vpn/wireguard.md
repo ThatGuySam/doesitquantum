@@ -3,8 +3,8 @@ schema_version: 3
 description: WireGuard is a VPN implementation that creates encrypted network tunnels.
 description_source: https://www.wireguard.com/
 latest_known_version: 1.0.20260223 (wireguard-tools)
-latest_known_version_source: https://git.zx2c4.com/wireguard-tools/refs/
-latest_known_version_checked: 2026-12-08
+latest_known_version_source: https://git.zx2c4.com/wireguard-tools/refs/tags
+latest_known_version_checked: 2027-01-01
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -51,7 +51,7 @@ signatures:
       accessed: "2026-12-03"
       quote: "Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s"
 summary: "WireGuard’s own key exchange (Curve25519) is not post-quantum. An optional 256-bit pre-shared key, distributed separately, can add post-quantum secrecy, and providers such as Mullvad and IVPN fill it from a post-quantum exchange."
-last_verified: 2026-12-16
+last_verified: 2027-01-01
 confidence: "primary"
 statement_hosts:
   - "lists.zx2c4.com"
@@ -65,11 +65,11 @@ statements:
     accessed: 2026-12-16
     kind: roadmap
     quote: "Moving forward, I've already begun investigating updating the protocol\nfor a WireGuard v2."
-  - url: https://git.zx2c4.com/wireguard-tools/refs/
+  - url: https://git.zx2c4.com/wireguard-tools/refs/tags
     title: WireGuard tools release tags
     publisher: WireGuard
     published: null
-    accessed: 2026-12-08
+    accessed: 2027-01-01
     kind: release-notes
     quote: v1.0.20260223
   - url: https://www.wireguard.com/protocol/
@@ -134,6 +134,6 @@ On December 2, the project [announced that it was investigating WireGuard v2](ht
 ## Official statements
 
 - [WireGuard v2 investigation](<https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html>) · 2026-12-02
-- [WireGuard tools release tags](<https://git.zx2c4.com/wireguard-tools/refs/>) · read 2026-12-08
+- [WireGuard tools release tags](<https://git.zx2c4.com/wireguard-tools/refs/tags>) · read 2027-01-01
 - [Protocol &#38; Cryptography - WireGuard](<https://www.wireguard.com/protocol/>) · read 2026-12-03
 - [Known Limitations](<https://www.wireguard.com/known-limitations/>) · read 2026-12-10
