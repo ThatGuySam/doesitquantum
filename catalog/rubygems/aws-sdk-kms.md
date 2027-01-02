@@ -4,7 +4,7 @@ description: Official AWS Ruby gem for AWS Key Management Service (KMS).
 description_source: https://rubygems.org/api/v1/gems/aws-sdk-kms.json
 latest_known_version: 1.150.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/aws-sdk-kms.json
-latest_known_version_checked: 2026-12-30
+latest_known_version_checked: 2027-01-02
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -57,28 +57,28 @@ signatures:
       accessed: "2026-12-25"
       quote: "This release adds support for ML-DSA (Module-Lattice-Based Digital Signature Algorithm) data key pairs with the GenerateDataKeyPair and GenerateDataKeyPairWithoutPlaintext APIs in AWS KMS."
 summary: "The Ruby AWS KMS client supports ML-DSA key operations. The SDK’s HTTPS connection and AWS request signature use separate settings."
-last_verified: "2026-12-25"
+last_verified: "2027-01-02"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
   - url: https://rubygems.org/api/v1/gems/aws-sdk-kms.json
     title: RubyGems publisher metadata for aws-sdk-kms
     published: null
-    accessed: '2026-12-03'
+    accessed: '2027-01-02'
     quote: Official AWS Ruby gem for AWS Key Management Service (KMS). This gem is part of the AWS SDK for Ruby.
     id: key-exchange-1
   - url: https://rubygems.org/api/v1/gems/aws-sdk-kms.json
     title: RubyGems publisher metadata for aws-sdk-kms
     published: null
-    accessed: '2026-12-03'
+    accessed: '2027-01-02'
     quote: Official AWS Ruby gem for AWS Key Management Service (KMS). This gem is part of the AWS SDK for Ruby.
     id: signatures-1
   - id: registry-1
-    url: https://rubygems.org/api/v2/rubygems/aws-sdk-kms/versions/1.149.0.json
-    title: aws-sdk-kms 1.149.0 registry dependency declaration
-    quote: '{"name":"aws-sdk-core","requirements":"~> 3, >= 3.278.0"}'
+    url: https://rubygems.org/api/v2/rubygems/aws-sdk-kms/versions/1.150.0.json
+    title: aws-sdk-kms 1.150.0 registry dependency declaration
+    quote: '{"name":"aws-sdk-core","requirements":"~> 3, >= 3.279.0"}'
     published: null
-    accessed: '2026-12-25'
+    accessed: '2027-01-02'
 scopes:
   - id: tls
     label: AWS KMS Ruby SDK HTTPS
@@ -108,7 +108,7 @@ scopes:
         capability: key_exchange
         group: aws-sdk-core
         target: rubygems/aws-sdk-core
-        version_constraint: ~> 3, >= 3.278.0
+        version_constraint: ~> 3, >= 3.279.0
         applies_when: The KMS client uses aws-sdk-core to transport the API request.
         feature: Shared AWS API HTTPS transport
         source_refs:
@@ -116,7 +116,7 @@ scopes:
         selection: selected
         evaluation:
           status: unresolved
-          note: The 1.149.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+          note: The 1.150.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
 dependencies:
   - target: rubygems/aws-sdk-core
     constraint: ~> 3, >= 3.279.0
