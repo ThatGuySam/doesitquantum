@@ -4,7 +4,7 @@ description: Official AWS Ruby gem for Amazon Simple Storage Service (Amazon S3)
 description_source: https://rubygems.org/api/v1/gems/aws-sdk-s3.json
 latest_known_version: 1.251.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/aws-sdk-s3.json
-latest_known_version_checked: 2026-12-30
+latest_known_version_checked: 2027-01-02
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -28,13 +28,13 @@ key_exchange:
     - url: "https://rubygems.org/api/v1/gems/aws-sdk-s3.json"
       title: "RubyGems publisher metadata for aws-sdk-s3"
       published: null
-      accessed: "2026-12-25"
+      accessed: "2027-01-02"
       quote: "Official AWS Ruby gem for Amazon Simple Storage Service (Amazon S3). This gem is part of the AWS SDK for Ruby."
-    - url: "https://rubygems.org/api/v2/rubygems/aws-sdk-s3/versions/1.250.0.json"
+    - url: "https://rubygems.org/api/v2/rubygems/aws-sdk-s3/versions/1.251.0.json"
       title: "RubyGems release metadata for aws-sdk-s3"
       published: null
-      accessed: "2026-12-25"
-      quote: "\"version\":\"1.250.0\""
+      accessed: "2027-01-02"
+      quote: "\"version\":\"1.251.0\""
 signatures:
   status: "unknown"
   since_version: null
@@ -44,31 +44,31 @@ signatures:
     - url: "https://rubygems.org/api/v1/gems/aws-sdk-s3.json"
       title: "RubyGems publisher metadata for aws-sdk-s3"
       published: null
-      accessed: "2026-12-25"
+      accessed: "2027-01-02"
       quote: "Official AWS Ruby gem for Amazon Simple Storage Service (Amazon S3). This gem is part of the AWS SDK for Ruby."
 summary: "The AWS S3 gem depends on aws-sdk-core for API transport. HTTPS negotiation and AWS request signing use separate settings."
-last_verified: "2026-12-25"
+last_verified: "2027-01-02"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
   - url: https://rubygems.org/api/v1/gems/aws-sdk-s3.json
     title: RubyGems publisher metadata for aws-sdk-s3
     published: null
-    accessed: '2026-12-25'
+    accessed: '2027-01-02'
     quote: Official AWS Ruby gem for Amazon Simple Storage Service (Amazon S3). This gem is part of the AWS SDK for Ruby.
     id: key-exchange-1
   - url: https://rubygems.org/api/v1/gems/aws-sdk-s3.json
     title: RubyGems publisher metadata for aws-sdk-s3
     published: null
-    accessed: '2026-12-25'
+    accessed: '2027-01-02'
     quote: Official AWS Ruby gem for Amazon Simple Storage Service (Amazon S3). This gem is part of the AWS SDK for Ruby.
     id: signatures-1
   - id: registry-1
-    url: https://rubygems.org/api/v2/rubygems/aws-sdk-s3/versions/1.250.0.json
-    title: aws-sdk-s3 1.250.0 registry dependency declaration
-    quote: '{"name":"aws-sdk-core","requirements":"~> 3, >= 3.278.0"}'
+    url: https://rubygems.org/api/v2/rubygems/aws-sdk-s3/versions/1.251.0.json
+    title: aws-sdk-s3 1.251.0 registry dependency declaration
+    quote: '{"name":"aws-sdk-core","requirements":"~> 3, >= 3.279.0"}'
     published: null
-    accessed: '2026-12-25'
+    accessed: '2027-01-02'
 scopes:
   - id: tls
     label: AWS S3 Ruby SDK HTTPS
@@ -98,7 +98,7 @@ scopes:
         capability: key_exchange
         group: aws-sdk-core
         target: rubygems/aws-sdk-core
-        version_constraint: ~> 3, >= 3.278.0
+        version_constraint: ~> 3, >= 3.279.0
         applies_when: The client uses the HTTPS transport supplied by aws-sdk-core.
         feature: Shared AWS API HTTPS transport
         source_refs:
@@ -106,7 +106,7 @@ scopes:
         selection: selected
         evaluation:
           status: unresolved
-          note: The 1.250.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+          note: The 1.251.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
 dependencies:
   - target: rubygems/aws-sdk-core
     constraint: ~> 3, >= 3.279.0
