@@ -171,7 +171,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [Ubuntu](catalog/os/ubuntu.md) | ✅ | ✅ | 🔶 | The release pocket pairs OpenSSL 4.0.3-1ubuntu1 with OpenSS… |
 | [github.com/armon/go-metrics](catalog/go/github.com/armon/go-metrics.md) | ❓ | ❓ | ❓ | The package can send metrics to network sinks such as Stats… |
 | [rsa &#40;Python package&#41;](catalog/pypi/rsa.md) | ❌ | ❌ | ❌ | The Python rsa package implements classical RSA public-key … |
-| [google-cloud-core](catalog/pypi/google-cloud-core.md) | 🟠 | 🟠 | ❓ | The documented interface implements a network client, netwo… |
+| [google-cloud-core](catalog/pypi/google-cloud-core.md) | 🟠 | 🟠 | ❓ | Google Cloud Core creates an AuthorizedSession when the cal… |
 | [aws-sdk](catalog/rubygems/aws-sdk.md) | ❓ | ❓ | ❓ | Meta gem for the AWS SDK; aws-sdk-core sends HTTPS requests… |
 | [jose](catalog/npm/jose.md) | ❌ | ❌ | 🔶 | Choose an ML-DSA algorithm explicitly. The runtime must sup… |
 | [selenium-webdriver](catalog/rubygems/selenium-webdriver.md) | ❓ | ❓ | ❓ | The package communicates over WebDriver HTTP and WebSocket … |

@@ -4,12 +4,12 @@ description: Google Cloud API client core library.
 description_source: https://pypi.org/pypi/google-cloud-core/json
 latest_known_version: 2.9.2
 latest_known_version_source: https://pypi.org/pypi/google-cloud-core/json
-latest_known_version_checked: 2026-12-16
+latest_known_version_checked: 2027-01-02
 status_changed: 2026-12-09
 applicability:
   value: applicable
   reason_code: direct
-  reason: The documented interface implements a network client, network requests, or a transport.
+  reason: The client makes authenticated HTTP requests to Google Cloud APIs.
 aliases: []
 registry: pypi/google-cloud-core
 id: google-cloud-core
@@ -30,19 +30,19 @@ key_exchange:
       published: null
       accessed: 2026-12-22
       quote: "(Optional) HTTP object to make requests."
-    - url: https://docs.cloud.google.com/python/docs/reference/google-cloud-core/latest/changelog
-      title: "Google Cloud Core Python changelog"
+    - url: "https://raw.githubusercontent.com/googleapis/google-cloud-python/google-cloud-core-v2.9.2/packages/google-cloud-core/google/cloud/client/__init__.py"
+      title: "Google Cloud Core 2.9.2 client HTTP session"
       published: null
-      accessed: "2026-12-12"
-      quote: "2.9.1 (2026-12-10)"
+      accessed: "2027-01-02"
+      quote: "self._http_internal = google.auth.transport.requests.AuthorizedSession("
 signatures:
   status: unknown
   since_version: null
   algorithm: null
   note: ""
   sources: []
-summary: The documented interface implements a network client, network requests, or a transport.
-last_verified: 2026-12-22
+summary: Google Cloud Core creates an AuthorizedSession when the caller supplies no HTTP client. The transport and peer determine TLS negotiation.
+last_verified: 2027-01-02
 confidence: unverified
 dependencies:
   - target: pypi/google-api-core
@@ -77,4 +77,4 @@ dependencies:
     basis: declared
 ---
 
-The documented interface implements a network client, network requests, or a transport.
+Google Cloud Core creates an AuthorizedSession when the caller supplies no HTTP client. The transport and peer determine TLS negotiation.
