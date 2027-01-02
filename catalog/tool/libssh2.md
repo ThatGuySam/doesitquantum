@@ -4,7 +4,7 @@ description: libssh2 implements an SSH client in C.
 description_source: https://raw.githubusercontent.com/libssh2/libssh2/libssh2-1.11.1/src/kex.c
 latest_known_version: "1.11.1"
 latest_known_version_source: https://libssh2.org/
-latest_known_version_checked: 2026-12-12
+latest_known_version_checked: 2027-01-02
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -52,7 +52,7 @@ key_exchange:
 signatures:
   status: not-pq
   algorithm: Ed25519, ECDSA, RSA
-  note: libssh2 1.11.1 lists Ed25519, ECDSA and RSA SSH host-key methods in builds that support them.
+  note: libssh2 1.11.1 lists Ed25519, ECDSA and RSA SSH host-key methods in builds that support them. The development notes say that libssh2 does not support the ML-DSA host keys in its tests.
   since_version: null
   sources:
     - url: https://raw.githubusercontent.com/libssh2/libssh2/libssh2-1.11.1/src/hostkey.c
@@ -70,8 +70,13 @@ signatures:
       published: null
       accessed: 2026-12-10
       quote: rsa-sha2-256
+    - url: "https://raw.githubusercontent.com/libssh2/libssh2/master/RELEASE-NOTES"
+      title: "libssh2 development notes on test host keys"
+      published: null
+      accessed: "2027-01-02"
+      quote: "tests: add ML-DSA host keys (not used or supported by libssh2)"
 summary: libssh2 implements an SSH client in C.
-last_verified: 2026-12-12
+last_verified: 2027-01-02
 confidence: primary
 ---
 
