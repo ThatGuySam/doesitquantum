@@ -3,8 +3,8 @@ schema_version: 3
 description: "AWS CodeBuild standard 6.0 runs x86-64 builds on Amazon Linux 2023."
 description_source: https://raw.githubusercontent.com/aws/aws-codebuild-docker-images/1fe317bb63472a330dace3f4c1d08ae30bff08d8/al/x86_64/standard/6.0/Dockerfile
 latest_known_version: aws/codebuild/amazonlinux-x86_64-standard:6.0
-latest_known_version_source: https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-available.html
-latest_known_version_checked: 2026-12-10
+latest_known_version_source: https://docs.aws.amazon.com/codebuild/latest/userguide/ec2-compute-images.html
+latest_known_version_checked: 2027-01-02
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -32,7 +32,7 @@ signatures:
   note: ""
   sources: []
 summary: AWS CodeBuild amazonlinux-x86_64-standard 6.0. Managed build image after choosing the compute OS and image family. The console can follow the latest image revision within that family. Default post-quantum TLS is undetermined for the workload.
-last_verified: 2026-12-10
+last_verified: 2027-01-02
 confidence: unverified
 upstream_url: https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-available.html
 dependencies:
@@ -52,7 +52,9 @@ dependencies:
 
 AWS CodeBuild amazonlinux-x86_64-standard 6.0. Managed build image after choosing the compute OS and image family. The console can follow the latest image revision within that family. Default post-quantum TLS is undetermined for the workload.
 
-Image or stack `aws/codebuild/amazonlinux-x86_64-standard:6.0`. Node normally bundles OpenSSL, Go includes crypto/tls and Corretto uses JSSE. A build may use the separately installed openssl CLI. AWS republishes supported image lines for minor and patch fixes. The latest-revision selection follows those updates and reuses the cached image.
+On 2027-01-02, the [AWS CodeBuild EC2 image table](https://docs.aws.amazon.com/codebuild/latest/userguide/ec2-compute-images.html) listed `aws/codebuild/amazonlinux-x86_64-standard:6.0` for Amazon Linux 2023.
+
+Node normally bundles OpenSSL, Go includes crypto/tls and Corretto uses JSSE. A build may use the separately installed openssl CLI. AWS republishes supported image lines for minor and patch fixes. The latest-revision selection follows those updates and reuses the cached image.
 
 Base OS. Amazon Linux 2023.
 
