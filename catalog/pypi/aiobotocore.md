@@ -4,7 +4,7 @@ description: Async client for aws services using botocore and aiohttp.
 description_source: https://pypi.org/pypi/aiobotocore/json
 latest_known_version: 3.11.0
 latest_known_version_source: https://pypi.org/pypi/aiobotocore/json
-latest_known_version_checked: 2026-12-28
+latest_known_version_checked: 2027-01-02
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -28,12 +28,12 @@ key_exchange:
     - url: "https://pypi.org/pypi/aiobotocore/json"
       title: "PyPI publisher metadata for aiobotocore"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2027-01-02"
       quote: "Async client for aws services using botocore and aiohttp"
-    - url: "https://raw.githubusercontent.com/aio-libs/aiobotocore/3.10.0/aiobotocore/httpsession.py"
-      title: "aiobotocore 3.10.0 HTTPS session"
+    - url: "https://raw.githubusercontent.com/aio-libs/aiobotocore/3.11.0/aiobotocore/httpsession.py"
+      title: "aiobotocore 3.11.0 HTTPS session"
       published: null
-      accessed: "2026-12-25"
+      accessed: "2027-01-02"
       quote: "return create_urllib3_context()"
 signatures:
   status: "unknown"
@@ -44,36 +44,36 @@ signatures:
     - url: "https://pypi.org/pypi/aiobotocore/json"
       title: "PyPI publisher metadata for aiobotocore"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2027-01-02"
       quote: "Async client for aws services using botocore and aiohttp"
 summary: "The default aiobotocore session uses aiohttp and builds its SSL context with create_urllib3_context(). The Python TLS settings and peer determine key exchange."
-last_verified: "2026-12-25"
+last_verified: "2027-01-02"
 confidence: "primary"
 headline_scope: tls
 scope_sources:
   - url: https://pypi.org/pypi/aiobotocore/json
     title: PyPI publisher metadata for aiobotocore
     published: null
-    accessed: '2026-12-03'
+    accessed: '2027-01-02'
     quote: Async client for aws services using botocore and aiohttp
     id: key-exchange-1
   - url: https://pypi.org/pypi/aiobotocore/json
     title: PyPI publisher metadata for aiobotocore
     published: null
-    accessed: '2026-12-03'
+    accessed: '2027-01-02'
     quote: Async client for aws services using botocore and aiohttp
     id: signatures-1
   - id: registry-1
-    url: https://pypi.org/pypi/aiobotocore/3.10.0/json
-    title: aiobotocore 3.10.0 registry dependency declaration
+    url: https://pypi.org/pypi/aiobotocore/3.11.0/json
+    title: aiobotocore 3.11.0 registry dependency declaration
     quote: aiohttp<4.0.0,>=3.14.0
     published: null
-    accessed: '2026-12-03'
+    accessed: '2027-01-02'
   - id: implementation
-    url: https://raw.githubusercontent.com/aio-libs/aiobotocore/3.10.0/aiobotocore/httpsession.py
-    title: aiobotocore 3.10.0 HTTPS session
+    url: https://raw.githubusercontent.com/aio-libs/aiobotocore/3.11.0/aiobotocore/httpsession.py
+    title: aiobotocore 3.11.0 HTTPS session
     published: null
-    accessed: '2026-12-25'
+    accessed: '2027-01-02'
     quote: "return create_urllib3_context()"
 scopes:
   - id: tls
@@ -114,7 +114,7 @@ scopes:
         selection: selected
         evaluation:
           status: unresolved
-          note: The 3.10.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
+          note: The 3.11.0 registry record declares this package. Check the installed version and selected configuration for the named operation.
 dependencies:
   - target: pypi/aiohttp
     constraint: <4.0.0,>=3.14.0
