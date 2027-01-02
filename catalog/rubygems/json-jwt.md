@@ -4,7 +4,7 @@ description: JSON Web Token and its family (JSON Web Signature, JSON Web Encrypt
 description_source: https://rubygems.org/api/v1/gems/json-jwt.json
 latest_known_version: 1.17.3
 latest_known_version_source: https://rubygems.org/api/v1/gems/json-jwt.json
-latest_known_version_checked: 2027-01-01
+latest_known_version_checked: 2027-01-02
 status_changed: 2026-12-03
 applicability:
   value: applicable
@@ -25,10 +25,10 @@ key_exchange:
   algorithm: null
   note: "The released JWE key management path uses conventional RSA or symmetric algorithms."
   sources:
-    - url: "https://raw.githubusercontent.com/nov/json-jwt/master/lib/json/jwe.rb"
-      title: "raw.githubusercontent.com · jwe.rb"
+    - url: "https://raw.githubusercontent.com/nov/json-jwt/v1.17.3/lib/json/jwe.rb"
+      title: "json-jwt 1.17.3 encryption algorithms"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2027-01-02"
       quote: "when :'RSA-OAEP'"
 signatures:
   status: "not-pq"
@@ -36,26 +36,26 @@ signatures:
   algorithm: null
   note: "The released JWS selection supports classical and symmetric algorithms."
   sources:
-    - url: "https://raw.githubusercontent.com/nov/json-jwt/master/lib/json/jws.rb"
-      title: "raw.githubusercontent.com · jws.rb"
+    - url: "https://raw.githubusercontent.com/nov/json-jwt/v1.17.3/lib/json/jws.rb"
+      title: "json-jwt 1.17.3 signature algorithms"
       published: null
-      accessed: "2026-12-03"
+      accessed: "2027-01-02"
       quote: "[:RS256, :RS384, :RS512]"
 summary: "The json-jwt gem supports RSA or symmetric algorithms for JWE key management and classical or symmetric algorithms for JWS."
-last_verified: "2026-12-03"
+last_verified: "2027-01-02"
 confidence: "primary"
 headline_scope: file-encryption
 scope_sources:
-  - url: https://raw.githubusercontent.com/nov/json-jwt/master/lib/json/jwe.rb
-    title: raw.githubusercontent.com · jwe.rb
+  - url: https://raw.githubusercontent.com/nov/json-jwt/v1.17.3/lib/json/jwe.rb
+    title: json-jwt 1.17.3 encryption algorithms
     published: null
-    accessed: '2026-12-03'
+    accessed: '2027-01-02'
     quote: when :'RSA-OAEP'
     id: key-exchange-1
-  - url: https://raw.githubusercontent.com/nov/json-jwt/master/lib/json/jws.rb
-    title: raw.githubusercontent.com · jws.rb
+  - url: https://raw.githubusercontent.com/nov/json-jwt/v1.17.3/lib/json/jws.rb
+    title: json-jwt 1.17.3 signature algorithms
     published: null
-    accessed: '2026-12-03'
+    accessed: '2027-01-02'
     quote: '[:RS256, :RS384, :RS512]'
     id: signatures-1
 scopes:
