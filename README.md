@@ -21,6 +21,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 
 | Date | Entry | Capability | Change | Evidence update |
 | --- | --- | --- | --- | --- |
+| 2027-01-02 | [net-ssh](catalog/rubygems/net-ssh.md) | Key exchange | ❌ → 🔶 | Since 8.3.0, Net::SSH can prefer hybrid ML-KEM-768 and X25519 with a compatible provider and SSH se… |
 | 2026-12-29 | [github.com/smartystreets/goconvey](catalog/go/github.com/smartystreets/goconvey.md) | Signatures | ➖ → ❓ | The web UI uses plain HTTP on loopback by default. The separate asset refresh script uses curl with… |
 | 2026-12-29 | [github.com/smartystreets/goconvey](catalog/go/github.com/smartystreets/goconvey.md) | Key exchange | ➖ → ❓ | The web UI uses plain HTTP on loopback by default. The separate asset refresh script uses curl with… |
 | 2026-12-29 | [Traefik](catalog/server/traefik.md) | Signatures | ❓ → 🔶 | Traefik offers hybrid key exchange by default. TLS 1.3 server signing with ML-DSA requires a certif… |
@@ -35,7 +36,6 @@ Find out which software, packages, operating systems, and cloud services use pos
 | 2026-12-29 | [oauthlib](catalog/pypi/oauthlib.md) | Key exchange | ❓ → ➖ | OAuthLib returns request components to the HTTP client, which handles TLS. Its OAuth 1 RSA signing … |
 | 2026-12-28 | [asyncssh](catalog/pypi/asyncssh.md) | Key exchange | 🔶 → ✅ | AsyncSSH 2.24.0 and later offer hybrid ML-KEM by default with standard PyCA wheels. A compatible SS… |
 | 2026-12-28 | [Cloudflare Tunnel &#40;cloudflared&#41;](catalog/cloud/cloudflare/cloudflare-tunnel.md) | Signatures | ❌ → 🔶 | Cloudflared 2026.12.2 adds beta ML-DSA-44 endpoint authentication with --pq on each replica. Trust … |
-| 2026-12-28 | [golang.org/x/mod](catalog/go/golang.org/x/mod.md) | Signatures | ➖ → 🔶 | The sumdb/note package supports ML-DSA-44 checkpoint cosignatures with explicitly configured keys o… |
 
 <!-- END GENERATED: recent -->
 
@@ -153,7 +153,7 @@ Find out which software, packages, operating systems, and cloud services use pos
 | [rubygems-update](catalog/rubygems/rubygems-update.md) | ❓ | ❓ | 🔶 | RubyGems 4.1.0 can sign gems with an ML-DSA key and a compa… |
 | [OpenSSL](catalog/tool/openssl.md) | ✅ | ✅ | 🔶 | OpenSSL 3.5&#43; offers hybrid ML-KEM TLS key exchange by defau… |
 | [byebug](catalog/rubygems/byebug.md) | ❓ | ❓ | ❓ | Debugger that also offers a remote debugging server/client … |
-| [net-ssh](catalog/rubygems/net-ssh.md) | ❌ | ❌ | ❌ | Net::SSH 8.2.0 lists classical algorithms for SSH key excha… |
+| [net-ssh](catalog/rubygems/net-ssh.md) | 🔶 | 🔶 | ❌ | Since 8.3.0, Net::SSH can prefer hybrid ML-KEM-768 and X255… |
 | [hf-xet](catalog/pypi/hf-xet.md) | ❓ | ❓ | ❓ | The package uploads and downloads data from Hugging Face Xe… |
 | [github.com/dgrijalva/jwt-go](catalog/go/github.com/dgrijalva/jwt-go.md) | ❌ | ➖ | ❌ | The archived dgrijalva/jwt-go implementation bundles classi… |
 | [oauthlib](catalog/pypi/oauthlib.md) | ❌ | ➖ | ❌ | OAuthLib returns request components to the HTTP client, whi… |
