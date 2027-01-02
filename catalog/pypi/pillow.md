@@ -16,150 +16,144 @@ dependencies:
   - target: pypi/arro3-compute
     constraint: ; extra == "test-arrow"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
   - target: pypi/arro3-core
     constraint: ; extra == "test-arrow"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
   - target: pypi/coverage
     constraint: '>=7.4.2; extra == "tests"'
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
     phase: build
   - target: pypi/defusedxml
     constraint: ; extra == "tests"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
     phase: build
   - target: pypi/defusedxml
     constraint: ; extra == "xmp"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
   - target: pypi/furo
     constraint: ; extra == "docs"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
     phase: build
   - target: pypi/markdown2
     constraint: ; extra == "tests"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
     phase: build
   - target: pypi/nanoarrow
     constraint: ; extra == "test-arrow"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
   - target: pypi/olefile
     constraint: ; extra == "docs"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
     phase: build
   - target: pypi/olefile
     constraint: ; extra == "fpx"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
   - target: pypi/olefile
     constraint: ; extra == "mic"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
   - target: pypi/olefile
     constraint: ; extra == "tests"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
     phase: build
   - target: pypi/packaging
     constraint: ; extra == "tests"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
-    basis: declared
-    phase: build
-  - target: pypi/psutil
-    constraint: ; (sys_platform == "linux" or sys_platform == "darwin") and extra == "tests"
-    usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
     phase: build
   - target: pypi/pyarrow
     constraint: ; extra == "test-arrow"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
   - target: pypi/pytest
     constraint: ; extra == "tests"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
     phase: build
   - target: pypi/pytest-cov
     constraint: ; extra == "tests"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
     phase: build
   - target: pypi/pytest-timeout
     constraint: ; extra == "tests"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
     phase: build
   - target: pypi/pytest-xdist
     constraint: ; extra == "tests"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
     phase: build
   - target: pypi/setuptools
     constraint: ; extra == "tests"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
     phase: build
   - target: pypi/sphinx
     constraint: '>=8.2; extra == "docs"'
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
     phase: build
   - target: pypi/sphinx-autobuild
     constraint: ; extra == "docs"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
     phase: build
   - target: pypi/sphinx-copybutton
     constraint: ; extra == "docs"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
     phase: build
   - target: pypi/sphinx-inline-tabs
     constraint: ; extra == "docs"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
     phase: build
   - target: pypi/sphinxext-opengraph
     constraint: ; extra == "docs"
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
     phase: build
   - target: pypi/trove-classifiers
     constraint: '>=2024.10.12; extra == "tests"'
     usage: possible
-    source: https://pypi.org/pypi/pillow/13.0.0/json
+    source: https://pypi.org/pypi/pillow/13.1.0/json
     basis: declared
     phase: build
 id: "pillow"

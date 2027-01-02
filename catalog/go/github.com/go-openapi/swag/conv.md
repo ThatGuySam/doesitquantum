@@ -52,15 +52,15 @@ confidence: primary
 upstream_url: https://github.com/go-openapi/swag/tree/4369ad6a8582cef65154973091f1d9b0e9ccb2a9/conv
 dependencies:
   - target: go/github.com/go-openapi/swag/typeutils
-    constraint: v0.32.0
+    constraint: v0.33.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/conv/@v/v0.32.0.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/conv/@v/v0.33.0.mod
     basis: declared
     scope: Imported only by module tests.
   - target: go/github.com/go-openapi/testify/v2
     constraint: v2.9.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/conv/@v/v0.32.0.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/conv/@v/v0.33.0.mod
     basis: declared
     scope: Imported only by module tests.
 ---

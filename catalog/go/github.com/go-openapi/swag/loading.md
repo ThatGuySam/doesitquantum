@@ -45,20 +45,25 @@ summary: The loading module fetches remote OpenAPI documents with the Go standar
 last_verified: 2026-12-19
 confidence: primary
 dependencies:
-  - target: go/github.com/go-openapi/swag/yamlutils
-    constraint: v0.32.0
+  - target: go/github.com/go-openapi/go-yaml
+    constraint: v0.2.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/loading/@v/v0.32.0.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/loading/@v/v0.33.0.mod
+    basis: declared
+  - target: go/github.com/go-openapi/swag/yamlutils
+    constraint: v0.33.0
+    usage: runtime
+    source: https://proxy.golang.org/github.com/go-openapi/swag/loading/@v/v0.33.0.mod
     basis: declared
   - target: go/github.com/go-openapi/testify/enable/go-yaml/v2
     constraint: v2.9.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/loading/@v/v0.32.0.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/loading/@v/v0.33.0.mod
     basis: declared
   - target: go/github.com/go-openapi/testify/v2
     constraint: v2.9.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/loading/@v/v0.32.0.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/loading/@v/v0.33.0.mod
     basis: declared
   - target: go/net/http
     constraint: v0.31.0, selecting the standard client for an HTTPS URL

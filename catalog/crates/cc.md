@@ -14,7 +14,7 @@ aliases: []
 registry: crates/cc
 dependencies:
   - target: crates/find-msvc-tools
-    constraint: ^0.1.18
+    constraint: ^0.1.19
     usage: runtime
     source: https://index.crates.io/2/cc
     basis: declared

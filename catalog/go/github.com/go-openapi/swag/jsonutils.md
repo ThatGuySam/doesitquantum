@@ -65,25 +65,25 @@ confidence: primary
 upstream_url: https://github.com/go-openapi/swag/tree/4369ad6a8582cef65154973091f1d9b0e9ccb2a9/jsonutils
 dependencies:
   - target: go/github.com/go-openapi/swag/jsonutils/fixtures_test
-    constraint: v0.32.0
+    constraint: v0.33.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/jsonutils/@v/v0.32.0.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/jsonutils/@v/v0.33.0.mod
     basis: declared
     scope: Imported only by module tests.
   - target: go/github.com/go-openapi/swag/pools
-    constraint: v0.32.0
+    constraint: v0.33.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/jsonutils/@v/v0.32.0.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/jsonutils/@v/v0.33.0.mod
     basis: declared
   - target: go/github.com/go-openapi/swag/typeutils
-    constraint: v0.32.0
+    constraint: v0.33.0
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/jsonutils/@v/v0.32.0.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/jsonutils/@v/v0.33.0.mod
     basis: declared
   - target: go/github.com/go-openapi/testify/v2
     constraint: v2.9.1
     usage: runtime
-    source: https://proxy.golang.org/github.com/go-openapi/swag/jsonutils/@v/v0.32.0.mod
+    source: https://proxy.golang.org/github.com/go-openapi/swag/jsonutils/@v/v0.33.0.mod
     basis: declared
     scope: Imported only by module tests.
 ---

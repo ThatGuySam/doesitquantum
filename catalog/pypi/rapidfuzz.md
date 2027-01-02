@@ -83,7 +83,7 @@ dependencies:
   - target: pypi/numpy
     constraint: ; extra == "all"
     usage: possible
-    source: https://pypi.org/pypi/rapidfuzz/4.0.1/json
+    source: https://pypi.org/pypi/rapidfuzz/4.1.0/json
     basis: declared
 upstream_url: https://github.com/rapidfuzz/RapidFuzz
 ---
