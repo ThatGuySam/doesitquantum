@@ -2,9 +2,9 @@
 schema_version: 3
 description: JWA, JWS, JWE, JWT, JWK, JWKS for Node.js, Browser, Cloudflare Workers, Deno, Bun.
 description_source: https://registry.npmjs.org/jose/latest
-latest_known_version: 6.3.1
+latest_known_version: 6.3.2
 latest_known_version_source: https://registry.npmjs.org/jose/latest
-latest_known_version_checked: 2026-12-20
+latest_known_version_checked: 2027-01-02
 status_changed: 2026-12-03
 applicability:
   value: applicable

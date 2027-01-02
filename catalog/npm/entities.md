@@ -2,9 +2,9 @@
 schema_version: 3
 description: Encode and decode XML and HTML entities with ease and speed.
 description_source: https://registry.npmjs.org/entities/latest
-latest_known_version: 9.0.0
+latest_known_version: 9.0.1
 latest_known_version_source: https://registry.npmjs.org/entities/latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2027-01-02
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

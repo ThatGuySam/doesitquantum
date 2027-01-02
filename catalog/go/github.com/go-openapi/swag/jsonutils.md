@@ -2,9 +2,9 @@
 schema_version: 3
 description: The jsonutils package converts between JSON and Go data structures using serialization adapters.
 description_source: https://raw.githubusercontent.com/go-openapi/swag/4369ad6a8582cef65154973091f1d9b0e9ccb2a9/jsonutils/doc.go
-latest_known_version: v0.32.0
+latest_known_version: v0.33.0
 latest_known_version_source: https://proxy.golang.org/github.com/go-openapi/swag/jsonutils/@latest
-latest_known_version_checked: 2027-01-01
+latest_known_version_checked: 2027-01-02
 status_changed: 2026-12-29
 applicability:
   value: not-applicable

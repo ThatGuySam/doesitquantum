@@ -2,9 +2,9 @@
 schema_version: 3
 description: Run any kind of code in parallel processes.
 description_source: https://rubygems.org/api/v1/gems/parallel.json
-latest_known_version: 2.3.1
+latest_known_version: 2.4.0
 latest_known_version_source: https://rubygems.org/api/v1/gems/parallel.json
-latest_known_version_checked: 2026-12-27
+latest_known_version_checked: 2027-01-02
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

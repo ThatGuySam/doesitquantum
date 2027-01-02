@@ -2,9 +2,9 @@
 schema_version: 3
 description: RapidFuzz compares strings and computes edit distances in Python.
 description_source: https://pypi.org/pypi/rapidfuzz/4.0.1/json
-latest_known_version: 4.0.1
+latest_known_version: 4.1.0
 latest_known_version_source: https://pypi.org/pypi/rapidfuzz/json
-latest_known_version_checked: 2026-12-28
+latest_known_version_checked: 2027-01-02
 status_changed: 2026-12-29
 applicability:
   value: applicable

@@ -2,9 +2,9 @@
 schema_version: 3
 description: Package zerolog provides a lightweight logging library dedicated to JSON logging.
 description_source: https://pkg.go.dev/github.com/rs/zerolog
-latest_known_version: v1.35.1
+latest_known_version: v1.36.0
 latest_known_version_source: https://proxy.golang.org/github.com/rs/zerolog/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2027-01-02
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

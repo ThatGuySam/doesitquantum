@@ -2,9 +2,9 @@
 schema_version: 3
 description: Ginkgo is a Go testing framework for writing executable specifications.
 description_source: https://raw.githubusercontent.com/onsi/ginkgo/v2.41.0/README.md
-latest_known_version: v2.41.1
+latest_known_version: v2.41.2
 latest_known_version_source: https://proxy.golang.org/github.com/onsi/ginkgo/v2/@latest
-latest_known_version_checked: 2026-12-30
+latest_known_version_checked: 2027-01-02
 status_changed: 2026-12-04
 applicability:
   value: applicable

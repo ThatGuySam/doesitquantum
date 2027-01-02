@@ -2,9 +2,9 @@
 schema_version: 3
 description: Python Imaging Library (fork).
 description_source: https://pypi.org/pypi/pillow/json
-latest_known_version: 13.0.0
+latest_known_version: 13.1.0
 latest_known_version_source: https://pypi.org/pypi/pillow/json
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2027-01-02
 status_changed: 2026-12-04
 applicability:
   value: not-applicable

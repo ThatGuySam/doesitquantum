@@ -2,9 +2,9 @@
 schema_version: 3
 description: This Go package adds Cross-Origin Resource Sharing headers to HTTP responses.
 description_source: https://github.com/rs/cors
-latest_known_version: v1.11.1
+latest_known_version: v1.12.0
 latest_known_version_source: https://proxy.golang.org/github.com/rs/cors/@latest
-latest_known_version_checked: 2026-12-04
+latest_known_version_checked: 2027-01-02
 status_changed: 2026-12-03
 applicability:
   value: not-applicable

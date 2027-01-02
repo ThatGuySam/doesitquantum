@@ -2,9 +2,9 @@
 schema_version: 3
 description: The conv package converts Go values between strings, numbers and pointers.
 description_source: https://raw.githubusercontent.com/go-openapi/swag/4369ad6a8582cef65154973091f1d9b0e9ccb2a9/conv/doc.go
-latest_known_version: v0.32.0
+latest_known_version: v0.33.0
 latest_known_version_source: https://proxy.golang.org/github.com/go-openapi/swag/conv/@latest
-latest_known_version_checked: 2027-01-01
+latest_known_version_checked: 2027-01-02
 status_changed: 2026-12-29
 applicability:
   value: not-applicable

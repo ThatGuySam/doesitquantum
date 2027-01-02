@@ -2,9 +2,9 @@
 schema_version: 3
 description: YAML 1.2 parser and serializer.
 description_source: https://registry.npmjs.org/js-yaml/latest
-latest_known_version: 5.6.2
+latest_known_version: 5.7.0
 latest_known_version_source: https://registry.npmjs.org/js-yaml/latest
-latest_known_version_checked: 2026-12-29
+latest_known_version_checked: 2027-01-02
 status_changed: 2026-12-03
 applicability:
   value: not-applicable
