@@ -4,7 +4,7 @@ description: Golang code-generators used to implement Kubernetes-style API types
 description_source: https://pkg.go.dev/k8s.io/code-generator
 latest_known_version: v0.38.0
 latest_known_version_source: https://proxy.golang.org/k8s.io/code-generator/@latest
-latest_known_version_checked: 2026-12-17
+latest_known_version_checked: 2027-01-02
 status_changed: 2026-12-10
 applicability:
   value: applicable
@@ -26,9 +26,9 @@ key_exchange:
   algorithm: null
   note: The helper runs Go to install named generators. Network use depends on module availability, the configured proxy and cache.
   sources:
-    - url: https://raw.githubusercontent.com/kubernetes/code-generator/v0.37.4/kube_codegen.sh
-      title: k8s.io/code-generator v0.37.4 network behavior
-      accessed: 2026-12-10
+    - url: https://raw.githubusercontent.com/kubernetes/code-generator/v0.38.0/kube_codegen.sh
+      title: k8s.io/code-generator v0.38.0 network behavior
+      accessed: 2027-01-02
       published: null
       quote: GO111MODULE=on go install $(printf "k8s.io/code-generator/cmd/%s " "${BINS[@]}")
 signatures:
@@ -38,7 +38,7 @@ signatures:
   note: Public-key authentication for this path has not been assessed.
   sources: []
 summary: During code generation, kube_codegen invokes go install, which can fetch generator modules and dependencies.
-last_verified: 2026-12-10
+last_verified: 2027-01-02
 confidence: primary
 upstream_url: https://github.com/kubernetes/code-generator
 dependencies:
